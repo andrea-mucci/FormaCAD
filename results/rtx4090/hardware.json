@@ -1,0 +1,15 @@
+{
+  "python": "3.12.3",
+  "torch": "2.8.0+cu128",
+  "cuda_build": "12.8",
+  "source_sha256": "9027ab4106d15d1b067a3edf1dc3da0f4ea4d3c4e8362b57a2e4afddca3b2018",
+  "rehearsal": false,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "vram_bytes": 25252724736,
+  "capability": [
+    8,
+    9
+  ],
+  "driver": "595.112.07",
+  "max_batch": 8
+}

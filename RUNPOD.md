@@ -51,7 +51,7 @@ The fastest passing screen selects the batch for three fresh runs of the 97,536,
 
 Each trial checks a temporary checkpoint by replaying a diagnostic optimizer update. Only measurements and logs are retained. The tiny procedural byte stream exercises the full vocabulary projection. It cannot predict design accuracy or production data loading costs.
 
-At an assumed 20k–80k tokens/s, approximately 32.4M positions including screens and warm-ups take about 7–27 minutes of training. Allow extra time for startup, replay, I/O and downloads. Actual GPU throughput is still unmeasured.
+The December 2026 RTX 4090 run took 369 seconds for the sweep and three repeats, including replay. Median throughput was 103,850 tokens/s. Allow additional rental time for provisioning, transfer and verification. If CUDA initialization fails, try a small tensor allocation in a fresh process. Terminate an unusable Pod promptly and check the new hourly rate before retrying on another host.
 
 ## 4. Monitor and recover
 

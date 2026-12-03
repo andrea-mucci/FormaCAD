@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "batch": 4,
+  "accumulation": 16,
+  "measured_tokens": 30000000,
+  "median_tokens_per_second": 103850.04731833364,
+  "min_tokens_per_second": 103845.19716154499,
+  "max_tokens_per_second": 104188.47782461578,
+  "peak_allocated_bytes": 7653555712,
+  "peak_reserved_bytes": 8120172544,
+  "all_replays_verified": true,
+  "usd_per_hour": 0.897,
+  "projection_2b": {
+    "tokens": 2000000000,
+    "overhead": 1.25,
+    "hours": 6.686992084998767,
+    "usd": 5.998231900243894
+  },
+  "projection_range_usd": [
+    5.9787481271704985,
+    5.998512051526438
+  ],
+  "runner_compute_usd": 0.09202339471284125
+}

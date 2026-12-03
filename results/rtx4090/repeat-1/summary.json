@@ -1,0 +1,45 @@
+{
+  "preset": "target",
+  "shape": {
+    "layers": 12,
+    "width": 768,
+    "heads": 12,
+    "hidden": 2048,
+    "vocab": 16384
+  },
+  "context": 2048,
+  "batch_size": 4,
+  "accumulation": 16,
+  "seed": 17,
+  "threads": 4,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "precision": "bf16 autocast",
+  "parameters": 97536768,
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "python": "3.12.3",
+    "cuda_build": "12.8"
+  },
+  "corpus": "cyclic 65536-byte procedural CAD timing stream; byte IDs",
+  "tokens": 10000000,
+  "tokens_per_second": 104188.47782461578,
+  "elapsed_seconds": 95.97990304487757,
+  "steps": 77,
+  "warmup_steps": 2,
+  "excluded_warmup_tokens": 262144,
+  "optimizer": "AdamW",
+  "first_loss": 7.403662204742432,
+  "last_loss": 0.15973985195159912,
+  "peak_rss_bytes": 1499373568,
+  "peak_gpu_allocated_bytes": 7653555712,
+  "peak_gpu_reserved_bytes": 8120172544,
+  "checkpoint_verified": true,
+  "checkpoint": {
+    "verified": true,
+    "bytes": 1170538683,
+    "probe_loss": 0.1188499927520752,
+    "max_logit_difference": 0.0,
+    "retained": false
+  }
+}

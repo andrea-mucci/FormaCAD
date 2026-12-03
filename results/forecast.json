@@ -6,6 +6,13 @@
   "server_hours": 4.2280729817708345,
   "server_usd": 3.171054736328126,
   "estimated_native_and_step_gb": 14.698942,
-  "gpu": null,
-  "gpu_status": "Pending target CUDA timing. CPU speed is not a GPU estimate."
+  "gpu": {
+    "tokens": 2000000000,
+    "overhead": 1.25,
+    "hours": 6.686992084998767,
+    "usd": 5.998231900243894
+  },
+  "gpu_status": "Median of three verified RTX 4090 timing trials on procedural tokens. See rtx4090/summary.json.",
+  "gpu_usd_per_hour": 0.897,
+  "median_tokens_per_second": 103850.04731833364
 }
