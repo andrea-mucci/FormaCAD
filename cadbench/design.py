@@ -1,0 +1,178 @@
+"""Phase 1 solid graph. All scalar dimensions are in mm in the source frame."""
+
+import ast
+import math
+import operator
+import re
+
+FIELDS = {"box": "xyzwdh", "cylinder": "xyzrh"}
+OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+}
+
+
+def number(v):
+    if type(v) not in (int, float) or not math.isfinite(v) or abs(v) > 1e9:
+        raise ValueError("expected finite bounded number")
+    return float(v)
+
+
+def expression(value, params):
+    """Evaluate and emit equivalent arithmetic. Never interpolate raw source into code."""
+    if type(value) is not str:
+        v = number(value)
+        return v, repr(v)
+    if len(value) > 4096:
+        raise ValueError("expression too long")
+    tree = ast.parse(value.strip(), mode="eval")
+    if sum(1 for _ in ast.walk(tree)) > 512:
+        raise ValueError("expression too complex")
+
+    def visit(n):
+        if isinstance(n, ast.Constant):
+            v = number(n.value)
+            return v, repr(v)
+        if isinstance(n, ast.Name) and n.id in params:
+            return number(params[n.id]), f"p[{n.id!r}]"
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.UAdd, ast.USub)):
+            a, s = visit(n.operand)
+            return (-a, f"(-{s})") if isinstance(n.op, ast.USub) else (a, s)
+        if isinstance(n, ast.BinOp) and type(n.op) in OPS:
+            a, x = visit(n.left)
+            b, y = visit(n.right)
+            op = type(n.op)
+            symbol = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}[op]
+            return number(OPS[op](a, b)), f"({x} {symbol} {y})"
+        raise ValueError("unknown parameter or unsupported arithmetic")
+
+    return visit(tree.body)
+
+
+def resolve(graph, edit=None):
+    params = graph["parameters"].copy()
+    if len(params) > 256 or any(
+        not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,127}", k) for k in params
+    ):
+        raise ValueError("invalid parameter names or count")
+    if edit is not None:
+        if not edit or not edit.keys() <= params.keys():
+            raise ValueError("empty edit or unknown parameter")
+        params.update(edit)
+    params = {k: number(v) for k, v in params.items()}
+    if not 1 <= len(graph["nodes"]) <= 512:
+        raise ValueError("invalid graph size")
+    seen, dependencies, resolved = {}, {}, []
+    code = [
+        "import cadquery as cq",
+        "",
+        "# Edit these dimensions (mm) and rerun.",
+        "p = " + repr(params),
+        "",
+    ]
+    for i, n in enumerate(graph["nodes"]):
+        key, op = n["id"], n["op"]
+        if not isinstance(key, str) or not key or key in seen:
+            raise ValueError("missing or duplicate feature ID")
+        out = dict(id=key, op=op)
+        if op in FIELDS:
+            if set(n) != {"id", "op", *FIELDS[op]}:
+                raise ValueError("unexpected primitive fields")
+            expr = {}
+            for f in FIELDS[op]:
+                v, expr[f] = expression(n[f], params)
+                if f not in "xyz" and v <= 1e-6:
+                    raise ValueError("nonpositive or sub-tolerance dimension")
+                out[f] = v
+            pos = ", ".join(expr[f] for f in "xyz")
+            args = ", ".join(expr[f] for f in FIELDS[op][3:])
+            method = "makeBox" if op == "box" else "makeCylinder"
+            line = f"cq.Solid.{method}({args}, ({pos}))"
+            dependencies[key] = set()
+        elif op in ("cut", "union"):
+            if set(n) != {"id", "op", "a", "b"} or any(n[f] not in seen for f in ("a", "b")):
+                raise ValueError("Boolean requires two earlier operands")
+            a, b = n["a"], n["b"]
+            dependencies[key] = {a, b} | dependencies[a] | dependencies[b]
+            out.update(a=a, b=b)
+            method = "cut" if op == "cut" else "fuse"
+            line = f"{seen[a]}.{method}({seen[b]})"
+        else:
+            raise ValueError(f"unsupported operation {op!r}")
+        seen[key] = f"s{i}"
+        code.append(f"s{i} = {line}")
+        resolved.append(out)
+    final = graph["final"]
+    if final not in seen or dependencies[final] | {final} != set(seen):
+        raise ValueError("missing final feature or disconnected history")
+    code.extend(
+        [
+            "",
+            f"result = cq.Workplane('XY').newObject([{seen[final]}])",
+            "if 'show_object' in globals():",
+            "    show_object(result)",
+            "",
+        ]
+    )
+    return resolved, "\n".join(code)
+
+
+def metrics(shape):
+    from .geometry import _bounds
+
+    if shape.wrapped.IsNull() or not shape.isValid() or len(shape.Solids()) != 1:
+        raise ValueError("expected one valid solid")
+    solid = shape.Solids()[0]
+    if any(
+        len(getattr(shape, k)()) != len(getattr(solid, k)()) for k in ("Faces", "Edges", "Vertices")
+    ):
+        raise ValueError("stray geometry alongside solid")
+    volume, bounds = solid.Volume(), _bounds(solid)
+    if not math.isfinite(volume) or volume <= 0 or not all(math.isfinite(x) for x in bounds):
+        raise ValueError("invalid volume or bounds")
+    return dict(volume_mm3=volume, bounds_mm=bounds, faces=len(solid.Faces()))
+
+
+def build(graph, edit=None):
+    import cadquery as cq
+
+    nodes, code = resolve(graph, edit)
+    shapes = {}
+    for n in nodes:
+        op = n["op"]
+        if op in FIELDS:
+            pos = tuple(n[f] for f in "xyz")
+            fn = cq.Solid.makeBox if op == "box" else cq.Solid.makeCylinder
+            s = fn(*(n[f] for f in FIELDS[op][3:]), pos)
+        else:
+            a, b = shapes[n["a"]], shapes[n["b"]]
+            s = a.cut(b) if op == "cut" else a.fuse(b)
+        m = metrics(s)
+        if op in ("cut", "union"):
+            change = m["volume_mm3"] - a.Volume()
+            if (change if op == "union" else -change) <= 1e-10 * a.Volume():
+                raise ValueError(f"ineffective {op} at {n['id']}")
+        shapes[n["id"]] = s
+    return shapes[graph["final"]], code
+
+
+def compare_shapes(a, b):
+    from .geometry import compare, MM, _cylinders, _near
+
+    ma, mb = metrics(a), metrics(b)
+    result = compare(a, b)
+    delta = max(abs(x - y) for x, y in zip(ma["bounds_mm"], mb["bounds_mm"]))
+    result.update(max_bound_error_mm=delta, reference=ma, candidate=mb)
+    left, right = _cylinders(a), _cylinders(b)
+    result.update(reference_cylinders=left, candidate_cylinders=right)
+    if result["status"] != "inconclusive" and (
+        len(left) != len(right)
+        or any(not any(_near(x, y) for y in right) for x in left)
+        or any(not any(_near(y, x) for x in left) for y in right)
+    ):
+        result.update(ok=False, status="fail", error="cylinder position or radius mismatch")
+    if delta > MM and result["status"] != "inconclusive":
+        result.update(ok=False, status="fail", error="absolute bounding box mismatch")
+    return result

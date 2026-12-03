@@ -1,0 +1,676 @@
+{
+  "scope": "Static extraction and arithmetic graph resolution only. No source execution, geometry comparison, edit verification or training approval.",
+  "inventory_sha256": "7a91b4fbe711c66780578250d6944c0b22c6840dfadbade955510a46ef8d309a",
+  "verified_input_hashes": 73,
+  "summary": {
+    "cadquery": {
+      "files": 28,
+      "translated": 4,
+      "rejected": 24
+    },
+    "freecad": {
+      "files": 45,
+      "translated": 1,
+      "rejected": 44
+    }
+  },
+  "records": [
+    {
+      "source": "freecad",
+      "path": "Mod/BIM/bimtests/fixtures/FC_site_simple-102.FCStd",
+      "sha256": "414354d09d9982e4ccef4aa4ecfc776e60ee1fef7398704f7c67d798008cef55",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['Part::FeaturePython']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/Drilling_1.FCStd",
+      "sha256": "a81e23567a56bfcaa7444a9f6081b1908846ff487b7c4e942f0d7bd4c2b03027",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Line', 'App::Origin', 'App::Plane', 'PartDesign::Body', 'PartDesign::LinearPattern', 'PartDesign::Pad', 'PartDesign::Plane', 'PartDesign::Pocket', 'PartDesign:"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/Fixtures/OpHelix_v0-21.FCStd",
+      "sha256": "85d9b34419fa92b1de954dff2cd8dfe1e0b964e7859b6841e991329d7de931a3",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::FeaturePython', 'Part::FeaturePython', 'Path::FeaturePython']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/boxtest.fcstd",
+      "sha256": "8356cbdcb11cb7ee0f0c83fc31b1821c10636d176808a2eef1fb433212d044ec",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::FeaturePython', 'Part::FeaturePython', 'Path::FeaturePython']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/boxtest1.fcstd",
+      "sha256": "98bcd14bd2e52e4ec4fd991fdacf23d0d9dd388a22e7d84a8b1e43f4a72da446",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'Part::FeaturePython', 'PartDesign::AdditiveBox', 'PartDesign::Body', 'Pa"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/dressuptest.FCStd",
+      "sha256": "b53113f12a679edcb1bce48be1a1f6319bd3721cf0203be9e1c52cfdd04ee4f9",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::FeaturePython', 'Part::FeaturePython', 'Path::FeaturePython']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/drill_test1.FCStd",
+      "sha256": "2d71a9e69df097bbd756c23cb130c1fe2cd2f1c0839b74437589d83112e3c7e0",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'Part::FeaturePython', 'PartDesign::Body', 'PartDesign::Pad', 'Path::Feat"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/test_adaptive.fcstd",
+      "sha256": "34207b128f433c53b68f09e58a14412eac6eff36bb6f25c7baaff659bf5d7375",
+      "training_approved": false,
+      "status": "translated",
+      "features": 5,
+      "parameters": 9
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/test_filenaming.fcstd",
+      "sha256": "7ff9ea2f13609cd4ee40fcf8a422e612ae2b06a039e8ac24edb806e2f79c2ce6",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'Part::FeaturePython', 'PartDesign::Body', 'PartDesign::LinearPattern', '"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/test_geomop.fcstd",
+      "sha256": "9f56136546eecaa27e715fde335e2addfea75222eefafd3cf729932ea19fac7e",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Line', 'App::Origin', 'App::Plane', 'PartDesign::Body', 'PartDesign::Pad', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/test_holes00.fcstd",
+      "sha256": "781032119db8d718e0a9e2cbf90691e1e496f8f1d292abf40cee25fa6ed9b7bb",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Line', 'App::Origin', 'App::Plane', 'PartDesign::Body', 'PartDesign::Pad', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/CAMTests/test_profile.fcstd",
+      "sha256": "8691fdf4dd355ec117b415f06e7151ee6e55800ef92e6c08fb6d7e73d3331d1a",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Line', 'App::Origin', 'App::Plane', 'PartDesign::Body', 'PartDesign::Pad', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/ballend.fcstd",
+      "sha256": "23b2127b2aade7a9155c09efdcd12692311631d8a991e53d017689012090794f",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/bullnose.fcstd",
+      "sha256": "36c396a81301cd18090784533582d12efbe76ae4ed35ace51ded3cd8872f938f",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/chamfer.fcstd",
+      "sha256": "ed27560a05c8de0fb6cf62399855015307783e57ce07106a592d3ef52222ccda",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/dovetail.fcstd",
+      "sha256": "1e897fac7c1f262a5915f4854c32a206acb55466c7ac5e9d44bea5876432ae2e",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/drill.fcstd",
+      "sha256": "03c41c6387e4a3895b52c17298670215ce832a6e9d2c67ff5fe7eed586ad0a0a",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/endmill.fcstd",
+      "sha256": "6e872808e90c631964180dad44483800c02bb077e9c8ac05fa4f2f2e6d4a8513",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/probe.fcstd",
+      "sha256": "c99fd35a2bf90c93ab2b08f883d11f590000889b70460c18a510f33d75c828df",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/radius.fcstd",
+      "sha256": "f6108f814c90ff37ef87b1b447ccef179a90a504ccb9eee7c3aef5c8512d5dce",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/reamer.fcstd",
+      "sha256": "53a8aa68327c66ab423fc6096e1ce230f06e76b54bd980b9a99f780595722942",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/slittingsaw.fcstd",
+      "sha256": "b71ee68243ea11877964693a45bff031f66a07204e7b0659067c008e4dc7a79a",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/tap.fcstd",
+      "sha256": "b367cd38322d63e9d4340b40e570a5b5f733a44648348aa543db4e70167719c1",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/taperedballnose.fcstd",
+      "sha256": "1fdbe0166cd1d2dee964e5e677db9c99a6bf2dfb51b87dfa5b717756e967e9d0",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/thread-mill.fcstd",
+      "sha256": "f5ecc88b36ccaede2e57327d29fc93fbfac19199492c872862b9f5eaba00499c",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/CAM/Tools/Shape/v-bit.fcstd",
+      "sha256": "042f1126085e6304e85a7e1a1960407a46f61eaa5699b489e688109e3aac888b",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Revolution', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Fem/femtest/data/calculix/box.FCStd",
+      "sha256": "7b3af35a37e9048f9e70e9143ba1c60abb568d92494a209d4c3fca5113c93b9b",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::MaterialObjectPython', 'Fem::ConstraintFixed', 'Fem::ConstraintForce', 'Fem::ConstraintPressure', 'Fem::FemAnalysisPython', 'Fem::FemMeshObject', 'Fem::FemResu"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Fem/femtest/data/calculix/box_frequency.FCStd",
+      "sha256": "5ddd8687c9a9f0c73f2863dec1c550c046c79985efd45a83c3b89cc0de2b64dd",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::MaterialObjectPython', 'Fem::ConstraintFixed', 'Fem::ConstraintForce', 'Fem::ConstraintPressure', 'Fem::FemAnalysisPython', 'Fem::FemMeshObject', 'Fem::FemResu"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Fem/femtest/data/calculix/box_static.FCStd",
+      "sha256": "2f963ff6722a4556c07bbe19ba1da4c461cb1629d4183585dad024b79b0045e9",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::MaterialObjectPython', 'Fem::ConstraintFixed', 'Fem::ConstraintForce', 'Fem::ConstraintPressure', 'Fem::FemAnalysisPython', 'Fem::FemMeshObject', 'Fem::FemResu"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Fem/femtest/data/calculix/constraint_contact_shell_shell.FCStd",
+      "sha256": "a1e617da33a8ed41aa6cc56e98305606d0b1cc41f6011db6a1304b2dbaa17aa3",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::MaterialObjectPython', 'Fem::ConstraintContact', 'Fem::ConstraintFixed', 'Fem::ConstraintForce', 'Fem::FeaturePython', 'Fem::FemAnalysis', 'Fem::FemMeshObject'"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Fem/femtest/data/calculix/constraint_contact_solid_solid.FCStd",
+      "sha256": "eb4954687dca8015a662ab2dd8b391e654f044e9935f5dbf7fd3cbff004ed789",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::MaterialObjectPython', 'Fem::ConstraintContact', 'Fem::ConstraintFixed', 'Fem::ConstraintPressure', 'Fem::FemAnalysis', 'Fem::FemMeshObject', 'Fem::FemSolverOb"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Fem/femtest/data/open/all_objects_de9b3fb438.FCStd",
+      "sha256": "8c8c6b5e5d5c7510d7b1608943e3a1b072cdbe73f0748c36c4d4d6abb006f931",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::FeaturePython', 'App::MaterialObjectPython', 'Fem::ConstraintBearing', 'Fem::ConstraintContact', 'Fem::ConstraintDisplacement', 'Fem::ConstraintFixed', 'Fem::C"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Part/parttests/TestTangentMode3-0.21.FCStd",
+      "sha256": "32f35695196c80ecb7f7d68987bc903330b2156b586f3cffa6e361d73e2389ed",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Line', 'App::Origin', 'App::Plane', 'PartDesign::AdditiveSphere', 'PartDesign::Body', 'PartDesign::Pad', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/PartDesign/PartDesignTests/Fixtures/InternalInvoluteGear_v0-20.FCStd",
+      "sha256": "f70e38d4529a97b5ca311321e76ac1cd1dadf842d82feb7deb2f1e501bf4e011",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['Part::Part2DObjectPython']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/PartDesign/PartDesignTests/Fixtures/InvoluteGear_v0-20.FCStd",
+      "sha256": "3116801ca8ddf839fd5fd97d23bd095cdeb35a9267b0c3eef8b52d03a822bdb3",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['Part::Part2DObjectPython']"
+    },
+    {
+      "source": "freecad",
+      "path": "Mod/Sketcher/SketcherTests/TestSketchCarbonCopyReverseMapping.FCStd",
+      "sha256": "dcfa81de75dfa3fed07ca135929a492d8c699ea6eb79b7e0ee1dc9d02bd6824c",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Line', 'App::Origin', 'App::Plane', 'PartDesign::Body', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "share/examples/ArchDetail.FCStd",
+      "sha256": "68180ef9f6e44f23188395c0e24b3b509feaee6d91d0bf6e37bdb981dc0bcf4f",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "inconsistent or oversized FreeCAD object graph"
+    },
+    {
+      "source": "freecad",
+      "path": "share/examples/AssemblyExample.FCStd",
+      "sha256": "fef362c529aae88cb32905ac7dda5d056832a22aa13cf4089ec9f0da773efcb2",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::FeaturePython', 'App::Line', 'App::Link', 'App::Origin', 'App::Plane', 'App::Point', 'Assembly::AssemblyObject', 'Assembly::JointGr"
+    },
+    {
+      "source": "freecad",
+      "path": "share/examples/BIMExample.FCStd",
+      "sha256": "cbe8e2fa487f9d70379d5566c57204dc3f5d72d037a122bb98faf2b042eda805",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "inconsistent or oversized FreeCAD object graph"
+    },
+    {
+      "source": "freecad",
+      "path": "share/examples/EngineBlock.FCStd",
+      "sha256": "e48d5a107c21cf23ad1385f0b9e0346fa3d161517e4c7935dd5027e4b4ffe2df",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'Part::Extrusion', 'Part::Mirroring', 'Part::MultiCommon', 'Part::Part2DObjectPython']"
+    },
+    {
+      "source": "freecad",
+      "path": "share/examples/FEMExample.FCStd",
+      "sha256": "bb83368b4b85cfdd24784c547940a31bf91aac450c2a8feea6f55c5a041c64c0",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::DocumentObjectGroup', 'App::MaterialObjectPython', 'App::TextDocument', 'Fem::ConstraintDisplacement', 'Fem::ConstraintFixed', 'Fem::ConstraintForce', 'Fem::Fe"
+    },
+    {
+      "source": "freecad",
+      "path": "share/examples/PartDesignExample.FCStd",
+      "sha256": "a8184e071ce36e22f6407dcb5d789946003dc0031dbdaf261130fb15171cf8ab",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Line', 'App::Origin', 'App::Plane', 'App::Point', 'PartDesign::Body', 'PartDesign::Pad', 'PartDesign::Pocket', 'Sketcher::SketchObject']"
+    },
+    {
+      "source": "freecad",
+      "path": "share/examples/draft_test_objects.FCStd",
+      "sha256": "6f821c04ddd34092779e6781288cef62436f108dee5ff948117d35820d3d9c87",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "unsupported FreeCAD object types: ['App::Annotation', 'App::DocumentObjectGroupPython', 'App::FeaturePython', 'Part::Feature', 'Part::FeaturePython', 'Part::Mirroring', 'Part::Part2DObjectPython', 'Pa"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex001_Simple_Block.py",
+      "sha256": "6631d2a286d88a948c01391c14237b5707b92b5f81587a0dc71a8e81474a464e",
+      "training_approved": false,
+      "status": "translated",
+      "features": 1,
+      "parameters": 3
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex002_Block_With_Bored_Center_Hole.py",
+      "sha256": "e48ff0acee3428758479a0ec912763219cdc591db95c01ef43796b1db86b0c8f",
+      "training_approved": false,
+      "status": "translated",
+      "features": 3,
+      "parameters": 4
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex003_Pillow_Block_With_Counterbored_Holes.py",
+      "sha256": "72403fa9c43a7792c2d645cd9101979ca0db839f4e5dc0075f0516e4d71311d7",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 28: unsupported CadQuery operation cboreHole on points"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex004_Extruded_Cylindrical_Plate.py",
+      "sha256": "fdf41954c86c52b8f69b811c2d3ced09a41be27a51e73d0cf84a4840619e52cf",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 24: unsupported CadQuery operation rect on circle"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex005_Extruded_Lines_and_Arcs.py",
+      "sha256": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 37: unsupported CadQuery operation lineTo on plane"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex006_Moving_the_Current_Working_Point.py",
+      "sha256": "31caf6c761c674c0768a82f7637e361a919dc0c20727db1e22eea63c1ad9dbf1",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 15: only bind complete solids or empty workplanes"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex007_Using_Point_Lists.py",
+      "sha256": "cb0f6fe75fdf81a7697b7d8964a9e3b9576a8f32acb2a00b5b0207665d517dde",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 15: only bind complete solids or empty workplanes"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex008_Polygon_Creation.py",
+      "sha256": "0dc035ff393dc157fd5eedd281a4ea6aff2ad19e048df0bf0e1d9caa74ba6059",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 33: unsupported CadQuery operation pushPoints on solid"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex009_Polylines.py",
+      "sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 5: expected simple assignment"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex010_Defining_an_Edge_with_a_Spline.py",
+      "sha256": "ce1e7fcca54e345b0df797ee88a9501b1ef686416cc4b8640011f957590de90c",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 21: unsupported CadQuery operation lineTo on plane"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex011_Mirroring_Symmetric_Geometry.py",
+      "sha256": "fa5eb53926c83b94520864c25531e544d0c5d84beb4af428abe8be553ec50bcc",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 10: unsupported CadQuery operation hLine on plane"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex012_Creating_Workplanes_on_Faces.py",
+      "sha256": "457cfe3fdffa1552f72de3140e8789787232d6181f25ace435cba9e4cdf7407a",
+      "training_approved": false,
+      "status": "translated",
+      "features": 3,
+      "parameters": 4
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex013_Locating_a_Workplane_on_a_Vertex.py",
+      "sha256": "35e61093b8b61cdbca62c552744b4415e40c4454751edaac6391c263ba7a13e6",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 14: unsupported CadQuery operation vertices on top"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex014_Offset_Workplanes.py",
+      "sha256": "9a54b59aefd6dcae4fb0e21f375c6f5348ed91b8ff0647837e4c4902fbd8dab1",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 14: requires a known top plane"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex015_Rotated_Workplanes.py",
+      "sha256": "24c96aec75540393aaf56d246cd255d176a9814416828ae4443f45c0e68a9e34",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 16: unsupported CadQuery operation transformed on drill"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex016_Using_Construction_Geometry.py",
+      "sha256": "b336b1ed5036bf0ae9fc3ec79bf3f99b7231b83fea200037f500afd2e84e390d",
+      "training_approved": false,
+      "status": "translated",
+      "features": 9,
+      "parameters": 6
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex017_Shelling_to_Create_Thin_Features.py",
+      "sha256": "c476c5a9f5fdc807d3a01495ce10f27fd40f2886584eab18b5c3b8e92deb2ae0",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 11: requires a known top plane"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex018_Making_Lofts.py",
+      "sha256": "300a64d23d406cfd31b38f2cbe2ab1bd90ebebc2915a8aff3caeee70dda5ad4a",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 14: unsupported CadQuery operation circle on top"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex019_Counter_Sunk_Holes.py",
+      "sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 14: only XY workplanes supported"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex020_Rounding_Corners_with_Fillets.py",
+      "sha256": "5e81c34b35302ecd29d9edefd614a50fa864552afdbf35552c4ae88adbdd7f38",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 10: unsupported CadQuery operation edges on solid"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex021_Splitting_an_Object.py",
+      "sha256": "66d7e5d1410ea7db8f1d889594e6dcde263f33432c8db72cd899e752774e7f51",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 12: unsupported CadQuery operation cutThruAll on circle"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex022_Revolution.py",
+      "sha256": "aa444da5b898ce99a45244c41f34ea51eaf9afdad1b5065081d9abfde7fb693e",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 11: only centered rectangles"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex023_Sweep.py",
+      "sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 7: only XY workplanes supported"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex024_Sweep_With_Multiple_Sections.py",
+      "sha256": "bcbb61922e17a0520627e3e27b75601809ea7be5973f204a808b64b5034e9676",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 4: only XY workplanes supported"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex025_Swept_Helix.py",
+      "sha256": "eff4f036026e9e43106d8323aa7a96143ca96f0bc3b8da7d58d31c780593cd7b",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 8: expected a CadQuery call"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex026_Case_Seam_Lip.py",
+      "sha256": "11353327f180bc403248213025b67230787067ee6e6b535697178796e606345e",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 2: unsupported import"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex100_Lego_Brick.py",
+      "sha256": "189bcb1f9a1e755c31e86761371765fbb9347121dd9303e35d60bc415fddf196",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 9: expected numeric arithmetic"
+    },
+    {
+      "source": "cadquery",
+      "path": "Ex101_InterpPlate.py",
+      "sha256": "ea67372c4b3b80e84d330d927f005f3835454f17b054d6b8a76c3ca70f09a466",
+      "training_approved": false,
+      "status": "rejected",
+      "stage": "extract",
+      "reason": "line 1: expected a single CadQuery import"
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+"""Convert reviewed CAD inputs without executing source programs or opening source documents."""
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import subprocess
+import sys
+import time
+from collections import Counter
+
+from .design import build, compare_shapes, metrics, resolve
+from .fixtures import write_json
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_shape(path):
+    import cadquery as cq
+
+    if path.suffix.lower() == ".brep":
+        return cq.Shape.importBrep(str(path))
+    if path.suffix.lower() not in (".step", ".stp"):
+        raise ValueError("reference must be STEP or BREP")
+    shapes = cq.importers.importStep(str(path)).vals()
+    if len(shapes) != 1:
+        raise ValueError("ambiguous STEP roots")
+    return shapes[0]
+
+
+def fingerprint(path):
+    if not path.is_file() or path.stat().st_size > 128 * 1024**2:
+        raise ValueError(f"missing or oversized input {path.name}")
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def convert(spec, base, out, record):
+
+    if set(spec) - {"source", "reference", "edits", "license", "revision", "family"}:
+        raise ValueError("unknown manifest fields")
+    for key in ("source", "license", "revision", "family"):
+        if key in spec and not isinstance(spec[key], str):
+            raise ValueError(f"{key} must be a string")
+
+    def external(name):
+        path = (base / name).resolve()
+        if path.is_relative_to(out.parent.resolve()):
+            raise ValueError("inputs and references must be outside this run")
+        return path
+
+    source = external(spec["source"])
+    record.update(
+        source=str(spec["source"]),
+        sha256=fingerprint(source),
+        license=spec.get("license", "unknown"),
+        revision=spec.get("revision"),
+        family=spec.get("family"),
+    )
+    refs = []
+
+    def reference(name):
+        path = external(name)
+        record.setdefault("references", []).append(dict(path=name, sha256=fingerprint(path)))
+        return read_shape(path)
+
+    record["stage"] = "extract"
+    if source.suffix.lower() == ".fcstd":
+        record["format"] = "freecad"
+        from . import import_fc
+
+        stored = out / "stored.brep"
+        graph = import_fc.extract(source, stored)
+        refs.append(("stored terminal", read_shape(stored)))
+    elif source.suffix.lower() == ".py":
+        record["format"] = "cadquery"
+        from . import import_cq
+
+        graph = import_cq.extract(source)
+    else:
+        raise ValueError("expected .FCStd or .py")
+    if fingerprint(source) != record["sha256"]:
+        raise ValueError("source changed during extraction")
+    graph.update(
+        schema="cadbench.solid/1", units="mm", frame="source XYZ", source_sha256=record["sha256"]
+    )
+    resolve(graph)
+    write_json(out / "design.json", graph)
+    record["operations"] = dict(Counter(n["op"] for n in graph["nodes"]))
+    record["stage"] = "reference"
+    if spec.get("reference"):
+        refs.append(("supplied original", reference(spec["reference"])))
+    edits = spec.get("edits", [])
+    if not isinstance(edits, list) or len(edits) > 16:
+        raise ValueError("expected up to 16 independent edits")
+    for e in edits:
+        if set(e) - {"set", "reference"} or not isinstance(e.get("set"), dict):
+            raise ValueError("each edit requires set and optionally reference")
+        resolve(graph, e["set"])
+    edit_refs = [reference(e["reference"]) if e.get("reference") else None for e in edits]
+    record["tested_patches"] = [e["set"] for e in edits]
+    record["stage"] = "cadquery"
+    baseline, code = build(graph)
+    (out / "part.py").write_text(code)
+    record["baseline"] = metrics(baseline)
+    checks = record["checks"] = []
+
+    def check(label, a, b, changed=False):
+        result = compare_shapes(a, b)
+        result.update(
+            check=label,
+            expect_change=changed,
+            passed=result["status"] != "inconclusive" and result["ok"] != changed,
+        )
+        checks.append(result)
+        if result["status"] == "inconclusive":
+            record["outcome"] = "inconclusive"
+            raise ValueError(f"{label}: inconclusive comparison")
+        if result["ok"] == changed:
+            raise ValueError(
+                f"{label}: " + ("edit did not change geometry" if changed else result["error"])
+            )
+
+    for label, shape in refs:
+        check(label, shape, baseline)
+    record["stage"] = "freecad"
+    job = {k: graph[k] for k in ("parameters", "nodes", "final")}
+    job["edits"] = [e["set"] for e in edits]
+    write_json(out / "job.json", job)
+    subprocess.run(
+        [
+            ROOT / "scripts/freecad-python",
+            ROOT / "cadbench/rebuild_fc.py",
+            out / "job.json",
+            out / "native",
+        ],
+        check=True,
+    )
+    native = out / "native"
+    check("reopened FreeCAD", baseline, read_shape(native / "part.step"))
+    record["stage"] = "edits"
+    for i, e in enumerate(edits):
+        modified, _ = build(graph, e["set"])
+        check(f"edit {i} propagation", baseline, modified, True)
+        check(f"edit {i} FreeCAD", modified, read_shape(native / f"edit-{i}.step"))
+        if e.get("reference"):
+            check(f"edit {i} independent", edit_refs[i], modified)
+    verified = bool(edits) and all(e.get("reference") for e in edits)
+    grade = ("A" if verified else "B") if refs else "C"
+    record.update(
+        stage="finished",
+        outcome="rebuilt",
+        grade=grade,
+        source_match=bool(refs),
+        independent_edits=verified,
+        edits_tested=len(edits),
+    )
+
+
+def worker(out):
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (256 * 1024**2, 256 * 1024**2))
+    resource.setrlimit(resource.RLIMIT_AS, (12 * 1024**3, 12 * 1024**3))
+    spec, base = json.loads((out / "request.json").read_text())
+    record = dict(grade="D", outcome="rejected", stage="input", training_approved=False)
+    try:
+        convert(spec, Path(base), out, record)
+    except Exception as exc:
+        record["error"] = f"{type(exc).__name__}: {str(exc)[:1000]}"
+    write_json(out / "record.json", record)
+
+
+def run_one(item):
+    i, spec, base, root, timeout = item
+    start = time.monotonic()
+    out = root / f"{i:05d}"
+    out.mkdir()
+    write_json(out / "request.json", [spec, str(base)])
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if k in {"PATH", "HOME", "LANG", "TMPDIR", "LD_LIBRARY_PATH"} or k.startswith("FREECAD_")
+    }
+    env.update(
+        OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", PYTHONNOUSERSITE="1"
+    )
+    with (out / "worker.log").open("wb") as log:
+        proc = subprocess.Popen(
+            [sys.executable, "-m", "cadbench.phase1", "--worker", str(out)],
+            cwd=ROOT,
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+        try:
+            rc = proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+            rc = "timeout"
+    if rc or not (out / "record.json").exists():
+        row = dict(
+            grade="D",
+            outcome="inconclusive",
+            stage="worker",
+            training_approved=False,
+            error=f"worker {rc}, see worker.log",
+            source=spec.get("source"),
+        )
+    else:
+        row = json.loads((out / "record.json").read_text())
+    row.update(directory=out.name, seconds=round(time.monotonic() - start, 4))
+    write_json(out / "record.json", row)
+    return {k: v for k, v in row.items() if k not in {"checks", "baseline"}}
+
+
+def run(specs, base, root, jobs=1, timeout=120):
+    root = root.resolve()
+    if not specs or any(not isinstance(x, dict) for x in specs):
+        raise ValueError("expected nonempty list of manifest objects")
+    root.mkdir(parents=True, exist_ok=False)
+    start = time.monotonic()
+    tasks = [(i, s, base.resolve(), root, timeout) for i, s in enumerate(specs)]
+    rows = []
+    with (
+        (root / "records.jsonl").open("w") as f,
+        concurrent.futures.ThreadPoolExecutor(jobs) as pool,
+    ):
+        for row in pool.map(run_one, tasks):
+            rows.append(row)
+            print(json.dumps(row), file=f, flush=True)
+    report = dict(
+        total=len(rows),
+        seconds=round(time.monotonic() - start, 3),
+        grades=dict(Counter(r["grade"] for r in rows)),
+        outcomes=dict(Counter(r["outcome"] for r in rows)),
+    )
+    for key in ("format", "family"):
+        report[key] = {
+            v: dict(Counter(r["grade"] for r in rows if (r.get(key) or "unknown") == v))
+            for v in sorted({r.get(key) or "unknown" for r in rows})
+        }
+    write_json(root / "summary.json", report)
+    print(json.dumps(report, indent=2))
+    return report
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source", nargs="?", type=Path, help="FCStd, Python or JSONL manifest")
+    p.add_argument("--output", type=Path)
+    p.add_argument("--reference", help="independent STEP/BREP for single source")
+    p.add_argument(
+        "--edit",
+        action="append",
+        type=json.loads,
+        default=[],
+        help='JSON such as {"set":{"w":80},"reference":"wide.step"}',
+    )
+    p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--timeout", type=int, default=120)
+    p.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
+    a = p.parse_args()
+    if a.worker:
+        worker(a.worker)
+        return 0
+    if not a.source or not a.output or not 1 <= a.jobs <= 8 or a.timeout < 1:
+        p.error("provide source, fresh --output, 1–8 jobs and positive timeout")
+    if a.source.suffix.lower() == ".jsonl":
+        if a.reference or a.edit:
+            p.error("put references and edits in the manifest")
+        specs = [json.loads(s) for s in a.source.read_text().splitlines() if s.strip()]
+        base = a.source.parent
+    else:
+        specs = [dict(source=str(a.source), reference=a.reference, edits=a.edit)]
+        base = Path.cwd()
+    return int(bool(run(specs, base, a.output, a.jobs, a.timeout)["grades"].get("D")))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

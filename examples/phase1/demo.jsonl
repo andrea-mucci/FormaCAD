@@ -1,0 +1,2 @@
+{"source":"../../results/cad/artifacts/plate-000000.FCStd","family":"plate","edits":[{"set":{"SpanX":80},"reference":"width80.step"},{"set":{"SpanX":90},"reference":"width90.step"}]}
+{"source":"mounting_plate.py","family":"plate","reference":"../../results/cad/artifacts/plate-000000.step","edits":[{"set":{"w":80},"reference":"width80.step"},{"set":{"w":90},"reference":"width90.step"}]}

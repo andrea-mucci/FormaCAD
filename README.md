@@ -1,4 +1,6 @@
-# CAD model development, Phase 0
+# CAD model development, Phases 0 and 1
+
+Start with the [Phase 1 conversion guide and measured coverage](PHASE1.md). Open the [editable mounting plate](results/phase1/plate/part.FCStd) or run `make phase1-demo` after setup. The original Phase 0 measurements remain in [RESULTS.md](RESULTS.md).
 
 This project measures the cost and correctness of a small CAD workload and exercises a randomly initialized language model. See [measured results](RESULTS.md), [FreeCAD setup and edit example](FREECAD.md) and [training details](TRAINING.md).
 

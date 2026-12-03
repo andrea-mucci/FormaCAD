@@ -1,0 +1,3 @@
+# Preserve byte-exact CAD exports and their recorded hashes.
+*.step binary
+*.FCStd binary

@@ -33,3 +33,10 @@ runpod-package:
 	$(PY) scripts/build-runpod.py ../cad4090.zip
 runpod-rehearsal:
 	$(PY) -m cadbench.runpod --cpu-rehearsal --output "$(OUT)/rehearsal"
+
+.PHONY: phase1-demo phase1-pilot
+JOBS ?= 2
+phase1-demo:
+	$(PY) -m cadbench.phase1 examples/phase1/demo.jsonl --output "$(OUT)" --jobs "$(JOBS)"
+phase1-pilot:
+	$(PY) -m cadbench.pilot --output "$(OUT)" --count 100 --jobs "$(JOBS)"

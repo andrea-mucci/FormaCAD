@@ -1,0 +1,150 @@
+{
+  "checks": 32,
+  "grades": {
+    "A": 4
+  },
+  "inventory_sha256": "7a91b4fbe711c66780578250d6944c0b22c6840dfadbade955510a46ef8d309a",
+  "passed": 32,
+  "records": [
+    {
+      "checks": 8,
+      "edits": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "grade": "A",
+      "max_equal_bound_error_mm": 0.0,
+      "max_equal_relative_difference": 0.0,
+      "nominal_width_mm": 80,
+      "outcome": "rebuilt",
+      "passed": 8,
+      "references": [
+        {
+          "path": "Ex001_Simple_Block.brep",
+          "sha256": "b788fd5c140c24e4c06853ddeb1031e3796aa18efd6cd8fc8a394ed1a7afe629"
+        },
+        {
+          "path": "Ex001_Simple_Block-edit-0.brep",
+          "sha256": "a0e67a0f2761c17d23a113ce71cd0bb6872e4b57f5eb5bf220b66d56a2f2c82c"
+        },
+        {
+          "path": "Ex001_Simple_Block-edit-1.brep",
+          "sha256": "55b38656baabaa96f9c38238ece03d7b97c08084f1f6f046da78d45d3200cb83"
+        }
+      ],
+      "sha256": "6631d2a286d88a948c01391c14237b5707b92b5f81587a0dc71a8e81474a464e",
+      "source": "Ex001_Simple_Block.py",
+      "training_approved": false
+    },
+    {
+      "checks": 8,
+      "edits": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "grade": "A",
+      "max_equal_bound_error_mm": 0.0,
+      "max_equal_relative_difference": 0.0,
+      "nominal_width_mm": 80,
+      "outcome": "rebuilt",
+      "passed": 8,
+      "references": [
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole.brep",
+          "sha256": "c46d86d836d1f2e6a50fff4f58ea79ef29e9e3a9d31b92a933141c72cdb92164"
+        },
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole-edit-0.brep",
+          "sha256": "afbca2415f846cd66ff7926fb39fab5a01eb1458276a1d31c125530336393a32"
+        },
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole-edit-1.brep",
+          "sha256": "f87288715c4795fa081d5a10af41e50bab1cd3372139ecdabb7b370aaece763c"
+        }
+      ],
+      "sha256": "e48ff0acee3428758479a0ec912763219cdc591db95c01ef43796b1db86b0c8f",
+      "source": "Ex002_Block_With_Bored_Center_Hole.py",
+      "training_approved": false
+    },
+    {
+      "checks": 8,
+      "edits": [
+        {
+          "size1": 2.5
+        },
+        {
+          "size1": 3.0
+        }
+      ],
+      "grade": "A",
+      "max_equal_bound_error_mm": 0.0,
+      "max_equal_relative_difference": 0.0,
+      "nominal_width_mm": 2,
+      "outcome": "rebuilt",
+      "passed": 8,
+      "references": [
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces.brep",
+          "sha256": "7bbeed894151c63c17f572e81b09cd16a78d96e6f211ca370b199a885b185510"
+        },
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces-edit-0.brep",
+          "sha256": "1009f4a21b7d38d3b54bd0f6c982a734d5508c77ce260ed736c254e304cf8e4f"
+        },
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces-edit-1.brep",
+          "sha256": "f6d7782172787833c20679a9b944019c6c867598b2e72cc846370ff03c2f50dd"
+        }
+      ],
+      "sha256": "457cfe3fdffa1552f72de3140e8789787232d6181f25ace435cba9e4cdf7407a",
+      "source": "Ex012_Creating_Workplanes_on_Faces.py",
+      "training_approved": false
+    },
+    {
+      "checks": 8,
+      "edits": [
+        {
+          "size1": 2.5
+        },
+        {
+          "size1": 3.0
+        }
+      ],
+      "grade": "A",
+      "max_equal_bound_error_mm": 0.0,
+      "max_equal_relative_difference": 0.0,
+      "nominal_width_mm": 2,
+      "outcome": "rebuilt",
+      "passed": 8,
+      "references": [
+        {
+          "path": "Ex016_Using_Construction_Geometry.brep",
+          "sha256": "8155b00c4caa65168dcda46649fb3ecd557a46e1c99c598da6837819266996d3"
+        },
+        {
+          "path": "Ex016_Using_Construction_Geometry-edit-0.brep",
+          "sha256": "54dfb1f3f69a5adfda907ca8b24d16a58951c02017aa71ce7843a60153365619"
+        },
+        {
+          "path": "Ex016_Using_Construction_Geometry-edit-1.brep",
+          "sha256": "4e855256140db5b3142d23822dcd163298b5c2d8cd3f669956db2e5f92afe708"
+        }
+      ],
+      "sha256": "b336b1ed5036bf0ae9fc3ec79bf3f99b7231b83fea200037f500afd2e84e390d",
+      "source": "Ex016_Using_Construction_Geometry.py",
+      "training_approved": false
+    }
+  ],
+  "scope": "Four selected translatable examples. Hand-authored OCCT references encode the nominal dimensions and two width edits per file. References and reconstruction share the geometry kernel. Source scripts were never executed. For Ex012 and Ex016 size1 replaces a literal. Grades cover only the tested edits against these references. No upstream runtime equivalence or general conversion yield is established.",
+  "source": "https://github.com/CadQuery/cadquery/tree/fb4c6d41863aee270c46ab64397f0d2675e74be0/examples",
+  "total": 4,
+  "training_approved": false
+}

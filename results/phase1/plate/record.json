@@ -1,0 +1,698 @@
+{
+  "baseline": {
+    "bounds_mm": [
+      -30.0,
+      -20.0,
+      -2.5,
+      30.0,
+      20.0,
+      2.5
+    ],
+    "faces": 10,
+    "volume_mm3": 11748.67258771282
+  },
+  "checks": [
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -30.0,
+          -20.0,
+          -2.5,
+          30.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 11748.67258771282
+      },
+      "candidate_cylinders": [
+        [
+          -25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -25.0,
+          15.0,
+          2.0
+        ],
+        [
+          25.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "supplied original",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -30.0,
+          -20.0,
+          -2.5,
+          30.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 11748.67258771282
+      },
+      "reference_cylinders": [
+        [
+          -25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -25.0,
+          15.0,
+          2.0
+        ],
+        [
+          25.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -30.0,
+          -20.0,
+          -2.5,
+          30.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 11748.67258771282
+      },
+      "candidate_cylinders": [
+        [
+          -25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -25.0,
+          15.0,
+          2.0
+        ],
+        [
+          25.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "reopened FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -30.0,
+          -20.0,
+          -2.5,
+          30.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 11748.67258771282
+      },
+      "reference_cylinders": [
+        [
+          -25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -25.0,
+          15.0,
+          2.0
+        ],
+        [
+          25.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 3999.9999999999995,
+      "candidate": {
+        "bounds_mm": [
+          -40.0,
+          -20.0,
+          -2.5,
+          40.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 15748.672587712816
+      },
+      "candidate_cylinders": [
+        [
+          -35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -35.0,
+          15.0,
+          2.0
+        ],
+        [
+          35.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "edit 0 propagation",
+      "error": "absolute bounding box mismatch",
+      "expect_change": true,
+      "max_bound_error_mm": 10.0,
+      "ok": false,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -30.0,
+          -20.0,
+          -2.5,
+          30.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 11748.67258771282
+      },
+      "reference_cylinders": [
+        [
+          -25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -25.0,
+          15.0,
+          2.0
+        ],
+        [
+          25.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.253989660253704,
+      "status": "fail"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -40.0,
+          -20.0,
+          -2.5,
+          40.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 15748.672587712816
+      },
+      "candidate_cylinders": [
+        [
+          -35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -35.0,
+          15.0,
+          2.0
+        ],
+        [
+          35.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "edit 0 FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -40.0,
+          -20.0,
+          -2.5,
+          40.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 15748.672587712816
+      },
+      "reference_cylinders": [
+        [
+          -35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -35.0,
+          15.0,
+          2.0
+        ],
+        [
+          35.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -40.0,
+          -20.0,
+          -2.5,
+          40.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 15748.672587712816
+      },
+      "candidate_cylinders": [
+        [
+          -35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -35.0,
+          15.0,
+          2.0
+        ],
+        [
+          35.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "edit 0 independent",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -40.0,
+          -20.0,
+          -2.5,
+          40.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 15748.672587712805
+      },
+      "reference_cylinders": [
+        [
+          -35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          35.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -35.0,
+          15.0,
+          2.0
+        ],
+        [
+          35.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 6000.0,
+      "candidate": {
+        "bounds_mm": [
+          -45.0,
+          -20.0,
+          -2.5,
+          45.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 17748.67258771282
+      },
+      "candidate_cylinders": [
+        [
+          -40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -40.0,
+          15.0,
+          2.0
+        ],
+        [
+          40.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "edit 1 propagation",
+      "error": "absolute bounding box mismatch",
+      "expect_change": true,
+      "max_bound_error_mm": 15.0,
+      "ok": false,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -30.0,
+          -20.0,
+          -2.5,
+          30.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 11748.67258771282
+      },
+      "reference_cylinders": [
+        [
+          -25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          25.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -25.0,
+          15.0,
+          2.0
+        ],
+        [
+          25.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.33805344993257264,
+      "status": "fail"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -45.0,
+          -20.0,
+          -2.5,
+          45.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 17748.67258771282
+      },
+      "candidate_cylinders": [
+        [
+          -40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -40.0,
+          15.0,
+          2.0
+        ],
+        [
+          40.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "edit 1 FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -45.0,
+          -20.0,
+          -2.5,
+          45.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 17748.67258771282
+      },
+      "reference_cylinders": [
+        [
+          -40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -40.0,
+          15.0,
+          2.0
+        ],
+        [
+          40.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -45.0,
+          -20.0,
+          -2.5,
+          45.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 17748.67258771282
+      },
+      "candidate_cylinders": [
+        [
+          -40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -40.0,
+          15.0,
+          2.0
+        ],
+        [
+          40.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "check": "edit 1 independent",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -45.0,
+          -20.0,
+          -2.5,
+          45.0,
+          20.0,
+          2.5
+        ],
+        "faces": 10,
+        "volume_mm3": 17748.672587712812
+      },
+      "reference_cylinders": [
+        [
+          -40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          40.0,
+          -15.0,
+          2.0
+        ],
+        [
+          -40.0,
+          15.0,
+          2.0
+        ],
+        [
+          40.0,
+          15.0,
+          2.0
+        ]
+      ],
+      "relative_difference": 0.0,
+      "status": "pass"
+    }
+  ],
+  "directory": "00001",
+  "edits_tested": 2,
+  "family": "plate",
+  "format": "cadquery",
+  "grade": "A",
+  "independent_edits": true,
+  "license": "unknown",
+  "operations": {
+    "box": 1,
+    "cut": 4,
+    "cylinder": 4
+  },
+  "outcome": "rebuilt",
+  "references": [
+    {
+      "path": "../../results/cad/artifacts/plate-000000.step",
+      "sha256": "46ae186fc2b3390b773d1f2616791473c554e7b08c09c9f3d0e51bb77dcea9ce"
+    },
+    {
+      "path": "width80.step",
+      "sha256": "4d58f2ec0b148504fe7bb5bc2c16bac5606c5204f5d8fef83f635f2603afab15"
+    },
+    {
+      "path": "width90.step",
+      "sha256": "32123f0fd9e9f20c88b05226f3aa9c2e4dcd8bc337d18e8ee8da5b8a5215b1ab"
+    }
+  ],
+  "revision": null,
+  "seconds": 3.0711,
+  "sha256": "56b8a74b8b1eb6b2812a3cf2de92d5b1d346616192681bd9216255d754fcd4c4",
+  "source": "mounting_plate.py",
+  "source_match": true,
+  "stage": "finished",
+  "tested_patches": [
+    {
+      "w": 80
+    },
+    {
+      "w": 90
+    }
+  ],
+  "training_approved": false
+}

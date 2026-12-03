@@ -1,0 +1,38 @@
+{
+  "analytical_checks": 201,
+  "analytical_passed": 201,
+  "family": {
+    "block": {
+      "A": 20
+    },
+    "plate": {
+      "A": 20
+    },
+    "tray": {
+      "A": 20
+    },
+    "tube": {
+      "A": 20
+    },
+    "washer": {
+      "A": 20
+    }
+  },
+  "format": {
+    "cadquery": {
+      "A": 50
+    },
+    "freecad": {
+      "A": 50
+    }
+  },
+  "grades": {
+    "A": 100
+  },
+  "outcomes": {
+    "rebuilt": 100
+  },
+  "scope": "Seed 17 synthetic fixtures. Width edits only. No external conversion yield or training approval.",
+  "seconds": 82.499,
+  "total": 100
+}

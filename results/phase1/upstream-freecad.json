@@ -1,0 +1,272 @@
+{
+  "baseline": {
+    "bounds_mm": [
+      0.0,
+      0.0,
+      0.0,
+      40.0,
+      25.0,
+      10.0
+    ],
+    "faces": 17,
+    "volume_mm3": 5250.0
+  },
+  "checks": [
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5250.0
+      },
+      "candidate_cylinders": [],
+      "check": "stored terminal",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5250.0
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 16,
+        "volume_mm3": 5250.0
+      },
+      "candidate_cylinders": [],
+      "check": "reopened FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5250.0
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 450.0,
+      "candidate": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          12.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5700.0
+      },
+      "candidate_cylinders": [],
+      "check": "edit 0 propagation",
+      "error": "absolute bounding box mismatch",
+      "expect_change": true,
+      "max_bound_error_mm": 2.0,
+      "ok": false,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5250.0
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.07894736842105263,
+      "status": "fail"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          12.0
+        ],
+        "faces": 16,
+        "volume_mm3": 5700.0
+      },
+      "candidate_cylinders": [],
+      "check": "edit 0 FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          12.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5700.0
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 49.999999999999986,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5199.999999999999
+      },
+      "candidate_cylinders": [],
+      "check": "edit 1 propagation",
+      "error": "symmetric difference exceeds tolerance",
+      "expect_change": true,
+      "max_bound_error_mm": 0.0,
+      "ok": false,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5250.0
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.009523809523809521,
+      "status": "fail"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 16,
+        "volume_mm3": 5200.000000000002
+      },
+      "candidate_cylinders": [],
+      "check": "edit 1 FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 0.0,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          25.0,
+          10.0
+        ],
+        "faces": 17,
+        "volume_mm3": 5199.999999999999
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    }
+  ],
+  "edits_tested": 2,
+  "family": null,
+  "format": "freecad",
+  "grade": "B",
+  "independent_edits": false,
+  "license": "unknown",
+  "operations": {
+    "box": 3,
+    "cut": 1,
+    "union": 1
+  },
+  "outcome": "rebuilt",
+  "revision": null,
+  "seconds": 4.9791,
+  "sha256": "34207b128f433c53b68f09e58a14412eac6eff36bb6f25c7baaff659bf5d7375",
+  "source": "Mod/CAM/CAMTests/test_adaptive.fcstd",
+  "source_match": true,
+  "stage": "finished",
+  "tested_patches": [
+    {
+      "Box_Height": 12
+    },
+    {
+      "Box002_Width": 7
+    }
+  ],
+  "training_approved": false,
+  "scope": "FreeCAD Snap 2904. Stored terminal geometry matched. The two edits agree across rebuilds and lack independent edited references."
+}
