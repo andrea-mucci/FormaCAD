@@ -1,0 +1,27 @@
+#!/bin/sh
+# Install only into the explicitly selected project environment.
+set -eu
+cd "$(dirname "$0")/.."
+mode=${1:-cpu}
+export UV_CACHE_DIR=${UV_CACHE_DIR:-"$PWD/.cache/uv"}
+case "$mode" in
+  cpu) envdir=.venv; index=https://download.pytorch.org/whl/cpu; torch_version=2.15.0+cpu ;;
+  cuda) envdir=.venv-cuda; index=${TORCH_INDEX:?Set TORCH_INDEX to a compatible official PyTorch CUDA wheel index}; torch_version=${TORCH_VERSION:-2.15.0} ;;
+  *) echo 'Usage: scripts/setup [cpu|cuda]' >&2; exit 2 ;;
+esac
+if [ ! -x "$envdir/bin/python" ]; then uv venv --python "${PYTHON:-3.14}" "$envdir"; fi
+py="$envdir/bin/python"
+# Resolve the device wheel only from the selected PyTorch index. Other pinned
+# packages come from PyPI. CUDA transitive packages may differ from CPU.
+if [ "$mode" = cpu ]; then
+  grep -v '^torch==' requirements-cpu.lock | uv pip install --python "$py" -r -
+fi
+uv pip install --python "$py" --index "$index" --index-strategy first-index "torch==$torch_version"
+uv pip check --python "$py"
+if [ "$mode" = cpu ]; then
+  "$py" -c 'import cadquery, torch; print("CadQuery", cadquery.__version__, "PyTorch", torch.__version__, "CUDA", torch.cuda.is_available())'
+fi
+if [ "$mode" = cuda ]; then
+  "$py" -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(), "BF16 CUDA required"'
+  uv pip freeze --python "$py" > "$envdir/resolved.lock"
+fi

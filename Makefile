@@ -1,0 +1,29 @@
+export XDG_CACHE_HOME := $(CURDIR)/.cache
+export OPENBLAS_NUM_THREADS := 1
+export OMP_NUM_THREADS := 1
+PY := .venv/bin/python
+GPU_PY ?= .venv-cuda/bin/python
+ifndef OUT
+OUT := runs/$(shell date -u +%Y%m%dT%H%M%SZ)
+endif
+COUNT ?= 1000
+.PHONY: setup setup-cuda doctor test smoke cad cpu-target gpu-target forecast
+setup:
+	scripts/setup cpu
+setup-cuda:
+	scripts/setup cuda
+doctor:
+	$(PY) -m cadbench.host
+test:
+	$(PY) -m unittest discover -v
+smoke:
+	$(PY) -m cadbench.bench --count 15 --output "$(OUT)/cad"
+	$(PY) -m cadbench.train --preset smoke --tokens 8192 --output "$(OUT)/train"
+cad:
+	$(PY) -m cadbench.bench --count $(COUNT) --output "$(OUT)/cad"
+cpu-target:
+	$(PY) -m cadbench.train --preset target --device cpu --context 2048 --threads 5 --batch-size 1 --accumulation 1 --tokens 8192 --output "$(OUT)/cpu-target"
+gpu-target:
+	$(GPU_PY) -m cadbench.train --preset target --device cuda --context 2048 --batch-size 4 --accumulation 16 --warmup 2 --tokens 10000000 --output "$(OUT)/gpu-target"
+forecast:
+	$(PY) -m cadbench.forecast --cad "$(OUT)/cad/summary.json" $(if $(GPU),--gpu "$(GPU)",)

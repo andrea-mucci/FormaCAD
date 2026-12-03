@@ -1,0 +1,30 @@
+#!/bin/sh
+# Keep FreeCAD's Python, preferences and OCCT libraries out of the project venv.
+set -eu
+profile=$(mktemp -d "${TMPDIR:-/tmp}/cadbench-fc.XXXXXXXX")
+trap 'rm -rf "$profile"' EXIT
+export HOME="$profile" FREECAD_USER_HOME="$profile" XDG_CONFIG_HOME="$profile/config"
+export XDG_DATA_HOME="$profile/data" XDG_CACHE_HOME="$profile/cache"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 QT_QPA_PLATFORM=offscreen
+unset VIRTUAL_ENV PYTHONHOME PYTHONPATH
+if [ -n "${FREECAD_PYTHON:-}" ]; then
+    # Set FREECAD_LIB to the directory containing FreeCAD.so if needed.
+    export PYTHONPATH="${FREECAD_LIB:-}"
+    if [ -n "${FREECAD_LIB:-}" ]; then
+        export LD_LIBRARY_PATH="$FREECAD_LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    fi
+    "$FREECAD_PYTHON" "$@"
+else
+    fc=${FREECAD_SNAP:-/snap/freecad/current}
+    kf=${FREECAD_KF:-/snap/kf6-core24/current}
+    core=${FREECAD_CORE:-/snap/core24/current}
+    arch=$(uname -m)-linux-gnu
+    if [ ! -r "$fc/usr/lib/FreeCAD.so" ] || [ ! -x "$core/usr/bin/python3.12" ] || [ ! -d "$kf/usr/lib/$arch" ]; then
+        echo 'No supported FreeCAD Snap runtime. Configure FREECAD_PYTHON and FREECAD_LIB (see FREECAD.md).' >&2
+        exit 2
+    fi
+    export LD_LIBRARY_PATH="$fc/usr/lib:$fc/usr/lib/$arch:$kf/usr/lib/$arch:$kf/usr/lib:$fc/usr/lib/$arch/blas:$fc/usr/lib/$arch/lapack"
+    export PYTHONHOME="$core/usr"
+    export PYTHONPATH="$fc/usr/lib:$fc/lib/python3.12/site-packages:$fc/usr/lib/python3/dist-packages:$kf/usr/lib/python3/dist-packages:$kf/usr/lib/python3.12/lib-dynload"
+    "$core/usr/bin/python3.12" "$@"
+fi

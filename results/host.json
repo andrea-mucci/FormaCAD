@@ -1,0 +1,17 @@
+{
+  "python": "3.14.4",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+  "logical_cpus": 12,
+  "ram_gib": 30.21,
+  "versions": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "torch": "2.15.0+cpu"
+  },
+  "cuda": false,
+  "devices": [],
+  "free_disk_gib": 131.6,
+  "freecad": "['1', '1', '4'] 7.8.0"
+}

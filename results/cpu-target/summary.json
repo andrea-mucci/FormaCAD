@@ -1,0 +1,45 @@
+{
+  "preset": "target",
+  "shape": {
+    "layers": 12,
+    "width": 768,
+    "heads": 12,
+    "hidden": 2048,
+    "vocab": 16384
+  },
+  "context": 2048,
+  "batch_size": 1,
+  "accumulation": 1,
+  "seed": 17,
+  "threads": 5,
+  "device": "cpu",
+  "device_name": "x86_64",
+  "precision": "fp32",
+  "parameters": 97536768,
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "python": "3.14.4",
+    "cuda_build": null
+  },
+  "corpus": "cyclic 65536-byte procedural CAD timing stream; byte IDs",
+  "tokens": 8192,
+  "tokens_per_second": 251.17809028382274,
+  "elapsed_seconds": 32.61430959501013,
+  "steps": 4,
+  "warmup_steps": 1,
+  "excluded_warmup_tokens": 2048,
+  "optimizer": "AdamW",
+  "first_loss": 8.498344421386719,
+  "last_loss": 6.577744960784912,
+  "peak_rss_bytes": 4203974656,
+  "peak_gpu_allocated_bytes": null,
+  "peak_gpu_reserved_bytes": null,
+  "checkpoint_verified": true,
+  "checkpoint": {
+    "verified": true,
+    "bytes": 1170534266,
+    "probe_loss": 6.5930657386779785,
+    "max_logit_difference": 0.0,
+    "retained": false
+  }
+}

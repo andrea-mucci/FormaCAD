@@ -1,0 +1,275 @@
+{
+  "acceptance": 1.0,
+  "accepted": 1000,
+  "artifact_bytes": {
+    "mean": 14698.942,
+    "median": 9772.0,
+    "p95": 26649
+  },
+  "attempted": 1000,
+  "by_backend": {
+    "cadquery": {
+      "accepted": 1000,
+      "seconds": {
+        "mean": 0.011484112953156,
+        "median": 0.007525557499320712,
+        "p95": 0.02483954500348773
+      }
+    },
+    "freecad": {
+      "accepted": 1000,
+      "seconds": {
+        "mean": 0.10757956824274152,
+        "median": 0.047460291993047576,
+        "p95": 0.3779103369888617
+      }
+    },
+    "occt": {
+      "accepted": 1000,
+      "seconds": {
+        "mean": 0.009791887796134689,
+        "median": 0.006511154497275129,
+        "p95": 0.0275160879973555
+      }
+    }
+  },
+  "by_kind": {
+    "block": {
+      "acceptance": 1.0,
+      "accepted": 200,
+      "artifact_bytes": {
+        "mean": 9773.045,
+        "median": 9772.0,
+        "p95": 9823
+      },
+      "attempted": 200,
+      "by_backend": {
+        "cadquery": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.004658983781046118,
+            "median": 0.004286075498384889,
+            "p95": 0.005563985992921516
+          }
+        },
+        "freecad": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.020462447060781416,
+            "median": 0.01971034100279212,
+            "p95": 0.02620268399186898
+          }
+        },
+        "occt": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.00211268598526658,
+            "median": 0.002055649005342275,
+            "p95": 0.002698568001505919
+          }
+        }
+      },
+      "wall_seconds": {
+        "mean": 0.04800449546535674,
+        "median": 0.04674336501193466,
+        "p95": 0.057876708000549115
+      }
+    },
+    "plate": {
+      "acceptance": 1.0,
+      "accepted": 200,
+      "artifact_bytes": {
+        "mean": 26594.585,
+        "median": 26596.5,
+        "p95": 26707
+      },
+      "attempted": 200,
+      "by_backend": {
+        "cadquery": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.023266201119622566,
+            "median": 0.02287838100164663,
+            "p95": 0.029389488001470454
+          }
+        },
+        "freecad": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.3537802708851814,
+            "median": 0.3432338200000231,
+            "p95": 0.4853193809976801
+          }
+        },
+        "occt": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.02530309263478557,
+            "median": 0.024818638994474895,
+            "p95": 0.032362685989937745
+          }
+        }
+      },
+      "wall_seconds": {
+        "mean": 0.47660832449990265,
+        "median": 0.4647882769932039,
+        "p95": 0.6058145770221017
+      }
+    },
+    "tray": {
+      "acceptance": 1.0,
+      "accepted": 200,
+      "artifact_bytes": {
+        "mean": 18273.905,
+        "median": 18275.0,
+        "p95": 18375
+      },
+      "attempted": 200,
+      "by_backend": {
+        "cadquery": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.015446566824539331,
+            "median": 0.014981407497543842,
+            "p95": 0.019811584003036842
+          }
+        },
+        "freecad": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.0735215459138999,
+            "median": 0.07089171649568016,
+            "p95": 0.09883343700494152
+          }
+        },
+        "occt": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.009340450370000326,
+            "median": 0.0092296674993122,
+            "p95": 0.011839627986773849
+          }
+        }
+      },
+      "wall_seconds": {
+        "mean": 0.1333331835953868,
+        "median": 0.13091197250469122,
+        "p95": 0.15733620499668177
+      }
+    },
+    "tube": {
+      "acceptance": 1.0,
+      "accepted": 200,
+      "artifact_bytes": {
+        "mean": 9393.595,
+        "median": 9394.0,
+        "p95": 9424
+      },
+      "attempted": 200,
+      "by_backend": {
+        "cadquery": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.006947173330263468,
+            "median": 0.006813738007622305,
+            "p95": 0.008826349003356881
+          }
+        },
+        "freecad": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.04506906328926561,
+            "median": 0.04267590601375559,
+            "p95": 0.06605295299959835
+          }
+        },
+        "occt": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.006091068159512361,
+            "median": 0.006020917004207149,
+            "p95": 0.007774057987262495
+          }
+        }
+      },
+      "wall_seconds": {
+        "mean": 0.0881122419845633,
+        "median": 0.08629731300607091,
+        "p95": 0.10763920500176027
+      }
+    },
+    "washer": {
+      "acceptance": 1.0,
+      "accepted": 200,
+      "artifact_bytes": {
+        "mean": 9459.58,
+        "median": 9461.0,
+        "p95": 9496
+      },
+      "attempted": 200,
+      "by_backend": {
+        "cadquery": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.0071016397103085185,
+            "median": 0.006861730995296966,
+            "p95": 0.00915710699337069
+          }
+        },
+        "freecad": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.04506451406457927,
+            "median": 0.04252390750480117,
+            "p95": 0.06165789799706545
+          }
+        },
+        "occt": {
+          "accepted": 200,
+          "seconds": {
+            "mean": 0.006112141831108602,
+            "median": 0.00592561750090681,
+            "p95": 0.008056052000029013
+          }
+        }
+      },
+      "wall_seconds": {
+        "mean": 0.0886942847150931,
+        "median": 0.08644091249880148,
+        "p95": 0.10774257199955173
+      }
+    }
+  },
+  "cpu_seconds": 194.82960300000002,
+  "cpu_seconds_per_accepted": 0.19482960300000002,
+  "elapsed_seconds": 169.39733055500255,
+  "freecad_exit": 0,
+  "host": {
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "logical_cpus": 12,
+    "machine": "x86_64",
+    "python": "3.14.4",
+    "ram_gib": 30.21,
+    "system": "Linux",
+    "versions": {
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "torch": "2.15.0+cpu"
+    }
+  },
+  "input_sha256": "45831e0f9b6b464059d619f6f61b7c1f7f3de3295a155b68b5070de13bdc3f60",
+  "native_versions": [
+    "('1.1.4', '7.8.0')"
+  ],
+  "peak_child_mib": 162.7734375,
+  "peak_main_mib": 540.0703125,
+  "seed": 17,
+  "source": "procedural dimensional fixtures only",
+  "started_utc": "2026-12-03T17:18:24.439449+00:00",
+  "total_artifact_bytes": 14698942,
+  "wall_seconds": {
+    "mean": 0.16695050605206052,
+    "median": 0.09366399599821307,
+    "p95": 0.5084703829925274
+  }
+}

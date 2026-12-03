@@ -1,0 +1,15 @@
+{
+  "cadquery": {
+    "cadquery_import": 28,
+    "files": 28,
+    "parsed": 28,
+    "seconds": 0.008460347962682135
+  },
+  "freecad": {
+    "files": 45,
+    "has_single_solid": 39,
+    "parsed": 45,
+    "seconds": 14.472223114949884
+  },
+  "peak_mib": 656.61328125
+}

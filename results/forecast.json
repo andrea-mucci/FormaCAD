@@ -1,0 +1,11 @@
+{
+  "scope": "Simple fixture scenario only. Excludes broader imports, slicing, storage, engineering and retries outside the observed run.",
+  "parts": 1000000,
+  "workers": 16,
+  "utilization": 0.8,
+  "server_hours": 4.2280729817708345,
+  "server_usd": 3.171054736328126,
+  "estimated_native_and_step_gb": 14.698942,
+  "gpu": null,
+  "gpu_status": "Pending target CUDA timing. CPU speed is not a GPU estimate."
+}
