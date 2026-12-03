@@ -27,3 +27,9 @@ gpu-target:
 	$(GPU_PY) -m cadbench.train --preset target --device cuda --context 2048 --batch-size 4 --accumulation 16 --warmup 2 --tokens 10000000 --output "$(OUT)/gpu-target"
 forecast:
 	$(PY) -m cadbench.forecast --cad "$(OUT)/cad/summary.json" $(if $(GPU),--gpu "$(GPU)",)
+
+.PHONY: runpod-package runpod-rehearsal
+runpod-package:
+	$(PY) scripts/build-runpod.py ../cad4090.zip
+runpod-rehearsal:
+	$(PY) -m cadbench.runpod --cpu-rehearsal --output "$(OUT)/rehearsal"

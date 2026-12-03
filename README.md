@@ -40,7 +40,11 @@ Either source directory can be omitted. The survey reads FCStd metadata and embe
 
 To reproduce the included survey, use the usr directory in FreeCAD Snap revision 2904 and the examples directory from [CadQuery v2.8.0](https://github.com/CadQuery/cadquery/tree/fb4c6d41863aee270c46ab64397f0d2675e74be0/examples). Relative paths and file hashes are in results/sources/inventory.jsonl. The external files are not bundled.
 
-## Run the pending GPU measurement
+## Run the complete RTX 4090 suite
+
+Follow the [Runpod setup guide](RUNPOD.md). Upload the small cad4090.zip built by `make runpod-package`. It uses the Pod's existing CUDA PyTorch environment and runs a batch sweep, three independent timings and checkpoint replay. Use `make runpod-rehearsal` locally to test orchestration with a tiny CPU model. The original single-run target remains available below.
+
+## Run one GPU measurement manually
 
 Use an NVIDIA host with BF16 support. Select a PyTorch wheel index compatible with its driver from the [official installation guide](https://pytorch.org/get-started/locally/). For example, on a host supporting the CUDA 13.2 build, run the following. The training target alone requires PyTorch and Python, so a preconfigured GPU host can skip setup-cuda and pass GPU_PY=/path/to/python to make gpu-target.
 
