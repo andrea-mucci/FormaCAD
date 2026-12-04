@@ -225,6 +225,10 @@ def run(job, out):
     finally:
         App.closeDocument(doc.Name)
 
+    # Preserve the trimming curves on swept helical faces. Reprojecting them
+    # from 3D edges during STEP import can move the enclosed volume.
+    if any(n["op"] == "helix" for n in job["nodes"]):
+        Part.setStaticValue("write.surfacecurve.mode", 1)
     probes = []
     for step, patch in zip(steps, [{}, *edits]):
         # Reopen the untouched baseline for every edit, including multi-parameter edits.
@@ -241,6 +245,10 @@ def run(job, out):
             if not step.stat().st_size:
                 raise ValueError("empty STEP export")
             probe = dict(step=step.name, edit=patch, volume_mm3=shape.Volume)
+            if job["nodes"][0].get("live") and job["nodes"][0]["op"] == "fc_planes":
+                from cadbench.live_fc import probe as live_probe
+
+                probe.update(live_probe(doc))
             if "solver" in job["nodes"][0]:
                 sk = doc.Profile
                 probe.update(

@@ -30,6 +30,10 @@ def curves(raw):
 
 
 def create(doc, node, params, scalar):
+    if node.get("live"):
+        from .live_fc import create as live_create
+
+        return live_create(doc, node, params)
     numeric = resolve(node, params)
 
     def expr(v):

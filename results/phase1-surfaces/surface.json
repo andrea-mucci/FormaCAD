@@ -1,0 +1,57 @@
+{
+  "records": [
+    {
+      "area_mm2": 141.19413756992833,
+      "edit": {},
+      "max_guide_residual_mm": 0.0007112659736696614,
+      "max_pole_error_mm": 7.757919228897728e-18,
+      "poles": 529,
+      "step": {
+        "area_mm2": 141.1941370829789,
+        "max_guide_residual_mm": 0.000711265973652786,
+        "max_pole_error_mm": 8.215708022899887e-13,
+        "poles": 529
+      }
+    },
+    {
+      "area_mm2": 128.09812644185737,
+      "edit": {
+        "Guide0_X": 4
+      },
+      "max_guide_residual_mm": 0.0005690127789370614,
+      "max_pole_error_mm": 0.0,
+      "poles": 529,
+      "step": {
+        "area_mm2": 128.09812587487983,
+        "max_guide_residual_mm": 0.0005690127789024224,
+        "max_pole_error_mm": 7.796279518843022e-13,
+        "poles": 529
+      }
+    },
+    {
+      "area_mm2": 146.72285796945988,
+      "edit": {
+        "Rim1_Y": 11
+      },
+      "max_guide_residual_mm": 0.0006257948474049053,
+      "max_pole_error_mm": 0.0,
+      "poles": 529,
+      "step": {
+        "area_mm2": 146.72285791483807,
+        "max_guide_residual_mm": 0.0006257948474296447,
+        "max_pole_error_mm": 8.16150733401744e-13,
+        "poles": 529
+      }
+    }
+  ],
+  "scope": "First displayed open face only",
+  "sha256": "ea67372c4b3b80e84d330d927f005f3835454f17b054d6b8a76c3ca70f09a466",
+  "shift_mm": [
+    0.0,
+    72.0,
+    0.0
+  ],
+  "solid_grade": null,
+  "source": "Ex101_InterpPlate.py",
+  "training_approved": false
+}

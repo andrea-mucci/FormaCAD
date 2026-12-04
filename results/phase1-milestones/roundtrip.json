@@ -1,0 +1,749 @@
+{
+  "comparisons_passed": 468,
+  "files": 106,
+  "files_passed": 106,
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4feaaa38f1f7aa6a60516e21a6cf86f9fb35b74214f9145f752a01545989d74e",
+      "source": "OpHelix_v0-21.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3410aea0acc76238d6680eec72d3eec0dbe737d812418c503be65fddcda518ea",
+      "source": "OpHelix_v0-21.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "85b04fd148cf608e04cfd5f74e653e13d8b83ff7f4c6d723859607ef9990aecd",
+      "source": "test-path-tool-bit-shape-00.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "bfa931a98d9c28af8008e74525d9fa8827711ec160ca28f4fec560cdf2c14c4b",
+      "source": "test-path-tool-bit-shape-00.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c8f6815b7e451f51faa73828ea05c2cdca8799c3d851958314abd3d27e3fd23e",
+      "source": "boxtest.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c44a9acc0c42e5dc4734f1a35bf70b3700783cc161748dc4387d3fafb6513166",
+      "source": "boxtest.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ba00fe8eba62a62b985b67ca69e7e6eb2833da991892fed2a5ad237754b91584",
+      "source": "boxtest1.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2e5a216a56ed39e7469da740413f003b7e3f142f8a65f146325912b209a16db4",
+      "source": "boxtest1.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c8f6815b7e451f51faa73828ea05c2cdca8799c3d851958314abd3d27e3fd23e",
+      "source": "dressuptest.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e9363022fb21a72a688e57d0ac513b110068923a09d831b5cc4b041a8e470448",
+      "source": "dressuptest.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cd9e877a3ad1194523ba3ee133598627143240ff1e712b2a5b6e128f8c736e45",
+      "source": "drill_test1.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "b59a96410a3ffb1c5ea4ce59566bb62d588321ba0fac098ec4b74cebac8d3c1f",
+      "source": "drill_test1.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "12c4d420e7a78cfc322bcefe78bee7b008f68941e73252b55f9ff11f6acb0095",
+      "source": "test-path-tool-bit-shape-00.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "434689f8a941a28dd3be23f84018eca1ebea4fa84a744de30dfc7e135550db50",
+      "source": "test-path-tool-bit-shape-00.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ac694b3dbcff8819486c7e83330b5e60a612c811c63b8c30c044ca5fa1e0d950",
+      "source": "test_adaptive.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0a072d98cad8109ee5fadcd352c22a7703c14b850fce70bedd2a0b629906f8c7",
+      "source": "test_adaptive.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0bf40c904370d8fa6354a22972122c67e867b5a4d0088c63c379cf3218846d13",
+      "source": "test_filenaming.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "63c83dbce350eb572764401fd512adf4f2b64776ac2460428bb84c05f43c33d0",
+      "source": "test_filenaming.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "fb904748e47fc5d6c308aed932f0fc85341b17b29bd351c6d951b174ba13f9b5",
+      "source": "test_holes00.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "fa182b7ef9a493b6bd7bebfad37987c96c782389d1bf57a54aab526148d05998",
+      "source": "test_holes00.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "2c69f1c726d8795af437889f654524c150414f9361577f0515795047b2f0ac7c",
+      "source": "test_profile.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "2747b818f4e81467e30a27569964fbe72c57277205bc83bf768692941b272eac",
+      "source": "test_profile.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "2b747b1ba2b42a13ec703ae26a3ab29e23395b422eb821a92a50f3cb56500b1c",
+      "source": "ballend.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "1e6b2fa17283ba72ae60b7d503260285a3b86de5a36a80759c49790fdb3248f3",
+      "source": "ballend.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 7,
+      "sha256": "38f124280192f17bcd073e15d0dcb485ed8a33d82799b9afb6a3ed75d15b2376",
+      "source": "bullnose.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 7,
+      "sha256": "7951cad9e863dacf4e525871c387bc9d85935fe0c2e7e9711eaba200f0389447",
+      "source": "bullnose.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 7,
+      "sha256": "8a164f1ce13056e9efae92a0d185a7ebc43304750dc0201e953e4c4606c4b626",
+      "source": "chamfer.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 7,
+      "sha256": "98f76106eb36d399c2a373350670023f1fcfe13698449267593f967c2f9b2281",
+      "source": "chamfer.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8d3b20add758b24afb826917b9817d9bda0b81905d3da8ebfc47eb66ebf2757c",
+      "source": "dovetail.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e3cdb45cee6ecc09677bdf1b0be0873095d79aa9947b80fa0c22c2e166fa7e54",
+      "source": "dovetail.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "fcfa77252683fb3fea8463c69586f6592bcc7457c91d94c7fd4986d8fde02b4e",
+      "source": "drill.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "22fab05df26de9a5e8c87b150ecdb168d9137e7508326a8fb5696f7e2c765d54",
+      "source": "drill.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "526a35d9d48bfc3d7b98e0b0aafa6bd21388759922ff1a86727d4338f11006cd",
+      "source": "endmill.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "42ac2f3381fb97ca0fcadd797eaaf9821a64104274d80cb0cd19f4481dc65de2",
+      "source": "endmill.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "662a8c6a4d6b3d4fb6afdb079b23a505651dd47149a8387d42e00400e6e7ba78",
+      "source": "probe.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "36556e6388adf1aecbf565d6cd55e688bc0b00c2fc1a29ad94040c21223970d2",
+      "source": "probe.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 8,
+      "sha256": "130f3c722481f4c7cae81ce10ff1af788acfc8dee2d8e9d13f00066455b1d761",
+      "source": "radius.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 8,
+      "sha256": "e28a8044dd826b32d367355926635161d45ff455a113cda9b7bc6449e1a33a05",
+      "source": "radius.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "398f1ebd732c6b60e22fd8f37beed4a4f642ea7c60421c3b7e25ac38b5df6e83",
+      "source": "reamer.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "578a2a84ebcb6f92e4b2121c987a335b9f12d90b372db12a03c169d6af3fdce7",
+      "source": "reamer.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 7,
+      "sha256": "0188b9529ee99872f037e2ceeaa69a9d8d9cab481aa9166132e1ad40e2013ca7",
+      "source": "slittingsaw.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 7,
+      "sha256": "05fc3dfba676642cd5cf9f1161c8b413c1bfe689662b7fdc7ea238587de2fc4a",
+      "source": "slittingsaw.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "b434c1019989c0d5df7126a99e573b974c8027f2f367cf157eb0fb4cf53b33d5",
+      "source": "tap.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "2b7a646c97229d9ddde24c33304304b83234d0e45eff68af6d435e4284d6f569",
+      "source": "tap.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 10,
+      "sha256": "d7ce6c2f3fac64a5831745054e727e40b185aefcb2936492837c69e99a782725",
+      "source": "taperedballnose.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 10,
+      "sha256": "6eb7c0f25bb5bc63580ac2f2a5df35a10071564813dac1be876e1147719d759b",
+      "source": "taperedballnose.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 9,
+      "sha256": "6d0a72ec5795a9dd7b3d5c2fe5f1eab8b72d06a9869aa75aaea3d355e2b0ba84",
+      "source": "thread-mill.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 9,
+      "sha256": "dabce6b84b780c48f14d40a2eeb6aa6e6a26b39329f527a4de53161bae8bd7ec",
+      "source": "thread-mill.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 8,
+      "sha256": "1ae6cdc3d3fca6ae264b657b4d5a9ddacc9e653272abc4e1e3ae434360c9b245",
+      "source": "v-bit.fcstd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 8,
+      "sha256": "8332ebba39e5918070b33483812ab0f746f9c4671d7317495bed673199ed5edf",
+      "source": "v-bit.fcstd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c8f6815b7e451f51faa73828ea05c2cdca8799c3d851958314abd3d27e3fd23e",
+      "source": "box.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "b68c5db9ee08b7820bd977c0b82e45edf57d3ab8b7f0773a4441b0372875f716",
+      "source": "box.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c8f6815b7e451f51faa73828ea05c2cdca8799c3d851958314abd3d27e3fd23e",
+      "source": "box_frequency.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6f556188512b1913616dcd8f0bdf4d6f466292768d3751dcc457044cbc9f5c96",
+      "source": "box_frequency.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c8f6815b7e451f51faa73828ea05c2cdca8799c3d851958314abd3d27e3fd23e",
+      "source": "box_static.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8e84d224ee997ae2c245e2a7b72d9434580f5f482fe262d4c838ed553591e741",
+      "source": "box_static.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bd4e53340f6f6c6c3dc59c12d7eb84f65ce2de35c0009545ae2892401d162b8a",
+      "source": "TestTangentMode3-0.21.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1820569050f287102bed2e781052833b5ccfc57c590775683f7503e90ca0ecee",
+      "source": "TestTangentMode3-0.21.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 15,
+      "sha256": "6a61b8552e10dad5180496d95fbc26dea44cd1281e5b3865d45cb12ebed75f82",
+      "source": "PartDesignExample.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 15,
+      "sha256": "798cbe4a306fe3f366f7b21f134c347a56f0db2463a96f55deaada0f8938f5f4",
+      "source": "PartDesignExample.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0a72362c4173e106530c3b02bb722a25adb1f02b90d2f22387ffbe896fb40ea2",
+      "source": "Ex001_Simple_Block.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bd5fa09ce020a466506b021f55a1dbabe913ef7fe1e211646c4181babb3fa23a",
+      "source": "Ex001_Simple_Block.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ad7bdaa6af309dd772d8b9a87eec575c98dba63dabe0c87b5b28adfdc5395b8d",
+      "source": "Ex002_Block_With_Bored_Center_Hole.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "11238b8bb44fb1deed53a7784d341354d6f02652366d799566567d01da9689e4",
+      "source": "Ex002_Block_With_Bored_Center_Hole.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "847ee7bb9ccf43d85a1ca43e8c156b687b002682830812ae098951940966dc97",
+      "source": "Ex003_Pillow_Block_With_Counterbored_Holes.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "20393ae2d4043da9a22fd0b61d7da4b8ce074a167775a567eb25080d013f51b0",
+      "source": "Ex003_Pillow_Block_With_Counterbored_Holes.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "76df3f6d323d088a16dd25e5544be088e488fefd5de68dadfa6525930e5a39f7",
+      "source": "Ex004_Extruded_Cylindrical_Plate.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1675d8ebb630208af040578fb7fe40e83060f838869ec8e8ee96d15909003fcb",
+      "source": "Ex004_Extruded_Cylindrical_Plate.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "532b84fb762eb552695a78f609f74b6b44853f49d176737ba7d65efb83254927",
+      "source": "Ex005_Extruded_Lines_and_Arcs.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1ae0f404d6d2162cced57541c326b7105c225221411756410522aea1a7ce5601",
+      "source": "Ex005_Extruded_Lines_and_Arcs.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4a7be829d6d86b2ae44bb4add22df80fbd1b81937fc6d4dffcf7d77fcb19a8e1",
+      "source": "Ex006_Moving_the_Current_Working_Point.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "dadc13ff916fd43429e1136d8f78df9b6aed6bcaecb9c2e3c864ff06eacf0c5c",
+      "source": "Ex006_Moving_the_Current_Working_Point.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c1084e1049c931564ae31fd5060e27819672e99407da3e02cc9d1e08fcf202c1",
+      "source": "Ex007_Using_Point_Lists.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "b8cae5ac88d36214778c0b098162ba6ea9f35f93969500c5682250c19e88ae8c",
+      "source": "Ex007_Using_Point_Lists.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2cf8c6128711e6af8af3a2d97c63ac4e5713959b79bdf146039541180b58124f",
+      "source": "Ex008_Polygon_Creation.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "79254f287d50251c159009cec1e7140cb0058174e6439b1e5f22086b6a20babe",
+      "source": "Ex008_Polygon_Creation.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "86281bd8097997d201646c563fc24fc8fbff04bdb84bda8f5fb1fc91daba0bf6",
+      "source": "Ex009_Polylines.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cdd3b126eada10aaf25831926f8fc666baa51b4a63e42dccbcbe5d3e5915ec4a",
+      "source": "Ex009_Polylines.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "a6b3125ffea0b36ab71508422d4ee19daf7e089ef6bc86826090d01c7e7e4d81",
+      "source": "Ex010_Defining_an_Edge_with_a_Spline.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "321a666ba526198f003def0d514c3ca90700d8154da12cbf17cc0f91bfadb038",
+      "source": "Ex010_Defining_an_Edge_with_a_Spline.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c8d4069969363a19ca80a4706be6f0b7461f4afb20842428319b9fd83032746f",
+      "source": "Ex011_Mirroring_Symmetric_Geometry.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3ad3d74d027c0deb76f990e338b294f647f36e25ed8783e80758e52357678e56",
+      "source": "Ex011_Mirroring_Symmetric_Geometry.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5602ce14ef75c4e327c98eb33203e1b531df7eb7c0b48558fa00d2e3dfac263b",
+      "source": "Ex012_Creating_Workplanes_on_Faces.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "815e6f6d29519ccb1a7c48c1ce04d521f4b61ce7189433b734d3700981b79322",
+      "source": "Ex012_Creating_Workplanes_on_Faces.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "757a6f8fe78db4896b616b692a0b1071e6b9770ab67733c4d630b6de9bb85a0f",
+      "source": "Ex013_Locating_a_Workplane_on_a_Vertex.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e56ca0bc33c7542feba97cb7bfc57cd36c51b346eb0d1a55459844ad2ac10280",
+      "source": "Ex013_Locating_a_Workplane_on_a_Vertex.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "6efcf7ed19c9e8556d75a91563cca6d52bcd17410c0d7d140f95944178e01ef0",
+      "source": "Ex015_Rotated_Workplanes.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "e276c5017efb0b0a638f38e2baf6b33613e5e2d3d53fcc63e99b37dbadfada88",
+      "source": "Ex015_Rotated_Workplanes.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ad5e0b49cba3f855485b258af9b626a29f5d7bf1ed016c45be70860f6e0d0129",
+      "source": "Ex016_Using_Construction_Geometry.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "080e9d14a8f5787b70f2626b4e3d267ef5448e19326ca145bc8a72c4cb235d80",
+      "source": "Ex016_Using_Construction_Geometry.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3113b896fb2cb67a09b3918233db3220a546cecd8ffcf70ada4cecc88519fdb5",
+      "source": "Ex017_Shelling_to_Create_Thin_Features.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "14f88887ced8ec09b06c44b73dd30313dd0acde011767ec447c8899681fd7e34",
+      "source": "Ex017_Shelling_to_Create_Thin_Features.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "826da1914d0f316f87ec11830c1c252596c68cc82bf8db9890e2dc55d5f66c84",
+      "source": "Ex018_Making_Lofts.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "0ed17ddca55466325a95f1e9c8a77bbae4a4142cf8a02ae0e1095585ff0f427b",
+      "source": "Ex018_Making_Lofts.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bef521d2ab60f6a567d6a0008e9a768e1d395ce3f458d560c1f7a025e0ea81ab",
+      "source": "Ex019_Counter_Sunk_Holes.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "191db390edefa0852b886e920fe35f9ee5946339b222a34e21d8a3e338b206d5",
+      "source": "Ex019_Counter_Sunk_Holes.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "60adde53ce0100f35fe7867e35457c25db2feaae31136513bf09af9dd2d14081",
+      "source": "Ex020_Rounding_Corners_with_Fillets.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "22f33acf575359df7dee315e201a5a5c59a070b77fa47d3f3fc243d83eb44091",
+      "source": "Ex020_Rounding_Corners_with_Fillets.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "24ea15cf537e2852c01fd53687bf9a0e1e713e1aa5a258d3b20a31207e57d436",
+      "source": "Ex021_Splitting_an_Object.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d95a1a688d9c04ed909844ee6ec455446e91541fd8f764b638dc8ed7e3f59fa5",
+      "source": "Ex021_Splitting_an_Object.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "48b850ed4be09a755e7769b0608e29985c7145365743571dde476aa60e95fa72",
+      "source": "Ex022_Revolution.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8eb25935bfecea88941c9a2ce3b8776836c33eb8d10dfd6b80d2a73755ff9760",
+      "source": "Ex022_Revolution.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "c9db0b6a40084634400272125e5dcd1663f6cdfe9c6b56e7bb3d89382b72a068",
+      "source": "Ex025_Swept_Helix.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "cc7864b7fd44abe443a09aaabd0800757204304596cd411eb5e3588d8c56dce0",
+      "source": "Ex025_Swept_Helix.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "2d86188042719f2555b06b026357122a98eb7476a75791e9d89bb5d1b4cfe88b",
+      "source": "Ex100_Lego_Brick.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "72b63f892aad72ebcd006bf714cce3297c80c6a3d527662c47f9d1cf7f26df6d",
+      "source": "Ex100_Lego_Brick.py"
+    }
+  ]
+}

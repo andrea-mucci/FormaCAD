@@ -105,7 +105,7 @@ def benchmark(roots, root, jobs):
     )
 
     root.mkdir(parents=True, exist_ok=False)
-    previous = ROOT / "results/phase1-constraints"
+    previous = ROOT / "results/phase1-spatial"
     baseline = json.loads((previous / "coverage.json").read_text())
     old_grades = {
         (r["source"], r["path"]): r["grade"]
@@ -154,7 +154,7 @@ def benchmark(roots, root, jobs):
                 spec.update(reference=cases[0]["reference"], solver_evidence=proof.name)
         specs.append(spec)
     write_rows(root / "manifest.jsonl", specs)
-    run(specs, root, root / "converted", jobs, timeout=900)
+    run(specs, root, root / "converted", jobs, timeout=1500)
     return summarize(root, translated, groups, current, old_grades)
 
 
@@ -198,6 +198,7 @@ def summarize(root, translated, groups, current, old_grades):
                 sha256=r["sha256"],
                 **info,
                 bounds_only_change_checks=sum(c["status"] == "different_bounds" for c in checks),
+                volume_only_change_checks=sum(c["status"] == "different_volumes" for c in checks),
                 checks=len(checks),
                 passed=sum(c["passed"] for c in checks),
                 max_equal_relative_difference=max(
@@ -238,7 +239,7 @@ def summarize(root, translated, groups, current, old_grades):
             r.get("history_scope") == "profile_snapshot" and r["grade"] == "B" for r in rows
         )
     report = dict(
-        baseline_commit="70cd3e1",
+        baseline_commit="dca9684",
         inventory_sha256=current["inventory_sha256"],
         groups=groups,
         matching_nominal_geometry=geometry_groups(root, evidence),

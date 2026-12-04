@@ -39,7 +39,7 @@ def extract(tree):
     require(calls.count("sweep") == 1, "multiple sweep outputs require separate parts")
     require(
         "makeHelix" not in calls,
-        "helical spine cannot yet be reconstructed with verified native phase and tolerance",
+        "use the dedicated helical sweep importer",
     )
     body = list(tree.body)
     first = body.pop(0)

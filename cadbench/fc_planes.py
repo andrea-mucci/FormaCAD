@@ -1,7 +1,7 @@
 """Recover a whole single-Body history in its saved sketch frames.
 
-Profile curves and frames are snapshots. Feature depths and normal offsets
-remain editable. Original attachments are recorded, never evaluated as code.
+Supported principal-plane sketches with external links use the native solver.
+Other profiles keep editable depths and normal offsets on their saved frames.
 """
 
 import math
@@ -23,6 +23,9 @@ def needs_frames(root, types):
     for obj in root.findall("ObjectData/Object"):
         if obj.get("name") not in sketches:
             continue
+        links = obj.findall("Properties/Property[@name='ExternalGeometry']//Link")
+        if any(link.get("obj") in sketches for link in links):
+            return True
         p = obj.find("Properties/Property[@name='Placement']/PropertyPlacement")
         if p is not None and any(abs(x) > 1e-12 for x in coords(p, "Q0 Q1 Q2")):
             return True
@@ -120,7 +123,7 @@ def pattern(ps, kind, previous, seed):
     return result
 
 
-def translate(root):
+def translate(root, *, snapshot=False):
     types = {k: v.get("type") for k, v in _indexed(root.findall("Objects/Object")).items()}
     data = _indexed(root.findall("ObjectData/Object"))
     require(
@@ -201,7 +204,8 @@ def translate(root):
                 "unsupported or unresolved attachment",
             )
             origin, q = pose(sp)
-            if pose(p) != (origin, q):
+            feature_origin, feature_q = pose(p)
+            if math.dist(feature_origin, origin) > 1e-10 or math.dist(feature_q, q) > 1e-12:
                 check_pose(p)
             frames[sk] = dict(
                 origin=origin,
@@ -281,12 +285,21 @@ def translate(root):
         },
         scope="Saved sketch boundaries and attachment frames. Original sketch constraints, face tracking, pattern layout and expressions are frozen. Lengths and new normal shifts are editable.",
     )
-    return dict(
+    graph = dict(
         parameters=params,
         nodes=[dict(id="body", op="fc_planes", steps=steps)],
         final="body",
         metadata=info,
     )
+
+    if not snapshot and len(steps) > 1 and any(f["external"] for f in frames.values()):
+        from .live import recover
+
+        try:
+            return recover(graph, ps)
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as exc:
+            info["solver_fallback"] = str(exc)
+    return graph
 
 
 def extent(steps):
@@ -307,6 +320,12 @@ def extent(steps):
 
 def resolve(node, params):
     from .design import expression, number
+
+    if node.get("live"):
+        from .live import validate
+
+        validate(node, params)
+        return dict(live=True, node=node, params=params)
 
     def scalar(x):
         return expression(x, params)[0]
@@ -365,6 +384,10 @@ def build(n):
     from cadquery.occ_impl.shapes import sortWiresByBuildOrder
     from OCP.gp import gp_Trsf, gp_Quaternion, gp_Vec
 
+    if n.get("live"):
+        from .live import solved
+
+        n = solved(n["node"], n["params"])
     bound = extent(n["steps"])
     result = None
     for s in n["steps"]:

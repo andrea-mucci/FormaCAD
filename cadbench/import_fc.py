@@ -313,7 +313,7 @@ def extract(path: Path, reference: Path, *, snapshot=False) -> dict:
                 if "PartDesign::Pad" in types and needs_frames(root, types):
                     from .fc_planes import translate
 
-                    graph = translate(root)
+                    graph = translate(root, snapshot=snapshot)
                 elif "PartDesign::Revolution" in types or (
                     "PartDesign::Pad" in types and root.find(".//Geometry/ArcOfCircle") is not None
                 ):

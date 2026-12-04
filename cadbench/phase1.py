@@ -39,6 +39,44 @@ def fingerprint(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def volume_change(a, b, ma, mb):
+    """Prove only a large change. Close or uncertain volumes still need a Boolean."""
+    import math
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+
+    va, vb = ma["volume_mm3"], mb["volume_mm3"]
+    if abs(va - vb) <= 0.01 * max(va, vb):
+        return None
+    adaptive = []
+    errors = []
+    for shape, ordinary in ((a, va), (b, vb)):
+        props = GProp_GProps()
+        error = BRepGProp.VolumeProperties_s(shape.wrapped, props, 1e-10)
+        volume = props.Mass()
+        if not (
+            0 <= error <= 1e-6
+            and math.isfinite(volume)
+            and volume > 0
+            and math.isclose(volume, ordinary, rel_tol=1e-3)
+        ):
+            return None
+        adaptive.append(volume)
+        errors.append(error)
+    if abs(adaptive[0] - adaptive[1]) <= 0.01 * max(adaptive):
+        return None
+    return dict(
+        status="different_volumes",
+        ok=False,
+        error="distinct volumes under both integrations",
+        reference=ma,
+        candidate=mb,
+        adaptive_volumes_mm3=adaptive,
+        adaptive_errors=errors,
+        relative_difference=None,
+    )
+
+
 def convert(spec, base, out, record):
 
     if set(spec) - {
@@ -114,7 +152,12 @@ def convert(spec, base, out, record):
     if any(n["op"] in spatial_ops for n in graph["nodes"]):
         graph.update(schema="cadbench.solid/3", angle_units="degrees")
     if any(n["op"] == "fc_planes" for n in graph["nodes"]):
-        graph.setdefault("metadata", {})["history_scope"] = "profile_snapshot"
+        live = graph["nodes"][0].get("live") is True
+        graph.setdefault("metadata", {})["history_scope"] = (
+            "original_constraints" if live else "profile_snapshot"
+        )
+        if live:
+            graph["solver_runtime"] = "FreeCAD Sketcher"
     record["history_scope"] = graph.get("metadata", {}).get("history_scope", "translated")
     resolve(graph)
     write_json(out / "design.json", graph)
@@ -157,6 +200,9 @@ def convert(spec, base, out, record):
                     candidate=mb,
                     relative_difference=None,
                 )
+            elif any(n["op"] == "helix" for n in graph["nodes"]):
+                # Pitch can change occupancy substantially without moving extrema.
+                result = volume_change(a, b, ma, mb)
         if result is None:
             result = compare_shapes(a, b)
         result.update(
@@ -189,6 +235,7 @@ def convert(spec, base, out, record):
             out / "native",
         ],
         check=True,
+        env={**os.environ, "CADBENCH_PYTHON": sys.executable},
     )
     native = out / "native"
     check("reopened FreeCAD", baseline, read_shape(native / "part.step"))
@@ -228,11 +275,13 @@ def convert(spec, base, out, record):
         record["sketches"] = sketches
         record["drivers"] = sorted(graph["parameters"])
         record["tested_drivers"] = sorted({k for e in edits for k in e["set"]})
+        node = graph["nodes"][0]
+        live = node["op"] == "fc_planes" and node.get("live")
         if grade == "A" and (
-            collapsed_profile(graph["nodes"][0]["solver"])
+            (not live and collapsed_profile(node["solver"]))
             or "constraint_audit" not in record
-            or len(sketches) != 1
-            or not sketches[0]["fully_constrained"]
+            or len(sketches) != (len(node["steps"]) if live else 1)
+            or not all(sk["fully_constrained"] for sk in sketches)
             or len(record["tested_drivers"]) < 2
             or record["tested_drivers"] != record["drivers"]
         ):

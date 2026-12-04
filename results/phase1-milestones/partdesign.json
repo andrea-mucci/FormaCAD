@@ -1,0 +1,40 @@
+{
+  "family": {
+    "block": {
+      "A": 20
+    },
+    "plate": {
+      "A": 20
+    },
+    "tray": {
+      "A": 20
+    },
+    "tube": {
+      "A": 20
+    },
+    "washer": {
+      "A": 20
+    }
+  },
+  "format": {
+    "cadquery": {
+      "A": 50
+    },
+    "freecad": {
+      "A": 50
+    }
+  },
+  "grades": {
+    "A": 100
+  },
+  "outcomes": {
+    "rebuilt": 100
+  },
+  "seconds": 137.536,
+  "total": 100,
+  "analytical_checks": 201,
+  "analytical_passed": 201,
+  "source_hashes_matched": 100,
+  "baseline": "70cd3e1 controlled 100-input pilot",
+  "backend": "partdesign"
+}

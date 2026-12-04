@@ -1,0 +1,201 @@
+{
+  "previous_B": 4,
+  "records": [
+    {
+      "attempts": 50,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2"
+    },
+    {
+      "attempts": 50,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2"
+    },
+    {
+      "downgraded": false,
+      "grade": "B",
+      "path": "Mod/CAM/CAMTests/test_filenaming.fcstd",
+      "previous_grade": "B",
+      "reason": "expected origin support",
+      "sha256": "7ff9ea2f13609cd4ee40fcf8a422e612ae2b06a039e8ac24edb806e2f79c2ce6"
+    },
+    {
+      "attempts": 50,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/CAMTests/test_profile.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "8691fdf4dd355ec117b415f06e7151ee6e55800ef92e6c08fb6d7e73d3331d1a"
+    },
+    {
+      "attempts": 50,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/ballend.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "23b2127b2aade7a9155c09efdcd12692311631d8a991e53d017689012090794f"
+    },
+    {
+      "attempts": 60,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/bullnose.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "36c396a81301cd18090784533582d12efbe76ae4ed35ace51ded3cd8872f938f"
+    },
+    {
+      "attempts": 60,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/chamfer.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "ed27560a05c8de0fb6cf62399855015307783e57ce07106a592d3ef52222ccda"
+    },
+    {
+      "downgraded": false,
+      "grade": "B",
+      "path": "Mod/CAM/Tools/Shape/dovetail.fcstd",
+      "previous_grade": "B",
+      "reason": "collapsed boundary segment gives unreliable repeated solves",
+      "sha256": "1e897fac7c1f262a5915f4854c32a206acb55466c7ac5e9d44bea5876432ae2e"
+    },
+    {
+      "attempts": 30,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/drill.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "03c41c6387e4a3895b52c17298670215ce832a6e9d2c67ff5fe7eed586ad0a0a"
+    },
+    {
+      "attempts": 50,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/endmill.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "6e872808e90c631964180dad44483800c02bb077e9c8ac05fa4f2f2e6d4a8513"
+    },
+    {
+      "attempts": 30,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/probe.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "c99fd35a2bf90c93ab2b08f883d11f590000889b70460c18a510f33d75c828df"
+    },
+    {
+      "attempts": 70,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/radius.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "f6108f814c90ff37ef87b1b447ccef179a90a504ccb9eee7c3aef5c8512d5dce"
+    },
+    {
+      "attempts": 50,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/reamer.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "53a8aa68327c66ab423fc6096e1ce230f06e76b54bd980b9a99f780595722942"
+    },
+    {
+      "attempts": 60,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/slittingsaw.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "b71ee68243ea11877964693a45bff031f66a07204e7b0659067c008e4dc7a79a"
+    },
+    {
+      "attempts": 50,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/tap.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "b367cd38322d63e9d4340b40e570a5b5f733a44648348aa543db4e70167719c1"
+    },
+    {
+      "attempts": 90,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/taperedballnose.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "1fdbe0166cd1d2dee964e5e677db9c99a6bf2dfb51b87dfa5b717756e967e9d0"
+    },
+    {
+      "attempts": 80,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/thread-mill.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "f5ecc88b36ccaede2e57327d29fc93fbfac19199492c872862b9f5eaba00499c"
+    },
+    {
+      "attempts": 70,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "Mod/CAM/Tools/Shape/v-bit.fcstd",
+      "previous_grade": "A",
+      "reason": "",
+      "sha256": "042f1126085e6304e85a7e1a1960407a46f61eaa5699b489e688109e3aac888b"
+    },
+    {
+      "downgraded": false,
+      "grade": "B",
+      "path": "Mod/Part/parttests/TestTangentMode3-0.21.FCStd",
+      "previous_grade": "B",
+      "reason": "",
+      "sha256": "32f35695196c80ecb7f7d68987bc903330b2156b586f3cffa6e361d73e2389ed"
+    },
+    {
+      "attempts": 140,
+      "downgraded": false,
+      "failures": 0,
+      "grade": "A",
+      "path": "share/examples/PartDesignExample.FCStd",
+      "previous_grade": "B",
+      "reason": "",
+      "sha256": "a8184e071ce36e22f6407dcb5d789946003dc0031dbdaf261130fb15171cf8ab"
+    }
+  ],
+  "repeats": 10,
+  "upgraded": 1
+}

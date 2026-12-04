@@ -8,7 +8,25 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 CASES = {
-    "PartDesignExample.FCStd": [dict(Pad_Length=105), dict(Pocket_Length=12)],
+    "PartDesignExample.FCStd": [
+        {k: v}
+        for k, v in dict(
+            Pad_Length=105,
+            Pocket_Length=12,
+            Pocket001_Length=48,
+            Sketch_C9=36,
+            Sketch_C10=112,
+            Sketch_C11=42,
+            Sketch001_C8=21,
+            Sketch001_C9=53,
+            Sketch001_C10=43,
+            Sketch003_C1=48,
+            Sketch002_C28=78,
+            Sketch002_C29=19,
+            Sketch002_C30=9,
+            Sketch002_C31=9,
+        ).items()
+    ],
     "TestTangentMode3-0.21.FCStd": [dict(Pad_Length=19), dict(Pad001_Length=19)],
     "test_filenaming.fcstd": [dict(Pocket011_Length=6), dict(Sketch014_NormalShift=-1.5)],
 }
@@ -70,6 +88,21 @@ def edits(source, root):
                 stderr=subprocess.STDOUT,
                 timeout=120,
             )
+    if source.name == "PartDesignExample.FCStd":
+        from .phase1 import read_shape
+        from .design import compare_shapes
+
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        proof = root / f"solver-{digest[:16]}.json"
+        data = json.loads(proof.read_text())
+        baseline = read_shape(root / data["cases"][0]["reference"])
+        for case in data["cases"][1:]:
+            cmp = compare_shapes(baseline, read_shape(root / case["reference"]))
+            if cmp["status"] == "inconclusive":
+                raise ValueError("inconclusive live edit")
+            case["solid_changed"] = not cmp["ok"]
+        proof.write_text(json.dumps(data, indent=2, allow_nan=False))
+        return [dict(set=c["set"], reference=c["reference"]) for c in data["cases"][1:]]
     return [
         dict(set=p, reference=f"{source.stem}-frame-{i}.brep")
         for i, p in enumerate(CASES[source.name])
@@ -87,10 +120,23 @@ def native(source, root):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / source.name
         path.write_bytes(raw)
-        for i, patch in enumerate(CASES[source.name]):
+        live = source.name == "PartDesignExample.FCStd"
+        if live:
+            import sys
+
+            sys.path.insert(0, str(ROOT))
+            from cadbench.live_fc import probe
+        digest = hashlib.sha256(raw).hexdigest()
+        cases = []
+        for i, patch in enumerate(([{}] if live else []) + CASES[source.name]):
             doc = App.openDocument(str(path))
             try:
+                feature = doc.Body.Tip
                 for key, value in patch.items():
+                    if "_C" in key:
+                        name, k = key.split("_C")
+                        doc.getObject(name).setDatum(int(k), App.Units.Quantity(f"{value} mm"))
+                        continue
                     feature = doc.getObject(key.removesuffix("_Length"))
                     feature.Length = value
                 doc.recompute()
@@ -100,9 +146,23 @@ def native(source, root):
                     or not doc.Body.Shape.isValid()
                 ):
                     raise ValueError("source edit did not recompute")
-                doc.Body.Shape.exportBrep(str(root / f"{source.stem}-frame-{i}.brep"))
+                ref = root / f"{source.stem}-frame-{i}.brep"
+                doc.Body.Shape.exportBrep(str(ref))
+                if live:
+                    cases.append(
+                        dict(
+                            set=patch,
+                            reference=ref.name,
+                            sha256=hashlib.sha256(ref.read_bytes()).hexdigest(),
+                            **probe(doc),
+                        )
+                    )
             finally:
                 App.closeDocument(doc.Name)
+        if live:
+            (root / f"solver-{digest[:16]}.json").write_text(
+                json.dumps(dict(source_sha256=digest, cases=cases), allow_nan=False)
+            )
 
 
 if __name__ == "__main__":

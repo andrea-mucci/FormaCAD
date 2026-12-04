@@ -56,6 +56,12 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check()
 
+    def test_changed_external_projection_is_not_accepted(self):
+        self.cases[1]["frames"] = [{"external": [["Sketch", "Edge4"]]}]
+        self.probes[1]["frames"] = [{"external": [["Sketch", "Edge3"]]}]
+        with self.assertRaisesRegex(ValueError, "external link"):
+            self.check()
+
     def test_unchanged_volume_requires_a_real_datum_change(self):
         self.cases[1]["solid_changed"] = False
         self.assertEqual(self.check()["states"], 2)

@@ -18,6 +18,23 @@ def check(path, final, probe):
         for obj in doc.Objects:
             obj.touch()
         doc.recompute()
+        if "frames" in probe:
+            import sys
+
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from cadbench.live_fc import probe as live_probe
+
+            actual = live_probe(doc)
+            if any(actual[k] != probe[k] for k in ("frames", "relations")) or any(
+                not math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-7)
+                for a, b in zip(actual["datums"], probe["datums"], strict=True)
+            ):
+                raise ValueError("changed multi-sketch attachment, relation or dimension")
+            doc.recompute()
+            if any(not o.isValid() for o in doc.Objects):
+                raise ValueError("invalid multi-sketch document")
+            check_volume(doc, final, probe)
+            return
         sk = doc.Profile
         code = sk.solve()
         if code:
@@ -41,15 +58,19 @@ def check(path, final, probe):
                 "Diameter",
             ) and not math.isclose(c.Value, value, rel_tol=1e-9, abs_tol=1e-7):
                 raise ValueError("constraint dimension changed")
-        shape = doc.getObject(final).Shape
-        if (
-            not shape.isValid()
-            or len(shape.Solids) != 1
-            or not math.isclose(shape.Volume, probe["volume_mm3"], rel_tol=1e-7)
-        ):
-            raise ValueError("invalid or changed solid volume")
+        check_volume(doc, final, probe)
     finally:
         App.closeDocument(doc.Name)
+
+
+def check_volume(doc, final, probe):
+    shape = doc.getObject(final).Shape
+    if (
+        not shape.isValid()
+        or len(shape.Solids) != 1
+        or not math.isclose(shape.Volume, probe["volume_mm3"], rel_tol=1e-7)
+    ):
+        raise ValueError("invalid or changed solid volume")
 
 
 def main():

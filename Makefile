@@ -57,3 +57,9 @@ sketch-benchmark:
 	$(PY) -m cadbench.compare_coverage --freecad "$(FC)" --cadquery "$(CQ)" --output "$(OUT)" --jobs "$(JOBS)"
 	$(PY) -m cadbench.roundtrip "$(OUT)" --output "$(OUT)/roundtrip.json" --jobs "$(JOBS)"
 	$(PY) -m cadbench.qualify_sketches "$(OUT)"
+
+.PHONY: milestone-benchmark
+milestone-benchmark:
+	$(MAKE) sketch-benchmark OUT="$(OUT)/single" FC="$(FC)" CQ="$(CQ)" JOBS="$(JOBS)" PY="$(PY)"
+	$(PY) -m cadbench.scene_benchmark --freecad "$(FC)" --cadquery "$(CQ)" --output "$(OUT)/scenes"
+	$(PY) -m cadbench.milestones --single "$(OUT)/single" --scenes "$(OUT)/scenes" --output "$(OUT)/combined.json"

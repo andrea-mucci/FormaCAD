@@ -1,0 +1,420 @@
+{
+  "checks": [
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.500010687906968,
+          -0.4999595792996762,
+          0.04999990000000004,
+          0.5000106877685594,
+          0.4999595792996689,
+          2.7500000999940393
+        ],
+        "faces": 6,
+        "volume_mm3": 0.6079032502115457
+      },
+      "candidate_cylinders": [],
+      "check": "supplied original",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 3.1086244689504383e-15,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.5000106879069697,
+          -0.4999595792996763,
+          0.04999990000000004,
+          0.5000106877685563,
+          0.4999595792996689,
+          2.7500000999940393
+        ],
+        "faces": 6,
+        "volume_mm3": 0.607903254595283
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.5000106879068639,
+          -0.4999595792998781,
+          0.0499999,
+          0.5000106877683929,
+          0.49995957929962165,
+          2.7500000999939997
+        ],
+        "faces": 6,
+        "volume_mm3": 0.6079032545951555
+      },
+      "candidate_cylinders": [],
+      "check": "reopened FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 2.0189405702808472e-13,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.500010687906968,
+          -0.4999595792996762,
+          0.04999990000000004,
+          0.5000106877685594,
+          0.4999595792996689,
+          2.7500000999940393
+        ],
+        "faces": 6,
+        "volume_mm3": 0.6079032502115457
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "candidate": {
+        "bounds_mm": [
+          -0.650000891231358,
+          -0.6500008434508948,
+          0.049999900000000014,
+          0.6500016816257711,
+          0.650000843450898,
+          2.7500000999964276
+        ],
+        "faces": 6,
+        "volume_mm3": 0.8199151677780663
+      },
+      "check": "edit 0 propagation",
+      "error": "distinct absolute bounds",
+      "expect_change": true,
+      "max_bound_error_mm": 0.15004126415122915,
+      "ok": false,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.500010687906968,
+          -0.4999595792996762,
+          0.04999990000000004,
+          0.5000106877685594,
+          0.4999595792996689,
+          2.7500000999940393
+        ],
+        "faces": 6,
+        "volume_mm3": 0.6079032502115457
+      },
+      "relative_difference": null,
+      "status": "different_bounds"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.6500008912313902,
+          -0.6500008434511851,
+          0.0499999,
+          0.6500016816260016,
+          0.6500008434511843,
+          2.750000099996
+        ],
+        "faces": 6,
+        "volume_mm3": 0.8199151677776064
+      },
+      "candidate_cylinders": [],
+      "check": "edit 0 FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 4.276579090856103e-13,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.650000891231358,
+          -0.6500008434508948,
+          0.049999900000000014,
+          0.6500016816257711,
+          0.650000843450898,
+          2.7500000999964276
+        ],
+        "faces": 6,
+        "volume_mm3": 0.8199151677780663
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.650000891231358,
+          -0.6500008434508948,
+          0.049999900000000014,
+          0.6500016816257711,
+          0.650000843450898,
+          2.7500000999964276
+        ],
+        "faces": 6,
+        "volume_mm3": 0.8199151677780663
+      },
+      "candidate_cylinders": [],
+      "check": "edit 0 independent",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 7.771561172376096e-16,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.650000891231358,
+          -0.6500008434508947,
+          0.049999900000000014,
+          0.6500016816257719,
+          0.6500008434508974,
+          2.7500000999964276
+        ],
+        "faces": 6,
+        "volume_mm3": 0.8199151677780596
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "adaptive_errors": [
+        3.4357552757768045e-14,
+        4.17500867655431e-14
+      ],
+      "adaptive_volumes_mm3": [
+        0.6079041551594353,
+        0.5065750877021173
+      ],
+      "candidate": {
+        "bounds_mm": [
+          -0.5000001000098849,
+          -0.5000001000095485,
+          0.04999989999999993,
+          0.5000001000000002,
+          0.5000001000096482,
+          2.750000099972701
+        ],
+        "faces": 6,
+        "volume_mm3": 0.5065699944284077
+      },
+      "check": "edit 1 propagation",
+      "error": "distinct volumes under both integrations",
+      "expect_change": true,
+      "ok": false,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.500010687906968,
+          -0.4999595792996762,
+          0.04999990000000004,
+          0.5000106877685594,
+          0.4999595792996689,
+          2.7500000999940393
+        ],
+        "faces": 6,
+        "volume_mm3": 0.6079032502115457
+      },
+      "relative_difference": null,
+      "status": "different_volumes"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.5000001000098043,
+          -0.500000100009754,
+          0.0499999,
+          0.5000001,
+          0.50000010000877,
+          2.750000099973002
+        ],
+        "faces": 6,
+        "volume_mm3": 0.5065700282375977
+      },
+      "candidate_cylinders": [],
+      "check": "edit 1 FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 8.781864124784988e-13,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.5000001000098849,
+          -0.5000001000095485,
+          0.04999989999999993,
+          0.5000001000000002,
+          0.5000001000096482,
+          2.750000099972701
+        ],
+        "faces": 6,
+        "volume_mm3": 0.5065699944284077
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.5000001000098849,
+          -0.5000001000095485,
+          0.04999989999999993,
+          0.5000001000000002,
+          0.5000001000096482,
+          2.750000099972701
+        ],
+        "faces": 6,
+        "volume_mm3": 0.5065699944284077
+      },
+      "candidate_cylinders": [],
+      "check": "edit 1 independent",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 4.3298697960381105e-14,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.500000100009886,
+          -0.5000001000095052,
+          0.04999989999999993,
+          0.5000001000000002,
+          0.5000001000096589,
+          2.7500000999727
+        ],
+        "faces": 6,
+        "volume_mm3": 0.5065700282374785
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "candidate": {
+        "bounds_mm": [
+          -0.5000001714539704,
+          -0.5000001713015553,
+          -0.35000011280490667,
+          0.5000018606078576,
+          0.5000001716069907,
+          1.950000087190926
+        ],
+        "faces": 6,
+        "volume_mm3": 0.506571899244174
+      },
+      "check": "edit 2 propagation",
+      "error": "distinct absolute bounds",
+      "expect_change": true,
+      "max_bound_error_mm": 0.8000000128031133,
+      "ok": false,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.500010687906968,
+          -0.4999595792996762,
+          0.04999990000000004,
+          0.5000106877685594,
+          0.4999595792996689,
+          2.7500000999940393
+        ],
+        "faces": 6,
+        "volume_mm3": 0.6079032502115457
+      },
+      "relative_difference": null,
+      "status": "different_bounds"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.5000001714540153,
+          -0.5000001713015153,
+          -0.350000112805,
+          0.5000018606080681,
+          0.5000001716070154,
+          1.9500000871910028
+        ],
+        "faces": 6,
+        "volume_mm3": 0.5065718992443565
+      },
+      "candidate_cylinders": [],
+      "check": "edit 2 FreeCAD",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 2.1049828546892968e-13,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.5000001714539704,
+          -0.5000001713015553,
+          -0.35000011280490667,
+          0.5000018606078576,
+          0.5000001716069907,
+          1.950000087190926
+        ],
+        "faces": 6,
+        "volume_mm3": 0.506571899244174
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    },
+    {
+      "a_minus_b": 0,
+      "b_minus_a": 0,
+      "candidate": {
+        "bounds_mm": [
+          -0.5000001714539704,
+          -0.5000001713015553,
+          -0.35000011280490667,
+          0.5000018606078576,
+          0.5000001716069907,
+          1.950000087190926
+        ],
+        "faces": 6,
+        "volume_mm3": 0.506571899244174
+      },
+      "candidate_cylinders": [],
+      "check": "edit 2 independent",
+      "error": null,
+      "expect_change": false,
+      "max_bound_error_mm": 1.0547118733938987e-14,
+      "ok": true,
+      "passed": true,
+      "reference": {
+        "bounds_mm": [
+          -0.5000001714539704,
+          -0.5000001713015553,
+          -0.35000011280490667,
+          0.500001860607847,
+          0.5000001716069905,
+          1.950000087190926
+        ],
+        "faces": 6,
+        "volume_mm3": 0.5065719493931584
+      },
+      "reference_cylinders": [],
+      "relative_difference": 0.0,
+      "status": "pass"
+    }
+  ],
+  "sha256": "eff4f036026e9e43106d8323aa7a96143ca96f0bc3b8da7d58d31c780593cd7b",
+  "source": "Ex025_Swept_Helix.py",
+  "training_approved": false
+}

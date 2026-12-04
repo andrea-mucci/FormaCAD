@@ -1,5 +1,7 @@
 # FreeCAD profiles on attached planes
 
+This describes the saved-profile path from the spatial benchmark. The newer [live attachment path](LIVE.md) now recovers the original constraints and projected arc in PartDesignExample. Use the snapshot option to reproduce the older representation.
+
 The importer can reconstruct a single Body with Pad and Pocket features in different sketch frames. It reads the saved origin and quaternion of each used sketch. This covers axis-aligned planes, oblique datums and selected face or point attachments. The supported boundaries include line segments, circular arcs, circles and ellipses. The converter also recognizes a full sphere as initial stock and limited single-pocket linear and polar patterns.
 
 ## What remains editable

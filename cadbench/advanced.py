@@ -221,7 +221,10 @@ def read_emitted(tree):
         parameters=params,
         metadata=dict(source_executed=False, canonical_graph=True, history_scope=scope),
     )
-    if any(isinstance(n, dict) and "solver" in n for n in graph["nodes"]):
+    if any(
+        isinstance(n, dict) and ("solver" in n or (n.get("op") == "fc_planes" and n.get("live")))
+        for n in graph["nodes"]
+    ):
         graph["metadata"]["history_scope"] = "original_constraints"
     _, code = resolve(graph)
     expected = ast.parse(code)

@@ -25,6 +25,10 @@ def audit(report, native, digest, references, patches):
             raise ValueError("source evidence does not match requested patch or reference")
         if not all(c["fully_constrained"] and c["dof"] == 0 for c in (case, probe)):
             raise ValueError("unresolved sketch degrees of freedom")
+        if case.get("frames") != probe.get("frames"):
+            raise ValueError("changed sketch frame, support or external link")
+        if "frames" in case:
+            result["frames"] = case["frames"]
         relations = case["relations"]
         if (
             not relations

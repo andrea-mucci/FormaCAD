@@ -77,14 +77,18 @@ def compile_expression(text, unit, bag, used):
     return term(text)
 
 
-def compile_bindings(solver):
+def compile_bindings(solver, *, external_count=None):
     sketch = identifier(solver["sketch"])
     constraints = solver["constraints"]
     geometry = solver["geometry"]
     require(1 <= len(geometry) <= 256 and 1 <= len(constraints) <= 512, "invalid sketch size")
     require(type(solver["source_reversed"]) is bool, "invalid reversal")
     for g in geometry:
-        require(g["kind"] in ("LineSegment", "ArcOfCircle", "GeomPoint"), "unknown geometry")
+        require(
+            g["kind"] in ("LineSegment", "ArcOfCircle", "GeomPoint")
+            or (external_count is not None and g["kind"] == "Circle"),
+            "unknown geometry",
+        )
         require(type(g["construction"]) is bool, "invalid construction flag")
         values = {k: finite(v) for k, v in g["values"].items()}
         if g["kind"] == "GeomPoint":
@@ -99,7 +103,11 @@ def compile_bindings(solver):
                 "unsupported arc direction",
             )
             require(
-                values["Radius"] > 0 and 0 < values["EndAngle"] - values["StartAngle"] < math.tau,
+                values["Radius"] > 0
+                and (
+                    g["kind"] == "Circle"
+                    or 0 < values["EndAngle"] - values["StartAngle"] < math.tau
+                ),
                 "invalid arc",
             )
     names = {}
@@ -117,7 +125,8 @@ def compile_bindings(solver):
         ids = [int(c[k]) for k in ("First", "Second", "Third")]
         positions = [int(c[k + "Pos"]) for k in ("First", "Second", "Third")]
         require(
-            all(n == -2000 or -2 <= n < len(geometry) for n in ids), "geometry index out of range"
+            all(n == -2000 or -2 - (external_count or 0) <= n < len(geometry) for n in ids),
+            "geometry index out of range",
         )
         require(all(0 <= p <= 3 for p in positions), "invalid point index")
         for key, values in (("ElementIds", ids), ("ElementPositions", positions)):

@@ -11,7 +11,7 @@ import re
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-SPATIAL = {"sections", "sweeps", "inclined", "fc_planes"}
+SPATIAL = {"helix", "sections", "sweeps", "inclined", "fc_planes"}
 ADVANCED = {"extrude", "revolve", "fillet", "chamfer"} | SPATIAL
 
 
@@ -29,8 +29,11 @@ def shape_of(obj):
     return part.attrib["file"]
 
 
-def tree(e):
+def tree(e, live=False):
     skip = {"status", "shadow", "LabelPosition", "LabelDistance", "IsVisible"}
+    if live and e.tag == "Circle":
+        # Solved center and radius change when a linked sketch is edited.
+        skip.update(("CenterX", "CenterY", "Radius"))
     if e.tag == "Constrain":
         skip.add("Value")
     if e.tag == "PropertyPlacement":
@@ -41,7 +44,7 @@ def tree(e):
     if e.tag == "PropertyPlacement":
         # Reopening a native file normalizes the orientation quaternion.
         attrs = {k: round(float(v), 12) for k, v in attrs.items()}
-    return [e.tag, attrs, [tree(c) for c in e]]
+    return [e.tag, attrs, [tree(c, live) for c in e]]
 
 
 def signature(root, recipe):
@@ -50,13 +53,15 @@ def signature(root, recipe):
     if types.keys() != data.keys() or len(types) > 2048:
         raise ValueError("inconsistent native feature list")
     spatial = any(n["op"] in SPATIAL for n in recipe["nodes"])
+    live = any(n.get("live") and n["op"] == "fc_planes" for n in recipe["nodes"])
     deps = {}
     for name, obj in data.items():
         props = indexed(obj.findall("Properties/Property"))
         deps[name] = {
-            k: tree(p)
+            k: tree(p, live)
             for k, p in props.items()
             if "Link" in p.get("type", "")
+            or (live and k in {"MapMode", "AttachmentOffset", "MapReversed", "Type", "SideType"})
             or (
                 spatial
                 and k
@@ -130,6 +135,13 @@ def recover(root):
     recipe = payload["recipe"]
     if signature(root, recipe) != payload["signature"]:
         raise ValueError("native feature dependencies or embedded graph changed")
+    if any(n["op"] == "helix" for n in recipe["nodes"]):
+        proxy = data["HelicalSpine"].find("Properties/Property[@name='Proxy']/Python")
+        if proxy is None or (proxy.get("module"), proxy.get("class")) != (
+            "cadbench.helix_fc",
+            "Spine",
+        ):
+            raise ValueError("missing native helical spine provider")
     params = {}
     for key in recipe["parameters"]:
         name = "Param_" + key
@@ -178,7 +190,7 @@ def recover(root):
     )
     if any(n["op"] in SPATIAL for n in nodes):
         graph["metadata"]["original_parameter_keys"] = True
-    if solved:
+    if solved or any(n["op"] == "fc_planes" and n.get("live") for n in nodes):
         graph["metadata"]["history_scope"] = "original_constraints"
     if recipe.get("history_scope") == "profile_snapshot":
         graph["metadata"]["history_scope"] = "profile_snapshot"

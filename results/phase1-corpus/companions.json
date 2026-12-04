@@ -1,0 +1,43 @@
+{
+  "inventory_sha256": "dc6795b0a28d7bc808dc9f36818a1ff10b492f9e091b155ac055e9f5e4c2d233",
+  "passed": 4,
+  "records": [
+    {
+      "passed": true,
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M16/M16CloseMax.FCStd",
+      "reference": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M16/M16CloseMax.step",
+      "relative_difference": 0.0,
+      "sha256": "d14da0a5d5b9540c2748d3f08eb8de861f662e19007659cbcfde30095ae3e0b7",
+      "status": "pass",
+      "training_approved": false
+    },
+    {
+      "passed": true,
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M64/M64CloseMax.FCStd",
+      "reference": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M64/M64CloseMax.step",
+      "relative_difference": 0.0,
+      "sha256": "81aeb7ff38b03e2730ad3e69f9fe06433d892380e364c664b802e6add8a0c769",
+      "status": "pass",
+      "training_approved": false
+    },
+    {
+      "passed": true,
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Normal/M8/M8NormalMax.FCStd",
+      "reference": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Normal/M8/M8NormalMax.step",
+      "relative_difference": 0.0,
+      "sha256": "05670a208f34c0553bc6266ec39368c1592b9f66bd2c2af53bab20b7b243af09",
+      "status": "pass",
+      "training_approved": false
+    },
+    {
+      "passed": true,
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Close/U_1_3s8/U_1_3s8CloseMin.FCStd",
+      "reference": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Close/U_1_3s8/U_1_3s8CloseMin.step",
+      "relative_difference": 0.0,
+      "sha256": "32dd1dc12bbfd536ae9caf7e5d030bcc2f97e60953b8c93c6f63d04f0819b283",
+      "status": "pass",
+      "training_approved": false
+    }
+  ],
+  "scope": "Additional nominal check on the four baseline matches with a same-name sibling STEP. No edit evidence or additional inputs."
+}

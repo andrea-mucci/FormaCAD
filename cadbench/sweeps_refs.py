@@ -13,9 +13,44 @@ from .sweeps import extract
 
 
 def cases(examples, root):
-    # Neither multi-output file is a single part. Never add individual outputs
-    # to the whole-file coverage denominator.
-    return []
+    """Only the single-output helix belongs in the paired file survey."""
+    import cadquery as cq
+    from .upstream_pilot import REVISION
+
+    inventory = (ROOT / "results/sources/inventory.jsonl").read_text().splitlines()
+    (entry,) = [
+        e
+        for e in map(json.loads, inventory)
+        if e["source"] == "cadquery" and e["path"].startswith("Ex025_")
+    ]
+    src = examples / entry["path"]
+    if fingerprint(src) != entry["sha256"]:
+        raise ValueError("unrecognized helix example")
+    root.mkdir(parents=True, exist_ok=True)
+
+    def save(index, patch):
+        r, p, h = patch.get("r", 0.5), patch.get("p", 0.4), patch.get("h", 2.4)
+        wire = cq.Wire.makeHelix(pitch=p, height=h, radius=r)
+        shape = (
+            cq.Workplane("XZ")
+            .center(r, 0)
+            .polyline(((-0.15, 0.1), (0, 0.05), (0, 0.35), (-0.15, 0.3)))
+            .close()
+            .sweep(cq.Workplane(obj=wire), isFrenet=True)
+        )
+        target = root / f"helix-{index}.brep"
+        shape.val().exportBrep(str(target))
+        return str(target.resolve())
+
+    patches = [{"r": 0.65}, {"p": 0.48}, {"h": 2.0}]
+    return [
+        dict(
+            source=str(src.resolve()),
+            revision=REVISION,
+            reference=save(0, {}),
+            edits=[dict(set=patch, reference=save(i, patch)) for i, patch in enumerate(patches, 1)],
+        )
+    ]
 
 
 def reference(number, name, scale):

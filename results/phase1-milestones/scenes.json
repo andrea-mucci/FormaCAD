@@ -1,0 +1,1257 @@
+{
+  "inventory_sha256": "7a91b4fbe711c66780578250d6944c0b22c6840dfadbade955510a46ef8d309a",
+  "records": [
+    {
+      "checks": [
+        {
+          "component": "BasePin",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BasePin",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.401901479577646e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Base",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Base",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 5.0590642786119133e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Boom",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Boom",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 7.23616722098086e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Stick",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 6.252776074688882e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Stick",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.674749890109524e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Bucket",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.1368683772161603e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Bucket",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.666223377280403e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketLink2",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.8758328224066645e-12,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketLink2",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.5787373892380856e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketLink1",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 5.684341886080802e-14,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketLink1",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 7.793232725816779e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BoomCylinderOuter",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.842170943040401e-14,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BoomCylinderOuter",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 8.728306966077071e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BoomCylinderInner",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.1368683772161603e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BoomCylinderInner",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.669065548223443e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "StickCylinderInner",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "StickCylinderInner",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 7.5203843152849e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "StickCylinderOuter",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.842170943040401e-14,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "StickCylinderOuter",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 5.2580162446247414e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketCylinderInner",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.1368683772161603e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketCylinderInner",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.691802915767767e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketCylinderOuter",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.842170943040401e-14,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BucketCylinderOuter",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 8.162714948412031e-11,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "BasePin",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BasePin",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.401901479577646e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Base",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Base",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 5.0590642786119133e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Boom",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Boom",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 7.23616722098086e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Stick",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 6.252776074688882e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Stick",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.674749890109524e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Bucket",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.1368683772161603e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Bucket",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.666223377280403e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketLink2",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.8758328224066645e-12,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketLink2",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.5787373892380856e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketLink1",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 5.684341886080802e-14,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketLink1",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 7.793232725816779e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BoomCylinderOuter",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.842170943040401e-14,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BoomCylinderOuter",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 8.728306966077071e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BoomCylinderInner",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.1368683772161603e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BoomCylinderInner",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.669065548223443e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "StickCylinderInner",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "StickCylinderInner",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 7.5203843152849e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "StickCylinderOuter",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.842170943040401e-14,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "StickCylinderOuter",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 5.2580162446247414e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketCylinderInner",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.1368683772161603e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketCylinderInner",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.691802915767767e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketCylinderOuter",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.842170943040401e-14,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "BucketCylinderOuter",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 8.162714948412031e-11,
+          "relative_difference": 0.0,
+          "state": "move"
+        }
+      ],
+      "components": 13,
+      "kind": "rigid",
+      "native_sha256": "b9b17880fbfe93275fc8cb15be28af8bd3680ec61bca528fded76dde013393f6",
+      "path": "share/examples/AssemblyExample.FCStd",
+      "sha256": "fef362c529aae88cb32905ac7dda5d056832a22aa13cf4089ec9f0da773efcb2",
+      "states": [
+        "nominal",
+        "move"
+      ],
+      "step_sha256": "3b995f7a1ad49958a450b96a2377a85a1c372307f013750d898cfee31a483b82",
+      "training_approved": false
+    },
+    {
+      "checks": [
+        {
+          "component": "Box",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Box",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Disc",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Disc",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Box",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Box",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Disc",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Disc",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Box",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "Box",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "Disc",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "Disc",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "resize"
+        }
+      ],
+      "components": 2,
+      "kind": "offset",
+      "native_sha256": "30a9a05942cbb7855768e0d4a858efaeea54e21991fd4c18de4a2729371051c7",
+      "path": "Ex014_Offset_Workplanes.py",
+      "sha256": "9a54b59aefd6dcae4fb0e21f375c6f5348ed91b8ff0647837e4c4902fbd8dab1",
+      "states": [
+        "nominal",
+        "move",
+        "resize"
+      ],
+      "step_sha256": "8d49597d97e6c5ea5156d73aa170d3c5700d1e9f9a21c6adf5fa15b8a62755c7",
+      "training_approved": false
+    },
+    {
+      "checks": [
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 7.549516567451064e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 3.914646384828302e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "frenetShell",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 7.549516567451064e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "frenetShell",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 3.934630399271555e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "defaultRect",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 3.9968028886505635e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "defaultRect",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.742872761198669e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "plineSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "plineSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 8.393286066166183e-14,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 3.552713678800501e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.999982650133461e-10,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 3.9168668308775523e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "frenetShell",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 7.549516567451064e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "frenetShell",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 3.934630399271555e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "defaultRect",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 3.9968028886505635e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "defaultRect",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.742872761198669e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "plineSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "plineSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 8.393286066166183e-14,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 3.552713678800501e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.999982650133461e-10,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 3.552713678800501e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 2.7922109069322687e-13,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "frenetShell",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 7.549516567451064e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "frenetShell",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 3.934630399271555e-13,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "defaultRect",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 3.9968028886505635e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "defaultRect",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.742872761198669e-13,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "plineSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "plineSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 8.393286066166183e-14,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 3.552713678800501e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 4.999982650133461e-10,
+          "relative_difference": 0.0,
+          "state": "resize"
+        }
+      ],
+      "components": 5,
+      "kind": "sweeps",
+      "native_sha256": "f245a7de22701ac7d764be7dcc1ab4dbf412329678fe2506d44e289c93186eb4",
+      "path": "Ex023_Sweep.py",
+      "sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "states": [
+        "nominal",
+        "move",
+        "resize"
+      ],
+      "step_sha256": "12d47abe5f4563c6d001b8c39a1c9d443d40359d68f8f197a4b972f6441e2201",
+      "training_approved": false
+    },
+    {
+      "checks": [
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 1.5987211554602254e-14,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.814371537686384e-14,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "circletorectSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "circletorectSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 1.6964207816272392e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "recttocircleSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 4.440892098500626e-16,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "recttocircleSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 1.7763568394002505e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "specialSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.220446049250313e-16,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "specialSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 2.220446049250313e-16,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": {
+            "original_box_delta_mm": 0.0003098090304609613,
+            "plane_distances_mm": [
+              [
+                10.066267815269047,
+                10.066267815269047
+              ],
+              [
+                9.81280928977108,
+                9.812809289771103
+              ],
+              [
+                8.533134007634485,
+                8.533134007634542
+              ],
+              [
+                18.533133986798404,
+                18.53313398679838
+              ],
+              [
+                10.06532860477882,
+                10.065328604779005
+              ],
+              [
+                9.533133989079454,
+                9.533133989079523
+              ]
+            ]
+          },
+          "format": "step",
+          "max_bound_error_mm": 1.8474111129762605e-13,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 9.947598300641403e-14,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "circletorectSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "circletorectSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 1.6964207816272392e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "recttocircleSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 4.440892098500626e-16,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "recttocircleSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 1.7763568394002505e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "specialSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.220446049250313e-16,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "specialSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 2.220446049250313e-16,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": {
+            "original_box_delta_mm": 0.0003098090304609613,
+            "plane_distances_mm": [
+              [
+                10.066267815269047,
+                10.066267815269047
+              ],
+              [
+                9.81280928977108,
+                9.812809289771103
+              ],
+              [
+                8.533134007634485,
+                8.533134007634542
+              ],
+              [
+                18.533133986798404,
+                18.53313398679838
+              ],
+              [
+                10.06532860477882,
+                10.065328604779005
+              ],
+              [
+                9.533133989079454,
+                9.533133989079523
+              ]
+            ]
+          },
+          "format": "step",
+          "max_bound_error_mm": 1.8474111129762605e-13,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 7.327471962526033e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "defaultSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 1.4011014570769476e-13,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "circletorectSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "circletorectSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 1.6964207816272392e-13,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "recttocircleSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 4.440892098500626e-16,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "recttocircleSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 1.7763568394002505e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "specialSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 2.220446049250313e-16,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "specialSweep",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 2.220446049250313e-16,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "arcSweep",
+          "extrema": {
+            "original_box_delta_mm": 0.0003098090304609613,
+            "plane_distances_mm": [
+              [
+                10.066267815269047,
+                10.066267815269047
+              ],
+              [
+                9.81280928977108,
+                9.812809289771103
+              ],
+              [
+                8.533134007634485,
+                8.533134007634542
+              ],
+              [
+                18.533133986798404,
+                18.53313398679838
+              ],
+              [
+                10.06532860477882,
+                10.065328604779005
+              ],
+              [
+                9.533133989079454,
+                9.533133989079523
+              ]
+            ]
+          },
+          "format": "step",
+          "max_bound_error_mm": 1.8474111129762605e-13,
+          "relative_difference": 0.0,
+          "state": "resize"
+        }
+      ],
+      "components": 5,
+      "kind": "sweeps",
+      "native_sha256": "8c19b162109bebd82b84e30ac5a1193da591446f56d052c19d5ec30c454cb8ce",
+      "path": "Ex024_Sweep_With_Multiple_Sections.py",
+      "sha256": "bcbb61922e17a0520627e3e27b75601809ea7be5973f204a808b64b5034e9676",
+      "states": [
+        "nominal",
+        "move",
+        "resize"
+      ],
+      "step_sha256": "46a874c214e383c54e2dc4f88c2ec41558526bcc0169facb8b3efede90f2b219",
+      "training_approved": false
+    },
+    {
+      "checks": [
+        {
+          "component": "Bottom",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 5.329070518200751e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Bottom",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 5.329070518200751e-15,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Lid",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Lid",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "nominal"
+        },
+        {
+          "component": "Bottom",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 5.329070518200751e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Bottom",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 5.329070518200751e-15,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Lid",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Lid",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "move"
+        },
+        {
+          "component": "Bottom",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 5.329070518200751e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "Bottom",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 5.329070518200751e-15,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "Lid",
+          "extrema": null,
+          "format": "native",
+          "max_bound_error_mm": 8.881784197001252e-16,
+          "relative_difference": 0.0,
+          "state": "resize"
+        },
+        {
+          "component": "Lid",
+          "extrema": null,
+          "format": "step",
+          "max_bound_error_mm": 0.0,
+          "relative_difference": 0.0,
+          "state": "resize"
+        }
+      ],
+      "components": 2,
+      "kind": "case",
+      "native_sha256": "08e0f4298eee72eecdb5859e383738a8c15a8a2db317476a5e536953c3d8bda7",
+      "path": "Ex026_Case_Seam_Lip.py",
+      "sha256": "11353327f180bc403248213025b67230787067ee6e6b535697178796e606345e",
+      "states": [
+        "nominal",
+        "move",
+        "resize"
+      ],
+      "step_sha256": "be5ee19bce5ba02a399401f11fc78505eda309f29be3824fa7d75f6140535dd5",
+      "training_approved": false
+    }
+  ],
+  "scope": "Five selected previously rejected multi-body files. World-frame geometry at saved placements and synthetic edits. No joint recovery or single-part grades."
+}

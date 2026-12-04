@@ -2,10 +2,14 @@
 
 import ast
 
-OPS = {"sections", "sweeps", "inclined", "fc_planes"}
+OPS = {"helix", "sections", "sweeps", "inclined", "fc_planes"}
 
 
 def module(op):
+    if op == "helix":
+        from . import helix
+
+        return helix
     if op == "fc_planes":
         from . import fc_planes
 
@@ -26,6 +30,10 @@ def module(op):
 
 
 def native(op):
+    if op == "helix":
+        from . import helix_fc
+
+        return helix_fc
     if op == "fc_planes":
         from . import fc_planes_fc
 
@@ -51,6 +59,8 @@ def extract(tree):
         for n in ast.walk(tree)
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
     }
+    if "makeHelix" in methods:
+        return module("helix").extract(tree)
     if "sweep" in methods:
         return module("sweeps").extract(tree)
     if methods & {"spline", "loft"}:

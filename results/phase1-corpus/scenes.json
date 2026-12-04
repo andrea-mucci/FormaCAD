@@ -1,0 +1,2225 @@
+{
+  "by_source": {
+    "cadquery": {
+      "evaluated": 21,
+      "translated": 0
+    },
+    "freecad": {
+      "evaluated": 255,
+      "translated": 0
+    }
+  },
+  "implementation_sha256": "8bfac7f45b893f2a6eba1b39807631a6bda2f5351901329dfe058b4d2ab63d57",
+  "inventory_sha256": "dc6795b0a28d7bc808dc9f36818a1ff10b492f9e091b155ac055e9f5e4c2d233",
+  "records": [
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Wood/Double doors and trims.FCStd",
+      "sha256": "ee000fccaf303d7c96a267d5c4f37ca608ed589a0bd3085234492cdacf51674e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Shutter/Single door with shutters and trims.FCStd",
+      "sha256": "522cd6c4ca401b4c95cc6092f5d5a39f1c8981b10bc58c749ec28aae5e8b5bb5",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Shutter/Single elevated door with shutters and trims.FCStd",
+      "sha256": "ee397fdaa4065e41475a4b0b2247a629a93cfac229c2a8c5f9b4d44d8787c734",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Glass/Simple glass door with handles and transom.FCStd",
+      "sha256": "fb6638185eb896c4e79617a763ab44c3ffa7e3a9664549faed36c56f08710988",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Wood/Double doors with transom and trims.FCStd",
+      "sha256": "928be24448b4c6681fc9b975bfb1586ec22ba79772daea482ea845c72c2a4619",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Generic/Simple door.fcstd",
+      "sha256": "b2e5e1d9b4e55d3b8b4626cc3602bf8a35291503b97860159075ccee8dc7df88",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Wood/Double sliding doors and trims.FCStd",
+      "sha256": "4f43c68e4f35fe50960999b72b63476946bd4e5da8902ee78e3fedfd48f44854",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Shutter/Double doors with shutters, transom and trim.FCStd",
+      "sha256": "6de65056935865701146c99b7ea130e9a62e5165a926acf4dbcdd3e0c6d96cd7",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Metal/slinding double doors with glass and transom.FCStd",
+      "sha256": "744686bd69a95a0a984d06b86372beda0303cf22eb4611c92f2042d07606bb5f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Wood/Double sliding doors with windows and trims.FCStd",
+      "sha256": "75a1cae918ec879f0f8992b5a402649f4092ebedb75df77579e9d2970cd4b94c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Metal/Double doors with glass.FCStd",
+      "sha256": "f4c469300ef532c66604122a2cbdbcd72d60ef0f783fab8f6ece0060c1cdf19e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Shutter/Double elevated doors with shutters and trims.FCStd",
+      "sha256": "0650ba8fc140193afd22cf83980323d3953f21f0cfbce97be6884d34e5f587e7",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Glass/Double glass doors with handles and transom.FCStd",
+      "sha256": "214b9390b7aabd3c27cda2c38d711f07697d46254de1db1ed5ee22ca93f7ddf3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Glass/Double glass doors with lintel and handles.FCStd",
+      "sha256": "9990b01f4d8b32cbd5b6a1f4a827b7ec34c5507d107702b44e3e91f58daf5ddb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Metal/Slinding door 2 sheets with glass.FCStd",
+      "sha256": "522b3b894092ea4f8e46e41caf3b34ffa8a03a788e3bbde6b8293d9a6ab3af1f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Doors/Wood/Sliding_door.fcstd",
+      "sha256": "f08c5975e39443b9569b7c34d77c28cc765e54284b9997367f8b438eef95db20",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Sliding/Sliding_window.fcstd",
+      "sha256": "4ee34d710ff8a26e30d8eff815493f3fe069f594901aa7d3ef78e127ea362f18",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Fixed/Simple window fixed.FCStd",
+      "sha256": "98facf5c4e5dd5fbc0d5c65ed6a114d3a4f69c3177cd71a667812a8038f3c6f9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Fixed/Window fixed double glazed windows with blind.FCStd",
+      "sha256": "35abf69ffc202db57b5a88ab1adc94e81021389a3b387ca3ec8e9f098bd968f6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Casement/ThreePartLeft.FCStd",
+      "sha256": "2b345eb5907fb83c99f3981ff2c171c241a16ff75c2c58a80b1ad143971be81f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Glass-skin/6 frame modules with doors.FCStd",
+      "sha256": "5707d73d0c73e190175df9d5345eaaaa9504f7a739ae5a1ecfd282416cbf7a92",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Fixed/Shutter.FCStd",
+      "sha256": "09ebbdebce34d7ef00a5617a77209d1aadcc6513589657602107cafa74bc0b72",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Maxim-Air/Maxim Air double fixed glass and bind.FCStd",
+      "sha256": "d61ddba50e6c25aa011cc96d4d2d9a06c3b0149be6ff9740c30d9f1c9402d8a7",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Fixed/Window with 3 vertical fixed glass.FCStd",
+      "sha256": "97744f62d40afd56754b5e44c3161eed720f0f862c3d465171078658c3e59ca3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Glass-skin/6 frame modules.FCStd",
+      "sha256": "8b11cbf20e66893e6a386ebd039b8a9337d884d535856fae8f6dea57f11c8387",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Fixed/fixed 2 vertical-panes window.fcstd",
+      "sha256": "dc47dca3163436526f8075b24385022fd59eb232be25e3b7ee148c3644f8805b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Casement/Simple 2-panes window.fcstd",
+      "sha256": "bb862c594dc567b970f0064f71226704aee72af20550be6c6ed4ddf81a4f1e31",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Sash/Sash window.FCStd",
+      "sha256": "71c8c0d5b0b9e39a3a516e4ba3a4cf123eace46407698413f0af0b9378ce67b9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Maxim-Air/Maxim Air with double glazing and blind.FCStd",
+      "sha256": "caf76d8bf89f18db8466933e66b3d5501cdfa6f4031faa69d3f11b07a21c2d94",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Sliding/Sliding 2-panes window.fcstd",
+      "sha256": "854f33b7d9d1fcd3a2c9d472f9617101b34a1348662f4e66671450b83810901c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Maxim-Air/Maxim Air with fixed glass.FCStd",
+      "sha256": "dad56902d8f770c2285efd55c49b3e0044abf8116626506490259256b9d8a06e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Architectural Parts/Windows/Glass-skin/Editable_structural_glazing.FCStd",
+      "sha256": "038414e456c7fe7da62111771a976e876b568e203accaa80ae547878cb1cce19",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_40mm.fcstd",
+      "sha256": "9170f6ee2e29c618e06f450e4857d9b899724daea1cf3c0444ebbc21dd369ba5",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14.fcstd",
+      "sha256": "700b837b9b6a70fa1da9d5e320367b67351f243ba367bbac1bee842e57dc5af9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Electrical Parts/Motors/Vacuum Pump/Mini vacuum pump.FCStd",
+      "sha256": "30707574951b85f8d8021c97ee7df31a7d66e1ae574d45a528cb0b8bb5dba980",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/DC motor/Motors/Motor-CC-3.3V-WlToy911.fcstd",
+      "sha256": "5d116c7f6076b239b8e149cd2c21a60bae5b7f1e881216b473ecb98f5daa8f34",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/DC motor/Mabuchi-Encoder/PlasticWorm.fcstd",
+      "sha256": "8b4025322632f025de5f57fdbd9e3b30cf0fcb1cfbe0f1d082f250475c8f5ba5",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/DC motor/Mabuchi-Encoder/EncoderCircuit.fcstd",
+      "sha256": "7db49817f136a6110757459fcfc2dcf6a0e3a239b6522d66ffc69ee277bb6338",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_40mm_with_connector.fcstd",
+      "sha256": "12ac9bf04fa82d41fa37f6f9eec99a2fbc1c8076aa60668206dcd7acfb9558a4",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/Stepper/NEMA/NEMA_17_with_connector.FCStd",
+      "sha256": "b15057f0f275f592172edb9d5a3d993b796c2688c8d259ce682b749f7a4b0090",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/Stepper/28BYJ-48/28BYJ-48.fcstd",
+      "sha256": "8ada4f03507c66ccd149072a3ce2efeb6fb8e2b074bb2d4f8967ba8b8a094f08",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Electrical Parts/Motors/motor-dfrobot-GB37Y3530-45.8EN.FCStd",
+      "sha256": "24763b4c8cf20b0af1d6875959ba7c911a799225cc699562a39e0db54122d554",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/Linear/gimson_gla750p/gimson_gla750p.FCStd",
+      "sha256": "dc84650897c5a5aa61b9b11f49056882efe619df7be143767fa2e3bd446f2da6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Electrical Parts/Motors/DC motor/Yellow_wheel_65mm/Yellow_wheel_65mm.FCStd",
+      "sha256": "3e0e052b23388261f9308de585e71f779c2ba95fed73e0854af50b2df52e23fe",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14EncoderFull.fcstd",
+      "sha256": "0672e15c0b5667ff8cf5e3321a14106384f7b14cd776dd4f4533b4b342094b96",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Electrical Parts/Motors/DC motor/Motors/Motor-CC-6V.FCStd",
+      "sha256": "50f8dc53509de425acc3be64dd091f6c7c866d7fdbb940db888c9737ec2e61e0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_26mm_with_connector.fcstd",
+      "sha256": "4d4c922341c6ae7589a5431118d28464107eac2b8cd35f0ce479187039f42541",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Motors/Stepper/28BYJ-48/28BYJ-48_gear_horn.fcstd",
+      "sha256": "41c751b134db55b13f0e34babb259838403b0ce09e2a9254dddc6e3d4a2ea945",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Futaba3003/Futaba3003-bottom-bolt.fcstd",
+      "sha256": "59fe54fb7bc72f62720b1139abc1f32148e4a0bd126d81dd368eff5f691dab53",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-big-rounded-horn.fcstd",
+      "sha256": "ed4ba6248f5bb6265591894893b94ed398fe756f44fae5edaa4ea9ee64f0e9f9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-2-arms-small-horn.fcstd",
+      "sha256": "2fe4c9cc3fa576f3f65bf6e25a7909071da5a8fc1737becfa315bc4487f3408b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-6-arm-horn.fcstd",
+      "sha256": "d199288c73c7c07952a88a9e5ab2342d94013595077b04a03d610efd3217b885",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-horn-screw.fcstd",
+      "sha256": "4d9302e01673a98c087149de6f86586595b6145634e7181f6801b9b2498f767f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Futaba3003/Futaba3003-horn-bolt-short-version.fcstd",
+      "sha256": "c21af3798fa4eef9ec4d3c278599bd12ef85b2ceb6e36a13d1fdd74b11d2b479",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Accesories/servo_rod_100mm.fcstd",
+      "sha256": "b30268f4b98a0fb72c8f6f774ab54c40f0e06e8a5ea17c41ba83c65b0ffc15b1",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-bottom-screws.fcstd",
+      "sha256": "de9b4d957de968b5799665b58a1736e0fa38ab2fc514b73c14994a2be10d70c3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-4-arm-horn.fcstd",
+      "sha256": "cb53136226dccd10a9de1bcc06aa7551d5221ced217f9fa6a73b71072e520981",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-small-rounded-horn.fcstd",
+      "sha256": "74a372636c107c3d6109edb3f4fc8c21154bb683759e88bd760e17d388653398",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Emax-ES08A/servo-screw-2x7_5mm.fcstd",
+      "sha256": "75e12b16785f6eced0dbb294e285689872936228bd18646b458d4dffa26f442d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Futaba3003/Futaba3003-big-rounded-horn.fcstd",
+      "sha256": "b022632637b44ddbec732e332ebec6188a7b6c5ae9cb92bf74fdc289ea5a75a0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Futaba3003/Futaba3003-shaft-bolt.fcstd",
+      "sha256": "936ae882126a7dce6220de1f8696810747c4472e79b9674d9729d453319d2361",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Futaba3003/Futaba3003.fcstd",
+      "sha256": "64281262df8a76cda278b32063a6ae97b3c58f1bbe76418a72bc1a67e0691e79",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/Emax-ES08A/servo-rounded-horn.fcstd",
+      "sha256": "b8fe30a07118d372218fc4acfeed094088129e47f1444de51c51377bfb6c425f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electrical Parts/Servos/SG-90/SG90-1-arm-horn.fcstd",
+      "sha256": "d77e1b71731b4e6a3acdad1153372e88dc315dabf23ab6795d98d39bb596356c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/SATA-connectors/sata-data.fcstd",
+      "sha256": "5475151c8bf30c152078733bb54dc08d765d263103304d2c18fecca3976a0578",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/power-connectors/housing-2-54mm-2p.fcstd",
+      "sha256": "cf4069b8f7f1c5b6b9b216e7a3c2d75135fb724fa61fe1d852d2f5a715541446",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/dupont-connectors/dupont-2_54mm-female-connector.fcstd",
+      "sha256": "1a11cc41812887c923dd0f08b25639025287185a6ddcf2061d066e65c6662a1f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/Terminal block/terminal block 2 pin.FCStd",
+      "sha256": "5b1f348061993ec1748db72f7f1cbde54bf13e541945053e7d38514051d3d0c4",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/USB-connectors/USB-2_0-type-B-jack-PCB.fcstd",
+      "sha256": "73616e233e9922ac1a8744d9f23d89e0f4cc01541c85f0744e120d7a152c91b3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/power-connectors/pcb-terminal-block-female-1x4.fcstd",
+      "sha256": "367831160c1faff322f3f51dc9f5d2cf479f3519d264730d6f7c77b3090ac337",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/HDMI-connectors/hdmi-connector.fcstd",
+      "sha256": "14e64d9c29867bf86b336e2dc2db4ed82edf2af292c735e40f7003b979da537f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/female/3pin-female-2.54mm-connector.fcstd",
+      "sha256": "dc07bcdaf23bd32e49a45f5df7321becc268a3ce3e09b6733a1a40ec2e9f378b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/power-connectors/pcb-terminal-block-female-1x6.fcstd",
+      "sha256": "1e94cd5d9dfa91fe76ec096c65fc54fcd36278d5118b2359df40a0164fad5704",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/power-connectors/jack_DC_2.1mm_PCB.fcstd",
+      "sha256": "fc74559fc5205d79bf5b4345329fcbc6e7d2544cd5e107310e078f71224cb89e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/Audio-connectors/3-5mm-audio-jack.fcstd",
+      "sha256": "36e08bd34d53c49311b10feaa87ed662190b4c9c56703e9ee5eb0ad78e04a154",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/USB-connectors/mini-usb-b-female-smd.fcstd",
+      "sha256": "4f2ea5769d096b59eebc6054144113c5c9c3b5302427b473f3a4399a34c4852b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/power-connectors/terminal-block-male-straight-4-ways.fcstd",
+      "sha256": "585b6ff0e9e298cb9c176fd0096759677443ca99d183363d153a40fa62c96412",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/USB-connectors/smd/USB-micro-B.fcstd",
+      "sha256": "e83f54e78a036dd22c72e89b89e5d27a4d8d85e3152452fc8a8b55edb67d9f9f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/power-connectors/pcb-terminal-block-female-1x2.fcstd",
+      "sha256": "08ccc797dea5bce9b8e9c9eb123f19a42d15f0bac1755c51391887e74889dc29",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Connectors/female/3pin-buckled-female-2.54mm-connector.fcstd",
+      "sha256": "9fa5d3be3ea53134e566a1ad6c3dc3f30ff7b864381b8c3099a0a77b9073f8ac",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x9-male-pin-header.fcstd",
+      "sha256": "1e6384b5368801c05e419acec976f0e79f92729ff439a67b37c7fb25fd6bf792",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/female/1x6-female-pin-header.fcstd",
+      "sha256": "9457e20b33a6fe358ae7313ef08051f80c0c63ac82b791800be37dc4aedc4362",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x5-male-pin-header.fcstd",
+      "sha256": "5f325e89ce293051a163ce5310c867b804d3d359e85ba1c345f7fb317f549ad6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/1x3-male-pin-header-right-angle.fcstd",
+      "sha256": "b934f9810f27636ac52157a593104719fcf3721d4f837b32432af0cd069d79a5",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/1x5-male-pin-header.fcstd",
+      "sha256": "6da3a4a0d7ec28b20d2fa2db4d27b062ebdb3b1465730c49348a8d93e166c65a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/parametric_male-pin-right-angle.FCStd",
+      "sha256": "6a4954d7dc20dbcde06c96792a853537bed3efe7c5224e89985ff8600e2e01b3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/female/1x10-female-pin-header.fcstd",
+      "sha256": "3ee9093d21ad400987146b572e231d6284c3bc8fc7ab14e1f11e3e3e77ef96b3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/female/1x8-female-pin-header.fcstd",
+      "sha256": "311bd20d92d007b5fa7f67461f0e88555091589201e7784f0e6ab98e8f79da1c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x18-male-pin-header.fcstd",
+      "sha256": "509b46d8649c7f1040d720381ac5d181267d5efa4a489a695d6b2d2c071ddf35",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/3x6-male-pin-header.fcstd",
+      "sha256": "cbb803c6f0ad69c3d28d572000457c1c497761e18e1a1bf7628a50174d625fd3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x4-male-pin-header.fcstd",
+      "sha256": "0536d0b4df9ba2787d5d286169dfae661ad37d966d0f666829f972c926fd2ba1",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2mm-pitch/2x1-male-pin-header-2mm-pitch.fcstd",
+      "sha256": "bd8142dcfd7dd566c9f291048e8d824b1821d49bda6488dfaba8d87dfe2e09ee",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x1-male-pin-header.fcstd",
+      "sha256": "9fa2b7eb0a9a59aeecafd50061cc4f48208d0bc650b09fbded0c74f402d26e1a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/1x14-male-pin-header.fcstd",
+      "sha256": "23ac6fbbb43ce2e0dc46c44cf400d05eecf874e25713c5024d191aa4d2658a02",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/female/2x18-female-pin-header.fcstd",
+      "sha256": "d56ac756a141c98b567fe62c157e182642e9f8c65d0a19e9b0c0614e0be2b23f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/1x2-male-pin-header-right-angle.fcstd",
+      "sha256": "ac4ab953ba7f9e33e0d80675b5a514e2df21206b612ec5f320a3dd9bc0e7283d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/xtal-2016.fcstd",
+      "sha256": "f69899210708bc6714bb47c0aed601107108dc1d2501a797cd94d2e335a3de00",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/SOT-563.fcstd",
+      "sha256": "0b2b6013aa32ac5c8a0888fa64742c478d81d3d9d58653094d37607bd2717433",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/xtal-3_2x2_5.fcstd",
+      "sha256": "b0a4a44f6f729bf38e3c770e2e41f9487794f5af62b27e1ef6d9db78ce85f3b7",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/PVQFN16.fcstd",
+      "sha256": "abd1af0ca040ca26cf7a65858d1e1cea11fb74280bcf86c7e07f3eeb60c903d3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/WSON-6.fcstd",
+      "sha256": "718c23b529db36481120ef7bbe41d99db526bbb44c3172cf37e417502ec94778",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/MSOP-8.fcstd",
+      "sha256": "e90ceea5334dd5e8c68d60c5e3e666329a17fe78774fc4e7ee110816af0058d1",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/QFN16.fcstd",
+      "sha256": "3a79c71e381879a8d8b5d7e3ab1be72dfe684c9c2b3f3133d6387a4f9eb0bc05",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/PVQFN20.fcstd",
+      "sha256": "f16ffe0f3f614ab21f66a9109bb60f379eb65955d06d885eb7e182bc5c768b78",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/DFN-8-6x5mm.fcstd",
+      "sha256": "640117e3a8b89e515f89aed77e0bbf8d0a9172d60c85e3a499c3596119b53963",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/DFN-2523-6.fcstd",
+      "sha256": "f662e7a8448cbc9ae6d46e292c64c91940a187cc8f746c4b33fa1a7efc907129",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/PQFP-32.fcstd",
+      "sha256": "1a07329f9c63c7e9963e9b36b1c2432e9194d79878b6b7c9366df410f35f0736",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/14SOIC-N.fcstd",
+      "sha256": "2609849023e99facc5bfd2c0e3e1072177d8846356bbaffbb66065ca6705fccc",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/QFN20-5x4.fcstd",
+      "sha256": "2a552184f761a9ac469987ac465acfb2048507201b680c875aa05a28b1d240ee",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/SSOP-28-LD.fcstd",
+      "sha256": "6e718a1bfadc6e63a4117c28e0cc0e600cb26a18f83061c13f552e52554dd639",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/DFN-3030-8.fcstd",
+      "sha256": "030c0af0d040def21ff6e7857f54b82b363c7ba8c705727ec3ca9502aebaea0f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Electronics Parts/IC/SMD/FTDI-QFN-64.fcstd",
+      "sha256": "d33671ba276ef99e4f24c52bc39ffaf51d345195d5e21a95dd9aac58976ae4fb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular/Conections/Extended_retangular_bend.FCStd",
+      "sha256": "a2ce4fe30bc9c6d092fa6ca8fc7403c1b291494156a34370f2ffaf83ef52d42b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular/Duct_linear_rectangular_complete.FCStd",
+      "sha256": "2d54dbc62a2232553438babd0623f5ddc11e8236ad158ab7d02383a20cded8d0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular_oval/Duct_linear_rectangular_oval_complete.FCStd",
+      "sha256": "eec6011543287e3f05e11da6bf7a70dfc7f042eb99e8d811187a4a78f73f88bc",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Oval/Duct_curved_oval_complete.FCStd",
+      "sha256": "044bdf76b06377a1b057a2f27a10b2233a63db33fcd76106f52a9cb757720072",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular_oval/Duct_curved_rectangular_oval_complete.FCStd",
+      "sha256": "92c89d4d342a3c6d287613e6cbc00395c3d16f99ecd4403ad2bc5bbd13588982",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular/Rectangular_duct_reduction.FCStd",
+      "sha256": "2f3cf21aed1aab03b574090322b0decc1521363483dca32131ea94e8fea3c00b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Oval/Duct_linear_oval_complete.FCStd",
+      "sha256": "274364e047ee6c4e8184fa7fedc406511fc36497061ece8b8aab7a1d21043d30",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Flex/Duct_flex_complete.FCStd",
+      "sha256": "e5596d901087cf46e9a9175cfb5c2b22e89bb90fdc97cf68b84f26104e47b93a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular/Conections/Chamfered_rectangular_bend.FCStd",
+      "sha256": "d509e7b3978c45f50afa82f07daa348ecc59e5aab31532c1816b23012199fac4",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Circular/Duct_linear_circular_complete.FCStd",
+      "sha256": "c149acb2e245a64ed5f13d908cdb717ab1e90612bc296bff9eacb82374f76e37",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Circular/Conections/Circular_bend_reduction.FCStd",
+      "sha256": "431df4dd93d77bdfa148d1f94895ceab61fc3742097dbf9656fc014298729ef4",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular_circular/Square_round_transition_duct.FCStd",
+      "sha256": "3a3c19545137edfd5eed625de54e06ad71276ec7ce1b5ff5eacffdf68ab45d5e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Circular_oval/Duct_linear_circular_oval_complete.FCStd",
+      "sha256": "ec6c69f954d2bb58657e16527934b0431c687684b33a5c63ae259bf00ec4d5eb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Rectangular_circular/Duct_linear_rectangular_circular_complete.FCStd",
+      "sha256": "aa2bdb0d3947afc212a861aae8ce922bdacf82f11c38039aaf1f90193f154c8a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Circular/Circular_duct_reduction.FCStd",
+      "sha256": "f25bfdd029b5c1ba9c6e276f7e6807e13cc57d5702377f91f7bd60bf456498b3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "HVAC/Ducts/Circular/Duct_curved_circular_complete.FCStd",
+      "sha256": "fd03be1f23bbbf4c9304c8e207b74f0bf3e8630fd2642eb290f721c3f9ef1bc6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/Euro Palettes/Type 3/euro-palette-type3.FCStd",
+      "sha256": "05cc93600b8142abec343832b29f2376edb88aa3b42d09ebbb0cb11308542417",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-sealing.FCStd",
+      "sha256": "b9a04d792b1f771e5216c885e1e798fb7440880fb8a606b89954c554f3e7e2e6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-cover_top.FCStd",
+      "sha256": "31edb2d749d9665a2f124cfd0880c66bf9497c26defa2c568ce9c8b295b9cee0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-hinge-holder.FCStd",
+      "sha256": "389611f9fd6bba7a6b61d15243562224a501413dd94f18d199d09c1910f82b72",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/plate-thin_bottom.FCStd",
+      "sha256": "afb01fe9c49deed7cf18c5d530db59527c8e4081039cb929dc0221cfde10741c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-wall.FCStd",
+      "sha256": "c87db72e5921d25ebf4cf14c611458a70992aefc814b1d973c39f3869a66beaf",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever-lock.FCStd",
+      "sha256": "2a8f6b204942a3eb3ce58d54e604906bdb04c96a79b98510851fb766b826a0a0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/plate-thick_bottom.FCStd",
+      "sha256": "392682ef5934fdd1fb21f1560e780d509292e4bd8b7fca776e9b022a4e92ac7f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-tongue.FCStd",
+      "sha256": "2482fab83bde0c244b362105dcf1079be1cd9053b7f8425e4685fdc75a8f39d0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-cross-profile.FCStd",
+      "sha256": "7700c4fc18f60989ee0a75668399490a80468e4e7fc0898529098ccf3d79f68d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/cross-member_bottom.FCStd",
+      "sha256": "99d0a2b547dcd076d6387a00f48df351e78bd4a3387fa21d5365271a8536aece",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-member_vertical.FCStd",
+      "sha256": "087a248ed569f6eb36ff120f84f15bb24b4acbe86e7cfd8863283035a77203f6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-brasket-small.FCStd",
+      "sha256": "e5c0fed0eb794d8bdab1c8cbee716fee7058e8db8d7c6edc38a42b7b979883c4",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-hinge.FCStd",
+      "sha256": "952f97637a6850f88158717ac9af27dec7057bd0fb1c51e076e18e1f927e6364",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-cam.FCStd",
+      "sha256": "e11e7077c708609eb1197186682837ab2733af833d56701924bebd93c1e313ce",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Logistics/Shipping Containers/Euro Palettes/Type 6/euro-palette-type6.FCStd",
+      "sha256": "c39bf839fc576c76b6296741fd40aa298e92793f45367004796410eb111408f9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/624ZZ_Ball_Bearing.fcstd",
+      "sha256": "0d63d3c642a646e01ff7c09137e3bbde51766b13aa4fbb67820a6d7895730721",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/608ZZ_Ball_Bearing.fcstd",
+      "sha256": "ad13ff1d1c0ebbaedf19aee6a804938006e1255e44ccd12ed694ebee2a94447f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LM8uu.fcstd",
+      "sha256": "837fbf61300c3bedb27f57c3eacba3a57450ddc30d948991090521a1fcaacff3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/parametric_axial_bearing/parametric_axial_bearing.fcstd",
+      "sha256": "e1ba9d4987bc0da93ec76b5dfbb94f5995ef37118e06ed66604633a03aa020ef",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12-Rail.FCStd",
+      "sha256": "ea54fbff5ea4e3e59f015cf722a783c8465189b4c4c663b2a1b3ccbb9fbb5c58",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/parametric_ball_bearing/Parametric_Ball_Bearing.fcstd",
+      "sha256": "1d91aa2557329d6d106407cf8489a1fca785679bf946be7efc7a437568d54a5a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN9C.FCStd",
+      "sha256": "c35b13ca64139796bb9ef6dc69ed0ea8ff2750e07d90e6872d6efb9cc51f50cf",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12C.FCStd",
+      "sha256": "1dac18bf8f467af2b00ddc1c11f82caee6a8922f01b4904a3d4fcd74598deebf",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/623ZZ_Ball_Bearing.fcstd",
+      "sha256": "c3853122242631ce6fede8d51961961a797377d79ba7340f6f3ab78bc63ecc9a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN7H.FCStd",
+      "sha256": "1baba28630dd76a022d67f378f4f7f3b20eb8c53cfd1b2b21cc2dd40736d0b27",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LM10uu.FCStd",
+      "sha256": "6444f8357f8dadb29864bd4032ddb5e97fd4629f3891829d31aeb94a1342233c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LMK10luu.FCStd",
+      "sha256": "cebcdfecc03878a5165066649ede8e88652aeb531a496035becb091e1ea6416e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN9H.FCStd",
+      "sha256": "cf2fd92258bfe8a0af22c9346021f4a8bd8c02036b1491c69f6b8050ee2e6410",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LM8suu.fcstd",
+      "sha256": "0bed0263c1acde13347bb060fd1b37824709ad766e27c01947735e8118b7251d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN7-12x-Block.FCStd",
+      "sha256": "b8062aa4ce2746c8375cd9e6c35072d477827bea724eca492d762a87c03d5cce",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGNx-XX-Rail.FCStd",
+      "sha256": "00d497790aa53811897b4fce68cb9661c672ed53409242a74dbc2fd2b16028db",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bdx\u2075\u2044\u2081\u2086/Sprocket ANSI simplex \u00bdx\u2075\u2044\u2081\u2086 z25.FCStd",
+      "sha256": "3abd0f8d01c7dee0c83f8b0ea84ca0cff80c4d5a844635bf7752d679386e53cb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bex\u2077\u2044\u2081\u2086/Sprocket ANSI simplex \u00bex\u2077\u2044\u2081\u2086 z20.FCStd",
+      "sha256": "09654632d1c1534655b15cc63a80177dc728f05d98314fbcabae7fbb3996a832",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex 5x2,5/Sprocket ISO606 simplex 5x2,5 z13.FCStd",
+      "sha256": "fa50bf7336b3184c1eeffe01ee2672f659237035ddd3369737eba8a7cd5c12c3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bex\u2077\u2044\u2081\u2086/Sprocket ANSI simplex \u00bex\u2077\u2044\u2081\u2086 z32.FCStd",
+      "sha256": "bd5d850276473e98db5dd8b7c60b9245953b802b1ee0acf312384b180ab4b247",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u215cx\u2077\u2044\u2083\u2082/Sprocket ANSI simplex \u215cx\u2077\u2044\u2083\u2082 z17.FCStd",
+      "sha256": "9b1f7581b1f1ee3ab6e0c766b4f2a4330574864e5bb391ae1bbace63c13b8318",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bdx\u215b/Sprocket ANSI simplex \u00bdx\u215b z10.FCStd",
+      "sha256": "b16b4e0c3cc5d72ab94a89dd87f7e06710695ca8fbd0953f13a242b7835550fc",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Chains/Plate Wheel/ISO 606/Simplex \u00bex\u2077\u2044\u2081\u2086/Plate Wheel simplex \u00bex\u2077\u2044\u2081\u2086.FCStd",
+      "sha256": "ecd8e4dc1841e75a3c7a3f766b6861c95589f4dcab20795ad02440a58f8940a0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Chains/Plate Wheel/ISO 606/Simplex \u215dx\u215c/Plate Wheel simplex \u215dx\u215c.FCStd",
+      "sha256": "6c061cac226eaccd0a2b40b706bc092028882765af973b784c3eaded59e65dbc",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bcx\u215b/Sprocket ISO606 simplex \u00bcx\u215b z17.FCStd",
+      "sha256": "2cc2d5af1dc931946ed0f4f66ec5445f4b058af1e040853e9716b0a5fc09a1ac",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Triplex 1 \u00bcx\u00be/Sprocket ANSI triplex 1 \u00bcx\u00be.FCStd",
+      "sha256": "35e31a48c9e32f0b8719f64f22eb6df127caa6ed4cbcc42d4b8b9b4df4c10c3c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bdx\u215b/Sprocket ANSI simplex \u00bdx\u215b z22.FCStd",
+      "sha256": "555c37f3e659b38b23f50ee5ff8a0e1a49a12f574cdcf6e8a7c0dd9a7df128f5",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u215cx\u2077\u2044\u2083\u2082/Sprocket ANSI simplex \u215cx\u2077\u2044\u2083\u2082 z18.FCStd",
+      "sha256": "1ad1c88b6eda1e5a4d6de0acc641af835bcbddedab41fecf066ebe8f8a6494e3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u215cx\u2077\u2044\u2083\u2082/Sprocket ANSI simplex \u215cx\u2077\u2044\u2083\u2082 z38.FCStd",
+      "sha256": "bbe1d87aadceeee5f837eb0758a217952e32c32915e5a9f1c5d7d22cb7612aa3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bdx\u00bc/Sprocket ANSI simplex \u00bdx\u00bc z17.FCStd",
+      "sha256": "2024ac4348c612883613e3d12b38594ce7e9c4930d9a4d093e4508241b12c64b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bcx\u215b/Sprocket ISO606 simplex \u00bcx\u215b z08.FCStd",
+      "sha256": "cdc6b14cacd4ff27f77cedd736d47139cad9952fa5cb25a7068e2d2e1114b82d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bdx\u00bc/Sprocket ANSI simplex \u00bdx\u00bc z37.FCStd",
+      "sha256": "5a3b6b0e6c14de46710862755e51c4113cb6528e5d4264df95f8264eee4bf10c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/HJC_040/Insert_GND.FCStd",
+      "sha256": "3df24bee4b578364742b8062ef25dea8861b39880527ad81f756562a8b58925c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/PF15/PF15_body.FCStd",
+      "sha256": "922407436d64666ff76eaa5433cdfffd92e1b6e3415778fc238a5ebacae35b86",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/Waterproof_case/Tapa.FCStd",
+      "sha256": "2ba633b2ab271ca178dfb8b0d4bac51a1e574f47a3a37880cec632dd51362b50",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/PL5/LED_holder_assembly.FCStd",
+      "sha256": "6bd38d6500045a6e253051e04225c4e4ca7031c70a9579a815caf94a4068dc7e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/Waterproof_case/Cuerpo.FCStd",
+      "sha256": "45988988413239c583a4ce328b76773ce32882f84590bfe20d92e18c7d580158",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/PF15/PF15_sprat_ring.FCStd",
+      "sha256": "6b7586d68142db9dfe5cae4c5655aca19ad09864d0e7d9c1774f6708367d05c8",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/HJC_040/Assembly.FCStd",
+      "sha256": "33743ff8611cdc72dcbf5831cd501d86f246be95931502afe99aa9ec7ba9f19b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/PL5/LED_holder.FCStd",
+      "sha256": "f6fba22935da24aebb225a45b995a12f997541353aa986bf49d6493caa2346e7",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/PF15/PF15_sprat.FCStd",
+      "sha256": "7454d51a143d8761c791efe701f209df50f7f43978e3c93cffdb86a0a0ea31ef",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/HJC_040/Body.FCStd",
+      "sha256": "cef1d3619170032d30082467af334a2225f6ec444ac87c51da8b99b87c4fe63e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/PF15/PF15_assembly.FCStd",
+      "sha256": "5e72f3be346920383d3cb326c842ab245370d9c7dded44e3c0dca1b85ccb80ea",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/HBS/HBS_2D.FCStd",
+      "sha256": "b655882a113865a478ab5148a83c6806fe554fda3ad4ef98267bca3ed32f2e30",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/Wall_anchor/Wall anchor.FCStd",
+      "sha256": "45edcd30e9cacd8ecacb2057f9120561a8c3b753779d71e63f68cb24acba34bd",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/PF15/PF15_plug.FCStd",
+      "sha256": "d719e07cdf1d0c17590fa855a4f515720a9b0187d11d51163a2c327a845e5866",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/HJC_040/Insert_phase_neutral.FCStd",
+      "sha256": "c415ac59788850c1a4f1bf15d8de8f13d080905e189b81e42fc55a9307f92a0c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Enclosures/Waterproof_case/Tapon.FCStd",
+      "sha256": "ac7150fc4d63d8471f4f1c721c5a3386dff54d720db40bf286c3f767fb912f35",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M4x25 ISO4762 8,8 A2K.FCStd",
+      "sha256": "16cc224514d2993584b45bf7fc5843990f3c47a55d961cfb321ad3dd418fe6d1",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Rod/SKxx Linear Rail Shaft Support.FCStd",
+      "sha256": "1d9f55a33d49fc919afa4e7dc44549094e77b81665d794ba6c02b58909b49f22",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M8x55 ISO4762 8,8 A2K.FCStd",
+      "sha256": "22ee6ca4aec4abadebf6111fe51b9e3246cb7f7507c73d4cf891bed887a97374",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Washers/Metric/DIN93_M18TabWasher.fcstd",
+      "sha256": "f748bf94d295f9250c0d9f0f20586231715095a77cf48e4f34f95815a5021d5d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M36x300 ISO4762 8,8 A2K.FCStd",
+      "sha256": "6ca0ed353643c8baf3f46b876c56a05843f0d7a97f518f7b9a77ea662c0254a6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M24x280 ISO4762 8,8 A2K.FCStd",
+      "sha256": "f1cf9fe69dfea2d305dcb7eedf3f40aaea19e4e32738a87390a00f9e37b0ae55",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M42x260 ISO4762 8,8 A2K.FCStd",
+      "sha256": "c5578e9940cbc0a6115e7385f59210629b08bc5f472cd7f8a75a649b77a587e9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Washers/Metric/ISO7093DIN9021_M6FlatWasher.fcstd",
+      "sha256": "e2129d96832e08dfeaee49a34d604f4faf0eccd05449ca9ec841c7033a14bd21",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M42x180 ISO4762 8,8 A2K.FCStd",
+      "sha256": "dd0297d7eee1fca3a997e6eb33fb617e974ea2a3e04a22235b22f0de11786d68",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M64/M64CloseMax.FCStd",
+      "sha256": "d61ba64ccb0d758ff09a4d5640cf691b3e6cf3ee0fb38e53920b334b9a4191d7",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M10x100 ISO4762 8,8 A2K.FCStd",
+      "sha256": "48f3acca90ea9984c993c8741d7d3287e2f221bb209bbc63bd36bb86963f5a37",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M30x160 ISO4762 8,8 A2K.FCStd",
+      "sha256": "3f6868b1a8bfea4e9d7171d2901d328074c4fbea6604cd8b2e5de8ef8b2246e8",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Normal/M8/M8NormalMax.FCStd",
+      "sha256": "48b7f432eb885de56985c1d79755d8ac39c75b2194caf71e998337e690313acb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Close/U_1_3s8/U_1_3s8CloseMin.FCStd",
+      "sha256": "64b885ccd0f4a6ab54ec827170f601eff1f45c6c22d192711f7b658507ecae1c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M16x100 ISO4762 8,8 A2K.FCStd",
+      "sha256": "658d361d8dc84545dfa9b9a8f28ab170f96b6d3c5dbd0a096282c5ef4edd4fdf",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M16/M16CloseMax.FCStd",
+      "sha256": "0cb6a9cab0e683bfd59490813477cecb02314d2e4292df33d4d14eeddcf0a1d6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/SHF08/SHF08.FCStd",
+      "sha256": "73354b227dcb51427df83e169306b465f171e9c48e9f34be39f33732bd902a13",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/T8_screw_nut/Flange_nut/T8_Flange_nut.FCStd",
+      "sha256": "c0d15ddf327134fd14b0d48acf7c6a054b8bfba5478ccd6e2993e4d3b72cb891",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Mountings/DIN rail EN60715/din_rail.FCStd",
+      "sha256": "53a3f2724bef48b3ee9b60c2b7e5e788cc03419fef966e590e50c06c71cf9552",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/Slot_T_nuts/T_type_square_nut.FCStd",
+      "sha256": "24acf45913e46dee9620312c09fb9f4e419e479e6101b1736aa84fdbda9b5def",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/Joining_plate/X-shape_brackets.FCStd",
+      "sha256": "9206487effe81075d9aab85521c81291dcf8908942539896bb0d3b5de28858e1",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Mountings/Corner/Corner_bracket.FCStd",
+      "sha256": "44852e40042b0b5f587866eef5ef34e81f52404ebea7cdb52c55fff384a5c61c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/LM8UU/LM8UU.FCStd",
+      "sha256": "caf9d1d5729649526a34040257c54513991c4df18ab3be254c7d1fdf893846cb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/SC8UU/SC8UU.FCStd",
+      "sha256": "03608377fdccb82cf5bd3c7a29ff9f2f8244d39dad64c809742992114bfc1583",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/LM8UU/LMXXXUU.FCStd",
+      "sha256": "3a08363ca23ee27e3f1541e48276ddba587ca27bc31bed15fedcb7f7376ec902",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/Joining_plate/Straight_brackets.FCStd",
+      "sha256": "f53c45eca756a052c024f0a3513359437ac032aee3646f326f1fb6256df01380",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/2020_V-slot_Al_extrusion/2020x50_V_slot_profile.FCStd",
+      "sha256": "f92895a6fc8b730fe064a7d2c0866b5936fb4581be2a39a834630b1a45dd5914",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Mountings/Gantry_plate/Gantry_plate_20mm_v_slot.FCStd",
+      "sha256": "5cb97295156ed263cc70852d53a97caf36618da43d0c2d329cb3cc4cea73cfc2",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Mountings/Corner/2020_corner_bracket.FCStd",
+      "sha256": "cc99cdf35b1867ac90a92ba6f34b09da8518a9fd63f369191a7a08d8ac920389",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Mountings/Joining_plate/L_shaped_5_holes.FCStd",
+      "sha256": "8411b93236c7691280585c432ded3b830cf7304939bb54d984f7c91a3fb7b14c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Mountings/Joining_plate/T_shaped_5_holes.FCStd",
+      "sha256": "896d38df306332bebd94c57c9726cce40f87d16b213cbe67ba97be70e4e9e3f3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Mechanical Parts/Mountings/T8_housing_bracket/T8_housing_bracket.FCStd",
+      "sha256": "cbc00874e0926707ddb5cf027d2bd339f2d9bed04b10a7c14ed6cefb65e8e339",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L40x40x5 EN10056 S235JR.FCStd",
+      "sha256": "99ffc3fb40aa5c57c6aef548f69d422311b2357379113ab98709450ea17c37ff",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10059 Square steel bars/Square Bar 50 EN10059 S235JR.FCStd",
+      "sha256": "c434b1e33424b52bbc6653e50051d3cbf0f8851798803dd7886d0ebd2e496c63",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 400x400x20 EN10219 S235JRH.FCStd",
+      "sha256": "7c0e67edf4e022ec2c6e59bb6b1778d643b8656c6605fcd40c5ee8696fe1e6ca",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L110x110x10 EN10056 S235JR.FCStd",
+      "sha256": "71d9ef11952909a925eb063dc5a604a2829a8a33397145cb569537a945f1898a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 120x60x6.3 EN10219 S235JRH.FCStd",
+      "sha256": "3853cceb239710033209f68e7646e7097e98e7a224baadcb31079295aa1f5c4f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 140x140x8 EN10219 S235JRH.FCStd",
+      "sha256": "d78e5131622ed98548d56f06f1857984b714f090ca246171360510479b3ea53a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 200x200x10 EN10219 S235JRH.FCStd",
+      "sha256": "ec32e91aa68ce64e170e9c87e22bb68de973d823e69a0804883b057435f1a90f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10060 Round steel bars/Round Bar 150 EN10060 S235JR.FCStd",
+      "sha256": "fe14817680b16dc446c80c05386e0ac6b3caaea1d8fb0534a181ef104126921c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10056 Unequal Angle Bars/Angle Bar 130x65x12 EN10056 S235JR.FCStd",
+      "sha256": "02a7a0010aca79364aa5fd11735e70b544a50a2626a12efcb2811d3ef02fd08b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 120x120x6 EN10219 S235JRH.FCStd",
+      "sha256": "9bb0754a54fd06586cb9fa397a031ae5cd1f439f344508c76d70c40c9273d85a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L60x60x6 EN10056 S235JR.FCStd",
+      "sha256": "6f49130a6e532e766e662284aedd97977ecd7540f27abac33a5f112d50a57fd1",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 60x15 EN10058 S235JR.FCStd",
+      "sha256": "6f09e8e664f5b67b5ac67fae390c2e1330af395410976f573436467e8a244dd0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/DIN1025-4 HE-M-Profiles/HE-M-Profile 260 DIN1025-4 S235JR.FCStd",
+      "sha256": "5dee74518b11fe87f9052e687d83e18cc88b4571e33361fbfbc9f3e8aebb2c74",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 100x100x5 EN10219 S235JRH.FCStd",
+      "sha256": "2aac33e15f8e807fc8b1db9a1ca1ad7095164f82ab529cd66cceda740a69c51d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 180x100x8 EN10219 S235JRH.FCStd",
+      "sha256": "239fa9ef2ca49fcf26ef941e7f4017d6cdbeec01dfe95e04b1803b418acbcbaa",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 350x350x16 EN10219 S235JRH.FCStd",
+      "sha256": "f313b09d9a759649309ae3a923defb3b0f3f7017679505b8415adb438a1d54fb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/mcp23017/MCP23017_breakout.FCStd",
+      "sha256": "3a8e8cd3341fab01a3b4e52eef8cf4c91dbc4867417a420faf92a895e7c83576",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Shields/smart-lcd-ramps.fcstd",
+      "sha256": "bc6088b984af26ff5044c00cbce1ac03db50d612f4d8f3cb09618efabe3d8839",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Arduino/Freeaduino/freaduino-uno.fcstd",
+      "sha256": "2ff07d98be053fc46d984963676e33eea5a4c5dc1438a27af0669a2d5a1df38f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Arduino/Arduino Nano Rev3/Nano-Rev3_0.fcstd",
+      "sha256": "97b7d7b43bcd4bf90c28daaf73f0f724cf7cc915e1048ec84dd60126fb44f530",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Arduino/Arduino Mega/arduino-mega.fcstd",
+      "sha256": "555c1f58ec7c12b63b709999d13b302b4a81964d661967278a68e9c85a00b289",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Shields/WaveShareSD.fcstd",
+      "sha256": "3181c436c8b5faa627cd6b94359bac3b4356d95e60aa935fc8d9652863dd3a17",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Shields/nano_expansion_shield.fcstd",
+      "sha256": "57f912e138f9e731e2ed3c0aa2b0e042c9ed828a0000e871c24844ba4b237ca6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Shields/bus_pirate.fcstd",
+      "sha256": "61b6435859245a98ed4a78ac3c54d444d5c1b4a09302305e034eb9249212be5d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/ESP32/ESP32_DOIT_DevKit_v1/ESP32_DOIT_DevKit_V1.FCStd",
+      "sha256": "02872cce1e318a21df1ba0c28abb4772474ac477fbbff6c3bd4629ce9c32003f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Reprap/pololu-A500.fcstd",
+      "sha256": "be4259c1d942824ed07d1b349f744328269beda280b0e6bb122f80f6fedb381e",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Raspberry/Raspberry Pi Pico/Raspberry Pi Pico.FCStd",
+      "sha256": "f6f3bfa5df5747d88054aa0d4b6a99128e0e344dd0cd11bf5d51ede0fa126ce5",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Shields/cubieboard2.fcstd",
+      "sha256": "8937b985f6b79939f93ea9df1da5bc260ad0099c6bf4562d796fac63d273d735",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Computing/SingleBoardComputers/Arduino/Arduino UNO/arduinounopcb.FCStd",
+      "sha256": "1adf1b5121c51197c6354951029e7314efb4855d6a21bbc529f8672e144ff831",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "Computing/SingleBoardComputers/Arduino/Arduino Giga R1 Wifi/arduino_giga_r1_wifi.FCStd",
+      "sha256": "055ad3ded6b8386c481c89ad0b1276028bca6a56c2eaf13bfe34e1fa929fab91",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Computing/SingleBoardComputers/Shields/radio/Nordic NRF24L01_plus.fcstd",
+      "sha256": "823efafa97db7d93e5c5c539d54936a88315f59b7788e826e6510b4d59718047",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/3D_Printer_Extruder_Support.py",
+      "sha256": "db45054ed2286cf94d1d55fdb3341708928367f87ef12c4da1602f5616a95ae7",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Braille.py",
+      "sha256": "b4aaf8e3786526903394b95bc1716dae23bcfb012d198701b6eb2a186f0c3269",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Classic_OCC_Bottle.py",
+      "sha256": "b3c8c8819fa84e9610e97986711f3a9f17603723f5d750a0b69151d575893adc",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported scene syntax",
+      "path": "examples/Involute_Gear.py",
+      "sha256": "c47cef91ff62ee11588fc02c801ba54dbca101caef2b90c99047f3fb66836668",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Numpy.py",
+      "sha256": "17964f209f74cb75d0798f8a613b7b78e0d0a8a3e00f93a6a618108d4a6de924",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Panel_with_Various_Holes_for_Connector_Installation.py",
+      "sha256": "a6915e093227bb80c6d7ab506cc14ab898175577a43d56582c29786a07f2fa72",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Parametric_Enclosure.py",
+      "sha256": "60c7eaf2a6952ce0ba79d6d3fb288ff08595f7bd56d2915fad3480bf7371d654",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported scene syntax",
+      "path": "examples/Reinforce_Junction_UsingFillet.py",
+      "sha256": "6a70eb3c57b014500ee3510d782dd298d10d1051d516be0263969ce88dba97bd",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Remote_Enclosure.py",
+      "sha256": "3716c5ce2e66e65d0dabca68567001fc3c113b4ce746e34ce4bb052fb2c119d1",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Resin_Mold.py",
+      "sha256": "21748a811dc09da90f83f57e153919099600305091bf5e39f9443c6ba1ac02e3",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Shelled_Cube_Inside_Chamfer_With_Logical_Selector_Operators.py",
+      "sha256": "c8b12f3fa3b53b0f91d7fedecf9e69fdf440f4fee97b3501c1f18e843d925443",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported statement",
+      "path": "examples/Tetrakaidecahedron.py",
+      "sha256": "5875105584c4d093beb0b43b5a50c05572dd8945bd962da7e17574453b01a769",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/Thread.py",
+      "sha256": "6a02a176ac1b909e309419921ee1d71db62c037ab61ec0f44250e5e231880dbb",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported import",
+      "path": "examples/cylindrical_gear.py",
+      "sha256": "f3ab4151815e54149736cf75723fa4a4791cb61cad753513130066cccc924068",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported statement",
+      "path": "examples/door.py",
+      "sha256": "32b2036a2fb1bd075324e0f78e01b62ecb2abd9d0a65a727cab44eec70e59fe0",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported import",
+      "path": "examples/hexagonal_drawers/assembly.py",
+      "sha256": "6ba8202ae15a99543136267eba05a1f95aaad6f8d06c58eecef32e1acf96772a",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/hexagonal_drawers/base.py",
+      "sha256": "b948bf8d546619e1c6e561d91b57f7d7905087f459ea690b62b3d29071261b38",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported import",
+      "path": "examples/hexagonal_drawers/organiser_3_125_bits.py",
+      "sha256": "65eb838b09ca8996593cf8e5927445a92bd3c8bb21a6702eb8920d3f80b30d57",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported import",
+      "path": "examples/hexagonal_drawers/organiser_blank.py",
+      "sha256": "be9e07ade9440a36904430709cc6e7da80c929e712cf750116b414d693827722",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unsupported import",
+      "path": "examples/hexagonal_drawers/organiser_collets.py",
+      "sha256": "27ad7f1f150b29c3f3678292f5b6f397f56552ba7ff319a57a57a67ff7b438f8",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "unexpected statements or arguments",
+      "path": "examples/tray.py",
+      "sha256": "ef7e4fb60361206b847a7ef4934ad95dadba6bdfe7dafbe02912c6cac20c1535",
+      "source": "cadquery",
+      "training_approved": false,
+      "translated": false
+    }
+  ],
+  "scope": "Static scene recognition across the entire independent inventory, including single parts. No geometry, placement or edit claims."
+}
