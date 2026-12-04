@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-10 · Evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:3vw;color:#173548;background:#f2f6f6;font:16px/1.55 system-ui}
+h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(2.1rem,5vw,4rem);margin:.2em 0}h2{margin-top:0}small{color:#006b61;font-weight:bold;letter-spacing:.12em}
+section{padding:clamp(16px,3vw,32px);background:white;border:1px solid #cadada;border-radius:14px;margin:18px 0;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px;border-bottom:1px solid #dae6e5}
+td:first-child,th:first-child{text-align:left}td:nth-child(3){font-weight:bold;color:#006b61}
+button,input,select{font:inherit;color:inherit;padding:.45em;border-radius:6px;border:1px solid #92aaa8;background:white;max-width:100%}
+button,summary{cursor:pointer}details{padding:.6em 0;border-top:1px solid #dce7e6}pre{overflow:auto;max-height:450px;background:#edf4f3;padding:14px;font-size:.85rem}
+#step{width:100%;accent-color:#00776d}svg{background:#142e42;border-radius:10px;width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}p,summary{overflow-wrap:anywhere}#instruction{font-weight:bold}label{display:inline-block;margin:4px}
+@media(max-width:700px){.grid{display:block}td,th{padding:5px;font-size:.86rem}}
+</style>
+<small>FORMACAD &nbsp; / &nbsp; GEN-10</small>
+<h1>What changed after the edit?</h1>
+<p>Follow a saved conversation, compare the readers and inspect individual successes and failures. All data is embedded in this file.</p>
+<section><h2>A six-turn design edit</h2>
+<div class="grid"><div><svg id="drawing" viewBox="-82 -48 164 96" role="img" aria-label="Top view of the hole, window and boss"></svg>
+<p>Black is a through cut. Green is a raised boss. Dimensions are in millimetres.</p></div>
+<div><label for="step" id="turn"></label><input type="range" min="0" value="0" id="step">
+<p id="instruction"></p><p id="delta"></p><div id="rules"></div></div></div>
+<p>This replays saved geometry. The starting graph is the reviewed Gen-9 example. Follow-up edits use a limited command grammar and geometry checks.</p></section>
+<section><h2>Can the reader preserve design intent?</h2>
+<p>A verified answer matches the target graph and the original and edited solids. A blocked control requires a question or refusal. The isolated column runs only the larger reader.</p>
+<table id="language"></table><p id="limits"></p>
+<p>These wording tests are AI-written. Several descriptions refer to each layout. The historical documentation experiment below measures a separate task.</p></section>
+<section><h2>Training and editing experiments</h2><p id="dialog"></p>
+<h3>Two sizes on the new measurement prompts</h3><table id="sizes"></table><p id="overlap"></p><h3>Transformer scaling</h3><p>Exact graphs before checking solids. Both sizes saw the same synthetic training requests. The two decoders use different measurement rules.</p>
+<table id="scaling"></table>
+<h3>Which numbers describe lengths?</h3><p id="native"></p><table id="human"></table>
+<p>The historical detector is optional. These counts measure individual number labels. They do not establish complete design accuracy on independent human requests.</p><div id="experiments"></div></section>
+<section><h2>Historical regression</h2><p id="history"></p>
+<details><summary>Scores by suite</summary><table id="suites"></table></details></section>
+<section><h2>Inspect a prediction</h2>
+<label>Set <select id="set"><option value="">All cases</option></select></label>
+<label>Outcome <select id="filter"><option value="">All</option><option value="gain">Gained</option><option value="loss">Lost</option><option value="wrong">Wrong direct proposal</option><option value="miss">Any failed case</option></select></label>
+<label>Find <input id="query" type="search"></label>
+<p id="count" aria-live="polite"></p><div id="list"></div><button id="more">Show more</button></section>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id);
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function row(id,cells,tag='td'){const tr=add($(id),'tr','');for(const c of cells)add(tr,tag,c)}
+const session=data['conversation/session'],states=[...session.undo.map(x=>x.request),session.request];
+$('step').max=session.history.length;
+function draw(){
+ const i=Number($('step').value),r=states[i],h=session.history[i-1],links=r.relations||{};
+ const terms=f=>f.terms||[f],value=k=>typeof k==='number'?k:links[k]?terms(links[k]).reduce((v,t)=>v+t.scale*value(t.source),links[k].offset):r.parameters[k];
+ $('turn').textContent='Turn '+i+' of '+session.history.length;
+ $('instruction').textContent=h?h.text:'Starting plate with three linked features';
+ $('delta').textContent=h?Object.entries(h.changed_mm).map(([k,v])=>k+' → '+v+' mm').join(' · '):'Move the slider to see how each instruction changes the design.';
+ const svg=$('drawing');svg.replaceChildren();$('rules').replaceChildren();
+ function shape(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e)}
+ shape('rect',{x:-value('width')/2,y:-value('depth')/2,width:value('width'),height:value('depth'),fill:'#d2e1e5'});
+ for(const f of r.features){const x=value(f.x),y=-value(f.y);
+ if(f.kind==='rectangle'){const w=value(f.length),h=value(f.width);shape('rect',{x:x-w/2,y:y-h/2,width:w,height:h,fill:'#101821'})}
+ else shape('circle',{cx:x,cy:y,r:value(f.diameter)/2,fill:f.kind==='boss'?'#008675':'#101821'})}
+ for(const [k,f] of Object.entries(links))add($('rules'),'div',k+' = '+terms(f).map(t=>t.scale+' × '+t.source).join(' + ')+(f.offset?' + '+f.offset:'')+' → '+Number(value(k).toFixed(4)));
+}
+$('step').oninput=draw;draw();
+const versions=['gen9','gen10','isolated'],language=data.wording.rows;
+row('language',['Evaluation','Gen-9','Gen-10','Isolated'],'th');
+function group(label,rows,links=false){
+ row('language',[label,...versions.map(v=>{
+ if(!links)return rows.filter(r=>r[v].ok).length+'/'+rows.length;
+ const totals=Object.entries(data.wording.totals).filter(([k])=>k.startsWith('new_')).map(([,t])=>t[v].links);
+ return totals.reduce((n,t)=>n+t.correct,0)+'/'+totals.reduce((n,t)=>n+t.expected,0)})])
+}
+const prior=language.filter(r=>r.suite.startsWith('new_')&&r.request);
+group('Gen-9 wording · verified designs',prior);group('Gen-9 wording · correct links',prior,true);
+group('Gen-9 wording · blocked controls',language.filter(r=>r.suite==='new_control'));
+for(const k of ['metric','mixed','prose','control'])group('New measurements · '+k,language.filter(r=>r.suite==='measure_'+k));
+const paired=data.wording.paired;
+row('language',['Mixed verified and control blocked',...versions.map(v=>paired[v].mixed_and_control+'/'+paired.n)]);
+$('limits').textContent='Across all '+language.length+' wording cases, Gen-10 made '+language.filter(r=>r.gen10.outcome==='wrong_direct').length+' incorrect direct proposals.';
+const d=data.dialog,h=data.human;
+$('dialog').textContent=d.correct+' of '+d.turns+' scripted turns matched expectations across '+d.sessions+' conversations, including questions and refusals. '+d.matching+' of '+d.solids+' final and edited solids matched. On alternative follow-up phrasings, '+d.paraphrases.exact+' of '+d.paraphrases.n+' produced the intended edit.';
+row('sizes',['Style','Small alone','Large alone'],'th');
+for(const key of ['metric','mixed','prose','control']){
+ const group=language.filter(r=>r.suite==='measure_'+key);
+ row('sizes',[key,...['small','isolated'].map(v=>group.filter(r=>r[v].ok).length+'/'+group.length)]);
+}
+const overlap=data.measure.overlap;
+$('overlap').textContent=overlap.shared_prompts+' exact normalized prompts and '+overlap.shared_graphs+' exact layouts repeated training data. '+overlap.familiar_orders+' of '+overlap.layouts+' operation orders appeared in training.';
+row('scaling',['Requests','Small · old','Large · old','Small · new','Large · new'],'th');
+for(const [key,title] of [['gen9_development','Gen-9 development'],['synthetic','Synthetic holdout'],['unit_variant','Converted units']]){
+ const v=data.scaling[key];row('scaling',[title,...['small_model9','large_model9','small_model10','large_model10'].map(k=>(v.scores[k].exact||0)+'/'+v.n)]);
+}
+$('native').textContent=h.training.passages+' FreeCAD passages supplied training labels. '+h.native_links.train+' training measurements and '+h.native_links.product+' held-out measurements were checked against native files.';
+row('human',['Held-out source','Unit rule','Synthetic training','Historical training'],'th');
+for(const [key,title] of [['product','FreeCAD chapter'],['cadquery','CadQuery']]){
+ const t=h.evaluation[key].scores;row('human',[title,...['explicit_unit','synthetic','historical'].map(k=>t[k].correct+'/'+t[k].n)]);
+}
+for(const [k,label] of [['scaling','Transformer size and decoding'],['human','Measurements in historical writing'],['dialog','Scripted follow-up edits']]){
+ const d=add($('experiments'),'details','');add(d,'summary',label);d.ontoggle=()=>{if(d.open&&d.children.length===1)add(d,'pre',JSON.stringify(data[k],null,2))};
+}
+const s=data.summary;
+$('history').textContent=s.n+' cases recomputed. '+s.gains+' gained and '+s.losses+' lost. Suites use their own acceptance criteria.';
+row('suites',['Suite','Gen-9','Gen-10','Wrong direct'],'th');
+for(const [k,v] of Object.entries(s.suites))row('suites',[k,v.gen9.passed+'/'+v.n,v.gen10.passed+'/'+v.n,v.gen10.silent_wrong]);
+const rows=[...language,...data.history],suite=r=>r.text?r.suite:'Historical / '+r.suite+' / '+r.task,pass=v=>v.ok??v.passed;
+for(const k of [...new Set(rows.map(suite))].sort())add($('set'),'option',k).value=k;
+let limit=30;
+function show(){
+ const q=$('query').value.toLowerCase(),filter=$('filter').value;
+ const found=rows.filter(r=>{
+ const a=pass(r.gen9),b=pass(r.gen10),wrong=r.gen10.outcome==='wrong_direct'||(!b&&r.gen10.returned&&!r.gen10.asked);
+ return (!$('set').value||suite(r)===$('set').value)&&(r.text||r.prompt).toLowerCase().includes(q)&&(!filter||({gain:!a&&b,loss:a&&!b,wrong,miss:!b})[filter])});
+ $('count').textContent=found.length+' matching cases';$('list').replaceChildren();
+ for(const r of found.slice(0,limit)){
+ const d=add($('list'),'details','');add(d,'summary',(pass(r.gen10)?'Pass':'Miss')+' · '+suite(r)+' · '+(r.text||r.prompt));
+ d.ontoggle=()=>{if(d.open&&d.children.length===1)add(d,'pre',JSON.stringify(r,null,2))};
+ }
+ $('more').hidden=found.length<=limit;
+}
+for(const id of ['query','set','filter'])$(id).oninput=()=>{limit=30;show()};
+$('more').onclick=()=>{limit+=30;show()};show();
+</script></html>

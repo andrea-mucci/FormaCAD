@@ -107,16 +107,16 @@ def anchors(tags):
 
 
 class Reader(nn.Module):
-    def __init__(self, vocab):
+    def __init__(self, vocab, *, width=64, layers=1):
         super().__init__()
-        d = 64
+        d = width
         self.embed = nn.Embedding(len(vocab) + 2, d, padding_idx=0)
         self.local = nn.Sequential(
             nn.Conv1d(d, d, 7, padding=3), nn.GELU(), nn.Conv1d(d, d, 5, padding=2)
         )
         self.encoder = nn.TransformerEncoder(
             nn.TransformerEncoderLayer(d, 4, d * 2, 0.07, batch_first=True),
-            1,
+            layers,
             enable_nested_tensor=False,
         )
         self.tag = nn.Linear(d, len(TAGS))
@@ -166,7 +166,7 @@ class Reader(nn.Module):
 @lru_cache(maxsize=4)
 def load(path=WEIGHTS):
     obj = torch.load(path, map_location="cpu", weights_only=True)
-    net = Reader(obj["vocab"])
+    net = Reader(obj["vocab"], **obj.get("architecture", {}))
     net.load_state_dict(obj["state"])
     return net.eval(), obj["vocab"]
 
@@ -191,10 +191,10 @@ def _resolve(words, ops):
     return None
 
 
-def _compile(text, ts, labels):
+def _compile(text, ts, labels, *, unit_map=None):
     """Check explicit evidence against both predictions before compiling a graph."""
     words = [t.word for t in ts]
-    unit = units(ts)
+    unit = units(ts) if unit_map is None else unit_map
     tags = [TAGS[r[0]] for r in labels]
     anchors = [i for i, t in enumerate(tags) if t.startswith("op:")]
     ops = [tags[i][3:] for i in anchors]

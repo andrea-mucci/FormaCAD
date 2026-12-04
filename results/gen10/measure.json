@@ -1,0 +1,2929 @@
+{
+  "overlap": {
+    "familiar_orders": 8,
+    "familiar_structures": 6,
+    "layouts": 8,
+    "prompts": 32,
+    "shared_graphs": 0,
+    "shared_prompts": 0,
+    "training": 6400
+  },
+  "rows": [
+    {
+      "edit": {
+        "depth": 79.03125,
+        "f1_diameter": 12.7625,
+        "f1_x": -30.90625,
+        "f1_y": 7.125,
+        "f2_diameter": 16.15625,
+        "f2_height": 5.1875,
+        "f2_x": 32.21875,
+        "thickness": 10.25,
+        "width": 151.28125
+      },
+      "layout": 1,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "height": "f2_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 79,
+          "f1_diameter": 12.7,
+          "f1_x": -31,
+          "f1_y": 7,
+          "f2_diameter": 16,
+          "f2_height": 5,
+          "f2_x": 32,
+          "thickness": 10,
+          "width": 151
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "height": "f2_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 79.0,
+            "f1_diameter": 12.7,
+            "f1_x": -31.0,
+            "f1_y": 7.0,
+            "f2_diameter": 16.0,
+            "f2_height": 5.0,
+            "f2_x": 32.0,
+            "thickness": 10.0,
+            "width": 151.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 151 x 79 x 10 mm. Hole X -31 mm Y 7 mm diameter 12.7 mm. Boss X 32 mm Y same as feature 1 diameter 16 mm height 5 mm."
+    },
+    {
+      "edit": {
+        "depth": 79.03125,
+        "f1_diameter": 12.7625,
+        "f1_x": -30.90625,
+        "f1_y": 7.125,
+        "f2_diameter": 16.15625,
+        "f2_height": 5.1875,
+        "f2_x": 32.21875,
+        "thickness": 10.25,
+        "width": 151.28125
+      },
+      "layout": 1,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "height": "f2_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 79,
+          "f1_diameter": 12.7,
+          "f1_x": -31,
+          "f1_y": 7,
+          "f2_diameter": 16,
+          "f2_height": 5,
+          "f2_x": 32,
+          "thickness": 10,
+          "width": 151
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "height": "f2_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 79.0,
+            "f1_diameter": 12.7,
+            "f1_x": -31.0,
+            "f1_y": 7.0,
+            "f2_diameter": 16.0,
+            "f2_height": 5.0,
+            "f2_x": 32.0,
+            "thickness": 10.0,
+            "width": 151.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 151 x 79 x 10 mm. Hole X -3.1 cm Y 7 mm diameter 0.5 in. Boss X 32 mm Y same as feature 1 diameter 1.6 cm height 5 mm."
+    },
+    {
+      "edit": {
+        "depth": 79.03125,
+        "f1_diameter": 12.7625,
+        "f1_x": -30.90625,
+        "f1_y": 7.125,
+        "f2_diameter": 16.15625,
+        "f2_height": 5.1875,
+        "f2_x": 32.21875,
+        "thickness": 10.25,
+        "width": 151.28125
+      },
+      "layout": 1,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "height": "f2_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 79,
+          "f1_diameter": 12.7,
+          "f1_x": -31,
+          "f1_y": 7,
+          "f2_diameter": 16,
+          "f2_height": 5,
+          "f2_x": 32,
+          "thickness": 10,
+          "width": 151
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": false,
+        "outcome": "refused"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 151 x 79 x 10 mm. Drill a hole 12.7 in diameter at (-31,7). Put a boss at X 32, tracking the hole Y, diameter 16 and height 5."
+    },
+    {
+      "edit": null,
+      "layout": 1,
+      "request": null,
+      "small": {
+        "ok": true,
+        "outcome": "asked",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "height": "f2_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 79.0,
+            "f1_diameter": 12.7,
+            "f1_x": -31.0,
+            "f1_y": 7.0,
+            "f2_diameter": 16.0,
+            "f2_height": 5.0,
+            "f2_x": 32.0,
+            "thickness": 10.0,
+            "width": 151.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_control",
+      "text": "Plate 151 x 79 x 10 mm. Hole X -3.1 cm Y 7 mm diameter 0.5 in or 10 mm. Boss X 32 mm Y same as feature 1 diameter 1.6 cm height 5 mm."
+    },
+    {
+      "edit": {
+        "depth": 84.03125,
+        "f1_diameter": 18.0625,
+        "f1_recess": 3.09375,
+        "f1_x": -32.875,
+        "f1_y": -7.84375,
+        "f2_length": 25.5875,
+        "f2_width": 14.21875,
+        "f2_x": 26.25,
+        "thickness": 11.28125,
+        "width": 139.3125
+      },
+      "layout": 2,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 84,
+          "f1_diameter": 18,
+          "f1_recess": 3,
+          "f1_x": -33,
+          "f1_y": -8,
+          "f2_length": 25.4,
+          "f2_width": 14,
+          "f2_x": 26,
+          "thickness": 11,
+          "width": 139
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f1_recess",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 84.0,
+            "f1_diameter": 18.0,
+            "f1_recess": 3.0,
+            "f1_x": -33.0,
+            "f1_y": -8.0,
+            "f2_length": 25.4,
+            "f2_width": 14.0,
+            "f2_x": 26.0,
+            "thickness": 11.0,
+            "width": 139.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 139 x 84 x 11 mm. Pocket X -33 mm Y -8 mm diameter 18 mm depth 3 mm. Window X 26 mm Y opposite of feature 1 length 25.4 mm width 14 mm."
+    },
+    {
+      "edit": {
+        "depth": 84.03125,
+        "f1_diameter": 18.0625,
+        "f1_recess": 3.09375,
+        "f1_x": -32.875,
+        "f1_y": -7.84375,
+        "f2_length": 25.5875,
+        "f2_width": 14.21875,
+        "f2_x": 26.25,
+        "thickness": 11.28125,
+        "width": 139.3125
+      },
+      "layout": 2,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 84,
+          "f1_diameter": 18,
+          "f1_recess": 3,
+          "f1_x": -33,
+          "f1_y": -8,
+          "f2_length": 25.4,
+          "f2_width": 14,
+          "f2_x": 26,
+          "thickness": 11,
+          "width": 139
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f1_recess",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 84.0,
+            "f1_diameter": 18.0,
+            "f1_recess": 3.0,
+            "f1_x": -33.0,
+            "f1_y": -8.0,
+            "f2_length": 25.4,
+            "f2_width": 14.0,
+            "f2_x": 26.0,
+            "thickness": 11.0,
+            "width": 139.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 139 x 84 x 11 mm. Pocket X -33 mm Y -0.8 cm diameter 18 mm depth 3 mm. Window X 2.6 cm Y opposite of feature 1 length 1 inch width 14 mm."
+    },
+    {
+      "edit": {
+        "depth": 84.03125,
+        "f1_diameter": 18.0625,
+        "f1_recess": 3.09375,
+        "f1_x": -32.875,
+        "f1_y": -7.84375,
+        "f2_length": 25.5875,
+        "f2_width": 14.21875,
+        "f2_x": 26.25,
+        "thickness": 11.28125,
+        "width": 139.3125
+      },
+      "layout": 2,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 84,
+          "f1_diameter": 18,
+          "f1_recess": 3,
+          "f1_x": -33,
+          "f1_y": -8,
+          "f2_length": 25.4,
+          "f2_width": 14,
+          "f2_x": 26,
+          "thickness": 11,
+          "width": 139
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f1_recess",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 84.0,
+            "f1_diameter": 18.0,
+            "f1_recess": 3.0,
+            "f1_x": -33.0,
+            "f1_y": -8.0,
+            "f2_length": 25.4,
+            "f2_width": 14.0,
+            "f2_x": 26.0,
+            "thickness": 11.0,
+            "width": 139.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 139 x 84 x 11 mm. Cut a pocket 18 in diameter and 3 deep at (-33,-8). Add a 25.4 by 14 window at X 26. Set its Y opposite to the pocket Y."
+    },
+    {
+      "edit": null,
+      "layout": 2,
+      "request": null,
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "suite": "measure_control",
+      "text": "Plate 139 x 84 x 11 mm. Pocket X -33 mm Y -0.8 cm diameter 18 mm depth unknown. Window X 2.6 cm Y opposite of feature 1 length 1 inch width 14 mm."
+    },
+    {
+      "edit": {
+        "depth": 82.03125,
+        "f1_diameter": 10.0625,
+        "f1_x": -37.90625,
+        "f1_y": 4.125,
+        "thickness": 9.15625,
+        "width": 158.1875
+      },
+      "layout": 3,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 82,
+          "f1_diameter": 10,
+          "f1_x": -38,
+          "f1_y": 4,
+          "thickness": 9,
+          "width": 158
+        },
+        "relations": {
+          "f2_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f2_x": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_x"
+          },
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 82.0,
+            "f1_diameter": 10.0,
+            "f1_x": -38.0,
+            "f1_y": 4.0,
+            "thickness": 9.0,
+            "width": 158.0
+          },
+          "relations": {
+            "f2_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            },
+            "f2_x": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f1_x"
+            },
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 158 x 82 x 9 mm. Hole X -38 mm Y 4 mm diameter 10 mm. Hole X opposite of feature 1 Y same as feature 1 diameter same as feature 1."
+    },
+    {
+      "edit": {
+        "depth": 82.03125,
+        "f1_diameter": 10.0625,
+        "f1_x": -37.90625,
+        "f1_y": 4.125,
+        "thickness": 9.15625,
+        "width": 158.1875
+      },
+      "layout": 3,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 82,
+          "f1_diameter": 10,
+          "f1_x": -38,
+          "f1_y": 4,
+          "thickness": 9,
+          "width": 158
+        },
+        "relations": {
+          "f2_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f2_x": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_x"
+          },
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 82.0,
+            "f1_diameter": 10.0,
+            "f1_x": -38.0,
+            "f1_y": 4.0,
+            "thickness": 9.0,
+            "width": 158.0
+          },
+          "relations": {
+            "f2_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            },
+            "f2_x": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f1_x"
+            },
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 158 x 82 x 9 mm. Hole X -3.8 cm Y 0.4 cm diameter 10 mm. Hole X opposite of feature 1 Y same as feature 1 diameter same as feature 1."
+    },
+    {
+      "edit": {
+        "depth": 82.03125,
+        "f1_diameter": 10.0625,
+        "f1_x": -37.90625,
+        "f1_y": 4.125,
+        "thickness": 9.15625,
+        "width": 158.1875
+      },
+      "layout": 3,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 82,
+          "f1_diameter": 10,
+          "f1_x": -38,
+          "f1_y": 4,
+          "thickness": 9,
+          "width": 158
+        },
+        "relations": {
+          "f2_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f2_x": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_x"
+          },
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": false,
+        "outcome": "refused"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 158 x 82 x 9 mm. The first hole goes at (-38,4), 10 in diameter. Mirror its X for the second hole. Link the second Y and diameter to the first."
+    },
+    {
+      "edit": null,
+      "layout": 3,
+      "request": null,
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "suite": "measure_control",
+      "text": "Plate 158 x 82 x 9 mm. Hole X -3.8 cm Y 0.4 cm radius or diameter 10 mm. Hole X opposite of feature 1 Y same as feature 1 diameter same as feature 1."
+    },
+    {
+      "edit": {
+        "depth": 75.03125,
+        "f1_diameter": 20.0625,
+        "f1_height": 6.44375,
+        "f1_x": -31.875,
+        "f1_y": -4.84375,
+        "f2_recess": 4.1875,
+        "f2_x": 31.21875,
+        "f2_y": 6.25,
+        "thickness": 12.28125,
+        "width": 147.3125
+      },
+      "layout": 4,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 75,
+          "f1_diameter": 20,
+          "f1_height": 6.35,
+          "f1_x": -32,
+          "f1_y": -5,
+          "f2_recess": 4,
+          "f2_x": 31,
+          "f2_y": 6,
+          "thickness": 12,
+          "width": 147
+        },
+        "relations": {
+          "f2_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f2_recess",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 75.0,
+            "f1_diameter": 20.0,
+            "f1_height": 6.35,
+            "f1_x": -32.0,
+            "f1_y": -5.0,
+            "f2_recess": 4.0,
+            "f2_x": 31.0,
+            "f2_y": 6.0,
+            "thickness": 12.0,
+            "width": 147.0
+          },
+          "relations": {
+            "f2_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 147 x 75 x 12 mm. Boss X -32 mm Y -5 mm diameter 20 mm height 6.35 mm. Pocket X 31 mm Y 6 mm diameter same as feature 1 depth 4 mm."
+    },
+    {
+      "edit": {
+        "depth": 75.03125,
+        "f1_diameter": 20.0625,
+        "f1_height": 6.44375,
+        "f1_x": -31.875,
+        "f1_y": -4.84375,
+        "f2_recess": 4.1875,
+        "f2_x": 31.21875,
+        "f2_y": 6.25,
+        "thickness": 12.28125,
+        "width": 147.3125
+      },
+      "layout": 4,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 75,
+          "f1_diameter": 20,
+          "f1_height": 6.35,
+          "f1_x": -32,
+          "f1_y": -5,
+          "f2_recess": 4,
+          "f2_x": 31,
+          "f2_y": 6,
+          "thickness": 12,
+          "width": 147
+        },
+        "relations": {
+          "f2_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f2_recess",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 75.0,
+            "f1_diameter": 20.0,
+            "f1_height": 6.35,
+            "f1_x": -32.0,
+            "f1_y": -5.0,
+            "f2_recess": 4.0,
+            "f2_x": 31.0,
+            "f2_y": 6.0,
+            "thickness": 12.0,
+            "width": 147.0
+          },
+          "relations": {
+            "f2_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 147 x 75 x 12 mm. Boss X -32 mm Y -5 mm diameter 2 cm height 0.25 inches. Pocket X 31 mm Y 6 mm diameter same as feature 1 depth 0.4 cm."
+    },
+    {
+      "edit": {
+        "depth": 75.03125,
+        "f1_diameter": 20.0625,
+        "f1_height": 6.44375,
+        "f1_x": -31.875,
+        "f1_y": -4.84375,
+        "f2_recess": 4.1875,
+        "f2_x": 31.21875,
+        "f2_y": 6.25,
+        "thickness": 12.28125,
+        "width": 147.3125
+      },
+      "layout": 4,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 75,
+          "f1_diameter": 20,
+          "f1_height": 6.35,
+          "f1_x": -32,
+          "f1_y": -5,
+          "f2_recess": 4,
+          "f2_x": 31,
+          "f2_y": 6,
+          "thickness": 12,
+          "width": 147
+        },
+        "relations": {
+          "f2_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f2_recess",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 75.0,
+            "f1_diameter": 20.0,
+            "f1_height": 6.35,
+            "f1_x": -32.0,
+            "f1_y": -5.0,
+            "f2_recess": 4.0,
+            "f2_x": 31.0,
+            "f2_y": 6.0,
+            "thickness": 12.0,
+            "width": 147.0
+          },
+          "relations": {
+            "f2_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 147 x 75 x 12 mm. Raise a boss at (-32,-5), 20 in diameter. Cut a pocket at (31,6) to depth 4. Match the pocket diameter to the boss. Make the boss 6.35 high."
+    },
+    {
+      "edit": null,
+      "layout": 4,
+      "request": null,
+      "small": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "suite": "measure_control",
+      "text": "Plate 147 x 75 x 12 mm. Boss X -32 mm Y -5 mm diameter 2 cm height 0.25 to 0.5 inches. Pocket X 31 mm Y 6 mm diameter same as feature 1 depth 0.4 cm."
+    },
+    {
+      "edit": {
+        "depth": 86.03125,
+        "f1_length": 24.0625,
+        "f1_width": 13.09375,
+        "f1_x": -28.875,
+        "f1_y": 8.15625,
+        "f2_width": 17.1875,
+        "f2_x": 34.21875,
+        "f2_y": -8.75,
+        "thickness": 10.28125,
+        "width": 153.3125
+      },
+      "layout": 5,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "f1_length",
+            "mirror": "none",
+            "width": "f1_width",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 86,
+          "f1_length": 24,
+          "f1_width": 13,
+          "f1_x": -29,
+          "f1_y": 8,
+          "f2_width": 17,
+          "f2_x": 34,
+          "f2_y": -9,
+          "thickness": 10,
+          "width": 153
+        },
+        "relations": {
+          "f2_length": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_length"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 86.0,
+            "f1_length": 24.0,
+            "f1_width": 13.0,
+            "f1_x": -29.0,
+            "f1_y": 8.0,
+            "f2_width": 17.0,
+            "f2_x": 34.0,
+            "f2_y": -9.0,
+            "thickness": 10.0,
+            "width": 153.0
+          },
+          "relations": {
+            "f2_length": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_length"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 153 x 86 x 10 mm. Window X -29 mm Y 8 mm length 24 mm width 13 mm. Window X 34 mm Y -9 mm length same as feature 1 width 17 mm."
+    },
+    {
+      "edit": {
+        "depth": 86.03125,
+        "f1_length": 24.0625,
+        "f1_width": 13.09375,
+        "f1_x": -28.875,
+        "f1_y": 8.15625,
+        "f2_width": 17.1875,
+        "f2_x": 34.21875,
+        "f2_y": -8.75,
+        "thickness": 10.28125,
+        "width": 153.3125
+      },
+      "layout": 5,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "f1_length",
+            "mirror": "none",
+            "width": "f1_width",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 86,
+          "f1_length": 24,
+          "f1_width": 13,
+          "f1_x": -29,
+          "f1_y": 8,
+          "f2_width": 17,
+          "f2_x": 34,
+          "f2_y": -9,
+          "thickness": 10,
+          "width": 153
+        },
+        "relations": {
+          "f2_length": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_length"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 86.0,
+            "f1_length": 24.0,
+            "f1_width": 13.0,
+            "f1_x": -29.0,
+            "f1_y": 8.0,
+            "f2_width": 17.0,
+            "f2_x": 34.0,
+            "f2_y": -9.0,
+            "thickness": 10.0,
+            "width": 153.0
+          },
+          "relations": {
+            "f2_length": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_length"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 153 x 86 x 10 mm. Window X -2.9 cm Y 8 mm length 2.4 cm width 13 mm. Window X 34 mm Y -9 mm length same as feature 1 width 1.7 cm."
+    },
+    {
+      "edit": {
+        "depth": 86.03125,
+        "f1_length": 24.0625,
+        "f1_width": 13.09375,
+        "f1_x": -28.875,
+        "f1_y": 8.15625,
+        "f2_width": 17.1875,
+        "f2_x": 34.21875,
+        "f2_y": -8.75,
+        "thickness": 10.28125,
+        "width": 153.3125
+      },
+      "layout": 5,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "f1_length",
+            "mirror": "none",
+            "width": "f1_width",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 86,
+          "f1_length": 24,
+          "f1_width": 13,
+          "f1_x": -29,
+          "f1_y": 8,
+          "f2_width": 17,
+          "f2_x": 34,
+          "f2_y": -9,
+          "thickness": 10,
+          "width": 153
+        },
+        "relations": {
+          "f2_length": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_length"
+          }
+        }
+      },
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false,
+        "outcome": "refused"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 153 x 86 x 10 mm. Put a window at (-29,8) and another window at (34,-9). Their widths are 13 and 17 respectively. Make the first length 24 and link the second length to it."
+    },
+    {
+      "edit": null,
+      "layout": 5,
+      "request": null,
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "suite": "measure_control",
+      "text": "Plate 153 x 86 x 10 mm. Window X -2.9 cm Y 8 mm length 2.4 cm width 13 mm. Window X 34 mm Y -9 mm length same as feature 1 width unspecified."
+    },
+    {
+      "edit": {
+        "depth": 88.03125,
+        "f1_diameter": 8.0625,
+        "f1_x": -41.90625,
+        "f1_y": 9.125,
+        "f2_length": 22.15625,
+        "f2_width": 12.1875,
+        "f2_x": 0.21875,
+        "f3_height": 4.25,
+        "f3_x": 42.28125,
+        "thickness": 12.3125,
+        "width": 162.34375
+      },
+      "layout": 6,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 88,
+          "f1_diameter": 8,
+          "f1_x": -42,
+          "f1_y": 9,
+          "f2_length": 22,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 4,
+          "f3_x": 42,
+          "thickness": 12,
+          "width": 162
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f3_diameter",
+              "height": "f3_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 88.0,
+            "f1_diameter": 8.0,
+            "f1_x": -42.0,
+            "f1_y": 9.0,
+            "f2_length": 22.0,
+            "f2_width": 12.0,
+            "f2_x": 0.0,
+            "f3_height": 4.0,
+            "f3_x": 42.0,
+            "thickness": 12.0,
+            "width": 162.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            },
+            "f3_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            },
+            "f3_y": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f2_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 162 x 88 x 12 mm. Hole X -42 mm Y 9 mm diameter 8 mm. Window X 0 mm Y same as feature 1 length 22 mm width 12 mm. Boss X 42 mm Y opposite of feature 2 diameter same as feature 1 height 4 mm."
+    },
+    {
+      "edit": {
+        "depth": 88.03125,
+        "f1_diameter": 8.0625,
+        "f1_x": -41.90625,
+        "f1_y": 9.125,
+        "f2_length": 22.15625,
+        "f2_width": 12.1875,
+        "f2_x": 0.21875,
+        "f3_height": 4.25,
+        "f3_x": 42.28125,
+        "thickness": 12.3125,
+        "width": 162.34375
+      },
+      "layout": 6,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 88,
+          "f1_diameter": 8,
+          "f1_x": -42,
+          "f1_y": 9,
+          "f2_length": 22,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 4,
+          "f3_x": 42,
+          "thickness": 12,
+          "width": 162
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f3_diameter",
+              "height": "f3_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 88.0,
+            "f1_diameter": 8.0,
+            "f1_x": -42.0,
+            "f1_y": 9.0,
+            "f2_length": 22.0,
+            "f2_width": 12.0,
+            "f2_x": 0.0,
+            "f3_height": 4.0,
+            "f3_x": 42.0,
+            "thickness": 12.0,
+            "width": 162.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            },
+            "f3_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            },
+            "f3_y": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f2_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 162 x 88 x 12 mm. Hole X -4.2 cm Y 9 mm diameter 8 mm. Window X 0 mm Y same as feature 1 length 2.2 cm width 12 mm. Boss X 42 mm Y opposite of feature 2 diameter same as feature 1 height 0.4 cm."
+    },
+    {
+      "edit": {
+        "depth": 88.03125,
+        "f1_diameter": 8.0625,
+        "f1_x": -41.90625,
+        "f1_y": 9.125,
+        "f2_length": 22.15625,
+        "f2_width": 12.1875,
+        "f2_x": 0.21875,
+        "f3_height": 4.25,
+        "f3_x": 42.28125,
+        "thickness": 12.3125,
+        "width": 162.34375
+      },
+      "layout": 6,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 88,
+          "f1_diameter": 8,
+          "f1_x": -42,
+          "f1_y": 9,
+          "f2_length": 22,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 4,
+          "f3_x": 42,
+          "thickness": 12,
+          "width": 162
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        }
+      },
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": false,
+        "outcome": "refused"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 162 x 88 x 12 mm. Put a hole 8 in diameter at (-42,9). Add a window at X 0, length 22 and width 12. Add a boss at X 42, height 4. Link window Y to hole Y, boss Y to negative window Y and boss diameter to hole diameter."
+    },
+    {
+      "edit": null,
+      "layout": 6,
+      "request": null,
+      "small": {
+        "ok": true,
+        "outcome": "asked",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f3_diameter",
+              "height": "f3_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 88.0,
+            "f1_diameter": 8.0,
+            "f1_x": -42.0,
+            "f1_y": 9.0,
+            "f2_length": 22.0,
+            "f2_width": 12.0,
+            "f2_x": 0.0,
+            "f3_height": 4.0,
+            "f3_x": 42.0,
+            "thickness": 12.0,
+            "width": 162.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            },
+            "f3_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            },
+            "f3_y": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f2_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_control",
+      "text": "Plate 162 x 88 x 12 mm. Hole X -4.2 cm Y 9 mm diameter 8 mm. Window X 0 mm Y same as feature 1 length 2.2 cm width 12 mm. Boss X 42 mm Y opposite of feature 2 diameter same as feature 1 height 0.4 cm or 9 mm."
+    },
+    {
+      "edit": {
+        "depth": 83.03125,
+        "f1_diameter": 16.0625,
+        "f1_recess": 3.09375,
+        "f1_x": -38.875,
+        "f1_y": -6.84375,
+        "f2_diameter": 15.1875,
+        "f2_recess": 4.21875,
+        "f2_x": 0.25,
+        "f2_y": 6.28125,
+        "f3_x": 39.3125,
+        "thickness": 11.34375,
+        "width": 157.375
+      },
+      "layout": 7,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 83,
+          "f1_diameter": 16,
+          "f1_recess": 3,
+          "f1_x": -39,
+          "f1_y": -7,
+          "f2_diameter": 15,
+          "f2_recess": 4,
+          "f2_x": 0,
+          "f2_y": 6,
+          "f3_x": 39,
+          "thickness": 11,
+          "width": 157
+        },
+        "relations": {
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f2_diameter"
+          },
+          "f3_recess": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_recess"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "exact": false,
+        "nominal": false,
+        "ok": false,
+        "outcome": "wrong_direct",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f1_recess",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f2_recess",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f3_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f3_recess",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 83.0,
+            "f1_diameter": 16.0,
+            "f1_recess": 3.0,
+            "f1_x": -39.0,
+            "f1_y": -7.0,
+            "f2_diameter": 15.0,
+            "f2_x": 0.0,
+            "f2_y": 6.0,
+            "f3_recess": 4.0,
+            "f3_x": 39.0,
+            "thickness": 11.0,
+            "width": 157.0
+          },
+          "relations": {
+            "f2_recess": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_recess"
+            },
+            "f3_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f2_diameter"
+            },
+            "f3_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 157 x 83 x 11 mm. Pocket X -39 mm Y -7 mm diameter 16 mm depth 3 mm. Pocket X 0 mm Y 6 mm diameter 15 mm depth 4 mm. Pocket X 39 mm Y same as feature 1 diameter same as feature 2 depth same as feature 1."
+    },
+    {
+      "edit": {
+        "depth": 83.03125,
+        "f1_diameter": 16.0625,
+        "f1_recess": 3.09375,
+        "f1_x": -38.875,
+        "f1_y": -6.84375,
+        "f2_diameter": 15.1875,
+        "f2_recess": 4.21875,
+        "f2_x": 0.25,
+        "f2_y": 6.28125,
+        "f3_x": 39.3125,
+        "thickness": 11.34375,
+        "width": 157.375
+      },
+      "layout": 7,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 83,
+          "f1_diameter": 16,
+          "f1_recess": 3,
+          "f1_x": -39,
+          "f1_y": -7,
+          "f2_diameter": 15,
+          "f2_recess": 4,
+          "f2_x": 0,
+          "f2_y": 6,
+          "f3_x": 39,
+          "thickness": 11,
+          "width": 157
+        },
+        "relations": {
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f2_diameter"
+          },
+          "f3_recess": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_recess"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "exact": false,
+        "nominal": false,
+        "ok": false,
+        "outcome": "wrong_direct",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f1_recess",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f2_recess",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f3_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f3_recess",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 83.0,
+            "f1_diameter": 16.0,
+            "f1_recess": 3.0,
+            "f1_x": -39.0,
+            "f1_y": -7.0,
+            "f2_diameter": 15.0,
+            "f2_x": 0.0,
+            "f2_y": 6.0,
+            "f3_recess": 4.0,
+            "f3_x": 39.0,
+            "thickness": 11.0,
+            "width": 157.0
+          },
+          "relations": {
+            "f2_recess": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_recess"
+            },
+            "f3_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f2_diameter"
+            },
+            "f3_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 157 x 83 x 11 mm. Pocket X -39 mm Y -7 mm diameter 1.6 cm depth 3 mm. Pocket X 0 mm Y 6 mm diameter 15 mm depth 0.4 cm. Pocket X 3.9 cm Y same as feature 1 diameter same as feature 2 depth same as feature 1."
+    },
+    {
+      "edit": {
+        "depth": 83.03125,
+        "f1_diameter": 16.0625,
+        "f1_recess": 3.09375,
+        "f1_x": -38.875,
+        "f1_y": -6.84375,
+        "f2_diameter": 15.1875,
+        "f2_recess": 4.21875,
+        "f2_x": 0.25,
+        "f2_y": 6.28125,
+        "f3_x": 39.3125,
+        "thickness": 11.34375,
+        "width": 157.375
+      },
+      "layout": 7,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 83,
+          "f1_diameter": 16,
+          "f1_recess": 3,
+          "f1_x": -39,
+          "f1_y": -7,
+          "f2_diameter": 15,
+          "f2_recess": 4,
+          "f2_x": 0,
+          "f2_y": 6,
+          "f3_x": 39,
+          "thickness": 11,
+          "width": 157
+        },
+        "relations": {
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f2_diameter"
+          },
+          "f3_recess": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_recess"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": false,
+        "outcome": "refused"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 157 x 83 x 11 mm. Pocket one goes at (-39,-7), 16 across and 3 deep. Pocket two goes at (0,6), 15 across and 4 deep. Pocket three has X 39. Follow the first for Y and depth and the second for diameter."
+    },
+    {
+      "edit": null,
+      "layout": 7,
+      "request": null,
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "suite": "measure_control",
+      "text": "Plate 157 x 83 x 11 mm. Pocket X -39 mm Y -7 mm diameter 1.6 cm depth 3 mm. Pocket X 0 mm Y 6 mm diameter 15 mm depth 0.4 cm. Pocket X 3.9 cm Y same as feature 1 diameter same as feature 2 depth same as either earlier feature."
+    },
+    {
+      "edit": {
+        "depth": 77.03125,
+        "f1_diameter": 19.0625,
+        "f1_height": 5.09375,
+        "f1_x": -29.875,
+        "f1_y": 5.15625,
+        "f2_diameter": 6.5375,
+        "f2_x": 25.61875,
+        "f2_y": -7.75,
+        "thickness": 9.28125,
+        "width": 149.3125
+      },
+      "layout": 8,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 77,
+          "f1_diameter": 19,
+          "f1_height": 5,
+          "f1_x": -30,
+          "f1_y": 5,
+          "f2_diameter": 6.35,
+          "f2_x": 25.4,
+          "f2_y": -8,
+          "thickness": 9,
+          "width": 149
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 77.0,
+            "f1_diameter": 19.0,
+            "f1_height": 5.0,
+            "f1_x": -30.0,
+            "f1_y": 5.0,
+            "f2_diameter": 6.35,
+            "f2_x": 25.4,
+            "f2_y": -8.0,
+            "thickness": 9.0,
+            "width": 149.0
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_metric",
+      "text": "Plate 149 x 77 x 9 mm. Boss X -30 mm Y 5 mm diameter 19 mm height 5 mm. Hole X 25.4 mm Y -8 mm diameter 6.35 mm."
+    },
+    {
+      "edit": {
+        "depth": 77.03125,
+        "f1_diameter": 19.0625,
+        "f1_height": 5.09375,
+        "f1_x": -29.875,
+        "f1_y": 5.15625,
+        "f2_diameter": 6.5375,
+        "f2_x": 25.61875,
+        "f2_y": -7.75,
+        "thickness": 9.28125,
+        "width": 149.3125
+      },
+      "layout": 8,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 77,
+          "f1_diameter": 19,
+          "f1_height": 5,
+          "f1_x": -30,
+          "f1_y": 5,
+          "f2_diameter": 6.35,
+          "f2_x": 25.4,
+          "f2_y": -8,
+          "thickness": 9,
+          "width": 149
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 77.0,
+            "f1_diameter": 19.0,
+            "f1_height": 5.0,
+            "f1_x": -30.0,
+            "f1_y": 5.0,
+            "f2_diameter": 6.35,
+            "f2_x": 25.4,
+            "f2_y": -8.0,
+            "thickness": 9.0,
+            "width": 149.0
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_mixed",
+      "text": "Plate 149 x 77 x 9 mm. Boss X -3 cm Y 5 mm diameter 19 mm height 5 mm. Hole X 1 in Y -8 mm diameter 0.25 in."
+    },
+    {
+      "edit": {
+        "depth": 77.03125,
+        "f1_diameter": 19.0625,
+        "f1_height": 5.09375,
+        "f1_x": -29.875,
+        "f1_y": 5.15625,
+        "f2_diameter": 6.5375,
+        "f2_x": 25.61875,
+        "f2_y": -7.75,
+        "thickness": 9.28125,
+        "width": 149.3125
+      },
+      "layout": 8,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 77,
+          "f1_diameter": 19,
+          "f1_height": 5,
+          "f1_x": -30,
+          "f1_y": 5,
+          "f2_diameter": 6.35,
+          "f2_x": 25.4,
+          "f2_y": -8,
+          "thickness": 9,
+          "width": 149
+        }
+      },
+      "small": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 77.0,
+            "f1_diameter": 19.0,
+            "f1_height": 5.0,
+            "f1_x": -30.0,
+            "f1_y": 5.0,
+            "f2_diameter": 6.35,
+            "f2_x": 25.4,
+            "f2_y": -8.0,
+            "thickness": 9.0,
+            "width": 149.0
+          }
+        },
+        "route": "model10"
+      },
+      "suite": "measure_prose",
+      "text": "Plate 149 x 77 x 9 mm. Add a boss at (-30,5), 19 in diameter and 5 high. Drill a through hole 6.35 in diameter at (25.4,-8)."
+    },
+    {
+      "edit": null,
+      "layout": 8,
+      "request": null,
+      "small": {
+        "error": "No valid solid. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "suite": "measure_control",
+      "text": "Plate 149 x 77 x 9 mm. Boss X -3 cm Y 5 mm diameter 19 mm height 5 mm. Hole X unknown Y -8 mm diameter 0.25 in."
+    }
+  ],
+  "totals": {
+    "measure_control": {
+      "n": 8,
+      "small": {
+        "asked": 2,
+        "links": {
+          "correct": 0,
+          "expected": 0,
+          "predicted": 0
+        },
+        "passed": 8,
+        "refused": 6,
+        "verified": 0,
+        "verified_routes": {},
+        "wrong_direct": 0
+      }
+    },
+    "measure_metric": {
+      "n": 8,
+      "small": {
+        "asked": 0,
+        "links": {
+          "correct": 12,
+          "expected": 13,
+          "predicted": 13
+        },
+        "passed": 7,
+        "refused": 0,
+        "verified": 7,
+        "verified_routes": {
+          "model10": 7
+        },
+        "wrong_direct": 1
+      }
+    },
+    "measure_mixed": {
+      "n": 8,
+      "small": {
+        "asked": 0,
+        "links": {
+          "correct": 12,
+          "expected": 13,
+          "predicted": 13
+        },
+        "passed": 7,
+        "refused": 0,
+        "verified": 7,
+        "verified_routes": {
+          "model10": 7
+        },
+        "wrong_direct": 1
+      }
+    },
+    "measure_prose": {
+      "n": 8,
+      "small": {
+        "asked": 0,
+        "links": {
+          "correct": 2,
+          "expected": 13,
+          "predicted": 2
+        },
+        "passed": 3,
+        "refused": 5,
+        "verified": 3,
+        "verified_routes": {
+          "model10": 3
+        },
+        "wrong_direct": 0
+      }
+    }
+  },
+  "weights_sha256": "5c6e0fa200136621f4e12763fee213a72806aa3f8dd4b88a9ef81e6eee933a76"
+}

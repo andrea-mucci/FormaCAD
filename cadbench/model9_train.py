@@ -248,7 +248,7 @@ def public_rows():
         yield render(r)
 
 
-def train(path, extra=(), epochs=8):
+def train(path, extra=(), epochs=8, *, architecture=None):
     torch.set_num_threads(3)
     torch.manual_seed(902)
     rows = [m.encode_row(row) for row in public_rows()]
@@ -260,7 +260,7 @@ def train(path, extra=(), epochs=8):
     for i, (words, labels) in enumerate(rows):
         x[i, : len(words)] = torch.tensor([vocab[t] for t in words])
         y[i, : len(words)] = torch.tensor(labels)
-    net = m.Reader(vocab)
+    net = m.Reader(vocab, **(architecture or {}))
     print(sum(p.numel() for p in net.parameters()), len(rows), flush=True)
     opt = torch.optim.AdamW(net.parameters(), lr=0.003)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs, eta_min=0.0003)
@@ -297,6 +297,7 @@ def train(path, extra=(), epochs=8):
             loss=history,
             synthetic=count,
             extra=len(rows) - count,
+            **({"architecture": architecture} if architecture else {}),
         ),
         Path(path),
     )

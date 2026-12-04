@@ -97,12 +97,12 @@ def links(rows, v):
     return result
 
 
-def summary(rows):
+def summary(rows, versions=VERSIONS):
     result = {}
     for key in sorted({r["suite"] for r in rows}):
         group = [r for r in rows if r["suite"] == key]
         counts = dict(n=len(group))
-        for v in VERSIONS:
+        for v in versions:
             outcomes = Counter(r[v]["outcome"] for r in group)
             counts[v] = dict(
                 passed=sum(r[v]["ok"] for r in group),

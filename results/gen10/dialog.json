@@ -1,0 +1,1707 @@
+{
+  "correct": 40,
+  "matching": 17,
+  "outcomes": {
+    "applied": 23,
+    "ask": 4,
+    "cancelled": 1,
+    "refused": 10,
+    "undone": 2
+  },
+  "paraphrases": {
+    "context": "Set the hole Y to -8 mm",
+    "exact": 6,
+    "n": 12,
+    "rows": [
+      {
+        "exact": true,
+        "status": "applied",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "Actually, make it -1 cm."
+      },
+      {
+        "exact": true,
+        "status": "applied",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "Decrease that by 2 mm"
+      },
+      {
+        "exact": false,
+        "status": "refused",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "Move it down two millimetres"
+      },
+      {
+        "exact": false,
+        "status": "refused",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "I meant minus ten on Y"
+      },
+      {
+        "exact": true,
+        "status": "applied",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Set its diameter to 10 mm"
+      },
+      {
+        "exact": true,
+        "status": "applied",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Change the diameter of the hole to 1 cm"
+      },
+      {
+        "exact": false,
+        "status": "refused",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Make the hole 10 mm across"
+      },
+      {
+        "exact": false,
+        "status": "refused",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Can we bring its diameter down to ten?"
+      },
+      {
+        "exact": true,
+        "status": "applied",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "Tie the boss Y to opposite of the window Y"
+      },
+      {
+        "exact": true,
+        "status": "applied",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "Set f3_y to -1 * f2_y"
+      },
+      {
+        "exact": false,
+        "status": "refused",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "Keep the boss as far from the centerline as the window, on the other side"
+      },
+      {
+        "exact": false,
+        "status": "refused",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "From now on mirror the window's Y for the boss"
+      }
+    ],
+    "wrong_applied": 0
+  },
+  "passed": 7,
+  "rows": [
+    {
+      "checks": [
+        {
+          "edit": {},
+          "ok": true
+        },
+        {
+          "edit": {
+            "f1_y": 8
+          },
+          "ok": true
+        },
+        {
+          "edit": {
+            "f1_x": -42,
+            "f3_x": 44
+          },
+          "ok": true
+        },
+        {
+          "edit": {
+            "f1_diameter": 14
+          },
+          "ok": true
+        }
+      ],
+      "final": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 78,
+          "f1_diameter": 10.0,
+          "f1_x": -36,
+          "f1_y": -11.7,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_x": {
+            "offset": 2.0,
+            "terms": [
+              {
+                "scale": 0.5,
+                "source": "f1_x"
+              },
+              {
+                "scale": 0.5,
+                "source": "f3_x"
+              }
+            ]
+          },
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 1.0,
+            "scale": 2,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 2.0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        }
+      },
+      "initial": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 78,
+          "f1_diameter": 12,
+          "f1_x": -36,
+          "f1_y": 7,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "name": "chained",
+      "passed": true,
+      "turns": [
+        {
+          "changed_mm": {
+            "f3_diameter": 25.0
+          },
+          "correct": true,
+          "expected": [
+            "f3_diameter",
+            {
+              "offset": 1,
+              "scale": 2,
+              "source": "f1_diameter"
+            }
+          ],
+          "reply": "f3_diameter = 25 mm ({\"offset\": 1.0, \"scale\": 2, \"source\": \"f1_diameter\"}). Review the resulting design.",
+          "request_sha256": "ff2e078f75600332be9aaa4684959551eb3c506a31b6e9478c7201331c8b5db7",
+          "status": "applied",
+          "text": "Set the boss diameter to twice the hole diameter plus 1 mm"
+        },
+        {
+          "changed_mm": {
+            "f2_x": 2.0
+          },
+          "correct": true,
+          "expected": [
+            "f2_x",
+            {
+              "offset": 2,
+              "terms": [
+                {
+                  "scale": 0.5,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 0.5,
+                  "source": "f3_x"
+                }
+              ]
+            }
+          ],
+          "reply": "f2_x = 2 mm ({\"offset\": 2.0, \"terms\": [{\"scale\": 0.5, \"source\": \"f1_x\"}, {\"scale\": 0.5, \"source\": \"f3_x\"}]}). Review the resulting design.",
+          "request_sha256": "980f5c283f2c545f0a7c1e9263067ea016330b4b123fd244fd3fb5c30775d7a4",
+          "status": "applied",
+          "text": "Link the window x to halfway between the hole x and the boss x plus 2 mm"
+        },
+        {
+          "changed_mm": {
+            "f3_y": -5.0
+          },
+          "correct": true,
+          "expected": [
+            "f3_y",
+            {
+              "offset": 2,
+              "scale": -1,
+              "source": "f2_y"
+            }
+          ],
+          "reply": "f3_y = -5 mm ({\"offset\": 2.0, \"scale\": -1, \"source\": \"f2_y\"}). Review the resulting design.",
+          "request_sha256": "3747a6e9b482d026bd93f1140883d8300d1e578f967b3f9ee433db31b882e4c8",
+          "status": "applied",
+          "text": "Link the boss y to opposite of the window y plus 2 mm"
+        },
+        {
+          "changed_mm": {
+            "f1_y": -12.7,
+            "f2_y": -12.7,
+            "f3_y": 14.7
+          },
+          "correct": true,
+          "expected": [
+            "f1_y",
+            -12.7
+          ],
+          "reply": "f1_y = -12.7 mm (independent). Review the resulting design.",
+          "request_sha256": "2a350cae31eac2646bd429bf4fb685a2aaea6fe4f4f0dcbe535204b4b685d3b8",
+          "status": "applied",
+          "text": "Set the hole y to -1/2 inch"
+        },
+        {
+          "changed_mm": {
+            "f1_y": -11.7,
+            "f2_y": -11.7,
+            "f3_y": 13.7
+          },
+          "correct": true,
+          "expected": [
+            "f1_y",
+            -11.7
+          ],
+          "reply": "f1_y = -11.7 mm (independent). Review the resulting design.",
+          "request_sha256": "da9e60a84c8d50fcff8ed435b708df50331a4b69bfd04422deee8386340a20d8",
+          "status": "applied",
+          "text": "Increase it by 1 mm"
+        },
+        {
+          "changed_mm": {
+            "f1_diameter": 10.0,
+            "f3_diameter": 21.0
+          },
+          "correct": true,
+          "expected": [
+            "f1_diameter",
+            10
+          ],
+          "reply": "f1_diameter = 10 mm (independent). Review the resulting design.",
+          "request_sha256": "d45a72abdfb522d9754633687d16e7b4d1e7ddbeb4d046a0aa1f1fda624d457e",
+          "status": "applied",
+          "text": "Set its diameter to 1 cm"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "edit": {},
+          "ok": true
+        },
+        {
+          "edit": {
+            "f1_diameter": 16
+          },
+          "ok": true
+        },
+        {
+          "edit": {
+            "f2_width": 15
+          },
+          "ok": true
+        }
+      ],
+      "final": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 78,
+          "f1_diameter": 12,
+          "f1_x": -36,
+          "f1_y": 7,
+          "f2_length": 18,
+          "f2_width": 12.0,
+          "f2_x": 0,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0.0,
+            "scale": 1,
+            "source": "f2_width"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "initial": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 78,
+          "f1_diameter": 12,
+          "f1_x": -36,
+          "f1_y": 7,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "name": "same_nominal_new_driver",
+      "passed": true,
+      "turns": [
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f2_width",
+            {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            }
+          ],
+          "reply": "f2_width = 12 mm ({\"offset\": 0.0, \"scale\": 1, \"source\": \"f1_diameter\"}). Review the resulting design.",
+          "request_sha256": "6664ed14f41528caf2f1383c26a62ed9a0f19ff1f69b713d81fa74099b08b991",
+          "status": "applied",
+          "text": "Tie the window width to the hole diameter"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f3_diameter",
+            {
+              "offset": 0,
+              "scale": 1,
+              "source": "f2_width"
+            }
+          ],
+          "reply": "f3_diameter = 12 mm ({\"offset\": 0.0, \"scale\": 1, \"source\": \"f2_width\"}). Review the resulting design.",
+          "request_sha256": "dcb3c69f53a13f5a399e44fbca9b870eb5179a42da89064512988332fab410f4",
+          "status": "applied",
+          "text": "Tie the boss diameter to the window width"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f2_width",
+            12
+          ],
+          "reply": "f2_width = 12 mm (independent). Review the resulting design.",
+          "request_sha256": "6be435b6e714abe6ce1a27036ecdcb0dcf6b04c2caa7e612a83383cccb96b4e8",
+          "status": "applied",
+          "text": "Unlink the window width"
+        },
+        {
+          "changed_mm": {
+            "f2_width": 14.0,
+            "f3_diameter": 14.0
+          },
+          "correct": true,
+          "expected": [
+            "f2_width",
+            14
+          ],
+          "reply": "f2_width = 14 mm (independent). Review the resulting design.",
+          "request_sha256": "33fdbb3188b47a5b5202598252336b537112ad989d4a8cc4c9d7d1f0dd4cb550",
+          "status": "applied",
+          "text": "Increase it by 2 mm"
+        },
+        {
+          "changed_mm": {
+            "f2_width": 12.0,
+            "f3_diameter": 12.0
+          },
+          "correct": true,
+          "expected": "undone",
+          "reply": "Restored the previous design and conversation focus.",
+          "request_sha256": "6be435b6e714abe6ce1a27036ecdcb0dcf6b04c2caa7e612a83383cccb96b4e8",
+          "status": "undone",
+          "text": "Undo"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "edit": {},
+          "ok": true
+        },
+        {
+          "edit": {
+            "f3_diameter": 20
+          },
+          "ok": true
+        }
+      ],
+      "final": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 8,
+          "f1_x": -33,
+          "f1_y": 3,
+          "f2_x": 31,
+          "f2_y": -4,
+          "f3_diameter": 16.0,
+          "f3_height": 7.0,
+          "f3_x": 0,
+          "f3_y": 3,
+          "thickness": 9,
+          "width": 118
+        },
+        "relations": {
+          "f2_diameter": {
+            "offset": 1.0,
+            "scale": 0.5,
+            "source": "f3_diameter"
+          }
+        }
+      },
+      "initial": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 8,
+          "f1_x": -33,
+          "f1_y": 3,
+          "f2_diameter": 10,
+          "f2_x": 31,
+          "f2_y": -4,
+          "f3_diameter": 12,
+          "f3_height": 6,
+          "f3_x": 0,
+          "f3_y": 3,
+          "thickness": 9,
+          "width": 118
+        }
+      },
+      "name": "two_questions",
+      "passed": true,
+      "turns": [
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f1_diameter",
+            "f2_diameter"
+          ],
+          "reply": "Which 'the hole diameter'? Choose f1_diameter, f2_diameter or cancel.",
+          "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+          "status": "ask",
+          "text": "Link the hole diameter to half the diameter plus 1 mm"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f1_diameter",
+            "f2_diameter",
+            "f3_diameter"
+          ],
+          "reply": "Which 'the diameter'? Choose f1_diameter, f2_diameter, f3_diameter or cancel.",
+          "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+          "status": "ask",
+          "text": "The second hole"
+        },
+        {
+          "changed_mm": {
+            "f2_diameter": 7.0
+          },
+          "correct": true,
+          "expected": [
+            "f2_diameter",
+            {
+              "offset": 1,
+              "scale": 0.5,
+              "source": "f3_diameter"
+            }
+          ],
+          "reply": "f2_diameter = 7 mm ({\"offset\": 1.0, \"scale\": 0.5, \"source\": \"f3_diameter\"}). Review the resulting design.",
+          "request_sha256": "8c008d072651360e01930b4e2c0a1922c6bdf52318d48b74d518b3f8f8f08f91",
+          "status": "applied",
+          "text": "The boss"
+        },
+        {
+          "changed_mm": {
+            "f2_diameter": 9.0,
+            "f3_diameter": 16.0
+          },
+          "correct": true,
+          "expected": [
+            "f3_diameter",
+            16
+          ],
+          "reply": "f3_diameter = 16 mm (independent). Review the resulting design.",
+          "request_sha256": "219c56fe9dbb6e0db114cb95f18719ecf28e38d980554ec3da9f28acf50ad665",
+          "status": "applied",
+          "text": "Change the boss diameter to 16"
+        },
+        {
+          "changed_mm": {
+            "f3_height": 7.0
+          },
+          "correct": true,
+          "expected": [
+            "f3_height",
+            7
+          ],
+          "reply": "f3_height = 7 mm (independent). Review the resulting design.",
+          "request_sha256": "e5b254242a04d1e7d1b31f46d9f07fffdc5d8d64615e5f0cafa0252d020b13a4",
+          "status": "applied",
+          "text": "Increase its height by 0.1 cm"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "edit": {},
+          "ok": true
+        },
+        {
+          "edit": {
+            "f2_x": 30
+          },
+          "ok": true
+        }
+      ],
+      "final": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 8,
+          "f1_x": -33,
+          "f1_y": 3,
+          "f2_diameter": 10,
+          "f2_x": 36.0,
+          "f2_y": -4,
+          "f3_diameter": 12,
+          "f3_height": 6,
+          "f3_x": 0,
+          "f3_y": 3,
+          "thickness": 9,
+          "width": 118
+        }
+      },
+      "initial": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 8,
+          "f1_x": -33,
+          "f1_y": 3,
+          "f2_diameter": 10,
+          "f2_x": 31,
+          "f2_y": -4,
+          "f3_diameter": 12,
+          "f3_height": 6,
+          "f3_x": 0,
+          "f3_y": 3,
+          "thickness": 9,
+          "width": 118
+        }
+      },
+      "name": "cancel_and_recover",
+      "passed": true,
+      "turns": [
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f1_x",
+            "f2_x"
+          ],
+          "reply": "Which 'the hole x'? Choose f1_x, f2_x or cancel.",
+          "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+          "status": "ask",
+          "text": "Set the hole X to 34"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "Choose one of f1_x, f2_x or cancel.",
+          "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+          "status": "refused",
+          "text": "yes"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "cancelled",
+          "reply": "Cancelled the pending instruction.",
+          "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+          "status": "cancelled",
+          "text": "cancel"
+        },
+        {
+          "changed_mm": {
+            "f2_x": 34.0
+          },
+          "correct": true,
+          "expected": [
+            "f2_x",
+            34
+          ],
+          "reply": "f2_x = 34 mm (independent). Review the resulting design.",
+          "request_sha256": "2176d2d742b268b2e5dcba537636a001958c01a55ad2881b5b1a93ddd3ed1bc0",
+          "status": "applied",
+          "text": "change the second hole x to 34 mm"
+        },
+        {
+          "changed_mm": {
+            "f2_x": 24.0
+          },
+          "correct": true,
+          "expected": [
+            "f2_x",
+            24
+          ],
+          "reply": "f2_x = 24 mm (independent). Review the resulting design.",
+          "request_sha256": "d782af03084ea8be89b06c7684df2d5bc01ed89c99e3d31d055428f24150a376",
+          "status": "applied",
+          "text": "decrease that by 1 cm"
+        },
+        {
+          "changed_mm": {
+            "f2_x": 34.0
+          },
+          "correct": true,
+          "expected": "undone",
+          "reply": "Restored the previous design and conversation focus.",
+          "request_sha256": "2176d2d742b268b2e5dcba537636a001958c01a55ad2881b5b1a93ddd3ed1bc0",
+          "status": "undone",
+          "text": "undo"
+        },
+        {
+          "changed_mm": {
+            "f2_x": 36.0
+          },
+          "correct": true,
+          "expected": [
+            "f2_x",
+            36
+          ],
+          "reply": "f2_x = 36 mm (independent). Review the resulting design.",
+          "request_sha256": "dd64adc705723f92b8f8215e94b1f1931817de59282c229b6286d9f68831144a",
+          "status": "applied",
+          "text": "raise it by 2 mm"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "edit": {},
+          "ok": true
+        },
+        {
+          "edit": {
+            "f1_diameter": 10
+          },
+          "ok": true
+        }
+      ],
+      "final": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 78,
+          "f1_diameter": 14.0,
+          "f1_x": -36,
+          "f1_y": 7,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "initial": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 78,
+          "f1_diameter": 12,
+          "f1_x": -36,
+          "f1_y": 7,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "name": "reject_invalid",
+      "passed": true,
+      "turns": [
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "inner profile must stay inside outer profile",
+          "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+          "status": "refused",
+          "text": "Set the window length to 70 cm"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "Cyclic dimension relations.",
+          "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+          "status": "refused",
+          "text": "Link hole y to boss y"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "f3_diameter follows a link. Edit its source or unlink it first.",
+          "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+          "status": "refused",
+          "text": "Set boss diameter to 14 mm"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "Derived names must be separate from stock and independent parameters.",
+          "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+          "status": "refused",
+          "text": "Link plate width to window width"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "An affine relation needs a nonzero scale.",
+          "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+          "status": "refused",
+          "text": "Link window x to 0 times hole x"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "Unknown or fixed field '8 and boss height to 5'. Use a parameter name.",
+          "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+          "status": "refused",
+          "text": "Set hole diameter to 8 and boss height to 5"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f1_diameter",
+            "f3_diameter"
+          ],
+          "reply": "Which 'the diameter'? Choose f1_diameter, f3_diameter or cancel.",
+          "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+          "status": "ask",
+          "text": "Set the diameter to 12 mm"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": [
+            "f1_diameter",
+            12
+          ],
+          "reply": "f1_diameter = 12 mm (independent). Review the resulting design.",
+          "request_sha256": "b8bd37ff1b296ba3429447bdf5e7abe0eb0c75f5b9e9becd7c7f8b4a4efe7691",
+          "status": "applied",
+          "text": "hole diameter"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "nonpositive profile dimension",
+          "request_sha256": "b8bd37ff1b296ba3429447bdf5e7abe0eb0c75f5b9e9becd7c7f8b4a4efe7691",
+          "status": "refused",
+          "text": "Set it to -5"
+        },
+        {
+          "changed_mm": {
+            "f1_diameter": 14.0,
+            "f3_diameter": 14.0
+          },
+          "correct": true,
+          "expected": [
+            "f1_diameter",
+            14
+          ],
+          "reply": "f1_diameter = 14 mm (independent). Review the resulting design.",
+          "request_sha256": "fced170106430579eb47507d92a0c7e71c90da0dd4a7a236a9fae9ebf1c32980",
+          "status": "applied",
+          "text": "Increase it by 2"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "edit": {},
+          "ok": true
+        },
+        {
+          "edit": {
+            "f1_x": -35,
+            "f2_y": 6,
+            "thickness": 12
+          },
+          "ok": true
+        }
+      ],
+      "final": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 8,
+          "f1_x": -33,
+          "f1_y": 3,
+          "f2_diameter": 10,
+          "f2_x": 31,
+          "f2_y": -4,
+          "f3_diameter": 12,
+          "thickness": 12.7,
+          "width": 118
+        },
+        "relations": {
+          "f3_height": {
+            "offset": 0.0,
+            "scale": 0.5,
+            "source": "thickness"
+          },
+          "f3_x": {
+            "offset": -5.0,
+            "terms": [
+              {
+                "scale": 0.25,
+                "source": "f1_x"
+              },
+              {
+                "scale": 0.75,
+                "source": "f2_x"
+              }
+            ]
+          },
+          "f3_y": {
+            "offset": 0.0,
+            "terms": [
+              {
+                "scale": 0.5,
+                "source": "f1_y"
+              },
+              {
+                "scale": -0.5,
+                "source": "f2_y"
+              }
+            ]
+          }
+        }
+      },
+      "initial": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 8,
+          "f1_x": -33,
+          "f1_y": 3,
+          "f2_diameter": 10,
+          "f2_x": 31,
+          "f2_y": -4,
+          "f3_diameter": 12,
+          "f3_height": 6,
+          "f3_x": 0,
+          "f3_y": 3,
+          "thickness": 9,
+          "width": 118
+        }
+      },
+      "name": "weighted",
+      "passed": true,
+      "turns": [
+        {
+          "changed_mm": {
+            "f3_x": 10.0
+          },
+          "correct": true,
+          "expected": [
+            "f3_x",
+            {
+              "offset": -5,
+              "terms": [
+                {
+                  "scale": 0.25,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 0.75,
+                  "source": "f2_x"
+                }
+              ]
+            }
+          ],
+          "reply": "f3_x = 10 mm ({\"offset\": -5.0, \"terms\": [{\"scale\": 0.25, \"source\": \"f1_x\"}, {\"scale\": 0.75, \"source\": \"f2_x\"}]}). Review the resulting design.",
+          "request_sha256": "81c06f84987495cd6a9a430d27669da40e176abca6c5d3e37c20f6efecbe54a7",
+          "status": "applied",
+          "text": "Set the boss x to 1/4 times first hole x plus 0.75 * second hole x minus 0.5 cm"
+        },
+        {
+          "changed_mm": {
+            "f3_y": 3.5
+          },
+          "correct": true,
+          "expected": [
+            "f3_y",
+            {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 0.5,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": -0.5,
+                  "source": "f2_y"
+                }
+              ]
+            }
+          ],
+          "reply": "f3_y = 3.5 mm ({\"offset\": 0.0, \"terms\": [{\"scale\": 0.5, \"source\": \"f1_y\"}, {\"scale\": -0.5, \"source\": \"f2_y\"}]}). Review the resulting design.",
+          "request_sha256": "4095bd4744d017c6d55534dafb51a368c72fe6b1aa311404e6cadd1f04f6e709",
+          "status": "applied",
+          "text": "Set boss y to half of first hole y minus half of second hole y"
+        },
+        {
+          "changed_mm": {
+            "f3_height": 4.5
+          },
+          "correct": true,
+          "expected": [
+            "f3_height",
+            {
+              "offset": 0,
+              "scale": 0.5,
+              "source": "thickness"
+            }
+          ],
+          "reply": "f3_height = 4.5 mm ({\"offset\": 0.0, \"scale\": 0.5, \"source\": \"thickness\"}). Review the resulting design.",
+          "request_sha256": "1b907ce17b97528ba24f16c4df6a03c8bd300434a120d226d610a1b3412a8d8d",
+          "status": "applied",
+          "text": "Make the boss height = half the plate thickness"
+        },
+        {
+          "changed_mm": {
+            "f3_height": 6.35,
+            "thickness": 12.7
+          },
+          "correct": true,
+          "expected": [
+            "thickness",
+            12.7
+          ],
+          "reply": "thickness = 12.7 mm (independent). Review the resulting design.",
+          "request_sha256": "fd78033407b7c2487e036d9cf3656be2ff426171c12bb0fabbfbbe0e29594472",
+          "status": "applied",
+          "text": "Set plate thickness to 1/2 in"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "edit": {},
+          "ok": true
+        },
+        {
+          "edit": {
+            "f1_y": 25
+          },
+          "ok": true
+        }
+      ],
+      "final": {
+        "edits": [
+          {
+            "f1_y": 25
+          }
+        ],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 82.0,
+          "f1_diameter": 12,
+          "f1_x": -36,
+          "f1_y": 7,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "initial": {
+        "edits": [
+          {
+            "f1_y": 25
+          }
+        ],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 78,
+          "f1_diameter": 12,
+          "f1_x": -36,
+          "f1_y": 7,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 0,
+          "f3_height": 5,
+          "f3_x": 36,
+          "thickness": 10,
+          "width": 146
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "name": "preserve_variants",
+      "passed": true,
+      "turns": [
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "inner profile must stay inside outer profile",
+          "request_sha256": "1895c8e4ce5e74d4ca14da87d6d67585d25365eaedbd8a89b1a7d79e452571ce",
+          "status": "refused",
+          "text": "Set plate depth to 52 mm"
+        },
+        {
+          "changed_mm": {},
+          "correct": true,
+          "expected": "refused",
+          "reply": "inner profile must stay inside outer profile",
+          "request_sha256": "1895c8e4ce5e74d4ca14da87d6d67585d25365eaedbd8a89b1a7d79e452571ce",
+          "status": "refused",
+          "text": "Link hole y to plate depth"
+        },
+        {
+          "changed_mm": {
+            "depth": 82.0
+          },
+          "correct": true,
+          "expected": [
+            "depth",
+            82
+          ],
+          "reply": "depth = 82 mm (independent). Review the resulting design.",
+          "request_sha256": "5e1b34a1e361254773484c61d207a581acc8f8d87b0c9b615cf3a7c77f2b1779",
+          "status": "applied",
+          "text": "Set plate depth to 82 mm"
+        }
+      ]
+    }
+  ],
+  "scope": "AI-authored development scripts, reviewed starts, deterministic follow-ups",
+  "sessions": 7,
+  "solids": 17,
+  "turns": 40
+}

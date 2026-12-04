@@ -113,7 +113,7 @@ def scan(text):
     return tokens
 
 
-def units(tokens):
+def units(tokens, *, default=None):
     """Explicit suffix, shared trailing unit of a triple, or one unambiguous global unit."""
     words = [t.word for t in tokens]
     unsupported = set(
@@ -136,8 +136,8 @@ def units(tokens):
             suffix[i - 4] = suffix[i - 2] = j
     for i, t in enumerate(words):
         if t == "<n>" and i not in suffix:
-            require(len({words[j] for j in unit_ids}) == 1, ASK)
-            suffix[i] = unit_ids[0]
+            require(default in unit_ids or len({words[j] for j in unit_ids}) == 1, ASK)
+            suffix[i] = default if default is not None else unit_ids[0]
     return suffix
 
 

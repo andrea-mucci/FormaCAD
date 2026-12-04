@@ -2,6 +2,27 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-10 results and setup](GEN10.md)** · [Dimension extraction and scaling](MODEL10.md) · [Multi-turn editing](DIALOG10.md) · [Human training data](HUMAN10.md)
+
+Gen-10 compares two transformer sizes and earlier CAD readers, then lets you edit the reviewed design in a local conversation. Try linking a window to the midpoint between two features or setting a boss diameter to twice the hole diameter plus a clearance. Follow-up commands use a limited grammar. Each accepted edit rebuilds the solid and saves a resumable session.
+
+Combined Gen-10 verified **30/34 earlier descriptions** and **19/24 new descriptions**, up from 20/34 and 16/24 with Gen-9. One new request produced an incorrect direct answer in both versions. These are AI-written wording tests. Review dimensions and links before export.
+
+After [local setup](#run-locally), run the following to try the example. Open the generated results page in a browser.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+mkdir -p runs
+"$py" scripts/gen10-report.py runs/gen10-results.html
+prompt=$("$py" -c 'from cadbench.example10 import PART; print(PART)')
+"$py" -m cadbench.chat10 --prompt "$prompt" --output runs/my-chat
+```
+
+The [six-turn example](GEN10.md#try-a-conversation) includes a [FreeCAD part](results/gen10/conversation/native/part.FCStd) and [CadQuery program](results/gen10/conversation/native/part.py). For a single request use `--mode gen10`. Automatic mode is unchanged. The graph readers trained on synthetic pairs. Historical human instructions supplied labels for a separate measurement experiment.
+
+## Gen-9
+
 **[Gen-9 results and reproduction](GEN9.md)** · [Cross-feature attention](MODEL9.md) · [Human training data](HUMAN9.md) · [Wording and reference tests](WORDING9.md)
 
 Gen-9 can assign a dimension to a feature mentioned several sentences earlier. In the [editable example](results/gen9/demo/part.FCStd), moving a hole moves a window with it and a boss in the opposite direction. The [offline editor](results/gen9/linked/review.html) highlights the field, its owner and its source. Download the page to try it.

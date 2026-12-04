@@ -254,6 +254,8 @@ def answer(proposal, choice):
             "gen8-whole",
             "gen9",
             "gen9-whole",
+            "gen10",
+            "gen10-whole",
         ),
         "Choose a numbered interpretation from a supported proposal.",
     )

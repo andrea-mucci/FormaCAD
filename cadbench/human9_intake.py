@@ -109,9 +109,9 @@ def reference(req):
     raise ValueError("The reviewed reference cannot pass the edit check. Review it before fitting.")
 
 
-def evaluate(row, refs, path):
+def evaluate(row, refs, path, reader=model9):
     try:
-        predicted = model9.predict(row["text"], path)["request"]
+        predicted = reader.predict(row["text"], path)["request"]
     except ValueError:
         return "refused", 0
     try:
@@ -136,14 +136,14 @@ def evaluate(row, refs, path):
     return ("verified" if ok else "geometry_failed"), links
 
 
-def score(rows, refs, path):
+def score(rows, refs, path, reader=model9):
     totals = dict.fromkeys(("verified", "wrong", "refused", "invalid_solid", "geometry_failed"), 0)
     writers = Counter()
     matched = Counter()
     links = 0
     outcomes = []
     for row, ref in zip(rows, refs, strict=True):
-        result, correct = evaluate(row, ref, path)
+        result, correct = evaluate(row, ref, path, reader)
         totals[result] += 1
         links += correct
         writers[row["writer"]] += 1
@@ -166,15 +166,15 @@ def counts(rows):
     )
 
 
-def fit(train, test, out):
+def fit(train, test, out, *, reader=model9, trainer=model9_train):
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
-    path = out / "model9.pt"
+    path = out / reader.WEIGHTS.name
     refs = [reference(r["request"]) for r in test]
-    before, old = score(test, refs, model9.WEIGHTS)
+    before, old = score(test, refs, reader.WEIGHTS, reader)
     # Never pass contributor identifiers or any held-out submissions to the optimizer.
     extra = [{k: r[k] for k in ("text", "request", "spans")} for r in train]
-    model9_train.train(path, extra=extra)
-    after, new = score(test, refs, path)
+    trainer.train(path, extra=extra)
+    after, new = score(test, refs, path, reader)
     report = dict(
         scope="private local use only",
         train=counts(train),

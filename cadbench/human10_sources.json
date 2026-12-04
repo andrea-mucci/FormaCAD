@@ -1,0 +1,12 @@
+{
+  "doc/quickstart.rst": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+  "examples/Ex005_Extruded_Lines_and_Arcs.py": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+  "examples/Ex006_Moving_the_Current_Working_Point.py": "31caf6c761c674c0768a82f7637e361a919dc0c20727db1e22eea63c1ad9dbf1",
+  "files/lego.FCStd": "672e754094d69d63cd4672b42312963f08be8a0c285617f47a49beabb35049e9",
+  "files/table.FCStd": "f29d9d5467b7424383e04078a140308d88d93ee31e8faab0ceaf22f5ad7bcece",
+  "tests/test_cadquery.py": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+  "working_with_freecad/bim_modeling.md": "ba172fab45759707e4afd6adb4d18d58ff6c1dcca21ce526ad2647ea4fe7c3b3",
+  "working_with_freecad/modeling_for_product_design.md": "a94b760f19297054ce64f90f6c4b04ccd2b2dd13c3ff55358f3f1f482fba1a1d",
+  "working_with_freecad/traditional_2d_drafting.md": "aebf3ad24ab59e9e95258b8cf8821816f2ec59b212f3433806113923dd045977",
+  "working_with_freecad/traditional_modeling_the_csg_way.md": "61c1ef4fc6e2369bdcd8dc5fa0139590caf9cb14e75682a42d829d00c075addf"
+}

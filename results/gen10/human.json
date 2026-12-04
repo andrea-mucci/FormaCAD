@@ -1,0 +1,6188 @@
+{
+  "attribution": "FreeCAD manual by Yorik van Havre and contributors, CC BY 4.0. CadQuery contributors, see HUMAN10.md. Markup removed and labels added.",
+  "evaluation": {
+    "cadquery": {
+      "linked_detected": 0,
+      "linked_mentions": 0,
+      "passages": 37,
+      "positive": 38,
+      "scores": {
+        "all": {
+          "correct": 38,
+          "exact_passages": 16,
+          "f1": 0.7037,
+          "false_positive": 32,
+          "missed": 0,
+          "n": 70
+        },
+        "combined": {
+          "correct": 50,
+          "exact_passages": 27,
+          "f1": 0.7297,
+          "false_positive": 9,
+          "missed": 11,
+          "n": 70
+        },
+        "explicit_unit": {
+          "correct": 51,
+          "exact_passages": 30,
+          "f1": 0.6667,
+          "false_positive": 0,
+          "missed": 19,
+          "n": 70
+        },
+        "historical": {
+          "correct": 45,
+          "exact_passages": 23,
+          "f1": 0.6914,
+          "false_positive": 15,
+          "missed": 10,
+          "n": 70
+        },
+        "synthetic": {
+          "correct": 61,
+          "exact_passages": 30,
+          "f1": 0.8941,
+          "false_positive": 9,
+          "missed": 0,
+          "n": 70
+        }
+      }
+    },
+    "product": {
+      "linked_detected": 18,
+      "linked_mentions": 19,
+      "passages": 30,
+      "positive": 22,
+      "scores": {
+        "all": {
+          "correct": 22,
+          "exact_passages": 15,
+          "f1": 0.6769,
+          "false_positive": 21,
+          "missed": 0,
+          "n": 43
+        },
+        "combined": {
+          "correct": 39,
+          "exact_passages": 26,
+          "f1": 0.9091,
+          "false_positive": 2,
+          "missed": 2,
+          "n": 43
+        },
+        "explicit_unit": {
+          "correct": 43,
+          "exact_passages": 30,
+          "f1": 1.0,
+          "false_positive": 0,
+          "missed": 0,
+          "n": 43
+        },
+        "historical": {
+          "correct": 40,
+          "exact_passages": 27,
+          "f1": 0.9333,
+          "false_positive": 2,
+          "missed": 1,
+          "n": 43
+        },
+        "synthetic": {
+          "correct": 27,
+          "exact_passages": 19,
+          "f1": 0.7333,
+          "false_positive": 16,
+          "missed": 0,
+          "n": 43
+        }
+      }
+    }
+  },
+  "leave_one_chapter_out": {
+    "working_with_freecad/bim_modeling.md": {
+      "passages": 24,
+      "positive": 42,
+      "scores": {
+        "all": {
+          "correct": 42,
+          "exact_passages": 7,
+          "f1": 0.7368,
+          "false_positive": 30,
+          "missed": 0,
+          "n": 72
+        },
+        "explicit_unit": {
+          "correct": 49,
+          "exact_passages": 15,
+          "f1": 0.6462,
+          "false_positive": 2,
+          "missed": 21,
+          "n": 72
+        },
+        "historical": {
+          "correct": 64,
+          "exact_passages": 18,
+          "f1": 0.907,
+          "false_positive": 5,
+          "missed": 3,
+          "n": 72
+        }
+      }
+    },
+    "working_with_freecad/modeling_for_product_design.md": {
+      "passages": 30,
+      "positive": 22,
+      "scores": {
+        "all": {
+          "correct": 22,
+          "exact_passages": 15,
+          "f1": 0.6769,
+          "false_positive": 21,
+          "missed": 0,
+          "n": 43
+        },
+        "explicit_unit": {
+          "correct": 43,
+          "exact_passages": 30,
+          "f1": 1.0,
+          "false_positive": 0,
+          "missed": 0,
+          "n": 43
+        },
+        "historical": {
+          "correct": 40,
+          "exact_passages": 27,
+          "f1": 0.9333,
+          "false_positive": 2,
+          "missed": 1,
+          "n": 43
+        }
+      }
+    },
+    "working_with_freecad/traditional_2d_drafting.md": {
+      "passages": 36,
+      "positive": 52,
+      "scores": {
+        "all": {
+          "correct": 52,
+          "exact_passages": 13,
+          "f1": 0.7704,
+          "false_positive": 31,
+          "missed": 0,
+          "n": 83
+        },
+        "explicit_unit": {
+          "correct": 44,
+          "exact_passages": 21,
+          "f1": 0.4935,
+          "false_positive": 6,
+          "missed": 33,
+          "n": 83
+        },
+        "historical": {
+          "correct": 49,
+          "exact_passages": 23,
+          "f1": 0.5952,
+          "false_positive": 7,
+          "missed": 27,
+          "n": 83
+        }
+      }
+    },
+    "working_with_freecad/traditional_modeling_the_csg_way.md": {
+      "passages": 43,
+      "positive": 65,
+      "scores": {
+        "all": {
+          "correct": 65,
+          "exact_passages": 23,
+          "f1": 0.7558,
+          "false_positive": 42,
+          "missed": 0,
+          "n": 107
+        },
+        "explicit_unit": {
+          "correct": 105,
+          "exact_passages": 41,
+          "f1": 0.9844,
+          "false_positive": 0,
+          "missed": 2,
+          "n": 107
+        },
+        "historical": {
+          "correct": 95,
+          "exact_passages": 33,
+          "f1": 0.9143,
+          "false_positive": 11,
+          "missed": 1,
+          "n": 107
+        }
+      }
+    }
+  },
+  "native_links": {
+    "product": 19,
+    "train": 35
+  },
+  "rows": [
+    {
+      "lines": [
+        3,
+        3
+      ],
+      "mentions": [
+        {
+          "end": 228,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 227,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "fc267a49ff680a75de7607cf6c92bf20e74b69cca10bc7ae5a291e02d0fc067b"
+    },
+    {
+      "lines": [
+        24,
+        24
+      ],
+      "mentions": [
+        {
+          "end": 97,
+          "label": 0,
+          "mm": 1000.0,
+          "number": "1000",
+          "start": 93,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "4c2e8ecc9ac728e80740b8edb43d948829a2a9d39e2580df068e4c71776b5577"
+    },
+    {
+      "lines": [
+        28,
+        28
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 12,
+          "unit": null
+        },
+        {
+          "end": 15,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 14,
+          "unit": null
+        },
+        {
+          "end": 28,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 27,
+          "unit": null
+        },
+        {
+          "end": 30,
+          "label": 1,
+          "mm": null,
+          "number": "3",
+          "start": 29,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "2c897b913616cae1a24e2eab1314123c8e80164780b4a412cb7b4a0a02e4f6e3"
+    },
+    {
+      "lines": [
+        29,
+        29
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 12,
+          "unit": null
+        },
+        {
+          "end": 15,
+          "label": 1,
+          "mm": null,
+          "number": "3",
+          "start": 14,
+          "unit": null
+        },
+        {
+          "end": 28,
+          "label": 1,
+          "mm": null,
+          "number": "4",
+          "start": 27,
+          "unit": null
+        },
+        {
+          "end": 30,
+          "label": 1,
+          "mm": null,
+          "number": "3",
+          "start": 29,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "ce946ea277c9d7429a7d40f9ff5cf92ea55bb8ee47db9f40e24d0f7bd2233e68"
+    },
+    {
+      "lines": [
+        30,
+        30
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": null,
+          "number": "4",
+          "start": 12,
+          "unit": null
+        },
+        {
+          "end": 15,
+          "label": 1,
+          "mm": null,
+          "number": "3",
+          "start": 14,
+          "unit": null
+        },
+        {
+          "end": 28,
+          "label": 1,
+          "mm": null,
+          "number": "4",
+          "start": 27,
+          "unit": null
+        },
+        {
+          "end": 30,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 29,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "2a7d86e217659c97216695fc1365445cc3562809d3fc105dca346149902186b5"
+    },
+    {
+      "lines": [
+        31,
+        31
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": null,
+          "number": "4",
+          "start": 12,
+          "unit": null
+        },
+        {
+          "end": 15,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 14,
+          "unit": null
+        },
+        {
+          "end": 28,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 27,
+          "unit": null
+        },
+        {
+          "end": 30,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 29,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "3717c4ca3f30c4c9bc38e783e98e0b64091af2f70de06edce932874076a806a7"
+    },
+    {
+      "lines": [
+        38,
+        38
+      ],
+      "mentions": [
+        {
+          "end": 21,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 20,
+          "unit": null
+        },
+        {
+          "end": 51,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "start": 50,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "f50e517272391742539e8169e4f5bb09290c250e1b3fe4b05c66514caf557242"
+    },
+    {
+      "lines": [
+        39,
+        39
+      ],
+      "mentions": [
+        {
+          "end": 38,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "start": 37,
+          "unit": null
+        },
+        {
+          "end": 102,
+          "label": 1,
+          "mm": 3000.0,
+          "number": "3.00",
+          "start": 98,
+          "unit": "m"
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "32d8d6c2d095a6616a7d43a711ce6e34cf88aa4004ff9271f72a975ba4d83222"
+    },
+    {
+      "lines": [
+        58,
+        58
+      ],
+      "mentions": [
+        {
+          "end": 128,
+          "label": 1,
+          "mm": 900.0,
+          "number": "0.9",
+          "start": 125,
+          "unit": "m"
+        },
+        {
+          "end": 151,
+          "label": 1,
+          "mm": 2100.0,
+          "number": "2.1",
+          "start": 148,
+          "unit": "m"
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "5a0f8bcb4769c95cffc8dacfcd574b778dc743921175cac4db6970253c383190"
+    },
+    {
+      "lines": [
+        68,
+        68
+      ],
+      "mentions": [
+        {
+          "end": 467,
+          "label": 1,
+          "mm": 2000.0,
+          "number": "2",
+          "start": 466,
+          "unit": "m"
+        },
+        {
+          "end": 475,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 474,
+          "unit": null
+        },
+        {
+          "end": 482,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 481,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "7b9a329c00e75c77d5f17ec17d0009fae6d1a1286c40ee580c20d8b2586fb61a"
+    },
+    {
+      "lines": [
+        72,
+        72
+      ],
+      "mentions": [
+        {
+          "end": 103,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 102,
+          "unit": null
+        },
+        {
+          "end": 130,
+          "label": 1,
+          "mm": 1000.0,
+          "number": "1",
+          "start": 129,
+          "unit": "m"
+        },
+        {
+          "end": 135,
+          "label": 1,
+          "mm": 1000.0,
+          "number": "1",
+          "start": 134,
+          "unit": "m"
+        },
+        {
+          "end": 239,
+          "label": 1,
+          "mm": 600.0,
+          "number": "0.6",
+          "start": 236,
+          "unit": "m"
+        },
+        {
+          "end": 247,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 246,
+          "unit": null
+        },
+        {
+          "end": 256,
+          "label": 1,
+          "mm": 1100.0,
+          "number": "1.1",
+          "start": 253,
+          "unit": "m"
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "5b173d2dbc30cdd457c3c30c729696e835db8a5d0707db5c4d288e2a41d68dfc"
+    },
+    {
+      "lines": [
+        81,
+        81
+      ],
+      "mentions": [
+        {
+          "end": 37,
+          "label": 1,
+          "mm": 5000.0,
+          "number": "5",
+          "start": 36,
+          "unit": "m"
+        },
+        {
+          "end": 53,
+          "label": 1,
+          "mm": 4000.0,
+          "number": "4",
+          "start": 52,
+          "unit": "m"
+        },
+        {
+          "end": 87,
+          "label": 1,
+          "mm": -500.0,
+          "number": "-0.5",
+          "start": 83,
+          "unit": "m"
+        },
+        {
+          "end": 96,
+          "label": 1,
+          "mm": -500.0,
+          "number": "-0.5",
+          "start": 92,
+          "unit": "m"
+        },
+        {
+          "end": 102,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 101,
+          "unit": null
+        },
+        {
+          "end": 219,
+          "label": 1,
+          "mm": 5000.0,
+          "number": "5",
+          "start": 218,
+          "unit": "m"
+        },
+        {
+          "end": 224,
+          "label": 1,
+          "mm": 4000.0,
+          "number": "4",
+          "start": 223,
+          "unit": "m"
+        },
+        {
+          "end": 229,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 228,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "af7f0c69af2159fe991a9426a2d385709c5c3dcdec703c528588da46c9e17c44"
+    },
+    {
+      "lines": [
+        84,
+        84
+      ],
+      "mentions": [
+        {
+          "end": 58,
+          "label": 1,
+          "mm": 200.0,
+          "number": "0.2",
+          "start": 55,
+          "unit": "m"
+        },
+        {
+          "end": 90,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 89,
+          "unit": null
+        },
+        {
+          "end": 92,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 91,
+          "unit": null
+        },
+        {
+          "end": 95,
+          "label": 0,
+          "mm": null,
+          "number": "-1",
+          "start": 93,
+          "unit": null
+        },
+        {
+          "end": 189,
+          "label": 0,
+          "mm": null,
+          "number": "-1",
+          "start": 187,
+          "unit": null
+        },
+        {
+          "end": 230,
+          "label": 1,
+          "mm": 200.0,
+          "number": "0.2",
+          "start": 227,
+          "unit": "m"
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "b43e1061f5e876076de549f91325998ee79e4e280f7cff77458837ad93a14b9d"
+    },
+    {
+      "lines": [
+        90,
+        90
+      ],
+      "mentions": [
+        {
+          "end": 176,
+          "label": 0,
+          "mm": null,
+          "number": "180",
+          "start": 173,
+          "unit": null
+        },
+        {
+          "end": 208,
+          "label": 1,
+          "mm": 4000.0,
+          "number": "4",
+          "start": 207,
+          "unit": "m"
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "6cf54aa81f13b06baaa8c0ec1ff7807a49d3e5a2e36503f32d744ba2a316e91d"
+    },
+    {
+      "lines": [
+        96,
+        96
+      ],
+      "mentions": [
+        {
+          "end": 76,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 74,
+          "unit": null
+        },
+        {
+          "end": 87,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "start": 86,
+          "unit": null
+        },
+        {
+          "end": 89,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 88,
+          "unit": null
+        },
+        {
+          "end": 91,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 90,
+          "unit": null
+        },
+        {
+          "end": 123,
+          "label": 1,
+          "mm": 90.0,
+          "number": "90",
+          "start": 121,
+          "unit": "mm"
+        },
+        {
+          "end": 132,
+          "label": 1,
+          "mm": 3500.0,
+          "number": "3.5",
+          "start": 129,
+          "unit": "m"
+        },
+        {
+          "end": 141,
+          "label": 1,
+          "mm": 3090.0,
+          "number": "3.09",
+          "start": 137,
+          "unit": "m"
+        },
+        {
+          "end": 282,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 280,
+          "unit": null
+        },
+        {
+          "end": 296,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "start": 295,
+          "unit": null
+        },
+        {
+          "end": 303,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 302,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "44fb839faccd08de39813317b470679c59b15e869a0e464940ca9a652356302d"
+    },
+    {
+      "lines": [
+        103,
+        103
+      ],
+      "mentions": [
+        {
+          "end": 99,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "start": 98,
+          "unit": null
+        },
+        {
+          "end": 131,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "start": 130,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "0194fb2430565ead90d3d913b517b949aeaad61d08ebbc0a51920caee7f9a81a"
+    },
+    {
+      "lines": [
+        119,
+        119
+      ],
+      "mentions": [
+        {
+          "end": 65,
+          "label": 1,
+          "mm": 200.0,
+          "number": "0.2",
+          "start": 62,
+          "unit": "m"
+        },
+        {
+          "end": 242,
+          "label": 0,
+          "mm": null,
+          "number": "1.0",
+          "start": 239,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "fd64c67a56e04d3f62f5266888a8ef52b59302f12903ebd671ca9257b8a11a8d"
+    },
+    {
+      "lines": [
+        126,
+        126
+      ],
+      "mentions": [
+        {
+          "end": 34,
+          "label": 0,
+          "mm": null,
+          "number": "0.17",
+          "start": 30,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "2c9acfc944225bd7023042fbfe845bfaa6f72e617de2998bc163526d82655ae2"
+    },
+    {
+      "lines": [
+        138,
+        138
+      ],
+      "mentions": [
+        {
+          "end": 41,
+          "label": 0,
+          "mm": null,
+          "number": "0.17",
+          "start": 37,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "22054e211c23b4b0d28cecbd7f12fbcdda818b969b8175ab23992d093be0ebb0"
+    },
+    {
+      "lines": [
+        145,
+        145
+      ],
+      "mentions": [
+        {
+          "end": 205,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 204,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "6f4dfb2b7d352f246ed93db97ca7d0624f234fc1ce3ffdce4889e03cf1351110"
+    },
+    {
+      "lines": [
+        150,
+        150
+      ],
+      "mentions": [
+        {
+          "end": 312,
+          "label": 0,
+          "mm": 250.0,
+          "number": "250",
+          "start": 309,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "6d90902925af018b6919a4566388f2589f735388a480f3ba223f480f718ecff8"
+    },
+    {
+      "lines": [
+        213,
+        213
+      ],
+      "mentions": [
+        {
+          "end": 12,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 11,
+          "unit": null
+        },
+        {
+          "end": 15,
+          "label": 0,
+          "mm": null,
+          "number": "-1",
+          "start": 13,
+          "unit": null
+        },
+        {
+          "end": 17,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 16,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "ff15d6c4c4ce32378dccae791553b6e24c4dd0bb71149c1971e452c5b79e6162"
+    },
+    {
+      "lines": [
+        214,
+        214
+      ],
+      "mentions": [
+        {
+          "end": 12,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 10,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "f5946e8a5b04b4624568069aba0d79e7f3e917438efddf21c34c703d4b04a441"
+    },
+    {
+      "lines": [
+        224,
+        224
+      ],
+      "mentions": [
+        {
+          "end": 130,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 129,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/bim_modeling.md",
+      "split": "train",
+      "text_sha256": "c6b6a2b8540767b093cfc70b4ab4a03debf12e4fdf4d03d875225ee1c974ae09"
+    },
+    {
+      "lines": [
+        1,
+        1
+      ],
+      "mentions": [
+        {
+          "end": 15,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 14,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "1dade756a1a0f2f6df5bc9ea2e8c9e7c479d1cf31ecc2160e688a387d3eab697"
+    },
+    {
+      "lines": [
+        5,
+        5
+      ],
+      "mentions": [
+        {
+          "end": 316,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 315,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "3452faaba5f0c9640b3578c8648283812d5c41820f3757b31b975e36b44ed963"
+    },
+    {
+      "lines": [
+        7,
+        7
+      ],
+      "mentions": [
+        {
+          "end": 88,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 87,
+          "unit": null
+        },
+        {
+          "end": 124,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 123,
+          "unit": null
+        },
+        {
+          "end": 166,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 165,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "744b1afc7d324165a7bf4f26c52ac7b74b307a243d4c9be863fb83321aa5b532"
+    },
+    {
+      "lines": [
+        30,
+        30
+      ],
+      "mentions": [
+        {
+          "end": 94,
+          "label": 0,
+          "mm": 100.0,
+          "number": "10",
+          "start": 92,
+          "unit": "cm"
+        },
+        {
+          "end": 121,
+          "label": 0,
+          "mm": 20.0,
+          "number": "2",
+          "start": 120,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "869da5bb0f041307a9c00d32178c3f0601a8b4fa34a26e983f60fef60959c143"
+    },
+    {
+      "lines": [
+        31,
+        31
+      ],
+      "mentions": [
+        {
+          "end": 59,
+          "label": 0,
+          "mm": 100.0,
+          "number": "10",
+          "start": 57,
+          "unit": "cm"
+        },
+        {
+          "end": 88,
+          "label": 0,
+          "mm": null,
+          "number": "10",
+          "start": 86,
+          "unit": null
+        },
+        {
+          "end": 147,
+          "label": 0,
+          "mm": 100.0,
+          "number": "10",
+          "start": 145,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "3da053bf8c8703ba5079cea6dd77aedaf9ba14381b3ff119475eb77b5b7cb19f"
+    },
+    {
+      "lines": [
+        37,
+        37
+      ],
+      "mentions": [
+        {
+          "end": 500,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 499,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "defacdf5ecf89a129fdeb8e679ac1d042307dfd5d7dd76b42d668187ab876873"
+    },
+    {
+      "lines": [
+        42,
+        42
+      ],
+      "mentions": [
+        {
+          "end": 168,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 167,
+          "unit": null
+        },
+        {
+          "end": 170,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 169,
+          "unit": null
+        },
+        {
+          "end": 172,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 171,
+          "unit": null
+        },
+        {
+          "end": 179,
+          "label": 1,
+          "mm": 2000.0,
+          "number": "2",
+          "start": 178,
+          "unit": "m"
+        },
+        {
+          "end": 191,
+          "label": 1,
+          "mm": 2000.0,
+          "number": "2",
+          "start": 190,
+          "unit": "m"
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "92f4a97bcd6520ae408d24d86fe22d5665ef4d9845d5f1f27adf33ea3c3c6bb2"
+    },
+    {
+      "lines": [
+        43,
+        43
+      ],
+      "mentions": [
+        {
+          "end": 88,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 87,
+          "unit": null
+        },
+        {
+          "end": 93,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 92,
+          "unit": null
+        },
+        {
+          "end": 98,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 97,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "c57e7ccb7287e2949ca2efede7165a8d3d2e2c5482eb4059afe7b0bfa36db66a"
+    },
+    {
+      "lines": [
+        44,
+        44
+      ],
+      "mentions": [
+        {
+          "end": 72,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 71,
+          "unit": null
+        },
+        {
+          "end": 159,
+          "label": 1,
+          "mm": 2000.0,
+          "number": "2",
+          "start": 158,
+          "unit": "m"
+        },
+        {
+          "end": 165,
+          "label": 1,
+          "mm": 2000.0,
+          "number": "2",
+          "start": 164,
+          "unit": "m"
+        },
+        {
+          "end": 171,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 170,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "626c93697ecec5b3ab9b603e8b54789ec16375b6aadab3843ed8d5d138846fe7"
+    },
+    {
+      "lines": [
+        45,
+        45
+      ],
+      "mentions": [
+        {
+          "end": 75,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 74,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "5f4e207593fdd9546567c381c13132c12c881e861537b1a301d3003e2195f96c"
+    },
+    {
+      "lines": [
+        49,
+        49
+      ],
+      "mentions": [
+        {
+          "end": 26,
+          "label": 1,
+          "mm": 150.0,
+          "number": "15",
+          "start": 24,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "5510e11082395294a4ec5190fd5ae22a947d7225b303540d328b15e2421bb190"
+    },
+    {
+      "lines": [
+        54,
+        54
+      ],
+      "mentions": [
+        {
+          "end": 22,
+          "label": 1,
+          "mm": 150.0,
+          "number": "15",
+          "start": 20,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "b6d46cab5a667f39cd78e5cab3ed3b3b4f8994cf9567f1531882da663c6ea435"
+    },
+    {
+      "lines": [
+        64,
+        64
+      ],
+      "mentions": [
+        {
+          "end": 150,
+          "label": 1,
+          "mm": null,
+          "number": "20",
+          "start": 148,
+          "unit": null
+        },
+        {
+          "end": 153,
+          "label": 1,
+          "mm": null,
+          "number": "20",
+          "start": 151,
+          "unit": null
+        },
+        {
+          "end": 155,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 154,
+          "unit": null
+        },
+        {
+          "end": 186,
+          "label": 1,
+          "mm": null,
+          "number": "10",
+          "start": 184,
+          "unit": null
+        },
+        {
+          "end": 189,
+          "label": 1,
+          "mm": null,
+          "number": "10",
+          "start": 187,
+          "unit": null
+        },
+        {
+          "end": 191,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 190,
+          "unit": null
+        },
+        {
+          "end": 218,
+          "label": 1,
+          "mm": null,
+          "number": "20",
+          "start": 216,
+          "unit": null
+        },
+        {
+          "end": 221,
+          "label": 1,
+          "mm": null,
+          "number": "20",
+          "start": 219,
+          "unit": null
+        },
+        {
+          "end": 223,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 222,
+          "unit": null
+        },
+        {
+          "end": 310,
+          "label": 1,
+          "mm": null,
+          "number": "30",
+          "start": 308,
+          "unit": null
+        },
+        {
+          "end": 313,
+          "label": 1,
+          "mm": null,
+          "number": "30",
+          "start": 311,
+          "unit": null
+        },
+        {
+          "end": 315,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 314,
+          "unit": null
+        },
+        {
+          "end": 376,
+          "label": 1,
+          "mm": 100.0,
+          "number": "10",
+          "start": 374,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "8ca934985636cc08909c5df4ed300c1dd680fa534bfeed49be64b9e1d015c535"
+    },
+    {
+      "lines": [
+        65,
+        65
+      ],
+      "mentions": [
+        {
+          "end": 39,
+          "label": 1,
+          "mm": 150.0,
+          "number": "15",
+          "start": 37,
+          "unit": "cm"
+        },
+        {
+          "end": 46,
+          "label": 1,
+          "mm": 1000.0,
+          "number": "1",
+          "start": 45,
+          "unit": "m"
+        },
+        {
+          "end": 52,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 51,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "87a21d562ca2f2542ae3729753ee529c54ca71b2ebdd594a2425221f2a6b7c2c"
+    },
+    {
+      "lines": [
+        67,
+        67
+      ],
+      "mentions": [
+        {
+          "end": 36,
+          "label": 1,
+          "mm": 150.0,
+          "number": "15",
+          "start": 34,
+          "unit": "cm"
+        },
+        {
+          "end": 43,
+          "label": 1,
+          "mm": 3000.0,
+          "number": "3",
+          "start": 42,
+          "unit": "m"
+        },
+        {
+          "end": 49,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 48,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "c14d3c0465de3c8922d2551536932d8a59a4ceb03835d41e994f731f450cbe67"
+    },
+    {
+      "lines": [
+        69,
+        69
+      ],
+      "mentions": [
+        {
+          "end": 21,
+          "label": 0,
+          "mm": null,
+          "number": "5",
+          "start": 20,
+          "unit": null
+        },
+        {
+          "end": 419,
+          "label": 0,
+          "mm": null,
+          "number": "5",
+          "start": 418,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "34fe374691e351c772aba0217b05eda9a617ae2f3cd7e893aa567be40e5bb1ec"
+    },
+    {
+      "lines": [
+        73,
+        73
+      ],
+      "mentions": [
+        {
+          "end": 120,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 119,
+          "unit": null
+        },
+        {
+          "end": 122,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 121,
+          "unit": null
+        },
+        {
+          "end": 124,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 123,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "e2038dc90e33c6b60a1b05998f443d269ca1232ac7f869bb59f3817481684072"
+    },
+    {
+      "lines": [
+        74,
+        74
+      ],
+      "mentions": [
+        {
+          "end": 44,
+          "label": 0,
+          "mm": null,
+          "number": "5",
+          "start": 43,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "418db52558c6789a3bafcc3da008a5d728f302e97186da444e3e676636e890a4"
+    },
+    {
+      "lines": [
+        75,
+        75
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 100.0,
+          "number": "10",
+          "start": 11,
+          "unit": "cm"
+        },
+        {
+          "end": 20,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 19,
+          "unit": null
+        },
+        {
+          "end": 25,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 24,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "6bb654de11be0f2198e1061d58a5339e8a1da378b4986c45db906570d9104aa4"
+    },
+    {
+      "lines": [
+        76,
+        76
+      ],
+      "mentions": [
+        {
+          "end": 14,
+          "label": 1,
+          "mm": 1200.0,
+          "number": "120",
+          "start": 11,
+          "unit": "cm"
+        },
+        {
+          "end": 21,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 20,
+          "unit": null
+        },
+        {
+          "end": 26,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 25,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "7ad59e3e26b36718a76fd266883aec1c754fe82a77eca4ef83ea46bc19d1e09c"
+    },
+    {
+      "lines": [
+        77,
+        77
+      ],
+      "mentions": [
+        {
+          "end": 14,
+          "label": 1,
+          "mm": -550.0,
+          "number": "-55",
+          "start": 11,
+          "unit": "cm"
+        },
+        {
+          "end": 22,
+          "label": 1,
+          "mm": -2000.0,
+          "number": "-2",
+          "start": 20,
+          "unit": "m"
+        },
+        {
+          "end": 28,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 27,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "dc4e9afc5794bd6414419735457bc260017ceabfbf0a02800b98a8fc678cd857"
+    },
+    {
+      "lines": [
+        78,
+        78
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 800.0,
+          "number": "80",
+          "start": 11,
+          "unit": "cm"
+        },
+        {
+          "end": 20,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 19,
+          "unit": null
+        },
+        {
+          "end": 25,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 24,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "dd9af62ad81212a3eea604ca402547d1fc450d5d6f328a90e175371263ea9802"
+    },
+    {
+      "lines": [
+        79,
+        79
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 150.0,
+          "number": "15",
+          "start": 11,
+          "unit": "cm"
+        },
+        {
+          "end": 20,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 19,
+          "unit": null
+        },
+        {
+          "end": 25,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "start": 24,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "f163783304e146b19f4495e80aa1a3553a53262a4730d5fc5281f0f07c80c6cd"
+    },
+    {
+      "lines": [
+        102,
+        102
+      ],
+      "mentions": [
+        {
+          "end": 255,
+          "label": 0,
+          "mm": null,
+          "number": "0.01",
+          "start": 251,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "903294b609b84818dde2854734ebc3132911ef439b7f468afd214c0808ac7c4d"
+    },
+    {
+      "lines": [
+        122,
+        122
+      ],
+      "mentions": [
+        {
+          "end": 48,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "start": 47,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "2208fc6175b225f9a09c7ce601d3587c53a401fd0251a0c4a1ae4f8134e9d147"
+    },
+    {
+      "lines": [
+        124,
+        124
+      ],
+      "mentions": [
+        {
+          "end": 205,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "start": 204,
+          "unit": null
+        },
+        {
+          "end": 232,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 231,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "d5e0fd7c003c640093f569b91b676685fa364175407fb41d933bdbb43fc3c139"
+    },
+    {
+      "lines": [
+        126,
+        126
+      ],
+      "mentions": [
+        {
+          "end": 8,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 7,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "7b757c4f3dcc962e489e1b8fdd88ef8c6e96dd99b03c1ca268db20bc34d170b4"
+    },
+    {
+      "lines": [
+        130,
+        130
+      ],
+      "mentions": [
+        {
+          "end": 26,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 25,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "31e26882badf2d46edc9e61ea45186cfbd47fc785654ed6160d909f8923d5418"
+    },
+    {
+      "lines": [
+        131,
+        131
+      ],
+      "mentions": [
+        {
+          "end": 24,
+          "label": 0,
+          "mm": null,
+          "number": "-90",
+          "start": 21,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "b4dc051a3b651fa0f1ea35a963fc8eb17eac053977faa73c47ddadce9267af93"
+    },
+    {
+      "lines": [
+        145,
+        145
+      ],
+      "mentions": [
+        {
+          "end": 163,
+          "label": 1,
+          "mm": 1700.0,
+          "number": "170",
+          "start": 160,
+          "unit": "cm"
+        },
+        {
+          "end": 185,
+          "label": 1,
+          "mm": -600.0,
+          "number": "-60",
+          "start": 182,
+          "unit": "cm"
+        },
+        {
+          "end": 300,
+          "label": 0,
+          "mm": null,
+          "number": "80",
+          "start": 298,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "5cf89d9ddae0f037c86e6685b2f64c29f3b9b6f33b78c9a0b6e205cebae3c83a"
+    },
+    {
+      "lines": [
+        161,
+        161
+      ],
+      "mentions": [
+        {
+          "end": 100,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 99,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "d9001bb9bba928bfa58d27433fc15b42363cace5b77495b05410e602cf37e83b"
+    },
+    {
+      "lines": [
+        163,
+        163
+      ],
+      "mentions": [
+        {
+          "end": 218,
+          "label": 0,
+          "mm": 100.0,
+          "number": "10",
+          "start": 216,
+          "unit": "cm"
+        },
+        {
+          "end": 244,
+          "label": 0,
+          "mm": 20.0,
+          "number": "2",
+          "start": 243,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "70389f63ee8d4924e3cec0774f7fdfa62e18b96f39ca266608e92405db9ead08"
+    },
+    {
+      "lines": [
+        185,
+        185
+      ],
+      "mentions": [
+        {
+          "end": 556,
+          "label": 0,
+          "mm": null,
+          "number": "001",
+          "start": 553,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "11c173f233b0577e4ab4939599442ab1500faae3b192dcb0510649d5c02cb08f"
+    },
+    {
+      "lines": [
+        191,
+        191
+      ],
+      "mentions": [
+        {
+          "end": 435,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "start": 434,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "6b011507980a13b747288ae42191f391deb2e016221588b51a8493da515cb3db"
+    },
+    {
+      "lines": [
+        197,
+        197
+      ],
+      "mentions": [
+        {
+          "end": 148,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 147,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "d36f408e061d74607bfa353a58974e0535d10a6f0ac63aa23bcc6bf23d85ab5d"
+    },
+    {
+      "lines": [
+        198,
+        198
+      ],
+      "mentions": [
+        {
+          "end": 258,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 257,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_2d_drafting.md",
+      "split": "train",
+      "text_sha256": "c7d80bac6a6f2c389696e3c325bf9b4dadf16d8a3f4fbed5b900453c49e294bb"
+    },
+    {
+      "lines": [
+        5,
+        5
+      ],
+      "mentions": [
+        {
+          "end": 96,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 95,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "e8a93b8276c000bd14dbd449f95767585aae793a85571bde5112594cf6a9b2b7"
+    },
+    {
+      "lines": [
+        26,
+        26
+      ],
+      "mentions": [
+        {
+          "end": 111,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 110,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "888c63809597aeb1d8a28dca44aa6e9cb6c120e17a7416b7b9ce31d3cc5df87d"
+    },
+    {
+      "lines": [
+        35,
+        35
+      ],
+      "mentions": [
+        {
+          "end": 62,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 61,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "5827deb15ce9bf00b95aba981cd21703516c7230474c2560ce1ca13620eee137"
+    },
+    {
+      "lines": [
+        36,
+        36
+      ],
+      "mentions": [
+        {
+          "end": 10,
+          "label": 1,
+          "mm": 80.0,
+          "native": {
+            "address": "Box.Length",
+            "file": "files/table.FCStd",
+            "value_mm": 80.0
+          },
+          "number": "80",
+          "start": 8,
+          "unit": "mm"
+        },
+        {
+          "end": 18,
+          "label": 1,
+          "mm": 80.0,
+          "number": "8",
+          "start": 17,
+          "unit": "cm"
+        },
+        {
+          "end": 28,
+          "label": 1,
+          "mm": 800.0,
+          "number": "0.8",
+          "start": 25,
+          "unit": "m"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "a4255dba963ef9efc41a53a68ab35eddba2ad06ef5fb38da85ea773cb2f9ecbb"
+    },
+    {
+      "lines": [
+        37,
+        37
+      ],
+      "mentions": [
+        {
+          "end": 9,
+          "label": 1,
+          "mm": 80.0,
+          "native": {
+            "address": "Box.Width",
+            "file": "files/table.FCStd",
+            "value_mm": 80.0
+          },
+          "number": "80",
+          "start": 7,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "3599c283b14ddc208d3646079d3effe6e45abe57ef19db613bcefe8a97999459"
+    },
+    {
+      "lines": [
+        38,
+        38
+      ],
+      "mentions": [
+        {
+          "end": 10,
+          "label": 1,
+          "mm": 750.0,
+          "native": {
+            "address": "Box.Height",
+            "file": "files/table.FCStd",
+            "value_mm": 750.0
+          },
+          "number": "75",
+          "start": 8,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "50383814b06a1301b0f1204b36fd95e4ed2937f859d85ea84ac0c032008dc32a"
+    },
+    {
+      "lines": [
+        41,
+        41
+      ],
+      "mentions": [
+        {
+          "end": 177,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 176,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "5348ec47d1d3bdff1665e35191c684794655aa7f3560ca1b37efc6301f910793"
+    },
+    {
+      "lines": [
+        43,
+        43
+      ],
+      "mentions": [
+        {
+          "end": 605,
+          "label": 1,
+          "mm": 8.0,
+          "number": "8",
+          "start": 604,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "ffae722a9943c033c74f046267f1cd566ce57bbd5affa72148f89702e355b408"
+    },
+    {
+      "lines": [
+        44,
+        44
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 8.0,
+          "number": "8",
+          "start": 12,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "9b0137470d11e4fa143eb99945a691c91cd7adeb3327282b9dfd931bf0436faf"
+    },
+    {
+      "lines": [
+        45,
+        45
+      ],
+      "mentions": [
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 8.0,
+          "number": "8",
+          "start": 12,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "bb429138ea2951930c09bd511ecd644c895fc85437e557aa99dac447a042a033"
+    },
+    {
+      "lines": [
+        47,
+        47
+      ],
+      "mentions": [
+        {
+          "end": 52,
+          "label": 1,
+          "mm": 8.0,
+          "number": "8",
+          "start": 51,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "85b2b5488c98679f8deb985d2d0f6735866c16c4af15877664b0090f5a591fd4"
+    },
+    {
+      "lines": [
+        60,
+        60
+      ],
+      "mentions": [
+        {
+          "end": 68,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "start": 67,
+          "unit": null
+        },
+        {
+          "end": 145,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "start": 144,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "47063e58583317e185edf1f951aae16852d2940f8eb4ff60a9b71b4ccb349586"
+    },
+    {
+      "lines": [
+        61,
+        61
+      ],
+      "mentions": [
+        {
+          "end": 22,
+          "label": 1,
+          "mm": 0.0,
+          "native": {
+            "address": "Box002.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 0.0
+          },
+          "number": "0",
+          "start": 21,
+          "unit": null
+        },
+        {
+          "end": 38,
+          "label": 1,
+          "mm": 800.0,
+          "native": {
+            "address": "Box002.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 800.0
+          },
+          "number": "80",
+          "start": 36,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "f0272df7584277fa0e19244fbc36dfe2193f65fbf4c0ce5a29cc600a08f31faa"
+    },
+    {
+      "lines": [
+        62,
+        62
+      ],
+      "mentions": [
+        {
+          "end": 22,
+          "label": 1,
+          "mm": 8.0,
+          "native": {
+            "address": "Box003.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 8.0
+          },
+          "number": "8",
+          "start": 21,
+          "unit": "mm"
+        },
+        {
+          "end": 42,
+          "label": 1,
+          "mm": 792.0,
+          "native": {
+            "address": "Box003.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 792.0
+          },
+          "number": "79.2",
+          "start": 38,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "5d6bc99d9637183532d6f256167c1647752e07eaf855485604c531d4e8d02675"
+    },
+    {
+      "lines": [
+        63,
+        63
+      ],
+      "mentions": [
+        {
+          "end": 24,
+          "label": 1,
+          "mm": 1200.0,
+          "native": {
+            "address": "Box004.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 1200.0
+          },
+          "number": "120",
+          "start": 21,
+          "unit": "cm"
+        },
+        {
+          "end": 41,
+          "label": 1,
+          "mm": 0.0,
+          "native": {
+            "address": "Box004.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 0.0
+          },
+          "number": "0",
+          "start": 40,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "d53da6a9417463852bc3c589838843b178eb2cea8894c0eef89e0009ab22b535"
+    },
+    {
+      "lines": [
+        64,
+        64
+      ],
+      "mentions": [
+        {
+          "end": 26,
+          "label": 1,
+          "mm": 1192.0,
+          "native": {
+            "address": "Box005.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 1192.0
+          },
+          "number": "119.2",
+          "start": 21,
+          "unit": "cm"
+        },
+        {
+          "end": 43,
+          "label": 1,
+          "mm": 8.0,
+          "native": {
+            "address": "Box005.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 8.0
+          },
+          "number": "8",
+          "start": 42,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "43d447c96dfe90cda12d41f4f8ad3dda12e875da2ef27baa9c974b92677afd4c"
+    },
+    {
+      "lines": [
+        65,
+        65
+      ],
+      "mentions": [
+        {
+          "end": 24,
+          "label": 1,
+          "mm": 1200.0,
+          "native": {
+            "address": "Box006.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 1200.0
+          },
+          "number": "120",
+          "start": 21,
+          "unit": "cm"
+        },
+        {
+          "end": 42,
+          "label": 1,
+          "mm": 800.0,
+          "native": {
+            "address": "Box006.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 800.0
+          },
+          "number": "80",
+          "start": 40,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "79916e9d9e8e5a3f80e6cbcf37d46525bb56bc430d24d257f9e8825220c34c4c"
+    },
+    {
+      "lines": [
+        66,
+        66
+      ],
+      "mentions": [
+        {
+          "end": 26,
+          "label": 1,
+          "mm": 1192.0,
+          "native": {
+            "address": "Box007.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 1192.0
+          },
+          "number": "119.2",
+          "start": 21,
+          "unit": "cm"
+        },
+        {
+          "end": 46,
+          "label": 1,
+          "mm": 792.0,
+          "native": {
+            "address": "Box007.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 792.0
+          },
+          "number": "79.2",
+          "start": 42,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "c9661f5bb6d4f6d73e956ec440bb3bea3c604732b2c1c391729dd77976361124"
+    },
+    {
+      "lines": [
+        68,
+        68
+      ],
+      "mentions": [
+        {
+          "end": 73,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 72,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "4031a739053d55e2670cea58f9a4c1fb2ff1b25fff47b871335c48dcf663ad36"
+    },
+    {
+      "lines": [
+        80,
+        80
+      ],
+      "mentions": [
+        {
+          "end": 81,
+          "label": 0,
+          "mm": null,
+          "number": "8",
+          "start": 80,
+          "unit": null
+        },
+        {
+          "end": 122,
+          "label": 0,
+          "mm": null,
+          "number": "8",
+          "start": 121,
+          "unit": null
+        },
+        {
+          "end": 193,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "start": 192,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "b222fc923a369d022dfb965a7a6ddc1cdc15535336b5e36e7ac0805f338b45a1"
+    },
+    {
+      "lines": [
+        81,
+        81
+      ],
+      "mentions": [
+        {
+          "end": 150,
+          "label": 1,
+          "mm": 6.0,
+          "native": {
+            "address": "Cylinder.Radius",
+            "file": "files/table.FCStd",
+            "value_mm": 6.0
+          },
+          "number": "6",
+          "start": 149,
+          "unit": "mm"
+        },
+        {
+          "end": 172,
+          "label": 1,
+          "mm": 1300.0,
+          "native": {
+            "address": "Cylinder.Height",
+            "file": "files/table.FCStd",
+            "value_mm": 1300.0
+          },
+          "number": "130",
+          "start": 169,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "289fcdd0dc4850facf7d2f7a86624c856dfcd493f311438225dee3993bbe6fcf"
+    },
+    {
+      "lines": [
+        83,
+        83
+      ],
+      "mentions": [
+        {
+          "end": 9,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 7,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "510c945e6ef385a466bb175f2e94b414efa36953165d92a821604a82d81d2a12"
+    },
+    {
+      "lines": [
+        84,
+        84
+      ],
+      "mentions": [
+        {
+          "end": 10,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 9,
+          "unit": null
+        },
+        {
+          "end": 16,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "start": 15,
+          "unit": null
+        },
+        {
+          "end": 22,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 21,
+          "unit": null
+        },
+        {
+          "end": 59,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 57,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "b4bb84482730a52be5a30efb1b5f09b822128bcafc87d7cfd62f64b5b7beaff9"
+    },
+    {
+      "lines": [
+        85,
+        85
+      ],
+      "mentions": [
+        {
+          "end": 15,
+          "label": 1,
+          "mm": -10.0,
+          "native": {
+            "address": "Cylinder.Px",
+            "file": "files/table.FCStd",
+            "value_mm": -10.0
+          },
+          "number": "-10",
+          "start": 12,
+          "unit": "mm"
+        },
+        {
+          "end": 24,
+          "label": 1,
+          "mm": 40.0,
+          "native": {
+            "address": "Cylinder.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 40.0
+          },
+          "number": "40",
+          "start": 22,
+          "unit": "mm"
+        },
+        {
+          "end": 33,
+          "label": 1,
+          "mm": 720.0,
+          "native": {
+            "address": "Cylinder.Pz",
+            "file": "files/table.FCStd",
+            "value_mm": 720.0
+          },
+          "number": "72",
+          "start": 31,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "20c67cae449e86be5e52ca0d2c14c4c4628a9ac1c3cb8ec0be9d0111dba2aaf2"
+    },
+    {
+      "lines": [
+        89,
+        89
+      ],
+      "mentions": [
+        {
+          "end": 126,
+          "label": 1,
+          "mm": -10.0,
+          "native": {
+            "address": "Cylinder001.Px",
+            "file": "files/table.FCStd",
+            "value_mm": -10.0
+          },
+          "number": "-10",
+          "start": 123,
+          "unit": "mm"
+        },
+        {
+          "end": 136,
+          "label": 1,
+          "mm": 840.0,
+          "native": {
+            "address": "Cylinder001.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 840.0
+          },
+          "number": "84",
+          "start": 134,
+          "unit": "cm"
+        },
+        {
+          "end": 146,
+          "label": 1,
+          "mm": 720.0,
+          "native": {
+            "address": "Cylinder001.Pz",
+            "file": "files/table.FCStd",
+            "value_mm": 720.0
+          },
+          "number": "72",
+          "start": 144,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "ff9e2550578a4fe2a8dbfb6ce3545e0686195db8ee97579ae302674cc7b262a4"
+    },
+    {
+      "lines": [
+        93,
+        93
+      ],
+      "mentions": [
+        {
+          "end": 10,
+          "label": 0,
+          "mm": null,
+          "number": "-1",
+          "start": 8,
+          "unit": null
+        },
+        {
+          "end": 15,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 14,
+          "unit": null
+        },
+        {
+          "end": 20,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 19,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "a7970602928a9ac1a55349525c3955a270f8ff6276ae9dedb6331a78940659cc"
+    },
+    {
+      "lines": [
+        94,
+        94
+      ],
+      "mentions": [
+        {
+          "end": 15,
+          "label": 1,
+          "mm": 40.0,
+          "native": {
+            "address": "Cylinder002.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 40.0
+          },
+          "number": "40",
+          "start": 13,
+          "unit": "mm"
+        },
+        {
+          "end": 25,
+          "label": 1,
+          "mm": -10.0,
+          "native": {
+            "address": "Cylinder002.Py",
+            "file": "files/table.FCStd",
+            "value_mm": -10.0
+          },
+          "number": "-10",
+          "start": 22,
+          "unit": "mm"
+        },
+        {
+          "end": 34,
+          "label": 1,
+          "mm": 700.0,
+          "native": {
+            "address": "Cylinder002.Pz",
+            "file": "files/table.FCStd",
+            "value_mm": 700.0
+          },
+          "number": "70",
+          "start": 32,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "385fbeb2f0a5126174ae8ed415dc754e6ef26f6e645d48826f20c6001f013c59"
+    },
+    {
+      "lines": [
+        96,
+        96
+      ],
+      "mentions": [
+        {
+          "end": 56,
+          "label": 1,
+          "mm": 1300.0,
+          "number": "130",
+          "start": 53,
+          "unit": "cm"
+        },
+        {
+          "end": 64,
+          "label": 1,
+          "mm": 900.0,
+          "number": "90",
+          "start": 62,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "6b15d9f0e9462e7b79c9c9bfe902538d08587ae9f250a8d9b490bea391c3c767"
+    },
+    {
+      "lines": [
+        100,
+        100
+      ],
+      "mentions": [
+        {
+          "end": 16,
+          "label": 1,
+          "mm": 1240.0,
+          "native": {
+            "address": "Cylinder003.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 1240.0
+          },
+          "number": "124",
+          "start": 13,
+          "unit": "cm"
+        },
+        {
+          "end": 26,
+          "label": 1,
+          "mm": -10.0,
+          "native": {
+            "address": "Cylinder003.Py",
+            "file": "files/table.FCStd",
+            "value_mm": -10.0
+          },
+          "number": "-10",
+          "start": 23,
+          "unit": "mm"
+        },
+        {
+          "end": 35,
+          "label": 1,
+          "mm": 700.0,
+          "native": {
+            "address": "Cylinder003.Pz",
+            "file": "files/table.FCStd",
+            "value_mm": 700.0
+          },
+          "number": "70",
+          "start": 33,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "c20b4f9d4c72ed805784a061cc2e2b419ce389e035a40bdbd0b053100a75ab51"
+    },
+    {
+      "lines": [
+        108,
+        108
+      ],
+      "mentions": [
+        {
+          "end": 21,
+          "label": 1,
+          "mm": 1300.0,
+          "number": "130",
+          "start": 18,
+          "unit": "cm"
+        },
+        {
+          "end": 34,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 32,
+          "unit": null
+        },
+        {
+          "end": 45,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 44,
+          "unit": null
+        },
+        {
+          "end": 47,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "start": 46,
+          "unit": null
+        },
+        {
+          "end": 49,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 48,
+          "unit": null
+        },
+        {
+          "end": 67,
+          "label": 1,
+          "mm": -10.0,
+          "number": "-10",
+          "start": 64,
+          "unit": "mm"
+        },
+        {
+          "end": 75,
+          "label": 1,
+          "mm": 40.0,
+          "number": "40",
+          "start": 73,
+          "unit": "mm"
+        },
+        {
+          "end": 83,
+          "label": 1,
+          "mm": 720.0,
+          "number": "72",
+          "start": 81,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "1cb8df898021645218520ca7b5d926ce84d2b6c192e4ed2fda2253c9ab6933bf"
+    },
+    {
+      "lines": [
+        109,
+        109
+      ],
+      "mentions": [
+        {
+          "end": 24,
+          "label": 1,
+          "mm": 1300.0,
+          "number": "130",
+          "start": 21,
+          "unit": "cm"
+        },
+        {
+          "end": 37,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 35,
+          "unit": null
+        },
+        {
+          "end": 48,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 47,
+          "unit": null
+        },
+        {
+          "end": 50,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "start": 49,
+          "unit": null
+        },
+        {
+          "end": 52,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 51,
+          "unit": null
+        },
+        {
+          "end": 70,
+          "label": 1,
+          "mm": -10.0,
+          "number": "-10",
+          "start": 67,
+          "unit": "mm"
+        },
+        {
+          "end": 78,
+          "label": 1,
+          "mm": 840.0,
+          "number": "84",
+          "start": 76,
+          "unit": "cm"
+        },
+        {
+          "end": 86,
+          "label": 1,
+          "mm": 720.0,
+          "number": "72",
+          "start": 84,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "62253c175643df514eb0cbb4e36e68bebb6b333a38cb4376546c3d92454ccbfd"
+    },
+    {
+      "lines": [
+        110,
+        110
+      ],
+      "mentions": [
+        {
+          "end": 23,
+          "label": 1,
+          "mm": 900.0,
+          "number": "90",
+          "start": 21,
+          "unit": "cm"
+        },
+        {
+          "end": 36,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 34,
+          "unit": null
+        },
+        {
+          "end": 48,
+          "label": 0,
+          "mm": null,
+          "number": "-1",
+          "start": 46,
+          "unit": null
+        },
+        {
+          "end": 50,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 49,
+          "unit": null
+        },
+        {
+          "end": 52,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 51,
+          "unit": null
+        },
+        {
+          "end": 69,
+          "label": 1,
+          "mm": 40.0,
+          "number": "40",
+          "start": 67,
+          "unit": "mm"
+        },
+        {
+          "end": 78,
+          "label": 1,
+          "mm": -10.0,
+          "number": "-10",
+          "start": 75,
+          "unit": "mm"
+        },
+        {
+          "end": 86,
+          "label": 1,
+          "mm": 700.0,
+          "number": "70",
+          "start": 84,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "334e3a27d0271e48cf02b524b5607cc56bedbe0b49285b6f6705e84f14deb2b8"
+    },
+    {
+      "lines": [
+        111,
+        111
+      ],
+      "mentions": [
+        {
+          "end": 23,
+          "label": 1,
+          "mm": 900.0,
+          "number": "90",
+          "start": 21,
+          "unit": "cm"
+        },
+        {
+          "end": 36,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "start": 34,
+          "unit": null
+        },
+        {
+          "end": 48,
+          "label": 0,
+          "mm": null,
+          "number": "-1",
+          "start": 46,
+          "unit": null
+        },
+        {
+          "end": 50,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 49,
+          "unit": null
+        },
+        {
+          "end": 52,
+          "label": 0,
+          "mm": 0.0,
+          "number": "0",
+          "start": 51,
+          "unit": null
+        },
+        {
+          "end": 70,
+          "label": 1,
+          "mm": 1240.0,
+          "number": "124",
+          "start": 67,
+          "unit": "cm"
+        },
+        {
+          "end": 79,
+          "label": 1,
+          "mm": -10.0,
+          "number": "-10",
+          "start": 76,
+          "unit": "mm"
+        },
+        {
+          "end": 87,
+          "label": 1,
+          "mm": 700.0,
+          "number": "70",
+          "start": 85,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "06ffd1771282585a3a186f09b94c43c41afc5d69778e13aa50f8b290799ca289"
+    },
+    {
+      "lines": [
+        113,
+        113
+      ],
+      "mentions": [
+        {
+          "end": 105,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 104,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "52380922ccda4e7235932e782811416a4d84034e29c844b072493dd23b4e4f5b"
+    },
+    {
+      "lines": [
+        122,
+        122
+      ],
+      "mentions": [
+        {
+          "end": 288,
+          "label": 1,
+          "mm": 900.0,
+          "number": "90",
+          "start": 286,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "74af8912a2e47c85180958522b26ef5a77e49f3928eb8df6f89165e0987e5fe4"
+    },
+    {
+      "lines": [
+        124,
+        124
+      ],
+      "mentions": [
+        {
+          "end": 62,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 61,
+          "unit": null
+        },
+        {
+          "end": 76,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 75,
+          "unit": null
+        },
+        {
+          "end": 189,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 188,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "c3fa3810e82ddc85c070a8099d4ab2f6b62a2f9d14cfd50ea6e82432494a4ba0"
+    },
+    {
+      "lines": [
+        130,
+        130
+      ],
+      "mentions": [
+        {
+          "end": 111,
+          "label": 1,
+          "mm": 1260.0,
+          "native": {
+            "address": "Box008.Length",
+            "file": "files/table.FCStd",
+            "value_mm": 1260.0
+          },
+          "number": "126",
+          "start": 108,
+          "unit": "cm"
+        },
+        {
+          "end": 124,
+          "label": 1,
+          "mm": 860.0,
+          "native": {
+            "address": "Box008.Width",
+            "file": "files/table.FCStd",
+            "value_mm": 860.0
+          },
+          "number": "86",
+          "start": 122,
+          "unit": "cm"
+        },
+        {
+          "end": 137,
+          "label": 1,
+          "mm": 80.0,
+          "native": {
+            "address": "Box008.Height",
+            "file": "files/table.FCStd",
+            "value_mm": 80.0
+          },
+          "number": "8",
+          "start": 136,
+          "unit": "cm"
+        },
+        {
+          "end": 365,
+          "label": 1,
+          "mm": 10.0,
+          "native": {
+            "address": "Box008.Px",
+            "file": "files/table.FCStd",
+            "value_mm": 10.0
+          },
+          "number": "10",
+          "start": 363,
+          "unit": "mm"
+        },
+        {
+          "end": 374,
+          "label": 1,
+          "mm": 10.0,
+          "native": {
+            "address": "Box008.Py",
+            "file": "files/table.FCStd",
+            "value_mm": 10.0
+          },
+          "number": "10",
+          "start": 372,
+          "unit": "mm"
+        },
+        {
+          "end": 383,
+          "label": 1,
+          "mm": 670.0,
+          "native": {
+            "address": "Box008.Pz",
+            "file": "files/table.FCStd",
+            "value_mm": 670.0
+          },
+          "number": "67",
+          "start": 381,
+          "unit": "cm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "c09fdd6628bbb413e9233358bf49b4b37f34dc51e35e63ff67214253d8d1af1f"
+    },
+    {
+      "lines": [
+        136,
+        136
+      ],
+      "mentions": [
+        {
+          "end": 36,
+          "label": 1,
+          "mm": 8.0,
+          "number": "8",
+          "start": 35,
+          "unit": "mm"
+        },
+        {
+          "end": 72,
+          "label": 1,
+          "mm": 10.0,
+          "number": "10",
+          "start": 70,
+          "unit": "mm"
+        },
+        {
+          "end": 90,
+          "label": 1,
+          "mm": 2.0,
+          "number": "2",
+          "start": 89,
+          "unit": "mm"
+        },
+        {
+          "end": 396,
+          "label": 1,
+          "mm": 2.0,
+          "number": "2",
+          "start": 395,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "2c95f20406660948416508a416044e8865b6f0ab104a397dbb74af48eccc17c5"
+    },
+    {
+      "lines": [
+        138,
+        138
+      ],
+      "mentions": [
+        {
+          "end": 27,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "start": 26,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "0325b7411fa997e3ad358df2c5c7aee3b4e89c67645c6495732f76b82386c57e"
+    },
+    {
+      "lines": [
+        145,
+        145
+      ],
+      "mentions": [
+        {
+          "end": 237,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 236,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "0ba123cab0e4a8088102be76263d1ab79109750a1160dc95bd4847264364228d"
+    },
+    {
+      "lines": [
+        149,
+        149
+      ],
+      "mentions": [
+        {
+          "end": 93,
+          "label": 0,
+          "mm": null,
+          "number": "1665",
+          "start": 89,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "89bbba93b3e5c050b69fa7f751cd5df295919aa9812bb87d656a39dfd775ed29"
+    },
+    {
+      "lines": [
+        153,
+        153
+      ],
+      "mentions": [
+        {
+          "end": 40,
+          "label": 1,
+          "mm": 2.0,
+          "number": "2",
+          "start": 39,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "ed4ff5dc83d30c2b39136504ec49a41d085ff3ee30e0b3b3015b3c2af196b3d9"
+    },
+    {
+      "lines": [
+        175,
+        175
+      ],
+      "mentions": [
+        {
+          "end": 8,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "start": 7,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/traditional_modeling_the_csg_way.md",
+      "split": "train",
+      "text_sha256": "85c82fc17dbb3e14087f36b207ebfe93f3b6b70949146adf51b83bb559cf5bed"
+    },
+    {
+      "lines": [
+        5,
+        5
+      ],
+      "mentions": [
+        {
+          "end": 60,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 59,
+          "unit": null
+        },
+        {
+          "end": 129,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 128,
+          "unit": null
+        },
+        {
+          "end": 195,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 194,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "6aa1121d391c3ee38c3a42a54ee2846912635fb22b3ba979e2911b965aada00b"
+    },
+    {
+      "lines": [
+        7,
+        7
+      ],
+      "mentions": [
+        {
+          "end": 27,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 26,
+          "unit": null
+        },
+        {
+          "end": 328,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 327,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "2ec05543483e1fba6b7380fe38cc37ecc77fdd3b13b3ca25eaa780a7040ebbbe"
+    },
+    {
+      "lines": [
+        15,
+        15
+      ],
+      "mentions": [
+        {
+          "end": 173,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 172,
+          "unit": null
+        },
+        {
+          "end": 213,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 212,
+          "unit": null
+        },
+        {
+          "end": 416,
+          "label": 0,
+          "mm": null,
+          "number": "1.5",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 413,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "726846b4d4e66b3ec13ba7eacb02ab876035573e6fb43aa8670bdc8783745886"
+    },
+    {
+      "lines": [
+        19,
+        19
+      ],
+      "mentions": [
+        {
+          "end": 64,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 63,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "d7998aa4834faa1885f61b9a28359825d7607a676e4b97d686bc8450f2a41837"
+    },
+    {
+      "lines": [
+        23,
+        23
+      ],
+      "mentions": [
+        {
+          "end": 123,
+          "label": 0,
+          "mm": null,
+          "number": "8",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 122,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "6a27eda1d95cb5e62c2c5e5d163b8017ab8129fd80cd6c50b01a05dfd1ed5029"
+    },
+    {
+      "lines": [
+        27,
+        27
+      ],
+      "mentions": [
+        {
+          "end": 75,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 74,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "4e5a2c5625165ed425dfaf9063398e4ad0f0972f7a84607cf5830742d4a0636d"
+    },
+    {
+      "lines": [
+        36,
+        36
+      ],
+      "mentions": [
+        {
+          "end": 145,
+          "label": 1,
+          "mm": 23.7,
+          "native": {
+            "address": "Sketch.C9",
+            "file": "files/lego.FCStd",
+            "value_mm": 23.7
+          },
+          "number": "23.7",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 141,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "ca2031621233fe7a1f34b3e8f1ef909d698d5fd73d322e87934139dede1aec35"
+    },
+    {
+      "lines": [
+        38,
+        38
+      ],
+      "mentions": [
+        {
+          "end": 92,
+          "label": 1,
+          "mm": 47.7,
+          "native": {
+            "address": "Sketch.C8",
+            "file": "files/lego.FCStd",
+            "value_mm": 47.7
+          },
+          "number": "47.7",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 88,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "b0fc57a7cb675166696d67030c2ed689ae19b8009ac392ea0c8cb8cc23e155d8"
+    },
+    {
+      "lines": [
+        49,
+        49
+      ],
+      "mentions": [
+        {
+          "end": 186,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 185,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "d982f888c90b6a7cdd4c2cf61a9db1d21a62e29f48c95e166666dd975c52d4e7"
+    },
+    {
+      "lines": [
+        52,
+        52
+      ],
+      "mentions": [
+        {
+          "end": 72,
+          "label": 1,
+          "mm": 14.4,
+          "native": {
+            "address": "Pad.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 14.4
+          },
+          "number": "14.4",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 68,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "b6c4dfe9b6ce86197b23daa57e06c674776a44caef43c4b855da476e36d7f40c"
+    },
+    {
+      "lines": [
+        77,
+        77
+      ],
+      "mentions": [
+        {
+          "end": 131,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 130,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "d982a626bf5a606e95c6e753a98cae587942b6205c3f48231f0230e64f3c5c05"
+    },
+    {
+      "lines": [
+        78,
+        78
+      ],
+      "mentions": [
+        {
+          "end": 147,
+          "label": 1,
+          "mm": 1.8,
+          "native": {
+            "address": "Sketch001.M8",
+            "file": "files/lego.FCStd",
+            "value_mm": 1.8
+          },
+          "number": "1.8",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 144,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "1b5853436322f27c1a0a28fdeb1629e0fef2066a04e5cba2b20a3c0ca5fae415"
+    },
+    {
+      "lines": [
+        79,
+        79
+      ],
+      "mentions": [
+        {
+          "end": 110,
+          "label": 1,
+          "mm": 1.8,
+          "native": {
+            "address": "Sketch001.M9",
+            "file": "files/lego.FCStd",
+            "value_mm": 1.8
+          },
+          "number": "1.8",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 107,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "2faac463b509c6769698dd6f6047ef53dacb756afcc74fc7046f5e819af1b029"
+    },
+    {
+      "lines": [
+        80,
+        80
+      ],
+      "mentions": [
+        {
+          "end": 149,
+          "label": 1,
+          "mm": 1.8,
+          "native": {
+            "address": "Sketch001.M10",
+            "file": "files/lego.FCStd",
+            "value_mm": 1.8
+          },
+          "number": "1.8",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 146,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "c799125ca81567467f951e1f39e0dde1dd3d245ee0673b42e16bf3edc727e2a7"
+    },
+    {
+      "lines": [
+        81,
+        81
+      ],
+      "mentions": [
+        {
+          "end": 115,
+          "label": 1,
+          "mm": 1.8,
+          "native": {
+            "address": "Sketch001.M11",
+            "file": "files/lego.FCStd",
+            "value_mm": 1.8
+          },
+          "number": "1.8",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 112,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "728ac4db96a3f8e2adba909b64b53b7ef0a9ac7d8781a10aed22eea1163dfe58"
+    },
+    {
+      "lines": [
+        89,
+        89
+      ],
+      "mentions": [
+        {
+          "end": 178,
+          "label": 1,
+          "mm": 12.6,
+          "native": {
+            "address": "Pocket.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 12.6
+          },
+          "number": "12.6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 174,
+          "unit": "mm"
+        },
+        {
+          "end": 248,
+          "label": 1,
+          "mm": 1.8,
+          "number": "1.8",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 245,
+          "unit": "mm"
+        },
+        {
+          "end": 298,
+          "label": 1,
+          "mm": 14.4,
+          "number": "14.4",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 294,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "e1b4c4b8fb7823cd16a636ec3b82d610c840636d5d652872975123fefde56184"
+    },
+    {
+      "lines": [
+        94,
+        94
+      ],
+      "mentions": [
+        {
+          "end": 24,
+          "label": 0,
+          "mm": null,
+          "number": "8",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 23,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "470ade58a140638ae9ddace6edf9bf3a165d1962f64163622716918df61c6769"
+    },
+    {
+      "lines": [
+        98,
+        98
+      ],
+      "mentions": [
+        {
+          "end": 30,
+          "label": 1,
+          "mm": 3.6,
+          "native": {
+            "address": "Sketch002.C0",
+            "file": "files/lego.FCStd",
+            "value_mm": 3.6
+          },
+          "number": "3.6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 27,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "a7b617e66aa59be0318af6bae4e0d714536c89133583b400f48c7e644ff4b548"
+    },
+    {
+      "lines": [
+        100,
+        100
+      ],
+      "mentions": [
+        {
+          "end": 66,
+          "label": 1,
+          "mm": 6.0,
+          "native": {
+            "address": "Sketch002.M1",
+            "file": "files/lego.FCStd",
+            "value_mm": 6.0
+          },
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 65,
+          "unit": "mm"
+        },
+        {
+          "end": 187,
+          "label": 1,
+          "mm": 6.0,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 186,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "d01a1fcae56550d3e2a64c26b9df64c84ee01289512240ecb78a79616c380dcd"
+    },
+    {
+      "lines": [
+        107,
+        107
+      ],
+      "mentions": [
+        {
+          "end": 141,
+          "label": 1,
+          "mm": 2.7,
+          "native": {
+            "address": "Pad001.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 2.7
+          },
+          "number": "2.7",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 138,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "ee6d35b5a4288532c014d0e017359c9abb73dfcd20771282c2bf55d2b0d2e5bb"
+    },
+    {
+      "lines": [
+        116,
+        116
+      ],
+      "mentions": [
+        {
+          "end": 22,
+          "label": 1,
+          "mm": 36.0,
+          "native": {
+            "address": "LinearPattern.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 36.0
+          },
+          "number": "36",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 20,
+          "unit": "mm"
+        },
+        {
+          "end": 139,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 138,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "94300a3f3e98ac0bffa63af04da8bce5ce01c105cad7603e879520c622a19e3d"
+    },
+    {
+      "lines": [
+        125,
+        125
+      ],
+      "mentions": [
+        {
+          "end": 57,
+          "label": 1,
+          "mm": 4.8825,
+          "native": {
+            "address": "Sketch003.C0",
+            "file": "files/lego.FCStd",
+            "value_mm": 4.8825
+          },
+          "number": "4.8825",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 51,
+          "unit": "mm"
+        },
+        {
+          "end": 256,
+          "label": 1,
+          "mm": 10.2,
+          "native": {
+            "address": "Sketch003.M1",
+            "file": "files/lego.FCStd",
+            "value_mm": 10.2
+          },
+          "number": "10.2",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 252,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "84e4c12ebd730ef933aaf58b596700f0aff8ef5bc51ef9c3a14add362364f2cb"
+    },
+    {
+      "lines": [
+        131,
+        131
+      ],
+      "mentions": [
+        {
+          "end": 93,
+          "label": 1,
+          "mm": 12.6,
+          "native": {
+            "address": "Pad002.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 12.6
+          },
+          "number": "12.6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 89,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "b8e6d18338a1cba5208db7674582dda62d8e8ca62dab0969f5afd01b80bfd6f9"
+    },
+    {
+      "lines": [
+        132,
+        132
+      ],
+      "mentions": [
+        {
+          "end": 66,
+          "label": 1,
+          "mm": 24.0,
+          "native": {
+            "address": "LinearPattern001.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 24.0
+          },
+          "number": "24",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 64,
+          "unit": "mm"
+        },
+        {
+          "end": 114,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 113,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "23234b9a334b8ad74487cb20062059cb210b675376b99b6934911073081b85ea"
+    },
+    {
+      "lines": [
+        139,
+        139
+      ],
+      "mentions": [
+        {
+          "end": 107,
+          "label": 1,
+          "mm": 3.6,
+          "native": {
+            "address": "Sketch004.C1",
+            "file": "files/lego.FCStd",
+            "value_mm": 3.6
+          },
+          "number": "3.6",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 1,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 104,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "8dc650f7a388dc330118c61e6aea75b4f4abbdeba1946a9d940356165fcf2d02"
+    },
+    {
+      "lines": [
+        145,
+        145
+      ],
+      "mentions": [
+        {
+          "end": 94,
+          "label": 1,
+          "mm": 12.6,
+          "native": {
+            "address": "Pocket001.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 12.6
+          },
+          "number": "12.6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 90,
+          "unit": "mm"
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "4f5575739d1c2033bd8e98f8d4f02373ac98aebda8cd7f88fdc86b305ed9e545"
+    },
+    {
+      "lines": [
+        146,
+        146
+      ],
+      "mentions": [
+        {
+          "end": 61,
+          "label": 1,
+          "mm": 24.0,
+          "native": {
+            "address": "LinearPattern002.Length",
+            "file": "files/lego.FCStd",
+            "value_mm": 24.0
+          },
+          "number": "24",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 59,
+          "unit": "mm"
+        },
+        {
+          "end": 69,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 68,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "8b8a1760cf5a86febda80d9b3e70c57a89cdacd35a15bda1bfc12b0ddc825fb9"
+    },
+    {
+      "lines": [
+        154,
+        154
+      ],
+      "mentions": [
+        {
+          "end": 158,
+          "label": 0,
+          "mm": null,
+          "number": "500",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 155,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "97740f9b86b482097e32e2d701e3dd41673bbb6f90fc45c1423555435001a26b"
+    },
+    {
+      "lines": [
+        166,
+        166
+      ],
+      "mentions": [
+        {
+          "end": 193,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 192,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "cf8346385c847e0de36753cdc717c0dc9c74d3bd6674522f4308b142f075dd97"
+    },
+    {
+      "lines": [
+        184,
+        184
+      ],
+      "mentions": [
+        {
+          "end": 77,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 75,
+          "unit": null
+        },
+        {
+          "end": 310,
+          "label": 0,
+          "mm": null,
+          "number": "90",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 308,
+          "unit": null
+        }
+      ],
+      "path": "working_with_freecad/modeling_for_product_design.md",
+      "split": "product",
+      "text_sha256": "d19f042ed48838c18bfe53c8d9969087ec6aaee7e97925f100ed27866476772c"
+    },
+    {
+      "lines": [
+        37,
+        37
+      ],
+      "mentions": [
+        {
+          "end": 23,
+          "label": 1,
+          "mm": 80.0,
+          "number": "80",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 21,
+          "unit": "mm"
+        },
+        {
+          "end": 30,
+          "label": 1,
+          "mm": 60.0,
+          "number": "60",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 28,
+          "unit": "mm"
+        },
+        {
+          "end": 37,
+          "label": 1,
+          "mm": 10.0,
+          "number": "10",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 35,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "2594dea486635be1e259c7500cf22a6b47f434b388a8c07887533edb849cfd6b"
+    },
+    {
+      "lines": [
+        38,
+        38
+      ],
+      "mentions": [
+        {
+          "end": 40,
+          "label": 1,
+          "mm": 22.0,
+          "number": "22",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 38,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "4b774cf42553908efb87a2c9e6fee398a6b6407af4ef0d994e4fb17fc1dd3947"
+    },
+    {
+      "lines": [
+        73,
+        73
+      ],
+      "mentions": [
+        {
+          "end": 35,
+          "label": 1,
+          "mm": 22.0,
+          "number": "22",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 33,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "3d034d5111bf80529c375c6e67069c4f916790290c6b055adf9e581b6f411387"
+    },
+    {
+      "lines": [
+        106,
+        106
+      ],
+      "mentions": [
+        {
+          "end": 78,
+          "label": 1,
+          "mm": 22.0,
+          "number": "22",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 76,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "53516bacbaf1f887f29c4a6bfe81f4c0e85c206c0018df63dcc61db51a41b42a"
+    },
+    {
+      "lines": [
+        119,
+        119
+      ],
+      "mentions": [
+        {
+          "end": 19,
+          "label": 1,
+          "mm": 3.8,
+          "number": "3.8",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 16,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "7a597f847acbba070f9c070995183ea3af09ad86c2e67d61b311e16325bc78d9"
+    },
+    {
+      "lines": [
+        120,
+        120
+      ],
+      "mentions": [
+        {
+          "end": 17,
+          "label": 1,
+          "mm": 2.0,
+          "number": "2.0",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 14,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "6d1ab97835b58efac425748201553e8f85b0f2a255186388d6b2d5f67ecc5cfa"
+    },
+    {
+      "lines": [
+        121,
+        121
+      ],
+      "mentions": [
+        {
+          "end": 20,
+          "label": 1,
+          "mm": 2.4,
+          "number": "2.4",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 17,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "e135aff7d8d41207b2c48b9aa8f66cfbb5ce358b5726242ee529b9f7ec9eaa56"
+    },
+    {
+      "lines": [
+        122,
+        122
+      ],
+      "mentions": [
+        {
+          "end": 26,
+          "label": 1,
+          "mm": 4.4,
+          "number": "4.4",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 23,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "ff80f07bda96687ab261c4e265caa72f2c2c80b156d1b454335b96319023ddd7"
+    },
+    {
+      "lines": [
+        124,
+        124
+      ],
+      "mentions": [
+        {
+          "end": 38,
+          "label": 1,
+          "mm": 6.0,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 37,
+          "unit": "mm"
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "fc31f80131bcfc9262394b7e1e9332318006a3771edb5837c300576b351d2686"
+    },
+    {
+      "lines": [
+        127,
+        127
+      ],
+      "mentions": [
+        {
+          "end": 52,
+          "label": 0,
+          "mm": null,
+          "number": "8",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 51,
+          "unit": null
+        }
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "cadquery",
+      "text_sha256": "31f446887be171e070344ac01ef8ae9c6bd099ba01ca2d03c261283fcd829a65"
+    },
+    {
+      "lines": [
+        13,
+        14
+      ],
+      "mentions": [
+        {
+          "end": 25,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 24,
+          "unit": null
+        },
+        {
+          "end": 86,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 85,
+          "unit": null
+        },
+        {
+          "end": 89,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 88,
+          "unit": null
+        }
+      ],
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "split": "cadquery",
+      "text_sha256": "7d3fa5acd41d03a4fc3c42d73afa41d808c250523be36fe0ad14006fee5155ca"
+    },
+    {
+      "lines": [
+        15,
+        16
+      ],
+      "mentions": [
+        {
+          "end": 73,
+          "label": 1,
+          "mm": 1.0,
+          "number": "1.0",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 70,
+          "unit": "mm"
+        }
+      ],
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "split": "cadquery",
+      "text_sha256": "59a36cf0c1fb3a124b45fe9928ae75f6336e7742b1869d31d8ab2f096a3d45e2"
+    },
+    {
+      "lines": [
+        17,
+        20
+      ],
+      "mentions": [
+        {
+          "end": 55,
+          "label": 1,
+          "mm": null,
+          "number": "1.0",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 52,
+          "unit": null
+        },
+        {
+          "end": 60,
+          "label": 1,
+          "mm": null,
+          "number": "1.5",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 57,
+          "unit": null
+        },
+        {
+          "end": 125,
+          "label": 1,
+          "mm": 0.5,
+          "number": "0.5",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 122,
+          "unit": "mm"
+        },
+        {
+          "end": 190,
+          "label": 1,
+          "mm": 0.0,
+          "number": "0.0",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 187,
+          "unit": null
+        },
+        {
+          "end": 195,
+          "label": 1,
+          "mm": null,
+          "number": "1.0",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 192,
+          "unit": null
+        },
+        {
+          "end": 210,
+          "label": 1,
+          "mm": 1.0,
+          "number": "1.0",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 207,
+          "unit": "mm"
+        }
+      ],
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "split": "cadquery",
+      "text_sha256": "afb537868ac08a937a8250aca4b95209cd796c6e4a36f3cc233c2ebd1571e6ab"
+    },
+    {
+      "lines": [
+        21,
+        23
+      ],
+      "mentions": [
+        {
+          "end": 54,
+          "label": 1,
+          "mm": null,
+          "number": "-0.5",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 50,
+          "unit": null
+        },
+        {
+          "end": 59,
+          "label": 1,
+          "mm": null,
+          "number": "1.0",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 56,
+          "unit": null
+        },
+        {
+          "end": 86,
+          "label": 1,
+          "mm": null,
+          "number": "0.2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 83,
+          "unit": null
+        },
+        {
+          "end": 145,
+          "label": 1,
+          "mm": 0.1,
+          "number": "0.1",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 142,
+          "unit": "mm"
+        },
+        {
+          "end": 191,
+          "label": 1,
+          "mm": null,
+          "number": "-0.2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 187,
+          "unit": null
+        }
+      ],
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "split": "cadquery",
+      "text_sha256": "0efed44aa882966d9f1dc98cb967dd053e048599e0983b70e1842b6f40fb3c07"
+    },
+    {
+      "lines": [
+        28,
+        29
+      ],
+      "mentions": [
+        {
+          "end": 54,
+          "label": 1,
+          "mm": null,
+          "number": "-0.7",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 50,
+          "unit": null
+        },
+        {
+          "end": 60,
+          "label": 1,
+          "mm": null,
+          "number": "-0.2",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 56,
+          "unit": null
+        },
+        {
+          "end": 106,
+          "label": 1,
+          "mm": -1.5,
+          "number": "-1.5",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 102,
+          "unit": "mm"
+        }
+      ],
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "split": "cadquery",
+      "text_sha256": "a6829b48d6e9845f3ff39e9bef51af32ec5bb30f1d9385f7719900fc92747631"
+    },
+    {
+      "lines": [
+        20,
+        20
+      ],
+      "mentions": [
+        {
+          "end": 5,
+          "label": 1,
+          "mm": 0.5,
+          "number": "0.5",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 2,
+          "unit": "mm"
+        },
+        {
+          "end": 13,
+          "label": 1,
+          "mm": 0.5,
+          "number": "0.5",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 10,
+          "unit": "mm"
+        },
+        {
+          "end": 17,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 16,
+          "unit": null
+        }
+      ],
+      "path": "examples/Ex006_Moving_the_Current_Working_Point.py",
+      "split": "cadquery",
+      "text_sha256": "306fd30edf04899784c26b5cf78481fc9ec994f2cedca86cb9861e112869b25a"
+    },
+    {
+      "lines": [
+        25,
+        25
+      ],
+      "mentions": [
+        {
+          "end": 3,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 2,
+          "unit": null
+        },
+        {
+          "end": 63,
+          "label": 1,
+          "mm": 0.25,
+          "number": "0.25",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 1,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 59,
+          "unit": "mm"
+        }
+      ],
+      "path": "examples/Ex006_Moving_the_Current_Working_Point.py",
+      "split": "cadquery",
+      "text_sha256": "11fdc2071a7e54969455b636feb397165d2e9801702bbd8e9f3d63df0593db18"
+    },
+    {
+      "lines": [
+        224,
+        224
+      ],
+      "mentions": [
+        {
+          "end": 1,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 0,
+          "unit": null
+        },
+        {
+          "end": 15,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 14,
+          "unit": null
+        },
+        {
+          "end": 28,
+          "label": 0,
+          "mm": null,
+          "number": "5",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 27,
+          "unit": null
+        },
+        {
+          "end": 44,
+          "label": 0,
+          "mm": null,
+          "number": "26",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 42,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "4de2526d06ab4766968d00ed112eb4349179cf840fec1e93bf766a7949d10f12"
+    },
+    {
+      "lines": [
+        258,
+        258
+      ],
+      "mentions": [
+        {
+          "end": 24,
+          "label": 0,
+          "mm": null,
+          "number": "7",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 23,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "739f87092c65ff9665e19951c9d6f3f4ab148c3eacfb41ed19d3fc3309ed0413"
+    },
+    {
+      "lines": [
+        370,
+        370
+      ],
+      "mentions": [
+        {
+          "end": 82,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 81,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "6ffc39c2b63c888bf64e71576f11d32587e1396f6be470cc068efa4a7c1cad60"
+    },
+    {
+      "lines": [
+        1018,
+        1018
+      ],
+      "mentions": [
+        {
+          "end": 1,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 0,
+          "unit": null
+        },
+        {
+          "end": 22,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 21,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "3665247d7f9df1429efc7bc7796f798c7d46c819ef531764eced1f075955b1e7"
+    },
+    {
+      "lines": [
+        1181,
+        1181
+      ],
+      "mentions": [
+        {
+          "end": 26,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 25,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "2067b420335fd3843b4588c09530daef29e2f07172a6e52b0c6d0c28489feb34"
+    },
+    {
+      "lines": [
+        1266,
+        1266
+      ],
+      "mentions": [
+        {
+          "end": 2,
+          "label": 0,
+          "mm": null,
+          "number": "10",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 0,
+          "unit": null
+        },
+        {
+          "end": 12,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 11,
+          "unit": null
+        },
+        {
+          "end": 19,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 18,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "7f3bbef70fae448d45e0fcf72f913663644c137eaf01aff65fdf86487af91396"
+    },
+    {
+      "lines": [
+        1290,
+        1290
+      ],
+      "mentions": [
+        {
+          "end": 25,
+          "label": 1,
+          "mm": null,
+          "number": "1.9",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 22,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "30f7e207ad54077ec1cd2f223f609829826ca6c59940c306c24f14c95449a5ec"
+    },
+    {
+      "lines": [
+        1478,
+        1478
+      ],
+      "mentions": [
+        {
+          "end": 35,
+          "label": 1,
+          "mm": null,
+          "number": "0.5",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 32,
+          "unit": null
+        },
+        {
+          "end": 41,
+          "label": 1,
+          "mm": null,
+          "number": "0.5",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 38,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "1648c07884a33291b7cbcf6329fc8b6b1dd95b68cbffa168f93e114ee8af61ed"
+    },
+    {
+      "lines": [
+        1500,
+        1500
+      ],
+      "mentions": [
+        {
+          "end": 1,
+          "label": 0,
+          "mm": null,
+          "number": "5",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 0,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "0e227dbe1169e255704f6a664d6f71836e3fbe6c5f135702b9a95bba7d875bdd"
+    },
+    {
+      "lines": [
+        1609,
+        1609
+      ],
+      "mentions": [
+        {
+          "end": 16,
+          "label": 0,
+          "mm": null,
+          "number": "5",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 15,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "149158fa0dc46d029fe5bd62bb3d175b6479d3373888d655e0dd6be37126ab4c"
+    },
+    {
+      "lines": [
+        1763,
+        1763
+      ],
+      "mentions": [
+        {
+          "end": 29,
+          "label": 0,
+          "mm": null,
+          "number": "1",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 28,
+          "unit": null
+        },
+        {
+          "end": 31,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 30,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "85bf53d968d06077d41e56d51207322dfd7e933e57f3ce759bc9052cf11cc9c0"
+    },
+    {
+      "lines": [
+        2019,
+        2019
+      ],
+      "mentions": [
+        {
+          "end": 14,
+          "label": 0,
+          "mm": null,
+          "number": "26",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 12,
+          "unit": null
+        },
+        {
+          "end": 23,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 22,
+          "unit": null
+        },
+        {
+          "end": 42,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 41,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "d8156010a936c1038b6582a41f7eeaea36c04ab08c47d4470f7bcacff857fb7c"
+    },
+    {
+      "lines": [
+        2790,
+        2790
+      ],
+      "mentions": [
+        {
+          "end": 10,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 9,
+          "unit": null
+        },
+        {
+          "end": 26,
+          "label": 0,
+          "mm": null,
+          "number": "238",
+          "predicted": {
+            "all": 1,
+            "combined": 1,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 1
+          },
+          "start": 23,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "4ab7c40c13f6718b1fcabd1349036f933245832b227ec86189a8087d02029ec5"
+    },
+    {
+      "lines": [
+        2931,
+        2931
+      ],
+      "mentions": [
+        {
+          "end": 49,
+          "label": 0,
+          "mm": null,
+          "number": "3",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 48,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "ac7428f9d946b2f426f56c75bd35424e2b987cfdb79fdaaf10ea6e8ba2cf40ff"
+    },
+    {
+      "lines": [
+        3147,
+        3147
+      ],
+      "mentions": [
+        {
+          "end": 12,
+          "label": 0,
+          "mm": null,
+          "number": "5",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 11,
+          "unit": null
+        },
+        {
+          "end": 24,
+          "label": 0,
+          "mm": null,
+          "number": "2",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 23,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "33cbd09308c70c4a5fe421ea00b0c1ae5340591d325a27b08c5a1dc53917f42a"
+    },
+    {
+      "lines": [
+        3250,
+        3252
+      ],
+      "mentions": [
+        {
+          "end": 46,
+          "label": 1,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 45,
+          "unit": null
+        },
+        {
+          "end": 87,
+          "label": 1,
+          "mm": null,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 86,
+          "unit": null
+        },
+        {
+          "end": 143,
+          "label": 1,
+          "mm": null,
+          "number": "11",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 141,
+          "unit": null
+        },
+        {
+          "end": 182,
+          "label": 1,
+          "mm": null,
+          "number": "11",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 1
+          },
+          "start": 180,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "312802f479c95ac0c43893a583bdae11f82b7031963fa1b58b8617212644a186"
+    },
+    {
+      "lines": [
+        3296,
+        3296
+      ],
+      "mentions": [
+        {
+          "end": 11,
+          "label": 0,
+          "mm": null,
+          "number": "8",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 10,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "c9db7ffb82c986f0ff1f238f35bf74d516d7bd17f86fcbec618284c5ccd777fa"
+    },
+    {
+      "lines": [
+        3298,
+        3298
+      ],
+      "mentions": [
+        {
+          "end": 1,
+          "label": 0,
+          "mm": null,
+          "number": "6",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 0,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "1a0f3fd1bff898763ddec3ad77e5b125b55f8744b3afc677947bae6e3f625292"
+    },
+    {
+      "lines": [
+        3300,
+        3300
+      ],
+      "mentions": [
+        {
+          "end": 2,
+          "label": 0,
+          "mm": null,
+          "number": "12",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 1,
+            "synthetic": 0
+          },
+          "start": 0,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "c84b593eb3d07ed71828691234be821e0a74cf32d5eac994f5eefdeaf3742375"
+    },
+    {
+      "lines": [
+        3318,
+        3318
+      ],
+      "mentions": [
+        {
+          "end": 8,
+          "label": 0,
+          "mm": null,
+          "number": "4",
+          "predicted": {
+            "all": 1,
+            "combined": 0,
+            "explicit_unit": 0,
+            "historical": 0,
+            "synthetic": 0
+          },
+          "start": 7,
+          "unit": null
+        }
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "cadquery",
+      "text_sha256": "f49ff334ac093492101546fdfdad426607848b8685279fae493263135c7b2a74"
+    }
+  ],
+  "sources": {
+    "cadquery": "CadQuery/cadquery/184a985066284c3895dc58499c0b6bcafaaaa15f",
+    "files": {
+      "doc/quickstart.rst": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "examples/Ex005_Extruded_Lines_and_Arcs.py": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+      "examples/Ex006_Moving_the_Current_Working_Point.py": "31caf6c761c674c0768a82f7637e361a919dc0c20727db1e22eea63c1ad9dbf1",
+      "files/lego.FCStd": "672e754094d69d63cd4672b42312963f08be8a0c285617f47a49beabb35049e9",
+      "files/table.FCStd": "f29d9d5467b7424383e04078a140308d88d93ee31e8faab0ceaf22f5ad7bcece",
+      "tests/test_cadquery.py": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "working_with_freecad/bim_modeling.md": "ba172fab45759707e4afd6adb4d18d58ff6c1dcca21ce526ad2647ea4fe7c3b3",
+      "working_with_freecad/modeling_for_product_design.md": "a94b760f19297054ce64f90f6c4b04ccd2b2dd13c3ff55358f3f1f482fba1a1d",
+      "working_with_freecad/traditional_2d_drafting.md": "aebf3ad24ab59e9e95258b8cf8821816f2ec59b212f3433806113923dd045977",
+      "working_with_freecad/traditional_modeling_the_csg_way.md": "61c1ef4fc6e2369bdcd8dc5fa0139590caf9cb14e75682a42d829d00c075addf"
+    },
+    "manual": "yorikvanhavre/FreeCAD-manual/905578f8aedecc6a7be4d39b0158dda0b96292bb"
+  },
+  "training": {
+    "mentions": 262,
+    "parameters_per_member": 24649,
+    "passages": 103,
+    "seeds": [
+      31,
+      83,
+      197
+    ],
+    "synthetic_passages_for_comparison": 22
+  },
+  "weights_sha256": "f97a6458f65a76780e15cbc1e8d817830dd0055de2fc4148cc3ecbfe0e39ad1b"
+}
