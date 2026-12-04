@@ -1,0 +1,3920 @@
+{
+  "counts": {
+    "mixed_units": {
+      "exact": 16
+    },
+    "original": {
+      "exact": 16
+    },
+    "paraphrase": {
+      "rejected": 16
+    },
+    "stock_last": {
+      "exact": 16
+    }
+  },
+  "rows": [
+    {
+      "id": "tallest",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the tallest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "tallest",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the tallest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "tallest",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the tallest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "tallest",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss that rises the highest, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Missing target dimension."
+    },
+    {
+      "id": "tallest-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the tallest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "tallest-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the tallest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "tallest-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the tallest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "tallest-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss that rises the highest, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Missing target dimension."
+    },
+    {
+      "id": "shortest",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the shortest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "shortest",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the shortest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "shortest",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the shortest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "shortest",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with the least height, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "shortest-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the shortest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "shortest-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the shortest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "shortest-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the shortest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "shortest-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with the least height, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "widest",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the widest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "widest",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the widest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "widest",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the widest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "widest",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with the largest outside diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "widest-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the widest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "widest-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the widest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "widest-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the widest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "widest-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with the largest outside diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "narrowest",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the narrowest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "narrowest",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the narrowest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "narrowest",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the narrowest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "narrowest",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with the smallest outside diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Missing target dimension."
+    },
+    {
+      "id": "narrowest-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the narrowest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "narrowest-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the narrowest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "narrowest-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the narrowest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "narrowest-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with the smallest outside diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Missing target dimension."
+    },
+    {
+      "id": "leftmost",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the leftmost boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "leftmost",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the leftmost boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "leftmost",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the leftmost boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "leftmost",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss furthest to the left, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "No feasible interpretation in 32 candidates. recess must leave material below its floor"
+    },
+    {
+      "id": "leftmost-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the leftmost boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "leftmost-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the leftmost boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "leftmost-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the leftmost boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "leftmost-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss furthest to the left, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "No feasible interpretation in 32 candidates. recess must leave material below its floor"
+    },
+    {
+      "id": "rightmost",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the rightmost boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "rightmost",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the rightmost boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "rightmost",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the rightmost boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "rightmost",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss furthest to the right, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "rightmost-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the rightmost boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "rightmost-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the rightmost boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "rightmost-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the rightmost boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "rightmost-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss furthest to the right, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "earliest",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the earliest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "earliest",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the earliest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "earliest",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the earliest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "earliest",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss that was added before the other one, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Missing target dimension."
+    },
+    {
+      "id": "earliest-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the earliest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "earliest-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the earliest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "earliest-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 1,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f1_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the earliest boss to feature 1 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f1_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "earliest-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss that was added before the other one, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "latest",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the latest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "latest",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the latest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "latest",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 36.0,
+          "f1_height": 12.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": 48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 44.0,
+          "f3_height": 8.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the latest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "latest",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss added most recently, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Link to an earlier feature or the attached parent."
+    },
+    {
+      "id": "latest-reverse",
+      "variant": "original",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the latest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "latest-reverse",
+      "variant": "stock_last",
+      "prompt": "Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Plate width 180 mm, depth 100 mm, thickness 10 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0,
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 4: bind the latest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "latest-reverse",
+      "variant": "mixed_units",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 4.8 cm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 0.6 cm. Round boss, single, center X -4.8 cm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 0.6 cm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "exact",
+      "prediction": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": 48.0,
+          "f1_y": 0.0,
+          "f1_diameter": 44.0,
+          "f1_height": 8.0,
+          "f2_x": 0.0,
+          "f2_y": 25.0,
+          "f2_diameter": 6.0,
+          "f3_x": -48.0,
+          "f3_y": 0.0,
+          "f3_diameter": 36.0,
+          "f3_height": 12.0,
+          "f4_x": 4.0,
+          "f4_y": 0.0
+        },
+        "features": [
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "height": "f1_height"
+          },
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "boss",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          },
+          {
+            "kind": "boss_pocket",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "parent": 3,
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f2_diameter",
+            "recess": "f3_height"
+          }
+        ],
+        "edits": []
+      },
+      "questions": [
+        "Clause 5: bind the latest boss to feature 3 and retain that link after edits?",
+        "Should f2_diameter drive f4_diameter and all its existing uses?",
+        "Should f3_height drive f4_recess and all its existing uses?"
+      ]
+    },
+    {
+      "id": "latest-reverse",
+      "variant": "paraphrase",
+      "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss added most recently, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+      "outcome": "rejected",
+      "error": "Missing target dimension."
+    }
+  ],
+  "independent": {
+    "counts": {
+      "frozen": {
+        "rejected": 30,
+        "exact": 2
+      },
+      "normalized": {
+        "rejected": 22,
+        "exact": 10
+      }
+    },
+    "rows": [
+      {
+        "id": "tallest",
+        "phrase": "the boss that rises highest above the plate",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss that rises highest above the plate, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "tallest",
+        "phrase": "the boss with the greatest height",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with the greatest height, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "tallest-reverse",
+        "phrase": "the boss that rises highest above the plate",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss that rises highest above the plate, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "tallest-reverse",
+        "phrase": "the boss with the greatest height",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with the greatest height, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "shortest",
+        "phrase": "the boss that sticks out the least",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss that sticks out the least, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "shortest",
+        "phrase": "the boss with the lowest top face",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with the lowest top face, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "shortest-reverse",
+        "phrase": "the boss that sticks out the least",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss that sticks out the least, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "shortest-reverse",
+        "phrase": "the boss with the lowest top face",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with the lowest top face, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "widest",
+        "phrase": "the boss with the greatest outside diameter",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with the greatest outside diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "widest",
+        "phrase": "the biggest boss by diameter",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the biggest boss by diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "widest-reverse",
+        "phrase": "the boss with the greatest outside diameter",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with the greatest outside diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "widest-reverse",
+        "phrase": "the biggest boss by diameter",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the biggest boss by diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "narrowest",
+        "phrase": "the boss with the smallest diameter",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with the smallest diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "narrowest",
+        "phrase": "the thinnest boss measured across its circular face",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the thinnest boss measured across its circular face, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "narrowest-reverse",
+        "phrase": "the boss with the smallest diameter",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with the smallest diameter, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "narrowest-reverse",
+        "phrase": "the thinnest boss measured across its circular face",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the thinnest boss measured across its circular face, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "leftmost",
+        "phrase": "the boss furthest to the left",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss furthest to the left, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "leftmost",
+        "phrase": "the boss whose centre has the smallest X coordinate",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss whose centre has the smallest X coordinate, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "leftmost-reverse",
+        "phrase": "the boss furthest to the left",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss furthest to the left, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "exact"
+      },
+      {
+        "id": "leftmost-reverse",
+        "phrase": "the boss whose centre has the smallest X coordinate",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss whose centre has the smallest X coordinate, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "rightmost",
+        "phrase": "the boss at the far right",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss at the far right, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "rightmost",
+        "phrase": "the boss with its center furthest along positive X",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss with its center furthest along positive X, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "rightmost-reverse",
+        "phrase": "the boss at the far right",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss at the far right, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "rightmost-reverse",
+        "phrase": "the boss with its center furthest along positive X",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss with its center furthest along positive X, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "earliest",
+        "phrase": "the first boss I asked you to add",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the first boss I asked you to add, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "exact",
+        "normalized": "exact"
+      },
+      {
+        "id": "earliest",
+        "phrase": "the boss created before all the others",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss created before all the others, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "earliest-reverse",
+        "phrase": "the first boss I asked you to add",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the first boss I asked you to add, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "exact",
+        "normalized": "exact"
+      },
+      {
+        "id": "earliest-reverse",
+        "phrase": "the boss created before all the others",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss created before all the others, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "latest",
+        "phrase": "the last boss in the build sequence",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the last boss in the build sequence, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "latest",
+        "phrase": "the boss you added most recently",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the boss you added most recently, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "latest-reverse",
+        "phrase": "the last boss in the build sequence",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the last boss in the build sequence, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      },
+      {
+        "id": "latest-reverse",
+        "phrase": "the boss you added most recently",
+        "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the boss you added most recently, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+        "frozen": "rejected",
+        "normalized": "rejected"
+      }
+    ]
+  }
+}

@@ -330,6 +330,10 @@ class Parser(g.Parser):
         x = nn.utils.rnn.pad_sequence([u.encode(w, self.vocab) for w, _ in clauses], True)
         require(x.shape[1] <= 512, "Shorten the description.")
         roles, tags = self.net(x)
+        return self.decode_scores(clauses, limit, roles, tags)
+
+    def decode_scores(self, clauses, limit, roles, tags, pointers=None, stock=None):
+        """Shared geometry decoder. A design-level model may supply parent predictions."""
         rs = roles.log_softmax(-1).tolist()
         ts = [t.log_softmax(-1).tolist() for t in tags]
         eligible = [
@@ -338,7 +342,8 @@ class Parser(g.Parser):
             if len(m) == 3 and "rightangle" not in w and set(g.units(m)) == {"length"}
         ]
         require(eligible, "Which three explicit dimensions define the plate?")
-        stock = max(eligible, key=lambda i: ts[0][i][0] - max(ts[0][i][1:]))
+        if stock is None:
+            stock = max(eligible, key=lambda i: ts[0][i][0] - max(ts[0][i][1:]))
         options = []
         questions = []
         trace = []
@@ -365,8 +370,12 @@ class Parser(g.Parser):
                     questions.append(
                         f"Clause {i + 1}: please confirm the reflection direction and number of copies."
                     )
-            attached = any(w in ORD[:-1] for w in words) and bool(
-                set(words) & {"feature", "boss", "parent"}
+            pointer = (pointers or {}).get(i)
+            relative = pointer is not None and pointer["selector"] not in ORD
+            attached = (
+                relative
+                or any(w in ORD[:-1] for w in words)
+                and bool(set(words) & {"feature", "boss", "parent"})
             )
             require(
                 not (
@@ -382,14 +391,25 @@ class Parser(g.Parser):
             require(not attached or i != stock, "A dependent feature cannot define the plate.")
             heads["kind"] = {k: v for k, v in heads["kind"].items() if (k in CHILD) == attached}
             if attached:
-                parent, name = reference(words, index)
+                if relative:
+                    parent, name = pointer["predicted"], pointer["selector"]
+                    require(1 <= parent < index, "A parent must precede its child.")
+                    questions.append(
+                        f"Clause {i + 1}: bind the {name} boss to feature {parent} and retain that link after edits?"
+                    )
+                else:
+                    parent, name = reference(words, index)
+                    if pointer and pointer["predicted"] != parent:
+                        questions.append(
+                            f"Clause {i + 1}: confirm the written reference to feature {parent} over the predicted attachment."
+                        )
                 require(
                     explicit in (None, "none"),
                     "Child cuts inherit the reflections of their parent boss.",
                 )
                 for k, v in [("mirror", "none"), ("x_from", "center"), ("y_from", "center")]:
                     heads[k] = {v: heads[k][v]}
-                if raw["parent"] != name:
+                if not relative and raw["parent"] != name:
                     questions.append(f"Clause {i + 1}: should this cut follow feature {parent}?")
             choices = u.ranked(words, scores, heads, i == stock, limit, g.units(m), g.ROLE_MAPS)
             if attached:
@@ -398,6 +418,8 @@ class Parser(g.Parser):
             trace.append(
                 dict(neural=raw, explicit_mirror=explicit, reference=name if attached else None)
             )
+            if pointer:
+                trace[-1]["pointer"] = pointer
         a = u.decode(clauses, options, limit)
         chosen = []
         features = iter(a["request"]["features"])

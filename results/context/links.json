@@ -1,0 +1,2370 @@
+[
+  {
+    "id": "tallest",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "tallest-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "shortest",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "shortest-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "widest",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "widest-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the widest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "narrowest",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "narrowest-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the narrowest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "leftmost",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "leftmost-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the leftmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "rightmost",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "rightmost-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the rightmost boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "earliest",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "earliest-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the earliest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f1_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "latest",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 8 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  },
+  {
+    "id": "latest-reverse",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the latest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 12 mm. Link feature 4 diameter to feature 2 diameter. Link feature 4 recess to parent height.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 6,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 9
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ]
+    },
+    "correct": true,
+    "exact_links_and_fields": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 6.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f2_diameter",
+          "recess": "f3_height"
+        }
+      ],
+      "edits": []
+    }
+  }
+]

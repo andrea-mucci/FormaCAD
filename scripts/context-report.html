@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whole-design attention | CAD benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:clamp(16px,4vw,50px);background:#f4f6f5;color:#172f38;font:16px/1.55 system-ui,sans-serif}
+header{border-top:4px solid #137464;padding-top:22px}small,summary{color:#12685b;font-weight:650}header small{letter-spacing:.15em}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(32px,5vw,52px);margin:12px 0}p{max-width:82ch}section{background:white;border:1px solid #ccd8d4;border-radius:12px;padding:clamp(14px,3vw,28px);margin:20px 0}h2{margin:0 0 14px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:11px 9px;border-bottom:1px solid #dae2df;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{font-size:.85rem;color:#415b62}.scroll{overflow:auto}.main{background:#e7f4ee;font-weight:650}summary,button,select{cursor:pointer}input,select,button{background:white;color:inherit;font:inherit;padding:7px;border:1px solid #8aa09c;border-radius:5px;max-width:100%}label{display:grid;gap:4px;font-size:.92rem}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:end}button:disabled{opacity:.45;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8f7;padding:14px;font-size:.87rem}details{padding:9px 0}article{border-top:1px solid #ccd8d4;margin-top:15px;padding-top:16px}.pass{color:#09634a}.miss{color:#9a3c21}#count{align-self:center}b{font-variant-numeric:tabular-nums}button:hover:enabled{background:#e7f4ee}
+</style>
+<header><small>NEURAL CAD / GEOMETRY BENCHMARK</small><h1>Which feature should the cut follow?</h1>
+<p>Each new pair keeps the cut instruction fixed while changing earlier operations. A model passes a design only if the initial solid and every requested edit match the reference. A rejected request counts as a miss.</p></header>
+<section><h2>Editable designs solved</h2><div class="scroll"><table><thead><tr><th>Inference method</th><th>Earlier suite</th><th>Axis probe</th><th>New designs</th><th>Combined</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p>Both earlier models use the coordinate check. The masked run blocks attention between different operations at inference. The ranking rule uses parsed dimensions to select the parent. All runs retain geometry checks.</p></section>
+<section><h2>What cross-operation attention changes</h2><div class="scroll"><table><thead><tr><th>Method</th><th>New wording</th><th>Longer designs</th><th>Both in pair</th><th>Correct final links</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p>Final links count individual child attachments, including missing links as failures. A correct link alone does not guarantee the requested geometry. These are generated tasks using eight supported comparison words. Performance on human requests remains unmeasured.</p><p id="seeds"></p></section>
+<section><h2>How much does wording matter?</h2><p id="transfer"></p><details><summary>Inspect the independent wording probes</summary><div id="phrases"></div></details></section>
+<section><h2>Inspect a design</h2>
+<nav><label>Group<select id="group"><option value="new">New designs</option><option value="">All designs</option></select></label><label>Outcome<select id="filter"><option value="">All outcomes</option><option value="miss">Whole-design misses</option><option value="gain">Attention helps</option><option value="loss">Attention hurts</option><option value="diff">Differs from ranking</option></select></label><label>Find a word or case<input type="search" id="search"></label></nav>
+<nav style="margin-top:16px"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button><button id="mate">View paired design</button></nav><article id="detail"></article></section>
+<section><h2>Separate dimension sharing check</h2><p id="linked"></p><details><summary>Inspect link requests and edit outcomes</summary><div id="examples"></div></details></section>
+<script>
+const {report:s,rows,links,transfer}=/*DATA*/;
+const $=id=>document.getElementById(id), add=(p,k,t)=>{const e=document.createElement(k);if(t!=null)e.textContent=t;p.append(e);return e};
+const names={cnn:'Earlier CNN',transformer:'Clause transformer',ablation:'Attention masked',context:'Whole-design transformer',symbolic:'Explicit ranking rule'};
+const ratio=(n,d)=>n+' / '+d, fmt=(g,k)=>ratio(g[k].pass,g.n);
+function line(id,k,cells){const tr=add($(id),'tr');if(k==='context')tr.className='main';for(const v of [names[k],...cells])add(tr,'td',v)}
+for(const k in names){
+ line('totals',k,[s.historical,s.axis_probe,s.contextual,s.overall].map(g=>fmt(g,k)));
+ const g=s.contextual;
+ line('pairs',k,[fmt(s.groups.context_wording,k),fmt(s.groups.context_length,k),ratio(g[k].complete_pairs,g.pairs),ratio(g[k].parent_correct,g.parents)]);
+}
+$('seeds').textContent='New designs solved by training run · '+Object.entries(s.seeds).map(([k,v])=>k.replace('_',' ')+' scored '+ratio(v.pass,s.contextual.n)).join(' · ')+'. Validation loss selected the published checkpoint.';
+$('transfer').textContent='On '+transfer.rows.length+' requests using 16 separately authored phrases in two feature orders, the frozen parser recovered '+(transfer.counts.frozen.exact||0)+' exact editable graphs. Optional wording rules recovered '+(transfer.counts.normalized.exact||0)+'. These probes reuse the dimension sharing examples below and are outside the main geometry benchmark.';
+for(const a of transfer.rows)box($('phrases'),a.id+' · '+a.phrase,a);
+for(const k of Object.keys(s.groups).sort())add($('group'),'option',k.replaceAll('_',' ')).value=k;
+let list=[],index=0;
+function box(p,title,obj){const d=add(p,'details');add(d,'summary',title);add(d,'pre',JSON.stringify(obj,null,2))}
+function draw(){
+ const r=list[index],p=$('detail');p.replaceChildren();
+ $('count').textContent=r?(index+1)+' of '+list.length:'No matching designs';
+ $('prev').disabled=index===0;$('next').disabled=index+1>=list.length;
+ $('mate').disabled=!r?.pair;
+ if(!r)return;
+ add(p,'small',r.group+' / '+r.id+' / '+r.states+' states');
+ add(p,'p',r.prompt);box(p,'Reference graph and edits',r.target);
+ for(const k in names){const a=r.predictions[k],b=r.scores[k],d=add(p,'details');
+ const h=add(d,'summary',names[k]+' · '+(b.all_states?'Pass':!a.request?'Rejected':b.nominal?'Edit failed':'Initial shape failed'));h.className=b.all_states?'pass':'miss';
+ add(d,'pre',JSON.stringify({outcome:b,...a},null,2))}
+}
+function select(){
+ const g=$('group').value,f=$('filter').value,t=$('search').value.toLowerCase();
+ list=rows.filter(r=>{const a=r.scores.context.all_states,b=r.scores.ablation.all_states;
+ return (g==='new'?!!r.pair:!g||r.group===g)&&(!f||({miss:!a,gain:a&&!b,loss:!a&&b,diff:a!==r.scores.symbolic.all_states})[f])&&[r.prompt,r.id,r.relation,r.pair].join(' ').toLowerCase().includes(t)});
+ index=0;draw()
+}
+for(const id of ['group','filter','search'])$(id).oninput=select;
+$('prev').onclick=()=>{index--;draw()};$('next').onclick=()=>{index++;draw()};
+$('mate').onclick=()=>{const r=list[index];$('group').value='new';$('filter').value='';$('search').value='';select();index=list.findIndex(a=>a!==r&&a.pair===r.pair);draw()};
+$('linked').textContent=ratio(links.filter(a=>a.correct).length,links.length)+' passed. These controlled prompts combine learned attachment with explicit instructions to share a diameter and drive pocket depth from parent height. Each pass requires the exact bindings and four matching solids. These cases are excluded from the combined total.';
+for(const a of links)box($('examples'),a.id+' · '+(a.correct?'Pass':'Miss'),a);
+select();
+</script></html>

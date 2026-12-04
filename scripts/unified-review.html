@@ -75,6 +75,13 @@ for(const question of q.questions||[]){
 }
 for(const w of [...(q.warnings||[]),...(q.repairs||[])])add($('warnings'),'li',w);
 add($('sources'),'p','Model score '+(q.score??'unavailable'));
+for(const [i,t] of (q.trace||[]).entries()){
+  if(!t.pointer)continue;
+  const a=t.pointer;
+  add($('sources'),'p','Original attachment prediction for clause '+(i+1)+' · '+a.selector+' → feature '+a.predicted+' · model weight '+(100*a.probability).toFixed(1)+'%. Check the selected parent below. The attachment stays on that feature after edits.');
+}
+if(q.dimension_links?.length)add($('warnings'),'li','Shared dimensions stay linked to their original parameters if you manually change the parent. Check the dimension menus after reattaching a cut.');
+for(const link of q.dimension_links||[])add($('sources'),'p',link.instruction+' · originally shared '+link.parameter);
 for(const b of q.bindings||[])add($('sources'),'p',b.field+' ← '+b.parameter+' · '+b.source);
 function request(){
   const used=new Set([...stock,...r.features.flatMap(f=>dimensions(f).map(k=>nameOf(f[k])))]);

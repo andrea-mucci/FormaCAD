@@ -1,0 +1,26 @@
+{
+  "train": {
+    "sha256": "7294f9354152d282b33fadb850779ef11d853a022173df06ee27af3f12ad2794",
+    "designs": 3500,
+    "attachments": 5038,
+    "compiled_states": 20856,
+    "solid_designs": 8,
+    "matched_states": 48
+  },
+  "validation": {
+    "sha256": "0163ead8c1d1f95682c3fe015ee68f5013f39d7ff8a085875c6aaedadab285f7",
+    "designs": 200,
+    "attachments": 285,
+    "compiled_states": 1173,
+    "solid_designs": 8,
+    "matched_states": 41
+  },
+  "context": {
+    "sha256": "39aec22152964e6a4217ec3a25a0bcd7ef62189e7807929d4bddae658215e20c",
+    "designs": 64,
+    "attachments": 96,
+    "compiled_states": 400,
+    "solid_designs": 64,
+    "matched_states": 400
+  }
+}

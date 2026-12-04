@@ -1,6 +1,8 @@
 # CAD model development, Phases 0 and 1
 
-For mixed designs, select `--mode frame-cnn-checked` explicitly. Automatic routing is unchanged. Start with the [transformer and parent-linked geometry comparison](FRAME.md). Open the [interactive example](results/frame/example/review.html) to edit the compound rotation and attached cuts.
+Start with the [whole-design transformer](CONTEXT.md) for cross-operation attention, relative parent selection and explicit dimension sharing. Try the [linked pocket example](results/context/example/review.html).
+
+For the earlier mixed designs, select `--mode frame-cnn-checked` explicitly. Automatic routing is unchanged. Start with the [transformer and parent-linked geometry comparison](FRAME.md). Open the [interactive example](results/frame/example/review.html) to edit the compound rotation and attached cuts.
 
 The [earlier shared CAD model](GENERAL.md) covers inclined holes, reflected placements and dependent cuts. Try the [interactive example](results/general/example/review.html).
 

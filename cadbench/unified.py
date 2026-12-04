@@ -145,14 +145,16 @@ class Net(nn.Module):
         self.role = nn.Linear(48, len(roles))
         self.tags = nn.Linear(48, sum(self.splits))
 
-    def forward(self, x):
+    def features(self, x):
         mask = x.ne(0).unsqueeze(1)
         h = self.emb(x).transpose(1, 2)
         for layer in self.blocks:
             h = (h + torch.relu(layer(h))) * mask
-        return self.role(h.transpose(1, 2)), self.tags(
-            h.masked_fill(~mask, -torch.inf).amax(2)
-        ).split(self.splits, 1)
+        return h.transpose(1, 2), h.masked_fill(~mask, -torch.inf).amax(2)
+
+    def forward(self, x):
+        tokens, pooled = self.features(x)
+        return self.role(tokens), self.tags(pooled).split(self.splits, 1)
 
 
 def encode(words, vocab):

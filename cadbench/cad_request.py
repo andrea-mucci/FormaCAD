@@ -76,6 +76,14 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "context-language":
+        from . import context, context_language
+
+        return context_language.inspect(context.load(), prompt)
+    if kind in ("context", "context-ranked"):
+        from . import context
+
+        return context.load(symbolic=kind == "context-ranked").inspect(prompt) | dict(mode=kind)
     if kind in ("frame-checked", "frame-cnn-checked"):
         from . import frame, axis_check
 
@@ -129,6 +137,9 @@ def review(proposal, folder):
         if proposal["mode"] in (
             "unified",
             "general",
+            "context",
+            "context-ranked",
+            "context-language",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -183,6 +194,9 @@ def main():
             "auto",
             "unified",
             "general",
+            "context",
+            "context-ranked",
+            "context-language",
             "frame",
             "frame-cnn",
             "frame-checked",

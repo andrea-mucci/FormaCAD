@@ -1,0 +1,10 @@
+{
+  "leftmost": ["the boss furthest to the left", "the boss whose centre has the smallest X coordinate"],
+  "rightmost": ["the boss at the far right", "the boss with its center furthest along positive X"],
+  "tallest": ["the boss that rises highest above the plate", "the boss with the greatest height"],
+  "shortest": ["the boss that sticks out the least", "the boss with the lowest top face"],
+  "widest": ["the boss with the greatest outside diameter", "the biggest boss by diameter"],
+  "narrowest": ["the boss with the smallest diameter", "the thinnest boss measured across its circular face"],
+  "earliest": ["the first boss I asked you to add", "the boss created before all the others"],
+  "latest": ["the last boss in the build sequence", "the boss you added most recently"]
+}

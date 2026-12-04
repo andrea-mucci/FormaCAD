@@ -1,0 +1,831 @@
+{
+  "data": {
+    "train": {
+      "designs": {
+        "frame": 3000,
+        "context": 3500
+      },
+      "passes": 8538,
+      "sha256": "890e9a65cc8fb94c31dd725f57f34862b36e00d0778ad6897f897cb5cc1b5f0a"
+    },
+    "validation": {
+      "designs": {
+        "frame": 160,
+        "context": 200
+      },
+      "passes": 471,
+      "sha256": "2f8807e4a68e975e2d3a20d3f6b3e11c2dfff25814bd7e26a47da4569bca6d0b"
+    }
+  },
+  "threads": 2,
+  "torch": "2.15.0+cpu",
+  "cnn_sha256": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+  "frozen": 49916,
+  "runs": [
+    {
+      "seed": 613,
+      "history": [
+        {
+          "epoch": 1,
+          "train": {
+            "loss": 0.2970277271496381,
+            "correct": 6874,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.028081217136099585,
+            "correct": 440,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 2,
+          "train": {
+            "loss": 0.03856967335480051,
+            "correct": 7934,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.01719144094268734,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 3,
+          "train": {
+            "loss": 0.03073110007156279,
+            "correct": 7966,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.00879613599579805,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 4,
+          "train": {
+            "loss": 0.02064217566051118,
+            "correct": 7982,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.011547058361983857,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 5,
+          "train": {
+            "loss": 0.013168325391592592,
+            "correct": 7995,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0028668508811551295,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 6,
+          "train": {
+            "loss": 0.016870523283498494,
+            "correct": 7992,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.02047048442682643,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 7,
+          "train": {
+            "loss": 0.011573975258715176,
+            "correct": 8004,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.004260904268379424,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 8,
+          "train": {
+            "loss": 0.012775933715122369,
+            "correct": 8008,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.02116679423933576,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 9,
+          "train": {
+            "loss": 0.012783247647201828,
+            "correct": 8002,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.004569433835155139,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 10,
+          "train": {
+            "loss": 0.009524576279120274,
+            "correct": 8017,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.00433093748369794,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 11,
+          "train": {
+            "loss": 0.0038098169582976437,
+            "correct": 8032,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0018347425548450708,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 12,
+          "train": {
+            "loss": 0.007616408320672201,
+            "correct": 8018,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.009879239567905474,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 13,
+          "train": {
+            "loss": 0.005758384558985009,
+            "correct": 8024,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.002074648891110962,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 14,
+          "train": {
+            "loss": 0.006030083624578438,
+            "correct": 8020,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0218062359056655,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 15,
+          "train": {
+            "loss": 0.008656101729123074,
+            "correct": 8022,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.012706309938585809,
+            "correct": 441,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 16,
+          "train": {
+            "loss": 0.0014890970071678657,
+            "correct": 8033,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.005199539736150557,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 17,
+          "train": {
+            "loss": 0.0017537989332516277,
+            "correct": 8035,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0024192789866096655,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 18,
+          "train": {
+            "loss": 0.0018117568327140601,
+            "correct": 8034,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.006097688594726241,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 19,
+          "train": {
+            "loss": 0.00048318435759762464,
+            "correct": 8038,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0028674565651107997,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 20,
+          "train": {
+            "loss": 0.0005769750705910779,
+            "correct": 8037,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.008359840885200191,
+            "correct": 443,
+            "pointers": 444
+          }
+        }
+      ],
+      "selected": 11,
+      "checkpoint_sha256": "b4e39efe1b9160b824567d699cba54ae83867743493f5284f262f04b2007fa44"
+    },
+    {
+      "seed": 614,
+      "history": [
+        {
+          "epoch": 1,
+          "train": {
+            "loss": 0.3861688891795291,
+            "correct": 6411,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.049543918318049926,
+            "correct": 435,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 2,
+          "train": {
+            "loss": 0.04657558072336554,
+            "correct": 7899,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.01420246694244903,
+            "correct": 440,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 3,
+          "train": {
+            "loss": 0.02475696556579036,
+            "correct": 7984,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.011924489446759477,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 4,
+          "train": {
+            "loss": 0.017838493843852398,
+            "correct": 7986,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.005020849011253146,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 5,
+          "train": {
+            "loss": 0.013318577823206227,
+            "correct": 7996,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.004180888862857267,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 6,
+          "train": {
+            "loss": 0.015869328611229087,
+            "correct": 8001,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.004843407743580782,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 7,
+          "train": {
+            "loss": 0.013813192125180338,
+            "correct": 8006,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.02166046480986343,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 8,
+          "train": {
+            "loss": 0.008292636256616996,
+            "correct": 8013,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.014881424242017629,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 9,
+          "train": {
+            "loss": 0.007982817122223618,
+            "correct": 8018,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.003088626955218629,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 10,
+          "train": {
+            "loss": 0.009237934916628611,
+            "correct": 8011,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.012147139093488645,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 11,
+          "train": {
+            "loss": 0.007634271785872558,
+            "correct": 8019,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.003443590189367849,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 12,
+          "train": {
+            "loss": 0.009717924199242674,
+            "correct": 8012,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.005269717860120623,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 13,
+          "train": {
+            "loss": 0.006637620289794076,
+            "correct": 8023,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.002397149856619521,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 14,
+          "train": {
+            "loss": 0.01035504854677132,
+            "correct": 8013,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0019673529751361553,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 15,
+          "train": {
+            "loss": 0.004303157677196366,
+            "correct": 8030,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0014178427252641655,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 16,
+          "train": {
+            "loss": 0.0031179257016912586,
+            "correct": 8030,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0011052754816387616,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 17,
+          "train": {
+            "loss": 0.0009003813788870733,
+            "correct": 8036,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0006015669147141926,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 18,
+          "train": {
+            "loss": 0.0008183306223359661,
+            "correct": 8036,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.00025599369000161025,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 19,
+          "train": {
+            "loss": 0.0005209548563017314,
+            "correct": 8037,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.00018971950614591566,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 20,
+          "train": {
+            "loss": 0.00047521642218375544,
+            "correct": 8037,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.00012393991982924204,
+            "correct": 444,
+            "pointers": 444
+          }
+        }
+      ],
+      "selected": 20,
+      "checkpoint_sha256": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a"
+    },
+    {
+      "seed": 615,
+      "history": [
+        {
+          "epoch": 1,
+          "train": {
+            "loss": 0.2847456256297244,
+            "correct": 6946,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.023516561828094935,
+            "correct": 441,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 2,
+          "train": {
+            "loss": 0.04098067538580199,
+            "correct": 7917,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.014967665012981229,
+            "correct": 440,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 3,
+          "train": {
+            "loss": 0.01997882220610491,
+            "correct": 7982,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0034961179056997764,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 4,
+          "train": {
+            "loss": 0.02047167909169091,
+            "correct": 7996,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.002909237459586684,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 5,
+          "train": {
+            "loss": 0.014837072832777338,
+            "correct": 7997,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0016372876633314571,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 6,
+          "train": {
+            "loss": 0.01908711282919039,
+            "correct": 7985,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.027057630395528616,
+            "correct": 438,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 7,
+          "train": {
+            "loss": 0.009971599304220887,
+            "correct": 8011,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.009398737546618071,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 8,
+          "train": {
+            "loss": 0.010239385631049746,
+            "correct": 8007,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.011208130175251744,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 9,
+          "train": {
+            "loss": 0.00807636932206586,
+            "correct": 8015,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0042835494420331,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 10,
+          "train": {
+            "loss": 0.011220372126639084,
+            "correct": 8014,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0017460040044189765,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 11,
+          "train": {
+            "loss": 0.011631585927241634,
+            "correct": 8000,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0036618147804668754,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 12,
+          "train": {
+            "loss": 0.010684800332311334,
+            "correct": 8012,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.005293508093891124,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 13,
+          "train": {
+            "loss": 0.012200686918747428,
+            "correct": 8010,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.006527266036046792,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 14,
+          "train": {
+            "loss": 0.004360433592196859,
+            "correct": 8025,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.010265570833899413,
+            "correct": 442,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 15,
+          "train": {
+            "loss": 0.012917772497223465,
+            "correct": 7999,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.011198675350904972,
+            "correct": 443,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 16,
+          "train": {
+            "loss": 0.0043594456976115996,
+            "correct": 8028,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0015671779055567558,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 17,
+          "train": {
+            "loss": 0.002451927970085205,
+            "correct": 8033,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.0009119188978540416,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 18,
+          "train": {
+            "loss": 0.0010375591690010028,
+            "correct": 8036,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.00015724177280492337,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 19,
+          "train": {
+            "loss": 0.0014153654405899114,
+            "correct": 8035,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.00020405256056924787,
+            "correct": 444,
+            "pointers": 444
+          }
+        },
+        {
+          "epoch": 20,
+          "train": {
+            "loss": 0.000661243194931039,
+            "correct": 8036,
+            "pointers": 8038
+          },
+          "validation": {
+            "loss": 0.000214687886701268,
+            "correct": 444,
+            "pointers": 444
+          }
+        }
+      ],
+      "selected": 18,
+      "checkpoint_sha256": "79df5e1ab7b588cdf0fe48d42a896ce5a0e3c720b90245aafdc5b907aeb923a7"
+    }
+  ],
+  "trainable": 43136,
+  "selected_seed": 614,
+  "seconds": 183.85111942197545,
+  "checkpoint_sha256": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a"
+}

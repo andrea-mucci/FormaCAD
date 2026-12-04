@@ -1,0 +1,64 @@
+{
+  "sketches": [],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_diameter": "Dimensions.Param_f1_diameter",
+    "f1_height": "Dimensions.Param_f1_height",
+    "f1_x": "Dimensions.Param_f1_x",
+    "f1_y": "Dimensions.Param_f1_y",
+    "f2_diameter": "Dimensions.Param_f2_diameter",
+    "f2_x": "Dimensions.Param_f2_x",
+    "f2_y": "Dimensions.Param_f2_y",
+    "f3_diameter": "Dimensions.Param_f3_diameter",
+    "f3_height": "Dimensions.Param_f3_height",
+    "f3_x": "Dimensions.Param_f3_x",
+    "f3_y": "Dimensions.Param_f3_y",
+    "f4_x": "Dimensions.Param_f4_x",
+    "f4_y": "Dimensions.Param_f4_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "tool1": "Feature001",
+    "result2": "Feature002",
+    "tool3": "Feature003",
+    "result4": "Feature004",
+    "tool5": "Feature005",
+    "result6": "Feature006",
+    "tool7": "Feature007",
+    "result8": "Feature008"
+  },
+  "final": "Feature008",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 203756.723646446
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "f2_diameter": 9.0
+      },
+      "volume_mm3": 202979.17946468256
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "f1_height": 6.0
+      },
+      "volume_mm3": 197819.11353116127
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "f1_x": -36.0
+      },
+      "volume_mm3": 203756.723646446
+    }
+  ]
+}
