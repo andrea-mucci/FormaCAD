@@ -16,10 +16,12 @@ class Parser(gen5.Parser):
     def additional(self, text):
         return whole6.predict(text)
 
+    whole_routes = ("whole6",)
+
     def select(self, proposals, attempted, errors, prompt):
         # Identical named graphs need one editor even if the legacy compiler listed
         # the copied values in a different order. Keep the transformer's bindings.
-        unified = [a for a in proposals if a["route"] == "whole6"]
+        unified = [a for a in proposals if a["route"] in self.whole_routes]
         unique = []
         for a in proposals:
             match = next(
@@ -30,7 +32,7 @@ class Parser(gen5.Parser):
                 ),
                 None,
             )
-            if match is not None and a["route"] != "whole6":
+            if match is not None and a is not match:
                 match.setdefault("corroborated_by", []).append(a["source"])
             else:
                 unique.append(a)

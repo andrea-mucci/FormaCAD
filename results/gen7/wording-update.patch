@@ -1,0 +1,26 @@
+diff --git a/cadbench/whole7.py b/cadbench/whole7.py
+index 0a70587..5467008 100644
+--- a/cadbench/whole7.py
++++ b/cadbench/whole7.py
+@@ -59,7 +59,9 @@ def tokens(text):
+     text = re.sub(r"\brectangular (?:through )?(?:window|opening|cutout|cut)\b", "rectangle", text)
+     text = re.sub(r"\bthrough (hole|rectangle)\b", r"\1", text)
+     text = re.sub(r"\bcylindrical (boss|pocket)\b", r"\1", text)
++    text = re.sub(r"\blinked\s+to\s+(?=(?:feature|operation)\b)", "same as ", text)
+     words, values = [], {}
++    operation = None
+     for m in TOKEN.finditer(text):
+         if m["num"]:
+             if m["unit"]:
+@@ -71,6 +73,11 @@ def tokens(text):
+                 words.append("ref" + m["num"])
+         else:
+             t = ALIASES.get(m[0], m[0])
++            if t in FIELDS:
++                operation = t
++            # Plate depth and pocket depth are distinct editable fields.
++            if operation == "pocket" and t == "depth":
++                t = "recess"
+             if t not in FILL and t not in ",.:;=#":
+                 words.append(t)
+     require(0 < len(words) <= LIMIT and values, ASK)

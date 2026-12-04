@@ -1,0 +1,323 @@
+{
+  "status": "suggested",
+  "review_required": true,
+  "original": {
+    "parameters": {
+      "width": 140.0,
+      "depth": 84.0,
+      "thickness": 10.0,
+      "f1_x": -67.0,
+      "f1_y": 8.0,
+      "f1_diameter": 16.0,
+      "f1_height": 5.0,
+      "f2_x": 0.0,
+      "f2_y": -8.0,
+      "f2_length": 20.0,
+      "f2_width": 12.0
+    },
+    "features": [
+      {
+        "kind": "boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "height": "f1_height"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "length": "f2_length",
+        "width": "f2_width"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f3_x": {
+        "source": "f1_x",
+        "scale": -1,
+        "offset": 0
+      },
+      "f3_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "allowed": {
+    "f1_x": [
+      -64,
+      -61,
+      -55
+    ]
+  },
+  "grid_size": 4,
+  "attempts": [
+    {
+      "delta": {},
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "inner profile must stay inside outer profile",
+      "checked": []
+    },
+    {
+      "delta": {
+        "f1_x": -64
+      },
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "inner profile must stay inside outer profile",
+      "checked": []
+    },
+    {
+      "delta": {
+        "f1_x": -61
+      },
+      "ok": true,
+      "checked": [
+        {
+          "edit": {},
+          "volume_mm3": 114194.690351,
+          "relative_difference": 0.0
+        }
+      ]
+    }
+  ],
+  "suggestion": {
+    "parameters": {
+      "width": 140.0,
+      "depth": 84.0,
+      "thickness": 10.0,
+      "f1_x": -61,
+      "f1_y": 8.0,
+      "f1_diameter": 16.0,
+      "f1_height": 5.0,
+      "f2_x": 0.0,
+      "f2_y": -8.0,
+      "f2_length": 20.0,
+      "f2_width": 12.0
+    },
+    "features": [
+      {
+        "kind": "boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "height": "f1_height"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "length": "f2_length",
+        "width": "f2_width"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f3_x": {
+        "source": "f1_x",
+        "scale": -1,
+        "offset": 0
+      },
+      "f3_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "delta": {
+    "f1_x": -61
+  },
+  "changes": [
+    {
+      "edit": {},
+      "parameters": {
+        "f1_x": {
+          "before": -67.0,
+          "after": -61,
+          "derived": false
+        },
+        "f3_x": {
+          "before": 67.0,
+          "after": 61,
+          "derived": true
+        }
+      }
+    }
+  ],
+  "prompt": "Plate 140 x 84 x 10 mm. Raise a boss at X -67 mm, Y 8 mm, diameter 16 mm, height 5 mm. Cut a rectangular window at X 0 mm, Y -8 mm, length 20 mm, width 12 mm. Drill a hole at X opposite of feature 1, Y same as feature 1, diameter same as feature 1.",
+  "original_route": "whole7",
+  "original_trace": {
+    "operations": [
+      "plate",
+      "boss",
+      "rectangle",
+      "hole"
+    ],
+    "arguments": [
+      {
+        "owner": 0,
+        "field": "width",
+        "link": "copy",
+        "value": [
+          "140",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "depth",
+        "link": "copy",
+        "value": [
+          "84",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "thickness",
+        "link": "copy",
+        "value": [
+          "10",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "-67",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "y",
+        "link": "copy",
+        "value": [
+          "8",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "diameter",
+        "link": "copy",
+        "value": [
+          "16",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "height",
+        "link": "copy",
+        "value": [
+          "5",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "0",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "y",
+        "link": "copy",
+        "value": [
+          "-8",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "length",
+        "link": "copy",
+        "value": [
+          "20",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "width",
+        "link": "copy",
+        "value": [
+          "12",
+          "mm"
+        ]
+      },
+      {
+        "owner": 3,
+        "field": "x",
+        "link": "opposite1",
+        "value": null
+      },
+      {
+        "owner": 3,
+        "field": "y",
+        "link": "same1",
+        "value": null
+      },
+      {
+        "owner": 3,
+        "field": "diameter",
+        "link": "same1",
+        "value": null
+      }
+    ],
+    "minimum_score": 0.974791
+  }
+}

@@ -241,7 +241,8 @@ def select(proposals, attempted, rejected, prompt):
 
 def answer(proposal, choice):
     require(
-        type(choice) is int and proposal.get("mode") in ("gen4", "gen5", "gen6", "gen6-whole"),
+        type(choice) is int
+        and proposal.get("mode") in ("gen4", "gen5", "gen6", "gen6-whole", "gen7", "gen7-whole"),
         "Choose a numbered interpretation from a supported proposal.",
     )
     options = [a for a in proposal["candidates"] if a["id"] == choice]

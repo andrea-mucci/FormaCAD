@@ -1,0 +1,4740 @@
+{
+  "bounded_grid": 24,
+  "cases": 32,
+  "exhaustive_single": 16,
+  "gen6_stress": {
+    "cases": 36,
+    "previous_failures": 32,
+    "rows": [
+      {
+        "allowed": {
+          "depth": [
+            43.52,
+            46.08,
+            48.64,
+            53.76,
+            56.32,
+            58.88
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 53.76
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 48.64
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 27811.2
+              }
+            ],
+            "delta": {
+              "depth": 56.32
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "depth": 56.32
+        },
+        "index": 0,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "depth": 51.2
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            16.66,
+            17.64,
+            18.62,
+            20.58,
+            21.56,
+            22.54
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 44693.0
+              }
+            ],
+            "delta": {},
+            "ok": true
+          }
+        ],
+        "delta": null,
+        "index": 1,
+        "previous_failure": false,
+        "status": "valid",
+        "tested": {
+          "pitch_x": 19.599999999999998
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            53.04,
+            56.16,
+            59.28,
+            65.52,
+            68.64,
+            71.76
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 24863.591571
+              }
+            ],
+            "delta": {
+              "width": 65.52
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "width": 65.52
+        },
+        "index": 2,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "width": 62.400000000000006
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            -7.735,
+            -8.19,
+            -8.645,
+            -9.555,
+            -10.01,
+            -10.465
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -9.555
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -8.645
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -10.01
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -8.19
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -7.735
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -10.465
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 3,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "pitch_x": -9.1
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            41.0992,
+            43.5168,
+            45.9344,
+            50.7696,
+            53.1872,
+            55.6048
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 50.7696
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 45.9344
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 53.1872
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 43.5168
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 55.6048
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 41.0992
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 4,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "width": 48.352000000000004
+        }
+      },
+      {
+        "allowed": {
+          "depth": [
+            61.336,
+            64.944,
+            68.552,
+            75.768,
+            79.376,
+            82.984
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 75.768
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 68.552
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 60564.742843
+              }
+            ],
+            "delta": {
+              "depth": 79.376
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "depth": 79.376
+        },
+        "index": 5,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "depth": 72.16000000000001
+        }
+      },
+      {
+        "allowed": {
+          "depth": [
+            43.8056,
+            46.3824,
+            48.9592,
+            54.1128,
+            56.6896,
+            59.2664
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 48.9592
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 54.1128
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 56.6896
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 46.3824
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 59.2664
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 43.8056
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 6,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "depth": 51.536
+        }
+      },
+      {
+        "allowed": {
+          "finish_size": [
+            11.985,
+            12.69,
+            13.395,
+            14.805,
+            15.51,
+            16.215
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 14.805
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 13.395
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 15.51
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 12.69
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 16.215
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 11.985
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 7,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "finish_size": 14.100000000000001
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            66.0008,
+            69.8832,
+            73.7656,
+            81.5304,
+            85.4128,
+            89.2952
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 36199.2995
+              }
+            ],
+            "delta": {
+              "width": 81.5304
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "width": 81.5304
+        },
+        "index": 8,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "width": 77.64800000000001
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            40.885,
+            43.29,
+            45.695,
+            50.505,
+            52.91,
+            55.315
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 60684.592
+              }
+            ],
+            "delta": {
+              "pitch_x": 45.695
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "pitch_x": 45.695
+        },
+        "index": 9,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "pitch_x": 48.1
+        }
+      },
+      {
+        "allowed": {
+          "finish_size": [
+            8.6445,
+            9.153,
+            9.6615,
+            10.6785,
+            11.187,
+            11.6955
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 9.6615
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 10.6785
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 9.153
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 11.187
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 8.6445
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 11.6955
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 10,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "finish_size": 10.17
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            58.3984,
+            61.8336,
+            65.2688,
+            72.1392,
+            75.5744,
+            79.0096
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 65.2688
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 72.1392
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 61.8336
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 75.5744
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 58.3984
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 44778.847247
+              }
+            ],
+            "delta": {
+              "width": 79.0096
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "width": 79.0096
+        },
+        "index": 11,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "width": 68.704
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            -11.305,
+            -11.97,
+            -12.635,
+            -13.965,
+            -14.63,
+            -15.295
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -12.635
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -13.965
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -11.97
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -14.63
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -11.305
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -15.295
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 12,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "pitch_x": -13.299999999999999
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            8.33,
+            8.82,
+            9.31,
+            10.29,
+            10.78,
+            11.27
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": 9.31
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": 10.29
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": 8.82
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": 10.78
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": 8.33
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 72614.668068
+              }
+            ],
+            "delta": {
+              "pitch_x": 11.27
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "pitch_x": 11.27
+        },
+        "index": 13,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "pitch_x": 9.799999999999999
+        }
+      },
+      {
+        "allowed": {
+          "f1_diameter": [
+            20.23,
+            21.42,
+            22.61,
+            24.99,
+            26.18,
+            27.37
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 22.61
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 24.99
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 49346.689684
+              }
+            ],
+            "delta": {
+              "f1_diameter": 21.42
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "f1_diameter": 21.42
+        },
+        "index": 14,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "f1_diameter": 23.799999999999997
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            -38.675,
+            -40.95,
+            -43.225,
+            -47.775,
+            -50.05,
+            -52.325
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 46629.962308
+              }
+            ],
+            "delta": {},
+            "ok": true
+          }
+        ],
+        "delta": null,
+        "index": 15,
+        "previous_failure": false,
+        "status": "valid",
+        "tested": {
+          "pitch_x": -45.5
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            48.96,
+            51.84,
+            54.72,
+            60.48,
+            63.36,
+            66.24
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 60.48
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 54.72
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 51.84
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 63.36
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 66.24
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 48.96
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 16,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "width": 57.6
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            41.48,
+            43.92,
+            46.36,
+            51.24,
+            53.68,
+            56.12
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 46412.8
+              }
+            ],
+            "delta": {
+              "width": 51.24
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "width": 51.24
+        },
+        "index": 17,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "width": 48.800000000000004
+        }
+      },
+      {
+        "allowed": {
+          "pitch_y": [
+            -8.925,
+            -9.45,
+            -9.975,
+            -11.025,
+            -11.55,
+            -12.075
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 20766.938311
+              }
+            ],
+            "delta": {
+              "pitch_y": -11.025
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "pitch_y": -11.025
+        },
+        "index": 18,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "pitch_y": -10.5
+        }
+      },
+      {
+        "allowed": {
+          "depth": [
+            49.64,
+            52.56,
+            55.48,
+            61.32,
+            64.24,
+            67.16
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 36474.478399
+              }
+            ],
+            "delta": {},
+            "ok": true
+          }
+        ],
+        "delta": null,
+        "index": 19,
+        "previous_failure": false,
+        "status": "valid",
+        "tested": {
+          "depth": 58.400000000000006
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            56.1816,
+            59.4864,
+            62.7912,
+            69.4008,
+            72.7056,
+            76.0104
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 62.7912
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 69.4008
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 59.4864
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 72.7056
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 56.1816
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 65809.575734
+              }
+            ],
+            "delta": {
+              "width": 76.0104
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "width": 76.0104
+        },
+        "index": 20,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "width": 66.096
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            62.7368,
+            66.4272,
+            70.1176,
+            77.4984,
+            81.1888,
+            84.8792
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 77.4984
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 70.1176
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 81.1888
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 66.4272
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 84.8792
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 62.7368
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 21,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "width": 73.808
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            38.675,
+            40.95,
+            43.225,
+            47.775,
+            50.05,
+            52.325
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": 43.225
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": 47.775
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 52165.130041
+              }
+            ],
+            "delta": {
+              "pitch_x": 40.95
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "pitch_x": 40.95
+        },
+        "index": 22,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "pitch_x": 45.5
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            54.6176,
+            57.8304,
+            61.0432,
+            67.4688,
+            70.6816,
+            73.8944
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 61.0432
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 67.4688
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 57.8304
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 70.6816
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 54.6176
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 73.8944
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 23,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "width": 64.256
+        }
+      },
+      {
+        "allowed": {
+          "finish_size": [
+            13.62975,
+            14.4315,
+            15.23325,
+            16.83675,
+            17.6385,
+            18.44025
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 16.83675
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 15.23325
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 14.4315
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 17.6385
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 18.44025
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 110684.237739
+              }
+            ],
+            "delta": {
+              "finish_size": 13.62975
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "finish_size": 13.62975
+        },
+        "index": 24,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "finish_size": 16.035
+        }
+      },
+      {
+        "allowed": {
+          "finish_size": [
+            8.16,
+            8.64,
+            9.12,
+            10.08,
+            10.56,
+            11.04
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 10.08
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 9.12
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 10.56
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 8.64
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 11.04
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "finish_size": 8.16
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Rim finish must leave a side wall.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 25,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "finish_size": 9.600000000000001
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            61.5128,
+            65.1312,
+            68.7496,
+            75.9864,
+            79.6048,
+            83.2232
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 68.7496
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 75.9864
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 65.1312
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 79.6048
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 61.5128
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 83.2232
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 26,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "width": 72.368
+        }
+      },
+      {
+        "allowed": {
+          "depth": [
+            41.6976,
+            44.1504,
+            46.6032,
+            51.5088,
+            53.9616,
+            56.4144
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 51.5088
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 46.6032
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 22897.5299
+              }
+            ],
+            "delta": {
+              "depth": 53.9616
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "depth": 53.9616
+        },
+        "index": 27,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "depth": 49.056000000000004
+        }
+      },
+      {
+        "allowed": {
+          "f1_width": [
+            19.04,
+            20.16,
+            21.28,
+            23.52,
+            24.64,
+            25.76
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_width": 21.28
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_width": 23.52
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_width": 20.16
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_width": 24.64
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_width": 19.04
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_width": 25.76
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 28,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "f1_width": 22.4
+        }
+      },
+      {
+        "allowed": {
+          "f1_width": [
+            17.85,
+            18.9,
+            19.95,
+            22.05,
+            23.1,
+            24.15
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 55011.631303
+              }
+            ],
+            "delta": {},
+            "ok": true
+          }
+        ],
+        "delta": null,
+        "index": 29,
+        "previous_failure": false,
+        "status": "valid",
+        "tested": {
+          "f1_width": 21.0
+        }
+      },
+      {
+        "allowed": {
+          "f1_diameter": [
+            17.85,
+            18.9,
+            19.95,
+            22.05,
+            23.1,
+            24.15
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 19.95
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 22.05
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 18.9
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 23.1
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 17.85
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 24.15
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 30,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "f1_diameter": 21.0
+        }
+      },
+      {
+        "allowed": {
+          "pitch_x": [
+            -10.115,
+            -10.71,
+            -11.305,
+            -12.495,
+            -13.09,
+            -13.685
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -11.305
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -12.495
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -10.71
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -13.09
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -10.115
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "pitch_x": -13.685
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 31,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "pitch_x": -11.899999999999999
+        }
+      },
+      {
+        "allowed": {
+          "depth": [
+            33.32,
+            35.28,
+            37.24,
+            41.16,
+            43.12,
+            45.08
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 41.16
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 37.24
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 43.12
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 35.28
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 28791.36
+              }
+            ],
+            "delta": {
+              "depth": 45.08
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "depth": 45.08
+        },
+        "index": 32,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "depth": 39.2
+        }
+      },
+      {
+        "allowed": {
+          "depth": [
+            37.4,
+            39.6,
+            41.8,
+            46.2,
+            48.4,
+            50.6
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 41.8
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 46.2
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 39.6
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 48.4
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 37.4
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "depth": 50.6
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 33,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "depth": 44.0
+        }
+      },
+      {
+        "allowed": {
+          "width": [
+            55.08,
+            58.32,
+            61.56,
+            68.04,
+            71.28,
+            74.52
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 61.56
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 68.04
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "width": 58.32
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints"
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 42827.416529
+              }
+            ],
+            "delta": {
+              "width": 71.28
+            },
+            "ok": true
+          }
+        ],
+        "delta": {
+          "width": 71.28
+        },
+        "index": 34,
+        "previous_failure": true,
+        "status": "suggested",
+        "tested": {
+          "width": 64.8
+        }
+      },
+      {
+        "allowed": {
+          "f1_diameter": [
+            19.04,
+            20.16,
+            21.28,
+            23.52,
+            24.64,
+            25.76
+          ]
+        },
+        "attempts": [
+          {
+            "checked": [],
+            "delta": {},
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 21.28
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 23.52
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 20.16
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 24.64
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 19.04
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          },
+          {
+            "checked": [],
+            "delta": {
+              "f1_diameter": 25.76
+            },
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints"
+          }
+        ],
+        "delta": null,
+        "index": 35,
+        "previous_failure": true,
+        "status": "unresolved",
+        "tested": {
+          "f1_diameter": 22.4
+        }
+      }
+    ],
+    "suggested": 16,
+    "unresolved": 16,
+    "valid": 4
+  },
+  "nearest_single": 1,
+  "repairable": 24,
+  "rows": [
+    {
+      "allowed": {
+        "dia": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5
+        ]
+      },
+      "attempts": 5,
+      "delta": {
+        "dia": 6
+      },
+      "expected": {
+        "dia": 6
+      },
+      "family": "linked_holes",
+      "index": 0,
+      "initial_failure": "overlapping inner profiles",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "large",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "-x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 40,
+          "dia": 10,
+          "thickness": 8,
+          "width": 60,
+          "x": 5
+        },
+        "relations": {
+          "large": {
+            "offset": 0,
+            "scale": 2,
+            "source": "dia"
+          }
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 18069.026645
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 20327.654975
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "outer": [
+          16,
+          17,
+          18
+        ]
+      },
+      "attempts": 3,
+      "delta": {
+        "outer": 17
+      },
+      "expected": {
+        "outer": 17
+      },
+      "family": "attached_edit",
+      "index": 0,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "dia": 8
+          }
+        ],
+        "features": [
+          {
+            "diameter": "outer",
+            "height": "rise",
+            "kind": "boss",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "boss_hole",
+            "mirror": "none",
+            "parent": 1,
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 40,
+          "dia": 6,
+          "outer": 15,
+          "rise": 5,
+          "thickness": 8,
+          "width": 60,
+          "x": 4
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 19967.334006
+        },
+        {
+          "edit": {
+            "dia": 8
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 19681.449074
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          -25,
+          -24,
+          -23,
+          -22
+        ]
+      },
+      "attempts": 4,
+      "delta": {
+        "x": -23
+      },
+      "expected": {
+        "x": -23
+      },
+      "family": "inclined_exit",
+      "index": 0,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "angle": "angle",
+            "diameter": "dia",
+            "kind": "tilted_y",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "angle": 20,
+          "depth": 40,
+          "dia": 6,
+          "thickness": 8,
+          "width": 60,
+          "x": -26
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 18959.288659
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 21329.199741
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "finish_size": {
+          "max": 3,
+          "min": 1,
+          "step": 0.5
+        }
+      },
+      "attempts": 5,
+      "delta": {
+        "finish_size": 1.5
+      },
+      "expected": {
+        "finish_size": 1.5
+      },
+      "family": "rim",
+      "index": 0,
+      "initial_failure": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "finish": {
+          "edges": "top",
+          "kind": "chamfer",
+          "size": "finish_size"
+        },
+        "parameters": {
+          "depth": 40,
+          "dia": 6,
+          "finish_size": 4,
+          "thickness": 8,
+          "width": 60,
+          "x": 25
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 18753.305329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 21125.030995
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          26,
+          25,
+          24
+        ],
+        "y": [
+          16,
+          15,
+          14
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "x": 25,
+        "y": 15
+      },
+      "expected": {
+        "x": 25,
+        "y": 15
+      },
+      "family": "two_edges",
+      "index": 0,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "span",
+            "mirror": "none",
+            "width": "span",
+            "x": "x",
+            "x_from": "center",
+            "y": "y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 40,
+          "dia": 8,
+          "span": 8,
+          "thickness": 8,
+          "width": 60,
+          "x": 27,
+          "y": 17
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 18285.87614
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 20571.610658
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          8,
+          9,
+          10
+        ],
+        "recess": [
+          8,
+          7,
+          6
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "mouth": 9,
+        "recess": 7
+      },
+      "expected": {
+        "mouth": 9,
+        "recess": 7
+      },
+      "family": "seat_floor_and_mouth",
+      "index": 0,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 40,
+          "dia": 8,
+          "mouth": 7,
+          "recess": 9,
+          "thickness": 8,
+          "width": 60
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 18704.413759
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 21054.148276
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          8,
+          9,
+          10
+        ]
+      },
+      "attempts": 4,
+      "delta": null,
+      "expected": null,
+      "family": "locked_floor",
+      "index": 0,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 40,
+          "dia": 8,
+          "mouth": 7,
+          "recess": 9,
+          "thickness": 8,
+          "width": 60
+        }
+      },
+      "status": "unresolved",
+      "verified": []
+    },
+    {
+      "allowed": {
+        "x": [
+          11,
+          10
+        ]
+      },
+      "attempts": 1,
+      "delta": {},
+      "expected": {},
+      "family": "already_valid",
+      "index": 0,
+      "initial_failure": null,
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 40,
+          "dia": 6,
+          "thickness": 8,
+          "width": 60,
+          "x": 12
+        }
+      },
+      "status": "valid",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 18973.805329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 21345.530995
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "dia": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5
+        ]
+      },
+      "attempts": 5,
+      "delta": {
+        "dia": 7
+      },
+      "expected": {
+        "dia": 7
+      },
+      "family": "linked_holes",
+      "index": 1,
+      "initial_failure": "overlapping inner profiles",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "large",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "-x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 42,
+          "dia": 11,
+          "thickness": 8,
+          "width": 62,
+          "x": 6
+        },
+        "relations": {
+          "large": {
+            "offset": 0,
+            "scale": 2,
+            "source": "dia"
+          }
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 19292.6196
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 21704.19705
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "outer": [
+          18,
+          19,
+          20
+        ]
+      },
+      "attempts": 3,
+      "delta": {
+        "outer": 19
+      },
+      "expected": {
+        "outer": 19
+      },
+      "family": "attached_edit",
+      "index": 1,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "dia": 8
+          }
+        ],
+        "features": [
+          {
+            "diameter": "outer",
+            "height": "rise",
+            "kind": "boss",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "boss_hole",
+            "mirror": "none",
+            "parent": 1,
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 42,
+          "dia": 6,
+          "outer": 17,
+          "rise": 5,
+          "thickness": 8,
+          "width": 62,
+          "x": 5
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 21882.077344
+        },
+        {
+          "edit": {
+            "dia": 8
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 21596.192413
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          -26,
+          -25,
+          -24,
+          -23
+        ]
+      },
+      "attempts": 4,
+      "delta": {
+        "x": -24
+      },
+      "expected": {
+        "x": -24
+      },
+      "family": "inclined_exit",
+      "index": 1,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "angle": "angle",
+            "diameter": "dia",
+            "kind": "tilted_y",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "angle": 20,
+          "depth": 42,
+          "dia": 6,
+          "thickness": 8,
+          "width": 62,
+          "x": -27
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 20591.288659
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 23165.199741
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "finish_size": {
+          "max": 3,
+          "min": 1,
+          "step": 0.5
+        }
+      },
+      "attempts": 5,
+      "delta": {
+        "finish_size": 1.5
+      },
+      "expected": {
+        "finish_size": 1.5
+      },
+      "family": "rim",
+      "index": 1,
+      "initial_failure": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "finish": {
+          "edges": "top",
+          "kind": "chamfer",
+          "size": "finish_size"
+        },
+        "parameters": {
+          "depth": 42,
+          "dia": 6,
+          "finish_size": 4,
+          "thickness": 8,
+          "width": 62,
+          "x": 26
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 20376.305329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 22952.030995
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          27,
+          26,
+          25
+        ],
+        "y": [
+          17,
+          16,
+          15
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "x": 26,
+        "y": 16
+      },
+      "expected": {
+        "x": 26,
+        "y": 16
+      },
+      "family": "two_edges",
+      "index": 1,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "span",
+            "mirror": "none",
+            "width": "span",
+            "x": "x",
+            "x_from": "center",
+            "y": "y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 42,
+          "dia": 8,
+          "span": 8,
+          "thickness": 8,
+          "width": 62,
+          "x": 28,
+          "y": 18
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 19917.87614
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 22407.610658
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          9,
+          10,
+          11
+        ],
+        "recess": [
+          8,
+          7,
+          6
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "mouth": 10,
+        "recess": 7
+      },
+      "expected": {
+        "mouth": 10,
+        "recess": 7
+      },
+      "family": "seat_floor_and_mouth",
+      "index": 1,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 42,
+          "dia": 9,
+          "mouth": 8,
+          "recess": 9,
+          "thickness": 8,
+          "width": 62
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 20218.604034
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 22758.986783
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          9,
+          10,
+          11
+        ]
+      },
+      "attempts": 4,
+      "delta": null,
+      "expected": null,
+      "family": "locked_floor",
+      "index": 1,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 42,
+          "dia": 9,
+          "mouth": 8,
+          "recess": 9,
+          "thickness": 8,
+          "width": 62
+        }
+      },
+      "status": "unresolved",
+      "verified": []
+    },
+    {
+      "allowed": {
+        "x": [
+          11,
+          10
+        ]
+      },
+      "attempts": 1,
+      "delta": {},
+      "expected": {},
+      "family": "already_valid",
+      "index": 1,
+      "initial_failure": null,
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 42,
+          "dia": 6,
+          "thickness": 8,
+          "width": 62,
+          "x": 13
+        }
+      },
+      "status": "valid",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 20605.805329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 23181.530995
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "dia": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5
+        ]
+      },
+      "attempts": 3,
+      "delta": {
+        "dia": 9
+      },
+      "expected": {
+        "dia": 9
+      },
+      "family": "linked_holes",
+      "index": 2,
+      "initial_failure": "overlapping inner profiles",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "large",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "-x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 44,
+          "dia": 12,
+          "thickness": 8,
+          "width": 64,
+          "x": 7
+        },
+        "relations": {
+          "large": {
+            "offset": 0,
+            "scale": 2,
+            "source": "dia"
+          }
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 19983.309951
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 22481.223694
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "outer": [
+          20,
+          21,
+          22
+        ]
+      },
+      "attempts": 3,
+      "delta": {
+        "outer": 21
+      },
+      "expected": {
+        "outer": 21
+      },
+      "family": "attached_edit",
+      "index": 2,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "dia": 8
+          }
+        ],
+        "features": [
+          {
+            "diameter": "outer",
+            "height": "rise",
+            "kind": "boss",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "boss_hole",
+            "mirror": "none",
+            "parent": 1,
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 44,
+          "dia": 6,
+          "outer": 19,
+          "rise": 5,
+          "thickness": 8,
+          "width": 64,
+          "x": 6
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 23892.23661
+        },
+        {
+          "edit": {
+            "dia": 8
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 23606.351678
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          -27,
+          -26,
+          -25,
+          -24
+        ]
+      },
+      "attempts": 4,
+      "delta": {
+        "x": -25
+      },
+      "expected": {
+        "x": -25
+      },
+      "family": "inclined_exit",
+      "index": 2,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "angle": "angle",
+            "diameter": "dia",
+            "kind": "tilted_y",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "angle": 20,
+          "depth": 44,
+          "dia": 6,
+          "thickness": 8,
+          "width": 64,
+          "x": -28
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 22287.288659
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 25073.199741
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "finish_size": {
+          "max": 3,
+          "min": 1,
+          "step": 0.5
+        }
+      },
+      "attempts": 5,
+      "delta": {
+        "finish_size": 1.5
+      },
+      "expected": {
+        "finish_size": 1.5
+      },
+      "family": "rim",
+      "index": 2,
+      "initial_failure": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "finish": {
+          "edges": "top",
+          "kind": "chamfer",
+          "size": "finish_size"
+        },
+        "parameters": {
+          "depth": 44,
+          "dia": 6,
+          "finish_size": 4,
+          "thickness": 8,
+          "width": 64,
+          "x": 27
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 22063.305329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 24851.030995
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          28,
+          27,
+          26
+        ],
+        "y": [
+          18,
+          17,
+          16
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "x": 27,
+        "y": 17
+      },
+      "expected": {
+        "x": 27,
+        "y": 17
+      },
+      "family": "two_edges",
+      "index": 2,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "span",
+            "mirror": "none",
+            "width": "span",
+            "x": "x",
+            "x_from": "center",
+            "y": "y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 44,
+          "dia": 8,
+          "span": 8,
+          "thickness": 8,
+          "width": 64,
+          "x": 29,
+          "y": 19
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 21613.87614
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 24315.610658
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          10,
+          11,
+          12
+        ],
+        "recess": [
+          8,
+          7,
+          6
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "mouth": 11,
+        "recess": 7
+      },
+      "expected": {
+        "mouth": 11,
+        "recess": 7
+      },
+      "family": "seat_floor_and_mouth",
+      "index": 2,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 44,
+          "dia": 10,
+          "mouth": 9,
+          "recess": 9,
+          "thickness": 8,
+          "width": 64
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 21784.227939
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 24521.688123
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          10,
+          11,
+          12
+        ]
+      },
+      "attempts": 4,
+      "delta": null,
+      "expected": null,
+      "family": "locked_floor",
+      "index": 2,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 44,
+          "dia": 10,
+          "mouth": 9,
+          "recess": 9,
+          "thickness": 8,
+          "width": 64
+        }
+      },
+      "status": "unresolved",
+      "verified": []
+    },
+    {
+      "allowed": {
+        "x": [
+          11,
+          10
+        ]
+      },
+      "attempts": 1,
+      "delta": {},
+      "expected": {},
+      "family": "already_valid",
+      "index": 2,
+      "initial_failure": null,
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 44,
+          "dia": 6,
+          "thickness": 8,
+          "width": 64,
+          "x": 14
+        }
+      },
+      "status": "valid",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 22301.805329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 25089.530995
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "dia": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5
+        ]
+      },
+      "attempts": 2,
+      "delta": {
+        "dia": 10
+      },
+      "expected": {
+        "dia": 10
+      },
+      "family": "linked_holes",
+      "index": 3,
+      "initial_failure": "overlapping inner profiles",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "large",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "-x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 46,
+          "dia": 13,
+          "thickness": 8,
+          "width": 66,
+          "x": 8
+        },
+        "relations": {
+          "large": {
+            "offset": 0,
+            "scale": 2,
+            "source": "dia"
+          }
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 21146.407346
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 23789.708265
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "outer": [
+          22,
+          23,
+          24
+        ]
+      },
+      "attempts": 3,
+      "delta": {
+        "outer": 23
+      },
+      "expected": {
+        "outer": 23
+      },
+      "family": "attached_edit",
+      "index": 3,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "dia": 8
+          }
+        ],
+        "features": [
+          {
+            "diameter": "outer",
+            "height": "rise",
+            "kind": "boss",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "boss_hole",
+            "mirror": "none",
+            "parent": 1,
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 46,
+          "dia": 6,
+          "outer": 21,
+          "rise": 5,
+          "thickness": 8,
+          "width": 66,
+          "x": 7
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 25997.811802
+        },
+        {
+          "edit": {
+            "dia": 8
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 25711.92687
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          -28,
+          -27,
+          -26,
+          -25
+        ]
+      },
+      "attempts": 4,
+      "delta": {
+        "x": -26
+      },
+      "expected": {
+        "x": -26
+      },
+      "family": "inclined_exit",
+      "index": 3,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "angle": "angle",
+            "diameter": "dia",
+            "kind": "tilted_y",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "angle": 20,
+          "depth": 46,
+          "dia": 6,
+          "thickness": 8,
+          "width": 66,
+          "x": -29
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 24047.288659
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 27053.199741
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "finish_size": {
+          "max": 3,
+          "min": 1,
+          "step": 0.5
+        }
+      },
+      "attempts": 5,
+      "delta": {
+        "finish_size": 1.5
+      },
+      "expected": {
+        "finish_size": 1.5
+      },
+      "family": "rim",
+      "index": 3,
+      "initial_failure": "Feature envelope reaches the exterior finish. Move it inward or reduce the finish.",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "finish": {
+          "edges": "top",
+          "kind": "chamfer",
+          "size": "finish_size"
+        },
+        "parameters": {
+          "depth": 46,
+          "dia": 6,
+          "finish_size": 4,
+          "thickness": 8,
+          "width": 66,
+          "x": 28
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 23814.305329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 26822.030995
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "x": [
+          29,
+          28,
+          27
+        ],
+        "y": [
+          19,
+          18,
+          17
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "x": 28,
+        "y": 18
+      },
+      "expected": {
+        "x": 28,
+        "y": 18
+      },
+      "family": "two_edges",
+      "index": 3,
+      "initial_failure": "inner profile must stay inside outer profile",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "span",
+            "mirror": "none",
+            "width": "span",
+            "x": "x",
+            "x_from": "center",
+            "y": "y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 46,
+          "dia": 8,
+          "span": 8,
+          "thickness": 8,
+          "width": 66,
+          "x": 30,
+          "y": 20
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 23373.87614
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 26295.610658
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          11,
+          12,
+          13
+        ],
+        "recess": [
+          8,
+          7,
+          6
+        ]
+      },
+      "attempts": 12,
+      "delta": {
+        "mouth": 12,
+        "recess": 7
+      },
+      "expected": {
+        "mouth": 12,
+        "recess": 7
+      },
+      "family": "seat_floor_and_mouth",
+      "index": 3,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 46,
+          "dia": 11,
+          "mouth": 10,
+          "recess": 9,
+          "thickness": 8,
+          "width": 66
+        }
+      },
+      "status": "suggested",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 23401.285474
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 26342.252296
+        }
+      ]
+    },
+    {
+      "allowed": {
+        "mouth": [
+          11,
+          12,
+          13
+        ]
+      },
+      "attempts": 4,
+      "delta": null,
+      "expected": null,
+      "family": "locked_floor",
+      "index": 3,
+      "initial_failure": "recess must leave material below its floor",
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "counterbore",
+            "mirror": "none",
+            "mouth": "mouth",
+            "recess": "recess",
+            "x": 0,
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 46,
+          "dia": 11,
+          "mouth": 10,
+          "recess": 9,
+          "thickness": 8,
+          "width": 66
+        }
+      },
+      "status": "unresolved",
+      "verified": []
+    },
+    {
+      "allowed": {
+        "x": [
+          11,
+          10
+        ]
+      },
+      "attempts": 1,
+      "delta": {},
+      "expected": {},
+      "family": "already_valid",
+      "index": 3,
+      "initial_failure": null,
+      "request": {
+        "edits": [
+          {
+            "thickness": 9
+          }
+        ],
+        "features": [
+          {
+            "diameter": "dia",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "x",
+            "x_from": "center",
+            "y": 0,
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 46,
+          "dia": 6,
+          "thickness": 8,
+          "width": 66,
+          "x": 15
+        }
+      },
+      "status": "valid",
+      "verified": [
+        {
+          "edit": {},
+          "relative_difference": 0.0,
+          "volume_mm3": 24061.805329
+        },
+        {
+          "edit": {
+            "thickness": 9
+          },
+          "relative_difference": 0.0,
+          "volume_mm3": 27069.530995
+        }
+      ]
+    }
+  ],
+  "source": "synthetic development cases",
+  "unresolved": 4,
+  "valid_unchanged": 4,
+  "verified_repaired_states": 48
+}

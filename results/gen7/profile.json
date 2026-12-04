@@ -1,0 +1,25 @@
+{
+  "scope": "Warm CPU trace prediction only, batch size one. Excludes tokenization, guards, lowering and CAD.",
+  "torch": "2.15.0+cpu",
+  "threads": 1,
+  "prompts": 128,
+  "repeats": 5,
+  "timing_ms": {
+    "rules": {
+      "median": 0.0541,
+      "p95": 0.0715
+    },
+    "small": {
+      "median": 8.2705,
+      "p95": 10.6036
+    },
+    "large": {
+      "median": 19.402,
+      "p95": 24.7532
+    }
+  },
+  "checkpoint_bytes": {
+    "whole7_small.pt": 203545,
+    "whole7.pt": 4759861
+  }
+}

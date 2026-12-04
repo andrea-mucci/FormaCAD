@@ -1,0 +1,3425 @@
+{
+  "repository": "https://github.com/Open-Cascade-SAS/OCCT",
+  "revision": "628c0211d53c7fe1036a85e7a7b2b067c9c50f7a",
+  "historical_manifest": "results/gen5/human/source.json",
+  "historical_sha256": "cca699f5c28bef28bda2320adae9b4a35696806f8600331984aafd1e31e14516",
+  "seed": 1804,
+  "weights_sha256": "242c75bc9f6b482f937c565e24e13b1f0db820895e64d27a9a76bad2d25d3574",
+  "summary": {
+    "train": 196,
+    "added": 83,
+    "train_counts": {
+      "loft": 8,
+      "revolve": 25,
+      "sweep": 27,
+      "hole": 26,
+      "extrusion": 32,
+      "mirror": 18,
+      "fillet": 20,
+      "chamfer": 24,
+      "shell": 16
+    },
+    "test": {
+      "total": 28,
+      "keyword_correct": 26,
+      "keyword_offered": 26,
+      "gen5": {
+        "correct": 23,
+        "offered": 21,
+        "offered_correct": 18,
+        "masked_correct": 13
+      },
+      "gen7": {
+        "correct": 24,
+        "offered": 22,
+        "offered_correct": 18,
+        "masked_correct": 11
+      }
+    },
+    "external": {
+      "total": 21,
+      "keyword_correct": 17,
+      "keyword_offered": 17,
+      "gen5": {
+        "correct": 18,
+        "offered": 15,
+        "offered_correct": 15,
+        "masked_correct": 6
+      },
+      "gen7": {
+        "correct": 19,
+        "offered": 12,
+        "offered_correct": 12,
+        "masked_correct": 8
+      }
+    },
+    "occt_test": {
+      "total": 23,
+      "keyword_correct": 14,
+      "keyword_offered": 14,
+      "gen5": {
+        "correct": 21,
+        "offered": 15,
+        "offered_correct": 15,
+        "masked_correct": 11
+      },
+      "gen7": {
+        "correct": 21,
+        "offered": 16,
+        "offered_correct": 15,
+        "masked_correct": 15
+      }
+    }
+  },
+  "rows": [
+    {
+      "split": "test",
+      "path": "tests/test_workplanes.py",
+      "lines": [
+        157,
+        157
+      ],
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "780b6696db6cc70c24c9ec57243367dba2df049596eab1331f84aeb6ae6c7cb5",
+      "text_sha256": "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1",
+      "label": "mirror",
+      "call": "mirror",
+      "call_line": 159,
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "split": "test",
+      "path": "tests/test_workplanes.py",
+      "lines": [
+        209,
+        209
+      ],
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "780b6696db6cc70c24c9ec57243367dba2df049596eab1331f84aeb6ae6c7cb5",
+      "text_sha256": "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721",
+      "label": "mirror",
+      "call": "mirror",
+      "call_line": 222,
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "tests/test_workplanes.py",
+      "lines": [
+        238,
+        238
+      ],
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "780b6696db6cc70c24c9ec57243367dba2df049596eab1331f84aeb6ae6c7cb5",
+      "text_sha256": "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd",
+      "label": "mirror",
+      "call": "mirror",
+      "call_line": 247,
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": false,
+        "masked": "revolve"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "revolve"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex004_Extruded_Cylindrical_Plate.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "fdf41954c86c52b8f69b811c2d3ced09a41be27a51e73d0cf84a4840619e52cf",
+      "text_sha256": "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 28,
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex004_Extruded_Cylindrical_Plate.py",
+      "lines": [
+        20,
+        21
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "fdf41954c86c52b8f69b811c2d3ced09a41be27a51e73d0cf84a4840619e52cf",
+      "text_sha256": "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 28,
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "lines": [
+        7,
+        7
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+      "text_sha256": "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 45,
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "lines": [
+        36,
+        36
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+      "text_sha256": "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 45,
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "shell",
+        "offered": false,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex007_Using_Point_Lists.py",
+      "lines": [
+        25,
+        25
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "cb0f6fe75fdf81a7697b7d8964a9e3b9576a8f32acb2a00b5b0207665d517dde",
+      "text_sha256": "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 29,
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex009_Polylines.py",
+      "lines": [
+        19,
+        20
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "text_sha256": "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0",
+      "label": "mirror",
+      "call": "mirrorY",
+      "call_line": 34,
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex009_Polylines.py",
+      "lines": [
+        31,
+        32
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "text_sha256": "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141",
+      "label": "mirror",
+      "call": "mirrorY",
+      "call_line": 34,
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "revolve"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex009_Polylines.py",
+      "lines": [
+        33,
+        33
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "text_sha256": "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 34,
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex010_Defining_an_Edge_with_a_Spline.py",
+      "lines": [
+        23,
+        23
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "ce1e7fcca54e345b0df797ee88a9501b1ef686416cc4b8640011f957590de90c",
+      "text_sha256": "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 24,
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "mirror"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex011_Mirroring_Symmetric_Geometry.py",
+      "lines": [
+        16,
+        16
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "fa5eb53926c83b94520864c25531e544d0c5d84beb4af428abe8be553ec50bcc",
+      "text_sha256": "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be",
+      "label": "mirror",
+      "call": "mirrorY",
+      "call_line": 17,
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex015_Rotated_Workplanes.py",
+      "lines": [
+        14,
+        14
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "24c96aec75540393aaf56d246cd255d176a9814416828ae4443f45c0e68a9e34",
+      "text_sha256": "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6",
+      "label": "hole",
+      "call": "hole",
+      "call_line": 24,
+      "keyword": "hole",
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex015_Rotated_Workplanes.py",
+      "lines": [
+        15,
+        15
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "24c96aec75540393aaf56d246cd255d176a9814416828ae4443f45c0e68a9e34",
+      "text_sha256": "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7",
+      "label": "hole",
+      "call": "hole",
+      "call_line": 24,
+      "keyword": "hole",
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex017_Shelling_to_Create_Thin_Features.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c476c5a9f5fdc807d3a01495ce10f27fd40f2886584eab18b5c3b8e92deb2ae0",
+      "text_sha256": "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63",
+      "label": "shell",
+      "call": "shell",
+      "call_line": 11,
+      "keyword": null,
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex017_Shelling_to_Create_Thin_Features.py",
+      "lines": [
+        10,
+        10
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c476c5a9f5fdc807d3a01495ce10f27fd40f2886584eab18b5c3b8e92deb2ae0",
+      "text_sha256": "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c",
+      "label": "shell",
+      "call": "shell",
+      "call_line": 11,
+      "keyword": "shell",
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex018_Making_Lofts.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "300a64d23d406cfd31b38f2cbe2ab1bd90ebebc2915a8aff3caeee70dda5ad4a",
+      "text_sha256": "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750",
+      "label": "loft",
+      "call": "loft",
+      "call_line": 21,
+      "keyword": "loft",
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen7": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex018_Making_Lofts.py",
+      "lines": [
+        13,
+        13
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "300a64d23d406cfd31b38f2cbe2ab1bd90ebebc2915a8aff3caeee70dda5ad4a",
+      "text_sha256": "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20",
+      "label": "loft",
+      "call": "loft",
+      "call_line": 21,
+      "keyword": "loft",
+      "gen5": {
+        "predicted": "loft",
+        "offered": false,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "loft",
+        "offered": false,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex019_Counter_Sunk_Holes.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "text_sha256": "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80",
+      "label": "hole",
+      "call": "cskHole",
+      "call_line": 21,
+      "keyword": "hole",
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex019_Counter_Sunk_Holes.py",
+      "lines": [
+        9,
+        11
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "text_sha256": "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a",
+      "label": "hole",
+      "call": "cskHole",
+      "call_line": 21,
+      "keyword": "hole",
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex019_Counter_Sunk_Holes.py",
+      "lines": [
+        12,
+        13
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "text_sha256": "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930",
+      "label": "hole",
+      "call": "cskHole",
+      "call_line": 21,
+      "keyword": "hole",
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex020_Rounding_Corners_with_Fillets.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "5e81c34b35302ecd29d9edefd614a50fa864552afdbf35552c4ae88adbdd7f38",
+      "text_sha256": "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85",
+      "label": "fillet",
+      "call": "fillet",
+      "call_line": 10,
+      "keyword": null,
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex020_Rounding_Corners_with_Fillets.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "5e81c34b35302ecd29d9edefd614a50fa864552afdbf35552c4ae88adbdd7f38",
+      "text_sha256": "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780",
+      "label": "fillet",
+      "call": "fillet",
+      "call_line": 10,
+      "keyword": "fillet",
+      "gen5": {
+        "predicted": "fillet",
+        "offered": true,
+        "masked": "fillet"
+      },
+      "gen7": {
+        "predicted": "fillet",
+        "offered": true,
+        "masked": "fillet"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex021_Splitting_an_Object.py",
+      "lines": [
+        10,
+        11
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "66d7e5d1410ea7db8f1d889594e6dcde263f33432c8db72cd899e752774e7f51",
+      "text_sha256": "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef",
+      "label": "hole",
+      "call": "cutThruAll",
+      "call_line": 12,
+      "keyword": "hole",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": false,
+        "masked": "mirror"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": false,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex022_Revolution.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "aa444da5b898ce99a45244c41f34ea51eaf9afdad1b5065081d9abfde7fb693e",
+      "text_sha256": "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 11,
+      "keyword": "revolve",
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen7": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex023_Sweep.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "text_sha256": "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 10,
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex023_Sweep.py",
+      "lines": [
+        16,
+        16
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "text_sha256": "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 17,
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1323,
+        1323
+      ],
+      "label": "extrusion",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440",
+      "keyword": "extrusion",
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1403,
+        1403
+      ],
+      "label": "revolve",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0",
+      "keyword": "revolve",
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1431,
+        1431
+      ],
+      "label": "fillet",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf",
+      "keyword": "fillet",
+      "gen5": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "fillet"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1459,
+        1459
+      ],
+      "label": "chamfer",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9",
+      "keyword": "chamfer",
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "fillet"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1487,
+        1487
+      ],
+      "label": "mirror",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c",
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1584,
+        1584
+      ],
+      "label": "loft",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6",
+      "keyword": "loft",
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1613,
+        1613
+      ],
+      "label": "sweep",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1838,
+        1838
+      ],
+      "label": "shell",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce",
+      "keyword": null,
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1227,
+        1227
+      ],
+      "label": "extrusion",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4",
+      "keyword": null,
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1325,
+        1325
+      ],
+      "label": "hole",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191",
+      "keyword": "hole",
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "hole",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1371,
+        1371
+      ],
+      "label": "revolve",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227",
+      "keyword": "revolve",
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1429,
+        1429
+      ],
+      "label": "revolve",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434",
+      "keyword": null,
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1495,
+        1495
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1545,
+        1545
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1694,
+        1694
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1764,
+        1764
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1595,
+        1595
+      ],
+      "label": "loft",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90",
+      "keyword": "loft",
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "loft"
+      },
+      "gen7": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "loft"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1645,
+        1645
+      ],
+      "label": "loft",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c",
+      "keyword": "loft",
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "loft"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1928,
+        1928
+      ],
+      "label": "fillet",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008",
+      "keyword": "fillet",
+      "gen5": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        2042,
+        2042
+      ],
+      "label": "shell",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f",
+      "keyword": null,
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        2190,
+        2190
+      ],
+      "label": "mirror",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709",
+      "keyword": "mirror",
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "revolve"
+      }
+    },
+    {
+      "label": "hole",
+      "lines": [
+        34,
+        34
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "5d5bf97035fa28c52e64f1bec4297fd3f263e0a3e6adee3981d72e77db736c17"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        45,
+        45
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "b5776f93e417b485594536c825b0802bd8aa4a5f83b3ace2774edacaebbe1e74"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        48,
+        49
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "edf5f35201706ee03f9c2a940f0fb13564077f21db0271d9b09a7a6e95ec9788"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        52,
+        55
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "829de549555240c983b6f4423bf51c9ead73866890275d3451ddfd1ea3ec1ab0"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        58,
+        62
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "ae92f2685de192425354189fb858ecd991165f8ff12fb6dbc3a18b7faeb6fd3f"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        65,
+        70
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "c42b646970643ed7bf9b270cdf539501c605fd46c8794c9778756dfa7f82b22f"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        73,
+        77
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "f02f5b1f10b182cba0f036212c16c12667b05f8e56823e2423f68af0d9db76f4"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        80,
+        84
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "aab503bbf20f79cb58c5d92b67cb40ff9648ec85438696d7511155de8ce5f413"
+    },
+    {
+      "label": "hole",
+      "lines": [
+        87,
+        87
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+      "text_sha256": "761d14929fd9d32959274ef8325fc53e79830ead9f935eb9507d806d1ffef252"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        40,
+        40
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "c69d2b87d867d926fdc17e0f04220933391888a09b2ba3c69c8df31379d4def0"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        54,
+        55
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "12f2449e59750a31030d1c576c0d8727a17e0f662fdf7c02e4e718127853f9f5"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        63,
+        66
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "316514be088a38d591e07dc26c07f09ba5ccf788d8d7a4e6445512bfca7d5fa7"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        77,
+        84
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "829e547e6542c3ecf5d3d25d094b2085b4a4ba3c35496b9831c3b143237b9a2e"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        89,
+        101
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "8cde93eb65f314bdf6fc4822d21b3204cc7c42983720a2905117b9273346a884"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        114,
+        118
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "b0770d08341540e6c662d3dfca5a2967cc3961e98c9ea9a3e7ceb2b535112321"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        136,
+        136
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "decee2e3ff21b83909ba1c7956294ebc1759a1686c79d1c8e868681831cffc44"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        139,
+        139
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "02ab856decb155b913fa2e61cce364d2dbec31f83f4f510e4a17e704131c9367"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        142,
+        142
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "3b495509fe022056179a403cadc7df9bd940bfa95258fd63f5f60184c0919b60"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        145,
+        145
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "8d364d4232dd4e07c006cf667d69b5aa1174a94f7e108ef9c582d698236e05a1"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        148,
+        152
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "ad9dd92b08acdc2b9674051dfbaef7841b66c2d6df97a8ae57b6b18da5add6f1"
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        235,
+        238
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-06-22",
+        "Created by: Flore Lantheaume",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+      "text_sha256": "5142da45cdddd1e96d966223f22ac8f5033534bcdb9be0058d86cb9ac7132d0e"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        46,
+        46
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "d65d56154adee700e4082013a446c703597dff4d7432f3e0159f601d1a20512a"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        59,
+        59
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "c6e91100d29bca55606b0896b25c6d19fa047b65f5bde69ae29d714a38d6368c"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        79,
+        81
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "af0543e8b9409bcdbe6d7d11df0c3d6809d7c574e57f1be1c989a8956e010850"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        84,
+        86
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "d9c61c611c6f5420d83a89f1c7d2f40569001cb56f7c91f8a777bd5b1bfb909a"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        89,
+        92
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "c9ca7f2f6f2de63e5c3be64a537ec59439a2c136f7b457d81362be5c314e440b"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        109,
+        112
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "7edbe8295042e6c1a6f2f3d1a2f30e1fcc0e69ae4965879f40e4c0bb38a019b4"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        115,
+        119
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "7deb4123c6ca2ee1e21a7b630ac7ba9aae74d9fb47366185d2cce8c3c5eafe14"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        149,
+        153
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "44303dc069a3b79616f51b0c210aff835ed08a54bf2ce4061f454948e7a18798"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        180,
+        180
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "92bea3dd7e2174ce8df2ed7305467e6c03fab8aedba67b83b706890b46a6866c"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        191,
+        191
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "fd2b15a35490b7aef066f338e9ec111e596b811af349afd0c031f61d5a9d6d46"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        278,
+        281
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "01feee98747606038dccf99c718073f10ca90650ca01902fe32beb504fb22c02"
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        329,
+        330
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1994-06-17",
+        "Created by: Modeling",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+      "text_sha256": "179816334626b94c8fbefa6c4a72e3e6d031a395600ab566502e2b7ee358f95e"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        43,
+        45
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "ceacf51e3ccad0dc604e4b42089ad65ef8b96161904ad5dcb2b34f39ee938a78"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        68,
+        70
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "7a301a4ab100872adce2be40139142c048bbcac1652ee2edd3d3af6f1dd370ed"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        73,
+        75
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "df46b090d59254cee6cb0523ff827c7418ffd3f88dd7c1ab121c9c79e6970125"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        78,
+        79
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "6dfc83421b665f3321620f6b84021211cf1664b4649ca56e0e04988b3677f350"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        82,
+        83
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "2e452b8761be4254556e7ee658e2bb4fc1ea65ea201b11b57f9159095ee4a431"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        86,
+        88
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "f77f0cc6f8aa3024f35dbd184ed808b58b3ab12fe771929425687f2bbce43978"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        91,
+        94
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "0c25e5c1db7123a01af3c8d463e496d3f489a9b9a1a293209a188688f40378a7"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        107,
+        109
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "590e922c3f065c8bde030f893ba0d8efe61e3503d914585537417422f4bb30e4"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        114,
+        116
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "3d088a89284694390b105c416981e75a44bee3b09399bb6bf85688bf73029c40"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        117,
+        117
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "a72a2d262ad4c639598d2b9699726fafa38d4791ad936a1f9e7ae977896f86f0"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        139,
+        142
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "42b4fa9070989989c566986bba30826711a51c7dd8cd4476135bb0af600b06a5"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        246,
+        247
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "81e5fd21fac274771325cd6d94dd7498cf1fa7f37119782e3aff5388d22c0191"
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        250,
+        250
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1998-04-08",
+        "Created by: Philippe MANGIN",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+      "text_sha256": "addd4848d38436f8443bd6118e5a43225e0299398449e44d0e7fb26e9f39f31e"
+    },
+    {
+      "label": "shell",
+      "lines": [
+        33,
+        33
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakeThickSolid.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Yves FRICAUD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "65005f24cf3502362728a41c52838383770d2fd2bb7da754d77a035539e0a2df",
+      "text_sha256": "a58003a06e8a81f0c58012570f1638dde8305395298fe2052b70e47bd26d44cd"
+    },
+    {
+      "label": "shell",
+      "lines": [
+        34,
+        37
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakeThickSolid.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Yves FRICAUD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "65005f24cf3502362728a41c52838383770d2fd2bb7da754d77a035539e0a2df",
+      "text_sha256": "fdf949ace76a38a263a3d906659395eb4f6ea82435ab6e3810b416e0ba8bc9c9"
+    },
+    {
+      "label": "shell",
+      "lines": [
+        38,
+        43
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakeThickSolid.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Yves FRICAUD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "65005f24cf3502362728a41c52838383770d2fd2bb7da754d77a035539e0a2df",
+      "text_sha256": "34c29947192b1d056283f446cd3c9d287886a6ebb6e62f94aa7912dfa7320c9f"
+    },
+    {
+      "label": "shell",
+      "lines": [
+        44,
+        47
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakeThickSolid.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Yves FRICAUD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "65005f24cf3502362728a41c52838383770d2fd2bb7da754d77a035539e0a2df",
+      "text_sha256": "d0b3890add771c8d0ac49df0e53b19f949b975b8df78c53c37c33a8d4b625958"
+    },
+    {
+      "label": "shell",
+      "lines": [
+        77,
+        81
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakeThickSolid.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Yves FRICAUD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "65005f24cf3502362728a41c52838383770d2fd2bb7da754d77a035539e0a2df",
+      "text_sha256": "76a65daa8a4f9645654ec193e184e3b379a540820ba41ef9f8ad7e9e8ea60ca3"
+    },
+    {
+      "label": "loft",
+      "lines": [
+        43,
+        46
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_ThruSections.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-07-17",
+        "Created by: Jing-Cheng MEI",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "b543b7de0c18423a9940d9fa92ee262d0304894e8d91468716556f7c48d182f2",
+      "text_sha256": "def7fca984fce4512025ad623485e2e0f87fdc6abcbf6ef2416c1120014dbb49"
+    },
+    {
+      "label": "loft",
+      "lines": [
+        54,
+        65
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_ThruSections.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-07-17",
+        "Created by: Jing-Cheng MEI",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "b543b7de0c18423a9940d9fa92ee262d0304894e8d91468716556f7c48d182f2",
+      "text_sha256": "9349572b071c65aec515f99f9c110032103cb313af8470ecb99efb2c53abb261"
+    },
+    {
+      "label": "loft",
+      "lines": [
+        82,
+        84
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_ThruSections.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-07-17",
+        "Created by: Jing-Cheng MEI",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "b543b7de0c18423a9940d9fa92ee262d0304894e8d91468716556f7c48d182f2",
+      "text_sha256": "95656bbca3c628807183f5e7524a7c7ce4eacf0d5bdf66fff5bd730b060d3c67"
+    },
+    {
+      "label": "loft",
+      "lines": [
+        87,
+        91
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_ThruSections.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-07-17",
+        "Created by: Jing-Cheng MEI",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "b543b7de0c18423a9940d9fa92ee262d0304894e8d91468716556f7c48d182f2",
+      "text_sha256": "0e262bc45af8310bd619962d9839893ace49498371faaa5d29b9f31747377c7b"
+    },
+    {
+      "label": "loft",
+      "lines": [
+        135,
+        135
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_ThruSections.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1995-07-17",
+        "Created by: Jing-Cheng MEI",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "b543b7de0c18423a9940d9fa92ee262d0304894e8d91468716556f7c48d182f2",
+      "text_sha256": "c6f879f75fd4d79b7a3afd23d389bb96112049cc6e47ab741e4843bc4da0de0a"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        34,
+        34
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakePrism.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "c1856123a9e497fb2696720e8d2799dc492ef79d8f4a07cfd177aa11de773da0",
+      "text_sha256": "057c49c8abce4e63633c30830d5784fb55ef1b55aa92ede6930258e334109d0b"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        35,
+        39
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakePrism.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "c1856123a9e497fb2696720e8d2799dc492ef79d8f4a07cfd177aa11de773da0",
+      "text_sha256": "68e72c6290ec17bba293959795970c01a38abee44afa2f60c64fbd177f42f069"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        58,
+        60
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakePrism.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "c1856123a9e497fb2696720e8d2799dc492ef79d8f4a07cfd177aa11de773da0",
+      "text_sha256": "72ef568eb969e9f4517d0156dbe763f5d64e0d4586cee17e26b5403bc17d27ef"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        63,
+        68
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakePrism.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "c1856123a9e497fb2696720e8d2799dc492ef79d8f4a07cfd177aa11de773da0",
+      "text_sha256": "3f3ccd715c7c475c8bb364a22020fd51ff127db8b0c7f9ec2e5232771e0d89ef"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        77,
+        77
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakePrism.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "c1856123a9e497fb2696720e8d2799dc492ef79d8f4a07cfd177aa11de773da0",
+      "text_sha256": "da5eef2b3a0bcf484a05b897d6847cfa92f72619f97f8e80363c831447550154"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        80,
+        85
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakePrism.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "c1856123a9e497fb2696720e8d2799dc492ef79d8f4a07cfd177aa11de773da0",
+      "text_sha256": "3eba2c6300d309251a8c98f62c97ce91957ad5b1e21622e2a339e5f7bcf912f4"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        35,
+        35
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakeRevol.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0ffe1958a2c874a0f3014ff6031165e90cf8c8abda52b9a8c09ec975db2366a9",
+      "text_sha256": "10518d317d16c44e62aa61a747f937fc537868781c7c7ac9bf59662f3b984180"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        72,
+        73
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakeRevol.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0ffe1958a2c874a0f3014ff6031165e90cf8c8abda52b9a8c09ec975db2366a9",
+      "text_sha256": "6db3d61626a95e74ead9ed751e59dcba39e0ebfaaa52143dc08dfa1a155b54d8"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        76,
+        77
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakeRevol.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0ffe1958a2c874a0f3014ff6031165e90cf8c8abda52b9a8c09ec975db2366a9",
+      "text_sha256": "de539d2e2023fdaa161c6d8de1f0c2ddb56390add21ec182e770ec1cd30bc06e"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        86,
+        87
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakeRevol.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0ffe1958a2c874a0f3014ff6031165e90cf8c8abda52b9a8c09ec975db2366a9",
+      "text_sha256": "c41951e4008a299d2513179c30324451853490920ef8b1d75841cddf3a0906f5"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        90,
+        90
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakeRevol.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0ffe1958a2c874a0f3014ff6031165e90cf8c8abda52b9a8c09ec975db2366a9",
+      "text_sha256": "dfa06fc9805b46fbf79544d92f642b467c37ab4c8ca2d931b5f03fa69730549f"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        102,
+        103
+      ],
+      "path": "src/BRepPrimAPI/BRepPrimAPI_MakeRevol.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-10-12",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0ffe1958a2c874a0f3014ff6031165e90cf8c8abda52b9a8c09ec975db2366a9",
+      "text_sha256": "f4783a87a3ece8857e08223261f53749efef58b0e94c7817625b434ce8ec16ab"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        42,
+        46
+      ],
+      "path": "src/Geom/Geom_SurfaceOfLinearExtrusion.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "27b720f3355a8f4ff0d1fbc28f4ee0f01082da5ed365cb359f6baaa5b6f91e47",
+      "text_sha256": "768011f93b3738b2b9cd2caa80b4d6b097f7792c3f008711abaa4ce28ec109e2"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        90,
+        91
+      ],
+      "path": "src/Geom/Geom_SurfaceOfLinearExtrusion.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "27b720f3355a8f4ff0d1fbc28f4ee0f01082da5ed365cb359f6baaa5b6f91e47",
+      "text_sha256": "4aecee5051af65ff782a727b6af9dd4ea0aaf7c1e0b78b353584358e52ca8558"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        94,
+        95
+      ],
+      "path": "src/Geom/Geom_SurfaceOfLinearExtrusion.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "27b720f3355a8f4ff0d1fbc28f4ee0f01082da5ed365cb359f6baaa5b6f91e47",
+      "text_sha256": "e3b1fd6b9561e6890dbb96073e2731e499889110082e4c8379867d63ac92b324"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        133,
+        138
+      ],
+      "path": "src/Geom/Geom_SurfaceOfLinearExtrusion.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "27b720f3355a8f4ff0d1fbc28f4ee0f01082da5ed365cb359f6baaa5b6f91e47",
+      "text_sha256": "30b8fe9036bf7edab9610056063c5c713d55bfe54d0d9b79ac1f8dbfe5c087a9"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        163,
+        166
+      ],
+      "path": "src/Geom/Geom_SurfaceOfLinearExtrusion.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "27b720f3355a8f4ff0d1fbc28f4ee0f01082da5ed365cb359f6baaa5b6f91e47",
+      "text_sha256": "80abc0c82b34d0d5f8220694d6909fbe8a690ecd00cbdcb86cebe6d569cf1842"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        46,
+        46
+      ],
+      "path": "src/Geom/Geom_SurfaceOfRevolution.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "461539a42cd90f5f9a3c55eda06140ff1e8d5497dc9edfc28e9e3ff6363473d4",
+      "text_sha256": "b42716c1d2e91795a0a0bf61d40f6334a332d862252a1bf8a27510760495e623"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        110,
+        113
+      ],
+      "path": "src/Geom/Geom_SurfaceOfRevolution.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "461539a42cd90f5f9a3c55eda06140ff1e8d5497dc9edfc28e9e3ff6363473d4",
+      "text_sha256": "6b8b52452e942b1e1e91a5b26faec63c39a32ab55ae26977e2f085a158c85887"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        122,
+        127
+      ],
+      "path": "src/Geom/Geom_SurfaceOfRevolution.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "461539a42cd90f5f9a3c55eda06140ff1e8d5497dc9edfc28e9e3ff6363473d4",
+      "text_sha256": "a9ecc6f5488a2d56d4ae9f44dd8743e5cd3d57c4bf9097408a085ac44a3d75ad"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        136,
+        136
+      ],
+      "path": "src/Geom/Geom_SurfaceOfRevolution.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "461539a42cd90f5f9a3c55eda06140ff1e8d5497dc9edfc28e9e3ff6363473d4",
+      "text_sha256": "7713bd1915a56ae95c1507ce80e00df94a36fe003c82f2bfecb18043bfeb1698"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        227,
+        228
+      ],
+      "path": "src/Geom/Geom_SurfaceOfRevolution.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "461539a42cd90f5f9a3c55eda06140ff1e8d5497dc9edfc28e9e3ff6363473d4",
+      "text_sha256": "717a9a5c31a287800eb9e4ccbd3ee26a96ad52ea4478ea36b8f3f9f9c06968d2"
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        253,
+        255
+      ],
+      "path": "src/Geom/Geom_SurfaceOfRevolution.hxx",
+      "split": "train",
+      "file_notice": [
+        "Created on: 1993-03-10",
+        "Created by: JCV",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "461539a42cd90f5f9a3c55eda06140ff1e8d5497dc9edfc28e9e3ff6363473d4",
+      "text_sha256": "fe37fc918b4ea5ec6b8424c01f65e20275e721bb13afa120704ffa99f7f7c05f"
+    },
+    {
+      "label": "mirror",
+      "lines": [
+        48,
+        48
+      ],
+      "path": "src/gp/gp_Trsf.hxx",
+      "split": "train",
+      "file_notice": [
+        "Copyright (c) 1991-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "8a961f98c73f5deb2013846138ad1a3495f28a190886a2ad49b6279fca3ab5fe",
+      "text_sha256": "b875fb11655f7819aef86ac1af320a86ea3b1995fe7f7f2d3e504ec766eab4a3"
+    },
+    {
+      "label": "mirror",
+      "lines": [
+        93,
+        94
+      ],
+      "path": "src/gp/gp_Trsf.hxx",
+      "split": "train",
+      "file_notice": [
+        "Copyright (c) 1991-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "8a961f98c73f5deb2013846138ad1a3495f28a190886a2ad49b6279fca3ab5fe",
+      "text_sha256": "9871f67ee2650951306d7b2fef8fe1a5a15ccd6f43bbec32b5e0eea278ce5e9e"
+    },
+    {
+      "label": "mirror",
+      "lines": [
+        98,
+        99
+      ],
+      "path": "src/gp/gp_Trsf.hxx",
+      "split": "train",
+      "file_notice": [
+        "Copyright (c) 1991-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "8a961f98c73f5deb2013846138ad1a3495f28a190886a2ad49b6279fca3ab5fe",
+      "text_sha256": "39fa5a89f1bcd51cf8c42578e3b29da6153a3982318111a0c9c9464ab0804ecc"
+    },
+    {
+      "label": "mirror",
+      "lines": [
+        103,
+        106
+      ],
+      "path": "src/gp/gp_Trsf.hxx",
+      "split": "train",
+      "file_notice": [
+        "Copyright (c) 1991-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "8a961f98c73f5deb2013846138ad1a3495f28a190886a2ad49b6279fca3ab5fe",
+      "text_sha256": "677f628177bfbbb689813e45ed1f8385f0f26c4c411754fc35d7fc8d486835ab"
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        41,
+        42
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakePrism.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1508a58b398967bf366d0c42b85c8f2dc48d1a8fc3fd6b54b26b830243715100",
+      "text_sha256": "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923",
+      "keyword": null,
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        66,
+        67
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakePrism.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1508a58b398967bf366d0c42b85c8f2dc48d1a8fc3fd6b54b26b830243715100",
+      "text_sha256": "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657",
+      "keyword": null,
+      "gen5": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "sweep"
+      }
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        114,
+        115
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakePrism.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1508a58b398967bf366d0c42b85c8f2dc48d1a8fc3fd6b54b26b830243715100",
+      "text_sha256": "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062",
+      "keyword": null,
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        118,
+        118
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakePrism.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1508a58b398967bf366d0c42b85c8f2dc48d1a8fc3fd6b54b26b830243715100",
+      "text_sha256": "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493",
+      "keyword": null,
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        121,
+        121
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakePrism.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1508a58b398967bf366d0c42b85c8f2dc48d1a8fc3fd6b54b26b830243715100",
+      "text_sha256": "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903",
+      "keyword": null,
+      "gen5": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "label": "extrusion",
+      "lines": [
+        124,
+        125
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakePrism.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1508a58b398967bf366d0c42b85c8f2dc48d1a8fc3fd6b54b26b830243715100",
+      "text_sha256": "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2",
+      "keyword": null,
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        41,
+        41
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeRevol.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "767878e7cd202b543a6f4f398306e546b46d55cd5531224571e3c330d9b17a8e",
+      "text_sha256": "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265",
+      "keyword": "revolve",
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        49,
+        49
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeRevol.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "767878e7cd202b543a6f4f398306e546b46d55cd5531224571e3c330d9b17a8e",
+      "text_sha256": "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80",
+      "keyword": "revolve",
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "fillet"
+      }
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        52,
+        60
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeRevol.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "767878e7cd202b543a6f4f398306e546b46d55cd5531224571e3c330d9b17a8e",
+      "text_sha256": "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f",
+      "keyword": "revolve",
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen7": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "label": "revolve",
+      "lines": [
+        81,
+        83
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeRevol.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1996-02-13",
+        "Created by: Jacques GOUSSARD",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "767878e7cd202b543a6f4f398306e546b46d55cd5531224571e3c330d9b17a8e",
+      "text_sha256": "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84",
+      "keyword": "revolve",
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "extrusion"
+      }
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        102,
+        105
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1995-08-31",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+      "text_sha256": "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca",
+      "keyword": "fillet",
+      "gen5": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "fillet"
+      },
+      "gen7": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "fillet"
+      }
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        122,
+        124
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1995-08-31",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+      "text_sha256": "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4",
+      "keyword": "fillet",
+      "gen5": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "fillet"
+      }
+    },
+    {
+      "label": "fillet",
+      "lines": [
+        139,
+        142
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1995-08-31",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+      "text_sha256": "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a",
+      "keyword": "fillet",
+      "gen5": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "fillet"
+      }
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        150,
+        153
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1995-08-31",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+      "text_sha256": "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088",
+      "keyword": "chamfer",
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        162,
+        166
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1995-08-31",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+      "text_sha256": "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf",
+      "keyword": "chamfer",
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "fillet"
+      }
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        191,
+        195
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1995-08-31",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+      "text_sha256": "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4",
+      "keyword": "chamfer",
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "label": "chamfer",
+      "lines": [
+        227,
+        230
+      ],
+      "path": "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1995-08-31",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+      "text_sha256": "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9",
+      "keyword": "chamfer",
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen7": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "fillet"
+      }
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        35,
+        37
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipe.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1994-07-12",
+        "Created by: Bruno DUMORTIER",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "930fe84a4d7fe2233dff5853f012a0548d1c3cdab1c2f7dbd78347b993553a29",
+      "text_sha256": "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        52,
+        54
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipe.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1994-07-12",
+        "Created by: Bruno DUMORTIER",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "930fe84a4d7fe2233dff5853f012a0548d1c3cdab1c2f7dbd78347b993553a29",
+      "text_sha256": "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "label": "sweep",
+      "lines": [
+        65,
+        68
+      ],
+      "path": "src/BRepOffsetAPI/BRepOffsetAPI_MakePipe.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1994-07-12",
+        "Created by: Bruno DUMORTIER",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "930fe84a4d7fe2233dff5853f012a0548d1c3cdab1c2f7dbd78347b993553a29",
+      "text_sha256": "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4",
+      "keyword": "sweep",
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen7": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "revolve"
+      }
+    },
+    {
+      "label": "mirror",
+      "lines": [
+        33,
+        35
+      ],
+      "path": "src/GC/GC_MakeMirror.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1992-09-28",
+        "Created by: Remi GILET",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "13a9192b805d45100f15270412d78aa16d011693967ab62462904e53fa3174d9",
+      "text_sha256": "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321",
+      "keyword": null,
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      }
+    },
+    {
+      "label": "mirror",
+      "lines": [
+        53,
+        54
+      ],
+      "path": "src/GC/GC_MakeMirror.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1992-09-28",
+        "Created by: Remi GILET",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "13a9192b805d45100f15270412d78aa16d011693967ab62462904e53fa3174d9",
+      "text_sha256": "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268",
+      "keyword": null,
+      "gen5": {
+        "predicted": "mirror",
+        "offered": false,
+        "masked": "mirror"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      }
+    },
+    {
+      "label": "mirror",
+      "lines": [
+        57,
+        57
+      ],
+      "path": "src/GC/GC_MakeMirror.hxx",
+      "split": "occt_test",
+      "file_notice": [
+        "Created on: 1992-09-28",
+        "Created by: Remi GILET",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "13a9192b805d45100f15270412d78aa16d011693967ab62462904e53fa3174d9",
+      "text_sha256": "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d",
+      "keyword": null,
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      },
+      "gen7": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      }
+    }
+  ]
+}

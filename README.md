@@ -2,6 +2,26 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-7 results and reproduction](GEN7.md)** · [Multi-feature transformer](WHOLE7.md) · [Human training data](HUMAN7.md) · [Geometry repair](REPAIR7.md)
+
+Gen-7 generates two or three features on a plate and keeps their dimensions linked across edits. The [editable example](results/gen7/demo/part.FCStd) puts a hole opposite a boss with a separate rectangular window. Change the boss diameter or location to see the hole follow. The repair command can search dimensions you explicitly allow to change and present a verified alternative for review.
+
+The 1.18-million-parameter transformer verified 127/128 synthetic multi-feature designs after editing. Explicit rules recovered the remaining design and could solve all 128 on their own. The full pipeline matched 5/12 additional descriptions after wording adjustments and missed all four conversational requests. The repair search recovered 16/32 earlier failed stress edits within the permitted changes. Review every result before exporting.
+
+After [local setup](#run-locally), try the complete pipeline with `gen7`. Choose `gen7-whole` to isolate the new neural generator. The default automatic mode is unchanged.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+prompt=$("$py" -c 'from cadbench.example7 import PART; print(PART)')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen7 --output runs/my-gen7
+"$py" scripts/gen7-report.py runs/gen7-results.html
+```
+
+Open the generated review page and offline results explorer. The [contribution form](scripts/human7.html) collects original requests with reviewed graphs for private training or evaluation.
+
+## Gen-6
+
 **[Gen-6 results and reproduction](GEN6.md)** · [Whole-program transformer](WHOLE6.md) · [Learned clarification](ASK6.md) · [Geometry feedback](FEEDBACK6.md) · [Joint training](JOINT6.md) · [New wording test](BLIND6.md)
 
 Gen-6 generates a plate, a through cut, a pattern and an exterior finish from one description. It can resolve some slot and reflection choices and select a hypothetical edit for an OCCT stress test. The example keeps a valid 16 mm pitch and shows why reducing it to 11.2 mm makes the windows overlap.

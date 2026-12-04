@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>FormaCAD · Contribute an editable design</title>
+<style>
+*{box-sizing:border-box}body{max-width:740px;margin:auto;padding:30px 20px;font:16px/1.5 system-ui;background:#f0f5f5;color:#163447}main{background:white;padding:clamp(16px,5vw,36px);border-radius:16px}small{letter-spacing:.14em;color:#006b62;font-weight:700}h1{line-height:1.15}label{display:block;margin:14px 0}input:not([type=checkbox]),select,textarea,button{width:100%;padding:10px;font:inherit;border:1px solid #65808c;border-radius:7px}textarea{min-height:120px}button{background:#116457;color:white;cursor:pointer}button:disabled{opacity:.55;cursor:default}aside{padding:12px;background:#eef6f5}#request{font:14px/1.5 monospace}
+</style>
+<main><small>FORMACAD / VOLUNTARY CONTRIBUTION</small>
+<h1>Describe your editable part</h1>
+<p>Use your own English wording without AI assistance. Describe a rectangular plate with two or three holes, rectangular windows, cylindrical pockets or bosses in any combination. Include units, centre coordinates, sizes and any dimensions that should change together. Omit confidential material and identifying details.</p>
+<aside>This page works offline. Share the downloaded file privately with the collector only if you wish. Training records can be used for private local training and evaluation. Test records are for private evaluation only. Your submission and resulting private weights stay private. Only anonymous aggregate counts may be shared.</aside>
+<form id="form" autocomplete="off">
+<label>Assigned use<select id="split" required><option value="">Choose the assigned group</option><option value="train">Training and evaluation</option><option value="test">Evaluation only</option></select></label>
+<label>Anonymous writer code<input id="author" required pattern="[a-zA-Z0-9_\-]{2,40}"></label>
+<label>Layout family code<input id="layout" required pattern="[a-zA-Z0-9_\-]{2,40}"></label>
+<label>Your original description<textarea id="text" minlength="5" maxlength="3000" required></textarea></label>
+<label>Reviewed request JSON<textarea id="request" required></textarea></label>
+<p>Ask the reviewer for the matching editable request object with parameters, features, any relations and an empty edits list. Check it represents what you meant. The importer checks geometry separately.</p>
+<label><input type="checkbox" id="human_authored" required> I wrote the description myself without AI assistance.</label>
+<label><input type="checkbox" id="rights_confirmed" required> I have the right to contribute these words and this design.</label>
+<label><input type="checkbox" id="consent_local_use" required> I agree to the selected use under the terms above.</label>
+<button id="save" disabled>Download my contribution</button><p id="status" role="status"></p>
+</form></main>
+<script>
+const el=id=>document.getElementById(id),flags=['human_authored','rights_confirmed','consent_local_use'];
+function refresh(reset){
+ if(reset)for(const id of flags)el(id).checked=false;
+ let request;
+ try{request=JSON.parse(el('request').value)}catch{}
+ const valid=request&&request.parameters&&Array.isArray(request.features)&&Array.isArray(request.edits)&&!request.edits.length;
+ el('save').disabled=!valid||!el('form').checkValidity()||/@|https?:\/\//i.test(el('text').value);
+ el('status').textContent=valid?'':'Supply the reviewed request object.';
+ return request;
+}
+el('form').oninput=e=>refresh(!flags.includes(e.target.id));
+el('form').onsubmit=e=>{
+ e.preventDefault();
+ const row={schema:'formacad.private.program.v1',request:refresh(false)};
+ if(el('save').disabled)return;
+ for(const id of ['author','layout','split','text'])row[id]=el(id).value;
+ for(const id of flags)row[id]=el(id).checked;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(row)+'\n'],{type:'application/x-ndjson'}));
+ const a=document.createElement('a');a.href=url;a.download='formacad-'+row.split+'-'+row.layout+'.jsonl';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);refresh(true);el('status').textContent='Download requested. Nothing was uploaded.';
+};
+refresh(true);
+</script></html>

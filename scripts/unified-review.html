@@ -92,7 +92,7 @@ if(q.feedback?.tested){
 }
 if(q.route)add($('sources'),'p','Operation source · '+q.route);
 if(q.pipeline)add($('sources'),'p','Selected pipeline · '+q.pipeline);
-for(const [label,info] of [['Whole program',q.route==='whole6'?q.trace:null],['Language normalization',q.normalization],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
+for(const [label,info] of [['Whole program',['whole6','whole7','explicit7'].includes(q.route)?q.trace:null],['Language normalization',q.normalization],['Repair search and original program',q.repair_report],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole","gen7","gen7-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
   if(!info||!Object.keys(info).length)continue;
   add($('sources'),'h3',label);
   const pre=add($('sources'),'pre',JSON.stringify(info,null,2));pre.setAttribute('style','white-space:pre-wrap;overflow-wrap:anywhere');

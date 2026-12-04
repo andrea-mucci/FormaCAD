@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-7 benchmarks</title>
+<style>
+body{max-width:970px;margin:auto;padding:4vw;background:#f4f6f5;color:#153348;font:16px/1.5 system-ui}
+header{background:#13374b;color:white;padding:2em;border-radius:14px}h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:.25em 0}small{letter-spacing:.13em;color:#90e2cb}h2{margin:.2em 0}section{background:white;border:1px solid #cddedc;border-radius:14px;margin:16px 0;padding:1.4em;overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.55em;border-bottom:1px solid #dae5e5}th{color:#006458}th:first-child,td:first-child{text-align:left}input,select,button{padding:.55em;font:inherit;max-width:100%}summary,button{cursor:pointer}details{padding:.8em 0;border-top:1px solid #dae5e5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:1em}a{color:#a4f0de}
+</style>
+<header><small>FORMACAD &nbsp; / &nbsp; GENERATION 7</small><h1>From linked dimensions to verified solids</h1>Compare the transformer, explicit rules and complete pipeline. <a href="#cases">Inspect individual requests</a></header>
+<!--TABLES-->
+<section id="cases"><h2>Inspect a request</h2>
+<label>Suite <select id="suite"><option value="">All suites</option></select></label>
+<label>Outcome <select id="filter"><option value="">All</option><option>Changed</option><option>Missed</option></select></label>
+<label>Text <input type="search" id="query"></label><p id="count" aria-live="polite"></p><div id="list"></div><button id="more">Show more</button></section>
+<script>
+const rows=/*DATA*/, $=id=>document.getElementById(id);
+function add(p,k,t){const e=document.createElement(k);e.textContent=t;p.append(e);return e}
+for(const s of new Set(rows.map(r=>r.suite)))add($('suite'),'option',s).value=s;
+let limit=30;
+function show(){
+ const found=rows.filter(r=>(!$('suite').value||r.suite===$('suite').value)&&r.text.toLowerCase().includes($('query').value.toLowerCase())&&($('filter').value==='Changed'?r.old!==r.new:$('filter').value==='Missed'?r.new!=='Pass':true));
+ $('count').textContent=found.length+' matching requests. Outcomes show Gen-6 → Gen-7.';$('list').replaceChildren();
+ for(const r of found.slice(0,limit)){const e=add($('list'),'details','');add(e,'summary',r.suite+' · '+r.old+' → '+r.new+' · '+r.text);e.ontoggle=()=>{if(e.open&&e.children.length===1)add(e,'pre',JSON.stringify(r.detail,null,2))}}
+ $('more').hidden=found.length<=limit;
+}
+for(const id of ['suite','filter','query'])$(id).oninput=()=>{limit=30;show()};
+$('more').onclick=()=>{limit+=30;show()};show();
+</script></html>

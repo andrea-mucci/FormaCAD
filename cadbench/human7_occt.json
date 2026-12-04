@@ -1,0 +1,556 @@
+{
+  "src/BRepFeat/BRepFeat_MakeCylindricalHole.hxx": {
+    "sha256": "14ca1eafd9f47230f3568f4b715bf578b630f9e85dd8b849da963f7334230f82",
+    "split": "train",
+    "labels": {
+      "hole": [
+        [
+          34,
+          34
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          65,
+          70
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          80,
+          84
+        ],
+        [
+          87,
+          87
+        ]
+      ]
+    }
+  },
+  "src/BRepFilletAPI/BRepFilletAPI_MakeChamfer.hxx": {
+    "sha256": "e76e096e5e238881ff51bd41e8f8e932f0c491846ddcb3c04e10c56be30d7887",
+    "split": "train",
+    "labels": {
+      "chamfer": [
+        [
+          40,
+          40
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          63,
+          66
+        ],
+        [
+          77,
+          84
+        ],
+        [
+          89,
+          101
+        ],
+        [
+          114,
+          118
+        ],
+        [
+          136,
+          136
+        ],
+        [
+          139,
+          139
+        ],
+        [
+          142,
+          142
+        ],
+        [
+          145,
+          145
+        ],
+        [
+          148,
+          152
+        ],
+        [
+          235,
+          238
+        ]
+      ]
+    }
+  },
+  "src/BRepFilletAPI/BRepFilletAPI_MakeFillet.hxx": {
+    "sha256": "a9a0da0bae4b822e1f3c5d9a51bd9cf664c57d820061c70a3c89a2c85208902f",
+    "split": "train",
+    "labels": {
+      "fillet": [
+        [
+          46,
+          46
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          79,
+          81
+        ],
+        [
+          84,
+          86
+        ],
+        [
+          89,
+          92
+        ],
+        [
+          109,
+          112
+        ],
+        [
+          115,
+          119
+        ],
+        [
+          149,
+          153
+        ],
+        [
+          180,
+          180
+        ],
+        [
+          191,
+          191
+        ],
+        [
+          278,
+          281
+        ],
+        [
+          329,
+          330
+        ]
+      ]
+    }
+  },
+  "src/BRepOffsetAPI/BRepOffsetAPI_MakePipeShell.hxx": {
+    "sha256": "ec146eccc621e1ab94ac0d7af03393acbd916a2459b73dc30de4160790cf3b8d",
+    "split": "train",
+    "labels": {
+      "sweep": [
+        [
+          43,
+          45
+        ],
+        [
+          68,
+          70
+        ],
+        [
+          73,
+          75
+        ],
+        [
+          78,
+          79
+        ],
+        [
+          82,
+          83
+        ],
+        [
+          86,
+          88
+        ],
+        [
+          91,
+          94
+        ],
+        [
+          107,
+          109
+        ],
+        [
+          114,
+          116
+        ],
+        [
+          117,
+          117
+        ],
+        [
+          139,
+          142
+        ],
+        [
+          246,
+          247
+        ],
+        [
+          250,
+          250
+        ]
+      ]
+    }
+  },
+  "src/BRepOffsetAPI/BRepOffsetAPI_MakeThickSolid.hxx": {
+    "sha256": "65005f24cf3502362728a41c52838383770d2fd2bb7da754d77a035539e0a2df",
+    "split": "train",
+    "labels": {
+      "shell": [
+        [
+          33,
+          33
+        ],
+        [
+          34,
+          37
+        ],
+        [
+          38,
+          43
+        ],
+        [
+          44,
+          47
+        ],
+        [
+          77,
+          81
+        ]
+      ]
+    }
+  },
+  "src/BRepOffsetAPI/BRepOffsetAPI_ThruSections.hxx": {
+    "sha256": "b543b7de0c18423a9940d9fa92ee262d0304894e8d91468716556f7c48d182f2",
+    "split": "train",
+    "labels": {
+      "loft": [
+        [
+          43,
+          46
+        ],
+        [
+          54,
+          65
+        ],
+        [
+          82,
+          84
+        ],
+        [
+          87,
+          91
+        ],
+        [
+          135,
+          135
+        ]
+      ]
+    }
+  },
+  "src/BRepPrimAPI/BRepPrimAPI_MakePrism.hxx": {
+    "sha256": "c1856123a9e497fb2696720e8d2799dc492ef79d8f4a07cfd177aa11de773da0",
+    "split": "train",
+    "labels": {
+      "extrusion": [
+        [
+          34,
+          34
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          58,
+          60
+        ],
+        [
+          63,
+          68
+        ],
+        [
+          77,
+          77
+        ],
+        [
+          80,
+          85
+        ]
+      ]
+    }
+  },
+  "src/BRepPrimAPI/BRepPrimAPI_MakeRevol.hxx": {
+    "sha256": "0ffe1958a2c874a0f3014ff6031165e90cf8c8abda52b9a8c09ec975db2366a9",
+    "split": "train",
+    "labels": {
+      "revolve": [
+        [
+          35,
+          35
+        ],
+        [
+          72,
+          73
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          90,
+          90
+        ],
+        [
+          102,
+          103
+        ]
+      ]
+    }
+  },
+  "src/Geom/Geom_SurfaceOfLinearExtrusion.hxx": {
+    "sha256": "27b720f3355a8f4ff0d1fbc28f4ee0f01082da5ed365cb359f6baaa5b6f91e47",
+    "split": "train",
+    "labels": {
+      "extrusion": [
+        [
+          42,
+          46
+        ],
+        [
+          90,
+          91
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          133,
+          138
+        ],
+        [
+          163,
+          166
+        ]
+      ]
+    }
+  },
+  "src/Geom/Geom_SurfaceOfRevolution.hxx": {
+    "sha256": "461539a42cd90f5f9a3c55eda06140ff1e8d5497dc9edfc28e9e3ff6363473d4",
+    "split": "train",
+    "labels": {
+      "revolve": [
+        [
+          46,
+          46
+        ],
+        [
+          110,
+          113
+        ],
+        [
+          122,
+          127
+        ],
+        [
+          136,
+          136
+        ],
+        [
+          227,
+          228
+        ],
+        [
+          253,
+          255
+        ]
+      ]
+    }
+  },
+  "src/gp/gp_Trsf.hxx": {
+    "sha256": "8a961f98c73f5deb2013846138ad1a3495f28a190886a2ad49b6279fca3ab5fe",
+    "split": "train",
+    "labels": {
+      "mirror": [
+        [
+          48,
+          48
+        ],
+        [
+          93,
+          94
+        ],
+        [
+          98,
+          99
+        ],
+        [
+          103,
+          106
+        ]
+      ]
+    }
+  },
+  "src/BRepFeat/BRepFeat_MakePrism.hxx": {
+    "sha256": "1508a58b398967bf366d0c42b85c8f2dc48d1a8fc3fd6b54b26b830243715100",
+    "split": "occt_test",
+    "labels": {
+      "extrusion": [
+        [
+          41,
+          42
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          114,
+          115
+        ],
+        [
+          118,
+          118
+        ],
+        [
+          121,
+          121
+        ],
+        [
+          124,
+          125
+        ]
+      ]
+    }
+  },
+  "src/BRepFeat/BRepFeat_MakeRevol.hxx": {
+    "sha256": "767878e7cd202b543a6f4f398306e546b46d55cd5531224571e3c330d9b17a8e",
+    "split": "occt_test",
+    "labels": {
+      "revolve": [
+        [
+          41,
+          41
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          52,
+          60
+        ],
+        [
+          81,
+          83
+        ]
+      ]
+    }
+  },
+  "src/BRepFilletAPI/BRepFilletAPI_MakeFillet2d.hxx": {
+    "sha256": "0f69ef91c533c1062266a179eb427bb9b6150667826b28dbd5f1c498edf06034",
+    "split": "occt_test",
+    "labels": {
+      "fillet": [
+        [
+          102,
+          105
+        ],
+        [
+          122,
+          124
+        ],
+        [
+          139,
+          142
+        ]
+      ],
+      "chamfer": [
+        [
+          150,
+          153
+        ],
+        [
+          162,
+          166
+        ],
+        [
+          191,
+          195
+        ],
+        [
+          227,
+          230
+        ]
+      ]
+    }
+  },
+  "src/BRepOffsetAPI/BRepOffsetAPI_MakePipe.hxx": {
+    "sha256": "930fe84a4d7fe2233dff5853f012a0548d1c3cdab1c2f7dbd78347b993553a29",
+    "split": "occt_test",
+    "labels": {
+      "sweep": [
+        [
+          35,
+          37
+        ],
+        [
+          52,
+          54
+        ],
+        [
+          65,
+          68
+        ]
+      ]
+    }
+  },
+  "src/GC/GC_MakeMirror.hxx": {
+    "sha256": "13a9192b805d45100f15270412d78aa16d011693967ab62462904e53fa3174d9",
+    "split": "occt_test",
+    "labels": {
+      "mirror": [
+        [
+          33,
+          35
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          57,
+          57
+        ]
+      ]
+    }
+  }
+}

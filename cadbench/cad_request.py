@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind in ("gen7", "gen7-whole"):
+        from . import gen7
+
+        return gen7.load(strict=kind == "gen7-whole").inspect(prompt)
     if kind in ("gen6", "gen6-whole"):
         from . import gen6
 
@@ -218,6 +222,8 @@ def review(proposal, folder):
             "gen5",
             "gen6",
             "gen6-whole",
+            "gen7",
+            "gen7-whole",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -292,6 +298,8 @@ def main():
             "gen5",
             "gen6",
             "gen6-whole",
+            "gen7",
+            "gen7-whole",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -307,11 +315,19 @@ def main():
     )
     q.add_argument("--output", type=Path, required=True)
     q.add_argument(
-        "--segment-weights", type=Path, help="Local Gen-4 through Gen-6 boundary checkpoint"
+        "--segment-weights", type=Path, help="Local Gen-4 through Gen-7 boundary checkpoint"
     )
     q.add_argument(
-        "--intent-weights", type=Path, help="Local Gen-4 through Gen-6 clarification checkpoint"
+        "--intent-weights", type=Path, help="Local Gen-4 through Gen-7 clarification checkpoint"
     )
+    q.add_argument("--whole-weights", type=Path, help="Local Gen-7 multi-feature checkpoint")
+    repair = sub.add_parser("repair", help="Review bounded changes to a Gen-7 multi-feature prompt")
+    repair.add_argument("prompt")
+    repair.add_argument(
+        "--allow", required=True, help="JSON mapping editable drivers to permitted alternatives"
+    )
+    repair.add_argument("--whole-weights", type=Path)
+    repair.add_argument("--output", type=Path, required=True)
     answer = sub.add_parser("answer", help="Select a numbered interpretation for review")
     answer.add_argument("proposal", type=Path)
     answer.add_argument("--choice", type=int, required=True)
@@ -323,15 +339,22 @@ def main():
     a = p.parse_args()
     try:
         if a.action == "propose":
-            if a.segment_weights or a.intent_weights:
-                if a.mode not in ("gen4", "gen5", "gen6"):
-                    raise ValueError("Local checkpoints require --mode gen4, gen5 or gen6.")
-                from . import gen4, gen5, gen6
+            if a.segment_weights or a.intent_weights or a.whole_weights:
+                from . import gen4, gen5, gen6, gen7
 
-                parser = {"gen4": gen4, "gen5": gen5, "gen6": gen6}[a.mode]
-                proposal = parser.load(
-                    segment_weights=a.segment_weights, intent_weights=a.intent_weights
-                ).inspect(a.prompt)
+                options = dict(segment_weights=a.segment_weights, intent_weights=a.intent_weights)
+                if a.mode in ("gen7", "gen7-whole"):
+                    parser = gen7
+                    options.update(strict=a.mode == "gen7-whole")
+                    if a.whole_weights:
+                        options.update(whole_weights=a.whole_weights)
+                elif a.whole_weights or a.mode not in ("gen4", "gen5", "gen6"):
+                    raise ValueError(
+                        "Use gen4 through gen7 for local models and gen7 or gen7-whole for --whole-weights."
+                    )
+                else:
+                    parser = {"gen4": gen4, "gen5": gen5, "gen6": gen6}[a.mode]
+                proposal = parser.load(**options).inspect(a.prompt)
             else:
                 proposal = propose(a.prompt, a.mode)
             page = review(proposal, a.output)
@@ -341,6 +364,14 @@ def main():
             for option in (proposal.get("clarification") or {}).get("options", []):
                 print(option["id"], option["label"])
             print("Check every feature and dimension in", page)
+        elif a.action == "repair":
+            from . import gen7
+
+            options = {"whole_weights": a.whole_weights} if a.whole_weights else {}
+            result = gen7.repair_prompt(a.prompt, json.loads(a.allow), a.output, **options)
+            print(result["status"], a.output / "report.json")
+            if result["status"] != "unresolved":
+                print("Review before export", a.output / "review/review.html")
         elif a.action == "answer":
             from .search4 import answer as resolve_choice
 

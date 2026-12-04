@@ -1,0 +1,82 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 16,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_diameter": "Dimensions.Param_f1_diameter",
+    "f1_height": "Dimensions.Param_f1_height",
+    "f1_x": "Dimensions.Param_f1_x",
+    "f1_y": "Dimensions.Param_f1_y",
+    "f2_length": "Dimensions.Param_f2_length",
+    "f2_width": "Dimensions.Param_f2_width",
+    "f2_x": "Dimensions.Param_f2_x",
+    "f2_y": "Dimensions.Param_f2_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "tool1": "Feature001",
+    "result2": "Feature002",
+    "tool3": "Extrusion",
+    "result4": "Feature003",
+    "tool5": "Feature004",
+    "result6": "Feature005"
+  },
+  "final": "Feature005",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 114194.69035085125
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "f1_x": -46
+      },
+      "volume_mm3": 114194.69035085125
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "f1_y": 16
+      },
+      "volume_mm3": 114194.69035085128
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "f1_diameter": 20
+      },
+      "volume_mm3": 113629.2036732051
+    },
+    {
+      "step": "edit-3.step",
+      "edit": {
+        "f2_length": 25,
+        "f2_width": 18
+      },
+      "volume_mm3": 112094.69035085125
+    },
+    {
+      "step": "edit-4.step",
+      "edit": {
+        "f1_diameter": 14,
+        "f1_height": 7,
+        "f1_x": -29,
+        "f1_y": -4,
+        "thickness": 8
+      },
+      "volume_mm3": 92006.0619599741
+    }
+  ]
+}

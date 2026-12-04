@@ -111,6 +111,9 @@ class Parser:
     def additional(self, text):
         return None
 
+    def decoders(self):
+        return [("whole program", self.additional)]
+
     def select(self, proposals, attempted, errors, prompt):
         return search4.select(proposals, attempted, errors, prompt)
 
@@ -131,14 +134,15 @@ class Parser:
             errors.append(dict(source=source, stage=stage, error=str(exc)))
 
         for reading, text in self.interpretations(prompt):
-            try:
-                extra_candidate = self.additional(text)
-            except ValueError as exc:
-                reject("whole program", "decode", exc)
-            else:
-                if extra_candidate is not None:
-                    attempted += 1
-                    proposals.append(extra_candidate | dict(reading=reading))
+            for name, decode in self.decoders():
+                try:
+                    extra_candidate = decode(text)
+                except ValueError as exc:
+                    reject(name, "decode", exc)
+                else:
+                    if extra_candidate is not None:
+                        attempted += 1
+                        proposals.append(extra_candidate | dict(reading=reading))
             if not self.include_previous:
                 continue
             try:

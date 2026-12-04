@@ -1,0 +1,782 @@
+{
+  "program_sha256": "94932de9bc1d8c379147cd6bbd83cc6240189b41f0a852138f558094f81d4e14",
+  "manifest_sha256": "9aabbd857dd9f91e55f42f13a03c69722bee1bd90dff63d848ee9b4c67eac0bf",
+  "train": 196,
+  "epochs": 8,
+  "batch": 24,
+  "bins": 1024,
+  "adapter_lr": 0.004,
+  "encoder_lr": 0.00015,
+  "before": {
+    "orders": {
+      "total": 64,
+      "raw": 62,
+      "exact": 61,
+      "raw_misses": [
+        5,
+        59
+      ],
+      "exact_misses": [
+        5,
+        40,
+        59
+      ]
+    },
+    "wording": {
+      "total": 64,
+      "raw": 63,
+      "exact": 63,
+      "raw_misses": [
+        105
+      ],
+      "exact_misses": [
+        105
+      ]
+    }
+  },
+  "runs": [
+    {
+      "seed": 7011,
+      "update_encoder": false,
+      "trainable": 41329,
+      "language": {
+        "external": {
+          "total": 21,
+          "correct": 17,
+          "predictions": {
+            "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440": "extrusion",
+            "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0": "revolve",
+            "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf": "fillet",
+            "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9": "chamfer",
+            "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c": "mirror",
+            "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6": "sweep",
+            "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108": "sweep",
+            "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce": "shell",
+            "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4": "chamfer",
+            "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191": "hole",
+            "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227": "revolve",
+            "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434": "shell",
+            "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90": "sweep",
+            "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78": "sweep",
+            "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032": "sweep",
+            "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4": "sweep",
+            "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90": "loft",
+            "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c": "loft",
+            "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008": "fillet",
+            "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f": "shell",
+            "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709": "shell"
+          }
+        },
+        "occt_test": {
+          "total": 23,
+          "correct": 21,
+          "predictions": {
+            "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923": "extrusion",
+            "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657": "extrusion",
+            "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062": "extrusion",
+            "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493": "extrusion",
+            "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903": "extrusion",
+            "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2": "extrusion",
+            "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265": "revolve",
+            "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80": "revolve",
+            "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f": "sweep",
+            "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84": "extrusion",
+            "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca": "fillet",
+            "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4": "fillet",
+            "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a": "fillet",
+            "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088": "chamfer",
+            "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf": "chamfer",
+            "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4": "chamfer",
+            "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9": "chamfer",
+            "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3": "sweep",
+            "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173": "sweep",
+            "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4": "sweep",
+            "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321": "mirror",
+            "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268": "mirror",
+            "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d": "mirror"
+          }
+        },
+        "test": {
+          "total": 28,
+          "correct": 20,
+          "predictions": {
+            "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1": "mirror",
+            "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721": "mirror",
+            "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd": "mirror",
+            "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42": "hole",
+            "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a": "hole",
+            "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc": "extrusion",
+            "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2": "extrusion",
+            "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de": "extrusion",
+            "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0": "sweep",
+            "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141": "extrusion",
+            "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac": "sweep",
+            "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16": "extrusion",
+            "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be": "mirror",
+            "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6": "hole",
+            "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7": "hole",
+            "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63": "shell",
+            "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c": "shell",
+            "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750": "sweep",
+            "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20": "hole",
+            "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80": "hole",
+            "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a": "hole",
+            "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930": "hole",
+            "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85": "revolve",
+            "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780": "fillet",
+            "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef": "hole",
+            "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb": "revolve",
+            "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899": "sweep",
+            "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc": "sweep"
+          }
+        }
+      },
+      "after": {
+        "orders": {
+          "total": 64,
+          "raw": 62,
+          "exact": 61,
+          "raw_misses": [
+            5,
+            59
+          ],
+          "exact_misses": [
+            5,
+            40,
+            59
+          ]
+        },
+        "wording": {
+          "total": 64,
+          "raw": 63,
+          "exact": 63,
+          "raw_misses": [
+            105
+          ],
+          "exact_misses": [
+            105
+          ]
+        }
+      }
+    },
+    {
+      "seed": 7011,
+      "update_encoder": true,
+      "trainable": 54569,
+      "language": {
+        "external": {
+          "total": 21,
+          "correct": 17,
+          "predictions": {
+            "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440": "extrusion",
+            "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0": "revolve",
+            "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf": "fillet",
+            "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9": "chamfer",
+            "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c": "mirror",
+            "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6": "shell",
+            "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108": "sweep",
+            "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce": "shell",
+            "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4": "chamfer",
+            "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191": "hole",
+            "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227": "revolve",
+            "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434": "shell",
+            "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90": "sweep",
+            "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78": "sweep",
+            "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032": "sweep",
+            "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4": "sweep",
+            "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90": "loft",
+            "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c": "loft",
+            "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008": "fillet",
+            "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f": "shell",
+            "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709": "shell"
+          }
+        },
+        "occt_test": {
+          "total": 23,
+          "correct": 21,
+          "predictions": {
+            "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923": "extrusion",
+            "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657": "extrusion",
+            "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062": "extrusion",
+            "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493": "extrusion",
+            "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903": "extrusion",
+            "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2": "extrusion",
+            "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265": "revolve",
+            "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80": "revolve",
+            "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f": "sweep",
+            "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84": "extrusion",
+            "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca": "fillet",
+            "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4": "fillet",
+            "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a": "fillet",
+            "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088": "chamfer",
+            "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf": "chamfer",
+            "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4": "chamfer",
+            "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9": "chamfer",
+            "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3": "sweep",
+            "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173": "sweep",
+            "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4": "sweep",
+            "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321": "mirror",
+            "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268": "mirror",
+            "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d": "mirror"
+          }
+        },
+        "test": {
+          "total": 28,
+          "correct": 18,
+          "predictions": {
+            "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1": "mirror",
+            "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721": "mirror",
+            "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd": "mirror",
+            "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42": "hole",
+            "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a": "hole",
+            "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc": "extrusion",
+            "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2": "shell",
+            "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de": "extrusion",
+            "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0": "sweep",
+            "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141": "extrusion",
+            "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac": "sweep",
+            "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16": "extrusion",
+            "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be": "mirror",
+            "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6": "hole",
+            "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7": "hole",
+            "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63": "shell",
+            "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c": "shell",
+            "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750": "sweep",
+            "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20": "hole",
+            "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80": "hole",
+            "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a": "hole",
+            "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930": "hole",
+            "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85": "revolve",
+            "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780": "fillet",
+            "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef": "hole",
+            "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb": "hole",
+            "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899": "sweep",
+            "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc": "sweep"
+          }
+        }
+      },
+      "after": {
+        "orders": {
+          "total": 64,
+          "raw": 62,
+          "exact": 59,
+          "raw_misses": [
+            5,
+            59
+          ],
+          "exact_misses": [
+            5,
+            14,
+            35,
+            40,
+            59
+          ]
+        },
+        "wording": {
+          "total": 64,
+          "raw": 63,
+          "exact": 63,
+          "raw_misses": [
+            105
+          ],
+          "exact_misses": [
+            105
+          ]
+        }
+      }
+    },
+    {
+      "seed": 7012,
+      "update_encoder": false,
+      "trainable": 41329,
+      "language": {
+        "external": {
+          "total": 21,
+          "correct": 16,
+          "predictions": {
+            "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440": "extrusion",
+            "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0": "revolve",
+            "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf": "fillet",
+            "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9": "chamfer",
+            "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c": "mirror",
+            "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6": "sweep",
+            "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108": "sweep",
+            "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce": "shell",
+            "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4": "fillet",
+            "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191": "hole",
+            "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227": "revolve",
+            "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434": "shell",
+            "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90": "sweep",
+            "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78": "sweep",
+            "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032": "sweep",
+            "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4": "sweep",
+            "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90": "loft",
+            "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c": "shell",
+            "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008": "fillet",
+            "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f": "shell",
+            "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709": "shell"
+          }
+        },
+        "occt_test": {
+          "total": 23,
+          "correct": 20,
+          "predictions": {
+            "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923": "extrusion",
+            "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657": "extrusion",
+            "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062": "extrusion",
+            "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493": "extrusion",
+            "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903": "extrusion",
+            "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2": "extrusion",
+            "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265": "revolve",
+            "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80": "revolve",
+            "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f": "extrusion",
+            "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84": "extrusion",
+            "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca": "fillet",
+            "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4": "fillet",
+            "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a": "fillet",
+            "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088": "chamfer",
+            "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf": "chamfer",
+            "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4": "chamfer",
+            "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9": "chamfer",
+            "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3": "sweep",
+            "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173": "sweep",
+            "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4": "sweep",
+            "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321": "sweep",
+            "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268": "mirror",
+            "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d": "mirror"
+          }
+        },
+        "test": {
+          "total": 28,
+          "correct": 18,
+          "predictions": {
+            "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1": "revolve",
+            "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721": "mirror",
+            "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd": "mirror",
+            "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42": "hole",
+            "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a": "hole",
+            "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc": "extrusion",
+            "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2": "extrusion",
+            "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de": "extrusion",
+            "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0": "sweep",
+            "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141": "sweep",
+            "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac": "extrusion",
+            "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16": "extrusion",
+            "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be": "mirror",
+            "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6": "hole",
+            "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7": "extrusion",
+            "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63": "shell",
+            "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c": "shell",
+            "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750": "sweep",
+            "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20": "hole",
+            "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80": "hole",
+            "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a": "hole",
+            "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930": "hole",
+            "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85": "revolve",
+            "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780": "fillet",
+            "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef": "hole",
+            "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb": "revolve",
+            "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899": "mirror",
+            "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc": "sweep"
+          }
+        }
+      },
+      "after": {
+        "orders": {
+          "total": 64,
+          "raw": 62,
+          "exact": 61,
+          "raw_misses": [
+            5,
+            59
+          ],
+          "exact_misses": [
+            5,
+            40,
+            59
+          ]
+        },
+        "wording": {
+          "total": 64,
+          "raw": 63,
+          "exact": 63,
+          "raw_misses": [
+            105
+          ],
+          "exact_misses": [
+            105
+          ]
+        }
+      }
+    },
+    {
+      "seed": 7012,
+      "update_encoder": true,
+      "trainable": 54569,
+      "language": {
+        "external": {
+          "total": 21,
+          "correct": 16,
+          "predictions": {
+            "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440": "extrusion",
+            "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0": "revolve",
+            "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf": "fillet",
+            "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9": "chamfer",
+            "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c": "mirror",
+            "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6": "sweep",
+            "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108": "sweep",
+            "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce": "shell",
+            "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4": "fillet",
+            "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191": "hole",
+            "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227": "revolve",
+            "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434": "shell",
+            "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90": "sweep",
+            "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78": "sweep",
+            "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032": "sweep",
+            "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4": "sweep",
+            "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90": "loft",
+            "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c": "shell",
+            "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008": "fillet",
+            "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f": "shell",
+            "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709": "shell"
+          }
+        },
+        "occt_test": {
+          "total": 23,
+          "correct": 20,
+          "predictions": {
+            "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923": "extrusion",
+            "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657": "extrusion",
+            "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062": "extrusion",
+            "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493": "extrusion",
+            "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903": "extrusion",
+            "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2": "extrusion",
+            "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265": "revolve",
+            "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80": "revolve",
+            "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f": "extrusion",
+            "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84": "extrusion",
+            "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca": "fillet",
+            "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4": "fillet",
+            "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a": "fillet",
+            "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088": "chamfer",
+            "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf": "chamfer",
+            "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4": "chamfer",
+            "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9": "chamfer",
+            "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3": "sweep",
+            "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173": "sweep",
+            "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4": "sweep",
+            "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321": "sweep",
+            "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268": "mirror",
+            "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d": "mirror"
+          }
+        },
+        "test": {
+          "total": 28,
+          "correct": 18,
+          "predictions": {
+            "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1": "revolve",
+            "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721": "mirror",
+            "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd": "mirror",
+            "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42": "hole",
+            "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a": "hole",
+            "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc": "extrusion",
+            "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2": "extrusion",
+            "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de": "extrusion",
+            "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0": "shell",
+            "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141": "sweep",
+            "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac": "extrusion",
+            "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16": "extrusion",
+            "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be": "mirror",
+            "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6": "hole",
+            "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7": "extrusion",
+            "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63": "shell",
+            "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c": "shell",
+            "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750": "sweep",
+            "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20": "hole",
+            "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80": "hole",
+            "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a": "hole",
+            "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930": "hole",
+            "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85": "chamfer",
+            "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780": "fillet",
+            "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef": "hole",
+            "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb": "revolve",
+            "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899": "mirror",
+            "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc": "sweep"
+          }
+        }
+      },
+      "after": {
+        "orders": {
+          "total": 64,
+          "raw": 63,
+          "exact": 62,
+          "raw_misses": [
+            59
+          ],
+          "exact_misses": [
+            40,
+            59
+          ]
+        },
+        "wording": {
+          "total": 64,
+          "raw": 63,
+          "exact": 63,
+          "raw_misses": [
+            105
+          ],
+          "exact_misses": [
+            105
+          ]
+        }
+      }
+    },
+    {
+      "seed": 7013,
+      "update_encoder": false,
+      "trainable": 41329,
+      "language": {
+        "external": {
+          "total": 21,
+          "correct": 18,
+          "predictions": {
+            "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440": "extrusion",
+            "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0": "revolve",
+            "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf": "fillet",
+            "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9": "chamfer",
+            "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c": "mirror",
+            "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6": "loft",
+            "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108": "sweep",
+            "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce": "shell",
+            "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4": "extrusion",
+            "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191": "hole",
+            "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227": "revolve",
+            "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434": "shell",
+            "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90": "sweep",
+            "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78": "sweep",
+            "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032": "sweep",
+            "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4": "sweep",
+            "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90": "sweep",
+            "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c": "sweep",
+            "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008": "fillet",
+            "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f": "shell",
+            "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709": "mirror"
+          }
+        },
+        "occt_test": {
+          "total": 23,
+          "correct": 22,
+          "predictions": {
+            "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923": "extrusion",
+            "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657": "extrusion",
+            "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062": "extrusion",
+            "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493": "extrusion",
+            "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903": "extrusion",
+            "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2": "extrusion",
+            "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265": "revolve",
+            "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80": "revolve",
+            "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f": "revolve",
+            "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84": "revolve",
+            "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca": "fillet",
+            "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4": "fillet",
+            "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a": "fillet",
+            "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088": "chamfer",
+            "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf": "chamfer",
+            "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4": "chamfer",
+            "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9": "chamfer",
+            "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3": "sweep",
+            "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173": "sweep",
+            "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4": "revolve",
+            "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321": "mirror",
+            "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268": "mirror",
+            "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d": "mirror"
+          }
+        },
+        "test": {
+          "total": 28,
+          "correct": 18,
+          "predictions": {
+            "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1": "revolve",
+            "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721": "mirror",
+            "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd": "mirror",
+            "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42": "hole",
+            "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a": "hole",
+            "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc": "extrusion",
+            "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2": "revolve",
+            "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de": "extrusion",
+            "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0": "sweep",
+            "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141": "sweep",
+            "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac": "extrusion",
+            "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16": "extrusion",
+            "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be": "mirror",
+            "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6": "hole",
+            "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7": "revolve",
+            "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63": "shell",
+            "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c": "shell",
+            "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750": "sweep",
+            "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20": "hole",
+            "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80": "hole",
+            "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a": "hole",
+            "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930": "hole",
+            "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85": "hole",
+            "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780": "fillet",
+            "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef": "hole",
+            "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb": "revolve",
+            "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899": "sweep",
+            "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc": "sweep"
+          }
+        }
+      },
+      "after": {
+        "orders": {
+          "total": 64,
+          "raw": 62,
+          "exact": 61,
+          "raw_misses": [
+            5,
+            59
+          ],
+          "exact_misses": [
+            5,
+            40,
+            59
+          ]
+        },
+        "wording": {
+          "total": 64,
+          "raw": 63,
+          "exact": 63,
+          "raw_misses": [
+            105
+          ],
+          "exact_misses": [
+            105
+          ]
+        }
+      }
+    },
+    {
+      "seed": 7013,
+      "update_encoder": true,
+      "trainable": 54569,
+      "language": {
+        "external": {
+          "total": 21,
+          "correct": 16,
+          "predictions": {
+            "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440": "extrusion",
+            "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0": "revolve",
+            "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf": "fillet",
+            "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9": "chamfer",
+            "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c": "mirror",
+            "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6": "loft",
+            "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108": "sweep",
+            "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce": "shell",
+            "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4": "extrusion",
+            "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191": "hole",
+            "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227": "revolve",
+            "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434": "shell",
+            "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90": "sweep",
+            "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78": "sweep",
+            "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032": "sweep",
+            "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4": "sweep",
+            "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90": "sweep",
+            "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c": "sweep",
+            "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008": "fillet",
+            "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f": "loft",
+            "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709": "revolve"
+          }
+        },
+        "occt_test": {
+          "total": 23,
+          "correct": 22,
+          "predictions": {
+            "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923": "extrusion",
+            "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657": "extrusion",
+            "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062": "extrusion",
+            "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493": "extrusion",
+            "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903": "extrusion",
+            "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2": "extrusion",
+            "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265": "revolve",
+            "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80": "revolve",
+            "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f": "revolve",
+            "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84": "revolve",
+            "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca": "fillet",
+            "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4": "fillet",
+            "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a": "fillet",
+            "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088": "chamfer",
+            "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf": "chamfer",
+            "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4": "chamfer",
+            "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9": "chamfer",
+            "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3": "sweep",
+            "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173": "sweep",
+            "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4": "revolve",
+            "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321": "mirror",
+            "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268": "mirror",
+            "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d": "mirror"
+          }
+        },
+        "test": {
+          "total": 28,
+          "correct": 18,
+          "predictions": {
+            "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1": "revolve",
+            "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721": "mirror",
+            "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd": "mirror",
+            "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42": "hole",
+            "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a": "hole",
+            "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc": "extrusion",
+            "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2": "shell",
+            "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de": "extrusion",
+            "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0": "sweep",
+            "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141": "sweep",
+            "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac": "extrusion",
+            "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16": "extrusion",
+            "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be": "mirror",
+            "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6": "hole",
+            "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7": "revolve",
+            "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63": "shell",
+            "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c": "shell",
+            "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750": "sweep",
+            "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20": "hole",
+            "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80": "hole",
+            "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a": "hole",
+            "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930": "hole",
+            "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85": "hole",
+            "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780": "fillet",
+            "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef": "hole",
+            "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb": "revolve",
+            "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899": "sweep",
+            "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc": "sweep"
+          }
+        }
+      },
+      "after": {
+        "orders": {
+          "total": 64,
+          "raw": 62,
+          "exact": 62,
+          "raw_misses": [
+            40,
+            59
+          ],
+          "exact_misses": [
+            40,
+            59
+          ]
+        },
+        "wording": {
+          "total": 64,
+          "raw": 63,
+          "exact": 63,
+          "raw_misses": [
+            105
+          ],
+          "exact_misses": [
+            105
+          ]
+        }
+      }
+    }
+  ]
+}
