@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind in ("gen6", "gen6-whole"):
+        from . import gen6
+
+        return gen6.load(strict=kind == "gen6-whole").inspect(prompt)
     if kind == "gen5":
         from . import gen5
 
@@ -157,8 +161,9 @@ def chooser(proposal, template):
     options = []
     for option in question["options"]:
         a = candidates[option["id"]]
-        if automatic:
+        if proposal.get("policy"):
             a = a | dict(policy=proposal["policy"])
+        if automatic:
             if a["id"] == selected:
                 a["questions"] = proposal["questions"]
         geometry = a["geometry"]
@@ -211,6 +216,8 @@ def review(proposal, folder):
             "gen3-strict",
             "gen4",
             "gen5",
+            "gen6",
+            "gen6-whole",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -283,6 +290,8 @@ def main():
             "gen3-strict",
             "gen4",
             "gen5",
+            "gen6",
+            "gen6-whole",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -297,9 +306,11 @@ def main():
         default="auto",
     )
     q.add_argument("--output", type=Path, required=True)
-    q.add_argument("--segment-weights", type=Path, help="Local Gen-4 or Gen-5 boundary checkpoint")
     q.add_argument(
-        "--intent-weights", type=Path, help="Local Gen-4 or Gen-5 clarification checkpoint"
+        "--segment-weights", type=Path, help="Local Gen-4 through Gen-6 boundary checkpoint"
+    )
+    q.add_argument(
+        "--intent-weights", type=Path, help="Local Gen-4 through Gen-6 clarification checkpoint"
     )
     answer = sub.add_parser("answer", help="Select a numbered interpretation for review")
     answer.add_argument("proposal", type=Path)
@@ -313,11 +324,11 @@ def main():
     try:
         if a.action == "propose":
             if a.segment_weights or a.intent_weights:
-                if a.mode not in ("gen4", "gen5"):
-                    raise ValueError("Local checkpoints require --mode gen4 or gen5.")
-                from . import gen4, gen5
+                if a.mode not in ("gen4", "gen5", "gen6"):
+                    raise ValueError("Local checkpoints require --mode gen4, gen5 or gen6.")
+                from . import gen4, gen5, gen6
 
-                parser = gen5 if a.mode == "gen5" else gen4
+                parser = {"gen4": gen4, "gen5": gen5, "gen6": gen6}[a.mode]
                 proposal = parser.load(
                     segment_weights=a.segment_weights, intent_weights=a.intent_weights
                 ).inspect(a.prompt)

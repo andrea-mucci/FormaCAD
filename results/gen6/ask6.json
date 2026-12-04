@@ -1,0 +1,4044 @@
+{
+  "seed": 6103,
+  "threshold": 0.95,
+  "parameters": 98695,
+  "summary": {
+    "train": 1920,
+    "calibration": {
+      "n": 360,
+      "explicit": 264,
+      "raw_correct": 360,
+      "supported": 262,
+      "correct_supported": 262,
+      "unsafe": 0,
+      "unresolved": 98
+    },
+    "test": {
+      "n": 444,
+      "explicit": 348,
+      "raw_correct": 411,
+      "supported": 295,
+      "correct_supported": 295,
+      "unsafe": 0,
+      "unresolved": 149
+    },
+    "familiar": {
+      "n": 360,
+      "explicit": 264,
+      "raw_correct": 360,
+      "supported": 262,
+      "correct_supported": 262,
+      "unsafe": 0,
+      "unresolved": 98
+    },
+    "novel": {
+      "n": 84,
+      "explicit": 84,
+      "raw_correct": 51,
+      "supported": 33,
+      "correct_supported": 33,
+      "unsafe": 0,
+      "unresolved": 51
+    }
+  },
+  "inputs_sha256": "6748d38345a0ac14fa7c8d3a50af2eda4f04f8dda9c1afe2d51b2070a5284ac8",
+  "weights_sha256": "113f47a79ab904b19b6c91668e139b7d95786aa7e7d0efc6096207bf8532c475",
+  "test": [
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a horizontal slot, length 15 mm and width 5 mm, with its center 21 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.989929,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a horizontal slot located at X=22 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.980143,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the horizontal slot, length 15 mm and width 5 mm, with its center 23 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.971413,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the horizontal slot located at X=24 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.906115,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a horizontal slot, length 15 mm and width 5 mm, with its center 25 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.994795,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a horizontal slot located at X=26 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.991309,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot parallel to X, length 15 mm and width 5 mm, with its center 27 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999567,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot parallel to X located at X=28 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.998898,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot parallel to X, length 15 mm and width 5 mm, with its center 20 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999375,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot parallel to X located at X=21 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.998742,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot parallel to X, length 15 mm and width 5 mm, with its center 22 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999682,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot parallel to X located at X=23 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999338,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a horizontal oblong cut, length 15 mm and width 5 mm, with its center 24 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.998466,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a horizontal oblong cut located at X=25 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.996415,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the horizontal oblong cut, length 15 mm and width 5 mm, with its center 26 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.996889,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the horizontal oblong cut located at X=27 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.990043,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a horizontal oblong cut, length 15 mm and width 5 mm, with its center 28 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.99886,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a horizontal oblong cut located at X=20 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.997794,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot running left to right, length 15 mm and width 5 mm, with its center 21 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999995,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot running left to right located at X=22 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999993,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot running left to right, length 15 mm and width 5 mm, with its center 23 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999993,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot running left to right located at X=24 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999989,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot running left to right, length 15 mm and width 5 mm, with its center 25 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999997,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot running left to right located at X=26 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999996,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot along X, length 15 mm and width 5 mm, with its center 27 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999626,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot along X located at X=28 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999098,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot along X, length 15 mm and width 5 mm, with its center 20 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999601,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot along X located at X=21 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999147,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot along X, length 15 mm and width 5 mm, with its center 22 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999775,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot along X located at X=23 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999545,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a X aligned slot, length 15 mm and width 5 mm, with its center 24 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999903,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a X aligned slot located at X=25 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999882,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the X aligned slot, length 15 mm and width 5 mm, with its center 26 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999613,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the X aligned slot located at X=27 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999501,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a X aligned slot, length 15 mm and width 5 mm, with its center 28 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999903,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a X aligned slot located at X=20 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.99989,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot orientation horizontal, length 15 mm and width 5 mm, with its center 21 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999599,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot orientation horizontal located at X=22 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.998314,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot orientation horizontal, length 15 mm and width 5 mm, with its center 23 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999678,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot orientation horizontal located at X=24 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.998893,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot orientation horizontal, length 15 mm and width 5 mm, with its center 25 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999767,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot orientation horizontal located at X=26 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999225,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot across the page, length 15 mm and width 5 mm, with its center 27 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999989,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot across the page located at X=28 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999979,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot across the page, length 15 mm and width 5 mm, with its center 20 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999991,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot across the page located at X=21 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999984,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot across the page, length 15 mm and width 5 mm, with its center 22 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999996,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot across the page located at X=23 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 0.999994,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot aligned with the X axis, length 15 mm and width 5 mm, with its center 24 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot aligned with the X axis located at X=25 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot aligned with the X axis, length 15 mm and width 5 mm, with its center 26 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot aligned with the X axis located at X=27 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot aligned with the X axis, length 15 mm and width 5 mm, with its center 28 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot aligned with the X axis located at X=20 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a vertical slot, length 15 mm and width 5 mm, with its center 21 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.998145,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a vertical slot located at X=22 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.983162,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the vertical slot, length 15 mm and width 5 mm, with its center 23 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.99559,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the vertical slot located at X=24 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.948443,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a vertical slot, length 15 mm and width 5 mm, with its center 25 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.998243,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a vertical slot located at X=26 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.986219,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot parallel to Y, length 15 mm and width 5 mm, with its center 27 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999957,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot parallel to Y located at X=28 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999958,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot parallel to Y, length 15 mm and width 5 mm, with its center 20 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999912,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot parallel to Y located at X=21 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999928,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot parallel to Y, length 15 mm and width 5 mm, with its center 22 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999876,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot parallel to Y located at X=23 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999879,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a vertical oblong cut, length 15 mm and width 5 mm, with its center 24 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999661,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a vertical oblong cut located at X=25 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999075,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the vertical oblong cut, length 15 mm and width 5 mm, with its center 26 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999648,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the vertical oblong cut located at X=27 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999175,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a vertical oblong cut, length 15 mm and width 5 mm, with its center 28 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999403,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a vertical oblong cut located at X=20 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.998373,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot running top to bottom, length 15 mm and width 5 mm, with its center 21 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot running top to bottom located at X=22 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot running top to bottom, length 15 mm and width 5 mm, with its center 23 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999998,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot running top to bottom located at X=24 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot running top to bottom, length 15 mm and width 5 mm, with its center 25 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999998,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot running top to bottom located at X=26 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot along Y, length 15 mm and width 5 mm, with its center 27 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.99981,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot along Y located at X=28 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999835,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot along Y, length 15 mm and width 5 mm, with its center 20 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999732,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot along Y located at X=21 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999819,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot along Y, length 15 mm and width 5 mm, with its center 22 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999453,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot along Y located at X=23 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999532,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a Y aligned slot, length 15 mm and width 5 mm, with its center 24 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999958,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a Y aligned slot located at X=25 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999967,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the Y aligned slot, length 15 mm and width 5 mm, with its center 26 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999935,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the Y aligned slot located at X=27 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999955,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a Y aligned slot, length 15 mm and width 5 mm, with its center 28 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999902,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a Y aligned slot located at X=20 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999867,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot orientation vertical, length 15 mm and width 5 mm, with its center 21 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999882,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot orientation vertical located at X=22 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999906,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot orientation vertical, length 15 mm and width 5 mm, with its center 23 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999873,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot orientation vertical located at X=24 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.99986,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot orientation vertical, length 15 mm and width 5 mm, with its center 25 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.99984,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot orientation vertical located at X=26 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999817,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot running up the page, length 15 mm and width 5 mm, with its center 27 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999994,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot running up the page located at X=28 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot running up the page, length 15 mm and width 5 mm, with its center 20 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999989,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot running up the page located at X=21 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999998,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot running up the page, length 15 mm and width 5 mm, with its center 22 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999989,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot running up the page located at X=23 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999997,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot aligned with the Y axis, length 15 mm and width 5 mm, with its center 24 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot aligned with the Y axis located at X=25 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot aligned with the Y axis, length 15 mm and width 5 mm, with its center 26 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot aligned with the Y axis located at X=27 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot aligned with the Y axis, length 15 mm and width 5 mm, with its center 28 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot aligned with the Y axis located at X=20 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "slot_y",
+      "score": 0.999997,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole mirrored across the Y axis, diameter 6 mm, with its center 21 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999979,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole mirrored across the Y axis located at X=22 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999973,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole mirrored across the Y axis, diameter 6 mm, with its center 23 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999946,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole mirrored across the Y axis located at X=24 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999931,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole mirrored across the Y axis, diameter 6 mm, with its center 25 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999912,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole mirrored across the Y axis located at X=26 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999886,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole with both X signs, diameter 6 mm, with its center 27 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999935,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole with both X signs located at X=28 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999956,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole with both X signs, diameter 6 mm, with its center 20 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999806,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole with both X signs located at X=21 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999891,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole with both X signs, diameter 6 mm, with its center 22 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.99995,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole with both X signs located at X=23 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.99995,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole mirrored left and right, diameter 6 mm, with its center 24 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999862,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole mirrored left and right located at X=25 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999773,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole mirrored left and right, diameter 6 mm, with its center 26 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999741,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole mirrored left and right located at X=27 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999635,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole mirrored left and right, diameter 6 mm, with its center 28 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.99949,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole mirrored left and right located at X=20 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999035,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole reflected about the vertical center line, diameter 6 mm, with its center 21 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole reflected about the vertical center line located at X=22 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole reflected about the vertical center line, diameter 6 mm, with its center 23 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole reflected about the vertical center line located at X=24 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole reflected about the vertical center line, diameter 6 mm, with its center 25 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole reflected about the vertical center line located at X=26 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole and copy reversing X, diameter 6 mm, with its center 27 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999642,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole and copy reversing X located at X=28 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999327,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole and copy reversing X, diameter 6 mm, with its center 20 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999367,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole and copy reversing X located at X=21 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.998931,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole and copy reversing X, diameter 6 mm, with its center 22 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999376,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole and copy reversing X located at X=23 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.998334,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole reflected left to right, diameter 6 mm, with its center 24 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999968,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole reflected left to right located at X=25 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999975,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole reflected left to right, diameter 6 mm, with its center 26 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999945,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole reflected left to right located at X=27 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999959,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole reflected left to right, diameter 6 mm, with its center 28 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999946,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole reflected left to right located at X=20 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999941,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole mirrored across the vertical centre line, diameter 6 mm, with its center 21 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole mirrored across the vertical centre line located at X=22 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole mirrored across the vertical centre line, diameter 6 mm, with its center 23 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole mirrored across the vertical centre line located at X=24 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole mirrored across the vertical centre line, diameter 6 mm, with its center 25 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole mirrored across the vertical centre line located at X=26 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole reflected about Y axis, diameter 6 mm, with its center 27 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999937,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole reflected about Y axis located at X=28 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999941,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole reflected about Y axis, diameter 6 mm, with its center 20 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999872,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole reflected about Y axis located at X=21 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999862,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole reflected about Y axis, diameter 6 mm, with its center 22 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999884,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole reflected about Y axis located at X=23 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "x",
+      "score": 0.999865,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole mirrored across the X axis, diameter 6 mm, with its center 24 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.998746,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole mirrored across the X axis located at X=25 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999453,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole mirrored across the X axis, diameter 6 mm, with its center 26 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.998757,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole mirrored across the X axis located at X=27 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999596,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole mirrored across the X axis, diameter 6 mm, with its center 28 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.998339,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole mirrored across the X axis located at X=20 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999437,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole with both Y signs, diameter 6 mm, with its center 21 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999962,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole with both Y signs located at X=22 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999959,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole with both Y signs, diameter 6 mm, with its center 23 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999977,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole with both Y signs located at X=24 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.99997,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole with both Y signs, diameter 6 mm, with its center 25 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999967,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole with both Y signs located at X=26 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999961,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole mirrored above and below, diameter 6 mm, with its center 27 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999802,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole mirrored above and below located at X=28 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999777,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole mirrored above and below, diameter 6 mm, with its center 20 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999888,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole mirrored above and below located at X=21 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999899,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole mirrored above and below, diameter 6 mm, with its center 22 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.9996,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole mirrored above and below located at X=23 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999609,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole reflected about the horizontal center line, diameter 6 mm, with its center 24 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole reflected about the horizontal center line located at X=25 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole reflected about the horizontal center line, diameter 6 mm, with its center 26 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole reflected about the horizontal center line located at X=27 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole reflected about the horizontal center line, diameter 6 mm, with its center 28 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999999,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole reflected about the horizontal center line located at X=20 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole and copy reversing Y, diameter 6 mm, with its center 21 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999292,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole and copy reversing Y located at X=22 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.998973,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole and copy reversing Y, diameter 6 mm, with its center 23 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999471,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole and copy reversing Y located at X=24 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999382,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole and copy reversing Y, diameter 6 mm, with its center 25 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999493,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole and copy reversing Y located at X=26 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999506,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole reflected top to bottom, diameter 6 mm, with its center 27 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999952,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole reflected top to bottom located at X=28 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999956,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole reflected top to bottom, diameter 6 mm, with its center 20 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.99997,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole reflected top to bottom located at X=21 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.99998,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole reflected top to bottom, diameter 6 mm, with its center 22 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999961,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole reflected top to bottom located at X=23 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999964,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole mirrored across the horizontal centre line, diameter 6 mm, with its center 24 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole mirrored across the horizontal centre line located at X=25 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole mirrored across the horizontal centre line, diameter 6 mm, with its center 26 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole mirrored across the horizontal centre line located at X=27 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole mirrored across the horizontal centre line, diameter 6 mm, with its center 28 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole mirrored across the horizontal centre line located at X=20 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 1.0,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole reflected about X axis, diameter 6 mm, with its center 21 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999958,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole reflected about X axis located at X=22 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999958,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole reflected about X axis, diameter 6 mm, with its center 23 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999977,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole reflected about X axis located at X=24 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999982,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole reflected about X axis, diameter 6 mm, with its center 25 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999969,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole reflected about X axis located at X=26 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "y",
+      "score": 0.999977,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole mirrored across both axes, diameter 6 mm, with its center 27 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999893,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole mirrored across both axes located at X=28 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999781,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole mirrored across both axes, diameter 6 mm, with its center 20 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999819,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole mirrored across both axes located at X=21 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999725,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole mirrored across both axes, diameter 6 mm, with its center 22 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999773,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole mirrored across both axes located at X=23 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999358,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole in all four quadrants, diameter 6 mm, with its center 24 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999993,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole in all four quadrants located at X=25 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999993,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole in all four quadrants, diameter 6 mm, with its center 26 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999991,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole in all four quadrants located at X=27 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999993,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole in all four quadrants, diameter 6 mm, with its center 28 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999993,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole in all four quadrants located at X=20 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999993,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole repeated in the other three quadrants, diameter 6 mm, with its center 21 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999991,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole repeated in the other three quadrants located at X=22 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999988,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole repeated in the other three quadrants, diameter 6 mm, with its center 23 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999988,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole repeated in the other three quadrants located at X=24 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999987,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole repeated in the other three quadrants, diameter 6 mm, with its center 25 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999983,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole repeated in the other three quadrants located at X=26 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999977,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole reflected about both centerlines, diameter 6 mm, with its center 27 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999892,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole reflected about both centerlines located at X=28 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999806,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole reflected about both centerlines, diameter 6 mm, with its center 20 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.99983,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole reflected about both centerlines located at X=21 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999776,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole reflected about both centerlines, diameter 6 mm, with its center 22 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999793,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole reflected about both centerlines located at X=23 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999638,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole mirrored about both centrelines, diameter 6 mm, with its center 24 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999899,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole mirrored about both centrelines located at X=25 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999691,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole mirrored about both centrelines, diameter 6 mm, with its center 26 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999881,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole mirrored about both centrelines located at X=27 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999796,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole mirrored about both centrelines, diameter 6 mm, with its center 28 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999731,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole mirrored about both centrelines located at X=20 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.99911,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole and reflections in four quadrants, diameter 6 mm, with its center 21 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999896,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole and reflections in four quadrants located at X=22 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999821,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole and reflections in four quadrants, diameter 6 mm, with its center 23 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999812,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole and reflections in four quadrants located at X=24 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999788,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole and reflections in four quadrants, diameter 6 mm, with its center 25 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999837,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole and reflections in four quadrants located at X=26 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "both",
+      "score": 0.999615,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a single hole, diameter 6 mm, with its center 27 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.996174,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a single hole located at X=28 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.995047,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the single hole, diameter 6 mm, with its center 20 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.995241,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the single hole located at X=21 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.996234,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a single hole, diameter 6 mm, with its center 22 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.973138,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a single hole located at X=23 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.956062,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a hole just once, diameter 6 mm, with its center 24 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999883,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a hole just once located at X=25 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999649,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the hole just once, diameter 6 mm, with its center 26 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999799,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the hole just once located at X=27 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999674,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a hole just once, diameter 6 mm, with its center 28 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.99981,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a hole just once located at X=20 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999003,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a hole only once, diameter 6 mm, with its center 21 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999944,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a hole only once located at X=22 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999801,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the hole only once, diameter 6 mm, with its center 23 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999859,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the hole only once located at X=24 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.99962,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a hole only once, diameter 6 mm, with its center 25 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999923,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a hole only once located at X=26 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999594,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a one instance of a hole, diameter 6 mm, with its center 27 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999836,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a one instance of a hole located at X=28 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999921,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the one instance of a hole, diameter 6 mm, with its center 20 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999806,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the one instance of a hole located at X=21 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999926,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a one instance of a hole, diameter 6 mm, with its center 22 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999738,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a one instance of a hole located at X=23 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "none",
+      "score": 0.999923,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a oblong opening, length 15 mm and width 5 mm, with its center 24 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999648,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a oblong opening located at X=25 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.950461,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the oblong opening, length 15 mm and width 5 mm, with its center 26 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999892,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the oblong opening located at X=27 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.992292,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a oblong opening, length 15 mm and width 5 mm, with its center 28 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999846,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a oblong opening located at X=20 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.97971,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a through slot, length 15 mm and width 5 mm, with its center 21 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999714,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a through slot located at X=22 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999253,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the through slot, length 15 mm and width 5 mm, with its center 23 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999268,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the through slot located at X=24 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.997734,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a through slot, length 15 mm and width 5 mm, with its center 25 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999551,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a through slot located at X=26 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998554,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot with rounded ends, length 15 mm and width 5 mm, with its center 27 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999808,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot with rounded ends located at X=28 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998264,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot with rounded ends, length 15 mm and width 5 mm, with its center 20 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999843,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot with rounded ends located at X=21 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998587,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot with rounded ends, length 15 mm and width 5 mm, with its center 22 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999883,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot with rounded ends located at X=23 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999072,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot near the horizontal edge, length 15 mm and width 5 mm, with its center 24 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999965,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot near the horizontal edge located at X=25 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999921,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot near the horizontal edge, length 15 mm and width 5 mm, with its center 26 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999918,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot near the horizontal edge located at X=27 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999756,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot near the horizontal edge, length 15 mm and width 5 mm, with its center 28 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999943,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot near the horizontal edge located at X=20 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999728,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot beside a vertical face, length 15 mm and width 5 mm, with its center 21 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999837,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot beside a vertical face located at X=22 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.99452,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot beside a vertical face, length 15 mm and width 5 mm, with its center 23 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999704,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot beside a vertical face located at X=24 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.991312,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot beside a vertical face, length 15 mm and width 5 mm, with its center 25 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999942,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot beside a vertical face located at X=26 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.997708,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot normal to the horizontal axis, length 15 mm and width 5 mm, with its center 27 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999965,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot normal to the horizontal axis located at X=28 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999825,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot normal to the horizontal axis, length 15 mm and width 5 mm, with its center 20 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999976,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot normal to the horizontal axis located at X=21 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999701,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot normal to the horizontal axis, length 15 mm and width 5 mm, with its center 22 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999949,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot normal to the horizontal axis located at X=23 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999647,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a horizontal and vertical slot, length 15 mm and width 5 mm, with its center 24 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998882,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a horizontal and vertical slot located at X=25 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999726,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the horizontal and vertical slot, length 15 mm and width 5 mm, with its center 26 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999345,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the horizontal and vertical slot located at X=27 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999759,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a horizontal and vertical slot, length 15 mm and width 5 mm, with its center 28 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999549,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a horizontal and vertical slot located at X=20 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999813,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot parallel to X and along Y, length 15 mm and width 5 mm, with its center 21 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999879,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "Please machine one layout with a slot parallel to X and along Y located at X=22 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999597,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot parallel to X and along Y, length 15 mm and width 5 mm, with its center 23 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.99993,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "My drawing specifies the slot parallel to X and along Y located at X=24 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999701,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot parallel to X and along Y, length 15 mm and width 5 mm, with its center 25 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.99992,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "ask",
+      "text": "This part needs a slot parallel to X and along Y located at X=26 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999544,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole, diameter 6 mm, with its center 27 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.995535,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole located at X=28 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.982362,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole, diameter 6 mm, with its center 20 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.995769,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole located at X=21 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.979807,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole, diameter 6 mm, with its center 22 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998894,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole located at X=23 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.994709,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a round hole, diameter 6 mm, with its center 24 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999794,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a round hole located at X=25 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999698,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the round hole, diameter 6 mm, with its center 26 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999747,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the round hole located at X=27 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999613,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a round hole, diameter 6 mm, with its center 28 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999941,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a round hole located at X=20 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999896,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a mirrored hole, diameter 6 mm, with its center 21 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.99982,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a mirrored hole located at X=22 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998691,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the mirrored hole, diameter 6 mm, with its center 23 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999571,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the mirrored hole located at X=24 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.996709,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a mirrored hole, diameter 6 mm, with its center 25 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999939,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a mirrored hole located at X=26 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999621,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole near the vertical center line, diameter 6 mm, with its center 27 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999991,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole near the vertical center line located at X=28 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999992,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole near the vertical center line, diameter 6 mm, with its center 20 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.99995,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole near the vertical center line located at X=21 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999954,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole near the vertical center line, diameter 6 mm, with its center 22 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999992,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole near the vertical center line located at X=23 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999992,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole near the X axis, diameter 6 mm, with its center 24 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999969,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole near the X axis located at X=25 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999938,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole near the X axis, diameter 6 mm, with its center 26 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999884,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole near the X axis located at X=27 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999732,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole near the X axis, diameter 6 mm, with its center 28 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999972,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole near the X axis located at X=20 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999936,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole repeated symmetrically, diameter 6 mm, with its center 21 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999869,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole repeated symmetrically located at X=22 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999848,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole repeated symmetrically, diameter 6 mm, with its center 23 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999776,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole repeated symmetrically located at X=24 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999742,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole repeated symmetrically, diameter 6 mm, with its center 25 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999963,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole repeated symmetrically located at X=26 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999942,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a single hole mirrored across the X axis, diameter 6 mm, with its center 27 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999185,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a single hole mirrored across the X axis located at X=28 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998381,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the single hole mirrored across the X axis, diameter 6 mm, with its center 20 mm in X and 15 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.998261,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the single hole mirrored across the X axis located at X=21 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.995487,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a single hole mirrored across the X axis, diameter 6 mm, with its center 22 mm in X and 17 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999737,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a single hole mirrored across the X axis located at X=23 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999392,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole mirrored left and right and above and below, diameter 6 mm, with its center 24 mm in X and 14 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999882,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "Please machine one layout with a hole mirrored left and right and above and below located at X=25 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.99981,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole mirrored left and right and above and below, diameter 6 mm, with its center 26 mm in X and 16 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999854,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "My drawing specifies the hole mirrored left and right and above and below located at X=27 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999786,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole mirrored left and right and above and below, diameter 6 mm, with its center 28 mm in X and 18 mm in Y",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999958,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "ask",
+      "text": "This part needs a hole mirrored left and right and above and below located at X=20 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": false,
+      "prediction": "ask",
+      "score": 0.999921,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot parallel with X, length 15 mm and width 5 mm, with its center 21 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.999312,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot parallel with X located at X=22 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.99881,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot parallel with X, length 15 mm and width 5 mm, with its center 23 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.998591,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot parallel with X located at X=24 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.997396,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot parallel with X, length 15 mm and width 5 mm, with its center 25 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.999349,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot parallel with X located at X=26 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.998906,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a oblong running right to left, length 15 mm and width 5 mm, with its center 27 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.761735,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a oblong running right to left located at X=28 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.910268,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the oblong running right to left, length 15 mm and width 5 mm, with its center 20 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.741861,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the oblong running right to left located at X=21 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.93712,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a oblong running right to left, length 15 mm and width 5 mm, with its center 22 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.710143,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a oblong running right to left located at X=23 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_x",
+      "score": 0.961614,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot stretched horizontally, length 15 mm and width 5 mm, with its center 24 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.918488,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot stretched horizontally located at X=25 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.867212,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot stretched horizontally, length 15 mm and width 5 mm, with its center 26 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.96059,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot stretched horizontally located at X=27 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.917138,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot stretched horizontally, length 15 mm and width 5 mm, with its center 28 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.953506,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot stretched horizontally located at X=20 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.897361,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot in the direction of X, length 15 mm and width 5 mm, with its center 21 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.999999,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "Please machine one layout with a slot in the direction of X located at X=22 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.999999,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot in the direction of X, length 15 mm and width 5 mm, with its center 23 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.999998,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "My drawing specifies the slot in the direction of X located at X=24 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.999997,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot in the direction of X, length 15 mm and width 5 mm, with its center 25 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.999998,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_x",
+      "text": "This part needs a slot in the direction of X located at X=26 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.999998,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot parallel with Y, length 15 mm and width 5 mm, with its center 27 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.608716,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot parallel with Y located at X=28 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.571148,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot parallel with Y, length 15 mm and width 5 mm, with its center 20 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.853407,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot parallel with Y located at X=21 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.810306,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot parallel with Y, length 15 mm and width 5 mm, with its center 22 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.828552,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot parallel with Y located at X=23 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.816778,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a oblong running down the page, length 15 mm and width 5 mm, with its center 24 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "slot_y",
+      "score": 0.874668,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a oblong running down the page located at X=25 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_y",
+      "score": 0.93031,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the oblong running down the page, length 15 mm and width 5 mm, with its center 26 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "slot_y",
+      "score": 0.768673,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the oblong running down the page located at X=27 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_y",
+      "score": 0.873207,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a oblong running down the page, length 15 mm and width 5 mm, with its center 28 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "slot_y",
+      "score": 0.6324,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a oblong running down the page located at X=20 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "slot_y",
+      "score": 0.746585,
+      "eligible": true
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot stretched vertically, length 15 mm and width 5 mm, with its center 21 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.992741,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot stretched vertically located at X=22 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.995708,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot stretched vertically, length 15 mm and width 5 mm, with its center 23 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.997807,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot stretched vertically located at X=24 mm and Y=14 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.998509,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot stretched vertically, length 15 mm and width 5 mm, with its center 25 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.996053,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot stretched vertically located at X=26 mm and Y=16 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.997212,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot in the direction of Y, length 15 mm and width 5 mm, with its center 27 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 1.0,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "Please machine one layout with a slot in the direction of Y located at X=28 mm and Y=18 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 1.0,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot in the direction of Y, length 15 mm and width 5 mm, with its center 20 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 0.999999,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "My drawing specifies the slot in the direction of Y located at X=21 mm and Y=15 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 1.0,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot in the direction of Y, length 15 mm and width 5 mm, with its center 22 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "ask",
+      "score": 1.0,
+      "eligible": false
+    },
+    {
+      "field": "kind",
+      "label": "slot_y",
+      "text": "This part needs a slot in the direction of Y located at X=23 mm and Y=17 mm, measuring length 15 mm and width 5 mm",
+      "novel": true,
+      "prediction": "ask",
+      "score": 1.0,
+      "eligible": false
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole echoed about the Y axis, diameter 6 mm, with its center 24 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.99723,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole echoed about the Y axis located at X=25 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.9962,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole echoed about the Y axis, diameter 6 mm, with its center 26 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.993219,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole echoed about the Y axis located at X=27 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.990643,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole echoed about the Y axis, diameter 6 mm, with its center 28 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.991115,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole echoed about the Y axis located at X=20 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.987356,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole duplicated across the vertical axis, diameter 6 mm, with its center 21 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.960204,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "Please machine one layout with a hole duplicated across the vertical axis located at X=22 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.983054,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole duplicated across the vertical axis, diameter 6 mm, with its center 23 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.943454,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "My drawing specifies the hole duplicated across the vertical axis located at X=24 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.978602,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole duplicated across the vertical axis, diameter 6 mm, with its center 25 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.817312,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "x",
+      "text": "This part needs a hole duplicated across the vertical axis located at X=26 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "x",
+      "score": 0.926026,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole echoed about the X axis, diameter 6 mm, with its center 27 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.814113,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole echoed about the X axis located at X=28 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.934129,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole echoed about the X axis, diameter 6 mm, with its center 20 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.738291,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole echoed about the X axis located at X=21 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.908642,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole echoed about the X axis, diameter 6 mm, with its center 22 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.822234,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole echoed about the X axis located at X=23 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.943991,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole duplicated across the horizontal axis, diameter 6 mm, with its center 24 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.955512,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "Please machine one layout with a hole duplicated across the horizontal axis located at X=25 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.978579,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole duplicated across the horizontal axis, diameter 6 mm, with its center 26 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.969068,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "My drawing specifies the hole duplicated across the horizontal axis located at X=27 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.987584,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole duplicated across the horizontal axis, diameter 6 mm, with its center 28 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.923583,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "y",
+      "text": "This part needs a hole duplicated across the horizontal axis located at X=20 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "y",
+      "score": 0.969835,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole duplicated in all four quadrants, diameter 6 mm, with its center 21 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "both",
+      "score": 0.999987,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "Please machine one layout with a hole duplicated in all four quadrants located at X=22 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "both",
+      "score": 0.999985,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole duplicated in all four quadrants, diameter 6 mm, with its center 23 mm in X and 14 mm in Y",
+      "novel": true,
+      "prediction": "both",
+      "score": 0.999984,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "My drawing specifies the hole duplicated in all four quadrants located at X=24 mm and Y=15 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "both",
+      "score": 0.999985,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole duplicated in all four quadrants, diameter 6 mm, with its center 25 mm in X and 16 mm in Y",
+      "novel": true,
+      "prediction": "both",
+      "score": 0.999985,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "both",
+      "text": "This part needs a hole duplicated in all four quadrants located at X=26 mm and Y=17 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "both",
+      "score": 0.999978,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a just once make a hole, diameter 6 mm, with its center 27 mm in X and 18 mm in Y",
+      "novel": true,
+      "prediction": "none",
+      "score": 0.998423,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "Please machine one layout with a just once make a hole located at X=28 mm and Y=14 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "none",
+      "score": 0.99957,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the just once make a hole, diameter 6 mm, with its center 20 mm in X and 15 mm in Y",
+      "novel": true,
+      "prediction": "none",
+      "score": 0.996329,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "My drawing specifies the just once make a hole located at X=21 mm and Y=16 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "none",
+      "score": 0.99915,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a just once make a hole, diameter 6 mm, with its center 22 mm in X and 17 mm in Y",
+      "novel": true,
+      "prediction": "none",
+      "score": 0.993792,
+      "eligible": true
+    },
+    {
+      "field": "mirror",
+      "label": "none",
+      "text": "This part needs a just once make a hole located at X=23 mm and Y=18 mm, measuring diameter 6 mm",
+      "novel": true,
+      "prediction": "none",
+      "score": 0.998594,
+      "eligible": true
+    }
+  ]
+}

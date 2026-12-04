@@ -1,0 +1,98 @@
+{
+  "edits": [
+    {
+      "pitch_y": 20
+    },
+    {
+      "f1_width": 10
+    },
+    {
+      "finish_size": 3
+    },
+    {
+      "f1_length": 24
+    },
+    {
+      "f1_width": 18,
+      "f1_y": -32,
+      "finish_size": 1,
+      "pitch_y": 32
+    }
+  ],
+  "features": [
+    {
+      "kind": "rectangle",
+      "length": "f1_length",
+      "mirror": "none",
+      "width": "f1_width",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f1_y",
+      "y_from": "center"
+    },
+    {
+      "kind": "rectangle",
+      "length": "f1_length",
+      "mirror": "none",
+      "width": "f1_width",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f2_y",
+      "y_from": "center"
+    },
+    {
+      "kind": "rectangle",
+      "length": "f1_length",
+      "mirror": "none",
+      "width": "f1_width",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f3_y",
+      "y_from": "center"
+    }
+  ],
+  "finish": {
+    "edges": "top",
+    "kind": "chamfer",
+    "size": "finish_size"
+  },
+  "parameters": {
+    "depth": 150.0,
+    "f1_length": 16.0,
+    "f1_width": 12.0,
+    "f1_x": -30.0,
+    "f1_y": -18.0,
+    "finish_size": 2.0,
+    "pitch_y": 16.0,
+    "thickness": 10.0,
+    "width": 180.0
+  },
+  "relations": {
+    "f2_y": {
+      "offset": 0,
+      "terms": [
+        {
+          "scale": 1,
+          "source": "f1_y"
+        },
+        {
+          "scale": 1,
+          "source": "pitch_y"
+        }
+      ]
+    },
+    "f3_y": {
+      "offset": 0,
+      "terms": [
+        {
+          "scale": 1,
+          "source": "f1_y"
+        },
+        {
+          "scale": 2,
+          "source": "pitch_y"
+        }
+      ]
+    }
+  }
+}

@@ -22,6 +22,7 @@ label,.row{display:flex;gap:9px;align-items:center;justify-content:space-between
 <p id="prompt"></p>
 <section id="questions" hidden><h2>Check these choices before downloading</h2><ol id="choices"></ol></section>
 <ul id="warnings"></ul>
+<section id="stress" hidden><h2>What happens if a dimension changes?</h2><p id="trial"></p><p>This check used the original design. The trial was not applied. Rebuild after editing.</p></section>
 <details><summary>Original prediction and measurement assignments</summary><div id="sources"></div></details>
 <main>
 <aside>
@@ -83,15 +84,21 @@ for(const question of q.questions||[]){
   add($('choices'),'li',question);
 }
 for(const w of [...(q.warnings||[]),...(q.repairs||[])])add($('warnings'),'li',w);
+if(q.feedback?.tested){
+  $('stress').hidden=false;
+  const patch=Object.entries(q.feedback.tested).map(([k,v])=>k+' = '+Number(v.toPrecision(6))+' mm').join(', ');
+  const check=q.feedback.check;
+  $('trial').textContent='The model chose '+patch+' for a geometry check. '+(check.ok?'The edited solid matched the reference.':'The edit failed. '+check.reason);
+}
 if(q.route)add($('sources'),'p','Operation source · '+q.route);
 if(q.pipeline)add($('sources'),'p','Selected pipeline · '+q.pipeline);
-for(const [label,info] of [['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
+for(const [label,info] of [['Whole program',q.route==='whole6'?q.trace:null],['Language normalization',q.normalization],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
   if(!info||!Object.keys(info).length)continue;
   add($('sources'),'h3',label);
   const pre=add($('sources'),'pre',JSON.stringify(info,null,2));pre.setAttribute('style','white-space:pre-wrap;overflow-wrap:anywhere');
 }
 add($('sources'),'p','Model score '+(q.score??'unavailable'));
-for(const [i,t] of (q.trace||[]).entries()){
+for(const [i,t] of (Array.isArray(q.trace)?q.trace:[]).entries()){
   if(!t.pointer)continue;
   const a=t.pointer;
   add($('sources'),'p','Original attachment prediction for clause '+(i+1)+' · '+a.selector+' → feature '+a.predicted+' · model weight '+(100*a.probability).toFixed(1)+'%. Check the selected parent below. The attachment stays on that feature after edits.');

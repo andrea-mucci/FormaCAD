@@ -241,13 +241,17 @@ def select(proposals, attempted, rejected, prompt):
 
 def answer(proposal, choice):
     require(
-        type(choice) is int and proposal.get("mode") in ("gen4", "gen5"),
-        "Choose a Gen-4 or Gen-5 proposal by number.",
+        type(choice) is int and proposal.get("mode") in ("gen4", "gen5", "gen6", "gen6-whole"),
+        "Choose a numbered interpretation from a supported proposal.",
     )
     options = [a for a in proposal["candidates"] if a["id"] == choice]
     require(len(options) == 1, "Choose one of the listed interpretations.")
     a = deepcopy(options[0])
     solid(a["request"])
+    if proposal.get("policy"):
+        a["policy"] = deepcopy(proposal["policy"])
+        if choice == proposal["selection"]["selected"] and not proposal.get("clarification"):
+            a["questions"] = list(proposal["questions"])
     return a | dict(
         clarification=None,
         answered=choice,

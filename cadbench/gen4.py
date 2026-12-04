@@ -108,6 +108,14 @@ class Parser:
     def interpretations(self, prompt):
         return (evidence4.choices(prompt) if self.guard else None) or readings(prompt)
 
+    def additional(self, text):
+        return None
+
+    def select(self, proposals, attempted, errors, prompt):
+        return search4.select(proposals, attempted, errors, prompt)
+
+    include_previous = True
+
     def inspect(self, prompt):
         require(
             isinstance(prompt, str) and 0 < len(prompt) <= 6000,
@@ -123,6 +131,16 @@ class Parser:
             errors.append(dict(source=source, stage=stage, error=str(exc)))
 
         for reading, text in self.interpretations(prompt):
+            try:
+                extra_candidate = self.additional(text)
+            except ValueError as exc:
+                reject("whole program", "decode", exc)
+            else:
+                if extra_candidate is not None:
+                    attempted += 1
+                    proposals.append(extra_candidate | dict(reading=reading))
+            if not self.include_previous:
+                continue
             try:
                 remaining, spec, finish, trace = self.split_extensions(text)
                 body, commands = gen.split(remaining)
@@ -214,7 +232,7 @@ class Parser:
             for i, segments in enumerate(paths):
                 try_path(self.learned, "partition " + str(i + 1), ". ".join(segments), segments)
         try:
-            return search4.select(proposals, attempted, errors, prompt)
+            return self.select(proposals, attempted, errors, prompt)
         except ValueError as exc:
             raise ValueError(str(exc) + " " + hint(prompt, str(exc), self.adviser)) from exc
 

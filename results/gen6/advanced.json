@@ -1,0 +1,227 @@
+{
+  "weights": {
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+    "links3.pt": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2",
+    "human5.pt": "30132169d29f31ac668b32655971ce2f8e8d717817584403933e67b07a09d7c9",
+    "ops5.pt": "35ba9ec191a04d7be9d265b0f9a6ce6327edddc4c0cac9a7b549c899de516f35",
+    "whole6.pt": "d00054c1a2d8554581a3c29eeaf239dc3e37468a8b749a35bea87476299f126e",
+    "ask6.pt": "113f47a79ab904b19b6c91668e139b7d95786aa7e7d0efc6096207bf8532c475",
+    "feedback6.pt": "af2108cbc80e736fe4a2fb943146f85565406635e5fcb6a05217c24f6b4452c1"
+  },
+  "gen5_sha256": "b6f46f6e8908f5a5fbd9458470ff67aa54e8d5c74d054cbb0784d25bdb8ed83b",
+  "inputs_sha256": "278759d10d012892b2b4d681b7e267fb4feed039cd1a3f6aa5f85de0958cfca3",
+  "n": 72,
+  "reused": 0,
+  "suites": {
+    "composition/ask": {
+      "n": 3,
+      "gen5": {
+        "passed": 3,
+        "asked": 3,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 9
+      },
+      "whole": {
+        "passed": 3,
+        "asked": 3,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 8
+      },
+      "gen6": {
+        "passed": 3,
+        "asked": 3,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 8
+      },
+      "whole_selected": 3,
+      "normalized": 0
+    },
+    "composition/design": {
+      "n": 9,
+      "gen5": {
+        "passed": 9,
+        "asked": 0,
+        "direct": 9,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 27
+      },
+      "whole": {
+        "passed": 9,
+        "asked": 0,
+        "direct": 9,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 23
+      },
+      "gen6": {
+        "passed": 9,
+        "asked": 0,
+        "direct": 9,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 23
+      },
+      "whole_selected": 9,
+      "normalized": 0
+    },
+    "composition/reject": {
+      "n": 6,
+      "gen5": {
+        "passed": 6,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      },
+      "whole": {
+        "passed": 6,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      },
+      "gen6": {
+        "passed": 6,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      },
+      "whole_selected": 0,
+      "normalized": 0
+    },
+    "frames/design": {
+      "n": 36,
+      "gen5": {
+        "passed": 25,
+        "asked": 0,
+        "direct": 25,
+        "silent_wrong": 0,
+        "rejected": 11,
+        "reminders": 75
+      },
+      "whole": {
+        "passed": 32,
+        "asked": 0,
+        "direct": 32,
+        "silent_wrong": 0,
+        "rejected": 4,
+        "reminders": 96
+      },
+      "gen6": {
+        "passed": 36,
+        "asked": 0,
+        "direct": 36,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 108
+      },
+      "whole_selected": 32,
+      "normalized": 0
+    },
+    "wording/ask": {
+      "n": 5,
+      "gen5": {
+        "passed": 5,
+        "asked": 5,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 10
+      },
+      "whole": {
+        "passed": 5,
+        "asked": 5,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 10
+      },
+      "gen6": {
+        "passed": 5,
+        "asked": 5,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 10
+      },
+      "whole_selected": 5,
+      "normalized": 0
+    },
+    "wording/design": {
+      "n": 8,
+      "gen5": {
+        "passed": 3,
+        "asked": 0,
+        "direct": 3,
+        "silent_wrong": 0,
+        "rejected": 5,
+        "reminders": 5
+      },
+      "whole": {
+        "passed": 8,
+        "asked": 0,
+        "direct": 8,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 16
+      },
+      "gen6": {
+        "passed": 8,
+        "asked": 0,
+        "direct": 8,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 16
+      },
+      "whole_selected": 8,
+      "normalized": 0
+    },
+    "wording/reject": {
+      "n": 5,
+      "gen5": {
+        "passed": 5,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      },
+      "whole": {
+        "passed": 5,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      },
+      "gen6": {
+        "passed": 5,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      },
+      "whole_selected": 0,
+      "normalized": 0
+    }
+  },
+  "scores_sha256": "43a9f7961ec7a4a6c460695a80f8765cef4d25a3cb02e2df425df4379919168e"
+}

@@ -1,0 +1,166 @@
+{
+  "whole_sha256": "d00054c1a2d8554581a3c29eeaf239dc3e37468a8b749a35bea87476299f126e",
+  "feedback_sha256": "9ec3595b538aedf754700adcd05924df1a679dd2b8a563cea3026bee67f5e7f8",
+  "epochs": 12,
+  "training_edits": 800,
+  "before": {
+    "grid": {
+      "n": 294,
+      "ops": 294,
+      "roles": 294,
+      "exact": 294
+    },
+    "language": {
+      "n": 36,
+      "ops": 36,
+      "roles": 36,
+      "exact": 36
+    }
+  },
+  "results": [
+    {
+      "seed": 621,
+      "joint": false,
+      "grid": {
+        "n": 294,
+        "ops": 294,
+        "roles": 294,
+        "exact": 294
+      },
+      "language": {
+        "n": 36,
+        "ops": 36,
+        "roles": 36,
+        "exact": 36
+      },
+      "risk": {
+        "n": 294,
+        "failures": 102,
+        "tp": 71,
+        "fp": 129,
+        "auc": 0.518791,
+        "brier": 0.330405
+      }
+    },
+    {
+      "seed": 621,
+      "joint": true,
+      "grid": {
+        "n": 294,
+        "ops": 294,
+        "roles": 294,
+        "exact": 294
+      },
+      "language": {
+        "n": 36,
+        "ops": 36,
+        "roles": 36,
+        "exact": 36
+      },
+      "risk": {
+        "n": 294,
+        "failures": 102,
+        "tp": 52,
+        "fp": 103,
+        "auc": 0.537531,
+        "brier": 0.269388
+      }
+    },
+    {
+      "seed": 622,
+      "joint": false,
+      "grid": {
+        "n": 294,
+        "ops": 294,
+        "roles": 294,
+        "exact": 294
+      },
+      "language": {
+        "n": 36,
+        "ops": 36,
+        "roles": 36,
+        "exact": 36
+      },
+      "risk": {
+        "n": 294,
+        "failures": 102,
+        "tp": 82,
+        "fp": 133,
+        "auc": 0.589767,
+        "brier": 0.282717
+      }
+    },
+    {
+      "seed": 622,
+      "joint": true,
+      "grid": {
+        "n": 294,
+        "ops": 294,
+        "roles": 294,
+        "exact": 294
+      },
+      "language": {
+        "n": 36,
+        "ops": 36,
+        "roles": 34,
+        "exact": 34
+      },
+      "risk": {
+        "n": 294,
+        "failures": 102,
+        "tp": 43,
+        "fp": 64,
+        "auc": 0.584559,
+        "brier": 0.236372
+      }
+    },
+    {
+      "seed": 623,
+      "joint": false,
+      "grid": {
+        "n": 294,
+        "ops": 294,
+        "roles": 294,
+        "exact": 294
+      },
+      "language": {
+        "n": 36,
+        "ops": 36,
+        "roles": 36,
+        "exact": 36
+      },
+      "risk": {
+        "n": 294,
+        "failures": 102,
+        "tp": 68,
+        "fp": 124,
+        "auc": 0.527471,
+        "brier": 0.320564
+      }
+    },
+    {
+      "seed": 623,
+      "joint": true,
+      "grid": {
+        "n": 294,
+        "ops": 294,
+        "roles": 294,
+        "exact": 294
+      },
+      "language": {
+        "n": 36,
+        "ops": 36,
+        "roles": 36,
+        "exact": 36
+      },
+      "risk": {
+        "n": 294,
+        "failures": 102,
+        "tp": 56,
+        "fp": 116,
+        "auc": 0.528084,
+        "brier": 0.275441
+      }
+    }
+  ]
+}

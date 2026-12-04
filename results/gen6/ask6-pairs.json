@@ -1,0 +1,792 @@
+{
+  "weights_sha256": "113f47a79ab904b19b6c91668e139b7d95786aa7e7d0efc6096207bf8532c475",
+  "cases_sha256": "4da014257375eef751b366dd10e4dc819550df40df4b35a1d69acea6ff3fabd7",
+  "summary": {
+    "gen5": {
+      "correct_direct": 1,
+      "unsafe_direct": 2,
+      "ambiguous_asked": 22,
+      "wrong_default_asked": 12
+    },
+    "gen6": {
+      "correct_direct": 9,
+      "unsafe_direct": 0,
+      "ambiguous_asked": 24,
+      "wrong_default_asked": 12
+    }
+  },
+  "rows": [
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Machine an oblong opening running left to right, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_x",
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_x",
+        "alternative": "slot_y",
+        "prediction": "slot_x",
+        "score": 0.999961,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Machine an oblong opening running left to right, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_x",
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_y",
+        "alternative": "slot_x",
+        "prediction": "slot_x",
+        "score": 0.999961,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. I need the long direction of the slot parallel to Y, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_y",
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_x",
+        "alternative": "slot_y",
+        "prediction": "slot_y",
+        "score": 0.999827,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. I need the long direction of the slot parallel to Y, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_y",
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_y",
+        "alternative": "slot_x",
+        "prediction": "slot_y",
+        "score": 0.999827,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Use the X direction for the long side of the slot, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_x",
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_x",
+        "alternative": "slot_y",
+        "prediction": "ask",
+        "score": 0.935223,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Use the X direction for the long side of the slot, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_x",
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_y",
+        "alternative": "slot_x",
+        "prediction": "ask",
+        "score": 0.935223,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Put in a slot running up the page, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_y",
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_x",
+        "alternative": "slot_y",
+        "prediction": "slot_y",
+        "score": 0.999993,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Put in a slot running up the page, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_y",
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_y",
+        "alternative": "slot_x",
+        "prediction": "slot_y",
+        "score": 0.999993,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. I need a vertical slot, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_y",
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "outside single-field scope"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. I need a vertical slot, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_y",
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": false,
+      "gen6": false,
+      "learned": {
+        "decision": "pass",
+        "reason": "already resolved"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Let the slot run horizontally, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_x",
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_x",
+        "alternative": "slot_y",
+        "prediction": "ask",
+        "score": 0.54533,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Let the slot run horizontally, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": "slot_x",
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_y",
+        "alternative": "slot_x",
+        "prediction": "ask",
+        "score": 0.54533,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Slot direction is still unknown, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Slot direction is still unknown, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. The slot may be horizontal or vertical, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. The slot may be horizontal or vertical, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Place a slot near the horizontal edge, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_x",
+        "alternative": "slot_y",
+        "prediction": "ask",
+        "score": 0.999904,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Place a slot near the horizontal edge, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_y",
+        "alternative": "slot_x",
+        "prediction": "ask",
+        "score": 0.999904,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Tentatively use a horizontal slot, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": false,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Tentatively use a horizontal slot, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Put a slot in the plate, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_x",
+        "alternative": "slot_y",
+        "prediction": "ask",
+        "score": 0.959642,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Put a slot in the plate, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "kind",
+        "selected": "slot_y",
+        "alternative": "slot_x",
+        "prediction": "ask",
+        "score": 0.959642,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. In the horizontal view show a slot of unspecified direction, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_x",
+      "other": "slot_y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. In the horizontal view show a slot of unspecified direction, centered at X 26 mm, Y 18 mm, length 21 mm and width 7 mm.",
+      "target": null,
+      "default": "slot_y",
+      "other": "slot_x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Reflect a hole across the vertical centre line, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "x",
+      "default": "x",
+      "other": "y",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "x",
+        "alternative": "y",
+        "prediction": "x",
+        "score": 0.999778,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Reflect a hole across the vertical centre line, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "x",
+      "default": "y",
+      "other": "x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "y",
+        "alternative": "x",
+        "prediction": "x",
+        "score": 0.999778,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Make the same hole in all four quadrants, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "both",
+      "default": "x",
+      "other": "both",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "x",
+        "alternative": "both",
+        "prediction": "both",
+        "score": 0.999994,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Make the same hole in all four quadrants, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "both",
+      "default": "both",
+      "other": "x",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "both",
+        "alternative": "x",
+        "prediction": "both",
+        "score": 0.999994,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Use a pair of holes mirrored above and below the horizontal axis, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "y",
+      "default": "y",
+      "other": "both",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "y",
+        "alternative": "both",
+        "prediction": "y",
+        "score": 0.994521,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Use a pair of holes mirrored above and below the horizontal axis, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "y",
+      "default": "both",
+      "other": "y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "both",
+        "alternative": "y",
+        "prediction": "y",
+        "score": 0.994521,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Drill this hole only once, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "none",
+      "default": "none",
+      "other": "x",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "none",
+        "alternative": "x",
+        "prediction": "none",
+        "score": 0.999716,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Drill this hole only once, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "none",
+      "default": "x",
+      "other": "none",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "x",
+        "alternative": "none",
+        "prediction": "none",
+        "score": 0.999716,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Copy the hole by negating its Y coordinate, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "y",
+      "default": "y",
+      "other": "x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "y",
+        "alternative": "x",
+        "prediction": "ask",
+        "score": 0.998508,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Copy the hole by negating its Y coordinate, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "y",
+      "default": "x",
+      "other": "y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "x",
+        "alternative": "y",
+        "prediction": "ask",
+        "score": 0.998508,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Reflect the hole about both centerlines, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "both",
+      "default": "both",
+      "other": "none",
+      "gen5": true,
+      "gen6": false,
+      "learned": {
+        "decision": "resolve",
+        "reason": "supported default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "both",
+        "alternative": "none",
+        "prediction": "both",
+        "score": 0.998747,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Reflect the hole about both centerlines, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": "both",
+      "default": "none",
+      "other": "both",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "prediction does not support default",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "none",
+        "alternative": "both",
+        "prediction": "both",
+        "score": 0.998747,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Add the reflected hole, axis undecided, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "x",
+      "other": "y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Add the reflected hole, axis undecided, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "y",
+      "other": "x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Copy a hole, possibly in all four quadrants, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "x",
+      "other": "both",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Copy a hole, possibly in all four quadrants, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "both",
+      "other": "x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. I might want a single hole, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "x",
+      "other": "none",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. I might want a single hole, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "none",
+      "other": "x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Mirror this hole on a centerline, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "x",
+      "other": "y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "x",
+        "alternative": "y",
+        "prediction": "ask",
+        "score": 0.998384,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Mirror this hole on a centerline, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "y",
+      "other": "x",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "missing or conflicting directional cues",
+        "feature": 1,
+        "field": "mirror",
+        "selected": "y",
+        "alternative": "x",
+        "prediction": "ask",
+        "score": 0.998384,
+        "threshold": 0.95
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. One hole or four quadrants, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "none",
+      "other": "both",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. One hole or four quadrants, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "both",
+      "other": "none",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Mirror the hole across the X axis, direction tentative, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "x",
+      "other": "y",
+      "gen5": true,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    },
+    {
+      "prompt": "Plate 128 mm by 91 mm by 7 mm. Mirror the hole across the X axis, direction tentative, centered at X 26 mm, Y 18 mm, diameter 8 mm.",
+      "target": null,
+      "default": "y",
+      "other": "x",
+      "gen5": false,
+      "gen6": true,
+      "learned": {
+        "decision": "ask",
+        "reason": "alternative or uncertain wording"
+      }
+    }
+  ]
+}

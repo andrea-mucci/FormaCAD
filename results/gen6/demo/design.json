@@ -1,0 +1,274 @@
+{
+  "final": "result7",
+  "metadata": {
+    "frame_features": [
+      {
+        "kind": "rectangle",
+        "length": "f1_length",
+        "mirror": "none",
+        "width": "f1_width",
+        "x": "f1_x",
+        "x_from": "center",
+        "y": "f1_y",
+        "y_from": "center"
+      },
+      {
+        "kind": "rectangle",
+        "length": "f1_length",
+        "mirror": "none",
+        "width": "f1_width",
+        "x": "f1_x",
+        "x_from": "center",
+        "y": "f2_y",
+        "y_from": "center"
+      },
+      {
+        "kind": "rectangle",
+        "length": "f1_length",
+        "mirror": "none",
+        "width": "f1_width",
+        "x": "f1_x",
+        "x_from": "center",
+        "y": "f3_y",
+        "y_from": "center"
+      }
+    ],
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "rect",
+            "(f1_x)",
+            "(f1_y)",
+            "f1_length/2+0.005",
+            "f1_width/2+0.005"
+          ],
+          [
+            "rect",
+            "(f1_x)",
+            "(((f1_y)*(1)+(pitch_y)*(1)+(0)))",
+            "f1_length/2+0.005",
+            "f1_width/2+0.005"
+          ],
+          [
+            "rect",
+            "(f1_x)",
+            "(((f1_y)*(1)+(pitch_y)*(2)+(0)))",
+            "f1_length/2+0.005",
+            "f1_width/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "(depth)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_length)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_width)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(finish_size)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(width)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      }
+    ],
+    "plate_finish": {
+      "edges": "top",
+      "kind": "chamfer",
+      "size": "finish_size"
+    },
+    "relations": {
+      "f2_y": {
+        "offset": 0,
+        "terms": [
+          {
+            "scale": 1,
+            "source": "f1_y"
+          },
+          {
+            "scale": 1,
+            "source": "pitch_y"
+          }
+        ]
+      },
+      "f3_y": {
+        "offset": 0,
+        "terms": [
+          {
+            "scale": 1,
+            "source": "f1_y"
+          },
+          {
+            "scale": 2,
+            "source": "pitch_y"
+          }
+        ]
+      }
+    },
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "d": "depth",
+      "h": "thickness",
+      "id": "plate",
+      "op": "box",
+      "w": "width",
+      "x": "-width/2",
+      "y": "-depth/2",
+      "z": 0
+    },
+    {
+      "a": "plate",
+      "id": "finished_plate",
+      "op": "chamfer",
+      "selector": ">Z",
+      "size": "finish_size"
+    },
+    {
+      "h": "thickness+2",
+      "id": "tool2",
+      "loops": [
+        [
+          [
+            "((f1_x))-f1_length/2",
+            "((f1_y))-f1_width/2"
+          ],
+          [
+            "((f1_x))+f1_length/2",
+            "((f1_y))-f1_width/2"
+          ],
+          [
+            "((f1_x))+f1_length/2",
+            "((f1_y))+f1_width/2"
+          ],
+          [
+            "((f1_x))-f1_length/2",
+            "((f1_y))+f1_width/2"
+          ],
+          [
+            "((f1_x))-f1_length/2",
+            "((f1_y))-f1_width/2"
+          ]
+        ]
+      ],
+      "op": "extrude",
+      "z": -1
+    },
+    {
+      "a": "finished_plate",
+      "b": "tool2",
+      "id": "result3",
+      "op": "cut"
+    },
+    {
+      "h": "thickness+2",
+      "id": "tool4",
+      "loops": [
+        [
+          [
+            "((f1_x))-f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(1)+(0))))-f1_width/2"
+          ],
+          [
+            "((f1_x))+f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(1)+(0))))-f1_width/2"
+          ],
+          [
+            "((f1_x))+f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(1)+(0))))+f1_width/2"
+          ],
+          [
+            "((f1_x))-f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(1)+(0))))+f1_width/2"
+          ],
+          [
+            "((f1_x))-f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(1)+(0))))-f1_width/2"
+          ]
+        ]
+      ],
+      "op": "extrude",
+      "z": -1
+    },
+    {
+      "a": "result3",
+      "b": "tool4",
+      "id": "result5",
+      "op": "cut"
+    },
+    {
+      "h": "thickness+2",
+      "id": "tool6",
+      "loops": [
+        [
+          [
+            "((f1_x))-f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(2)+(0))))-f1_width/2"
+          ],
+          [
+            "((f1_x))+f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(2)+(0))))-f1_width/2"
+          ],
+          [
+            "((f1_x))+f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(2)+(0))))+f1_width/2"
+          ],
+          [
+            "((f1_x))-f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(2)+(0))))+f1_width/2"
+          ],
+          [
+            "((f1_x))-f1_length/2",
+            "((((f1_y)*(1)+(pitch_y)*(2)+(0))))-f1_width/2"
+          ]
+        ]
+      ],
+      "op": "extrude",
+      "z": -1
+    },
+    {
+      "a": "result5",
+      "b": "tool6",
+      "id": "result7",
+      "op": "cut"
+    }
+  ],
+  "parameters": {
+    "depth": 150.0,
+    "f1_length": 16.0,
+    "f1_width": 12.0,
+    "f1_x": -30.0,
+    "f1_y": -18.0,
+    "finish_size": 2.0,
+    "pitch_y": 16.0,
+    "thickness": 10.0,
+    "width": 180.0
+  }
+}

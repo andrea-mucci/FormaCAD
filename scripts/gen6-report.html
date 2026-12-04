@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-6 · Benchmark explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:clamp(15px,3vw,40px);background:#f1f4f5;color:#172e40;font:16px/1.55 system-ui}
+header,article,details,.panel{background:white;border-radius:13px;padding:20px}header{background:#122e44;color:white;padding:clamp(20px,4vw,42px)}
+small{color:#9ae7d2;letter-spacing:.15em;font-weight:700}h1{font-size:clamp(26px,4vw,43px);line-height:1.14;margin:.4em 0}h2{font-size:22px;margin:1.3em 0 .45em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:15px 0}strong{display:block;color:#046657;font-size:27px}article p{margin-bottom:0}
+label{display:grid;gap:4px}input,select,button{min-width:0;font:inherit;color:inherit;background:white;padding:9px;border:1px solid #6e8796;border-radius:6px}
+button,summary{cursor:pointer}button:disabled{opacity:.4;cursor:default}nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}details{margin:8px 0;overflow-wrap:anywhere}summary{font-weight:650}
+pre{background:#edf3f5;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid #d6e1e4}th:first-child,td:first-child{text-align:left}.panel{overflow:auto}p{max-width:85ch}
+</style>
+<header><small>FORMACAD &nbsp; / &nbsp; GENERATION 06</small><h1>From a description to an editable part</h1>
+Compare Gen-5, the standalone whole-program transformer and the full Gen-6 pipeline. Inspect an individual request to see which interpretation passed, where clarification was needed and which edit the geometry model tested.</header>
+<div id="cards" class="grid"></div>
+<h2>Performance by task</h2>
+<p>The independent set contains 24 AI-authored requests across six layouts. Earlier suites informed development. Standalone decoding excludes earlier generators and the wording retry. All modes use geometry checks. A dash means the standalone mode was not evaluated on that suite.</p>
+<div class="panel"><table><thead><tr><th>Suite and task</th><th>Gen-5</th><th>Standalone</th><th>Gen-6</th></tr></thead><tbody id="table"></tbody></table></div>
+<p>Scores count provisional defaults on the historical and earlier language comparisons. Advanced designs must match without a blocking question. Ambiguous requests must offer both intended answers. Invalid controls pass on refusal. Related cases reuse layouts, so the rows should be read separately.</p>
+<h2>Inspect the decisions</h2>
+<div class="grid"><label>Suite<select id="suite"><option value="">All suites</option></select></label>
+<label>Gen-6 outcome<select id="filter"><option value="">All outcomes</option><option value="learned">Learned clarification resolved</option><option value="whole">Whole program selected</option><option value="rewrite">Wording retry used</option><option value="stress">Edit tested</option><option value="ask">Question required</option><option value="gain">New pass</option><option value="loss">Lost pass</option><option value="wrong">Failed check</option><option value="silent">Wrong direct return</option></select></label>
+<label>Find a prompt<input id="search" type="search" placeholder="Try pitch, diameter or mirror"></label></div>
+<nav><button id="prev">Previous</button><span id="count" role="status"></span><button id="next">Next</button></nav><div id="rows"></div>
+<script>
+const d=/*DATA*/, $=id=>document.getElementById(id);
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function card(title,value,note){const e=add($('cards'),'article',title);add(e,'strong',value);add(e,'p',note)}
+const h=d.history,sum=x=>Object.values(x).reduce((a,b)=>a+b,0),models=['gen5','whole','gen6'];
+card('Historical direct matches',h.gen5.direct+' → '+h.gen6.direct,'Out of '+h.n+' designs. Wrong direct returns changed from '+h.gen5.silent_wrong+' to '+h.gen6.silent_wrong+'. Every part still needs review.');
+card('Independent prompts',sum(d.test.gen5)+' → '+sum(d.test.gen6),'Out of '+sum(d.test.n)+' requests. Standalone passed '+sum(d.test.strict)+'. This is a small wording test.');
+card('Vulnerable grids detected',d.risk.learned.discovered+' / 32','One hypothetical edit per design. A clearance rule found '+d.risk.clearance.discovered+' too. The model never applies the trial automatically.');
+const groups=new Map();
+for(const r of d.rows){const k=r.suite+' / '+r.task;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+for(const [k,rows] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
+ const tr=add($('table'),'tr','');add(tr,'td',k);
+ for(const m of models)add(tr,'td',rows[0][m]?rows.filter(r=>r[m].passed).length+' / '+rows.length:'—')
+}
+for(const s of [...new Set(d.rows.map(r=>r.suite))].sort())add($('suite'),'option',s).value=s;
+let page=0;
+function show(){
+ const q=$('search').value.toLowerCase(),s=$('suite').value,f=$('filter').value;
+ const rows=d.rows.filter(r=>{const a=r.gen5,b=r.gen6,t=b.detail;return (!s||r.suite===s)&&(!q||(r.id+' '+r.prompt).toLowerCase().includes(q))&&(!f||({learned:t.policy?.learned?.decision==='resolve',whole:t.route==='whole6',rewrite:t.normalization,stress:t.feedback,ask:b.asked,gain:!a.passed&&b.passed,loss:a.passed&&!b.passed,wrong:!b.passed,silent:!b.passed&&b.returned&&!b.asked})[f])});
+ const n=rows.length,i=page*20;$('prev').disabled=!page;$('next').disabled=i+20>=n;$('count').textContent=n?(i+1)+'–'+Math.min(i+20,n)+' of '+n:'No matching requests';$('rows').replaceChildren();
+ const fmt=a=>(a.passed?'Pass':'Fail')+(a.asked?' · asks':a.returned?' · direct':' · refused');
+ for(const r of rows.slice(i,i+20)){
+  const e=add($('rows'),'details','');add(e,'summary',r.suite+' / '+r.id+' — '+fmt(r.gen6));add(e,'p',r.prompt);
+  for(const [k,name] of [['gen5','Gen-5'],['whole','Standalone'],['gen6','Gen-6']]){
+   if(!r[k])continue;add(e,'b',name+' · '+fmt(r[k]));if(Object.keys(r[k].detail).length)add(e,'pre',JSON.stringify(r[k].detail,null,2));else add(e,'br','')
+  }
+ }
+}
+for(const id of ['search','suite','filter'])$(id).oninput=()=>{page=0;show()};
+$('prev').onclick=()=>{if(page)page--;show()};$('next').onclick=()=>{page++;show()};show();
+</script></html>

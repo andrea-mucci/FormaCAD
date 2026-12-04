@@ -1,0 +1,945 @@
+{
+  "route": "whole6",
+  "trace": {
+    "operations": [
+      "plate",
+      "rectangle",
+      "line_y",
+      "chamfer_top"
+    ],
+    "copies": {
+      "width": [
+        "180",
+        "mm"
+      ],
+      "depth": [
+        "150",
+        "mm"
+      ],
+      "thickness": [
+        "10",
+        "mm"
+      ],
+      "x": [
+        "-30",
+        "mm"
+      ],
+      "y": [
+        "-18",
+        "mm"
+      ],
+      "length": [
+        "16",
+        "mm"
+      ],
+      "span": [
+        "12",
+        "mm"
+      ],
+      "index": [
+        "1",
+        null
+      ],
+      "n": [
+        "3",
+        null
+      ],
+      "pitch": [
+        "16",
+        "mm"
+      ],
+      "size": [
+        "2",
+        "mm"
+      ]
+    },
+    "minimum_score": 0.998933
+  },
+  "request": {
+    "parameters": {
+      "width": 180.0,
+      "depth": 150.0,
+      "thickness": 10.0,
+      "f1_x": -30.0,
+      "f1_y": -18.0,
+      "f1_length": 16.0,
+      "f1_width": 12.0,
+      "pitch_y": 16.0,
+      "finish_size": 2.0
+    },
+    "features": [
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f2_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f3_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f3_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      }
+    },
+    "finish": {
+      "kind": "chamfer",
+      "edges": "top",
+      "size": "finish_size"
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "field": "width",
+      "source": "180 mm"
+    },
+    {
+      "parameter": "depth",
+      "field": "depth",
+      "source": "150 mm"
+    },
+    {
+      "parameter": "thickness",
+      "field": "thickness",
+      "source": "10 mm"
+    },
+    {
+      "parameter": "f1_x",
+      "field": "f1_x",
+      "source": "-30 mm"
+    },
+    {
+      "parameter": "f1_y",
+      "field": "f1_y",
+      "source": "-18 mm"
+    },
+    {
+      "parameter": "f1_length",
+      "field": "f1_length",
+      "source": "16 mm"
+    },
+    {
+      "parameter": "f1_width",
+      "field": "f1_width",
+      "source": "12 mm"
+    },
+    {
+      "parameter": "pitch_y",
+      "field": "pitch_y",
+      "source": "16 mm"
+    },
+    {
+      "parameter": "finish_size",
+      "field": "finish_size",
+      "source": "2 mm"
+    }
+  ],
+  "questions": [
+    "Which edge treatment did you intend?",
+    "Is the rectangular through sketch centered at the specified X and Y, with length along X and width along Y?",
+    "Repeat feature 1 in 1 columns and 3 rows including the original? Counts are fixed. Sizes and pitch remain editable.",
+    "Apply the 2 mm chamfer to all four top exterior plate edges, leaving cut rims and bosses untouched?"
+  ],
+  "warnings": [],
+  "source": "whole-design transformer",
+  "reading": "top edges",
+  "feature_spec": {
+    "rectangle": {
+      "x": -30.0,
+      "y": -18.0,
+      "length": 16.0,
+      "width": 12.0
+    },
+    "pattern": {
+      "index": 1,
+      "counts": {
+        "x": 1,
+        "y": 3
+      },
+      "pitch": {
+        "y": 16.0
+      }
+    }
+  },
+  "finish_spec": {
+    "kind": "chamfer",
+    "edges": "top",
+    "size": 2.0,
+    "source": "2 mm"
+  },
+  "support": [
+    "whole-design transformer"
+  ],
+  "geometry": {
+    "volume_mm3": 262930.66666666674,
+    "bounds_mm": [
+      -90.0,
+      -75.0,
+      0.0,
+      90.0,
+      75.0,
+      10.0
+    ],
+    "faces": 22,
+    "probe": {
+      "ok": true,
+      "edit": {
+        "width": 181.8
+      },
+      "volume_mm3": 265623.4666666667
+    }
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "prompt": "Start with a plate 180 x 150 x 10 mm, then cut a rectangular window at X -30 mm and Y -18 mm with length 16 mm and width 12 mm, then make a row from feature 1 along Y, 3 positions altogether with pitch 16 mm, then bevel the top or bottom outside rim by 2 mm.",
+  "mode": "gen6",
+  "review_required": true,
+  "candidates": [
+    {
+      "route": "whole6",
+      "trace": {
+        "operations": [
+          "plate",
+          "rectangle",
+          "line_y",
+          "chamfer_top"
+        ],
+        "copies": {
+          "width": [
+            "180",
+            "mm"
+          ],
+          "depth": [
+            "150",
+            "mm"
+          ],
+          "thickness": [
+            "10",
+            "mm"
+          ],
+          "x": [
+            "-30",
+            "mm"
+          ],
+          "y": [
+            "-18",
+            "mm"
+          ],
+          "length": [
+            "16",
+            "mm"
+          ],
+          "span": [
+            "12",
+            "mm"
+          ],
+          "index": [
+            "1",
+            null
+          ],
+          "n": [
+            "3",
+            null
+          ],
+          "pitch": [
+            "16",
+            "mm"
+          ],
+          "size": [
+            "2",
+            "mm"
+          ]
+        },
+        "minimum_score": 0.998933
+      },
+      "request": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 150.0,
+          "thickness": 10.0,
+          "f1_x": -30.0,
+          "f1_y": -18.0,
+          "f1_length": 16.0,
+          "f1_width": 12.0,
+          "pitch_y": 16.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f2_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f3_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f3_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          }
+        },
+        "finish": {
+          "kind": "chamfer",
+          "edges": "top",
+          "size": "finish_size"
+        }
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "field": "width",
+          "source": "180 mm"
+        },
+        {
+          "parameter": "depth",
+          "field": "depth",
+          "source": "150 mm"
+        },
+        {
+          "parameter": "thickness",
+          "field": "thickness",
+          "source": "10 mm"
+        },
+        {
+          "parameter": "f1_x",
+          "field": "f1_x",
+          "source": "-30 mm"
+        },
+        {
+          "parameter": "f1_y",
+          "field": "f1_y",
+          "source": "-18 mm"
+        },
+        {
+          "parameter": "f1_length",
+          "field": "f1_length",
+          "source": "16 mm"
+        },
+        {
+          "parameter": "f1_width",
+          "field": "f1_width",
+          "source": "12 mm"
+        },
+        {
+          "parameter": "pitch_y",
+          "field": "pitch_y",
+          "source": "16 mm"
+        },
+        {
+          "parameter": "finish_size",
+          "field": "finish_size",
+          "source": "2 mm"
+        }
+      ],
+      "questions": [
+        "Is the rectangular through sketch centered at the specified X and Y, with length along X and width along Y?",
+        "Repeat feature 1 in 1 columns and 3 rows including the original? Counts are fixed. Sizes and pitch remain editable.",
+        "Apply the 2 mm chamfer to all four top exterior plate edges, leaving cut rims and bosses untouched?"
+      ],
+      "warnings": [],
+      "source": "whole-design transformer",
+      "reading": "top edges",
+      "feature_spec": {
+        "rectangle": {
+          "x": -30.0,
+          "y": -18.0,
+          "length": 16.0,
+          "width": 12.0
+        },
+        "pattern": {
+          "index": 1,
+          "counts": {
+            "x": 1,
+            "y": 3
+          },
+          "pitch": {
+            "y": 16.0
+          }
+        }
+      },
+      "finish_spec": {
+        "kind": "chamfer",
+        "edges": "top",
+        "size": 2.0,
+        "source": "2 mm"
+      },
+      "support": [
+        "whole-design transformer"
+      ],
+      "geometry": {
+        "volume_mm3": 262930.66666666674,
+        "bounds_mm": [
+          -90.0,
+          -75.0,
+          0.0,
+          90.0,
+          75.0,
+          10.0
+        ],
+        "faces": 22,
+        "probe": {
+          "ok": true,
+          "edit": {
+            "width": 181.8
+          },
+          "volume_mm3": 265623.4666666667
+        }
+      },
+      "initial_rank": 1,
+      "id": 1,
+      "prompt": "Start with a plate 180 x 150 x 10 mm, then cut a rectangular window at X -30 mm and Y -18 mm with length 16 mm and width 12 mm, then make a row from feature 1 along Y, 3 positions altogether with pitch 16 mm, then bevel the top or bottom outside rim by 2 mm.",
+      "mode": "gen6",
+      "review_required": true,
+      "feedback": {
+        "purpose": "One hypothetical stress test. This edit was not applied. Scores rank failure risk and are not calibrated probabilities.",
+        "ranked_edits": [
+          {
+            "edit": {
+              "pitch_y": 11.2
+            },
+            "score": 0.96828
+          },
+          {
+            "edit": {
+              "f1_width": 16.799999999999997
+            },
+            "score": 0.87452
+          },
+          {
+            "edit": {
+              "finish_size": 3.0
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "depth": 120.0
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "width": 144.0
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "f1_length": 22.4
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "pitch_y": 20.8
+            },
+            "score": 0.0
+          }
+        ],
+        "skipped": [],
+        "tested": {
+          "pitch_y": 11.2
+        },
+        "check": {
+          "ok": false,
+          "stage": "OCCT reference",
+          "reason": "reference volume or topology mismatch"
+        }
+      }
+    },
+    {
+      "route": "whole6",
+      "trace": {
+        "operations": [
+          "plate",
+          "rectangle",
+          "line_y",
+          "chamfer_bottom"
+        ],
+        "copies": {
+          "width": [
+            "180",
+            "mm"
+          ],
+          "depth": [
+            "150",
+            "mm"
+          ],
+          "thickness": [
+            "10",
+            "mm"
+          ],
+          "x": [
+            "-30",
+            "mm"
+          ],
+          "y": [
+            "-18",
+            "mm"
+          ],
+          "length": [
+            "16",
+            "mm"
+          ],
+          "span": [
+            "12",
+            "mm"
+          ],
+          "index": [
+            "1",
+            null
+          ],
+          "n": [
+            "3",
+            null
+          ],
+          "pitch": [
+            "16",
+            "mm"
+          ],
+          "size": [
+            "2",
+            "mm"
+          ]
+        },
+        "minimum_score": 0.998822
+      },
+      "request": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 150.0,
+          "thickness": 10.0,
+          "f1_x": -30.0,
+          "f1_y": -18.0,
+          "f1_length": 16.0,
+          "f1_width": 12.0,
+          "pitch_y": 16.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f2_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f3_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f3_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          }
+        },
+        "finish": {
+          "kind": "chamfer",
+          "edges": "bottom",
+          "size": "finish_size"
+        }
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "field": "width",
+          "source": "180 mm"
+        },
+        {
+          "parameter": "depth",
+          "field": "depth",
+          "source": "150 mm"
+        },
+        {
+          "parameter": "thickness",
+          "field": "thickness",
+          "source": "10 mm"
+        },
+        {
+          "parameter": "f1_x",
+          "field": "f1_x",
+          "source": "-30 mm"
+        },
+        {
+          "parameter": "f1_y",
+          "field": "f1_y",
+          "source": "-18 mm"
+        },
+        {
+          "parameter": "f1_length",
+          "field": "f1_length",
+          "source": "16 mm"
+        },
+        {
+          "parameter": "f1_width",
+          "field": "f1_width",
+          "source": "12 mm"
+        },
+        {
+          "parameter": "pitch_y",
+          "field": "pitch_y",
+          "source": "16 mm"
+        },
+        {
+          "parameter": "finish_size",
+          "field": "finish_size",
+          "source": "2 mm"
+        }
+      ],
+      "questions": [
+        "Is the rectangular through sketch centered at the specified X and Y, with length along X and width along Y?",
+        "Repeat feature 1 in 1 columns and 3 rows including the original? Counts are fixed. Sizes and pitch remain editable.",
+        "Apply the 2 mm chamfer to all four bottom exterior plate edges, leaving cut rims and bosses untouched?"
+      ],
+      "warnings": [],
+      "source": "whole-design transformer",
+      "reading": "bottom edges",
+      "feature_spec": {
+        "rectangle": {
+          "x": -30.0,
+          "y": -18.0,
+          "length": 16.0,
+          "width": 12.0
+        },
+        "pattern": {
+          "index": 1,
+          "counts": {
+            "x": 1,
+            "y": 3
+          },
+          "pitch": {
+            "y": 16.0
+          }
+        }
+      },
+      "finish_spec": {
+        "kind": "chamfer",
+        "edges": "bottom",
+        "size": 2.0,
+        "source": "2 mm"
+      },
+      "support": [
+        "whole-design transformer"
+      ],
+      "geometry": {
+        "volume_mm3": 262930.66666666674,
+        "bounds_mm": [
+          -90.0,
+          -75.0,
+          0.0,
+          90.0,
+          75.0,
+          10.0
+        ],
+        "faces": 22,
+        "probe": {
+          "ok": true,
+          "edit": {
+            "width": 181.8
+          },
+          "volume_mm3": 265623.46666666673
+        }
+      },
+      "initial_rank": 2,
+      "id": 2,
+      "prompt": "Start with a plate 180 x 150 x 10 mm, then cut a rectangular window at X -30 mm and Y -18 mm with length 16 mm and width 12 mm, then make a row from feature 1 along Y, 3 positions altogether with pitch 16 mm, then bevel the top or bottom outside rim by 2 mm.",
+      "mode": "gen6",
+      "review_required": true,
+      "feedback": {
+        "purpose": "One hypothetical stress test. This edit was not applied. Scores rank failure risk and are not calibrated probabilities.",
+        "ranked_edits": [
+          {
+            "edit": {
+              "pitch_y": 11.2
+            },
+            "score": 0.96828
+          },
+          {
+            "edit": {
+              "f1_width": 16.799999999999997
+            },
+            "score": 0.87452
+          },
+          {
+            "edit": {
+              "finish_size": 3.0
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "depth": 120.0
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "width": 144.0
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "f1_length": 22.4
+            },
+            "score": 0.0
+          },
+          {
+            "edit": {
+              "pitch_y": 20.8
+            },
+            "score": 0.0
+          }
+        ],
+        "skipped": [],
+        "tested": {
+          "pitch_y": 11.2
+        },
+        "check": {
+          "ok": false,
+          "stage": "OCCT reference",
+          "reason": "reference volume or topology mismatch"
+        }
+      }
+    }
+  ],
+  "clarification": {
+    "question": "Which edge treatment did you intend?",
+    "options": [
+      {
+        "id": 1,
+        "label": "edge treatment = chamfer top"
+      },
+      {
+        "id": 2,
+        "label": "edge treatment = chamfer bottom"
+      }
+    ],
+    "required": true
+  },
+  "selection": {
+    "attempted": 2,
+    "distinct": 2,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "whole-design transformer",
+    "rejected": [
+      {
+        "source": "top edges",
+        "stage": "input",
+        "error": "Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+      },
+      {
+        "source": "bottom edges",
+        "stage": "input",
+        "error": "Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+      }
+    ]
+  },
+  "feedback": {
+    "purpose": "One hypothetical stress test. This edit was not applied. Scores rank failure risk and are not calibrated probabilities.",
+    "ranked_edits": [
+      {
+        "edit": {
+          "pitch_y": 11.2
+        },
+        "score": 0.96828
+      },
+      {
+        "edit": {
+          "f1_width": 16.799999999999997
+        },
+        "score": 0.87452
+      },
+      {
+        "edit": {
+          "finish_size": 3.0
+        },
+        "score": 0.0
+      },
+      {
+        "edit": {
+          "depth": 120.0
+        },
+        "score": 0.0
+      },
+      {
+        "edit": {
+          "width": 144.0
+        },
+        "score": 0.0
+      },
+      {
+        "edit": {
+          "f1_length": 22.4
+        },
+        "score": 0.0
+      },
+      {
+        "edit": {
+          "pitch_y": 20.8
+        },
+        "score": 0.0
+      }
+    ],
+    "skipped": [],
+    "tested": {
+      "pitch_y": 11.2
+    },
+    "check": {
+      "ok": false,
+      "stage": "OCCT reference",
+      "reason": "reference volume or topology mismatch"
+    }
+  },
+  "policy": {
+    "action": "ask",
+    "evidence": [],
+    "conflicts": {},
+    "removed": [],
+    "learned": {
+      "decision": "ask",
+      "reason": "alternative or uncertain wording"
+    }
+  }
+}

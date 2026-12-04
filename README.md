@@ -2,6 +2,26 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-6 results and reproduction](GEN6.md)** · [Whole-program transformer](WHOLE6.md) · [Learned clarification](ASK6.md) · [Geometry feedback](FEEDBACK6.md) · [Joint training](JOINT6.md) · [New wording test](BLIND6.md)
+
+Gen-6 generates a plate, a through cut, a pattern and an exterior finish from one description. It can resolve some slot and reflection choices and select a hypothetical edit for an OCCT stress test. The example keeps a valid 16 mm pitch and shows why reducing it to 11.2 mm makes the windows overlap.
+
+Historical direct matches rose to 666/696, with three wrong direct returns. The hybrid pipeline matched all 36 earlier advanced designs after editing. Gen-5 and Gen-6 tied at 20/24 on separately written prompts. Inspect the dimensions and dependencies before exporting.
+
+After [setup](#run-locally), try the [editable example](results/gen6/demo/part.FCStd). Select `gen6-whole` to isolate the new transformer. Use `gen6` to include earlier parsers.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py=.venv/bin/python
+prompt=$("$py" -c 'from cadbench.example6 import PATTERN; print(PATTERN)')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen6 --output runs/my-gen6
+"$py" scripts/gen6-report.py runs/gen6-results.html
+```
+
+Open the review page in the output directory or inspect individual benchmark decisions in the generated report.
+
+## Gen-5
+
 **[Gen-5 results and reproduction](GEN5.md)** · [Neural operations](OPS5.md) · [Clarification policy](POLICY5.md) · [Human language data](HUMAN5.md) · [Independent wording test](BLIND5.md)
 
 Gen-5 opens the editor directly when the description rules out the alternatives. Historical direct matches rose from 516 to 657 of 696. Three incorrect designs still opened without a blocking question. Check all dimensions before export.
@@ -20,7 +40,7 @@ prompt=$("$py" -c 'from cadbench.example5 import PATTERN; print(PATTERN)')
 
 Open the review page in the output directory. The offline report lets you filter individual prompts by outcome and inspect why the system asked or proceeded.
 
-## Previous release
+## Gen-4
 
 **[Gen-4 results and reproduction](GEN4.md)** · [Candidate benchmarks](BENCH4.md) · [Human language data](HUMAN4.md) · [Exterior finishes](FINISH4.md) · [Gen-3](GEN3.md)
 
