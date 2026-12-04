@@ -110,7 +110,7 @@ def main():
             for p in (ROOT / "cadbench").glob("*.py")
             if p.name != "corpus.py"
         } | {"scripts/freecad-python"}
-        # The independent hybrid experiment was added after this frozen benchmark.
+        # Independent experiments were added after this frozen benchmark.
         later = {
             f"cadbench/{name}.py"
             for name in (
@@ -121,6 +121,10 @@ def main():
                 "hybrid_model",
                 "hybrid_native",
                 "hybrid_native_fc",
+                "language",
+                "language_data",
+                "language_eval",
+                "placement",
             )
         }
         require(actual - later == set(files), "implementation file set changed")

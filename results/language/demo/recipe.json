@@ -1,0 +1,38 @@
+{
+  "accept": true,
+  "confidence": 0.581302285194397,
+  "edits": [
+    {
+      "p3": 6.85
+    }
+  ],
+  "geometry_verified": true,
+  "intent_verified": false,
+  "issues": [],
+  "operations": [
+    "plate  width @1 = 72.8 mm, depth @0 = 100.0 mm, thickness @2 = 12.0 mm",
+    "bore  diameter @3 = 6.5 mm",
+    "yposts  diameter @3 = 6.5 mm, height @4 = 3.6 mm"
+  ],
+  "prompt": "Use a rectangular plate with depth 100.0 mm, width 72.8 mm and thickness 1.2 cm. Drill a centered through hole with diameter 6.5 mm. At plus and minus a quarter of the depth on the y axis, add round posts with the same diameter as the center feature and height 3.6 mm.",
+  "question": "What should the pair on an axis be? My current interpretation is yposts.",
+  "text": "use a rectangular plate with depth @0 width @1 and thickness @2 drill a centered through hole with diameter @3 at plus and minus a quarter of the depth on the y axis add round posts with the same diameter as the center feature and height @4",
+  "tokens": [
+    "plate",
+    "@1",
+    "@0",
+    "@2",
+    "bore",
+    "@3",
+    "yposts",
+    "@3",
+    "@4"
+  ],
+  "values": [
+    100.0,
+    72.8,
+    12.0,
+    6.5,
+    3.6
+  ]
+}

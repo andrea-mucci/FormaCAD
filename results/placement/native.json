@@ -1,0 +1,64 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 118,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "hole_diameter": "Dimensions.Param_hole_diameter",
+    "hole_x": "Dimensions.Param_hole_x",
+    "hole_y": "Dimensions.Param_hole_y",
+    "length": "Dimensions.Param_length",
+    "offset_x": "Dimensions.Param_offset_x",
+    "offset_y": "Dimensions.Param_offset_y",
+    "slot_width": "Dimensions.Param_slot_width",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Extrusion"
+  },
+  "final": "Extrusion",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 54855.71699555892
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "offset_x": 29
+      },
+      "volume_mm3": 54855.71699555892
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "offset_y": 17
+      },
+      "volume_mm3": 54855.71699555892
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "length": 24
+      },
+      "volume_mm3": 53959.71699555895
+    },
+    {
+      "step": "edit-3.step",
+      "edit": {
+        "hole_x": 6,
+        "hole_y": -4
+      },
+      "volume_mm3": 54855.716995558796
+    }
+  ]
+}

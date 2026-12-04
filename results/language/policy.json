@@ -1,0 +1,68 @@
+{
+  "checkpoint_sha256": "2c2a514f26459dff5343d9ae7b4e368641219c9c266d88416d39af3e565a788f",
+  "grid": [
+    {
+      "accepted": 527,
+      "correct": 517,
+      "threshold": 0.5
+    },
+    {
+      "accepted": 525,
+      "correct": 517,
+      "threshold": 0.6
+    },
+    {
+      "accepted": 519,
+      "correct": 512,
+      "threshold": 0.7
+    },
+    {
+      "accepted": 513,
+      "correct": 509,
+      "threshold": 0.8
+    },
+    {
+      "accepted": 511,
+      "correct": 508,
+      "threshold": 0.85
+    },
+    {
+      "accepted": 504,
+      "correct": 501,
+      "threshold": 0.9
+    },
+    {
+      "accepted": 500,
+      "correct": 498,
+      "threshold": 0.925
+    },
+    {
+      "accepted": 498,
+      "correct": 496,
+      "threshold": 0.95
+    },
+    {
+      "accepted": 490,
+      "correct": 489,
+      "threshold": 0.975
+    },
+    {
+      "accepted": 476,
+      "correct": 476,
+      "threshold": 0.99
+    },
+    {
+      "accepted": 464,
+      "correct": 464,
+      "threshold": 0.995
+    },
+    {
+      "accepted": 423,
+      "correct": 423,
+      "threshold": 0.999
+    }
+  ],
+  "score": "minimum selected marginal softmax, not a probability of correctness",
+  "threshold": 0.5,
+  "total": 540
+}

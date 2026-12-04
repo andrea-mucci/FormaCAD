@@ -1,0 +1,303 @@
+{
+  "blind_sha256": "6784f8bf8766023e613de350528dd6c919e218a25d6f3486763ce35878899521",
+  "checkpoint_sha256": "2c2a514f26459dff5343d9ae7b4e368641219c9c266d88416d39af3e565a788f",
+  "groups": {
+    "blind": {
+      "accepted": 2,
+      "clarified": 38,
+      "correct_accepted": 2,
+      "exact": {
+        "retrieval": 5,
+        "v1": 6,
+        "v2": 19
+      },
+      "fallback_matches": 7,
+      "matches": {
+        "retrieval": 5,
+        "v1": 6,
+        "v2": 19
+      },
+      "supported": 40,
+      "total": 40,
+      "wrong_accepted": 0
+    },
+    "blind_all": {
+      "accepted": 2,
+      "clarified": 54,
+      "correct_accepted": 2,
+      "exact": {
+        "retrieval": 5,
+        "v1": 6,
+        "v2": 19
+      },
+      "fallback_matches": 7,
+      "matches": {
+        "retrieval": 5,
+        "v1": 6,
+        "v2": 19
+      },
+      "supported": 40,
+      "total": 56,
+      "wrong_accepted": 0
+    },
+    "blind_shared": {
+      "accepted": 0,
+      "clarified": 11,
+      "correct_accepted": 0,
+      "exact": {
+        "retrieval": 0,
+        "v1": 0,
+        "v2": 2
+      },
+      "fallback_matches": 0,
+      "matches": {
+        "retrieval": 0,
+        "v1": 0,
+        "v2": 2
+      },
+      "supported": 11,
+      "total": 11,
+      "wrong_accepted": 0
+    },
+    "blind_unseen_family": {
+      "accepted": 1,
+      "clarified": 5,
+      "correct_accepted": 1,
+      "exact": {
+        "retrieval": 0,
+        "v1": 3,
+        "v2": 5
+      },
+      "fallback_matches": 1,
+      "matches": {
+        "retrieval": 0,
+        "v1": 3,
+        "v2": 5
+      },
+      "supported": 6,
+      "total": 6,
+      "wrong_accepted": 0
+    },
+    "challenge": {
+      "accepted": 1,
+      "clarified": 23,
+      "correct_accepted": 1,
+      "exact": {
+        "retrieval": 5,
+        "v1": 2,
+        "v2": 12
+      },
+      "fallback_matches": 5,
+      "matches": {
+        "retrieval": 5,
+        "v1": 2,
+        "v2": 12
+      },
+      "supported": 24,
+      "total": 24,
+      "wrong_accepted": 0
+    },
+    "dimensions": {
+      "accepted": 217,
+      "clarified": 7,
+      "correct_accepted": 217,
+      "exact": {
+        "retrieval": 190,
+        "v1": 224,
+        "v2": 224
+      },
+      "fallback_matches": 223,
+      "matches": {
+        "retrieval": 190,
+        "v1": 224,
+        "v2": 224
+      },
+      "supported": 224,
+      "total": 224,
+      "wrong_accepted": 0
+    },
+    "test": {
+      "accepted": 414,
+      "clarified": 18,
+      "correct_accepted": 414,
+      "exact": {
+        "retrieval": 0,
+        "v1": 432,
+        "v2": 432
+      },
+      "fallback_matches": 414,
+      "matches": {
+        "retrieval": 0,
+        "v1": 432,
+        "v2": 432
+      },
+      "supported": 432,
+      "total": 432,
+      "wrong_accepted": 0
+    },
+    "unsupported": {
+      "accepted": 0,
+      "clarified": 16,
+      "correct_accepted": 0,
+      "exact": {
+        "retrieval": 0,
+        "v1": 0,
+        "v2": 0
+      },
+      "fallback_matches": 0,
+      "matches": {
+        "retrieval": 0,
+        "v1": 0,
+        "v2": 0
+      },
+      "supported": 0,
+      "total": 16,
+      "wrong_accepted": 0
+    },
+    "wording": {
+      "accepted": 66,
+      "clarified": 158,
+      "correct_accepted": 32,
+      "exact": {
+        "retrieval": 25,
+        "v1": 18,
+        "v2": 90
+      },
+      "fallback_matches": 55,
+      "matches": {
+        "retrieval": 25,
+        "v1": 18,
+        "v2": 90
+      },
+      "supported": 224,
+      "total": 224,
+      "wrong_accepted": 34
+    }
+  },
+  "score_only": {
+    "blind": {
+      "accepted": 12,
+      "clarified": 28,
+      "correct_accepted": 7,
+      "exact": {
+        "retrieval": 5,
+        "v1": 6,
+        "v2": 19
+      },
+      "fallback_matches": 11,
+      "matches": {
+        "retrieval": 5,
+        "v1": 6,
+        "v2": 19
+      },
+      "supported": 40,
+      "total": 40,
+      "wrong_accepted": 5
+    },
+    "challenge": {
+      "accepted": 4,
+      "clarified": 20,
+      "correct_accepted": 2,
+      "exact": {
+        "retrieval": 5,
+        "v1": 2,
+        "v2": 12
+      },
+      "fallback_matches": 4,
+      "matches": {
+        "retrieval": 5,
+        "v1": 2,
+        "v2": 12
+      },
+      "supported": 24,
+      "total": 24,
+      "wrong_accepted": 2
+    },
+    "dimensions": {
+      "accepted": 217,
+      "clarified": 7,
+      "correct_accepted": 217,
+      "exact": {
+        "retrieval": 190,
+        "v1": 224,
+        "v2": 224
+      },
+      "fallback_matches": 223,
+      "matches": {
+        "retrieval": 190,
+        "v1": 224,
+        "v2": 224
+      },
+      "supported": 224,
+      "total": 224,
+      "wrong_accepted": 0
+    },
+    "test": {
+      "accepted": 414,
+      "clarified": 18,
+      "correct_accepted": 414,
+      "exact": {
+        "retrieval": 0,
+        "v1": 432,
+        "v2": 432
+      },
+      "fallback_matches": 414,
+      "matches": {
+        "retrieval": 0,
+        "v1": 432,
+        "v2": 432
+      },
+      "supported": 432,
+      "total": 432,
+      "wrong_accepted": 0
+    },
+    "unsupported": {
+      "accepted": 7,
+      "clarified": 9,
+      "correct_accepted": 0,
+      "exact": {
+        "retrieval": 0,
+        "v1": 0,
+        "v2": 0
+      },
+      "fallback_matches": 0,
+      "matches": {
+        "retrieval": 0,
+        "v1": 0,
+        "v2": 0
+      },
+      "supported": 0,
+      "total": 16,
+      "wrong_accepted": 7
+    },
+    "wording": {
+      "accepted": 143,
+      "clarified": 81,
+      "correct_accepted": 66,
+      "exact": {
+        "retrieval": 25,
+        "v1": 18,
+        "v2": 90
+      },
+      "fallback_matches": 69,
+      "matches": {
+        "retrieval": 25,
+        "v1": 18,
+        "v2": 90
+      },
+      "supported": 224,
+      "total": 224,
+      "wrong_accepted": 77
+    }
+  },
+  "scores_sha256": "1cdba03a0ec1424050ac1802a9640e4d7654a67644928c8a9b1c7040a0006955",
+  "seen_text": {
+    "blind": 0,
+    "challenge": 0,
+    "dimensions": 105,
+    "test": 0,
+    "unsupported": 0,
+    "wording": 0
+  },
+  "threshold": 0.5
+}

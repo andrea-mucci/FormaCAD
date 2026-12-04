@@ -1,0 +1,24 @@
+{
+  "base_sha256": "77df9aa78a9b3ce4b714d941e0a6b52d85aca1b7c16156dbbc225311c151d3b9",
+  "calibration": 540,
+  "calibration_families": [
+    "disk/pocket/xholes/corners",
+    "disk/square/xposts/corners",
+    "plate/bore/xholes",
+    "plate/pocket/xposts/corners",
+    "plate/pocket/yposts/studs",
+    "plate/studs"
+  ],
+  "counts": {
+    "train": 7840,
+    "validation": 540
+  },
+  "distinct_training_texts": 7376,
+  "hashes": {
+    "calibration": "81ded99571a37d94667ef9ed8cc3166e2110ab63078da2e7c96bfe4b1d8267fb",
+    "fit": "0ccc3c371299a16ecfba47b9d1343938d11735962c7436f49a0223c2dd747d17"
+  },
+  "reordered_training": 5688,
+  "scope": "Local language experiment only. Rewordings inherit the reviewed parent and split. Calibration never enters fitting.",
+  "skipped": 0
+}

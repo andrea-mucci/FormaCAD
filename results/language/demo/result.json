@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "edit": {},
+      "max_bound_error_mm": 0.0,
+      "relative_difference": 0.0,
+      "sha256": "ccaebbefa32f1654d6672064a484696444de4f95b70b916912f4a9c97d6dd47e",
+      "step": "part.step",
+      "volume_mm3": 87200.721252463
+    },
+    {
+      "edit": {
+        "p3": 6.85
+      },
+      "max_bound_error_mm": 0.0,
+      "relative_difference": 0.0,
+      "sha256": "d174ce03b2b596b095fe6b32ade390436c4e19d217d3b55864015f88f8e7bf83",
+      "step": "edit-0.step",
+      "volume_mm3": 87183.10634245431
+    }
+  ],
+  "freecad": "1.1.4",
+  "graph_sha256": "57ef9a2ed10cafb2a72877e6ef5e34bf2d7ce807c8a321ce30d4102563181e23",
+  "id": "part",
+  "native_sha256": "d222f67441981e084c5cd4f8a7e731391bdc1d8c2952b365f6fcbe90cdb48739",
+  "occt": "7.8.0",
+  "ok": true,
+  "program_sha256": "0971a504d6329dad91bc511badb6b769f2a5acab83556d2e4eaf777478fdafa3",
+  "reference": "design.build"
+}

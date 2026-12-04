@@ -1,0 +1,271 @@
+{
+  "final": "plate",
+  "metadata": {
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "rect",
+            "-offset_x",
+            "-offset_y",
+            "length/2+0.005",
+            "slot_width/2+0.005"
+          ],
+          [
+            "rect",
+            "offset_x",
+            "-offset_y",
+            "length/2+0.005",
+            "slot_width/2+0.005"
+          ],
+          [
+            "rect",
+            "-offset_x",
+            "offset_y",
+            "length/2+0.005",
+            "slot_width/2+0.005"
+          ],
+          [
+            "rect",
+            "offset_x",
+            "offset_y",
+            "length/2+0.005",
+            "slot_width/2+0.005"
+          ],
+          [
+            "circle",
+            "hole_x",
+            "hole_y",
+            "hole_diameter/2+0.005",
+            "hole_diameter/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "length-slot_width-0.01",
+        "reason": "slot needs straight sides",
+        "type": "positive"
+      },
+      {
+        "expression": "length-slot_width-0.01",
+        "reason": "slot needs straight sides",
+        "type": "positive"
+      },
+      {
+        "expression": "length-slot_width-0.01",
+        "reason": "slot needs straight sides",
+        "type": "positive"
+      },
+      {
+        "expression": "length-slot_width-0.01",
+        "reason": "slot needs straight sides",
+        "type": "positive"
+      },
+      {
+        "expression": "depth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "hole_diameter-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "length-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "slot_width-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "width-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      }
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "h": "thickness",
+      "id": "plate",
+      "loops": [
+        [
+          [
+            "-width/2",
+            "-depth/2"
+          ],
+          [
+            "width/2",
+            "-depth/2"
+          ],
+          [
+            "width/2",
+            "depth/2"
+          ],
+          [
+            "-width/2",
+            "depth/2"
+          ],
+          [
+            "-width/2",
+            "-depth/2"
+          ]
+        ],
+        [
+          [
+            "-offset_x-(length-slot_width)/2",
+            "-offset_y-slot_width/2"
+          ],
+          [
+            "-offset_x+(length-slot_width)/2",
+            "-offset_y-slot_width/2"
+          ],
+          [
+            "-offset_x+length/2",
+            "-offset_y",
+            "-offset_x+(length-slot_width)/2",
+            "-offset_y+slot_width/2"
+          ],
+          [
+            "-offset_x-(length-slot_width)/2",
+            "-offset_y+slot_width/2"
+          ],
+          [
+            "-offset_x-length/2",
+            "-offset_y",
+            "-offset_x-(length-slot_width)/2",
+            "-offset_y-slot_width/2"
+          ]
+        ],
+        [
+          [
+            "offset_x-(length-slot_width)/2",
+            "-offset_y-slot_width/2"
+          ],
+          [
+            "offset_x+(length-slot_width)/2",
+            "-offset_y-slot_width/2"
+          ],
+          [
+            "offset_x+length/2",
+            "-offset_y",
+            "offset_x+(length-slot_width)/2",
+            "-offset_y+slot_width/2"
+          ],
+          [
+            "offset_x-(length-slot_width)/2",
+            "-offset_y+slot_width/2"
+          ],
+          [
+            "offset_x-length/2",
+            "-offset_y",
+            "offset_x-(length-slot_width)/2",
+            "-offset_y-slot_width/2"
+          ]
+        ],
+        [
+          [
+            "-offset_x-(length-slot_width)/2",
+            "offset_y-slot_width/2"
+          ],
+          [
+            "-offset_x+(length-slot_width)/2",
+            "offset_y-slot_width/2"
+          ],
+          [
+            "-offset_x+length/2",
+            "offset_y",
+            "-offset_x+(length-slot_width)/2",
+            "offset_y+slot_width/2"
+          ],
+          [
+            "-offset_x-(length-slot_width)/2",
+            "offset_y+slot_width/2"
+          ],
+          [
+            "-offset_x-length/2",
+            "offset_y",
+            "-offset_x-(length-slot_width)/2",
+            "offset_y-slot_width/2"
+          ]
+        ],
+        [
+          [
+            "offset_x-(length-slot_width)/2",
+            "offset_y-slot_width/2"
+          ],
+          [
+            "offset_x+(length-slot_width)/2",
+            "offset_y-slot_width/2"
+          ],
+          [
+            "offset_x+length/2",
+            "offset_y",
+            "offset_x+(length-slot_width)/2",
+            "offset_y+slot_width/2"
+          ],
+          [
+            "offset_x-(length-slot_width)/2",
+            "offset_y+slot_width/2"
+          ],
+          [
+            "offset_x-length/2",
+            "offset_y",
+            "offset_x-(length-slot_width)/2",
+            "offset_y-slot_width/2"
+          ]
+        ],
+        [
+          [
+            "hole_x+hole_diameter/2",
+            "hole_y"
+          ],
+          [
+            "hole_x",
+            "hole_y+hole_diameter/2",
+            "hole_x-hole_diameter/2",
+            "hole_y"
+          ],
+          [
+            "hole_x",
+            "hole_y-hole_diameter/2",
+            "hole_x+hole_diameter/2",
+            "hole_y"
+          ]
+        ]
+      ],
+      "op": "extrude",
+      "z": 0
+    }
+  ],
+  "parameters": {
+    "depth": 72,
+    "hole_diameter": 12,
+    "hole_x": -5,
+    "hole_y": 3,
+    "length": 20,
+    "offset_x": 34,
+    "offset_y": 23,
+    "slot_width": 7,
+    "thickness": 8,
+    "width": 104
+  }
+}

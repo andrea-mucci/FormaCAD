@@ -1,0 +1,21 @@
+{
+  "batch_size": 5,
+  "checks": 80,
+  "edits": 40,
+  "failed": 0,
+  "freecad": [
+    "1.1.4"
+  ],
+  "jobs": 3,
+  "max_bound_error_mm": 1.7763568394002505e-15,
+  "max_relative_difference": 0.0,
+  "occt": [
+    "7.8.0"
+  ],
+  "passed": 40,
+  "records_sha256": "6b7744b47dc4d5275a7f4710bcf673bff39c9e82fac94e046e05f2607fd595bf",
+  "reference": "verified input BREP",
+  "seconds": 18.027,
+  "timeout_seconds": 600,
+  "total": 40
+}

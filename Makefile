@@ -88,3 +88,16 @@ hybrid-evaluate:
 hybrid-demo:
 	$(PY) -m cadbench.hybrid --checkpoint "$(CHECKPOINT)" --output "$(OUT)" --edit 'Set @3 to 6 mm' 'Make a plate of width 100.6 mm, depth 80.5 mm, thickness 2.18 cm. Add a centered round boss of diameter 0.18 in and height 0.31 cm. Add round posts with the same diameter as the center feature and height 5.3 mm at plus and minus a quarter of the depth on the Y axis. Drill through holes at all four combinations of quarter width and quarter depth offsets with the same diameter as the axis pair.'
 CHECKPOINT ?= weights/hybrid.pt
+
+.PHONY: language-data language-train language-references language-evaluate language-report
+language-data:
+	$(PY) -m cadbench.language prepare
+language-train:
+	$(PY) -m cadbench.language train
+	$(PY) -m cadbench.language calibrate
+language-references:
+	$(PY) -m cadbench.language_eval references --jobs $(JOBS)
+language-evaluate:
+	$(PY) -m cadbench.language_eval evaluate --jobs $(JOBS)
+language-report:
+	$(PY) scripts/language-report.py "$(OUT).html"
