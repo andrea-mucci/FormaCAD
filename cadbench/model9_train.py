@@ -257,14 +257,14 @@ def train(path, extra=(), epochs=8, *, architecture=None):
     fit(path, rows, count, epochs, architecture)
 
 
-def fit(path, rows, count, epochs, architecture, *, lr=0.003):
+def fit(path, rows, count, epochs, architecture, *, lr=0.003, device="cpu", batch_size=64):
     vocab = {t: i + 2 for i, t in enumerate(sorted({t for words, _ in rows for t in words}))}
     x = torch.zeros((len(rows), max(len(words) for words, _ in rows)), dtype=torch.long)
     y = torch.full((*x.shape, 4), -100, dtype=torch.long)
     for i, (words, labels) in enumerate(rows):
         x[i, : len(words)] = torch.tensor([vocab[t] for t in words])
         y[i, : len(words)] = torch.tensor(labels)
-    net = m.Reader(vocab, **(architecture or {}))
+    net = m.Reader(vocab, **(architecture or {})).to(device)
     print(sum(p.numel() for p in net.parameters()), len(rows), flush=True)
     opt = torch.optim.AdamW(net.parameters(), lr=lr)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs, eta_min=0.0003)
@@ -272,7 +272,7 @@ def fit(path, rows, count, epochs, architecture, *, lr=0.003):
     for epoch in range(epochs):
         losses = []
         lengths = x.ne(0).sum(1)
-        batches = (lengths + torch.rand(len(rows)) * 16).argsort().split(64)
+        batches = (lengths + torch.rand(len(rows)) * 16).argsort().split(batch_size)
         for b in torch.randperm(len(batches)):
             ids = batches[b]
             z = x[ids]
@@ -280,7 +280,8 @@ def fit(path, rows, count, epochs, architecture, *, lr=0.003):
             z = z[:, :n]
             target = y[ids, :n]
             z = z.masked_fill((torch.rand(z.shape) < 0.025) & z.ne(0), 1)
-            heads = net(z, target[:, :, 0])
+            target = target.to(device)
+            heads = net(z.to(device), target[:, :, 0])
             loss = sum(
                 cross_entropy(head.transpose(1, 2), target[:, :, j])
                 for j, head in enumerate(heads)
@@ -297,7 +298,7 @@ def fit(path, rows, count, epochs, architecture, *, lr=0.003):
     save_atomic(
         dict(
             vocab=vocab,
-            state=net.state_dict(),
+            state=net.cpu().state_dict(),
             loss=history,
             synthetic=count,
             extra=len(rows) - count,

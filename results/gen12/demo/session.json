@@ -1,0 +1,1262 @@
+{
+  "version": 11,
+  "initial": {
+    "parameters": {
+      "width": 210.0,
+      "depth": 96.0,
+      "thickness": 12.0,
+      "f1_x": -80.0,
+      "f1_y": 28.0,
+      "f1_diameter": 10.0,
+      "f2_x": -80.0,
+      "f3_y": 0.0,
+      "f3_length": 30.0,
+      "f3_width": 18.0,
+      "f4_x": 4.0,
+      "f4_y": 24.0,
+      "f4_height": 6.0,
+      "f6_y": 0.0,
+      "f6_recess": 5.0,
+      "f7_x": 82.0
+    },
+    "features": [
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "length": "f3_length",
+        "width": "f3_width"
+      },
+      {
+        "kind": "boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "height": "f4_height"
+      },
+      {
+        "kind": "boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f5_x",
+        "y": "f5_y",
+        "diameter": "f5_diameter",
+        "height": "f5_height"
+      },
+      {
+        "kind": "pocket",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f6_x",
+        "y": "f6_y",
+        "diameter": "f6_diameter",
+        "recess": "f6_recess"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f7_x",
+        "y": "f7_y",
+        "diameter": "f7_diameter"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f8_x",
+        "y": "f8_y",
+        "diameter": "f8_diameter"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_y": {
+        "source": "f1_y",
+        "scale": -1,
+        "offset": 0
+      },
+      "f2_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_x": {
+        "source": "f4_x",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_y": {
+        "source": "f4_y",
+        "scale": -1,
+        "offset": 0
+      },
+      "f5_diameter": {
+        "source": "f4_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_height": {
+        "source": "f4_height",
+        "scale": 1,
+        "offset": 0
+      },
+      "f7_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f7_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f8_x": {
+        "source": "f7_x",
+        "scale": 1,
+        "offset": 0
+      },
+      "f8_y": {
+        "source": "f2_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f8_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 0.5
+          },
+          {
+            "source": "f4_x",
+            "scale": 0.5
+          }
+        ],
+        "offset": 0.0
+      },
+      "f4_diameter": {
+        "source": "f1_diameter",
+        "scale": 2,
+        "offset": 2.0
+      },
+      "f6_diameter": {
+        "source": "f5_diameter",
+        "scale": 1,
+        "offset": 2.0
+      },
+      "f6_x": {
+        "terms": [
+          {
+            "source": "f4_x",
+            "scale": 0.5
+          },
+          {
+            "source": "f7_x",
+            "scale": 0.5
+          }
+        ],
+        "offset": 0.0
+      }
+    }
+  },
+  "request": {
+    "parameters": {
+      "width": 210.0,
+      "depth": 96.0,
+      "thickness": 12.0,
+      "f1_x": -80.0,
+      "f1_y": 28.0,
+      "f1_diameter": 12.0,
+      "f2_x": -80.0,
+      "f3_y": 0.0,
+      "f3_length": 30.0,
+      "f3_width": 18.0,
+      "f4_x": 4.0,
+      "f4_y": 24.0,
+      "f4_height": 7.0,
+      "f6_y": 0.0,
+      "f6_recess": 11.5,
+      "f7_x": 82.0
+    },
+    "features": [
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "length": "f3_length",
+        "width": "f3_width"
+      },
+      {
+        "kind": "boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "height": "f4_height"
+      },
+      {
+        "kind": "boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f5_x",
+        "y": "f5_y",
+        "diameter": "f5_diameter",
+        "height": "f5_height"
+      },
+      {
+        "kind": "pocket",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f6_x",
+        "y": "f6_y",
+        "diameter": "f6_diameter",
+        "recess": "f6_recess"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f7_x",
+        "y": "f7_y",
+        "diameter": "f7_diameter"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f8_x",
+        "y": "f8_y",
+        "diameter": "f8_diameter"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_y": {
+        "source": "f1_y",
+        "scale": -1,
+        "offset": 0
+      },
+      "f2_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_x": {
+        "source": "f4_x",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_y": {
+        "source": "f4_y",
+        "scale": -1,
+        "offset": 0
+      },
+      "f5_diameter": {
+        "source": "f4_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_height": {
+        "source": "f4_height",
+        "scale": 1,
+        "offset": 0
+      },
+      "f7_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f7_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f8_x": {
+        "source": "f7_x",
+        "scale": 1,
+        "offset": 0
+      },
+      "f8_y": {
+        "source": "f2_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f8_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 0.5
+          },
+          {
+            "source": "f4_x",
+            "scale": 0.5
+          }
+        ],
+        "offset": 0.0
+      },
+      "f4_diameter": {
+        "source": "f1_diameter",
+        "scale": 2,
+        "offset": 2.0
+      },
+      "f6_diameter": {
+        "source": "f5_diameter",
+        "scale": 1,
+        "offset": 2.0
+      },
+      "f6_x": {
+        "terms": [
+          {
+            "source": "f4_x",
+            "scale": 0.5
+          },
+          {
+            "source": "f7_x",
+            "scale": 0.5
+          }
+        ],
+        "offset": 0.0
+      }
+    }
+  },
+  "focus": "f6_recess",
+  "pending": null,
+  "undo": [
+    {
+      "request": {
+        "parameters": {
+          "width": 210.0,
+          "depth": 96.0,
+          "thickness": 12.0,
+          "f1_x": -80.0,
+          "f1_y": 28.0,
+          "f1_diameter": 10.0,
+          "f2_x": -80.0,
+          "f3_y": 0.0,
+          "f3_length": 30.0,
+          "f3_width": 18.0,
+          "f4_x": 4.0,
+          "f4_y": 24.0,
+          "f4_height": 6.0,
+          "f6_y": 0.0,
+          "f6_recess": 5.0,
+          "f7_x": 82.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "length": "f3_length",
+            "width": "f3_width"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter",
+            "height": "f4_height"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "diameter": "f5_diameter",
+            "height": "f5_height"
+          },
+          {
+            "kind": "pocket",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "diameter": "f6_diameter",
+            "recess": "f6_recess"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f7_x",
+            "y": "f7_y",
+            "diameter": "f7_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f8_x",
+            "y": "f8_y",
+            "diameter": "f8_diameter"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "source": "f1_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_x": {
+            "source": "f4_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_y": {
+            "source": "f4_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f5_diameter": {
+            "source": "f4_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_height": {
+            "source": "f4_height",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_x": {
+            "source": "f7_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_y": {
+            "source": "f2_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          },
+          "f4_diameter": {
+            "source": "f1_diameter",
+            "scale": 2,
+            "offset": 2.0
+          },
+          "f6_diameter": {
+            "source": "f5_diameter",
+            "scale": 1,
+            "offset": 2.0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f7_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          }
+        }
+      },
+      "focus": null
+    },
+    {
+      "request": {
+        "parameters": {
+          "width": 210.0,
+          "depth": 96.0,
+          "thickness": 12.0,
+          "f1_x": -80.0,
+          "f1_y": 28.0,
+          "f1_diameter": 11.0,
+          "f2_x": -80.0,
+          "f3_y": 0.0,
+          "f3_length": 30.0,
+          "f3_width": 18.0,
+          "f4_x": 4.0,
+          "f4_y": 24.0,
+          "f4_height": 6.0,
+          "f6_y": 0.0,
+          "f6_recess": 5.0,
+          "f7_x": 82.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "length": "f3_length",
+            "width": "f3_width"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter",
+            "height": "f4_height"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "diameter": "f5_diameter",
+            "height": "f5_height"
+          },
+          {
+            "kind": "pocket",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "diameter": "f6_diameter",
+            "recess": "f6_recess"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f7_x",
+            "y": "f7_y",
+            "diameter": "f7_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f8_x",
+            "y": "f8_y",
+            "diameter": "f8_diameter"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "source": "f1_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_x": {
+            "source": "f4_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_y": {
+            "source": "f4_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f5_diameter": {
+            "source": "f4_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_height": {
+            "source": "f4_height",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_x": {
+            "source": "f7_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_y": {
+            "source": "f2_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          },
+          "f4_diameter": {
+            "source": "f1_diameter",
+            "scale": 2,
+            "offset": 2.0
+          },
+          "f6_diameter": {
+            "source": "f5_diameter",
+            "scale": 1,
+            "offset": 2.0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f7_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          }
+        }
+      },
+      "focus": "f1_diameter"
+    },
+    {
+      "request": {
+        "parameters": {
+          "width": 210.0,
+          "depth": 96.0,
+          "thickness": 12.0,
+          "f1_x": -80.0,
+          "f1_y": 28.0,
+          "f1_diameter": 11.0,
+          "f2_x": -80.0,
+          "f3_y": 0.0,
+          "f3_length": 30.0,
+          "f3_width": 18.0,
+          "f4_x": 4.0,
+          "f4_y": 24.0,
+          "f4_height": 7.0,
+          "f6_y": 0.0,
+          "f6_recess": 5.0,
+          "f7_x": 82.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "length": "f3_length",
+            "width": "f3_width"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter",
+            "height": "f4_height"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "diameter": "f5_diameter",
+            "height": "f5_height"
+          },
+          {
+            "kind": "pocket",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "diameter": "f6_diameter",
+            "recess": "f6_recess"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f7_x",
+            "y": "f7_y",
+            "diameter": "f7_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f8_x",
+            "y": "f8_y",
+            "diameter": "f8_diameter"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "source": "f1_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_x": {
+            "source": "f4_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_y": {
+            "source": "f4_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f5_diameter": {
+            "source": "f4_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_height": {
+            "source": "f4_height",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_x": {
+            "source": "f7_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_y": {
+            "source": "f2_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          },
+          "f4_diameter": {
+            "source": "f1_diameter",
+            "scale": 2,
+            "offset": 2.0
+          },
+          "f6_diameter": {
+            "source": "f5_diameter",
+            "scale": 1,
+            "offset": 2.0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f7_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          }
+        }
+      },
+      "focus": "f4_height"
+    },
+    {
+      "request": {
+        "parameters": {
+          "width": 210.0,
+          "depth": 96.0,
+          "thickness": 12.0,
+          "f1_x": -80.0,
+          "f1_y": 28.0,
+          "f1_diameter": 12.0,
+          "f2_x": -80.0,
+          "f3_y": 0.0,
+          "f3_length": 30.0,
+          "f3_width": 18.0,
+          "f4_x": 4.0,
+          "f4_y": 24.0,
+          "f4_height": 7.0,
+          "f6_y": 0.0,
+          "f6_recess": 5.0,
+          "f7_x": 82.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "length": "f3_length",
+            "width": "f3_width"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter",
+            "height": "f4_height"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "diameter": "f5_diameter",
+            "height": "f5_height"
+          },
+          {
+            "kind": "pocket",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "diameter": "f6_diameter",
+            "recess": "f6_recess"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f7_x",
+            "y": "f7_y",
+            "diameter": "f7_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f8_x",
+            "y": "f8_y",
+            "diameter": "f8_diameter"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "source": "f1_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_x": {
+            "source": "f4_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_y": {
+            "source": "f4_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f5_diameter": {
+            "source": "f4_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_height": {
+            "source": "f4_height",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f7_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_x": {
+            "source": "f7_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_y": {
+            "source": "f2_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f8_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          },
+          "f4_diameter": {
+            "source": "f1_diameter",
+            "scale": 2,
+            "offset": 2.0
+          },
+          "f6_diameter": {
+            "source": "f5_diameter",
+            "scale": 1,
+            "offset": 2.0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f4_x",
+                "scale": 0.5
+              },
+              {
+                "source": "f7_x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0
+          }
+        }
+      },
+      "focus": "f1_diameter"
+    }
+  ],
+  "history": [
+    {
+      "text": "Set feature 1 diameter to 11 mm",
+      "status": "applied",
+      "reply": "f1_diameter = 11 mm (independent). Review the resulting design.",
+      "changed_mm": {
+        "f1_diameter": 11.0,
+        "f2_diameter": 11.0,
+        "f4_diameter": 24.0,
+        "f7_diameter": 11.0,
+        "f8_diameter": 11.0,
+        "f5_diameter": 24.0,
+        "f6_diameter": 26.0
+      },
+      "request_sha256": "dcac5c543e10ae904f44f8cad03ce3e142cbf781e70ba38e47bb0b50b4dee6e0",
+      "route": "grammar",
+      "command": "Set feature 1 diameter to 11 mm",
+      "trace": {}
+    },
+    {
+      "text": "Set feature 4 height to 7 mm",
+      "status": "applied",
+      "reply": "f4_height = 7 mm (independent). Review the resulting design.",
+      "changed_mm": {
+        "f4_height": 7.0,
+        "f5_height": 7.0
+      },
+      "request_sha256": "764cc8a57757c5cc8443eda20a35fed9f01d62079bf98352f2feab8b181de474",
+      "route": "grammar",
+      "command": "Set feature 4 height to 7 mm",
+      "trace": {}
+    },
+    {
+      "text": "Could you make the previous dimension 12 mm instead?",
+      "status": "applied",
+      "reply": "Interpreted as \u201cset parameter f1_diameter to 12 mm\u201d. f1_diameter = 12 mm (independent). Review the resulting design.",
+      "changed_mm": {
+        "f1_diameter": 12.0,
+        "f2_diameter": 12.0,
+        "f4_diameter": 26.0,
+        "f7_diameter": 12.0,
+        "f8_diameter": 12.0,
+        "f5_diameter": 26.0,
+        "f6_diameter": 28.0
+      },
+      "request_sha256": "b442636989329c211df0b7454134d6661ac88e4c98a43b6e501d52ab12bee3e0",
+      "route": "neural",
+      "command": "set parameter f1_diameter to 12 mm",
+      "trace": {
+        "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+        "action": "set",
+        "slot": "earlier",
+        "field": "diameter",
+        "memory": [
+          "f4_height",
+          "f1_diameter"
+        ],
+        "owner": null,
+        "length": "12 mm",
+        "scores": {
+          "action": 0.999,
+          "slot": 1.0,
+          "field": 1.0
+        }
+      }
+    },
+    {
+      "text": "Set the pocket depth to 18 mm",
+      "status": "refused",
+      "reply": "recess must leave material below its floor",
+      "changed_mm": {},
+      "request_sha256": "b442636989329c211df0b7454134d6661ac88e4c98a43b6e501d52ab12bee3e0",
+      "route": "grammar",
+      "command": "Set the pocket depth to 18 mm",
+      "trace": {}
+    },
+    {
+      "text": "set parameter f6_recess to 11.5 mm",
+      "status": "applied",
+      "reply": "f6_recess = 11.5 mm (independent). Review the resulting design.",
+      "changed_mm": {
+        "f6_recess": 11.5
+      },
+      "request_sha256": "f6980ff86092c91fa9b68edf2b3a6842fc5a401fbb49188de2037c1d0da3caf5",
+      "route": "grammar",
+      "command": "set parameter f6_recess to 11.5 mm",
+      "trace": {}
+    }
+  ],
+  "status": "applied",
+  "reply": "f6_recess = 11.5 mm (independent). Review the resulting design."
+}

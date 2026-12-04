@@ -1,0 +1,81 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 16,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_diameter": "Dimensions.Param_f1_diameter",
+    "f1_x": "Dimensions.Param_f1_x",
+    "f1_y": "Dimensions.Param_f1_y",
+    "f2_x": "Dimensions.Param_f2_x",
+    "f3_length": "Dimensions.Param_f3_length",
+    "f3_width": "Dimensions.Param_f3_width",
+    "f3_y": "Dimensions.Param_f3_y",
+    "f4_height": "Dimensions.Param_f4_height",
+    "f4_x": "Dimensions.Param_f4_x",
+    "f4_y": "Dimensions.Param_f4_y",
+    "f6_recess": "Dimensions.Param_f6_recess",
+    "f6_y": "Dimensions.Param_f6_y",
+    "f7_x": "Dimensions.Param_f7_x",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "tool1": "Feature001",
+    "result2": "Feature002",
+    "tool3": "Feature003",
+    "result4": "Feature004",
+    "tool5": "Extrusion",
+    "result6": "Feature005",
+    "tool7": "Feature006",
+    "result8": "Feature007",
+    "tool9": "Feature008",
+    "result10": "Feature009",
+    "tool11": "Feature010",
+    "result12": "Feature011",
+    "tool13": "Feature012",
+    "result14": "Feature013",
+    "tool15": "Feature014",
+    "result16": "Feature015"
+  },
+  "final": "Feature015",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 230363.18627179886
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "f1_x": -76,
+        "f7_x": 78
+      },
+      "volume_mm3": 230363.1862717988
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "f1_diameter": 9
+      },
+      "volume_mm3": 232413.07547826617
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "f1_y": 25,
+        "f4_height": 4,
+        "f4_y": 21
+      },
+      "volume_mm3": 227177.6113210588
+    }
+  ]
+}

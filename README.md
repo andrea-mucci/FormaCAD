@@ -2,6 +2,27 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-12 results and setup](GEN12.md)** · [Transformer scaling](MODEL12.md) · [Human training data](HUMAN12.md) · [Learned correction](REPAIR12.md)
+
+Gen-12 supports plates with up to eight linked features. The [worked example](GEN12.md#try-the-example) builds an eight-feature part, edits a shared diameter and suggests a verified alternative for an impossible pocket depth. Download the [editable FreeCAD part](results/gen12/demo/native/part.FCStd), [CadQuery program](results/gen12/demo/native/part.py) or [offline editor](results/gen12/demo/review.html).
+
+The combined reader verified **10/10 labelled designs** and **5/10 freer descriptions** of the same layouts. Explicit rules accounted for four of those five successes. Learned correction reduced candidate checks from 1,496 to 246 across 88 cases and matched the nearest alternatives in 60/74 feasible cases. Use `/fit` for a guaranteed nearest grid result.
+
+After [local setup](#run-locally), build the offline benchmark explorer and try the conversation in a fresh folder.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+mkdir -p runs
+"$py" scripts/gen12-report.py runs/gen12-results.html
+prompt=$("$py" -c 'from cadbench.example12 import PART; print(PART)')
+"$py" -m cadbench.chat12 --prompt "$prompt" --output runs/my-chat12
+```
+
+Use `--mode gen12` for a single proposal. Review dimensions and live links before export. The public design readers use synthetic training data. Historical descriptions train a separate field ranker. The [private training workflow](HUMAN12.md) supports consented human descriptions.
+
+## Gen-11
+
 **[Gen-11 results and setup](GEN11.md)** · [Longer designs](MODEL11.md) · [Neural editing](DIALOG11.md) · [Historical training data](HUMAN11.md)
 
 Gen-11 adds four to six linked features, a contextual numeric edit model and a geometry search for rejected dimensions. The [worked example](GEN11.md#try-the-complete-example) returns to an earlier dimension, builds a midpoint relationship and finds a feasible pocket depth. Download the [editable FreeCAD part](results/gen11/demo/native/part.FCStd) or [offline review](results/gen11/demo/review.html).

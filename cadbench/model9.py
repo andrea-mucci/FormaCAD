@@ -63,8 +63,9 @@ def scan(text, *, max_features=3, limit=old.LIMIT):
         elif word == "in" and (not ts or ts[-1].word != "<n>"):
             word = "inside"
         else:
-            if max_features > 3 and word in ("fourth", "fifth", "sixth"):
-                word = "ref" + str(4 + ("fourth", "fifth", "sixth").index(word))
+            ordinals = ("fourth", "fifth", "sixth", "seventh", "eighth")
+            if max_features > 3 and word in ordinals[: max_features - 3]:
+                word = "ref" + str(4 + ordinals.index(word))
             word = ALIASES.get(word, old.ALIASES.get(word, word))
         ts.append(old.Token(*m.span(), word))
     require(0 < len(ts) <= limit, ASK)
@@ -181,7 +182,7 @@ def replay(candidate):
     return w.lower(candidate["trace"])["request"]
 
 
-REFS = tuple(f"ref{i}" for i in range(1, 7))
+REFS = tuple(f"ref{i}" for i in range(1, 9))
 
 
 def _resolve(words, ops):
@@ -298,9 +299,29 @@ def validate_labels(row):
     return result["trace"]["evidence"]
 
 
+def _best_two(scores, slots):
+    """Keep the two strongest partial bijections for each occupied set.
+
+    Future scores depend only on the remaining slots. This preserves both
+    the optimum and the ambiguity margin without enumerating n! orders.
+    """
+    states = {0: [(0.0, ())]}
+    for row in scores.tolist():
+        following = {}
+        for mask, prefix in states.items():
+            for k in slots:
+                if mask & (1 << k):
+                    continue
+                options = following.setdefault(mask | (1 << k), [])
+                options.extend((score + row[k], order + (k,)) for score, order in prefix)
+                options.sort(reverse=True)
+                del options[2:]
+        states = following
+    return next(iter(states.values()))
+
+
 def _assign(ts, heads, *, max_features=3):
     """Find the most likely bijection between predicted field mentions and eligible operations."""
-    from itertools import permutations
 
     tag, owner, sign, source = [v[0].softmax(-1) for v in heads]
     labels = [[i, -100, -100, -100] for i in tag.argmax(-1).tolist()]
@@ -314,13 +335,7 @@ def _assign(ts, heads, *, max_features=3):
         if not slots:
             continue
         scores = owner[positions].clamp_min(1e-9).log()
-        ranking = sorted(
-            (
-                (sum(float(scores[j, k]) for j, k in enumerate(order)), order)
-                for order in permutations(slots)
-            ),
-            reverse=True,
-        )
+        ranking = _best_two(scores, slots)
         require(len(ranking) == 1 or ranking[0][0] - ranking[1][0] > 0.45, ASK)
         for i, k in zip(positions, ranking[0][1], strict=True):
             s = int(sign[i].argmax())

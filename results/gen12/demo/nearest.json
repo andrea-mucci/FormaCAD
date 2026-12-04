@@ -1,0 +1,240 @@
+{
+  "state_sha256": "5b8a6692b9b29a8e574369f8c00bc44275abe268c06406ed7c05e7af8f1c1344",
+  "field": "f6_recess",
+  "requested_mm": 18.0,
+  "tolerance_mm": 9.0,
+  "step_mm": 0.5,
+  "failure": {
+    "ok": false,
+    "stage": "constraints",
+    "edit": null,
+    "reason": "recess must leave material below its floor",
+    "checked": []
+  },
+  "attempts": [
+    {
+      "value_mm": 17.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 18.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 17.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 19.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 16.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 19.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 16.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 20.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 15.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 20.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 15.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 21.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 14.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 21.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 14.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 22.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 13.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 22.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 13.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 23.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 12.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 23.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 12.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 24.0,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    },
+    {
+      "value_mm": 11.5,
+      "ok": true,
+      "checked": [
+        {
+          "edit": {},
+          "volume_mm3": 230363.186272,
+          "relative_difference": 0.0
+        }
+      ]
+    },
+    {
+      "value_mm": 24.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    }
+  ],
+  "choices": [
+    {
+      "value_mm": 11.5,
+      "delta_mm": -6.5,
+      "changed_mm": {
+        "f6_recess": [
+          5.0,
+          11.5
+        ]
+      },
+      "command": "set parameter f6_recess to 11.5 mm"
+    }
+  ]
+}

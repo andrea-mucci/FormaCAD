@@ -23,12 +23,20 @@ def write_json(path, data):
         f.write("\n")
 
 
-def run(state, root, read=input, write=print):
+def run(state, root, read=input, write=print, *, mode="gen11"):
+    modern = mode == "gen12"
+    help_text = HELP
+    if modern:
+        help_text += "\n/predict-fit TOLERANCE STEP ranks possible corrections before checking geometry. Use /fit for a guaranteed nearest grid result."
     root.mkdir(parents=True, exist_ok=False)
-    write(HELP)
+    write(help_text)
     while True:
         folder = chat10.snapshot(
-            root, state, mode="gen11", route="Gen-11 conversation", review=dialog11.reviewed
+            root,
+            state,
+            mode=mode,
+            route=mode.title() + " conversation" if modern else "Gen-11 conversation",
+            review=dialog11.reviewed,
         )
         write(state["reply"])
         if state["history"]:
@@ -54,17 +62,20 @@ def run(state, root, read=input, write=print):
                 if text == "/quit":
                     return state
                 if text == "/help":
-                    write(HELP)
+                    write(help_text)
                 elif text == "/fields":
                     for key, value in sorted(affine.expand_parameters(state["request"]).items()):
                         linked = key in state["request"].get("relations", {})
                         write(f"{key} = {value:g} mm" + (" (linked)" if linked else ""))
                 elif cmd == "/rank":
-                    from . import human11
+                    if modern:
+                        from . import human12 as ranker
+                    else:
+                        from . import human11 as ranker
 
                     description = " ".join(args)
                     require(0 < len(description) <= 512, "Give a short field description.")
-                    ranks = human11.suggestions(human11.load(), description, state["request"])
+                    ranks = ranker.suggestions(ranker.load(), description, state["request"])
                     write(
                         "Suggested independent fields. Check the names before editing. No change applied."
                     )
@@ -74,16 +85,26 @@ def run(state, root, read=input, write=print):
                     path = folder / "request.json"
                     write_json(path, dialog11.reviewed(state))
                     write(f"Review before export · {path}")
-                elif cmd == "/fit":
+                elif cmd == "/fit" or (modern and cmd == "/predict-fit"):
                     report = None
-                    require(len(args) == 2, "Use /fit TOLERANCE STEP in mm.")
-                    report = repair11.suggest(state, *args)
+                    require(len(args) == 2, f"Use {cmd} TOLERANCE STEP in mm.")
+                    if cmd == "/predict-fit":
+                        from . import repair12 as engine
+                    else:
+                        engine = repair11
+                    report = engine.suggest(state, *args)
                     searches += 1
                     path = folder / f"search-{searches}.json"
                     write_json(path, report)
                     write(
                         f"Requested {report['field']} = {report['requested_mm']:g} mm. No change applied. Details in {path}"
                     )
+                    if cmd == "/predict-fit" and report["choices"]:
+                        write(
+                            "Nearest grid distance verified."
+                            if report["nearest_certified"]
+                            else "Geometry verified. A closer value may exist. Use /fit to check."
+                        )
                     if not report["choices"]:
                         write("No different verified value on this grid.")
                     for i, choice in enumerate(report["choices"], 1):
@@ -94,7 +115,7 @@ def run(state, root, read=input, write=print):
                     require(
                         report is not None and len(args) == 1, "Run /fit first and choose /apply N."
                     )
-                    state = repair11.apply(state, report, int(args[0]))
+                    state = engine.apply(state, report, int(args[0]))
                     break
                 elif cmd.startswith("/"):
                     write("Unknown command. Enter /help.")
@@ -105,18 +126,32 @@ def run(state, root, read=input, write=print):
                 write(str(exc))
 
 
-def main():
+def main(*, mode="gen11"):
     p = argparse.ArgumentParser(description=__doc__)
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt")
     source.add_argument("--reviewed", type=Path)
     source.add_argument("--resume", type=Path)
     p.add_argument("--output", type=Path, required=True)
+    if mode == "gen12":
+        p.add_argument(
+            "--long-weights",
+            type=Path,
+            help="Choose a Gen-12 reader to compare with the standard fallback readers",
+        )
     args = p.parse_args()
+    custom = getattr(args, "long_weights", None)
+    if custom and args.prompt is None:
+        p.error("--long-weights requires --prompt")
     root = args.output
     try:
         if args.prompt is not None:
-            proposal = cad_request.propose(args.prompt, "gen11")
+            if custom:
+                from . import gen12
+
+                proposal = gen12.load(long_weights=custom).inspect(args.prompt)
+            else:
+                proposal = cad_request.propose(args.prompt, mode)
             root.mkdir(parents=True, exist_ok=False)
             page = cad_request.review(proposal, root / "initial")
             print("Review", page.resolve().as_uri())
@@ -139,7 +174,7 @@ def main():
             state = dialog11.load(args.resume)
         else:
             state = dialog11.start(json.loads(args.reviewed.read_text()))
-        run(state, root)
+        run(state, root, mode=mode)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         p.error(str(exc))
     except (EOFError, KeyboardInterrupt):

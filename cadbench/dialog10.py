@@ -15,7 +15,7 @@ from .placement import STOCK
 # Deliberately narrow. A shared parameter, a reflected edge distance or an
 # angular field needs a different interpretation of "move its X by 2 mm".
 KINDS = {"hole", "boss", "rectangle", "pocket", "slot_x", "slot_y", "square"}
-ORDINALS = ("first", "second", "third", "fourth", "fifth", "sixth")
+ORDINALS = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth")
 NUMBER = r"(?:\d+/[1-9]\d*|\d+(?:\.\d+)?|\.\d+)"
 LENGTH = re.compile(rf'([+-]?{NUMBER})\s*(mm|cm|in|inch|inches|")?')
 FACTORS = {"mm": 1, "cm": 10, "in": 25.4, "inch": 25.4, "inches": 25.4, '"': 25.4}
@@ -76,8 +76,12 @@ def clean(text):
 def clean11(text):
     # Qualify pocket depth to keep it distinct from plate depth.
     text = re.sub(r"\b(pocket(?:'s)?) depth\b", r"\1 recess", clean(text))
+    # Only a pocket exposes a recess, so the normal field lookup still rejects
+    # an incompatible numbered feature. Bare depth continues to mean stock.
+    text = re.sub(r"\b((?:feature \d+|f\d+)(?:'s)?) depth\b", r"\1 recess", text)
+    text = re.sub(r"\bdepth of (?:the )?(feature \d+|f\d+)\b", r"\1 recess", text)
     return re.sub(
-        r"\bdepth of the ((?:(?:first|second|third|fourth|fifth|sixth) )?pocket)\b",
+        rf"\bdepth of the ((?:(?:{'|'.join(ORDINALS)}) )?pocket)\b",
         r"recess of the \1",
         text,
     )

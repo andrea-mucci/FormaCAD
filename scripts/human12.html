@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>FormaCAD · Describe an editable part</title>
+<style>
+body{font:16px/1.5 system-ui;color:#203842;background:#f1f6f5;max-width:860px;margin:auto;padding:20px}
+main,form{background:white;border-radius:16px;padding:clamp(16px,4vw,32px);margin:12px 0}
+h1{line-height:1.2}small{letter-spacing:.14em;color:#076b60;font-weight:bold}
+svg{display:block;background:#d9e6e9;width:100%}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px;border-bottom:1px solid #d9e6e9}
+label{display:block;margin:14px 0}input[type=text],textarea,button{display:block;font:inherit;padding:10px;box-sizing:border-box;border:1px solid #50757d;border-radius:7px}textarea{width:100%;min-height:150px}button{background:#076b60;color:white;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+</style>
+<main><small>FORMACAD / VOLUNTARY DESCRIPTION</small>
+<h1>How would you ask a CAD assistant to make this part?</h1>
+<p>Write in English as you normally would. Include the dimensions, positions and relationships needed to edit this design later. Please work independently without AI assistance.</p>
+<h2>Plate · {{title}}</h2>
+<p>Width along X, depth along Y and thickness along Z. This is a top view. The origin is the plate centre. Positive X points right and positive Y points up. All dimensions are in millimetres.</p>
+{{drawing}}
+<div style="overflow:auto"><table><thead><tr><th>ID</th><th>Feature</th><th>Centre X</th><th>Centre Y</th><th>Size</th></tr></thead><tbody>{{rows}}</tbody></table></div>
+<p>“Tracks” marks a permanent relationship. A minus sign before a feature name reverses the sign when the source changes. All other dimensions remain independent even if their values match today.</p>
+</main>
+<form id="form" autocomplete="off">
+<strong>Assigned use · {{scope}}</strong>
+<p>Participation is optional. This page saves a local file. Nothing is uploaded. Share the file privately with your collector only if you wish. Your words and any resulting private weights must stay private. Only anonymous aggregate results may be shared. Omit personal or confidential information.</p>
+<label>Assigned anonymous writer code<input id="author" type="text" pattern="[A-Za-z0-9_\-]{2,40}" required></label>
+<label>Your request<textarea id="text" minlength="5" maxlength="3000" required></textarea></label>
+<label><input type="checkbox" id="human_authored" required> I wrote the request independently without AI help.</label>
+<label><input type="checkbox" id="rights_confirmed" required> I have the right to contribute my words.</label>
+<label><input type="checkbox" id="consent_local_use" required> I consent to {{scope}} under the terms above.</label>
+<button id="save" disabled>Download my response</button><p role="status" id="status"></p>
+</form>
+<script>
+const card={{payload}},el=id=>document.getElementById(id),flags=['human_authored','rights_confirmed','consent_local_use'];
+function refresh(reset){
+ if(reset)for(const id of flags)el(id).checked=false;
+ const text=el('text').value;
+ el('save').disabled=!el('form').checkValidity()||text.trim().length<5||/@|https?:\/\//i.test(text);
+}
+el('form').oninput=e=>refresh(!flags.includes(e.target.id));
+el('form').onsubmit=e=>{
+ e.preventDefault();refresh(false);if(el('save').disabled)return;
+ const row={...card,author:el('author').value,text:el('text').value};
+ for(const id of flags)row[id]=el(id).checked;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(row)+'\n'],{type:'application/x-ndjson'}));
+ const a=document.createElement('a');a.href=url;a.download='formacad-'+row.layout+'-'+row.author+'.jsonl';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);refresh(true);el('status').textContent='Download requested. Nothing was uploaded.';
+};
+refresh(true);
+</script></html>

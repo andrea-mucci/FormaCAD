@@ -1,0 +1,205 @@
+{
+  "edits": [
+    {
+      "f1_x": -76,
+      "f7_x": 78
+    },
+    {
+      "f1_diameter": 9
+    },
+    {
+      "f1_y": 25,
+      "f4_height": 4,
+      "f4_y": 21
+    }
+  ],
+  "features": [
+    {
+      "diameter": "f1_diameter",
+      "kind": "hole",
+      "mirror": "none",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f1_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f2_diameter",
+      "kind": "hole",
+      "mirror": "none",
+      "x": "f2_x",
+      "x_from": "center",
+      "y": "f2_y",
+      "y_from": "center"
+    },
+    {
+      "kind": "rectangle",
+      "length": "f3_length",
+      "mirror": "none",
+      "width": "f3_width",
+      "x": "f3_x",
+      "x_from": "center",
+      "y": "f3_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f4_diameter",
+      "height": "f4_height",
+      "kind": "boss",
+      "mirror": "none",
+      "x": "f4_x",
+      "x_from": "center",
+      "y": "f4_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f5_diameter",
+      "height": "f5_height",
+      "kind": "boss",
+      "mirror": "none",
+      "x": "f5_x",
+      "x_from": "center",
+      "y": "f5_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f6_diameter",
+      "kind": "pocket",
+      "mirror": "none",
+      "recess": "f6_recess",
+      "x": "f6_x",
+      "x_from": "center",
+      "y": "f6_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f7_diameter",
+      "kind": "hole",
+      "mirror": "none",
+      "x": "f7_x",
+      "x_from": "center",
+      "y": "f7_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f8_diameter",
+      "kind": "hole",
+      "mirror": "none",
+      "x": "f8_x",
+      "x_from": "center",
+      "y": "f8_y",
+      "y_from": "center"
+    }
+  ],
+  "parameters": {
+    "depth": 96,
+    "f1_diameter": 12,
+    "f1_x": -80,
+    "f1_y": 28,
+    "f2_x": -80,
+    "f3_length": 30,
+    "f3_width": 18,
+    "f3_y": 0,
+    "f4_height": 7,
+    "f4_x": 4,
+    "f4_y": 24,
+    "f6_recess": 11.5,
+    "f6_y": 0,
+    "f7_x": 82,
+    "thickness": 12,
+    "width": 210
+  },
+  "relations": {
+    "f2_diameter": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f1_diameter"
+    },
+    "f2_y": {
+      "offset": 0,
+      "scale": -1,
+      "source": "f1_y"
+    },
+    "f3_x": {
+      "offset": 0,
+      "terms": [
+        {
+          "scale": 0.5,
+          "source": "f1_x"
+        },
+        {
+          "scale": 0.5,
+          "source": "f4_x"
+        }
+      ]
+    },
+    "f4_diameter": {
+      "offset": 2,
+      "scale": 2,
+      "source": "f1_diameter"
+    },
+    "f5_diameter": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f4_diameter"
+    },
+    "f5_height": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f4_height"
+    },
+    "f5_x": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f4_x"
+    },
+    "f5_y": {
+      "offset": 0,
+      "scale": -1,
+      "source": "f4_y"
+    },
+    "f6_diameter": {
+      "offset": 2,
+      "scale": 1,
+      "source": "f5_diameter"
+    },
+    "f6_x": {
+      "offset": 0,
+      "terms": [
+        {
+          "scale": 0.5,
+          "source": "f4_x"
+        },
+        {
+          "scale": 0.5,
+          "source": "f7_x"
+        }
+      ]
+    },
+    "f7_diameter": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f1_diameter"
+    },
+    "f7_y": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f1_y"
+    },
+    "f8_diameter": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f1_diameter"
+    },
+    "f8_x": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f7_x"
+    },
+    "f8_y": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f2_y"
+    }
+  }
+}

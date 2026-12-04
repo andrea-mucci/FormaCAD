@@ -1,0 +1,553 @@
+{
+  "baseline": "0cf37685f430559fa0579daeed903a3e3e0b88ab0642a1206fdde23f37ed07cf",
+  "gains": 0,
+  "losses": 0,
+  "n": 1249,
+  "reused": 0,
+  "scores_sha256": "ad2fc770ca2aa53c67a7fa177c7c642253d647a783855e4e16d8593a0bf19eb5",
+  "suites": {
+    "advanced-composition/ask": {
+      "gen11": {
+        "asked": 3,
+        "direct": 0,
+        "passed": 3,
+        "rejected": 0,
+        "reminders": 8,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 3,
+        "direct": 0,
+        "passed": 3,
+        "rejected": 0,
+        "reminders": 8,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 3
+    },
+    "advanced-composition/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 9,
+        "passed": 9,
+        "rejected": 0,
+        "reminders": 23,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 9,
+        "passed": 9,
+        "rejected": 0,
+        "reminders": 23,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 9
+    },
+    "advanced-composition/reject": {
+      "gen11": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 6
+    },
+    "advanced-frames/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 36,
+        "passed": 36,
+        "rejected": 0,
+        "reminders": 108,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 36,
+        "passed": 36,
+        "rejected": 0,
+        "reminders": 108,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 36
+    },
+    "advanced-wording/ask": {
+      "gen11": {
+        "asked": 5,
+        "direct": 0,
+        "passed": 5,
+        "rejected": 0,
+        "reminders": 10,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 5,
+        "direct": 0,
+        "passed": 5,
+        "rejected": 0,
+        "reminders": 10,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 5
+    },
+    "advanced-wording/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 8,
+        "passed": 8,
+        "rejected": 0,
+        "reminders": 16,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 8,
+        "passed": 8,
+        "rejected": 0,
+        "reminders": 16,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 8
+    },
+    "advanced-wording/reject": {
+      "gen11": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 5,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 5,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 5
+    },
+    "affine/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 32,
+        "passed": 32,
+        "rejected": 0,
+        "reminders": 100,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 32,
+        "passed": 32,
+        "rejected": 0,
+        "reminders": 100,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 32
+    },
+    "blind/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 32,
+        "passed": 32,
+        "rejected": 0,
+        "reminders": 37,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 32,
+        "passed": 32,
+        "rejected": 0,
+        "reminders": 37,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 32
+    },
+    "blind/reject": {
+      "gen11": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 8,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 8,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 8
+    },
+    "followup/ask": {
+      "gen11": {
+        "asked": 6,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 1,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 6,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 1,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 6
+    },
+    "followup/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 12,
+        "passed": 12,
+        "rejected": 0,
+        "reminders": 2,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 12,
+        "passed": 12,
+        "rejected": 0,
+        "reminders": 2,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 12
+    },
+    "followup/reject": {
+      "gen11": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 6
+    },
+    "historical/design": {
+      "gen11": {
+        "asked": 23,
+        "direct": 666,
+        "passed": 687,
+        "rejected": 4,
+        "reminders": 616,
+        "silent_wrong": 3
+      },
+      "gen12": {
+        "asked": 23,
+        "direct": 666,
+        "passed": 687,
+        "rejected": 4,
+        "reminders": 616,
+        "silent_wrong": 3
+      },
+      "model12": 0,
+      "n": 696
+    },
+    "language/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 236,
+        "passed": 236,
+        "rejected": 4,
+        "reminders": 865,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 236,
+        "passed": 236,
+        "rejected": 4,
+        "reminders": 865,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 240
+    },
+    "linear/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 24,
+        "passed": 24,
+        "rejected": 0,
+        "reminders": 120,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 24,
+        "passed": 24,
+        "rejected": 0,
+        "reminders": 120,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 24
+    },
+    "links/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 32,
+        "passed": 32,
+        "rejected": 0,
+        "reminders": 96,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 32,
+        "passed": 32,
+        "rejected": 0,
+        "reminders": 96,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 32
+    },
+    "negative/reject": {
+      "gen11": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 10,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 10,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 10
+    },
+    "operations/design": {
+      "gen11": {
+        "asked": 4,
+        "direct": 28,
+        "passed": 31,
+        "rejected": 0,
+        "reminders": 45,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 4,
+        "direct": 28,
+        "passed": 31,
+        "rejected": 0,
+        "reminders": 45,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 32
+    },
+    "probes/ask": {
+      "gen11": {
+        "asked": 4,
+        "direct": 0,
+        "passed": 4,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 4,
+        "direct": 0,
+        "passed": 4,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 4
+    },
+    "probes/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 8,
+        "passed": 8,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 8,
+        "passed": 8,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 8
+    },
+    "probes/reject": {
+      "gen11": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 4,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 4,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 4
+    },
+    "transfer/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 7,
+        "passed": 7,
+        "rejected": 0,
+        "reminders": 2,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 7,
+        "passed": 7,
+        "rejected": 0,
+        "reminders": 2,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 7
+    },
+    "wording6/ask": {
+      "gen11": {
+        "asked": 6,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 6,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 6
+    },
+    "wording6/design": {
+      "gen11": {
+        "asked": 0,
+        "direct": 8,
+        "passed": 8,
+        "rejected": 4,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 8,
+        "passed": 8,
+        "rejected": 4,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 12
+    },
+    "wording6/reject": {
+      "gen11": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "gen12": {
+        "asked": 0,
+        "direct": 0,
+        "passed": 6,
+        "rejected": 0,
+        "reminders": 0,
+        "silent_wrong": 0
+      },
+      "model12": 0,
+      "n": 6
+    }
+  },
+  "weights": {
+    "ask6.pt": "113f47a79ab904b19b6c91668e139b7d95786aa7e7d0efc6096207bf8532c475",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "feedback6.pt": "af2108cbc80e736fe4a2fb943146f85565406635e5fcb6a05217c24f6b4452c1",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2",
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "human5.pt": "30132169d29f31ac668b32655971ce2f8e8d717817584403933e67b07a09d7c9",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+    "links3.pt": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+    "model10.pt": "286f390b44613d976b84ff062cc854f3b32c22e4761ba3eeed918dd54efbd13c",
+    "model11.pt": "f9e625de6a14636be87f163650b5f659957a2be719557ded4ce3e7f5487a8fab",
+    "model11_small.pt": "bc9068efb9068ac96a194a44c94ec7addc9b13cf90a9495846dd8c4807c27543",
+    "model12.pt": "8f178e50585d2d63441713b7a2817d03cbbb9ab9a5244caa84b9341bdb4baad5",
+    "model12_small.pt": "3b4567a2743b49546f04b4ef6f4a4f2d8a37104ad3e585da181a13a7fc159ccd",
+    "model8.pt": "8a24d14bcb199396153463c1ba5cd95825da810566ea660c1fd5ff0a794dca53",
+    "model9.pt": "5c6e0fa200136621f4e12763fee213a72806aa3f8dd4b88a9ef81e6eee933a76",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "ops5.pt": "35ba9ec191a04d7be9d265b0f9a6ce6327edddc4c0cac9a7b549c899de516f35",
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "whole6.pt": "d00054c1a2d8554581a3c29eeaf239dc3e37468a8b749a35bea87476299f126e",
+    "whole7.pt": "db2613945983d14495b9295aae1bb1d67e6bed828223eef5f0b7054eebac098e"
+  }
+}

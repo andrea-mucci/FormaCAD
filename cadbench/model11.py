@@ -33,7 +33,7 @@ def _pin(logits, i, k):
     logits[0, i, k] = 0
 
 
-def constrain(tokens, heads):
+def constrain(tokens, heads, *, max_features=data.MAX):
     """Bind explicitly named fields and references while retaining neural operation anchors."""
     words = [t.word for t in tokens]
     tag, owner, sign, source = [x.clone() for x in heads]
@@ -60,7 +60,7 @@ def constrain(tokens, heads):
     tags = [m.TAGS[t] for t in tag[0].argmax(-1)]
     anchors = [i for i, t in enumerate(tags) if t.startswith("op:")]
     ops = [tags[i][3:] for i in anchors]
-    require(5 <= len(ops) <= data.MAX + 1 and ops[0] == "plate", ASK)
+    require(5 <= len(ops) <= max_features + 1 and ops[0] == "plate", ASK)
     for i, op in zip(anchors, ops, strict=True):
         require(words[i] == m.NOUN[m.OPS.index(op)], ASK)
     points = [i for i, t in enumerate(tags) if t != "outside"]
@@ -101,7 +101,13 @@ def constrain(tokens, heads):
 @torch.inference_mode()
 def predict(text, path=WEIGHTS, *, constrained=True):
     require(eligible(text), ASK)
-    ts = scan(text)
+    return decode(text, path, scan, data.MAX, constrained) | dict(
+        route="model11", source="Long-design transformer"
+    )
+
+
+def decode(text, path, scanner, max_features, constrained):
+    ts = scanner(text)
     for j, t in enumerate(ts[1:-1], 1):
         if (
             t.word == "in"
@@ -114,15 +120,17 @@ def predict(text, path=WEIGHTS, *, constrained=True):
             raise ValueError("Spell out inches or specify a metric unit before the field name.")
     unit_map = prev.units(ts)
     # The pointer head selects one anchor slot per possible operation.
-    require(len(ts) >= data.MAX + 1, ASK)
+    require(len(ts) >= max_features + 1, ASK)
     net, vocab = load(path)
-    require(net.order.num_embeddings == data.MAX + 1, "Use a Gen-11 long-design checkpoint.")
+    require(
+        net.order.num_embeddings == max_features + 1, "Use a checkpoint for this feature count."
+    )
     x = torch.tensor([[vocab.get(t.word, 1) for t in ts]])
     heads = net(x)
-    scores = constrain(ts, heads) if constrained else heads
-    labels, trace = m._assign(ts, scores, max_features=data.MAX)
+    scores = constrain(ts, heads, max_features=max_features) if constrained else heads
+    labels, trace = m._assign(ts, scores, max_features=max_features)
     size = sum(m.TAGS[label[0]].startswith("op:") for label in labels)
-    require(5 <= size <= data.MAX + 1, ASK)
+    require(5 <= size <= max_features + 1, ASK)
     for i, (role, owner, sign, src) in enumerate(labels):
         if owner < 0:
             continue
@@ -136,8 +144,8 @@ def predict(text, path=WEIGHTS, *, constrained=True):
             raw_role=m.TAGS[int(heads[0][0, i].argmax())],
             role_score=round(float(heads[0][0, i].softmax(-1)[role]), 5),
         )
-    result = m._compile(text, ts, labels, unit_map=unit_map, max_features=data.MAX)
+    result = m._compile(text, ts, labels, unit_map=unit_map, max_features=max_features)
     result["trace"].update(
         pointers=trace, constrained=constrained, parameters=sum(p.numel() for p in net.parameters())
     )
-    return result | dict(route="model11", source="Long-design transformer")
+    return result

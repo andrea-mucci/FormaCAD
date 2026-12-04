@@ -30,9 +30,9 @@ def scan(text):
     return m.scan(text, max_features=MAX, limit=260)
 
 
-def render(r, ops=None):
+def render(r, ops=None, *, max_features=MAX):
     if ops is None:
-        ops = r.choices(m.OPS[1:], k=r.randint(4, MAX))
+        ops = r.choices(m.OPS[1:], k=r.randint(4, max_features))
     n = len(ops)
     xs = [(2 * i + 1 - n) * r.choice([16, 17]) for i in range(n)]
     if r.random() < 0.6:
@@ -49,7 +49,10 @@ def render(r, ops=None):
             [
                 f"feature {i}",
                 f"feature {i}",
-                "the " + ["", "first", "second", "third", "fourth", "fifth", "sixth"][i],
+                "the "
+                + ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][
+                    i
+                ],
             ]
         )
 
@@ -106,6 +109,10 @@ def render(r, ops=None):
         parts.append(prefix + noun + " " + r.choice([" ", ", ", " and "]).join(phrases))
     r.shuffle(late)
     raw = ". ".join(parts + late) + "."
+    return annotated(raw, layout, width, depth, thickness, max_features)
+
+
+def annotated(raw, layout, width, depth, thickness, max_features):
     text = ""
     spans = {}
     start = 0
@@ -118,7 +125,7 @@ def render(r, ops=None):
     text += raw[start:]
     q = wording7.reference(layout)
     q["parameters"].update(width=width, depth=depth, thickness=thickness)
-    ts = scan(text)
+    ts = m.scan(text, max_features=max_features, limit=400)
     units = m.units(ts)
     index = {t.start: i for i, t in enumerate(ts)}
     for key, span in list(spans.items()):

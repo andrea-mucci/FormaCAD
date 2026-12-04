@@ -1,0 +1,2201 @@
+{
+  "criterion": "Post-hoc analysis with frozen weights. Each row uses a consecutive pair from scaling.json. The suffix 'only' indicates which wording changed from the training-style request. The target stays fixed.",
+  "primary_sha256": "58fc0694d9453122cee19a70b9f3a89a7ee7d4f05703e9fac3253d19c9474af6",
+  "rows": [
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "exact"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "exact"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "exact"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    },
+    {
+      "both": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "features_only": {
+        "large": "refused",
+        "small": "refused"
+      },
+      "original": {
+        "large": "exact",
+        "small": "exact"
+      },
+      "plate_only": {
+        "large": "refused",
+        "small": "refused"
+      }
+    }
+  ],
+  "totals": {
+    "both": {
+      "large": {
+        "refused": 120
+      },
+      "small": {
+        "refused": 120
+      }
+    },
+    "features_only": {
+      "large": {
+        "refused": 120
+      },
+      "small": {
+        "exact": 3,
+        "refused": 117
+      }
+    },
+    "original": {
+      "large": {
+        "exact": 120
+      },
+      "small": {
+        "exact": 120
+      }
+    },
+    "plate_only": {
+      "large": {
+        "refused": 120
+      },
+      "small": {
+        "refused": 120
+      }
+    }
+  }
+}

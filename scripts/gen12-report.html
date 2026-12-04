@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-12 · Benchmark notebook</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:clamp(16px,4vw,52px);background:#f4f5f0;color:#172e39;font:16px/1.55 system-ui}
+h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(2rem,5vw,3.7rem);margin:.2em 0}h2{margin-top:0}
+small,nav a{font-weight:650;color:#00685e}small{letter-spacing:.12em}nav{display:flex;gap:1.2em;flex-wrap:wrap;margin:1rem 0 2rem}
+section{padding:clamp(14px,3vw,28px);background:white;border:1px solid #d7deda;border-radius:14px;margin:16px 0;overflow:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}svg{width:100%;background:#183441;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px;border-bottom:1px solid #d7deda}td:first-child,th:first-child{text-align:left}
+th{background:#eef4f2}button,input,select{font:inherit;padding:.35em;border-radius:6px;border:1px solid #637981;max-width:100%;accent-color:#00796e}
+button,summary{cursor:pointer}button{background:#f4f8f7}label{display:inline-block;margin:.35em}#step{width:100%;display:block}
+details{border-bottom:1px solid #d7deda;padding:.55em 0}pre{white-space:pre-wrap;max-height:420px;overflow:auto;background:#eef4f2;padding:16px}
+p,summary,pre{overflow-wrap:anywhere}.note{color:#465e67}#decision{font-weight:650;color:#00685e}#decision.bad{color:#94381d}
+@media(max-width:740px){.grid{display:block}td,th{padding:5px;font-size:.86rem}}
+</style>
+<small>FORMACAD &nbsp; / &nbsp; GEN-12</small>
+<h1>Eight features, one editable plate</h1>
+<p>Replay a design change, inspect a rejected edit and compare the models on the same requests.</p>
+<nav><a href="#demo">Example</a><a href="#language">Language</a><a href="#repair">Correction</a><a href="#scale">Scaling</a><a href="#people">Human data</a><a href="#cases">Predictions</a></nav>
+<section id="demo"><h2>Follow the dimensions</h2><div class="grid"><div>
+<svg id="plate" viewBox="-112 -55 224 110" role="img" aria-label="Top view of the example plate with numbered features"></svg>
+<p class="note">Dark openings cut through the plate. Teal bosses rise above it. The gold pocket leaves material underneath. Dimensions are in millimetres.</p>
+<table id="dimensions"></table></div><div>
+<label for="step" id="turn"></label><input type="range" min="0" max="5" value="0" id="step">
+<button id="back">Previous</button> <button id="next">Next</button>
+<p id="instruction"></p><p id="decision" aria-live="polite"></p><p id="changes"></p>
+<details><summary>Live formulas</summary><div id="links"></div></details>
+<details><summary>Recorded decision and checks</summary><pre id="trace"></pre></details>
+<p class="note">This is a replay. The first design combines a neural reading and explicit formulas. A user must select a correction before the part changes.</p></div></div></section>
+<section id="language"><h2>How much does phrasing matter?</h2><table id="words"></table>
+<p id="overlap"></p><p>The free and labelled requests describe the same ten layouts. Three also have extra formula tests. All new descriptions were written by AI. Earlier rewrites informed development of the explicit grammar. Each successful design matches the named graph, original solid and edited solid.</p>
+<p>Combined Gen-12 can use earlier readers and an explicit grammar. The two individual readers retain constrained decoding and geometry checks. They do not support the extra formula suffix. Blocking an invalid control counts as a pass. Four of five new free successes and six of seven earlier free successes came from the explicit grammar. The first run verified two formula extensions. Fixing numbered pocket depth raised this to three, so the revised result reflects development on these cases.</p>
+<details><summary>Earlier wording and controls</summary><table id="prior"></table></details></section>
+<section id="repair"><h2>Does learned correction save geometry checks?</h2>
+<table id="corrections"></table><p id="example"></p>
+<p>The model orders a finite grid of alternatives for one independent driver. Every suggestion goes through geometry checks. Nearest counts agreement with the exhaustive reference on feasible grids, including ties. Fewer candidate checks need not imply a shorter runtime. Use /fit when the closest grid value matters.</p>
+<details><summary>Inspect correction searches</summary><label>Suite <select id="family"></select></label><label>Case <select id="case"></select></label><pre id="attempts"></pre></details></section>
+<section id="scale"><h2>What does a larger reader buy?</h2><p id="sizes"></p><table id="sizesTable"></table>
+<p>The paired synthetic test uses two descriptions per design. The relaxed columns remove additional field and reference restrictions. Assignment and evidence checks still apply. Seed rows repeat training on the same data.</p>
+<h3>Which part of the request changed?</h3><table id="swap"></table>
+<h3>Changing the training language</h3><table id="diversity"></table>
+<p>The extra compact reader saw more varied wording for half of the same 4,096 graphs. This experiment followed inspection of the primary rewrite failures. The fresh test uses a separate generated wording pattern on 60 additional designs. The two free-description sets are AI-written. These columns measure each reader alone. Missing thickness requires refusal.</p></section>
+<section id="people"><h2>Finding parameters in historical CAD language</h2><p id="sources"></p><table id="fields"></table><p id="edits"></p>
+<p>These are descriptions from historical projects. Individual authorship has not been independently verified. The ranker suggests fields for review. No independent participant requests were used to train the public design readers.</p></section>
+<section><h2>Historical regression</h2><p id="history"></p><details><summary>Breakdown by task</summary><table id="suites"></table></details></section>
+<section id="cases"><h2>Inspect individual predictions</h2>
+<label>Suite <select id="suite"><option value="">All</option></select></label>
+<label>Result <select id="filter"><option value="">All</option><option value="gain">Gained</option><option value="loss">Lost</option><option value="wrong">Incorrect direct proposal</option><option value="miss">Any miss</option></select></label>
+<label>Find text <input type="search" id="query"></label><p id="count" aria-live="polite"></p>
+<div id="list"></div><button id="more">Show more</button></section>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id),json=x=>JSON.stringify(x,null,2),ratio=(a,b)=>a+'/'+b,fmt=x=>Number(x.toFixed(3));
+function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function row(id,values,tag='td'){const tr=add($(id),'tr','');for(const x of values)add(tr,tag,x)}
+function shape(tag,attrs,label=''){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);el.textContent=label;$('plate').append(el)}
+const session=data['demo/session'],search=data['demo/search'],nearest=data['demo/nearest'],accepted=[...session.undo.map(x=>x.request),session.request];
+function draw(){
+ const i=Number($('step').value),h=session.history[i-1],q=accepted[session.history.slice(0,i).filter(x=>x.status==='applied').length];
+ const links=q.relations,terms=f=>f.terms||[f],value=k=>links[k]?terms(links[k]).reduce((v,t)=>v+t.scale*value(t.source),links[k].offset):q.parameters[k];
+ $('turn').textContent=i?'Turn '+i+' of 5':'Initial design';
+ $('back').disabled=!i;$('next').disabled=i===5;
+ $('instruction').textContent=i===5?'Accept the verified alternative':h?h.text:'Start with a 210 × 96 × 12 mm plate. Watch how the first diameter drives both bosses and the pocket.';
+ $('decision').className=h?.status==='refused'?'bad':'';
+ $('decision').textContent=i===4?'Refused. The requested depth exceeds the plate thickness. The plate stays unchanged while the model ranks alternatives.':h?h.route+' · '+h.reply:'Move the slider to follow the five edits.';
+ $('changes').textContent=h?Object.entries(h.changed_mm).map(([k,v])=>k+' → '+fmt(v)+' mm').join(' · '):'';
+ $('trace').textContent=json(i===4?{turn:h,search}:h||q);
+ for(const id of ['plate','dimensions','links'])$(id).replaceChildren();
+ shape('rect',{x:-105,y:-48,width:210,height:96,rx:0,fill:'#d8e5ea'});
+ row('dimensions',['Feature','X','Y','Size in mm'],'th');
+ q.features.forEach((f,j)=>{
+  const x=value(f.x),y=-value(f.y),rect=f.kind==='rectangle';
+  if(rect){const w=value(f.length),h=value(f.width);shape('rect',{x:x-w/2,y:y-h/2,width:w,height:h,fill:'#183441'})}
+  else shape('circle',{cx:x,cy:y,r:value(f.diameter)/2,fill:({boss:'#00766d',pocket:'#a35d08'})[f.kind]||'#183441'});
+  shape('text',{x,y:y+1.6,'text-anchor':'middle',fill:'white','font-size':4.8},String(j+1));
+  const size=rect?value(f.length)+' × '+value(f.width):'Ø '+value(f.diameter)+(f.height?' · height '+value(f.height):f.recess?' · depth '+value(f.recess):'');
+  row('dimensions',[(j+1)+' · '+(rect?'window':f.kind),fmt(x),fmt(-y),size])
+ });
+ for(const [k,f] of Object.entries(links))add($('links'),'p',k+' = '+terms(f).map(t=>t.scale+' × '+t.source).join(' + ')+(f.offset?' + '+f.offset:'')+' → '+fmt(value(k)));
+}
+$('step').oninput=draw;for(const [id,n] of [['back',-1],['next',1]])$(id).onclick=()=>{$('step').value=Number($('step').value)+n;draw()};draw();
+const w=data.wording,versions=['gen11','gen12','small','large'];
+row('words',['Cases','Gen-11','Gen-12','Small alone','Large alone'],'th');
+for(const [k,label] of [['new12_free','New free descriptions'],['new12_labelled','Same designs, labelled'],['new12_formulas','Added formulas'],['new12_missing','Missing fields blocked'],['new12_collision','Collisions blocked'],['new12_conflict','Conflicts blocked'],['long_rewrite','Earlier rewrites']]){
+ const t=w.totals[k];row('words',[label,...versions.map(v=>ratio(t[v].passed,t.n))]);
+}
+const o=w.overlap;
+$('overlap').textContent=o.shared_prompts+' exact wording overlaps and '+o.shared_graphs+' repeated base graphs in the new set. '+o.familiar_orders+' of '+o.layouts+' feature orders occurred in training.';
+row('prior',['Suite','Gen-11','Gen-12','Gen-12 wrong direct'],'th');
+for(const [k,t] of Object.entries(w.totals))if(!k.startsWith('new12_'))row('prior',[k,...versions.slice(0,2).map(v=>ratio(t[v].passed,t.n)),t.gen12.wrong_direct]);
+row('corrections',['Suite','Order','Feasible','Nearest','Candidate checks','Max extra mm'],'th');
+const repair=data.repair;
+for(const [k,label] of [['held_out','Larger plates'],['diagonal','Diagonal stress'],['development','Development']]){
+ const t=repair[k].totals;add($('family'),'option',label).value=k;
+ for(const m of ['gen11','boxes','learned']){const v=t[m];row('corrections',[label,({gen11:'Nearest first',boxes:'Box estimate',learned:'Learned'})[m],ratio(v.found,t.n),ratio(v.nearest,v.found),v.candidate_checks,fmt(v.max_extra_mm)])}
+}
+$('example').textContent='In the example the learned search checked '+search.attempts.length+' candidates and nearest-first checked '+nearest.attempts.length+'. Both suggested '+search.choices[0].value_mm+' mm.';
+function inspect(){const group=repair[$('family').value];$('attempts').textContent=json(group.rows[Number($('case').value)])}
+function choose(){const group=repair[$('family').value];$('case').replaceChildren();group.rows.forEach((r,i)=>add($('case'),'option',i+1).value=i);$('case').value='0';inspect()}
+$('family').value='held_out';$('family').onchange=choose;$('case').onchange=inspect;choose();
+const sc=data.scaling,cp=sc.checkpoints,c=data.corpus12;
+$('sizes').textContent=cp.small.parameters.toLocaleString()+' versus '+cp.large.parameters.toLocaleString()+' parameters. '+ratio(c.passed,c.n)+' synthetic training graphs passed the annotation and nominal solid audit.';
+row('sizesTable',['Exact graphs','Small','Large','Small relaxed','Large relaxed'],'th');
+const sizeRow=(name,t)=>row('sizesTable',[name,...['small','large','small_raw','large_raw'].map(k=>ratio(t.scores[k].exact||0,t.n))]);
+for(const [name,t] of [['Familiar wording',sc.totals.training_styles],['New wording pattern',sc.totals.rewrite],['Unseen feature orders',sc.totals.unseen],...Object.entries(sc.totals.by_length).map(([n,t])=>[n+' features',t])])sizeRow(name,t);
+const repeats=data.scaling_repeats;sizeRow('All · seed '+repeats.primary_seed,sc.totals.all);for(const r of repeats.repeats)sizeRow('All · seed '+r.seed,r.totals.all);
+row('swap',['Changed wording','Small','Large'],'th');
+for(const [k,label] of [['original','Neither'],['plate_only','Plate only'],['features_only','Features only'],['both','Both']]){
+ const t=data.scaling_language.totals[k];row('swap',[label,...['small','large'].map(m=>ratio(t[m].exact||0,sc.totals.all.layouts))])
+}
+row('diversity',['Cases','Small','Large','More varied training'],'th');
+for(const [k,label] of [['familiar','Familiar'],['seen_diagnostic','Earlier diagnostic'],['fresh','Fresh template'],['missing','Missing thickness blocked'],['long_rewrite','Earlier free requests'],['new12_free','New free requests']]){
+ const t=data.diverse.totals[k];row('diversity',[label,...['small','large','diverse'].map(m=>ratio(t[m][k==='missing'?'refused':'exact']||0,t.n)+(t[m].wrong?' ('+t[m].wrong+' wrong)':''))])
+}
+const human=data.human;
+$('sources').textContent='Training descriptions · '+human.training.map(k=>k+' ('+human.counts[k]+')').join(', ');
+row('fields',['Held-out project','Gen-11','Gen-12','Word overlap','Trigrams'],'th');
+for(const [k,t] of Object.entries(human.evaluation))row('fields',[k,...['gen11','neural','lexical','trigrams'].map(m=>ratio(t.full[m].correct,t.full[m].n))]);
+$('edits').textContent='Correctly reproduced CadQuery edits · Gen-11 '+ratio(human.geometry.gen11_exact,human.geometry.rebuilt)+' · Gen-12 '+ratio(human.geometry.neural_exact,human.geometry.rebuilt)+'.';
+const s=data.summary,groups=Object.values(s.suites),sum=k=>groups.reduce((a,g)=>a+g.gen12[k],0);
+$('history').textContent=ratio(sum('passed'),s.n)+' cases passed. '+s.gains+' gained, '+s.losses+' lost and '+sum('silent_wrong')+' incorrect direct answers. Individual suites have different acceptance criteria.';
+row('suites',['Suite','Gen-11','Gen-12','Wrong direct'],'th');
+for(const [k,t] of Object.entries(s.suites))row('suites',[k,ratio(t.gen11.passed,t.n),ratio(t.gen12.passed,t.n),t.gen12.silent_wrong]);
+const rows=[...w.rows.filter(r=>r.suite.startsWith('new12_')),...w.rows.filter(r=>!r.suite.startsWith('new12_')),...data.history],suite=r=>r.text?r.suite:'Historical / '+r.suite+' / '+r.task,pass=v=>v.ok??v.passed;
+for(const k of [...new Set(rows.map(suite))].sort())add($('suite'),'option',k).value=k;
+let limit=24;
+function show(){
+ const q=$('query').value.toLowerCase(),filter=$('filter').value;
+ const found=rows.filter(r=>{
+ const a=pass(r.gen11),b=pass(r.gen12),wrong=r.gen12.outcome==='wrong_direct'||(!b&&r.gen12.returned&&!r.gen12.asked);
+ return (!$('suite').value||suite(r)===$('suite').value)&&(r.text||r.prompt).toLowerCase().includes(q)&&(!filter||({gain:!a&&b,loss:a&&!b,wrong,miss:!b})[filter])});
+ $('count').textContent=found.length+' matching cases';$('list').replaceChildren();
+ for(const r of found.slice(0,limit)){
+ const el=add($('list'),'details','');add(el,'summary',(pass(r.gen12)?'Pass':'Miss')+' · '+suite(r)+' · '+(r.text||r.prompt));
+ el.ontoggle=()=>{if(el.open&&el.children.length===1)add(el,'pre',json(r))};
+ }
+ $('more').hidden=found.length<=limit;
+}
+$('more').onclick=()=>{limit+=24;show()};for(const id of ['query','suite','filter'])$(id).oninput=()=>{limit=24;show()};show();
+</script></html>

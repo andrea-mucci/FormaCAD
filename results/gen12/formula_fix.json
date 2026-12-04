@@ -1,0 +1,680 @@
+{
+  "changes": [
+    {
+      "after": {
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 18.0625,
+          "f1_x": -99.90625,
+          "f1_y": 6.125,
+          "f2_diameter": 10.15625,
+          "f2_x": -70.8125,
+          "f2_y": -2.78125,
+          "f3_diameter": 17.25,
+          "f3_height": 5.28125,
+          "f3_x": -42.6875,
+          "f3_y": 4.34375,
+          "f4_length": 18.375,
+          "f4_width": 12.40625,
+          "f4_y": 0.4375,
+          "f5_x": 15.46875,
+          "f6_x": 43.5,
+          "f7_x": 71.53125,
+          "f8_x": 100.5625,
+          "thickness": 14.59375,
+          "width": 255.625
+        },
+        "features": 8,
+        "gen11": {
+          "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+          "ok": false,
+          "outcome": "refused"
+        },
+        "gen12": {
+          "edited": true,
+          "exact": true,
+          "nominal": true,
+          "ok": true,
+          "outcome": "verified",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f4_length",
+                "mirror": "none",
+                "width": "f4_width",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f5_length",
+                "mirror": "none",
+                "width": "f5_width",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "height": "f6_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f8_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f8_recess",
+                "x": "f8_x",
+                "x_from": "center",
+                "y": "f8_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 88.0,
+              "f1_diameter": 18.0,
+              "f1_x": -100.0,
+              "f1_y": 6.0,
+              "f2_diameter": 10.0,
+              "f2_x": -71.0,
+              "f2_y": -3.0,
+              "f3_diameter": 17.0,
+              "f3_height": 5.0,
+              "f3_x": -43.0,
+              "f3_y": 4.0,
+              "f4_length": 18.0,
+              "f4_width": 12.0,
+              "f4_y": 0.0,
+              "f5_x": 15.0,
+              "f6_x": 43.0,
+              "f7_x": 71.0,
+              "f8_x": 100.0,
+              "thickness": 14.0,
+              "width": 255.0
+            },
+            "relations": {
+              "f1_recess": {
+                "offset": 0.0,
+                "scale": 0.5,
+                "source": "thickness"
+              },
+              "f4_x": {
+                "offset": 0.0,
+                "scale": -1,
+                "source": "f5_x"
+              },
+              "f5_length": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f4_length"
+              },
+              "f5_width": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f4_width"
+              },
+              "f5_y": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f4_y"
+              },
+              "f6_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f3_diameter"
+              },
+              "f6_height": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f3_height"
+              },
+              "f6_y": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f3_y"
+              },
+              "f7_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f2_diameter"
+              },
+              "f7_y": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f2_y"
+              },
+              "f8_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f8_recess": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_recess"
+              },
+              "f8_y": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "route": "linked12"
+        },
+        "large": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": false,
+          "outcome": "refused"
+        },
+        "layout": 10,
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f1_recess",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f3_diameter",
+              "height": "f3_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f4_length",
+              "mirror": "none",
+              "width": "f4_width",
+              "x": "f4_x",
+              "x_from": "center",
+              "y": "f4_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f5_length",
+              "mirror": "none",
+              "width": "f5_width",
+              "x": "f5_x",
+              "x_from": "center",
+              "y": "f5_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f6_diameter",
+              "height": "f6_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f6_x",
+              "x_from": "center",
+              "y": "f6_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f7_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f7_x",
+              "x_from": "center",
+              "y": "f7_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f8_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f8_recess",
+              "x": "f8_x",
+              "x_from": "center",
+              "y": "f8_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 88,
+            "f1_diameter": 18,
+            "f1_x": -100,
+            "f1_y": 6,
+            "f2_diameter": 10,
+            "f2_x": -71,
+            "f2_y": -3,
+            "f3_diameter": 17,
+            "f3_height": 5,
+            "f3_x": -43,
+            "f3_y": 4,
+            "f4_length": 18,
+            "f4_width": 12,
+            "f4_y": 0,
+            "f5_x": 15,
+            "f6_x": 43,
+            "f7_x": 71,
+            "f8_x": 100,
+            "thickness": 14,
+            "width": 255
+          },
+          "relations": {
+            "f1_recess": {
+              "offset": 0,
+              "scale": 0.5,
+              "source": "thickness"
+            },
+            "f4_x": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f5_x"
+            },
+            "f5_length": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f4_length"
+            },
+            "f5_width": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f4_width"
+            },
+            "f5_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f4_y"
+            },
+            "f6_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f3_diameter"
+            },
+            "f6_height": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f3_height"
+            },
+            "f6_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f3_y"
+            },
+            "f7_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f2_diameter"
+            },
+            "f7_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f2_y"
+            },
+            "f8_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            },
+            "f8_recess": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_recess"
+            },
+            "f8_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "small": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": false,
+          "outcome": "refused"
+        },
+        "suite": "new12_formulas",
+        "text": "Plate 255 x 88 x 14 mm. Pocket X -100 Y 6 diameter 18 depth 7. Hole X -71 Y -3 diameter 10. Boss X -43 Y 4 diameter 17 height 5. Window X -15 Y 0 length 18 width 12. Window X 15 Y same as feature 4 length same as feature 4 width same as feature 4. Boss X 43 Y same as feature 3 diameter same as feature 3 height same as feature 3. Hole X 71 Y same as feature 2 diameter same as feature 2. Pocket X 100 Y same as feature 1 diameter same as feature 1 depth same as feature 1. Then link feature 4 X to opposite of feature 5 X. Then link feature 1 depth to half plate thickness."
+      },
+      "before": {
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 18.0625,
+          "f1_x": -99.90625,
+          "f1_y": 6.125,
+          "f2_diameter": 10.15625,
+          "f2_x": -70.8125,
+          "f2_y": -2.78125,
+          "f3_diameter": 17.25,
+          "f3_height": 5.28125,
+          "f3_x": -42.6875,
+          "f3_y": 4.34375,
+          "f4_length": 18.375,
+          "f4_width": 12.40625,
+          "f4_y": 0.4375,
+          "f5_x": 15.46875,
+          "f6_x": 43.5,
+          "f7_x": 71.53125,
+          "f8_x": 100.5625,
+          "thickness": 14.59375,
+          "width": 255.625
+        },
+        "features": 8,
+        "gen11": {
+          "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+          "ok": false,
+          "outcome": "refused"
+        },
+        "gen12": {
+          "error": "Specify one numbered feature and dimension for 'feature 1 depth'.",
+          "ok": false,
+          "outcome": "refused"
+        },
+        "large": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": false,
+          "outcome": "refused"
+        },
+        "layout": 10,
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f1_recess",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f2_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f3_diameter",
+              "height": "f3_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f4_length",
+              "mirror": "none",
+              "width": "f4_width",
+              "x": "f4_x",
+              "x_from": "center",
+              "y": "f4_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f5_length",
+              "mirror": "none",
+              "width": "f5_width",
+              "x": "f5_x",
+              "x_from": "center",
+              "y": "f5_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f6_diameter",
+              "height": "f6_height",
+              "kind": "boss",
+              "mirror": "none",
+              "x": "f6_x",
+              "x_from": "center",
+              "y": "f6_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f7_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f7_x",
+              "x_from": "center",
+              "y": "f7_y",
+              "y_from": "center"
+            },
+            {
+              "diameter": "f8_diameter",
+              "kind": "pocket",
+              "mirror": "none",
+              "recess": "f8_recess",
+              "x": "f8_x",
+              "x_from": "center",
+              "y": "f8_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 88,
+            "f1_diameter": 18,
+            "f1_x": -100,
+            "f1_y": 6,
+            "f2_diameter": 10,
+            "f2_x": -71,
+            "f2_y": -3,
+            "f3_diameter": 17,
+            "f3_height": 5,
+            "f3_x": -43,
+            "f3_y": 4,
+            "f4_length": 18,
+            "f4_width": 12,
+            "f4_y": 0,
+            "f5_x": 15,
+            "f6_x": 43,
+            "f7_x": 71,
+            "f8_x": 100,
+            "thickness": 14,
+            "width": 255
+          },
+          "relations": {
+            "f1_recess": {
+              "offset": 0,
+              "scale": 0.5,
+              "source": "thickness"
+            },
+            "f4_x": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f5_x"
+            },
+            "f5_length": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f4_length"
+            },
+            "f5_width": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f4_width"
+            },
+            "f5_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f4_y"
+            },
+            "f6_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f3_diameter"
+            },
+            "f6_height": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f3_height"
+            },
+            "f6_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f3_y"
+            },
+            "f7_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f2_diameter"
+            },
+            "f7_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f2_y"
+            },
+            "f8_diameter": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_diameter"
+            },
+            "f8_recess": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_recess"
+            },
+            "f8_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "small": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": false,
+          "outcome": "refused"
+        },
+        "suite": "new12_formulas",
+        "text": "Plate 255 x 88 x 14 mm. Pocket X -100 Y 6 diameter 18 depth 7. Hole X -71 Y -3 diameter 10. Boss X -43 Y 4 diameter 17 height 5. Window X -15 Y 0 length 18 width 12. Window X 15 Y same as feature 4 length same as feature 4 width same as feature 4. Boss X 43 Y same as feature 3 diameter same as feature 3 height same as feature 3. Hole X 71 Y same as feature 2 diameter same as feature 2. Pocket X 100 Y same as feature 1 diameter same as feature 1 depth same as feature 1. Then link feature 4 X to opposite of feature 5 X. Then link feature 1 depth to half plate thickness."
+      }
+    },
+    {
+      "after": {
+        "edit": null,
+        "features": 8,
+        "gen11": {
+          "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "gen12": {
+          "error": "The link gives f1_recess = 8 mm, conflicting with 7 mm.",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "large": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "layout": 10,
+        "request": null,
+        "small": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "suite": "new12_conflict",
+        "text": "Plate 255 x 88 x 14 mm. Pocket X -100 Y 6 diameter 18 depth 7. Hole X -71 Y -3 diameter 10. Boss X -43 Y 4 diameter 17 height 5. Window X -15 Y 0 length 18 width 12. Window X 15 Y same as feature 4 length same as feature 4 width same as feature 4. Boss X 43 Y same as feature 3 diameter same as feature 3 height same as feature 3. Hole X 71 Y same as feature 2 diameter same as feature 2. Pocket X 100 Y same as feature 1 diameter same as feature 1 depth same as feature 1. Then link feature 4 X to opposite of feature 5 X. Then link feature 1 depth to half plate thickness plus 1 mm."
+      },
+      "before": {
+        "edit": null,
+        "features": 8,
+        "gen11": {
+          "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Specify each feature's sizes and center coordinates. For a linked field, identify its owner, source and sign. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "gen12": {
+          "error": "Specify one numbered feature and dimension for 'feature 1 depth'.",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "large": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "layout": 10,
+        "request": null,
+        "small": {
+          "error": "Use combined Gen-12 for explicit formulas.",
+          "ok": true,
+          "outcome": "refused"
+        },
+        "suite": "new12_conflict",
+        "text": "Plate 255 x 88 x 14 mm. Pocket X -100 Y 6 diameter 18 depth 7. Hole X -71 Y -3 diameter 10. Boss X -43 Y 4 diameter 17 height 5. Window X -15 Y 0 length 18 width 12. Window X 15 Y same as feature 4 length same as feature 4 width same as feature 4. Boss X 43 Y same as feature 3 diameter same as feature 3 height same as feature 3. Hole X 71 Y same as feature 2 diameter same as feature 2. Pocket X 100 Y same as feature 1 diameter same as feature 1 depth same as feature 1. Then link feature 4 X to opposite of feature 5 X. Then link feature 1 depth to half plate thickness plus 1 mm."
+      }
+    }
+  ],
+  "scope": "Development correction after first scoring. All six suffix cases were rescored. These are the only changed records."
+}
