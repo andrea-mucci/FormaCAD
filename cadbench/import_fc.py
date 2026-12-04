@@ -310,17 +310,43 @@ def extract(path: Path, reference: Path, *, snapshot=False) -> dict:
                 types = {obj.get("type") for obj in root.findall("Objects/Object")}
                 from .fc_planes import needs_frames
 
-                if "PartDesign::Pad" in types and needs_frames(root, types):
+                from .legacy import candidate, FINISH, translate as classic
+
+                from . import classic_part
+
+                if types in classic_part.TYPES:
+                    graph = classic_part.translate(root)
+                elif candidate(types) and "PartDesign::Body" not in types:
+                    graph = classic(root, archive)
+                elif candidate(types) and types.intersection(FINISH):
+                    # Prefer live planar constraints and original finish controls.
+                    from .partdesign import translate
+
+                    try:
+                        graph = translate(root)
+                    except ValueError:
+                        graph = classic(root, archive)
+                elif "PartDesign::Pad" in types and needs_frames(root, types):
                     from .fc_planes import translate
 
-                    graph = translate(root, snapshot=snapshot)
+                    try:
+                        graph = translate(root, snapshot=snapshot)
+                    except ValueError:
+                        if not candidate(types):
+                            raise
+                        graph = classic(root, archive)
                 elif "PartDesign::Revolution" in types or (
                     "PartDesign::Pad" in types and root.find(".//Geometry/ArcOfCircle") is not None
                 ):
                     from .turning import translate
 
-                    graph = translate(root)
-                    if not snapshot:
+                    try:
+                        graph = translate(root)
+                    except ValueError:
+                        if not candidate(types):
+                            raise
+                        graph = classic(root, archive)
+                    if not snapshot and graph["nodes"][0]["op"] != "fc_planes":
                         from .solver_schema import recover
 
                         try:
@@ -337,6 +363,8 @@ def extract(path: Path, reference: Path, *, snapshot=False) -> dict:
             brep = _read(archive, graph["metadata"]["terminal_member"], 32 * MIB)
     except (
         KeyError,
+        AttributeError,
+        IndexError,
         ET.ParseError,
         zipfile.BadZipFile,
         SyntaxError,

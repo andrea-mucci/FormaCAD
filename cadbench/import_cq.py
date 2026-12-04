@@ -112,6 +112,7 @@ class Work:
     plane: str = "XY"
     selector: str = ""
     rotating: bool = False
+    centroid: tuple = ()
 
 
 class Reader:
@@ -375,7 +376,9 @@ class Reader:
         return tuple(self.scalar(v) for v in values)
 
     def segment(self, w, method, n):
-        require(w.origin == (ZERO, ZERO), "shifted path origin unsupported")
+        require(
+            w.origin == (ZERO, ZERO) or method == "threePointArc", "shifted path origin unsupported"
+        )
         path = w.profile or ((ZERO, ZERO),)
         x, y = path[-1][-2:]
         if method == "moveTo":
@@ -562,7 +565,14 @@ class Reader:
             "lines",
         ):
             return self.segment(w, method, n)
+        if method == "mirrorX" and mode == "lines":
+            from .contrib import mirrored
+
+            arguments(n, "", 0)
+            loop, center = mirrored(w)
+            return replace(w, mode="closed", origin=(ZERO, ZERO), profile=loop, centroid=center)
         if method == "close" and mode == "lines":
+            require(w.origin == (ZERO, ZERO), "shifted paths must be mirrored")
             arguments(n, "", 0)
             require(len(w.profile) >= 2, "empty path")
             loop = w.profile
@@ -570,10 +580,17 @@ class Reader:
                 loop = loop + (loop[0],)
             return replace(w, mode="closed", profile=loop)
         if method == "extrude" and mode == "closed":
-            (depth,) = arguments(n, "until", 1)
+            from .contrib import centroid
+
+            depth, combine = arguments(n, "until combine", 1)
+            require(combine is None or literal(combine) is True, "requires additive extrusion")
             h = self.dimension(depth)
             return Work(
-                "solid", self.add(n, "extrude", loops=[w.profile], z=w.bottom, h=h), w.bottom, h
+                "solid",
+                self.add(n, "extrude", loops=[w.profile], z=w.bottom, h=h),
+                w.bottom,
+                h,
+                centroid=w.centroid or centroid(w.profile),
             )
         if method == "revolve" and mode in ("closed", "profile"):
             return self.revolve(w, n)
@@ -612,7 +629,9 @@ class Reader:
             return replace(w, mode="lines", profile=points)
         if method in ("hLine", "vLine", "hLineTo", "vLineTo") and mode in ("plane", "lines"):
             require(
-                len(n.args) == 1 and not n.keywords and w.origin == (ZERO, ZERO),
+                len(n.args) == 1
+                and not n.keywords
+                and (w.origin == (ZERO, ZERO) or method == "vLine"),
                 "expected one positional distance",
             )
             points = w.profile or ((ZERO, ZERO),)
@@ -624,6 +643,7 @@ class Reader:
                 y = a if method.endswith("To") else y + a
             return replace(w, mode="lines", profile=points + ((x, y),))
         if method == "mirrorY" and mode == "lines":
+            require(w.origin == (ZERO, ZERO), "shifted mirrorY unsupported")
             arguments(n, "", 0)
             return replace(w, mode="mirrored")
         if method == "extrude" and mode == "mirrored":
@@ -705,7 +725,11 @@ class Reader:
                 require(w.body, "through cut requires a solid")
                 h, z = w.height + ONE + ONE, w.bottom - ONE
             else:
-                (depth,) = arguments(n, "until", 1)
+                depth, combine = arguments(n, "until combine", 1)
+                require(
+                    combine is None or (method == "extrude" and literal(combine) is True),
+                    "requires additive extrusion",
+                )
                 if method == "extrude":
                     h = self.dimension(depth)
                     z = w.bottom + w.height if w.body else w.bottom
@@ -759,7 +783,9 @@ class Reader:
             if literal(selector) == ">Y" and w.stock:
                 return replace(w, mode="yface")
             require(
-                literal(selector) == ">Z" and w.height is not None, "requires a known top plane"
+                (literal(selector) == ">Z" or (literal(selector) == "+Z" and w.centroid))
+                and w.height is not None,
+                "requires a known top plane",
             )
             return replace(w, mode="top")
         if method == "workplane" and mode == "bottom":
@@ -794,7 +820,25 @@ class Reader:
                 h=w.height - t + ONE,
             )
             return Work("solid", self.add(n, "cut", a=w.body, b=tool), w.bottom, w.height)
+        if method == "edges" and mode == "top" and w.selector == "rectangular_cavity":
+            (sel,) = arguments(n, "selector", 1)
+            require(literal(sel) == "not(<X or >X or <Y or >Y)", "unsupported inner rim selector")
+            return replace(w, mode="inner_rim")
+        if method == "chamfer" and mode == "inner_rim":
+            size = self.dimension(arguments(n, "length", 1)[0])
+            return Work("solid", self.add(n, "inner_chamfer", a=w.body, size=size, selector=">Z"))
         if method == "shell" and mode == "top":
+            arg = arguments(n, "thickness", 1)[0]
+            sign = self.scalar(arg).value
+            if sign < 0 or not w.stock:
+                if sign < 0 and isinstance(arg, ast.UnaryOp) and isinstance(arg.op, ast.USub):
+                    size = ZERO - self.dimension(arg.operand)
+                else:
+                    size = self.dimension(arg) if sign > 0 else self.scalar(arg)
+                body = self.add(n, "shell_top", a=w.body, size=size, selector=">Z")
+                if sign < 0 and w.stock and self.nodes[w.body]["op"] == "box":
+                    return Work("solid", body, w.bottom, w.height, selector="rectangular_cavity")
+                return Work("solid", body)
             require(
                 w.stock and not w.bores and self.nodes[w.body]["op"] == "box",
                 "shell requires plain box stock",
@@ -856,6 +900,10 @@ class Reader:
             )
             return Work("solid", self.add(n, "cut", a=w.body, b=cutter))
         if method == "workplane" and mode == "top":
+            if n.keywords:
+                (option,) = arguments(n, "centerOption", 1)
+                require(w.centroid and literal(option) == "CenterOfMass", "unsupported top center")
+                return replace(w, mode="drill", origin=w.centroid, points=(w.centroid,))
             arguments(n, "", 0)
             return replace(w, mode="drill")
         if method == "vertices" and mode == "corners":
@@ -961,8 +1009,8 @@ class Reader:
             require(len(s.names) == 1, "expected a single CadQuery import")
             alias = s.names[0]
             if isinstance(s, ast.Import):
-                require(alias.name == "cadquery", "unsupported import")
-                kind = "module"
+                require(alias.name in ("cadquery", "numpy"), "unsupported import")
+                kind = "module" if alias.name == "cadquery" else "numpy"
             else:
                 require(
                     s.level == 0 and s.module == "cadquery" and alias.name == "Workplane",
@@ -1020,7 +1068,13 @@ class Reader:
         )
         prev = self.names.get(key)
         n = s.value
-        if isinstance(n, (ast.List, ast.Tuple)):
+        from .contrib import array_points
+
+        array = array_points(self, n)
+        if array is not None:
+            require(prev is None, "cannot overwrite a name")
+            self.names[key] = array
+        elif isinstance(n, (ast.List, ast.Tuple)):
             require(prev is None, "cannot overwrite a name")
             self.names[key] = self.point_list(n)
         elif isinstance(n, ast.Call) or (
@@ -1234,11 +1288,18 @@ def extract(path: Path):
             and isinstance(tree.body[1].value, ast.Dict)
         ):
             return read_emitted(tree, comments)
+        block_info = {}
+        if any(isinstance(s, (ast.For, ast.FunctionDef)) for s in tree.body):
+            from .static_blocks import lower
+
+            tree, block_info = lower(tree)
         from .spatial import extract as spatial_extract
 
         graph = spatial_extract(tree)
         if graph is not None:
-            graph.setdefault("metadata", {}).update(comments=comments, source_executed=False)
+            graph.setdefault("metadata", {}).update(
+                comments=comments, source_executed=False, **block_info
+            )
             return graph
         reader = Reader(tree)
         statements, branch_info = tree.body, {}
@@ -1252,7 +1313,7 @@ def extract(path: Path):
             except ValueError as exc:
                 raise ValueError(f"line {s.lineno}: {exc}") from exc
         graph = reader.finish(comments)
-        graph["metadata"].update(branch_info)
+        graph["metadata"].update(branch_info, **block_info)
         return graph
     except (SyntaxError, tokenize.TokenError, RecursionError, OverflowError) as exc:
         raise ValueError(f"invalid or excessive CadQuery syntax: {exc}") from exc

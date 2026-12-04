@@ -1,0 +1,28 @@
+{
+  "after_implementation_sha256": "dfd9058917050fa18853fecc2c43c1cf105fe30b2645db63629e46e4e2b9cd1f",
+  "after_reader_sha256": "16b2a0cd6cda7c4aa52c9e0829da04d80c9d76c7af3a4a2beabdc45d35cda860",
+  "before_implementation_sha256": "37303f0784a69dade8548a54625b459decf1e41be97bfe4d76c270a7d3336152",
+  "before_reader_sha256": "206e36e2415cb42b5671430835e21389007499b62ddaf637c79cb2591deaceec",
+  "changed": 0,
+  "identical": {
+    "community": {
+      "rejected": 205,
+      "translated": 50
+    },
+    "community_native": {
+      "translated": 52
+    },
+    "development": {
+      "rejected": 15,
+      "translated": 30
+    },
+    "printer": {
+      "rejected": 49,
+      "translated": 1
+    },
+    "printer_native": {
+      "translated": 1
+    }
+  },
+  "scope": "Paired static extraction only. Compare the full graph and saved BREP SHA-256 on success, or exception type and message on rejection. Native groups include both-export-verified designs from either source format. No geometry rebuild is counted here."
+}

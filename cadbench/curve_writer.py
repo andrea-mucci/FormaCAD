@@ -9,7 +9,7 @@ import Sketcher
 V = App.Vector
 C = Sketcher.Constraint
 PROFILE = {"extrude", "revolve"}
-FINISH = {"fillet": "Radius", "chamfer": "Size"}
+FINISH = {"fillet": "Radius", "chamfer": "Size", "inner_chamfer": "Size"}
 
 
 def near(a, b):
@@ -56,9 +56,21 @@ def sketch(doc, n, params, scalar):
     return sk
 
 
+def top_face(shape):
+    z = max(f.CenterOfMass.z for f in shape.Faces)
+    (index,) = [i for i, f in enumerate(shape.Faces, 1) if abs(f.CenterOfMass.z - z) <= 1e-7]
+    if not isinstance(shape.Faces[index - 1].Surface, Part.Plane):
+        raise ValueError("expected planar top")
+    return index
+
+
 def selected(shape, selector):
     edges = shape.Edges
-    if selector in (">Z", "<Z"):
+    if selector == "inner_rim":
+        face = shape.Faces[top_face(shape) - 1]
+        (rim,) = [w for w in face.Wires if not w.isSame(face.OuterWire)]
+        matches = [i for i, e in enumerate(edges) if any(e.isSame(x) for x in rim.Edges)]
+    elif selector in (">Z", "<Z"):
         z = (max if selector == ">Z" else min)(e.CenterOfMass.z for e in edges)
         matches = [i for i, e in enumerate(edges) if abs(e.CenterOfMass.z - z) <= 1e-7]
     elif selector == "|Z":
@@ -76,8 +88,26 @@ def selected(shape, selector):
     return [f"Edge{i + 1}" for i in matches]
 
 
+CONE = {"Radius1": "lower", "Radius2": "upper", "Height": "h", "Placement.Base.z": "z"}
+
+
 def create(doc, n, params, names, scalar):
+    if n["op"] == "frustum":
+        obj = doc.addObject("Part::Cone", "Frustum")
+        for prop, key in CONE.items():
+            obj.setExpression(prop, scalar(n[key], params)[0])
+        doc.recompute()
+        return obj
     op = n["op"]
+    if op == "shell_top":
+        doc.recompute()
+        source = doc.getObject(names[n["a"]])
+        obj = doc.addObject("Part::Thickness", "Hollow")
+        obj.Faces = (source, [f"Face{top_face(source.Shape)}"])
+        obj.setExpression("Value", scalar(n["size"], params)[0])
+        source.Visibility = False
+        doc.recompute()
+        return obj
     if op in FINISH:
         doc.recompute()
         body = doc.addObject("PartDesign::Body", "FinishBody")
@@ -88,8 +118,14 @@ def create(doc, n, params, names, scalar):
         source.Visibility = False
         doc.recompute()
         base = body.Group[0]
-        obj = body.newObject("PartDesign::" + op.title(), op.title())
-        obj.Base = (base, selected(base.Shape, n["selector"]))
+        obj = body.newObject(
+            "PartDesign::" + ("Chamfer" if op == "inner_chamfer" else op.title()),
+            "Finish" if op == "inner_chamfer" else op.title(),
+        )
+        obj.Base = (
+            base,
+            selected(base.Shape, "inner_rim" if op == "inner_chamfer" else n["selector"]),
+        )
         obj.setExpression(FINISH[op], scalar(n["size"], params)[0])
         base.Visibility = False
         body.Tip = obj
@@ -123,10 +159,23 @@ def verify(obj, n, params, scalar):
     op = n["op"]
     if obj.Shape.isNull() or not obj.Shape.isValid() or len(obj.Shape.Solids) != 1:
         raise ValueError(f"invalid native {op}")
+    if op == "frustum":
+        for prop, key in CONE.items():
+            value = obj.Placement.Base.z if key == "z" else getattr(obj, prop).Value
+            near(value, scalar(n[key], params)[1])
+        return
+    if op == "shell_top":
+        source, faces = obj.Faces
+        if list(faces) != [f"Face{top_face(source.Shape)}"]:
+            raise ValueError("stale shell face")
+        near(obj.Value.Value, scalar(n["size"], params)[1])
+        return
     if op in FINISH:
         finish = obj.Tip
         base, edges = finish.Base
-        if set(edges) != set(selected(base.Shape, n["selector"])):
+        if set(edges) != set(
+            selected(base.Shape, "inner_rim" if op == "inner_chamfer" else n["selector"])
+        ):
             raise ValueError("finish selection changed on edit")
         near(getattr(finish, FINISH[op]).Value, scalar(n["size"], params)[1])
         return

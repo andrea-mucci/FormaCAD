@@ -14,6 +14,8 @@ REPO = "FreeCAD/FreeCAD-library"
 REV = "abe9eaf5243196137c68b25dda740b30dae6a423"
 CQ_REPO = "CadQuery/cadquery-contrib"
 CQ_REV = "60e7f79b410166c44b06373b1a42e135be370ef6"
+HOLDOUT_REPO = "SnakeOilXY/SnakeOil-XY"
+HOLDOUT_REV = "a98641cf6d199b7557ccc511e57664eac0d34243"
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = (
     "Architectural Parts/Doors",
@@ -108,6 +110,34 @@ def select_cq(tree):
     ]
 
 
+def select_holdout(tree, limit=50):
+    """Freeze by path before inspecting any conversion outcomes."""
+    if tree.get("truncated") or tree.get("sha") != HOLDOUT_REV:
+        raise ValueError("wrong or incomplete holdout tree")
+    eligible = [
+        r
+        for r in tree["tree"]
+        if r["type"] == "blob"
+        and r.get("mode") in ("100644", "100755")
+        and r["path"].lower().endswith(".fcstd")
+        and 0 < r["size"] <= 2_000_000
+    ]
+    return [
+        dict(
+            source="freecad",
+            family="printer project",
+            path=r["path"],
+            git_blob=r["sha"],
+            bytes=r["size"],
+            revision=HOLDOUT_REV,
+            repository=HOLDOUT_REPO,
+            repository_license="GPL-3.0 repository label",
+            training_approved=False,
+        )
+        for r in sorted(eligible, key=lambda r: digest(r["path"].encode()))[:limit]
+    ]
+
+
 def fetch(cache, entries, offline=False):
     from .fixtures import write_rows
 
@@ -120,7 +150,8 @@ def fetch(cache, entries, offline=False):
 
         if (
             not re.fullmatch("[0-9a-f]{40}", r["git_blob"])
-            or (r["repository"], r["revision"]) not in {(REPO, REV), (CQ_REPO, CQ_REV)}
+            or (r["repository"], r["revision"])
+            not in {(REPO, REV), (CQ_REPO, CQ_REV), (HOLDOUT_REPO, HOLDOUT_REV)}
             or ".." in Path(r["path"]).parts
             or not 0 < r["bytes"] <= 2_000_000
         ):
@@ -171,7 +202,7 @@ def distinct(rows, prior):
             yield r, "evaluate", None
 
 
-def prepare(cache, root):
+def prepare(cache, root, reviewed_edits=False):
     from .fixtures import write_rows
 
     inventory = cache / "inventory.jsonl"
@@ -192,9 +223,12 @@ def prepare(cache, root):
         if digest(data) != row["sha256"] or len(data) != row["bytes"]:
             raise ValueError("source cache changed")
         path.write_bytes(data)
-        specs.append(
-            dict(source=str(path.resolve()), family=row["family"], revision=row["revision"])
-        )
+        spec = dict(source=str(path.resolve()), family=row["family"], revision=row["revision"])
+        if reviewed_edits and row["source"] == "cadquery":
+            from .contrib_refs import evidence
+
+            spec.update(evidence(row, root.resolve()))
+        specs.append(spec)
     write_rows(root / "manifest.jsonl", specs)
     return specs
 
@@ -228,7 +262,7 @@ def counts(rows):
     return dict(
         evaluated=len(rows),
         translated=sum(r["translated"] for r in rows),
-        reference_matches=sum(r["grade"] == "B" for r in rows),
+        reference_matches=sum(r["grade"] in ("A", "B") for r in rows),
         unreferenced_rebuilds=sum(r["grade"] == "C" for r in rows),
         failed=sum(r["grade"] == "D" for r in rows),
         both_exports_verified=sum(r.get("both_exports_verified", False) for r in rows),
@@ -284,20 +318,37 @@ def summarize(root):
             row.update(document_info(source))
         if "error" in rec:
             row["error"] = " ".join(rec["error"].replace(str(root), "<run>").split())[:240]
-        if rec["grade"] == "B":
+        if rec["grade"] in ("A", "B"):
+            edits = specs[i].get("edits", [])
+            if rec["grade"] == "A" and (
+                not rec.get("independent_edits")
+                or not edits
+                or any(not e.get("reference") for e in edits)
+            ):
+                raise ValueError("missing independent edit evidence")
+            row.update(
+                history_scope=rec.get("history_scope"),
+                operations=rec.get("operations"),
+                tested_patches=rec.get("tested_patches", []),
+                reference_sha256=[v["sha256"] for v in rec.get("references", [])],
+            )
             checks = rec["checks"]
-            if len(checks) != 2 or not all(c["passed"] for c in checks):
+            if len(checks) != 2 + 3 * len(edits) or not all(c["passed"] for c in checks):
                 raise ValueError("incomplete nominal evidence")
             row.update(
                 checks=[
-                    dict(label=c["check"], relative_difference=c["relative_difference"])
+                    dict(
+                        label=c["check"],
+                        status=c["status"],
+                        relative_difference=c["relative_difference"],
+                    )
                     for c in checks
                 ]
             )
             replay = verify_pair((root, i, specs[i]))
             row["exports"] = [{k: v for k, v in item.items() if k != "source"} for item in replay]
             row["both_exports_verified"] = len(replay) == 2 and all(
-                x["ok"] and x["passed"] == 1 for x in replay
+                x["ok"] and x["passed"] == 1 + len(edits) for x in replay
             )
         rows.append(row)
     if len(specs) != len(rows):
@@ -313,7 +364,7 @@ def summarize(root):
         if "document_sha256" in r:
             docs.setdefault(r["document_sha256"], []).append(r["path"])
     report = dict(
-        scope="Evaluation only. Single-solid extraction. B requires stored geometry and native rebuild agreement. No source edits verified. CadQuery has no independent reference. No training approval.",
+        scope="Single solids only. Count A/B matches with both exports verified. A requires reference-backed edits. Reviewed CadQuery references are separately authored. No training approval.",
         inventory_sha256=digest(inventory.read_bytes()),
         prior_inventory_sha256=digest(baseline.read_bytes()),
         implementation_sha256=code_digest(),
@@ -402,7 +453,7 @@ def companion_checks(cache, root, entries, offline):
             training_approved=False,
             passed=False,
         )
-        if r["grade"] != "B":
+        if r["grade"] not in ("A", "B"):
             row.update(reason="source did not pass nominal checks")
         else:
             step = root / f"companion-{i}.step"
@@ -444,6 +495,11 @@ def main():
     parser.add_argument(
         "--offline", action="store_true", help="require all objects in the local cache"
     )
+    parser.add_argument(
+        "--reviewed-edits",
+        action="store_true",
+        help="attach separately authored references to recognized contributed examples",
+    )
     parser.add_argument("--scenes", action="store_true", help="also probe static scene extraction")
     parser.add_argument(
         "--companions", action="store_true", help="also compare pinned upstream STEP companions"
@@ -468,9 +524,9 @@ def main():
         entries = read_rows(a.inventory)
     fetch(a.cache, entries, offline=a.offline)
     root = a.output.resolve()
-    specs = prepare(a.cache, root)
+    specs = prepare(a.cache, root, a.reviewed_edits)
     version = code_digest()
-    run(specs, root, root / "converted", jobs=a.jobs, timeout=180)
+    run(specs, root, root / "converted", jobs=a.jobs, timeout=420)
     summarize(root)
     if a.scenes:
         scene_survey(root)

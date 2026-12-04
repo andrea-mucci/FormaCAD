@@ -1,0 +1,135 @@
+[
+  {
+    "sample": "phase1-corpus",
+    "path": "Electrical Parts/Motors/DC motor/Yellow_wheel_65mm/Yellow_wheel_65mm.FCStd",
+    "sha256": "3e0e052b23388261f9308de585e71f779c2ba95fed73e0854af50b2df52e23fe",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x18-male-pin-header.fcstd",
+    "sha256": "509b46d8649c7f1040d720381ac5d181267d5efa4a489a695d6b2d2c071ddf35",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/3x6-male-pin-header.fcstd",
+    "sha256": "cbb803c6f0ad69c3d28d572000457c1c497761e18e1a1bf7628a50174d625fd3",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Electronics Parts/Headers/2.54mm-pitch/female/2x18-female-pin-header.fcstd",
+    "sha256": "d56ac756a141c98b567fe62c157e182642e9f8c65d0a19e9b0c0614e0be2b23f",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "HVAC/Ducts/Flex/Duct_flex_complete.FCStd",
+    "sha256": "e5596d901087cf46e9a9175cfb5c2b22e89bb90fdc97cf68b84f26104e47b93a",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u215cx\u2077\u2044\u2083\u2082/Sprocket ANSI simplex \u215cx\u2077\u2044\u2083\u2082 z38.FCStd",
+    "sha256": "bbe1d87aadceeee5f837eb0758a217952e32c32915e5a9f1c5d7d22cb7612aa3",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex \u00bdx\u00bc/Sprocket ANSI simplex \u00bdx\u00bc z37.FCStd",
+    "sha256": "5a3b6b0e6c14de46710862755e51c4113cb6528e5d4264df95f8264eee4bf10c",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Computing/SingleBoardComputers/Shields/smart-lcd-ramps.fcstd",
+    "sha256": "bc6088b984af26ff5044c00cbce1ac03db50d612f4d8f3cb09618efabe3d8839",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Computing/SingleBoardComputers/Arduino/Freeaduino/freaduino-uno.fcstd",
+    "sha256": "2ff07d98be053fc46d984963676e33eea5a4c5dc1438a27af0669a2d5a1df38f",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Computing/SingleBoardComputers/Arduino/Arduino Mega/arduino-mega.fcstd",
+    "sha256": "555c1f58ec7c12b63b709999d13b302b4a81964d661967278a68e9c85a00b289",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Computing/SingleBoardComputers/Shields/nano_expansion_shield.fcstd",
+    "sha256": "57f912e138f9e731e2ed3c0aa2b0e042c9ed828a0000e871c24844ba4b237ca6",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-corpus",
+    "path": "Computing/SingleBoardComputers/Shields/bus_pirate.fcstd",
+    "sha256": "61b6435859245a98ed4a78ac3c54d444d5c1b4a09302305e034eb9249212be5d",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-community",
+    "path": "WIP/component-assembly-old/y-carrier-left-1515-assembly.FCStd",
+    "sha256": "7ebd9db070e1def7e1e134be1d6e45e7c41df603554d000fc0412c6c0c61f17d",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-community",
+    "path": "WIP/component-assembly/y-carrier-2010-assembly.FCStd",
+    "sha256": "30eba7da6f1bb975f2f6bfc146829501c1b2d06676ebdcf0cb443ec4bf39b231",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-community",
+    "path": "WIP/component-assembly/z-counter-weight-assembly.FCStd",
+    "sha256": "eb2c18b52d4352348f50b401e16901977a2f50706bffab294bed00c65654cbba",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-community",
+    "path": "WIP/XY-axis/y-carrier-left-flat-profile.FCStd",
+    "sha256": "b8aeb135f50bde7b597b4c8a8afe3c23026bae7631ff835ebf01b8d027104519",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-community",
+    "path": "WIP/E-axis/old/idex-tmp-assembly.FCStd",
+    "sha256": "802cc4c91e861f258abf27e9d3478f5ee10c0dc88b66d5c3f6667be250a2d64f",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-community",
+    "path": "WIP/Other/PSU-LRS-150-din-mount.FCStd",
+    "sha256": "e40a2a54ba91ca3fc5ced0ab7aa8638b5f1b2a36631494d7f621336131f89d7a",
+    "timeout_seconds": 150,
+    "training_approved": false
+  },
+  {
+    "sample": "phase1-community",
+    "path": "WIP/component-assembly-old/side-panell-assembly.FCStd",
+    "sha256": "c0c0cf1bb44fefd1a49e63ed7af6d0e1e0762ba27cb1d4df9c550e45d93f975b",
+    "timeout_seconds": 150,
+    "training_approved": false
+  }
+]

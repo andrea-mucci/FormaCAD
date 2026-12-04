@@ -1,0 +1,75 @@
+{
+  "community": {
+    "additional_snapshots": 171,
+    "b_both_edits": 39,
+    "either": 223,
+    "grade_a": 3,
+    "grade_b": 49,
+    "lost": [],
+    "matched": 52,
+    "previous": 5,
+    "rights_review": {
+      "attribution": 118,
+      "manual review": 27,
+      "noncommercial": 8,
+      "reserved": 106,
+      "share alike": 17
+    },
+    "snapshot_overlap": 49,
+    "total": 276,
+    "unmatched": 53
+  },
+  "community_cadquery": {
+    "additional_snapshots": 0,
+    "b_both_edits": 0,
+    "either": 3,
+    "grade_a": 3,
+    "grade_b": 0,
+    "lost": [],
+    "matched": 3,
+    "previous": 0,
+    "rights_review": {
+      "manual review": 21
+    },
+    "snapshot_overlap": 0,
+    "total": 21,
+    "unmatched": 18
+  },
+  "community_freecad": {
+    "additional_snapshots": 171,
+    "b_both_edits": 39,
+    "either": 220,
+    "grade_a": 0,
+    "grade_b": 49,
+    "lost": [],
+    "matched": 49,
+    "previous": 5,
+    "rights_review": {
+      "attribution": 118,
+      "manual review": 6,
+      "noncommercial": 8,
+      "reserved": 106,
+      "share alike": 17
+    },
+    "snapshot_overlap": 49,
+    "total": 255,
+    "unmatched": 35
+  },
+  "printer": {
+    "additional_snapshots": 30,
+    "b_both_edits": 0,
+    "either": 31,
+    "grade_a": 0,
+    "grade_b": 1,
+    "lost": [],
+    "matched": 1,
+    "previous": 0,
+    "rights_review": {
+      "manual review": 43,
+      "reserved": 7
+    },
+    "snapshot_overlap": 1,
+    "total": 50,
+    "unmatched": 19
+  }
+}

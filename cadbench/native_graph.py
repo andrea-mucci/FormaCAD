@@ -12,7 +12,15 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 SPATIAL = {"helix", "sections", "sweeps", "inclined", "fc_planes"}
-ADVANCED = {"extrude", "revolve", "fillet", "chamfer"} | SPATIAL
+ADVANCED = {
+    "frustum",
+    "extrude",
+    "revolve",
+    "fillet",
+    "chamfer",
+    "shell_top",
+    "inner_chamfer",
+} | SPATIAL
 
 
 def indexed(elements):
@@ -54,6 +62,7 @@ def signature(root, recipe):
         raise ValueError("inconsistent native feature list")
     spatial = any(n["op"] in SPATIAL for n in recipe["nodes"])
     live = any(n.get("live") and n["op"] == "fc_planes" for n in recipe["nodes"])
+    shell = any(n["op"] == "shell_top" for n in recipe["nodes"])
     deps = {}
     for name, obj in data.items():
         props = indexed(obj.findall("Properties/Property"))
@@ -66,6 +75,7 @@ def signature(root, recipe):
                 spatial
                 and k
                 in {
+                    "Edges",
                     "Frenet",
                     "Transition",
                     "Linearize",
@@ -78,6 +88,7 @@ def signature(root, recipe):
                     "Refine",
                 }
             )
+            or (shell and k in {"Intersection", "SelfIntersection", "Join", "Mode"})
             or k
             in {
                 "ExpressionEngine",

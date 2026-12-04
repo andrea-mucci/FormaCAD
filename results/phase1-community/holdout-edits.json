@@ -1,0 +1,30 @@
+{
+  "attempts": 2,
+  "both_passed": 0,
+  "cap_checks": 0,
+  "passed": 0,
+  "records": [
+    {
+      "path": "WIP/XY-axis/y-carrier-CF-mounting-block.FCStd",
+      "sha256": "5e6bae4cb57d994b508c04bcfe93a8a1c6cb30465dc7bc0f4e9b86bcc780833c",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 17.099999999999998
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 18.900000000000002
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic edits to generated Grade B models, starting each trial from nominal. Compare reopened native changes with the reimported generated program. Saved cap checks are additional geometric references. No original solver edit or upgrade."
+}

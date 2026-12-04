@@ -6,8 +6,9 @@ import math
 from pprint import pformat
 
 PROFILE = {"extrude", "revolve"}
-FINISH = {"fillet", "chamfer"}
-OPS = PROFILE | FINISH
+SHELL = {"shell_top", "inner_chamfer"}
+FINISH = {"fillet", "chamfer"} | SHELL
+OPS = PROFILE | FINISH | {"frustum"}
 
 
 def profile_solid(op, loops, plane, amount, offset):
@@ -76,6 +77,22 @@ def finish_solid(base, op, size, selector):
     return shape
 
 
+def shell_solid(base, op, size):
+    import cadquery as cq
+
+    if len(base.Solids()) != 1:
+        raise ValueError("shell requires one solid")
+    top = cq.Workplane("XY").newObject([base.Solids()[0]]).faces(">Z")
+    if top.size() != 1 or top.val().geomType() != "PLANE":
+        raise ValueError("expected a single planar top")
+    if op == "shell_top":
+        return top.shell(size).val()
+    face = top.val()
+    if len(face.innerWires()) != 1:
+        raise ValueError("expected one inner rim")
+    return base.Solids()[0].chamfer(size, None, face.innerWires()[0].Edges())
+
+
 def compile_node(n, params, seen):
     from .design import expression
 
@@ -87,6 +104,16 @@ def compile_node(n, params, seen):
         out[k] = v
         return text
 
+    if op == "frustum":
+        if set(n) != {"id", "op", "lower", "upper", "h", "z"}:
+            raise ValueError("invalid frustum fields")
+        a, b, h, z = map(field, ("lower", "upper", "h", "z"))
+        if (
+            min(out[k] for k in ("lower", "upper", "h")) <= 1e-6
+            or abs(out["lower"] - out["upper"]) < 1e-7
+        ):
+            raise ValueError("degenerate frustum")
+        return out, f"cq.Solid.makeCone({a}, {b}, {h}, (0, 0, {z}))"
     if op in FINISH:
         if (
             set(n) != {"id", "op", "a", "size", "selector"}
@@ -96,6 +123,14 @@ def compile_node(n, params, seen):
             raise ValueError("invalid finish or unresolved operand")
         out.update(a=n["a"], selector=n["selector"])
         size = field("size")
+        if op in SHELL:
+            if (
+                n["selector"] != ">Z"
+                or abs(out["size"]) <= 1e-6
+                or (op == "inner_chamfer" and out["size"] < 0)
+            ):
+                raise ValueError("invalid shell feature")
+            return out, f"shell_solid({seen[n['a']]}, {op!r}, {size})"
         if out["size"] <= 1e-6:
             raise ValueError("nonpositive or sub-tolerance finish")
         return out, f"finish_solid({seen[n['a']]}, {op!r}, {size}, {n['selector']!r})"
@@ -140,12 +175,18 @@ def compile_node(n, params, seen):
 
 
 def construct(n, shapes):
+    if n["op"] == "frustum":
+        import cadquery as cq
+
+        return cq.Solid.makeCone(n["lower"], n["upper"], n["h"], (0, 0, n["z"]))
     if "solver" in n:
         from .solver_bridge import solved_solid
 
         node = dict(n)
         params = node.pop("resolved_parameters")
         return solved_solid(node, params)
+    if n["op"] in SHELL:
+        return shell_solid(shapes[n["a"]], n["op"], n["size"])
     if n["op"] in FINISH:
         return finish_solid(shapes[n["a"]], n["op"], n["size"], n["selector"])
     return profile_solid(
@@ -178,7 +219,11 @@ def header(graph):
             "from cadbench.solver_bridge import solved_solid",
             "",
         ]
-    for kinds, fn in ((PROFILE, profile_solid), (FINISH, finish_solid)):
+    for kinds, fn in (
+        (PROFILE, profile_solid),
+        (FINISH - SHELL, finish_solid),
+        (SHELL, shell_solid),
+    ):
         if operations & kinds:
             lines.append(inspect.getsource(fn))
     return lines

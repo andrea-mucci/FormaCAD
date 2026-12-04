@@ -3,7 +3,32 @@
 import ast
 from .import_cq import require, literal, span
 
-ALLOWED_CALLS = {"Workplane", "box", "faces", "shell", "workplane", "rarray", "circle", "extrude"}
+ALLOWED_CALLS = {
+    "Workplane",
+    "box",
+    "faces",
+    "shell",
+    "workplane",
+    "rarray",
+    "circle",
+    "extrude",
+    "cut",
+    "union",
+    "translate",
+    "cylinder",
+    "hole",
+    "pushPoints",
+    "rect",
+    "edges",
+    "fillet",
+    "chamfer",
+    "center",
+    "polyline",
+    "close",
+    "vLine",
+    "threePointArc",
+    "mirrorX",
+}
 
 
 def specialize(tree):

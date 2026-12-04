@@ -57,6 +57,23 @@ def create(doc, node, params, scalar):
     bound = "(" + repr(fixed) + " mm" + "".join(f" + 4 * abs({v})" for v in sorted(terms)) + ")"
     result = None
     for s in node["steps"]:
+        if s["kind"] in ("round", "bevel"):
+            from .legacy import match_edges
+
+            def bounds(shape):
+                b = shape.optimalBoundingBox(False)
+                return [b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax]
+
+            doc.recompute()
+            indices = match_edges(s["edges"], bounds(result.Shape), map(bounds, result.Shape.Edges))
+            feature = doc.addObject(
+                "Part::Fillet" if s["kind"] == "round" else "Part::Chamfer", "Finish"
+            )
+            feature.Base = result
+            feature.Edges = [(i + 1, s["size"], s["size"]) for i in indices]
+            result.Visibility = False
+            result = feature
+            continue
         if s["kind"] == "sphere":
             result = doc.addObject("Part::Sphere", "Sphere")
             result.setExpression("Radius", expr(s["radius"]))

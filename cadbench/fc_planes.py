@@ -306,6 +306,8 @@ def extent(steps):
     # A conservative bound for through-all cuts, recomputed from editable dimensions.
     extent = 1.0
     for s in steps:
+        if s["kind"] in ("round", "bevel"):
+            continue
         if s["kind"] == "sphere":
             extent += s["radius"]
             continue
@@ -335,6 +337,18 @@ def resolve(node, params):
     )
     steps = []
     for i, s in enumerate(node["steps"]):
+        if s["kind"] in ("round", "bevel"):
+            require(
+                i
+                and number(s["size"]) > 0
+                and 1 <= len(s["edges"]) <= 256
+                and all(
+                    len(e) == 6 and all(math.isfinite(number(v)) for v in e) for e in s["edges"]
+                ),
+                "invalid finish",
+            )
+            steps.append(s)
+            continue
         if s["kind"] == "sphere":
             require(not i and scalar(s["radius"]) > 0, "invalid sphere")
             steps.append(dict(kind="sphere", radius=scalar(s["radius"])))
@@ -391,6 +405,21 @@ def build(n):
     bound = extent(n["steps"])
     result = None
     for s in n["steps"]:
+        if s["kind"] in ("round", "bevel"):
+            from .legacy import match_edges
+            from .geometry import _bounds
+
+            (solid,) = result.Solids()
+            edges = solid.Edges()
+            selected = [
+                edges[i] for i in match_edges(s["edges"], _bounds(solid), map(_bounds, edges))
+            ]
+            result = (
+                solid.fillet(s["size"], selected)
+                if s["kind"] == "round"
+                else solid.chamfer(s["size"], None, selected)
+            ).clean()
+            continue
         if s["kind"] == "sphere":
             result = cq.Solid.makeSphere(s["radius"], angleDegrees1=-90)
             continue

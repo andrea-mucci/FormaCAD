@@ -1,0 +1,19 @@
+{
+  "analytical_checks": 180,
+  "designs": 60,
+  "pairs": 180,
+  "per_family": 12,
+  "reconstruction_checks": 480,
+  "reimport_checks": 360,
+  "seed": 73,
+  "sha256": "83aa1216e0b24a76c0f438d99652a371f6b3c8dacc9d144c2afb76886a775098",
+  "split_by_family": {
+    "bridge": "train",
+    "flange": "train",
+    "frame": "train",
+    "rail": "test",
+    "recess": "validation"
+  },
+  "target_checks": 180,
+  "training_approved": false
+}

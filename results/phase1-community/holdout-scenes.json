@@ -1,0 +1,413 @@
+{
+  "by_source": {
+    "freecad": {
+      "evaluated": 50,
+      "translated": 0
+    }
+  },
+  "implementation_sha256": "37303f0784a69dade8548a54625b459decf1e41be97bfe4d76c270a7d3336152",
+  "inventory_sha256": "c3a651757b9f7d163b64651c91351fcf1e9f00a5313061443c61a9d0d4a22604",
+  "records": [
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Z-axis/old/80t-gearbox-old.FCStd",
+      "sha256": "8c6c44a2cb1855d6ebc3274b72be1454b721e682709010f8b6b2d534cf01a6c9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/bottom-plate-cutout.FCStd",
+      "sha256": "30d1b44c8983acdd5aadce0fd822fd483dd94cf4d587b29572555ae00afb8930",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/right-idler.FCStd",
+      "sha256": "65b8a34f191a13cd466608f3319a0b2424c8f2f06e6e38c4a74a12d7871276d0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "Mods/LCD_12864_RepRapDiscount/reprapdiscount_st7920.FCStd",
+      "sha256": "f858703204b909e5a478f48241f883d29bfd1b84e18a8185e5802896a6de9432",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/nozzle-brush.FCStd",
+      "sha256": "220febd4ebca5d6fdce796e906456f30249e0786ba2d88825ef1379a9f90d8b6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/glass-bed-aluminum-plate-drill-template.FCStd",
+      "sha256": "52149b61eef5f409f8daa230515572546b0a326b8b117bbc33f72369cbb1d4ee",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly-old/y-carrier-left-1515-assembly.FCStd",
+      "sha256": "7ebd9db070e1def7e1e134be1d6e45e7c41df603554d000fc0412c6c0c61f17d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly-old/panel-mount-assembly.FCStd",
+      "sha256": "32d5bfa225ab27f72ed76fa6265d2b1c0586f2a489d3a9cb58ef9c64a68030db",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/dragon-mount-thread-insert-mod.FCStd",
+      "sha256": "853ccbd00cd72235524f023e3f5e92454d934048493afcccf59464254ba9166f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly-old/z-motor-left-assembly.FCStd",
+      "sha256": "9089d93f0f28223a1a08f7f9701d9fc1775fb1aa5247d2690732d6da986cb0c2",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/template/new-y-carrier-left.FCStd",
+      "sha256": "209eb426cab6f539f33cc4f847bc62ea1db5a2d3b8e0045385cb583faffadfb9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/component-assembly/y-carrier-2010-assembly.FCStd",
+      "sha256": "30eba7da6f1bb975f2f6bfc146829501c1b2d06676ebdcf0cb443ec4bf39b231",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/y-carrier-left-makerbeamxl.FCStd",
+      "sha256": "0677d09843975996fd2340eab7fae9ca2843582b29f8b1bf5b7d1f86250c396f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/component-assembly/z-counter-weight-assembly.FCStd",
+      "sha256": "eb2c18b52d4352348f50b401e16901977a2f50706bffab294bed00c65654cbba",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/panel-mount-wider.FCStd",
+      "sha256": "902ced5a67c378e853ade46db9b486faa7719a877c6a3265346ba6c558882ab0",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly-old/180-bed-1515-assembly.FCStd",
+      "sha256": "23dab34cbe167be6191ca0dd091d1486e2fbcc1ba93e7a594b78127044929a6b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/y-carrier-left-flat-profile.FCStd",
+      "sha256": "b8aeb135f50bde7b597b4c8a8afe3c23026bae7631ff835ebf01b8d027104519",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/y-carrier-left-CF.FCStd",
+      "sha256": "5e76830575e4e32635297ca8d7b02e1c7a1d6cae0575ab68c0a0435422233611",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/panel-mount-quick-release.FCStd",
+      "sha256": "665210e1c336c16154201a0c6bc50c59b45d2a06db232607115d0774ee655f6d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/panel-drawing.FCStd",
+      "sha256": "60b967d5761c9b44e68be1ecf0daa27f9443e97389ea753913d46faf9ca1cca2",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Z-axis/old/z-arm-12mm-dowel-pin.FCStd",
+      "sha256": "cdc946a11ba7da1794e6082b474c003054b60395d86f1e9c76f68837196c6b78",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/y-carrier-CF-mounting-block.FCStd",
+      "sha256": "5e6bae4cb57d994b508c04bcfe93a8a1c6cb30465dc7bc0f4e9b86bcc780833c",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Z-axis/z-arm-threaded-ball.FCStd",
+      "sha256": "a361f3ccf22db6fa7839f421bc2152a39bb5bbbba71221f866501d6c9daa5daf",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/front-plate-light.FCStd",
+      "sha256": "25c7790ff075855ef54946f8117199ba9e473402f4c40bf040f0ebc52dfec201",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly/rear-top-panel-assembly.FCStd",
+      "sha256": "702fae4b088c68a6669296524dd1a09da19ba85b7194e4b4f9a69155ced55a98",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/E-axis/old/idex-tmp-assembly.FCStd",
+      "sha256": "802cc4c91e861f258abf27e9d3478f5ee10c0dc88b66d5c3f6667be250a2d64f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly-old/y-carrier-left-2020-assembly.FCStd",
+      "sha256": "8a553211d9732cedefdeaf78ed06adeb386bafeba9df6168600806f42be54bc3",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Tools/z-motor-plater-aligner.FCStd",
+      "sha256": "e67b55020b5d6213aff57e7f0fd415e44049718e7943682c044454e74f637100",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/y-carrier-right-makerbeamxl.FCStd",
+      "sha256": "14491f02e9955f3e688911fb98fb5b22b1408576f752310921860f6576437326",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/Other/motor-mount-plugin.FCStd",
+      "sha256": "7631c2d7ad9aa03320e0d5712c2636d386f42c1717be6d4e5fd4b25cbd095dfb",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly-old/z-motor-right-assembly.FCStd",
+      "sha256": "52e2a22ecb53ce9d7bb60828c67857e68135a5772d00cc2fe0fe02917fc351dc",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/old/probe-mount-lighter.FCStd",
+      "sha256": "e0f0cacde0f3d305653a9a87a155ac541d79d2390e24d3fab17cffa26ae20727",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/bottom-plate-180-laser-cut.FCStd",
+      "sha256": "25633107badf1a5213febeaa5789220afd572a0bedb562982f20963b83b84b48",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/old/cable-mounter.FCStd",
+      "sha256": "ab28b455bac7d51fa3d1d42efd274f26b001a875594fd4a04f42f0e03b32a254",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/front-tesioner.FCStd",
+      "sha256": "5702ef509159019dcbfd57c2eaa0fd99c1c53ea93d3f047dcf3dd2778697a7e1",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Z-axis/bed-mount-makerbeamxl.FCStd",
+      "sha256": "366868b91657818e4ffd18fdb867bd02822452a461633cfb5fd0ddbc8ab4331d",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/PSU-RS-25.FCStd",
+      "sha256": "2c6d0a32e05d88abe155fa9986018edb322e2d14a0fa7a0571dc3c57f1c3155f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/PSU-LRS-150-din-mount.FCStd",
+      "sha256": "e40a2a54ba91ca3fc5ced0ab7aa8638b5f1b2a36631494d7f621336131f89d7a",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/endstop-flag.FCStd",
+      "sha256": "64b6e49657ffcea5d5257dfbd1357bc13d84cfcac965a18ef93ab1e24b44b1b2",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/top-plate-2020-sensorless-endstop.FCStd",
+      "sha256": "0bb5964e4ea0437a5de0c75a58ee921fd17d82672a2f4f2fac87cb81228a6e9f",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/bltouch-mount-thread-insert-mod.FCStd",
+      "sha256": "2b09b9b3aacbec4796cdc45b0af2401f1dc203223f87acf8855ff219c0524b35",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/XY-axis/template/new-y-carrier-right.FCStd",
+      "sha256": "62d000e68b06efa534a4d37c11dc8df4f676c92c161555f2899bff4f97ab19cc",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly-old/LCD-assembly.FCStd",
+      "sha256": "4308abaa138462a033a4c2e6c96f083f78cb15e36637b13fd3e2b2c50bed40a9",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/component-assembly/silicon-arm-assembly-tmp.FCStd",
+      "sha256": "0e7c037778f351ecab7bf4b592f68a894b86801eb4a863af655a8ccd101fb6a6",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/top-lid-hinge.FCStd",
+      "sha256": "b528f8d0967d6bcc3c06c0f1505910f3b84e365aee60d04e53744cfa3f2cf5c7",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/component-assembly-old/side-panell-assembly.FCStd",
+      "sha256": "c0c0cf1bb44fefd1a49e63ed7af6d0e1e0762ba27cb1d4df9c550e45d93f975b",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "incomplete link list",
+      "path": "WIP/component-assembly/front-right-idler-assembly.FCStd",
+      "sha256": "28a742ff2f9518ed552112eda136a405c9d716ca4898ed0649371feb4d75f360",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Preference/2020-bracket.FCStd",
+      "sha256": "1b42e929caf9116af3e677a2269949a801f814b1cb27a7d55524b88f1d3fc5dc",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/Other/LCD-mount.FCStd",
+      "sha256": "b010bae195875f66d4f3b878fafeb2bda42a39560fdb81faed814a041e012645",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "error": "expected one flat assembly",
+      "path": "WIP/E-axis/old/dragon-mount-thread-insert-mod.FCStd",
+      "sha256": "ad93379ba2215cd34ee563d37b40c918850682873b6025e56325dc57b7dc00b4",
+      "source": "freecad",
+      "training_approved": false,
+      "translated": false
+    }
+  ],
+  "scope": "Static scene recognition across the entire independent inventory, including single parts. No geometry, placement or edit claims."
+}

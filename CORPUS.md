@@ -2,6 +2,8 @@
 
 4 December 2026
 
+This is the frozen baseline. See [the follow-up benchmark](COMMUNITY.md) for the revised importer, separate printer sample and saved-solid recovery.
+
 The earlier 73 examples measure progress on the designs used to develop the importer. This separate sample asks how often it handles files from two other repositories. The sample was selected by path and size before measuring conversion. No importer rules were tuned on these outcomes.
 
 ## Results

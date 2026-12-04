@@ -1,0 +1,1070 @@
+{
+  "attempts": 98,
+  "both_passed": 39,
+  "cap_checks": 32,
+  "passed": 78,
+  "records": [
+    {
+      "path": "Electronics Parts/Connectors/power-connectors/housing-2-54mm-2p.fcstd",
+      "sha256": "cf4069b8f7f1c5b6b9b216e7a3c2d75135fb724fa61fe1d852d2f5a715541446",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad001_Length": 5.225
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad001_Length": 5.775
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-cover_top.FCStd",
+      "sha256": "31edb2d749d9665a2f124cfd0880c66bf9497c26defa2c568ce9c8b295b9cee0",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish001",
+          "set": {
+            "Pad_Length": 2012.1
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish001",
+          "set": {
+            "Pad_Length": 2223.9
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-hinge-holder.FCStd",
+      "sha256": "389611f9fd6bba7a6b61d15243562224a501413dd94f18d199d09c1910f82b72",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 4.75
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 5.25
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/plate-thin_bottom.FCStd",
+      "sha256": "afb01fe9c49deed7cf18c5d530db59527c8e4081039cb929dc0221cfde10741c",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 1.9
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 2.1
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever-lock.FCStd",
+      "sha256": "2a8f6b204942a3eb3ce58d54e604906bdb04c96a79b98510851fb766b826a0a0",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 23.75
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 26.25
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-tongue.FCStd",
+      "sha256": "2482fab83bde0c244b362105dcf1079be1cd9053b7f8425e4685fdc75a8f39d0",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish002",
+          "set": {
+            "Pad_Length": 76.0
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish002",
+          "set": {
+            "Pad_Length": 84.0
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-cross-profile.FCStd",
+      "sha256": "7700c4fc18f60989ee0a75668399490a80468e4e7fc0898529098ccf3d79f68d",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish001",
+          "set": {
+            "Pad_Length": 902.5
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish001",
+          "set": {
+            "Pad_Length": 997.5
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/cross-member_bottom.FCStd",
+      "sha256": "99d0a2b547dcd076d6387a00f48df351e78bd4a3387fa21d5365271a8536aece",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish001",
+          "set": {
+            "Pad_Length": 2183.1
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish001",
+          "set": {
+            "Pad_Length": 2412.9
+          }
+        }
+      ]
+    },
+    {
+      "path": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-member_vertical.FCStd",
+      "sha256": "087a248ed569f6eb36ff120f84f15bb24b4acbe86e7cfd8863283035a77203f6",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 2186.9
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 2417.1
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12-Rail.FCStd",
+      "sha256": "ea54fbff5ea4e3e59f015cf722a783c8465189b4c4c663b2a1b3ccbb9fbb5c58",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 95.0
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 105.0
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN9C.FCStd",
+      "sha256": "c35b13ca64139796bb9ef6dc69ed0ea8ff2750e07d90e6872d6efb9cc51f50cf",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 27.455
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 30.345
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12C.FCStd",
+      "sha256": "1dac18bf8f467af2b00ddc1c11f82caee6a8922f01b4904a3d4fcd74598deebf",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 32.965
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 36.435
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN7H.FCStd",
+      "sha256": "1baba28630dd76a022d67f378f4f7f3b20eb8c53cfd1b2b21cc2dd40736d0b27",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 29.259999999999998
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 32.34
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN9H.FCStd",
+      "sha256": "cf2fd92258bfe8a0af22c9346021f4a8bd8c02036b1491c69f6b8050ee2e6410",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 37.904999999999994
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 41.895
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M4x25 ISO4762 8,8 A2K.FCStd",
+      "sha256": "16cc224514d2993584b45bf7fc5843990f3c47a55d961cfb321ad3dd418fe6d1",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 2.907
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 3.213
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M8x55 ISO4762 8,8 A2K.FCStd",
+      "sha256": "22ee6ca4aec4abadebf6111fe51b9e3246cb7f7507c73d4cf891bed887a97374",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 5.757
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 6.3629999999999995
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Washers/Metric/DIN93_M18TabWasher.fcstd",
+      "sha256": "f748bf94d295f9250c0d9f0f20586231715095a77cf48e4f34f95815a5021d5d",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 0.95
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 1.05
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M36x300 ISO4762 8,8 A2K.FCStd",
+      "sha256": "6ca0ed353643c8baf3f46b876c56a05843f0d7a97f518f7b9a77ea662c0254a6",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 25.792499999999997
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 28.5075
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M24x280 ISO4762 8,8 A2K.FCStd",
+      "sha256": "f1cf9fe69dfea2d305dcb7eedf3f40aaea19e4e32738a87390a00f9e37b0ae55",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 18.1925
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 20.107499999999998
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M42x260 ISO4762 8,8 A2K.FCStd",
+      "sha256": "c5578e9940cbc0a6115e7385f59210629b08bc5f472cd7f8a75a649b77a587e9",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 30.542499999999997
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 33.7575
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Washers/Metric/ISO7093DIN9021_M6FlatWasher.fcstd",
+      "sha256": "e2129d96832e08dfeaee49a34d604f4faf0eccd05449ca9ec841c7033a14bd21",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 1.52
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 1.6800000000000002
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M42x180 ISO4762 8,8 A2K.FCStd",
+      "sha256": "dd0297d7eee1fca3a997e6eb33fb617e974ea2a3e04a22235b22f0de11786d68",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 30.542499999999997
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 33.7575
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M64/M64CloseMax.FCStd",
+      "sha256": "d61ba64ccb0d758ff09a4d5640cf691b3e6cf3ee0fb38e53920b334b9a4191d7",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 31.492499999999996
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 34.8075
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M10x100 ISO4762 8,8 A2K.FCStd",
+      "sha256": "48f3acca90ea9984c993c8741d7d3287e2f221bb209bbc63bd36bb86963f5a37",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 7.6665
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 8.473500000000001
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M30x160 ISO4762 8,8 A2K.FCStd",
+      "sha256": "3f6868b1a8bfea4e9d7171d2901d328074c4fbea6604cd8b2e5de8ef8b2246e8",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 21.042499999999997
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 23.2575
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Normal/M8/M8NormalMax.FCStd",
+      "sha256": "48b7f432eb885de56985c1d79755d8ac39c75b2194caf71e998337e690313acb",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 4.3795
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 4.8405000000000005
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Unified/Close/U_1_3s8/U_1_3s8CloseMin.FCStd",
+      "sha256": "64b885ccd0f4a6ab54ec827170f601eff1f45c6c22d192711f7b658507ecae1c",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 17.349469999999997
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 19.17573
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M16x100 ISO4762 8,8 A2K.FCStd",
+      "sha256": "658d361d8dc84545dfa9b9a8f28ab170f96b6d3c5dbd0a096282c5ef4edd4fdf",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 13.376
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Depth": 14.784
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Fasteners/Bolt Clearance Hole Cylinders/Metric/Close/M16/M16CloseMax.FCStd",
+      "sha256": "0cb6a9cab0e683bfd59490813477cecb02314d2e4292df33d4d14eeddcf0a1d6",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 8.160499999999999
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Cylinder_Radius": 9.0195
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Mountings/Gantry_plate/Gantry_plate_20mm_v_slot.FCStd",
+      "sha256": "5cb97295156ed263cc70852d53a97caf36618da43d0c2d329cb3cc4cea73cfc2",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 2.8499999999999996
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 3.1500000000000004
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Mountings/Corner/2020_corner_bracket.FCStd",
+      "sha256": "cc99cdf35b1867ac90a92ba6f34b09da8518a9fd63f369191a7a08d8ac920389",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad001_Length": 0.95
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad001_Length": 1.05
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Mountings/Joining_plate/L_shaped_5_holes.FCStd",
+      "sha256": "8411b93236c7691280585c432ded3b830cf7304939bb54d984f7c91a3fb7b14c",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 3.8
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 4.2
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Mountings/Joining_plate/T_shaped_5_holes.FCStd",
+      "sha256": "896d38df306332bebd94c57c9726cce40f87d16b213cbe67ba97be70e4e9e3f3",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 3.8
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 4.2
+          }
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L40x40x5 EN10056 S235JR.FCStd",
+      "sha256": "99ffc3fb40aa5c57c6aef548f69d422311b2357379113ab98709450ea17c37ff",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10059 Square steel bars/Square Bar 50 EN10059 S235JR.FCStd",
+      "sha256": "c434b1e33424b52bbc6653e50051d3cbf0f8851798803dd7886d0ebd2e496c63",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 400x400x20 EN10219 S235JRH.FCStd",
+      "sha256": "7c0e67edf4e022ec2c6e59bb6b1778d643b8656c6605fcd40c5ee8696fe1e6ca",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L110x110x10 EN10056 S235JR.FCStd",
+      "sha256": "71d9ef11952909a925eb063dc5a604a2829a8a33397145cb569537a945f1898a",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 120x60x6.3 EN10219 S235JRH.FCStd",
+      "sha256": "3853cceb239710033209f68e7646e7097e98e7a224baadcb31079295aa1f5c4f",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 140x140x8 EN10219 S235JRH.FCStd",
+      "sha256": "d78e5131622ed98548d56f06f1857984b714f090ca246171360510479b3ea53a",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 200x200x10 EN10219 S235JRH.FCStd",
+      "sha256": "ec32e91aa68ce64e170e9c87e22bb68de973d823e69a0804883b057435f1a90f",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10060 Round steel bars/Round Bar 150 EN10060 S235JR.FCStd",
+      "sha256": "fe14817680b16dc446c80c05386e0ac6b3caaea1d8fb0534a181ef104126921c",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10056 Unequal Angle Bars/Angle Bar 130x65x12 EN10056 S235JR.FCStd",
+      "sha256": "02a7a0010aca79364aa5fd11735e70b544a50a2626a12efcb2811d3ef02fd08b",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 120x120x6 EN10219 S235JRH.FCStd",
+      "sha256": "9bb0754a54fd06586cb9fa397a031ae5cd1f439f344508c76d70c40c9273d85a",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10056 Equal Angle Bars/Angle Bar L60x60x6 EN10056 S235JR.FCStd",
+      "sha256": "6f49130a6e532e766e662284aedd97977ecd7540f27abac33a5f112d50a57fd1",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10058 Flat steel bars/Flat Bar 60x15 EN10058 S235JR.FCStd",
+      "sha256": "6f09e8e664f5b67b5ac67fae390c2e1330af395410976f573436467e8a244dd0",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/DIN1025-4 HE-M-Profiles/HE-M-Profile 260 DIN1025-4 S235JR.FCStd",
+      "sha256": "5dee74518b11fe87f9052e687d83e18cc88b4571e33361fbfbc9f3e8aebb2c74",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 100x100x5 EN10219 S235JRH.FCStd",
+      "sha256": "2aac33e15f8e807fc8b1db9a1ca1ad7095164f82ab529cd66cceda740a69c51d",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Rectangular Hollow Sections/Rectangular hollow section 180x100x8 EN10219 S235JRH.FCStd",
+      "sha256": "239fa9ef2ca49fcf26ef941e7f4017d6cdbeec01dfe95e04b1803b418acbcbaa",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    },
+    {
+      "path": "Mechanical Parts/Profiles EN/EN10219 Square Hollow Sections/Square hollow section 350x350x16 EN10219 S235JRH.FCStd",
+      "sha256": "f313b09d9a759649309ae3a923defb3b0f3f7017679505b8415adb438a1d54fb",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 47.5
+          },
+          "stored_cap_vs_native": 0.0
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Length": 52.5
+          },
+          "stored_cap_vs_native": 0.0
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic edits to generated Grade B models, starting each trial from nominal. Compare reopened native changes with the reimported generated program. Saved cap checks are additional geometric references. No original solver edit or upgrade."
+}
