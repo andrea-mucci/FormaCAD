@@ -100,7 +100,7 @@ def _near(a, b):
     return len(a) == len(b) and all(abs(x - y) <= MM for x, y in zip(a, b))
 
 
-def _cylinders(shape):
+def _cylinders(shape, spatial=False):
     """Merge split cylindrical faces, as can occur during STEP exchange."""
     found = []
     for face in shape.Faces():
@@ -108,10 +108,21 @@ def _cylinders(shape):
         if surface.GetType() != GeomAbs_Cylinder:
             continue
         cyl = surface.Cylinder()
-        if abs(abs(cyl.Axis().Direction().Z()) - 1) > 1e-10:
+        if not spatial and abs(abs(cyl.Axis().Direction().Z()) - 1) > 1e-10:
             raise ValueError("tilted cylinder axis")
         center = cyl.Location()
         descriptor = [center.X(), center.Y(), cyl.Radius()]
+        if spatial:
+            # A line is identified by its closest point to the origin and an
+            # unoriented direction tensor. STEP can flip or slide the axis.
+            v = cyl.Axis().Direction().Coord()
+            p = center.Coord()
+            along = sum(x * y for x, y in zip(p, v))
+            descriptor = (
+                [x - along * y for x, y in zip(p, v)]
+                + [x * y for x in v for y in v]
+                + [cyl.Radius()]
+            )
         if not any(_near(descriptor, other) for other in found):
             found.append(descriptor)
     return found

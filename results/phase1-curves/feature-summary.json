@@ -1,0 +1,23 @@
+{
+  "family": {
+    "unknown": {
+      "A": 6
+    }
+  },
+  "format": {
+    "cadquery": {
+      "A": 2
+    },
+    "freecad": {
+      "A": 4
+    }
+  },
+  "grades": {
+    "A": 6
+  },
+  "outcomes": {
+    "rebuilt": 6
+  },
+  "seconds": 29.664,
+  "total": 6
+}

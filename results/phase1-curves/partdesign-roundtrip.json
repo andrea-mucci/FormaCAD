@@ -1,0 +1,1407 @@
+{
+  "comparisons_passed": 402,
+  "files": 200,
+  "files_passed": 200,
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5a5dc17914a7ff663ba4a03c5400bbdc0a68acd09675e6b63e7c6b71f61f1293",
+      "source": "sources/plate-000000.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "84009c0a4e8d1f1d78d93f5d197f164cae21889a75c3352a598fe922c28f466b",
+      "source": "sources/plate-000000.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "de9ffded0a8ec60b55220a27515bc462ae553e1431819207ca172dda267ddc9b",
+      "source": "sources/washer-000001.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "bc573fdf7e60193c167aa01701eec3391fca58e5145465642aa2e6390a319d4e",
+      "source": "sources/washer-000001.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "422531de61ced46a34d708b97adf93fcf7b4000c76a6f14b5b8b4c63d8c6b6f6",
+      "source": "sources/block-000002.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "dd477c9dd08eff7f112963e54282acd16f9a6509d8e5352857c982c247d1aaa4",
+      "source": "sources/block-000002.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "22a5428044df6cd2166aed1ffeaacb2f905611b13e6530e86a4aa2cef5e4458b",
+      "source": "sources/tube-000003.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "1c3a2c9b2318f50b4a710af82121072775b1830dad5fe6337b511ae00320e42f",
+      "source": "sources/tube-000003.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "c2a81839e9a4c722755ec6a7794fd4648d6114e668a94e8d4f1b8c65cdbf0ca5",
+      "source": "sources/tray-000004.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "6c56e0359ce20fff6e674cef4d53e2e545b40f5265991b5362dd4f15e951d2ee",
+      "source": "sources/tray-000004.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "7daf0246c685c8985b86b8aa818d8d509cf4c53210c7612aeef4bb0c23cd7abb",
+      "source": "sources/plate-000005.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "d8cdc8e2b8c7cb2c13c6bb70f4470395097bf28504609c21a8513d52d0e6fe45",
+      "source": "sources/plate-000005.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "fbcfd1c156fbe5b6c35cf38fd2aa4082bd2255019505dd51ee3fbee50be6b1ac",
+      "source": "sources/washer-000006.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "2e584113cbc39f232ed5a65e997367f46fdc9b8dec6987c8d35730225c65d6e1",
+      "source": "sources/washer-000006.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "be753eef6ab7d3e51f3822cf770d4f898907d8a060b25090b0bcdd84f27dfb88",
+      "source": "sources/block-000007.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f50b70a1b79447d7a855d579ca8aa24b9e261e635db89d4d7c9953bfcd3b800c",
+      "source": "sources/block-000007.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "50697e1b41e2fb3ce83e6e7736958ebcfa246781e773203ea627fd3576900c4d",
+      "source": "sources/tube-000008.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "710437ed116bc221c9434f2d623d63454c31351ca543f8b42232f9654f475857",
+      "source": "sources/tube-000008.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "52a982a86565cc6341f892fbeac58976426d8b2ac40eab3a0fa6519020ae644f",
+      "source": "sources/tray-000009.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b2dd68b490d2b8d30f671582579fb93f5b3428383ddf1b62f8b4f3f5b10a0ab2",
+      "source": "sources/tray-000009.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3a818e60a3c1f1e0c1838a9768d45cff7d96517a4745c617b974f89b309991f4",
+      "source": "sources/plate-000010.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4a919372607b72c7233d4f1a548cfaa870809fff416a3bc6d78762aaa7ad4536",
+      "source": "sources/plate-000010.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "47fa3a528c2e25d3cb9f812e9f68896fdfb4e1fc69d80d3a5508ec08cef97830",
+      "source": "sources/washer-000011.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "2e9c04e242acd124e3bd511bfbe44f2d05aee102bd09490ae9e4653dc07065ea",
+      "source": "sources/washer-000011.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e988aebda04ed9f2d4f79c0eaf2651cfe7290ac45ff70ae666d76ae501120df9",
+      "source": "sources/block-000012.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "942e45dc20e60d2f0f19fc8f4527be7dd4ae78a640bf1d30d1d7fc9f7b656dd1",
+      "source": "sources/block-000012.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a149bcb2f65bc3bc98817eb2aed9f926c7f589acde356ad9e4216916773a0373",
+      "source": "sources/tube-000013.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "65a0f2190794a8ecdd0f6b878ae75b58a5e9e3fabf7fa7fd61aebb6412d542e2",
+      "source": "sources/tube-000013.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e18f7aa6c2950d12868f0b3dc9007d11119d6affbaa21b2e5fc2c026542e49dd",
+      "source": "sources/tray-000014.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "023e1415bc8238cec50628dd40ad32e216b9f61ebcbcceabb5519b1b8dae0535",
+      "source": "sources/tray-000014.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4581eaf556b9370a8373de5828885f4a772ae9f6cecf28089cf495ff34bf7691",
+      "source": "sources/plate-000015.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "763e4b4c65a0e9345617c6419fbcbee0c6ca3194cdc2760eec3629df1201a995",
+      "source": "sources/plate-000015.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "97156faf4fcf341f80dd11db664f23204fabc33e51fbd75ee6ea14ea2d0d547d",
+      "source": "sources/washer-000016.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3e66d614efa279360b3a0ee7552c6c0341d9a20945b4fb2e244e8d97d82927fd",
+      "source": "sources/washer-000016.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "74d461b25f993690e3b6fba8edfec81fb359a120220546a090567e4ecf9df124",
+      "source": "sources/block-000017.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a4c3416fb7b547ff265befcb8aa3162c119cae0c2826c41ebc2458b040fa0bcc",
+      "source": "sources/block-000017.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "6f52ff412debf73db21c189df71c05f8661cbc173c35872e0eb23028f508f1a8",
+      "source": "sources/tube-000018.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "78b57f70580dc9f031ec12480fa2a0edee2eb0d2a673bb12253b04a6c46351c9",
+      "source": "sources/tube-000018.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a217f73d3b709a4ff0ea261cb2d93d8bd6d7a9b709e560f0cc47fad362c9b615",
+      "source": "sources/tray-000019.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "25e9865cc2a24dc264772dd5c79845dd37a8ad6c4c9b2176808624638a30959d",
+      "source": "sources/tray-000019.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "c809ea3530527e82fe0efa21860a74b60c14d90b9ffdee7b183f680e7e2c3790",
+      "source": "sources/plate-000020.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e60e1c403131ce5e9ca36fe6d956be61b8e18cde9f827d52026dd40457eba5ed",
+      "source": "sources/plate-000020.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "9cd0a283dd715ce63a7c96052865f8bfb1c1de8c687b3542414446c13cda0361",
+      "source": "sources/washer-000021.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f52413aafa274736c98265e96f2823cae71c206a3d7a5bffc7a5a079c19c5947",
+      "source": "sources/washer-000021.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "56350e9e36d3c8c04399a451d2b0a9d4162b02b8f195a15b755c827e4b37dd24",
+      "source": "sources/block-000022.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "89a0b9b71dc3e26abc2edee742c8a478bbbbb894625c383fa040049478b393d1",
+      "source": "sources/block-000022.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a650463ee457d856717fa8cf10f7aae159fe9e057e9a79fc2eaf3429f1878fd3",
+      "source": "sources/tube-000023.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "743e0c08b8db503d2966fccd23178103074a7d20fb3a642ceb479af9a902ea05",
+      "source": "sources/tube-000023.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "5cdd16d7e6bcbc768f031c95c694590200b1fe32d76ee071683107ce91207c76",
+      "source": "sources/tray-000024.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "7d726a8adc07f424f49cce343899a9208382d36949c772a69274ec2974305fc8",
+      "source": "sources/tray-000024.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ab5ca56a4fae4d84c6be9cf120338a633d90727d5e09320775279daaf204359f",
+      "source": "sources/plate-000025.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ebc0700e4638cfbd72b64ec8eede296f70221e00b823391eafbf4276210664b8",
+      "source": "sources/plate-000025.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "1ff72f485c7db19cc3ee7ced9e39a2b20b6ff31b8ae1d4d08ad175d916c4c0e0",
+      "source": "sources/washer-000026.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ad78c91c17aba3b0c17ff262cac706e844852db282af95da4d41c517d43ed132",
+      "source": "sources/washer-000026.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b8404b94cdb76e6fa6ce05cbadca7f8902a99d208940bf01d8f12c7be2a95f44",
+      "source": "sources/block-000027.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "7da5e033dd67031863027b0070f0af23defd6ecf92ff14aca5d7f414f130a259",
+      "source": "sources/block-000027.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "21430fa895d6b0d9b5fdd6493662e5a299432e2d8f488f0e541bbce7a5e40352",
+      "source": "sources/tube-000028.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "47ec58b9fc5ae24ed9703ee41a5ebef7f6b61dfc95399ab47de40b372d6e483c",
+      "source": "sources/tube-000028.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4a538f4f0b7537e1b699098697b707dc8e5f0b913d263a9c21692f839101392c",
+      "source": "sources/tray-000029.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3b10f8e4e6f451361663add7b3f697e2ad426212881155f48df674d69419285f",
+      "source": "sources/tray-000029.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "178a5fd6fa713e09ca5926f10106e9eda8deae4cec2803bc4b5194814e0cbe45",
+      "source": "sources/plate-000030.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "9f2fd6969865ce40ec3c47998e69cb604bd4048427abeb107b09e46384b7b7ea",
+      "source": "sources/plate-000030.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "35c7125bf17a80d1457e2ea784180bf2c24cace7ca600c65d8caeafb44154404",
+      "source": "sources/washer-000031.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "26c8e16caad201d7b976a83b3c1d58ee6624f21012eef8e16b0449e893701b74",
+      "source": "sources/washer-000031.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "204290edc6be06922c2839d9ae0af9bec6a20beeb40c6fa41224be2a0b0c61ef",
+      "source": "sources/block-000032.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e3b80f4b3c63b579677fb40be214bd9a4d36ec4d51fc241d93e4102c75eee58a",
+      "source": "sources/block-000032.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "edd8fe05168700f14838754c0ffb895f45ee5d778241ec72f36e6ac5570971eb",
+      "source": "sources/tube-000033.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f88e5a44c9f774c0448022a5b05af704c80ebcf347cdd91fc77e48f67345c694",
+      "source": "sources/tube-000033.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b07c0a0c7742e90d69544401166ffda50aeca1c8a0e0f591f435261e8209c028",
+      "source": "sources/tray-000034.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "9fb9da925b453f52784f7b8c82fe4a7373faeb54b984a39eccfb425bb15ca9a3",
+      "source": "sources/tray-000034.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "02356bc8c495bd9bfcaf8398ea9912dd177f932a1d1553cbf0523dcd8f7d2f91",
+      "source": "sources/plate-000035.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "26e522e6e54e3fc6410df0f802cd5d06d3589bc0ae0d71bd2b2f144843ff9dc5",
+      "source": "sources/plate-000035.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "49959b7d754ade2cb402fd743f5577607556886594e6c31a4aed48ee7b7d76cd",
+      "source": "sources/washer-000036.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "651ffffa1c2b6afc880ae77892b339359f010e9490a700a58aca92ce64b2fe6d",
+      "source": "sources/washer-000036.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "587a38ffb6ae10ed57bb1b640ba4dfe74b0d2c9b21b1c98cd024e52e212c860d",
+      "source": "sources/block-000037.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "087b321a1106380726bcc0e1e9a4d8e3ed0f419fd575a7b6ff009ec34f5ccf8c",
+      "source": "sources/block-000037.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a12664322fe5c87a594a3f5ba00ba00bb1d5746884b28d123d20dd5ed6d731bb",
+      "source": "sources/tube-000038.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "682aca05d481c6dda0fb961ae0b557cd76cc4f4746cf9af0e99b923ca41ac576",
+      "source": "sources/tube-000038.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "9b255b62f222ce0c4bd8c6acdde8c34fda5b0d816a6371e084c979532792b4f6",
+      "source": "sources/tray-000039.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "62d7394e5a5f18446279d26ad9f2045f4b2ef17f9eda1cf50b11d20769edeb5f",
+      "source": "sources/tray-000039.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "0dc96f3e25c88656f354d8cbba8377da9d669d8a931d14b861580a16da867170",
+      "source": "sources/plate-000040.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "9f4721e34ea68b5f4c8937a50c0b625edd8d11d790726f442d13a9f7acb3e21a",
+      "source": "sources/plate-000040.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "43843c8037ad9ca5aa8a6d3ae0df3435534aab6ded50355ddc3f67e176b33d88",
+      "source": "sources/washer-000041.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "5a595ba6e0ff6d165c613aa2853dde597343157573a03a4c0d31558ac698d63d",
+      "source": "sources/washer-000041.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "cd687d6a64fc20619e2499a2607834bcc6d39b4501a533290c04febd0bcf909c",
+      "source": "sources/block-000042.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e58e19d0f110795b58a0245bf32fd16f61560a12504351603bbc4717aaa3d6e6",
+      "source": "sources/block-000042.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "0860d13e66816a0f1a7560744a0b34e7fe57ba85dd3dc9989209cfab313cb1ae",
+      "source": "sources/tube-000043.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ad72f8ab931cef3734879eafcfddf882f2ad1f12d52c16d26d53b5c9742cc8d8",
+      "source": "sources/tube-000043.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "14775ff12584c0a88cb9e8a364716b3d2a80871c0774919f29f1440870a414c7",
+      "source": "sources/tray-000044.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "98919e54c17b2bc9096b20418b25468851e76d5378c2d30d300485784de5a5d5",
+      "source": "sources/tray-000044.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b5b8d2607b22c12afab4f06fea7c627e851f3b51dffff53886b9e1062186412c",
+      "source": "sources/plate-000045.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "91d5c8560a08b815c5a14d41a0b11c27f74fb0ce21dcd85624b40950b747eeea",
+      "source": "sources/plate-000045.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ae5599cace74f4b960ec87a1fec35da82162d30e5813fea55ad440c8c8a760a2",
+      "source": "sources/washer-000046.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "12a1150890b7f5b2c167fd7b693b6cf5ff667308f7158b913cfbbb63353a3819",
+      "source": "sources/washer-000046.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "58a6366f3fb0f33fc2f26f2e989a84b2ade47540215509e03f43ffdc90dba98d",
+      "source": "sources/block-000047.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "214d0b4a2a79357bd828b48a0e99c051641ad047890a83ded1e2d52f227e5d8f",
+      "source": "sources/block-000047.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f73c4a348bdfeb011352fc46a7265f6afd6beef716c0ad829fc96f5a85e6df2f",
+      "source": "sources/tube-000048.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "c822cfaaec4b12c76142fff9521b7cdaeff9103dc1ff77f51a1b7034663a9795",
+      "source": "sources/tube-000048.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3d4610ffa046de9b31dced43cb674f86d442605b4fb1cb293b284a0aa58316ed",
+      "source": "sources/tray-000049.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "1f596b75e0d370a965ff2d4b04f18d341ab59d0c4aa08b39aeae3d91fb11227e",
+      "source": "sources/tray-000049.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "6be6c2f867c3a379134bad89d031a7f360752bd154b379660035819700051cb1",
+      "source": "sources/plate-000050.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e27a85d71fb01a211673a615553175b9ccf0b7dcf58ac5b8c47fc5081b0d49c2",
+      "source": "sources/plate-000050.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3efc790245ebeffb6708b82c90be163c4cc64c919e0bdc662f2a0721809cbfb2",
+      "source": "sources/washer-000051.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "bcd2adaf2af8341ae29d0cd04253d6b16b251438efd7cc74c7593e5e79667592",
+      "source": "sources/washer-000051.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b273ed89fdc6a01235245643975a514a2b9aae073531f74d21c97c6759559765",
+      "source": "sources/block-000052.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b43d5c147045e90d19c18f7b3e36c43ca04b81753552a20f36909f210393507d",
+      "source": "sources/block-000052.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "d814d9afeca359200ca6ed239bfb4d1059c96398e7c73d729f90803f90c5d721",
+      "source": "sources/tube-000053.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "baf2df79017225442ea6ef37532468b792df4112ee1f207322d9289ef09ace5e",
+      "source": "sources/tube-000053.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f28f5fa55615b45b58714371f8d247e93fb9847c6f6e07f070ddbb3aa2ff9310",
+      "source": "sources/tray-000054.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f6c4086c1e893ec60a0fbc9ead87c37810f64c7bd2b4677b7a760a541e8d8ad7",
+      "source": "sources/tray-000054.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "21568b781c2c6aef898e579f1bb5fa6c467eb577f56e07bc8cb3131fc544b98a",
+      "source": "sources/plate-000055.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "8c0d6d9118a054031cb7f21dbffa32e3ca74db4e0f1e64342babcbb39e7906d4",
+      "source": "sources/plate-000055.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a725409b24fcfccb6a226e6f13e29ad5b1762d334454fd48d27ec5d85ef9f372",
+      "source": "sources/washer-000056.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "cfb70a784629321232a90788c7d06c689d853baadfe6dee3b716c65289e66194",
+      "source": "sources/washer-000056.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3cd3f1aef3b71056a44765daf160f1ada1d739cff39c8a21e16e7cb27a1b204f",
+      "source": "sources/block-000057.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ccf524dc6d1e18f630d39795e05850bb704f717e542987fd037c635648476222",
+      "source": "sources/block-000057.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "c4e2514ca81258f2b81b6130a9b404e8f8df9db9432bdaea9d722136952b1427",
+      "source": "sources/tube-000058.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "543cb981de5516348217afcb96a40b09ec4d7f06619e86c47e30fa3113105711",
+      "source": "sources/tube-000058.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3962e8c1f31ec792ca942d7ed43f1bc3c8eb3f82c79eb6fd7c936cf7998068e4",
+      "source": "sources/tray-000059.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "d3d74d9e9f474a4da9e66d1bdf529a007031fa869e4f3ce8f8118ff7bef93e92",
+      "source": "sources/tray-000059.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3358dcd1cb32287a778a87a3a6e4d7544d83d5283ebc3ebc9dfffcf8cb9d7c62",
+      "source": "sources/plate-000060.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e31a46bfdd6f687bc89d78b947fffb0f46196c47a797612241b56a60172065cb",
+      "source": "sources/plate-000060.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "734fe55f3494cd5d4c43ade33e69c9c3a8ada7c5cc52c4d1fd9152a7c332a208",
+      "source": "sources/washer-000061.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "752170532c4778c244a98bd2f30eda439368f2674a50fad5f192c51e4ecb552f",
+      "source": "sources/washer-000061.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "55061de8e5cffdf41aef6b5f14ec2d12d91a5daf7ad851b1696a492882a023fe",
+      "source": "sources/block-000062.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "5a20353fbad5f4cddbb4b930792d3d5bd591d08f300e4e1ff7f7f5f9fa90474e",
+      "source": "sources/block-000062.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b00910469b7ceab131fa04a63d02c6bb63d7e9eda0b31c2221d865e0f2f56948",
+      "source": "sources/tube-000063.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3ec4996d3e361edf5e83a3ba1406af41e4650d0342b13344585e532d9ecfb15b",
+      "source": "sources/tube-000063.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f87bd29cc5e07958c1b36cc3ca8146a32c4e50c29a6792f9cad6e0ddd0758ec7",
+      "source": "sources/tray-000064.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f3147be9e86fe7f00ae2adeed7f02e94af5d22db078fc4e90e86928bbd56853b",
+      "source": "sources/tray-000064.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "aea6f055e51a8176d3a47a8401b96dedca57dee2ddd27bfdce453ce59aaa45d4",
+      "source": "sources/plate-000065.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "462ecfa770e661b16794974ea544aef9e0b3b1c595465ba15ae71a9209dbd4a3",
+      "source": "sources/plate-000065.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b315d3894830b13d8ad20aebe445a17e67c387775500da13a3482bd12f55debb",
+      "source": "sources/washer-000066.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a24113d9602161c74ba60ba399ac517fc933420b32ecdca81ed2703b7435c7c7",
+      "source": "sources/washer-000066.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "8a506ea8fafc0e8743ef18ad043bb0af47e01b3dd80eb0bb93dfba4599642ec5",
+      "source": "sources/block-000067.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "52743dc5694b0c76f3104a615cb50a4522ede09f40ab1e4ab213c9a7fcca728a",
+      "source": "sources/block-000067.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "acb6ca5a96822a85383f11cfb9d9ba84ec62466ecb92ea7d16d105fab081d7c2",
+      "source": "sources/tube-000068.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a4562caf0eebd31a79760862253e60bc40e3ced06e14259a26b07edc41a24bc4",
+      "source": "sources/tube-000068.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "65dd90642cf29328cfcf807093497f9c0a07be60034d453cc1b6b7bdb006fd02",
+      "source": "sources/tray-000069.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "24e763e944d4a781d165007fb3a3f9ce7ffb8153e812182ee36ec74526335882",
+      "source": "sources/tray-000069.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "6fadbe3d2e9ee8155071870b6b86e479d9bf3f8f48330a5737f3e54fa638d171",
+      "source": "sources/plate-000070.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "5600d1560341648fe546d47d2c55b82875c04074d37249892daae693ea4fb7f2",
+      "source": "sources/plate-000070.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "23b464319650f64778e346ae8a00d475f65e2e189d94273d74da043b9e6b24e3",
+      "source": "sources/washer-000071.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a897321e18f782b865243e43aa216403bae1948a6e83ae5d0296a07dd9675b25",
+      "source": "sources/washer-000071.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4c895962c842c63e9f01dd8d611e5fb82da5c28719bd006328fba528b9e085f8",
+      "source": "sources/block-000072.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "28e6f0118167526a00ef6e8275b91a569c4417e39947a4731c1f3e01e21133d6",
+      "source": "sources/block-000072.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "71d137ceae7a17e23d65453e8ca41c177042612b403cb449c269933a5f838ee7",
+      "source": "sources/tube-000073.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f213421a12cf19f5b9c2ffc8ec161834b826fcc2dba5595387d20331cc409b2f",
+      "source": "sources/tube-000073.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "06565237d81a8829e82a371d975b8835c8f6db8cd0bd794bde2bcda174a73e44",
+      "source": "sources/tray-000074.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e8156f3b517f01672fa3f6531021605e2bc0d4c054dd659132bba580dbce4e29",
+      "source": "sources/tray-000074.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "1d7d865cfe3a45bab1fe1fe9013fd8b52db9ddd2f0277b6fc2692a1bfcbd1df0",
+      "source": "sources/plate-000075.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b291de0fecbd398b51d71abe4c4e31824ed67a5486816d5234aaf65232e6d799",
+      "source": "sources/plate-000075.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "e8f996b562d74711a4ed38166985232bc77215913f2351b7ffbd57129885b162",
+      "source": "sources/washer-000076.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "8f406438f707c3ee9255486595cc93a633c99fc0667ca4e1bbf6fa4bbd624c61",
+      "source": "sources/washer-000076.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "163cf21359c958b31e7049fc58a8fa6e70eef8bc30df3f028c02abbe1ff2726e",
+      "source": "sources/block-000077.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "434cd2b89216ae37d4d575ed65d40cafdde280f57e5886f8a0e70169d237d512",
+      "source": "sources/block-000077.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "efc719243490e4e7a776dab895eebccccd1997dd0b17c1873cdab91ab72a1d8c",
+      "source": "sources/tube-000078.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "c5e5cccfd4ec5a515a78cca2e14a17b3272cf5295678d5d5733fb6e09a3ace24",
+      "source": "sources/tube-000078.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "a3fc7ce947719821505d7b7ff907e69ab64218be0d82caf9f3570b793cd112f6",
+      "source": "sources/tray-000079.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "dda38694ef311aa8337b85bf659cc1f152dcb7589bb7eb2a8f7374babb39c105",
+      "source": "sources/tray-000079.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "93c3a79193ba362d06effdb117ff9065ec64feb58ffbbcfa3e49e012ed66e326",
+      "source": "sources/plate-000080.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3505290e7f39174316af0395b6ce3c9820d0a0e1fea3c9cc4eaa27905e638b7d",
+      "source": "sources/plate-000080.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "7437bc5c402268f6786c7d1f0ab892eba81cca23db5050d8ed688fdd58c14c59",
+      "source": "sources/washer-000081.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "90a6b48596970ea975cbfabecfbdebcc00fbff64a58ff13dfe12ec1b95496da3",
+      "source": "sources/washer-000081.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "13c90a69f3ff342ca997f859a1e49169de40927df8bcfdfd86b2fc469d86b184",
+      "source": "sources/block-000082.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "f3e4b004b53eb44d5ab65dae50289aa2336d5a44f328c71f2386c1e4a96eb348",
+      "source": "sources/block-000082.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "131bb2ae1b36a4b8c78a2e1a432b829c7171559f31b47a82b758d767797f9157",
+      "source": "sources/tube-000083.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "bf09a0926028780e3ad69e154f57fe211e98b8cac1a3ccc6ad41afb29325c3ac",
+      "source": "sources/tube-000083.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "0cd564b1ec01dbd25110a2a5d4c2566594d87de3312eb517a798b660d4700e5c",
+      "source": "sources/tray-000084.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "5d62fe3b9a0fee8132e88017c354a60bf0b1b27539a42d85ca13d1fcea2e6420",
+      "source": "sources/tray-000084.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "bb8087f5fcdd84a0b7fc92764833d78a9f0b682bcaedbe6c67742a4df13582db",
+      "source": "sources/plate-000085.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "1ef45bcaad36187d0b0875032d28551fc862a0fbedd5e4c1217e2f260c662202",
+      "source": "sources/plate-000085.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "898945a835e47e7ef835ffe64eeb37377f1a4f92d8aa427d99af98bc473f8ec1",
+      "source": "sources/washer-000086.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "63d4959df6ff7699a4c281b885380503b7fb8c55e35bfeb3ecb71d73d1cc6518",
+      "source": "sources/washer-000086.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3cf837ffce66a0b489a90f33c098803c3b92bb0d98404af511043aa07ccd3758",
+      "source": "sources/block-000087.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b4b02b1944e0b2338e399ac09b009e6241d31115ce4d43dd736f6b46aa947400",
+      "source": "sources/block-000087.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "fbf03a04c2b3d4a7a768e0018b803abc21ee57f24eee057bab89d9635474654b",
+      "source": "sources/tube-000088.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "49272d1a19637ad6b1c7d4f7b1522c276214e9745e30a765d8c0b39ffc2aec13",
+      "source": "sources/tube-000088.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "7b5578e5fe3c1053dbe01fe9841252aeb9f9656cfb7d3dd5282846b19470c9dd",
+      "source": "sources/tray-000089.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "9c23c7cd5491ff1b9277f3622732235e92873284ac5a36e6573d322f9acd7642",
+      "source": "sources/tray-000089.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "6cb9afe6304c0b8ca5338b4940e692ecc7fbb3c915e7c7ae41fcee37dc431c53",
+      "source": "sources/plate-000090.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "72f1af197afc9e12692de99343a8ef6b9912b0cafdda511cc8ca48a806302721",
+      "source": "sources/plate-000090.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b1787d09bf4b17dd51a9cd7a23b947ce2dbea971cebf84188e652c770035320e",
+      "source": "sources/washer-000091.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "aaed15b12e312ad4234ff808a82bc3a7dae451cdb3b6e30300701213f40658b8",
+      "source": "sources/washer-000091.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "edfe99049497a7997b186905fdedef3e1a0053fc14a9bb5518c65c3ea0bd0377",
+      "source": "sources/block-000092.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "6d927ede36287473d4e8e06a5ad51c90044f9f647df2b2f241c6415342ddf22c",
+      "source": "sources/block-000092.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4fceb20ce1d9387e4322f1800627ef33e32c6c4b9e62989d38a3df0fe463bae1",
+      "source": "sources/tube-000093.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4308b7a7b11bb2108a51d0f69335ee8427d85319b28ec5bbc284c8f606a76944",
+      "source": "sources/tube-000093.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "3286f5e24e4e76207113ae171463122ad5326114999637119c06df0e20ec89d2",
+      "source": "sources/tray-000094.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "60defe9b82cc8c57d48265b718d41133a18ceabbf04292dbee052b084ce61802",
+      "source": "sources/tray-000094.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "90ec516c480bf66c07aaddc0df9471c9719e6423e5cc6f313a528182cbf77dcb",
+      "source": "sources/plate-000095.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "2180d08275e13d6f950e7f49045f204aa8be8a39ef147e8dcf7e03ebbe34eb85",
+      "source": "sources/plate-000095.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "240bc5d71e380446a85d9eaff839d76bd46ec7a4dfa7a80a361ac3454fc3f379",
+      "source": "sources/washer-000096.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ddd0bbc76356e12f38e86b5355cabd9f34475254af8996a5dafaddaa4080a11d",
+      "source": "sources/washer-000096.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "d0f79e85aea899a645bdcc1542e663447e0911d24a3a2b70c45c41d1a14c6bcf",
+      "source": "sources/block-000097.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b7eed011ddea869de9c5322e18980fc401b2b80a723d0c201e5232a0a5c89e40",
+      "source": "sources/block-000097.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4065b47dee90e1cd02a9cab51a4fd9ef01928e864685640e7aaf92b74d4c5930",
+      "source": "sources/tube-000098.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "6607ca79c2de5a2ba42fe58ff379b64a06d37a7bb8f9bd22c286f83dfdebb2c9",
+      "source": "sources/tube-000098.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "0a2eeb80cf264dfa44d3de8f0e905e80efd24792dd6ead387374a1f56994cd53",
+      "source": "sources/tray-000099.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "ff7b922d4fd207616d8554ee09cdb3856347a0772cb8c3c449c3fe342c704842",
+      "source": "sources/tray-000099.py"
+    }
+  ]
+}

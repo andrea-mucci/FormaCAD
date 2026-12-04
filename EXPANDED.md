@@ -1,5 +1,7 @@
 # Phase 1 · PartDesign and expanded CadQuery support
 
+Historical baseline at `58e0c18`. The benchmark command in newer versions runs the [current comparison](CURVES.md).
+
 4 December 2026. The converter now handles constrained planar sketches, a linear PartDesign feature history and additional CadQuery modeling operations. It can write a native FreeCAD Body with fully constrained sketches. All measurements used local CPU resources.
 
 ## Measured improvement

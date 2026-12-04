@@ -1,0 +1,54 @@
+{
+  "sketches": [],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "bevel": "Dimensions.Param_bevel",
+    "diameter": "Dimensions.Param_diameter",
+    "pitch_radius": "Dimensions.Param_pitch_radius",
+    "rounding": "Dimensions.Param_rounding",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "n1": "Feature",
+    "n2": "Feature001",
+    "n3": "Feature002",
+    "n4": "Feature003",
+    "n5": "Feature004",
+    "n6": "Feature005",
+    "n7": "Feature006",
+    "n8": "Feature007",
+    "n9": "Feature008",
+    "n10": "Feature009",
+    "n11": "Feature010",
+    "n12": "Feature011",
+    "n13": "Feature012",
+    "n14": "FinishBody",
+    "n15": "FinishBody001"
+  },
+  "final": "FinishBody001",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 49565.40786115065
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "pitch_radius": 29
+      },
+      "volume_mm3": 49565.40786115065
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "bevel": 1.1,
+        "rounding": 1.6
+      },
+      "volume_mm3": 49330.45331782631
+    }
+  ]
+}

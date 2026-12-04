@@ -295,13 +295,31 @@ def extract(path: Path, reference: Path) -> dict:
                 raise ValueError("expected FreeCAD Document.xml")
             from .fc_aux import normalize
 
-            root, extra = normalize(root)
-            if any(obj.get("type") == "PartDesign::Pad" for obj in root.findall("Objects/Object")):
-                from .partdesign import translate
+            if (
+                root.find(
+                    "ObjectData/Object[@name='Dimensions']/Properties/Property[@name='CadbenchGraph']"
+                )
+                is not None
+            ):
+                from .native_graph import translate
 
                 graph = translate(root)
+                extra = {}
             else:
-                graph = _graph(root)
+                root, extra = normalize(root)
+                types = {obj.get("type") for obj in root.findall("Objects/Object")}
+                if "PartDesign::Revolution" in types or (
+                    "PartDesign::Pad" in types and root.find(".//Geometry/ArcOfCircle") is not None
+                ):
+                    from .turning import translate
+
+                    graph = translate(root)
+                elif "PartDesign::Pad" in types:
+                    from .partdesign import translate
+
+                    graph = translate(root)
+                else:
+                    graph = _graph(root)
             graph["metadata"].update(extra)
             brep = _read(archive, graph["metadata"]["terminal_member"], 32 * MIB)
     except (

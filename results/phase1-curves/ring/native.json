@@ -1,0 +1,44 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 27,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "bulge": "Dimensions.Param_bulge",
+    "height": "Dimensions.Param_height",
+    "inner": "Dimensions.Param_inner",
+    "outer": "Dimensions.Param_outer",
+    "sweep": "Dimensions.Param_sweep"
+  },
+  "objects": {
+    "n1": "Revolution"
+  },
+  "final": "Revolution",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 10291.447657413117
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "sweep": 210
+      },
+      "volume_mm3": 6003.3444668243155
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "inner": 16
+      },
+      "volume_mm3": 8406.492065259237
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """Static single-Body linear Pad/Pocket history with planar sketch constraints."""
 
 import keyword
+from . import feature_patterns as patterns
 
 from .design import expression
 from .import_fc import IDENT, _indexed, _number, _value, _expression
@@ -34,7 +35,7 @@ def translate(root):
     decl = _indexed(root.findall("Objects/Object"))
     data = _indexed(root.findall("ObjectData/Object"))
     types = {k: d.attrib["type"] for k, d in decl.items()}
-    unsupported = set(types.values()) - AUX - {BODY, SK, PAD, POCKET, VAR}
+    unsupported = set(types.values()) - AUX - {BODY, SK, PAD, POCKET, VAR} - patterns.LINKS.keys()
     require(not unsupported, f"unsupported PartDesign objects: {sorted(unsupported)}")
     bodies = [k for k, v in types.items() if v == BODY]
     require(len(bodies) == 1, "expected one PartDesign Body")
@@ -51,6 +52,7 @@ def translate(root):
             "external or Python property",
         )
         links = {
+            **patterns.LINKS,
             BODY: {"BaseFeature", "Origin", "Group", "Tip"},
             SK: {"Support", "AttachmentSupport"},
             PAD: {"Profile", "BaseFeature", "ReferenceAxis"},
@@ -126,13 +128,13 @@ def translate(root):
     group = body_props["Group"].find("LinkList")
     require(group is not None, "missing Body group")
     members = [e.attrib["value"] for e in group.findall("Link")]
-    expected = {n for n, t in types.items() if t in {PAD, POCKET, SK}}
+    expected = {n for n, t in types.items() if t in {PAD, POCKET, SK} or t in patterns.LINKS}
     require(
         set(members) == expected and len(members) == len(expected) == int(group.get("count", "-1")),
         "ambiguous Body group",
     )
     tip = _value(body_props, "Tip", "Link")
-    sequence = [n for n in members if types[n] in {PAD, POCKET}]
+    sequence = [n for n in members if types[n] in {PAD, POCKET} or types[n] in patterns.LINKS]
     require(
         sequence and sequence[-1] == tip and types[sequence[0]] == PAD,
         "invalid Body tip or first feature",
@@ -148,6 +150,24 @@ def translate(root):
         pocket = types[name] == POCKET
         placement(ps)  # Reject rotated feature frames. Sketch placement controls its profile.
         require(_value(ps, "BaseFeature", "Link", "") == previous, "nonlinear PartDesign chain")
+        if types[name] in patterns.LINKS:
+            require(not any(placement(ps).values()), "transformed pattern or finish")
+            final = patterns.extend(
+                name,
+                types[name],
+                ps,
+                previous,
+                features,
+                sketches,
+                nodes,
+                final,
+                driven,
+                expressions,
+                flag,
+                guards,
+            )
+            previous = name
+            continue
         require(
             not flag(ps, "Suppressed")
             and not flag(ps, "UseCustomVector")

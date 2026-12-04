@@ -1,0 +1,387 @@
+{
+  "final": "n15",
+  "frame": "source XYZ",
+  "metadata": {
+    "calls": [
+      {
+        "method": "Workplane",
+        "span": [
+          12,
+          4,
+          12,
+          22
+        ]
+      },
+      {
+        "method": "box",
+        "span": [
+          12,
+          4,
+          13,
+          33
+        ]
+      },
+      {
+        "method": "faces",
+        "span": [
+          12,
+          4,
+          14,
+          16
+        ]
+      },
+      {
+        "method": "workplane",
+        "span": [
+          12,
+          4,
+          15,
+          16
+        ]
+      },
+      {
+        "method": "polarArray",
+        "span": [
+          12,
+          4,
+          16,
+          40
+        ]
+      },
+      {
+        "method": "hole",
+        "span": [
+          12,
+          4,
+          17,
+          19
+        ]
+      },
+      {
+        "method": "edges",
+        "span": [
+          12,
+          4,
+          18,
+          16
+        ]
+      },
+      {
+        "method": "chamfer",
+        "span": [
+          12,
+          4,
+          19,
+          19
+        ]
+      },
+      {
+        "method": "edges",
+        "span": [
+          12,
+          4,
+          20,
+          16
+        ]
+      },
+      {
+        "method": "fillet",
+        "span": [
+          12,
+          4,
+          21,
+          21
+        ]
+      }
+    ],
+    "comments": [],
+    "fixed_inputs": {},
+    "generated_parameters": [],
+    "guards": [
+      {
+        "expression": "pitch_radius",
+        "reason": "expected positive pattern radius",
+        "type": "positive"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "cq",
+        "kind": "module",
+        "span": [
+          2,
+          0,
+          2,
+          21
+        ]
+      }
+    ],
+    "node_spans": {
+      "n1": [
+        12,
+        4,
+        13,
+        33
+      ],
+      "n10": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n11": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n12": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n13": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n14": [
+        12,
+        4,
+        19,
+        19
+      ],
+      "n15": [
+        12,
+        4,
+        21,
+        21
+      ],
+      "n2": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n3": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n4": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n5": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n6": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n7": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n8": [
+        12,
+        4,
+        17,
+        19
+      ],
+      "n9": [
+        12,
+        4,
+        17,
+        19
+      ]
+    },
+    "parameter_spans": {
+      "bevel": [
+        8,
+        8,
+        8,
+        11
+      ],
+      "diameter": [
+        7,
+        11,
+        7,
+        12
+      ],
+      "pitch_radius": [
+        6,
+        15,
+        6,
+        17
+      ],
+      "rounding": [
+        9,
+        11,
+        9,
+        14
+      ],
+      "thickness": [
+        5,
+        12,
+        5,
+        13
+      ],
+      "width": [
+        4,
+        8,
+        4,
+        10
+      ]
+    },
+    "patterns": [
+      {
+        "count": 6,
+        "method": "polarArray",
+        "radius": "pitch_radius",
+        "start": 0,
+        "step": 60.0
+      }
+    ],
+    "source_executed": false
+  },
+  "nodes": [
+    {
+      "d": "width",
+      "h": "thickness",
+      "id": "n1",
+      "op": "box",
+      "w": "width",
+      "x": "(0-(width/2))",
+      "y": "(0-(width/2))",
+      "z": "(0-(thickness/2))"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n2",
+      "op": "cylinder",
+      "r": "(diameter/2)",
+      "x": "(0+(pitch_radius*1.0))",
+      "y": "(0+(pitch_radius*0))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "a": "n1",
+      "b": "n2",
+      "id": "n3",
+      "op": "cut"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n4",
+      "op": "cylinder",
+      "r": "(diameter/2)",
+      "x": "(0+(pitch_radius*0.5000000000000001))",
+      "y": "(0+(pitch_radius*0.8660254037844386))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "a": "n3",
+      "b": "n4",
+      "id": "n5",
+      "op": "cut"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n6",
+      "op": "cylinder",
+      "r": "(diameter/2)",
+      "x": "(0+(pitch_radius*-0.4999999999999998))",
+      "y": "(0+(pitch_radius*0.8660254037844387))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "a": "n5",
+      "b": "n6",
+      "id": "n7",
+      "op": "cut"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n8",
+      "op": "cylinder",
+      "r": "(diameter/2)",
+      "x": "(0+(pitch_radius*-1.0))",
+      "y": "(0+(pitch_radius*1.2246467991473532e-16))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "a": "n7",
+      "b": "n8",
+      "id": "n9",
+      "op": "cut"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n10",
+      "op": "cylinder",
+      "r": "(diameter/2)",
+      "x": "(0+(pitch_radius*-0.5000000000000004))",
+      "y": "(0+(pitch_radius*-0.8660254037844384))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "a": "n9",
+      "b": "n10",
+      "id": "n11",
+      "op": "cut"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n12",
+      "op": "cylinder",
+      "r": "(diameter/2)",
+      "x": "(0+(pitch_radius*0.5000000000000001))",
+      "y": "(0+(pitch_radius*-0.8660254037844386))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "a": "n11",
+      "b": "n12",
+      "id": "n13",
+      "op": "cut"
+    },
+    {
+      "a": "n13",
+      "id": "n14",
+      "op": "chamfer",
+      "selector": ">Z",
+      "size": "bevel"
+    },
+    {
+      "a": "n14",
+      "id": "n15",
+      "op": "fillet",
+      "selector": "<Z",
+      "size": "rounding"
+    }
+  ],
+  "parameters": {
+    "bevel": 0.8,
+    "diameter": 6.0,
+    "pitch_radius": 26.0,
+    "rounding": 1.2,
+    "thickness": 8.0,
+    "width": 80.0
+  },
+  "schema": "cadbench.solid/1",
+  "source_sha256": "b8382e02c86c1963351f195c5c11e4c4d4b15dd69d76aa44f60d102107aa195f",
+  "units": "mm"
+}

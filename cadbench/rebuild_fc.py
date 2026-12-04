@@ -14,6 +14,7 @@ import re
 
 import FreeCAD as App
 import Part
+import native_graph
 
 
 OPS = {
@@ -83,9 +84,13 @@ def dimensions(node, params):
 def compile_doc(doc, job):
     params = job["parameters"]
     variables = doc.addObject("App::VarSet", "Dimensions")
+    angles = [n["angle"] for n in job["nodes"] if n["op"] == "revolve"]
     for key, value in params.items():
         name = property_name(key)
-        variables.addProperty("App::PropertyFloat", name, "Dimensions (mm)", key + " in mm")
+        description = key + " (degrees)" if key in angles else key
+        if key == "ProfileScale":
+            description += " (unitless multiplier)"
+        variables.addProperty("App::PropertyFloat", name, "Design parameters", description)
         setattr(variables, name, number(value))
 
     if job.get("partdesign"):
@@ -95,6 +100,13 @@ def compile_doc(doc, job):
     names = {}
     for node in job["nodes"]:
         key, op = node["id"], node["op"]
+        if op in native_graph.ADVANCED and key not in names:
+            import curve_writer
+
+            obj = curve_writer.create(doc, node, params, names, scalar)
+            obj.Visibility = key == job["final"]
+            names[key] = obj.Name
+            continue
         if key in names or op not in TYPES:
             raise ValueError(f"duplicate feature or unsupported operation {key!r}, {op!r}")
         obj = doc.addObject("Part::" + TYPES[op], "Feature")
@@ -122,6 +134,10 @@ def checked_shape(doc, job, names, values):
         partdesign_writer.verify(doc, job, names, values, scalar)
     # Check actual property values to catch clipped lengths and lost expressions.
     for node in [] if job.get("partdesign") else job["nodes"]:
+        if node["op"] in native_graph.ADVANCED:
+            import curve_writer
+
+            curve_writer.verify(doc.getObject(names[node["id"]]), node, values, scalar)
         if node["op"] not in DIMS:
             continue
         obj = doc.getObject(names[node["id"]])
@@ -162,6 +178,8 @@ def run(job, out):
             for obj in doc.Objects
             if obj.TypeId == "Sketcher::SketchObject"
         ]
+        if any(n["op"] in native_graph.ADVANCED for n in job["nodes"]):
+            native_graph.attach(doc, job, names, native)
         doc.saveAs(str(native.resolve()))
     finally:
         App.closeDocument(doc.Name)

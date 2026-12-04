@@ -91,16 +91,21 @@ def geometry_groups(root, records):
 
 
 def benchmark(roots, root, jobs):
-    from . import cq_references, fc_references
+    from . import cq_references, fc_references, curve_references, turning_references
 
     root.mkdir(parents=True, exist_ok=False)
-    baseline = json.loads((ROOT / "results/phase1/coverage.json").read_text())
+    baseline = json.loads((ROOT / "results/phase1-expanded/coverage.json").read_text())
     current = coverage_survey.survey(ROOT / "results/sources/inventory.jsonl", roots)
     write_json(root / "coverage.json", current)
     groups = paired(baseline, current)
     examples = roots["cadquery"]
     originals, _ = upstream_pilot.prepare(examples, root)
-    refs = {Path(s["source"]).name: s for s in originals + cq_references.cases(examples, root)}
+    refs = {
+        Path(s["source"]).name: s
+        for s in originals
+        + cq_references.cases(examples, root)
+        + curve_references.cases(examples, root)
+    }
     translated = [r for r in current["records"] if r["status"] == "translated"]
     specs = []
     for r in translated:
@@ -108,7 +113,11 @@ def benchmark(roots, root, jobs):
         if r["source"] == "cadquery":
             spec = refs.get(source.name, {}) | dict(source=str(source))
         else:
-            patches = sketch_edits(source, root) or fc_references.edits(source, root)
+            patches = (
+                sketch_edits(source, root)
+                or fc_references.edits(source, root)
+                or turning_references.edits(source, root)
+            )
             spec = dict(
                 source=str(source),
                 edits=patches,
@@ -128,6 +137,8 @@ def benchmark(roots, root, jobs):
             k: row[k]
             for k in (
                 "grade",
+                "history_scope",
+                "independent_edits",
                 "stage",
                 "backend",
                 "error",
@@ -163,12 +174,20 @@ def benchmark(roots, root, jobs):
         group["grades"] = dict(Counter(r["grade"] for r in rows))
         group["matched"] = sum(r["grade"] in ("A", "B") for r in rows)
         group["verified_edits"] = sum(len(r["tested_patches"]) for r in rows if r["grade"] == "A")
+        group["snapshot_edits"] = sum(
+            len(r["tested_patches"])
+            for r in rows
+            if r.get("history_scope") == "profile_snapshot" and r.get("independent_edits")
+        )
+        group["snapshots"] = sum(
+            r.get("history_scope") == "profile_snapshot" and r["grade"] == "B" for r in rows
+        )
     report = dict(
-        baseline_commit="8c41e90",
+        baseline_commit="58e0c18",
         inventory_sha256=current["inventory_sha256"],
         groups=groups,
         matching_nominal_geometry=geometry_groups(root, evidence),
-        scope="Pinned files, including related variants. FreeCAD originals use stored BREP. CadQuery originals and edit targets are manually specified. No source execution or training clearance.",
+        scope="Pinned files, including related variants. FreeCAD originals use stored BREP. CadQuery targets are manually specified. Profile snapshots freeze the original solver. Their reconstructed controls are checked against manual shapes or transformed stored solids and capped at B. No source execution or training clearance.",
         records=evidence,
     )
     write_json(root / "comparison.json", report)

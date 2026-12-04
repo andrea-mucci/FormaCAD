@@ -1,0 +1,158 @@
+"""Recover the compiler's own advanced graphs. Require unchanged native dependencies.
+
+This consistency digest detects stale metadata. It is not authentication. As for
+other native inputs the caller must compare the stored final BREP to reconstruction.
+"""
+
+import ast
+import hashlib
+import json
+import re
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+ADVANCED = {"extrude", "revolve", "fillet", "chamfer"}
+
+
+def indexed(elements):
+    result = {e.attrib["name"]: e for e in elements}
+    if len(result) != len(elements):
+        raise ValueError("duplicate native declaration")
+    return result
+
+
+def shape_of(obj):
+    part = obj.find("Properties/Property[@name='Shape']/Part")
+    if part is None or not part.get("file", "").lower().endswith((".brp", ".brep")):
+        raise ValueError("missing terminal BREP")
+    return part.attrib["file"]
+
+
+def tree(e):
+    skip = {"status", "shadow", "LabelPosition", "LabelDistance", "IsVisible"}
+    if e.tag == "Constrain":
+        skip.add("Value")
+    if e.tag == "PropertyPlacement":
+        skip.update(("Px", "Py", "Pz"))
+    if e.tag in ("LineSegment", "ArcOfCircle", "GeomPoint"):
+        return [e.tag]
+    attrs = {k: v for k, v in e.attrib.items() if k not in skip}
+    if e.tag == "PropertyPlacement":
+        # Reopening a native file normalizes the orientation quaternion.
+        attrs = {k: round(float(v), 12) for k, v in attrs.items()}
+    return [e.tag, attrs, [tree(c) for c in e]]
+
+
+def signature(root, recipe):
+    types = {k: v.attrib["type"] for k, v in indexed(root.findall("Objects/Object")).items()}
+    data = indexed(root.findall("ObjectData/Object"))
+    if types.keys() != data.keys() or len(types) > 2048:
+        raise ValueError("inconsistent native feature list")
+    deps = {}
+    for name, obj in data.items():
+        props = indexed(obj.findall("Properties/Property"))
+        deps[name] = {
+            k: tree(p)
+            for k, p in props.items()
+            if "Link" in p.get("type", "")
+            or k
+            in {
+                "ExpressionEngine",
+                "Geometry",
+                "Constraints",
+                "Placement",
+                "Axis",
+                "Dir",
+                "Solid",
+                "Reversed",
+                "UseAllEdges",
+                "ChamferType",
+                "Suppressed",
+            }
+        }
+    raw = json.dumps([types, deps, recipe], sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def attach(doc, job, names, path):
+    # Capture FreeCAD's canonical expression spelling after serialization.
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        probe = Path(tmp) / "probe.FCStd"
+        doc.saveCopy(str(probe))
+        with ZipFile(probe) as z:
+            root = ET.fromstring(z.read("Document.xml"))
+    recipe = dict(
+        nodes=job["nodes"], final=job["final"], names=names, parameters=sorted(job["parameters"])
+    )
+    if job.get("history_scope") == "profile_snapshot":
+        recipe["history_scope"] = "profile_snapshot"
+    doc.Dimensions.addProperty("App::PropertyString", "CadbenchGraph", "Provenance")
+    doc.Dimensions.CadbenchGraph = json.dumps(
+        dict(recipe=recipe, signature=signature(root, recipe)), separators=(",", ":")
+    )
+    doc.recompute()
+
+
+def translate(root):
+    try:
+        return recover(root)
+    except (AttributeError, IndexError, KeyError, RecursionError, TypeError) as exc:
+        raise ValueError("malformed native reconstruction metadata") from exc
+
+
+def recover(root):
+    from .design import resolve
+
+    data = indexed(root.findall("ObjectData/Object"))
+    props = indexed(data["Dimensions"].findall("Properties/Property"))
+    payload = json.loads(props["CadbenchGraph"].find("String").attrib["value"])
+    recipe = payload["recipe"]
+    if signature(root, recipe) != payload["signature"]:
+        raise ValueError("native feature dependencies or embedded graph changed")
+    params = {}
+    for key in recipe["parameters"]:
+        name = "Param_" + key
+        if (
+            not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", key)
+            or props[name].get("type") != "App::PropertyFloat"
+        ):
+            raise ValueError("invalid embedded parameter")
+        params[name] = float(props[name].find("Float").attrib["value"])
+
+    def rename(x):
+        if isinstance(x, list):
+            return [rename(v) for v in x]
+        if not isinstance(x, str):
+            return x
+        expr = ast.parse(x.strip(), mode="eval")
+        for n in ast.walk(expr):
+            if isinstance(n, ast.Name):
+                n.id = "Param_" + n.id
+        return ast.unparse(expr.body)
+
+    nodes = [
+        {
+            k: v if k in ("id", "op", "a", "b", "plane", "selector") else rename(v)
+            for k, v in n.items()
+        }
+        for n in recipe["nodes"]
+    ]
+    final = recipe["final"]
+    terminal = shape_of(data[recipe["names"][final]])
+    graph = dict(
+        parameters=params,
+        nodes=nodes,
+        final=final,
+        metadata=dict(
+            terminal_member=terminal,
+            source_recomputed=False,
+            recovery="embedded graph with checked native dependency signature",
+        ),
+    )
+    if recipe.get("history_scope") == "profile_snapshot":
+        graph["metadata"]["history_scope"] = "profile_snapshot"
+    resolve(graph)
+    return graph

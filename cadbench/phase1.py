@@ -91,6 +91,7 @@ def convert(spec, base, out, record):
     graph.update(
         schema="cadbench.solid/1", units="mm", frame="source XYZ", source_sha256=record["sha256"]
     )
+    record["history_scope"] = graph.get("metadata", {}).get("history_scope", "translated")
     resolve(graph)
     write_json(out / "design.json", graph)
     record["operations"] = dict(Counter(n["op"] for n in graph["nodes"]))
@@ -132,6 +133,7 @@ def convert(spec, base, out, record):
         check(label, shape, baseline)
     record["stage"] = "freecad"
     job = {k: graph[k] for k in ("parameters", "nodes", "final")}
+    job["history_scope"] = record["history_scope"]
     job["partdesign"] = spec.get("partdesign", False)
     job["edits"] = [e["set"] for e in edits]
     write_json(out / "job.json", job)
@@ -155,6 +157,8 @@ def convert(spec, base, out, record):
             check(f"edit {i} independent", edit_refs[i], modified)
     verified = bool(edits) and all(e.get("reference") for e in edits)
     grade = ("A" if verified else "B") if refs else "C"
+    if grade == "A" and record["history_scope"] == "profile_snapshot":
+        grade = "B"
     record.update(
         stage="finished",
         outcome="rebuilt",

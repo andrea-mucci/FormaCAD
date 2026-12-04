@@ -1,9 +1,10 @@
-"""Phase 1 solid graph. All scalar dimensions are in mm in the source frame."""
+"""Phase 1 solid graph. Lengths are in mm in the source frame."""
 
 import ast
 import math
 import operator
 import re
+from . import advanced
 
 FIELDS = {"box": "xyzwdh", "cylinder": "xyzrh"}
 OPS = {
@@ -124,7 +125,7 @@ def resolve(graph, edit=None):
     code = [
         "import cadquery as cq",
         "",
-        "# Edit these dimensions (mm) and rerun.",
+        "# Edit p and rerun. Lengths use mm and sweep angles use degrees.",
         "p = " + repr(params),
         "",
     ]
@@ -147,6 +148,11 @@ def resolve(graph, edit=None):
             method = "makeBox" if op == "box" else "makeCylinder"
             line = f"cq.Solid.{method}({args}, ({pos}))"
             dependencies[key] = set()
+        elif op in advanced.OPS:
+            out, line = advanced.compile_node(n, params, seen)
+            dependencies[key] = (
+                ({n["a"]} | dependencies[n["a"]]) if op in advanced.FINISH else set()
+            )
         elif op in ("cut", "union"):
             if set(n) != {"id", "op", "a", "b"} or any(n[f] not in seen for f in ("a", "b")):
                 raise ValueError("Boolean requires two earlier operands")
@@ -172,6 +178,8 @@ def resolve(graph, edit=None):
             "",
         ]
     )
+    if any(n["op"] in advanced.OPS for n in resolved):
+        code = advanced.header(graph) + code
     return resolved, "\n".join(code)
 
 
@@ -202,6 +210,8 @@ def build(graph, edit=None):
             pos = tuple(n[f] for f in "xyz")
             fn = cq.Solid.makeBox if op == "box" else cq.Solid.makeCylinder
             s = fn(*(n[f] for f in FIELDS[op][3:]), pos)
+        elif op in advanced.OPS:
+            s = advanced.construct(n, shapes)
         else:
             a, b = shapes[n["a"]], shapes[n["b"]]
             s = a.cut(b) if op == "cut" else a.fuse(b)
@@ -221,7 +231,7 @@ def compare_shapes(a, b):
     result = compare(a, b)
     delta = max(abs(x - y) for x, y in zip(ma["bounds_mm"], mb["bounds_mm"]))
     result.update(max_bound_error_mm=delta, reference=ma, candidate=mb)
-    left, right = _cylinders(a), _cylinders(b)
+    left, right = _cylinders(a, spatial=True), _cylinders(b, spatial=True)
     result.update(reference_cylinders=left, candidate_cylinders=right)
     if result["status"] != "inconclusive" and (
         len(left) != len(right)

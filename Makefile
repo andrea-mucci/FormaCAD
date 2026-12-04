@@ -47,3 +47,7 @@ partdesign-demo:
 partdesign-pilot:
 	$(PY) -m cadbench.pilot --partdesign --output "$(OUT)" --count 100 --jobs "$(JOBS)"
 	$(PY) -m cadbench.roundtrip "$(OUT)" --output "$(OUT)/roundtrip.json"
+
+.PHONY: feature-pilot
+feature-pilot:
+	$(PY) -m cadbench.feature_pilot --output "$(OUT)" --jobs "$(JOBS)"
