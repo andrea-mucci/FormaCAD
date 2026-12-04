@@ -1,0 +1,7130 @@
+[
+  {
+    "id": "half-0",
+    "group": "half",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Make feature 4 diameter half the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9914966821670532,
+        "text": "Make feature 4 diameter half the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "double-0",
+    "group": "double",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set the diameter of feature 4 to twice the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2.0,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 2.0,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "double",
+          "zero"
+        ],
+        "confidence": 0.9856675267219543,
+        "text": "Set the diameter of feature 4 to twice the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "2 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "clearance-0",
+    "group": "clearance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 8 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Keep feature 4 diameter 2 mm smaller than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 8,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 10
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -2
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 8.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -2.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9886232614517212,
+        "text": "Keep feature 4 diameter 2 mm smaller than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "allowance-0",
+    "group": "allowance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 4 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 4,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 6
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 2
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 4.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 2.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9884127974510193,
+        "text": "Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "combined-0",
+    "group": "combined",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set feature 4 diameter to half of feature 2 diameter plus 1 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 10,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 12
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 10.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 1.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "add"
+        ],
+        "confidence": 0.9851638078689575,
+        "text": "Set feature 4 diameter to half of feature 2 diameter plus 1 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +1"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "chain-0",
+    "group": "chain",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set feature 2 diameter to plate thickness minus 4 mm. Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "thickness": 12
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1,
+          "offset": -4
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1.0,
+          "offset": -4.0
+        },
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 2,
+        "field": "diameter",
+        "source": "plate",
+        "source_field": "thickness",
+        "scale": 1.0,
+        "offset": -4.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "plate",
+          "thickness",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9933022260665894,
+        "text": "Set feature 2 diameter to plate thickness minus 4 mm",
+        "kind": "link",
+        "parameter": "thickness",
+        "formula": "1 \u00d7 thickness -4"
+      },
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "scalar",
+          "add"
+        ],
+        "confidence": 0.9916486740112305,
+        "text": "Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "minus_six-0",
+    "group": "minus_six",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set feature 4 diameter to feature 2 diameter minus 6 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -6
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -6.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -6.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.993722140789032,
+        "text": "Set feature 4 diameter to feature 2 diameter minus 6 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -6"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "plus_three-0",
+    "group": "plus_three",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Make feature 4 diameter 3 mm larger than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f1_height": 6
+        },
+        {
+          "f1_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9810911417007446,
+        "text": "Make feature 4 diameter 3 mm larger than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "half-1",
+    "group": "half",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Make feature 4 diameter half the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9914966821670532,
+        "text": "Make feature 4 diameter half the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "double-1",
+    "group": "double",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set the diameter of feature 4 to twice the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2.0,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 2.0,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "double",
+          "zero"
+        ],
+        "confidence": 0.9856675267219543,
+        "text": "Set the diameter of feature 4 to twice the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "2 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "clearance-1",
+    "group": "clearance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 8 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Keep feature 4 diameter 2 mm smaller than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 8,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 10
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -2
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 8.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -2.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9886232614517212,
+        "text": "Keep feature 4 diameter 2 mm smaller than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "allowance-1",
+    "group": "allowance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 4 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 4,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 6
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 2
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 4.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 2.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9884127974510193,
+        "text": "Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "combined-1",
+    "group": "combined",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set feature 4 diameter to half of feature 2 diameter plus 1 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 10,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 12
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 10.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 1.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "add"
+        ],
+        "confidence": 0.9851638078689575,
+        "text": "Set feature 4 diameter to half of feature 2 diameter plus 1 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +1"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "chain-1",
+    "group": "chain",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set feature 2 diameter to plate thickness minus 4 mm. Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "thickness": 12
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1,
+          "offset": -4
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1.0,
+          "offset": -4.0
+        },
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 2,
+        "field": "diameter",
+        "source": "plate",
+        "source_field": "thickness",
+        "scale": 1.0,
+        "offset": -4.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "plate",
+          "thickness",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9933022260665894,
+        "text": "Set feature 2 diameter to plate thickness minus 4 mm",
+        "kind": "link",
+        "parameter": "thickness",
+        "formula": "1 \u00d7 thickness -4"
+      },
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "scalar",
+          "add"
+        ],
+        "confidence": 0.9916486740112305,
+        "text": "Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "minus_six-1",
+    "group": "minus_six",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set feature 4 diameter to feature 2 diameter minus 6 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -6
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -6.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -6.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.993722140789032,
+        "text": "Set feature 4 diameter to feature 2 diameter minus 6 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -6"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "plus_three-1",
+    "group": "plus_three",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Make feature 4 diameter 3 mm larger than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f3_height": 6
+        },
+        {
+          "f3_x": -36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9810911417007446,
+        "text": "Make feature 4 diameter 3 mm larger than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "half-2",
+    "group": "half",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Make feature 4 diameter half the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9914966821670532,
+        "text": "Make feature 4 diameter half the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "double-2",
+    "group": "double",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set the diameter of feature 4 to twice the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2.0,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 2.0,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "double",
+          "zero"
+        ],
+        "confidence": 0.9856675267219543,
+        "text": "Set the diameter of feature 4 to twice the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "2 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "clearance-2",
+    "group": "clearance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 8 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Keep feature 4 diameter 2 mm smaller than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 8,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 10
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -2
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 8.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -2.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9886232614517212,
+        "text": "Keep feature 4 diameter 2 mm smaller than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "allowance-2",
+    "group": "allowance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 4 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 4,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 6
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 2
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 4.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 2.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9884127974510193,
+        "text": "Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "combined-2",
+    "group": "combined",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set feature 4 diameter to half of feature 2 diameter plus 1 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 10,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 12
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 10.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 1.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "add"
+        ],
+        "confidence": 0.9851638078689575,
+        "text": "Set feature 4 diameter to half of feature 2 diameter plus 1 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +1"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "chain-2",
+    "group": "chain",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set feature 2 diameter to plate thickness minus 4 mm. Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "thickness": 12
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1,
+          "offset": -4
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1.0,
+          "offset": -4.0
+        },
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 2,
+        "field": "diameter",
+        "source": "plate",
+        "source_field": "thickness",
+        "scale": 1.0,
+        "offset": -4.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "plate",
+          "thickness",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9933022260665894,
+        "text": "Set feature 2 diameter to plate thickness minus 4 mm",
+        "kind": "link",
+        "parameter": "thickness",
+        "formula": "1 \u00d7 thickness -4"
+      },
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "scalar",
+          "add"
+        ],
+        "confidence": 0.9916486740112305,
+        "text": "Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "minus_six-2",
+    "group": "minus_six",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set feature 4 diameter to feature 2 diameter minus 6 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -6
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -6.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -6.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.993722140789032,
+        "text": "Set feature 4 diameter to feature 2 diameter minus 6 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -6"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "plus_three-2",
+    "group": "plus_three",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Make feature 4 diameter 3 mm larger than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": -48,
+        "f1_y": 0,
+        "f1_diameter": 36,
+        "f1_height": 12,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": 48,
+        "f3_y": 0,
+        "f3_diameter": 44,
+        "f3_height": 8,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 3
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f3_height": 16
+        },
+        {
+          "f3_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": -48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 36.0,
+        "f1_height": 12.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": 48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 44.0,
+        "f3_height": 8.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 3,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f3_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9810911417007446,
+        "text": "Make feature 4 diameter 3 mm larger than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f3_height",
+        "formula": "0.5 \u00d7 f3_height +0"
+      }
+    ]
+  },
+  {
+    "id": "half-3",
+    "group": "half",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Make feature 4 diameter half the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9914966821670532,
+        "text": "Make feature 4 diameter half the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "double-3",
+    "group": "double",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set the diameter of feature 4 to twice the diameter of feature 2. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2,
+          "offset": 0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 2.0,
+          "offset": 0.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 2.0,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "double",
+          "zero"
+        ],
+        "confidence": 0.9856675267219543,
+        "text": "Set the diameter of feature 4 to twice the diameter of feature 2",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "2 \u00d7 f2_diameter +0"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "clearance-3",
+    "group": "clearance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 8 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Keep feature 4 diameter 2 mm smaller than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 8,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 10
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -2
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 8.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -2.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9886232614517212,
+        "text": "Keep feature 4 diameter 2 mm smaller than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "allowance-3",
+    "group": "allowance",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 4 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 4,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 6
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 2
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 4.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 2.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 2.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9884127974510193,
+        "text": "Make the diameter of feature 4 equal to feature 2 diameter plus 2 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +2"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "combined-3",
+    "group": "combined",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set feature 4 diameter to half of feature 2 diameter plus 1 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 10,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 12
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 10.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 1.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 1.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "half",
+          "add"
+        ],
+        "confidence": 0.9851638078689575,
+        "text": "Set feature 4 diameter to half of feature 2 diameter plus 1 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +1"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "chain-3",
+    "group": "chain",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set feature 2 diameter to plate thickness minus 4 mm. Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "thickness": 12
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        },
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1,
+          "offset": -4
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f2_diameter": {
+          "source": "thickness",
+          "scale": 1.0,
+          "offset": -4.0
+        },
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 0.5,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 2,
+        "field": "diameter",
+        "source": "plate",
+        "source_field": "thickness",
+        "scale": 1.0,
+        "offset": -4.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "plate",
+          "thickness",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.9933022260665894,
+        "text": "Set feature 2 diameter to plate thickness minus 4 mm",
+        "kind": "link",
+        "parameter": "thickness",
+        "formula": "1 \u00d7 thickness -4"
+      },
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 0.5,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "scalar",
+          "add"
+        ],
+        "confidence": 0.9916486740112305,
+        "text": "Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "0.5 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "minus_six-3",
+    "group": "minus_six",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 12 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Set feature 4 diameter to feature 2 diameter minus 6 mm. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 12,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 14
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": -6
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 12.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": -6.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": -6.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "subtract"
+        ],
+        "confidence": 0.993722140789032,
+        "text": "Set feature 4 diameter to feature 2 diameter minus 6 mm",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter -6"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  },
+  {
+    "id": "plus_three-3",
+    "group": "plus_three",
+    "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 3 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Blind pocket on the shortest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 4 mm. Make feature 4 diameter 3 mm larger than feature 2 diameter. Make feature 4 recess half the height of its parent.",
+    "target": {
+      "parameters": {
+        "width": 180,
+        "depth": 100,
+        "thickness": 10,
+        "f1_x": 48,
+        "f1_y": 0,
+        "f1_diameter": 44,
+        "f1_height": 8,
+        "f2_x": 0,
+        "f2_y": 25,
+        "f2_diameter": 3,
+        "f3_x": -48,
+        "f3_y": 0,
+        "f3_diameter": 36,
+        "f3_height": 12,
+        "f4_x": 4,
+        "f4_y": 0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess",
+          "parent": 1
+        }
+      ],
+      "edits": [
+        {
+          "f2_diameter": 5
+        },
+        {
+          "f1_height": 16
+        },
+        {
+          "f1_x": 36
+        }
+      ],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1,
+          "offset": 3
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0
+        }
+      }
+    },
+    "correct": true,
+    "exact": true,
+    "states": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "prediction": {
+      "parameters": {
+        "width": 180.0,
+        "depth": 100.0,
+        "thickness": 10.0,
+        "f1_x": 48.0,
+        "f1_y": 0.0,
+        "f1_diameter": 44.0,
+        "f1_height": 8.0,
+        "f2_x": 0.0,
+        "f2_y": 25.0,
+        "f2_diameter": 3.0,
+        "f3_x": -48.0,
+        "f3_y": 0.0,
+        "f3_diameter": 36.0,
+        "f3_height": 12.0,
+        "f4_x": 4.0,
+        "f4_y": 0.0
+      },
+      "features": [
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f1_x",
+          "y": "f1_y",
+          "diameter": "f1_diameter",
+          "height": "f1_height"
+        },
+        {
+          "kind": "hole",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f2_x",
+          "y": "f2_y",
+          "diameter": "f2_diameter"
+        },
+        {
+          "kind": "boss",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "x": "f3_x",
+          "y": "f3_y",
+          "diameter": "f3_diameter",
+          "height": "f3_height"
+        },
+        {
+          "kind": "boss_pocket",
+          "x_from": "center",
+          "y_from": "center",
+          "mirror": "none",
+          "parent": 1,
+          "x": "f4_x",
+          "y": "f4_y",
+          "diameter": "f4_diameter",
+          "recess": "f4_recess"
+        }
+      ],
+      "edits": [],
+      "relations": {
+        "f4_diameter": {
+          "source": "f2_diameter",
+          "scale": 1.0,
+          "offset": 3.0
+        },
+        "f4_recess": {
+          "source": "f1_height",
+          "scale": 0.5,
+          "offset": 0.0
+        }
+      }
+    },
+    "generated": [
+      {
+        "target": 4,
+        "field": "diameter",
+        "source": 2,
+        "source_field": "diameter",
+        "scale": 1.0,
+        "offset": 3.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "diameter",
+          "ref1",
+          "diameter",
+          "one",
+          "add"
+        ],
+        "confidence": 0.9810911417007446,
+        "text": "Make feature 4 diameter 3 mm larger than feature 2 diameter",
+        "kind": "link",
+        "parameter": "f2_diameter",
+        "formula": "1 \u00d7 f2_diameter +3"
+      },
+      {
+        "target": 4,
+        "field": "recess",
+        "source": "parent",
+        "source_field": "height",
+        "scale": 0.5,
+        "offset": 0.0,
+        "tokens": [
+          "bind",
+          "ref0",
+          "recess",
+          "parent",
+          "height",
+          "half",
+          "zero"
+        ],
+        "confidence": 0.9948959946632385,
+        "text": "Make feature 4 recess half the height of its parent",
+        "kind": "link",
+        "parameter": "f1_height",
+        "formula": "0.5 \u00d7 f1_height +0"
+      }
+    ]
+  }
+]

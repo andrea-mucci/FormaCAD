@@ -1,0 +1,93 @@
+{
+  "seed": 712,
+  "threads": 5,
+  "torch": "2.15.0+cpu",
+  "parameters": 1109415,
+  "data": {
+    "train": "0313b6a5b2e7bcc2ba1b8103d69e032bf733517e577ac5d912fce90b214cf769",
+    "validation": "6cd9b43df0fd907cdb8f3261ff5304ccbcbed976015ea1237c0315491dab60f0"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 0.5456579914663787,
+        "exact": 6080,
+        "n": 14000
+      },
+      "validation": {
+        "loss": 0.05941147308187626,
+        "exact": 542,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 0.06835358435486885,
+        "exact": 12383,
+        "n": 14000
+      },
+      "validation": {
+        "loss": 0.02412588277440162,
+        "exact": 583,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 0.042490650695763896,
+        "exact": 13040,
+        "n": 14000
+      },
+      "validation": {
+        "loss": 0.123657891704778,
+        "exact": 441,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 0.0322279612102035,
+        "exact": 13169,
+        "n": 14000
+      },
+      "validation": {
+        "loss": 0.03186228940947547,
+        "exact": 592,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 0.027640248665067174,
+        "exact": 13246,
+        "n": 14000
+      },
+      "validation": {
+        "loss": 0.03377280417521288,
+        "exact": 586,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "loss": 0.025247633457183838,
+        "exact": 13290,
+        "n": 14000
+      },
+      "validation": {
+        "loss": 0.03429001221737791,
+        "exact": 590,
+        "n": 600
+      }
+    }
+  ],
+  "selected": 2,
+  "seconds": 289.8494930570014,
+  "checkpoint_sha256": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d"
+}

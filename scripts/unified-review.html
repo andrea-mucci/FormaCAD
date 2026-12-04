@@ -43,6 +43,7 @@ label,.row{display:flex;gap:9px;align-items:center;justify-content:space-between
 </main>
 <script>
 const q=/*PROPOSAL*/, r=structuredClone(q.request), p=r.parameters, $=id=>document.getElementById(id);
+const relations=r.relations||{}, derivedViews=new Map();
 const stock=['width','depth','thickness'];
 const kinds={
   hole:['Through hole','diameter'], square:['Through square','side'],
@@ -63,7 +64,12 @@ const parents=i=>r.features.slice(0,i).flatMap((f,j)=>f.kind==='boss'?[j+1]:[]);
 const sizes=f=>[...kinds[f.kind].slice(1),...(f.kind==='countersink' && 'recess' in f?['recess']:[])];
 const dimensions=f=>['x','y',...sizes(f)];
 const nameOf=v=>String(v).replace(/^-/,'');
-const value=v=>typeof v==='number'?v:v.startsWith('-')?-p[nameOf(v)]:p[v];
+function value(v){
+  if(typeof v==='number')return v;
+  if(v.startsWith('-'))return -value(nameOf(v));
+  const f=relations[v];
+  return f?f.scale*value(f.source)+f.offset:p[v];
+}
 const fmt=v=>String(Number(v.toFixed(4)));
 function add(parent,tag,text=''){
   const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;
@@ -81,16 +87,22 @@ for(const [i,t] of (q.trace||[]).entries()){
   add($('sources'),'p','Original attachment prediction for clause '+(i+1)+' · '+a.selector+' → feature '+a.predicted+' · model weight '+(100*a.probability).toFixed(1)+'%. Check the selected parent below. The attachment stays on that feature after edits.');
 }
 if(q.dimension_links?.length)add($('warnings'),'li','Shared dimensions stay linked to their original parameters if you manually change the parent. Check the dimension menus after reattaching a cut.');
+for(const item of q.generated||[])add($('sources'),'p',item.text+' → '+(item.formula||item.selector));
+if(Object.keys(relations).length)add($('warnings'),'li','Formula values follow their named source. Edit the factor or offset below, or choose Independent to detach a field. Changing the parent keeps the original dimension source.');
 for(const link of q.dimension_links||[])add($('sources'),'p',link.instruction+' · originally shared '+link.parameter);
 for(const b of q.bindings||[])add($('sources'),'p',b.field+' ← '+b.parameter+' · '+b.source);
 function request(){
   const used=new Set([...stock,...r.features.flatMap(f=>dimensions(f).map(k=>nameOf(f[k])))]);
-  return {parameters:Object.fromEntries(Object.entries(p).filter(([k])=>used.has(k))),features:r.features,edits:[]};
+  const live={};
+  for(const k of used)if(relations[k]){live[k]=relations[k];used.add(relations[k].source)}
+  const out={parameters:Object.fromEntries(Object.entries(p).filter(([k])=>used.has(k))),features:r.features,edits:[]};
+  if(Object.keys(live).length)out.relations=live;
+  return out;
 }
 function independent(i,k,v){
   const base='f'+(i+1)+'_'+k;
   let name=base,n=2;
-  while(Object.hasOwn(p,name))name=base+'_'+n++;
+  while(Object.hasOwn(p,name)||Object.hasOwn(relations,name))name=base+'_'+n++;
   p[name]=v;return name;
 }
 function convert(i,kind,depth=false){
@@ -131,10 +143,23 @@ function number(parent,label,key){
   };
 }
 function form(){
-  inputs.clear();$('stock').replaceChildren();$('fields').replaceChildren();
+  inputs.clear();derivedViews.clear();$('stock').replaceChildren();$('fields').replaceChildren();
   for(const k of stock)number($('stock'),k,k);
   const angles=new Set(r.features.flatMap(f=>[f.angle,f.tilt]).filter(Boolean));
-  const keys=Object.keys(request().parameters);
+  const current=request(),live=current.relations||{};
+  const keys=[...Object.keys(current.parameters),...Object.keys(live)];
+  for(const name of [...angles])if(live[name])angles.add(live[name].source);
+  if(Object.keys(live).length){
+    const box=add($('stock'),'section');add(box,'h2','Dimension formulas');
+    for(const [name,link] of Object.entries(live)){
+      add(box,'p',name+' = factor × '+link.source+' + offset');
+      for(const k of ['scale','offset']){
+        const el=add(add(box,'label',k==='scale'?'Factor':'Offset ('+(angles.has(name)?'degrees':'mm')+')'),'input');
+        el.type='number';el.step='any';el.value=link[k];el.setAttribute('aria-label',name+' '+k);
+        el.oninput=()=>{link[k]=el.valueAsNumber;change()};
+      }
+    }
+  }
   r.features.forEach((f,i)=>{
     const box=add($('fields'),'section');
     add(box,'h2','Feature '+(i+1));
@@ -158,7 +183,10 @@ function form(){
       if(typeof f[k]==='number')add(row,'span',(child(f.kind)?'Local ':'')+k+' = '+f[k]);
       else {
         const title=({x:child(f.kind)?'Local X':'X',y:child(f.kind)?'Local Y':'Y',angle:f.kind==='compound'?'First · X (°)':'Tilt (°)',tilt:'Then · Y (°)',bore:'Bore diameter',recess:'Recess depth',diameter:f.bore?'Boss diameter':'Diameter'})[k]??k;
-        number(row,title+(f[k].startsWith('-')?' (negated)':''),nameOf(f[k]));
+        if(live[nameOf(f[k])]){
+          const key=nameOf(f[k]),e=add(row,'span');
+          derivedViews.set(e,()=>title+' · '+fmt(value(f[k]))+' from '+key);
+        }else number(row,title+(f[k].startsWith('-')?' (negated)':''),nameOf(f[k]));
       }
       const names=keys.filter(v=>angles.has(v)===angular(k)).map(k=>[k,k]);
       const opts=[...names,['@','Independent']];
@@ -179,6 +207,7 @@ function form(){
       change(true);
     };
   });
+  for(const k of Object.keys(current.parameters))if(!inputs.has(k))number($('stock'),'Formula source '+k,k);
 }
 $('add').onclick=()=>{
   const i=r.features.length;
@@ -237,7 +266,10 @@ function apart(a,b){
 }
 function draw(){
   const errors=new Set(),list=instances(),{width:w,depth:h,thickness:t}=p;
-  const values=Object.values(request().parameters);
+  for(const [e,label] of derivedViews)e.textContent=label();
+  const current=request(),live=current.relations||{};
+  const values=[...Object.values(current.parameters),...Object.keys(live).map(value)];
+  for(const [name,f] of Object.entries(live))if(!f.scale||![f.scale,f.offset].every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))errors.add('Check the factor and offset for '+name+'.');
   for(const [i,f] of r.features.entries())if(child(f.kind)){
     if(!parents(i).includes(f.parent))errors.add('Feature '+(i+1)+' needs an earlier round boss. Add or select one, or change the operation.');
     if(f.x_from!=='center'||f.y_from!=='center'||f.mirror!=='none')errors.add('Feature '+(i+1)+' must inherit placement from its parent.');

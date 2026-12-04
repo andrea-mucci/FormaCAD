@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-1 · Benchmark explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;background:#f2f5f5;color:#172f3b;font:16px/1.55 system-ui,sans-serif;padding:clamp(15px,4vw,44px)}header{background:#112f3e;color:white;border-radius:14px;padding:clamp(20px,4vw,40px)}small{letter-spacing:.12em;font-weight:700;color:#8ee1c9}h1,h2{line-height:1.16;letter-spacing:-.035em;margin:12px 0}h1{font-size:clamp(30px,5vw,48px)}p{max-width:83ch}section{background:white;border-radius:14px;border:1px solid #cfdbde;padding:clamp(15px,3vw,28px);margin-top:18px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;font-size:.9rem;gap:4px}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #80949b;border-radius:6px;padding:7px;max-width:100%}button:enabled,summary,select{cursor:pointer}button:disabled{opacity:.4}button:enabled:hover{background:#edf8f4}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{white-space:nowrap;padding:10px;text-align:right;border-bottom:1px solid #dee6e9}td:first-child,th:first-child{text-align:left}td:last-child{background:#e0f3ed;font-weight:700}summary{padding:7px 0;font-weight:650}pre{background:#f3f6f7;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}.pass{color:#00694e}.miss{color:#a44023}#count{align-self:center}#cards{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}#cards div{flex:1;min-width:150px;border-top:1px solid #55737f;padding-top:12px}strong{display:block;font-size:30px;color:#99ead1}article{border-top:1px solid #ccd8d9;margin-top:18px;padding-top:12px}
+</style>
+<header><small>FORMACAD &nbsp; / &nbsp; GEN-1</small><h1>From instructions to editable dimensions</h1>
+<p>The model translates a comparison or dimension instruction into a short program. The CAD engine checks the proposed part, changes its dimensions and compares the resulting solids with reference designs.</p><div id="cards"></div></header>
+<section><h2>Released parser</h2><p id="follow"></p><details><summary>Inspect changed decisions</summary><div id="changes"></div></details></section>
+<section><h2>Where language makes a difference</h2><div class="scroll"><table><thead><tr><th>Evaluation</th><th>Earlier neural pointer</th><th>Earlier ranking</th><th>Earlier wording rules</th><th>Gen-1 pipeline</th></tr></thead><tbody id="table"></tbody></table></div>
+<p>The historical score includes existing parsers and explicit ranking. Language rows require the intended editable graph and all geometry checks. Several rows reuse the same layouts with different wording. Read each row separately. A dash means the configuration was not evaluated.</p>
+<p id="diagnostic"></p><p id="negative"></p></section>
+<section><h2>Inspect frozen predictions and failures</h2>
+<nav><label>Evaluation<select id="group"></select></label><label>Result<select id="result"><option value="">All</option><option value="pass">Passed</option><option value="miss">Missed</option></select></label><label>Search instructions<input type="search" id="search"></label></nav>
+<nav style="margin-top:16px"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></nav><article id="detail"></article></section>
+<script>
+const {s,rows,follow}=/*DATA*/;
+const $=id=>document.getElementById(id),add=(p,k,t)=>{const e=document.createElement(k);if(t!=null)e.textContent=t;p.append(e);return e},ratio=(n,d)=>n+' / '+d;
+const names={fresh:'Fresh combined wording',fresh_selector:'Fresh boss descriptions',fresh_links:'Fresh dimension instructions',independent:'Earlier independent phrases',paraphrase:'Earlier development phrases',original:'Original linked prompts',stock_last:'Plate described last',mixed_units:'Mixed units',historical:'Frozen historical run',affine:'Ratios, offsets and chains',negative:'Requests requiring rejection'};
+const a=rows.filter(r=>r.group==='affine'),families={...s.language,historical:s.overall,affine:{n:a.length,gen:{pass:a.filter(r=>r.correct).length}}};
+for(const k of ['historical','fresh','affine']){const v=families[k],d=add($('cards'),'div');add(d,'strong',ratio(v.gen.pass,v.n));add(d,'span',names[k])}
+for(const [k,name] of Object.entries(names)){
+ add($('group'),'option',name).value=k;
+ const g=families[k];if(!g)continue;
+ const tr=add($('table'),'tr');add(tr,'td',name);
+ for(const m of ['context','symbolic','normalized','gen'])add(tr,'td',g[m]?ratio(g[m].pass,g.n):'—');
+}
+const t=s.translation;
+$('diagnostic').textContent='On the '+t.n+' fresh combined prompts, isolated translation recovered '+t.selector+' boss comparisons, '+t.diameter+' diameter links and '+t.recess+' depth links. All three translations were correct together on '+t.joint+' prompts.';
+$('negative').textContent='The pipeline rejected '+s.negative.rejected.gen+' of '+s.negative.n+' deliberately ambiguous or invalid requests. Inspect every proposed relationship before export.';
+let list=[],i=0;
+function box(p,title,obj){if(obj==null)return;const d=add(p,'details');add(d,'summary',title);add(d,'pre',JSON.stringify(obj,null,2))}
+$('follow').textContent='After correcting how the parser separates new features from attachments, it solved '+ratio(follow.overall.gen.pass,follow.overall.n)+' historical cases. The same routing policy without learned phrase translation solved '+ratio(follow.routing_control.overall.baseline,follow.overall.n)+'. The fix used errors from this suite. The comparison below preserves the original scores.';
+for(const change of follow.changes)box($('changes'),change.id+' · '+(change.before.passed?'pass':'miss')+' → '+(change.after.passed?'pass':'miss'),change);
+function draw(){
+ const r=list[i],p=$('detail');p.replaceChildren();$('prev').disabled=!i;$('next').disabled=i+1>=list.length;
+ $('count').textContent=r?(i+1)+' of '+list.length:'No matches';if(!r)return;
+ add(p,'b',r.id+' · '+(r.correct?'Pass':'Miss')).className=r.correct?'pass':'miss';
+ add(p,'p',r.prompt);if(r.error)add(p,'p','Rejected. '+r.error);
+ for(const x of r.generated||[])add(p,'p',x.text+' → '+(x.formula||x.selector));
+ box(p,'Generated tokens and scores',r.generated);box(p,'Review questions',r.questions);box(p,'Predicted graph',r.prediction);box(p,'Reference and edits',r.target);
+}
+function select(){const k=$('group').value,f=$('result').value,q=$('search').value.toLowerCase();list=rows.filter(r=>r.group===k&&(!f||r.correct===(f==='pass'))&&(r.id+' '+r.prompt).toLowerCase().includes(q));i=0;draw()}
+for(const id of ['group','result','search'])$(id).oninput=select;
+$('prev').onclick=()=>{i--;draw()};$('next').onclick=()=>{i++;draw()};$('group').value='fresh';select();
+</script></html>

@@ -6,6 +6,8 @@ import math
 from itertools import product
 from pathlib import Path
 
+from . import affine
+from .affine import expand_parameters as expand_parameters
 from .design import build, compare_shapes, resolve
 from .fixtures import write_json, write_rows
 from .hybrid_native import check, graph_digest, native_batch, require
@@ -197,11 +199,10 @@ def compile_graph(request):
     """Lower validated features into ordinary editable CAD graph nodes."""
     require(
         isinstance(request, dict)
-        and set(request) in ({"parameters", "features"}, {"parameters", "features", "edits"}),
-        "expected parameters, features and optional edits",
+        and set(request) - {"edits", "relations"} == {"parameters", "features"},
+        "expected parameters, features and optional relations and edits",
     )
-    p = request["parameters"]
-    dimensions(p)
+    p, relations = affine.plan(request)
     require(STOCK <= p.keys(), "missing stock dimensions")
     features = request["features"]
     require(
@@ -311,17 +312,26 @@ def compile_graph(request):
                 nodes.append(dict(id=name, **tool))
                 nodes.append(dict(id=f"result{len(nodes)}", op=op, a=final, b=name))
                 final = nodes[-1]["id"]
-    require(angles.isdisjoint(lengths | coordinates), "angle cannot also be a length")
-    require(used == p.keys(), "unused parameter")
+    angles = affine.drivers(angles, relations)
+    require(
+        angles.isdisjoint(affine.drivers(lengths | coordinates, relations)),
+        "angle cannot also be a length",
+    )
+    require(affine.drivers(used, relations) == p.keys(), "unused parameter")
     for k in sorted(lengths):
         _positive(guards, k, "length must exceed 0.01 mm")
     graph = dict(
-        parameters=p.copy(), nodes=nodes, final=final, metadata=dict(units="mm", guards=guards)
+        parameters=request["parameters"].copy(),
+        nodes=nodes,
+        final=final,
+        metadata=dict(units="mm", guards=guards),
     )
-    if any(f["kind"] in (*CHILDREN, "compound") for f in features):
+    if relations:
+        affine.lower(graph, relations)
+    if relations or any(f["kind"] in (*CHILDREN, "compound") for f in features):
         graph["metadata"]["frame_features"] = [f.copy() for f in features]
     if angles:
-        graph["metadata"]["degrees"] = sorted(angles)
+        graph["metadata"]["degrees"] = sorted(angles & graph["parameters"].keys())
     resolve(graph)
     edits = request.get("edits", [])
     require(
@@ -331,13 +341,22 @@ def compile_graph(request):
     for edit in edits:
         dimensions(edit)
         resolve(graph, edit)
-        require(_signature(request, p | edit) != baseline, "unchanged geometry after edit")
+        require(
+            _signature(request, expand_parameters(request, edit)) != baseline,
+            "unchanged geometry after edit",
+        )
     return graph
 
 
-def restore_frames(graph, features):
+def restore_frames(graph, features, relations=None):
     """Recover the explicit parent references and all edit guards from the stored intent."""
-    rebuilt = compile_graph(dict(parameters=graph["parameters"], features=features))
+    rebuilt = compile_graph(
+        dict(
+            parameters=graph["parameters"],
+            features=features,
+            relations={} if relations is None else relations,
+        )
+    )
     require(
         "frame_features" in rebuilt["metadata"]
         and all(graph[k] == rebuilt[k] for k in ("nodes", "final")),
@@ -350,7 +369,7 @@ def oracle(request, edit):
     """Reference a validated request with CadQuery workplanes and analytic volume."""
     import cadquery as cq
 
-    p = request["parameters"] | (edit or {})
+    p = expand_parameters(request, edit)
     w, d, t = (p[k] for k in ("width", "depth", "thickness"))
     part = cq.Workplane("XY").box(w, d, t, centered=(True, True, False))
     volume = w * d * t

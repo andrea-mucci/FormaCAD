@@ -1,0 +1,1154 @@
+{
+  "previous_sha256": "eefd82305178618539161a679f6b1cea352ca95f89818e951cff09aada1e105f",
+  "blind_sha256": "1b339fd2173edfb85b1e67d119e20bf42a422f2d5e653352335b0de3a1910055",
+  "weights": {
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d"
+  },
+  "routing_control": {
+    "cnn": {
+      "n": 632,
+      "baseline": 620,
+      "gen": 619,
+      "gains": 0,
+      "losses": 1
+    },
+    "overall": {
+      "n": 696,
+      "baseline": 684,
+      "gen": 679,
+      "gains": 0,
+      "losses": 5
+    },
+    "symbolic": {
+      "n": 64,
+      "baseline": 64,
+      "gen": 60,
+      "gains": 0,
+      "losses": 4
+    }
+  },
+  "translation": {
+    "n": 48,
+    "joint": 24,
+    "selector": 44,
+    "diameter": 30,
+    "recess": 36
+  },
+  "overall": {
+    "n": 696,
+    "states": 2236,
+    "routes": {
+      "local": {
+        "n": 625,
+        "translated": 0,
+        "pass": 619
+      },
+      "rejected": {
+        "n": 11,
+        "translated": 0,
+        "pass": 0
+      },
+      "ranked": {
+        "n": 60,
+        "translated": 2,
+        "pass": 60
+      }
+    },
+    "context": {
+      "pass": 676,
+      "nominal": 676,
+      "rejected": 6,
+      "questions": 238,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 5
+    },
+    "symbolic": {
+      "pass": 681,
+      "nominal": 681,
+      "rejected": 6,
+      "questions": 238,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    },
+    "gen": {
+      "pass": 679,
+      "nominal": 679,
+      "rejected": 11,
+      "questions": 235,
+      "gains_vs_ranked": 3,
+      "losses_vs_ranked": 5
+    }
+  },
+  "historical": {
+    "n": 616,
+    "states": 1718,
+    "routes": {
+      "local": {
+        "n": 609,
+        "translated": 0,
+        "pass": 603
+      },
+      "rejected": {
+        "n": 7,
+        "translated": 0,
+        "pass": 0
+      }
+    },
+    "context": {
+      "pass": 601,
+      "nominal": 601,
+      "rejected": 6,
+      "questions": 170,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    },
+    "symbolic": {
+      "pass": 601,
+      "nominal": 601,
+      "rejected": 6,
+      "questions": 170,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    },
+    "gen": {
+      "pass": 603,
+      "nominal": 603,
+      "rejected": 7,
+      "questions": 171,
+      "gains_vs_ranked": 3,
+      "losses_vs_ranked": 1
+    }
+  },
+  "axis_probe": {
+    "n": 16,
+    "states": 118,
+    "routes": {
+      "local": {
+        "n": 16,
+        "translated": 0,
+        "pass": 16
+      }
+    },
+    "context": {
+      "pass": 16,
+      "nominal": 16,
+      "rejected": 0,
+      "questions": 4,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    },
+    "symbolic": {
+      "pass": 16,
+      "nominal": 16,
+      "rejected": 0,
+      "questions": 4,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    },
+    "gen": {
+      "pass": 16,
+      "nominal": 16,
+      "rejected": 0,
+      "questions": 4,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    }
+  },
+  "contextual": {
+    "n": 64,
+    "states": 400,
+    "routes": {
+      "ranked": {
+        "n": 60,
+        "translated": 2,
+        "pass": 60
+      },
+      "rejected": {
+        "n": 4,
+        "translated": 0,
+        "pass": 0
+      }
+    },
+    "context": {
+      "pass": 59,
+      "nominal": 59,
+      "rejected": 0,
+      "questions": 64,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 5
+    },
+    "symbolic": {
+      "pass": 64,
+      "nominal": 64,
+      "rejected": 0,
+      "questions": 64,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    },
+    "gen": {
+      "pass": 60,
+      "nominal": 60,
+      "rejected": 4,
+      "questions": 60,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 4
+    }
+  },
+  "groups": {
+    "advanced": {
+      "n": 48,
+      "states": 240,
+      "routes": {
+        "local": {
+          "n": 48,
+          "translated": 0,
+          "pass": 48
+        }
+      },
+      "context": {
+        "pass": 48,
+        "nominal": 48,
+        "rejected": 0,
+        "questions": 21,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 48,
+        "nominal": 48,
+        "rejected": 0,
+        "questions": 21,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 48,
+        "nominal": 48,
+        "rejected": 0,
+        "questions": 21,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "axis_probe": {
+      "n": 16,
+      "states": 118,
+      "routes": {
+        "local": {
+          "n": 16,
+          "translated": 0,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 4,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 4,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 4,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "blind": {
+      "n": 20,
+      "states": 60,
+      "routes": {
+        "local": {
+          "n": 17,
+          "translated": 0,
+          "pass": 17
+        },
+        "rejected": {
+          "n": 3,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 17,
+        "nominal": 17,
+        "rejected": 3,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 17,
+        "nominal": 17,
+        "rejected": 3,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 17,
+        "nominal": 17,
+        "rejected": 3,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "challenge": {
+      "n": 16,
+      "states": 43,
+      "routes": {
+        "local": {
+          "n": 16,
+          "translated": 0,
+          "pass": 14
+        }
+      },
+      "context": {
+        "pass": 14,
+        "nominal": 14,
+        "rejected": 0,
+        "questions": 6,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 14,
+        "nominal": 14,
+        "rejected": 0,
+        "questions": 6,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 14,
+        "nominal": 14,
+        "rejected": 0,
+        "questions": 6,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "context_length": {
+      "n": 32,
+      "states": 198,
+      "routes": {
+        "ranked": {
+          "n": 28,
+          "translated": 2,
+          "pass": 28
+        },
+        "rejected": {
+          "n": 4,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 27,
+        "nominal": 27,
+        "rejected": 0,
+        "questions": 32,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 5
+      },
+      "symbolic": {
+        "pass": 32,
+        "nominal": 32,
+        "rejected": 0,
+        "questions": 32,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 28,
+        "nominal": 28,
+        "rejected": 4,
+        "questions": 28,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 4
+      }
+    },
+    "context_wording": {
+      "n": 32,
+      "states": 202,
+      "routes": {
+        "ranked": {
+          "n": 32,
+          "translated": 0,
+          "pass": 32
+        }
+      },
+      "context": {
+        "pass": 32,
+        "nominal": 32,
+        "rejected": 0,
+        "questions": 32,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 32,
+        "nominal": 32,
+        "rejected": 0,
+        "questions": 32,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 32,
+        "nominal": 32,
+        "rejected": 0,
+        "questions": 32,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "frames": {
+      "n": 36,
+      "states": 234,
+      "routes": {
+        "local": {
+          "n": 36,
+          "translated": 0,
+          "pass": 35
+        }
+      },
+      "context": {
+        "pass": 34,
+        "nominal": 34,
+        "rejected": 0,
+        "questions": 36,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 34,
+        "nominal": 34,
+        "rejected": 0,
+        "questions": 36,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 35,
+        "nominal": 35,
+        "rejected": 0,
+        "questions": 36,
+        "gains_vs_ranked": 1,
+        "losses_vs_ranked": 0
+      }
+    },
+    "fresh": {
+      "n": 16,
+      "states": 57,
+      "routes": {
+        "rejected": {
+          "n": 1,
+          "translated": 0,
+          "pass": 0
+        },
+        "local": {
+          "n": 15,
+          "translated": 0,
+          "pass": 14
+        }
+      },
+      "context": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 8,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 8,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 14,
+        "nominal": 14,
+        "rejected": 1,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 1
+      }
+    },
+    "independent": {
+      "n": 16,
+      "states": 77,
+      "routes": {
+        "local": {
+          "n": 16,
+          "translated": 0,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "position-plus": {
+      "n": 144,
+      "states": 288,
+      "routes": {
+        "local": {
+          "n": 144,
+          "translated": 0,
+          "pass": 144
+        }
+      },
+      "context": {
+        "pass": 144,
+        "nominal": 144,
+        "rejected": 0,
+        "questions": 4,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 144,
+        "nominal": 144,
+        "rejected": 0,
+        "questions": 4,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 144,
+        "nominal": 144,
+        "rejected": 0,
+        "questions": 4,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "reflections": {
+      "n": 16,
+      "states": 48,
+      "routes": {
+        "local": {
+          "n": 16,
+          "translated": 0,
+          "pass": 14
+        }
+      },
+      "context": {
+        "pass": 12,
+        "nominal": 12,
+        "rejected": 0,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 12,
+        "nominal": 12,
+        "rejected": 0,
+        "questions": 7,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 14,
+        "nominal": 14,
+        "rejected": 0,
+        "questions": 7,
+        "gains_vs_ranked": 2,
+        "losses_vs_ranked": 0
+      }
+    },
+    "relative-plus": {
+      "n": 88,
+      "states": 176,
+      "routes": {
+        "local": {
+          "n": 85,
+          "translated": 0,
+          "pass": 85
+        },
+        "rejected": {
+          "n": 3,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 85,
+        "nominal": 85,
+        "rejected": 3,
+        "questions": 26,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 85,
+        "nominal": 85,
+        "rejected": 3,
+        "questions": 26,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 85,
+        "nominal": 85,
+        "rejected": 3,
+        "questions": 26,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "seat": {
+      "n": 96,
+      "states": 192,
+      "routes": {
+        "local": {
+          "n": 96,
+          "translated": 0,
+          "pass": 96
+        }
+      },
+      "context": {
+        "pass": 96,
+        "nominal": 96,
+        "rejected": 0,
+        "questions": 14,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 96,
+        "nominal": 96,
+        "rejected": 0,
+        "questions": 14,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 96,
+        "nominal": 96,
+        "rejected": 0,
+        "questions": 14,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "test": {
+      "n": 60,
+      "states": 159,
+      "routes": {
+        "local": {
+          "n": 60,
+          "translated": 0,
+          "pass": 60
+        }
+      },
+      "context": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 24,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 24,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 24,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    },
+    "wording": {
+      "n": 60,
+      "states": 144,
+      "routes": {
+        "local": {
+          "n": 60,
+          "translated": 0,
+          "pass": 60
+        }
+      },
+      "context": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 10,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "symbolic": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 10,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      },
+      "gen": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 12,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0
+      }
+    }
+  },
+  "reused": 696,
+  "language": {
+    "fresh": {
+      "n": 48,
+      "states": 192,
+      "routes": {
+        "ranked": {
+          "n": 24,
+          "translated": 24,
+          "pass": 24
+        },
+        "rejected": {
+          "n": 24,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "symbolic": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "gen": {
+        "pass": 24,
+        "nominal": 24,
+        "rejected": 24,
+        "questions": 24,
+        "gains_vs_ranked": 24,
+        "losses_vs_ranked": 0,
+        "exact": 24
+      },
+      "normalized": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      }
+    },
+    "fresh_links": {
+      "n": 48,
+      "states": 192,
+      "routes": {
+        "ranked": {
+          "n": 24,
+          "translated": 24,
+          "pass": 24
+        },
+        "rejected": {
+          "n": 24,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "symbolic": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "gen": {
+        "pass": 24,
+        "nominal": 24,
+        "rejected": 24,
+        "questions": 24,
+        "gains_vs_ranked": 24,
+        "losses_vs_ranked": 0,
+        "exact": 24
+      },
+      "normalized": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      }
+    },
+    "fresh_selector": {
+      "n": 48,
+      "states": 192,
+      "routes": {
+        "ranked": {
+          "n": 46,
+          "translated": 46,
+          "pass": 46
+        },
+        "rejected": {
+          "n": 2,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 46,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "symbolic": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 46,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "gen": {
+        "pass": 46,
+        "nominal": 46,
+        "rejected": 2,
+        "questions": 46,
+        "gains_vs_ranked": 44,
+        "losses_vs_ranked": 0,
+        "exact": 46
+      },
+      "normalized": {
+        "pass": 4,
+        "nominal": 4,
+        "rejected": 44,
+        "questions": 4,
+        "gains_vs_ranked": 2,
+        "losses_vs_ranked": 0,
+        "exact": 4
+      }
+    },
+    "independent": {
+      "n": 32,
+      "states": 128,
+      "routes": {
+        "ranked": {
+          "n": 32,
+          "translated": 32,
+          "pass": 32
+        }
+      },
+      "context": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 30,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "symbolic": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 30,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "gen": {
+        "pass": 32,
+        "nominal": 32,
+        "rejected": 0,
+        "questions": 32,
+        "gains_vs_ranked": 30,
+        "losses_vs_ranked": 0,
+        "exact": 32
+      },
+      "normalized": {
+        "pass": 10,
+        "nominal": 10,
+        "rejected": 22,
+        "questions": 10,
+        "gains_vs_ranked": 8,
+        "losses_vs_ranked": 0,
+        "exact": 10
+      }
+    },
+    "mixed_units": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    },
+    "original": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    },
+    "paraphrase": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 16,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "symbolic": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 16,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 16,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 16,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    },
+    "stock_last": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    }
+  },
+  "negative": {
+    "n": 10,
+    "rejected": {
+      "context": 10,
+      "symbolic": 10,
+      "gen": 10,
+      "normalized": 10
+    }
+  },
+  "sha256": {
+    "scores.jsonl": "4f8b4ae854b81cb224133f9738e77d13b2d950b8ef6fcbfd1de9cbcc4cc503ea",
+    "language.jsonl": "f95ff2af161eace4f3928033a3847f11c84d984dfd53a386d9beae98c2cc941e",
+    "negative.jsonl": "fed46a92850ceca3af19bd111148bee8e93e90e60b3e9aa0851e5f939c09aaa2"
+  }
+}

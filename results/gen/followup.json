@@ -1,0 +1,1446 @@
+{
+  "description": "Post-benchmark phrase handling correction. Same weights and evaluation requests.",
+  "weights": {
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d"
+  },
+  "overall": {
+    "n": 696,
+    "states": 2236,
+    "routes": {
+      "local": {
+        "n": 626,
+        "translated": 0,
+        "pass": 620
+      },
+      "rejected": {
+        "n": 6,
+        "translated": 0,
+        "pass": 0
+      },
+      "ranked": {
+        "n": 64,
+        "translated": 0,
+        "pass": 64
+      }
+    },
+    "context": {
+      "pass": 676,
+      "nominal": 676,
+      "rejected": 6,
+      "questions": 238,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 5
+    },
+    "symbolic": {
+      "pass": 681,
+      "nominal": 681,
+      "rejected": 6,
+      "questions": 238,
+      "gains_vs_ranked": 0,
+      "losses_vs_ranked": 0
+    },
+    "gen": {
+      "pass": 684,
+      "nominal": 684,
+      "rejected": 6,
+      "questions": 240,
+      "gains_vs_ranked": 3,
+      "losses_vs_ranked": 0
+    }
+  },
+  "language": {
+    "fresh": {
+      "n": 48,
+      "states": 192,
+      "routes": {
+        "ranked": {
+          "n": 24,
+          "translated": 24,
+          "pass": 24
+        },
+        "rejected": {
+          "n": 24,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "symbolic": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "gen": {
+        "pass": 24,
+        "nominal": 24,
+        "rejected": 24,
+        "questions": 24,
+        "gains_vs_ranked": 24,
+        "losses_vs_ranked": 0,
+        "exact": 24
+      },
+      "normalized": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      }
+    },
+    "fresh_links": {
+      "n": 48,
+      "states": 192,
+      "routes": {
+        "ranked": {
+          "n": 24,
+          "translated": 24,
+          "pass": 24
+        },
+        "rejected": {
+          "n": 24,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "symbolic": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "gen": {
+        "pass": 24,
+        "nominal": 24,
+        "rejected": 24,
+        "questions": 24,
+        "gains_vs_ranked": 24,
+        "losses_vs_ranked": 0,
+        "exact": 24
+      },
+      "normalized": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 48,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      }
+    },
+    "fresh_selector": {
+      "n": 48,
+      "states": 192,
+      "routes": {
+        "ranked": {
+          "n": 46,
+          "translated": 46,
+          "pass": 46
+        },
+        "rejected": {
+          "n": 2,
+          "translated": 0,
+          "pass": 0
+        }
+      },
+      "context": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 46,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "symbolic": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 46,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "gen": {
+        "pass": 46,
+        "nominal": 46,
+        "rejected": 2,
+        "questions": 46,
+        "gains_vs_ranked": 44,
+        "losses_vs_ranked": 0,
+        "exact": 46
+      },
+      "normalized": {
+        "pass": 4,
+        "nominal": 4,
+        "rejected": 44,
+        "questions": 4,
+        "gains_vs_ranked": 2,
+        "losses_vs_ranked": 0,
+        "exact": 4
+      }
+    },
+    "independent": {
+      "n": 32,
+      "states": 128,
+      "routes": {
+        "ranked": {
+          "n": 32,
+          "translated": 32,
+          "pass": 32
+        }
+      },
+      "context": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 30,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "symbolic": {
+        "pass": 2,
+        "nominal": 2,
+        "rejected": 30,
+        "questions": 2,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 2
+      },
+      "gen": {
+        "pass": 32,
+        "nominal": 32,
+        "rejected": 0,
+        "questions": 32,
+        "gains_vs_ranked": 30,
+        "losses_vs_ranked": 0,
+        "exact": 32
+      },
+      "normalized": {
+        "pass": 10,
+        "nominal": 10,
+        "rejected": 22,
+        "questions": 10,
+        "gains_vs_ranked": 8,
+        "losses_vs_ranked": 0,
+        "exact": 10
+      }
+    },
+    "mixed_units": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    },
+    "original": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    },
+    "paraphrase": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 16,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "symbolic": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 16,
+        "questions": 0,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 0
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 16,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 16,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    },
+    "stock_last": {
+      "n": 16,
+      "states": 64,
+      "routes": {
+        "ranked": {
+          "n": 16,
+          "translated": 16,
+          "pass": 16
+        }
+      },
+      "context": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "symbolic": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "gen": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      },
+      "normalized": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 16,
+        "gains_vs_ranked": 0,
+        "losses_vs_ranked": 0,
+        "exact": 16
+      }
+    }
+  },
+  "negative": {
+    "n": 10,
+    "rejected": {
+      "context": 10,
+      "symbolic": 10,
+      "gen": 10,
+      "normalized": 10
+    }
+  },
+  "routing_control": {
+    "cnn": {
+      "n": 632,
+      "baseline": 620,
+      "gen": 620,
+      "gains": 0,
+      "losses": 0
+    },
+    "overall": {
+      "n": 696,
+      "baseline": 684,
+      "gen": 684,
+      "gains": 0,
+      "losses": 0
+    },
+    "symbolic": {
+      "n": 64,
+      "baseline": 64,
+      "gen": 64,
+      "gains": 0,
+      "losses": 0
+    }
+  },
+  "changes": [
+    {
+      "file": "scores.jsonl",
+      "id": "fresh0000",
+      "prompt": "I need a plate 20 cm wide by 14 cm deep and 14 mm thick. Drill a 6 mm diameter through hole starting 30 mm from the left at Y 15 mm, leaning the drill 20 degrees about X. On the right add a cylindrical boss, outer diameter 24 mm, height 10 mm, with a central 8 mm bore going all the way through, right inset 32 mm, Y -15 mm.",
+      "before": {
+        "request": null,
+        "questions": null,
+        "error": "Specify an earlier plain boss.",
+        "generated": null,
+        "passed": false
+      },
+      "after": {
+        "request": {
+          "parameters": {
+            "width": 200.0,
+            "depth": 140.0,
+            "thickness": 14.0,
+            "f1_diameter": 6.0,
+            "f1_x": 30.0,
+            "f1_y": 15.0,
+            "f1_angle": 20.0,
+            "f2_diameter": 24.0,
+            "f2_height": 10.0,
+            "f2_bore": 8.0,
+            "f2_x": 32.0,
+            "f2_y": -15.0
+          },
+          "features": [
+            {
+              "kind": "tilted_x",
+              "x_from": "left",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f1_diameter",
+              "x": "f1_x",
+              "y": "f1_y",
+              "angle": "f1_angle"
+            },
+            {
+              "kind": "bored_boss",
+              "x_from": "right",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f2_diameter",
+              "height": "f2_height",
+              "bore": "f2_bore",
+              "x": "f2_x",
+              "y": "f2_y"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Do the revised assignments below match your intended dimensions and placement?"
+        ],
+        "error": null,
+        "generated": [],
+        "passed": true
+      }
+    },
+    {
+      "file": "scores.jsonl",
+      "id": "context_context_0034",
+      "prompt": "Rectangular base, 168 mm depth, 17 mm thickness, 332 mm width. Drill through, Y 65 mm, 0.7 cm diameter, center X -25 mm. Raise a cylindrical boss, height 16 mm, diameter 40 mm, center Y 14 mm, center X -35 mm. Raise a cylindrical boss, center Y -9 mm, X 104 mm, height 15 mm, diameter 34 mm. Add a boss, 32 mm diameter, Y 0.4 cm, center X -110 mm, height 1.3 cm. Round boss, center Y -9 mm, height 20 mm, diameter 4.8 cm, X 3.7 cm. Boss through hole, on the rightmost boss top, -0.3 cm along local Y, 5 mm along local X, 0.6 cm diameter.",
+      "before": {
+        "request": null,
+        "questions": null,
+        "error": "The generated comparison conflicts with the written adjective.",
+        "generated": null,
+        "passed": false
+      },
+      "after": {
+        "request": {
+          "parameters": {
+            "depth": 168.0,
+            "thickness": 17.0,
+            "width": 332.0,
+            "f1_y": 65.0,
+            "f1_diameter": 7.0,
+            "f1_x": -25.0,
+            "f2_height": 16.0,
+            "f2_diameter": 40.0,
+            "f2_y": 14.0,
+            "f2_x": -35.0,
+            "f3_y": -9.0,
+            "f3_x": 104.0,
+            "f3_height": 15.0,
+            "f3_diameter": 34.0,
+            "f4_diameter": 32.0,
+            "f4_y": 4.0,
+            "f4_x": -110.0,
+            "f4_height": 13.0,
+            "f5_y": -9.0,
+            "f5_height": 20.0,
+            "f5_diameter": 48.0,
+            "f5_x": 37.0,
+            "f6_y": -3.0,
+            "f6_x": 5.0,
+            "f6_diameter": 6.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f1_y",
+              "diameter": "f1_diameter",
+              "x": "f1_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f2_height",
+              "diameter": "f2_diameter",
+              "y": "f2_y",
+              "x": "f2_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f3_y",
+              "x": "f3_x",
+              "height": "f3_height",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f4_diameter",
+              "y": "f4_y",
+              "x": "f4_x",
+              "height": "f4_height"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f5_y",
+              "height": "f5_height",
+              "diameter": "f5_diameter",
+              "x": "f5_x"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 3,
+              "y": "f6_y",
+              "x": "f6_x",
+              "diameter": "f6_diameter"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the rightmost boss to feature 3 and retain that link after edits?"
+        ],
+        "error": null,
+        "generated": [],
+        "passed": true
+      }
+    },
+    {
+      "file": "scores.jsonl",
+      "id": "context_context_0035",
+      "prompt": "Rectangular base, 168 mm depth, 17 mm thickness, 332 mm width. Drill through, Y 65 mm, 0.7 cm diameter, center X -25 mm. Raise a cylindrical boss, height 16 mm, diameter 40 mm, center Y 14 mm, center X -35 mm. Raise a cylindrical boss, center Y -9 mm, X -110 mm, height 15 mm, diameter 34 mm. Add a boss, 32 mm diameter, Y 0.4 cm, center X 104 mm, height 1.3 cm. Round boss, center Y -9 mm, height 20 mm, diameter 4.8 cm, X 3.7 cm. Boss through hole, on the rightmost boss top, -0.3 cm along local Y, 5 mm along local X, 0.6 cm diameter.",
+      "before": {
+        "request": null,
+        "questions": null,
+        "error": "The generated comparison conflicts with the written adjective.",
+        "generated": null,
+        "passed": false
+      },
+      "after": {
+        "request": {
+          "parameters": {
+            "depth": 168.0,
+            "thickness": 17.0,
+            "width": 332.0,
+            "f1_y": 65.0,
+            "f1_diameter": 7.0,
+            "f1_x": -25.0,
+            "f2_height": 16.0,
+            "f2_diameter": 40.0,
+            "f2_y": 14.0,
+            "f2_x": -35.0,
+            "f3_y": -9.0,
+            "f3_x": -110.0,
+            "f3_height": 15.0,
+            "f3_diameter": 34.0,
+            "f4_diameter": 32.0,
+            "f4_y": 4.0,
+            "f4_x": 104.0,
+            "f4_height": 13.0,
+            "f5_y": -9.0,
+            "f5_height": 20.0,
+            "f5_diameter": 48.0,
+            "f5_x": 37.0,
+            "f6_y": -3.0,
+            "f6_x": 5.0,
+            "f6_diameter": 6.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f1_y",
+              "diameter": "f1_diameter",
+              "x": "f1_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f2_height",
+              "diameter": "f2_diameter",
+              "y": "f2_y",
+              "x": "f2_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f3_y",
+              "x": "f3_x",
+              "height": "f3_height",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f4_diameter",
+              "y": "f4_y",
+              "x": "f4_x",
+              "height": "f4_height"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f5_y",
+              "height": "f5_height",
+              "diameter": "f5_diameter",
+              "x": "f5_x"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 4,
+              "y": "f6_y",
+              "x": "f6_x",
+              "diameter": "f6_diameter"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the rightmost boss to feature 4 and retain that link after edits?"
+        ],
+        "error": null,
+        "generated": [],
+        "passed": true
+      }
+    },
+    {
+      "file": "scores.jsonl",
+      "id": "context_context_0036",
+      "prompt": "Rectangular base, width 328 mm, thickness 1.6 cm, 168 mm depth. Raise a cylindrical boss, center X -10.6 cm, 38 mm diameter, 19 mm height, Y -21 mm. Round boss, 4 cm diameter, center Y -21 mm, 9 mm height, X 108 mm. Add a boss, Y 17 mm, height 13 mm, X 40 mm, 4.6 cm diameter. Through hole, X -3.6 cm, Y 65 mm, 0.7 cm diameter. Raise a cylindrical boss, Y -10 mm, 34 mm diameter, height 20 mm, X -41 mm. Drill through the boss and plate, on the tallest boss top, 5 mm along local X, local Y -2 mm, 5 mm diameter.",
+      "before": {
+        "request": {
+          "parameters": {
+            "width": 328.0,
+            "thickness": 16.0,
+            "depth": 168.0,
+            "f1_x": -106.0,
+            "f1_diameter": 38.0,
+            "f1_height": 19.0,
+            "f1_y": -21.0,
+            "f2_diameter": 40.0,
+            "f2_y": -21.0,
+            "f2_height": 9.0,
+            "f2_x": 108.0,
+            "f3_y": 17.0,
+            "f3_height": 13.0,
+            "f3_x": 40.0,
+            "f3_diameter": 46.0,
+            "f4_x": -36.0,
+            "f4_y": 65.0,
+            "f4_diameter": 7.0,
+            "f5_y": -10.0,
+            "f5_diameter": 34.0,
+            "f5_height": 20.0,
+            "f5_x": -41.0,
+            "f6_x": 5.0,
+            "f6_y": -2.0,
+            "f6_diameter": 5.0
+          },
+          "features": [
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "y": "f1_y"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f2_diameter",
+              "y": "f2_y",
+              "height": "f2_height",
+              "x": "f2_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f3_y",
+              "height": "f3_height",
+              "x": "f3_x",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f4_x",
+              "y": "f4_y",
+              "diameter": "f4_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f5_y",
+              "diameter": "f5_diameter",
+              "height": "f5_height",
+              "x": "f5_x"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 5,
+              "x": "f6_x",
+              "y": "f6_y",
+              "diameter": "f6_diameter"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the tallest boss to feature 5 and retain that link after edits?",
+          "Does \u2018the tallest boss top\u2019 mean the tallest boss?"
+        ],
+        "error": null,
+        "generated": [
+          {
+            "selector": "tallest",
+            "tokens": [
+              "select",
+              "tallest"
+            ],
+            "confidence": 0.9380844235420227,
+            "text": "the tallest boss top",
+            "kind": "selector"
+          }
+        ],
+        "passed": true
+      },
+      "after": {
+        "request": {
+          "parameters": {
+            "width": 328.0,
+            "thickness": 16.0,
+            "depth": 168.0,
+            "f1_x": -106.0,
+            "f1_diameter": 38.0,
+            "f1_height": 19.0,
+            "f1_y": -21.0,
+            "f2_diameter": 40.0,
+            "f2_y": -21.0,
+            "f2_height": 9.0,
+            "f2_x": 108.0,
+            "f3_y": 17.0,
+            "f3_height": 13.0,
+            "f3_x": 40.0,
+            "f3_diameter": 46.0,
+            "f4_x": -36.0,
+            "f4_y": 65.0,
+            "f4_diameter": 7.0,
+            "f5_y": -10.0,
+            "f5_diameter": 34.0,
+            "f5_height": 20.0,
+            "f5_x": -41.0,
+            "f6_x": 5.0,
+            "f6_y": -2.0,
+            "f6_diameter": 5.0
+          },
+          "features": [
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "y": "f1_y"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f2_diameter",
+              "y": "f2_y",
+              "height": "f2_height",
+              "x": "f2_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f3_y",
+              "height": "f3_height",
+              "x": "f3_x",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f4_x",
+              "y": "f4_y",
+              "diameter": "f4_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f5_y",
+              "diameter": "f5_diameter",
+              "height": "f5_height",
+              "x": "f5_x"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 5,
+              "x": "f6_x",
+              "y": "f6_y",
+              "diameter": "f6_diameter"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the tallest boss to feature 5 and retain that link after edits?"
+        ],
+        "error": null,
+        "generated": [],
+        "passed": true
+      }
+    },
+    {
+      "file": "scores.jsonl",
+      "id": "context_context_0037",
+      "prompt": "Rectangular base, width 328 mm, thickness 1.6 cm, 168 mm depth. Raise a cylindrical boss, center X -10.6 cm, 38 mm diameter, 19 mm height, Y -21 mm. Round boss, 4 cm diameter, center Y -21 mm, 20 mm height, X 108 mm. Add a boss, Y 17 mm, height 13 mm, X 40 mm, 4.6 cm diameter. Through hole, X -3.6 cm, Y 65 mm, 0.7 cm diameter. Raise a cylindrical boss, Y -10 mm, 34 mm diameter, height 9 mm, X -41 mm. Drill through the boss and plate, on the tallest boss top, 5 mm along local X, local Y -2 mm, 5 mm diameter.",
+      "before": {
+        "request": {
+          "parameters": {
+            "width": 328.0,
+            "thickness": 16.0,
+            "depth": 168.0,
+            "f1_x": -106.0,
+            "f1_diameter": 38.0,
+            "f1_height": 19.0,
+            "f1_y": -21.0,
+            "f2_diameter": 40.0,
+            "f2_y": -21.0,
+            "f2_height": 20.0,
+            "f2_x": 108.0,
+            "f3_y": 17.0,
+            "f3_height": 13.0,
+            "f3_x": 40.0,
+            "f3_diameter": 46.0,
+            "f4_x": -36.0,
+            "f4_y": 65.0,
+            "f4_diameter": 7.0,
+            "f5_y": -10.0,
+            "f5_diameter": 34.0,
+            "f5_height": 9.0,
+            "f5_x": -41.0,
+            "f6_x": 5.0,
+            "f6_y": -2.0,
+            "f6_diameter": 5.0
+          },
+          "features": [
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "y": "f1_y"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f2_diameter",
+              "y": "f2_y",
+              "height": "f2_height",
+              "x": "f2_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f3_y",
+              "height": "f3_height",
+              "x": "f3_x",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f4_x",
+              "y": "f4_y",
+              "diameter": "f4_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f5_y",
+              "diameter": "f5_diameter",
+              "height": "f5_height",
+              "x": "f5_x"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 2,
+              "x": "f6_x",
+              "y": "f6_y",
+              "diameter": "f6_diameter"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the tallest boss to feature 2 and retain that link after edits?",
+          "Does \u2018the tallest boss top\u2019 mean the tallest boss?"
+        ],
+        "error": null,
+        "generated": [
+          {
+            "selector": "tallest",
+            "tokens": [
+              "select",
+              "tallest"
+            ],
+            "confidence": 0.9380844235420227,
+            "text": "the tallest boss top",
+            "kind": "selector"
+          }
+        ],
+        "passed": true
+      },
+      "after": {
+        "request": {
+          "parameters": {
+            "width": 328.0,
+            "thickness": 16.0,
+            "depth": 168.0,
+            "f1_x": -106.0,
+            "f1_diameter": 38.0,
+            "f1_height": 19.0,
+            "f1_y": -21.0,
+            "f2_diameter": 40.0,
+            "f2_y": -21.0,
+            "f2_height": 20.0,
+            "f2_x": 108.0,
+            "f3_y": 17.0,
+            "f3_height": 13.0,
+            "f3_x": 40.0,
+            "f3_diameter": 46.0,
+            "f4_x": -36.0,
+            "f4_y": 65.0,
+            "f4_diameter": 7.0,
+            "f5_y": -10.0,
+            "f5_diameter": 34.0,
+            "f5_height": 9.0,
+            "f5_x": -41.0,
+            "f6_x": 5.0,
+            "f6_y": -2.0,
+            "f6_diameter": 5.0
+          },
+          "features": [
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "diameter": "f1_diameter",
+              "height": "f1_height",
+              "y": "f1_y"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "diameter": "f2_diameter",
+              "y": "f2_y",
+              "height": "f2_height",
+              "x": "f2_x"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f3_y",
+              "height": "f3_height",
+              "x": "f3_x",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f4_x",
+              "y": "f4_y",
+              "diameter": "f4_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f5_y",
+              "diameter": "f5_diameter",
+              "height": "f5_height",
+              "x": "f5_x"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 2,
+              "x": "f6_x",
+              "y": "f6_y",
+              "diameter": "f6_diameter"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the tallest boss to feature 2 and retain that link after edits?"
+        ],
+        "error": null,
+        "generated": [],
+        "passed": true
+      }
+    },
+    {
+      "file": "scores.jsonl",
+      "id": "context_context_0058",
+      "prompt": "Start with a plate, thickness 17 mm, 16.8 cm depth, 348 mm width. Raise a cylindrical boss, center Y 0 mm, center X -4.1 cm, diameter 42 mm, height 17 mm. Raise a cylindrical boss, height 11 mm, Y 8 mm, center X 3.4 cm, 38 mm diameter. Through hole, X -14 mm, Y 65 mm, 0.7 cm diameter. Raise a cylindrical boss, height 8 mm, X -104 mm, Y 8 mm, 4 cm diameter. Add a boss, height 1 cm, diameter 32 mm, center X 105 mm, center Y -20 mm. Boss through hole, local X 5 mm, diameter 0.7 cm, local Y -3 mm, attach to the narrowest boss. Boss pocket, 0 mm along local Y, on the leftmost boss top, 0.5 cm recess depth, diameter 0.4 cm, -5 mm along local X.",
+      "before": {
+        "request": null,
+        "questions": null,
+        "error": "Uncertain relationship. Please rephrase.",
+        "generated": null,
+        "passed": false
+      },
+      "after": {
+        "request": {
+          "parameters": {
+            "thickness": 17.0,
+            "depth": 168.0,
+            "width": 348.0,
+            "f1_y": 0.0,
+            "f1_x": -41.0,
+            "f1_diameter": 42.0,
+            "f1_height": 17.0,
+            "f2_height": 11.0,
+            "f2_y": 8.0,
+            "f2_x": 34.0,
+            "f2_diameter": 38.0,
+            "f3_x": -14.0,
+            "f3_y": 65.0,
+            "f3_diameter": 7.0,
+            "f4_height": 8.0,
+            "f4_x": -104.0,
+            "f4_y": 8.0,
+            "f4_diameter": 40.0,
+            "f5_height": 10.0,
+            "f5_diameter": 32.0,
+            "f5_x": 105.0,
+            "f5_y": -20.0,
+            "f6_x": 5.0,
+            "f6_diameter": 7.0,
+            "f6_y": -3.0,
+            "f7_y": 0.0,
+            "f7_recess": 5.0,
+            "f7_diameter": 4.0,
+            "f7_x": -5.0
+          },
+          "features": [
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f1_y",
+              "x": "f1_x",
+              "diameter": "f1_diameter",
+              "height": "f1_height"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f2_height",
+              "y": "f2_y",
+              "x": "f2_x",
+              "diameter": "f2_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f3_y",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f4_height",
+              "x": "f4_x",
+              "y": "f4_y",
+              "diameter": "f4_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f5_height",
+              "diameter": "f5_diameter",
+              "x": "f5_x",
+              "y": "f5_y"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 5,
+              "x": "f6_x",
+              "diameter": "f6_diameter",
+              "y": "f6_y"
+            },
+            {
+              "kind": "boss_pocket",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 4,
+              "y": "f7_y",
+              "recess": "f7_recess",
+              "diameter": "f7_diameter",
+              "x": "f7_x"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the narrowest boss to feature 5 and retain that link after edits?",
+          "Clause 8: bind the leftmost boss to feature 4 and retain that link after edits?"
+        ],
+        "error": null,
+        "generated": [],
+        "passed": true
+      }
+    },
+    {
+      "file": "scores.jsonl",
+      "id": "context_context_0059",
+      "prompt": "Start with a plate, thickness 17 mm, 16.8 cm depth, 348 mm width. Raise a cylindrical boss, center Y 0 mm, center X -4.1 cm, diameter 32 mm, height 17 mm. Raise a cylindrical boss, height 11 mm, Y 8 mm, center X 3.4 cm, 38 mm diameter. Through hole, X -14 mm, Y 65 mm, 0.7 cm diameter. Raise a cylindrical boss, height 8 mm, X -104 mm, Y 8 mm, 4 cm diameter. Add a boss, height 1 cm, diameter 42 mm, center X 105 mm, center Y -20 mm. Boss through hole, local X 5 mm, diameter 0.7 cm, local Y -3 mm, attach to the narrowest boss. Boss pocket, 0 mm along local Y, on the leftmost boss top, 0.5 cm recess depth, diameter 0.4 cm, -5 mm along local X.",
+      "before": {
+        "request": null,
+        "questions": null,
+        "error": "Uncertain relationship. Please rephrase.",
+        "generated": null,
+        "passed": false
+      },
+      "after": {
+        "request": {
+          "parameters": {
+            "thickness": 17.0,
+            "depth": 168.0,
+            "width": 348.0,
+            "f1_y": 0.0,
+            "f1_x": -41.0,
+            "f1_diameter": 32.0,
+            "f1_height": 17.0,
+            "f2_height": 11.0,
+            "f2_y": 8.0,
+            "f2_x": 34.0,
+            "f2_diameter": 38.0,
+            "f3_x": -14.0,
+            "f3_y": 65.0,
+            "f3_diameter": 7.0,
+            "f4_height": 8.0,
+            "f4_x": -104.0,
+            "f4_y": 8.0,
+            "f4_diameter": 40.0,
+            "f5_height": 10.0,
+            "f5_diameter": 42.0,
+            "f5_x": 105.0,
+            "f5_y": -20.0,
+            "f6_x": 5.0,
+            "f6_diameter": 7.0,
+            "f6_y": -3.0,
+            "f7_y": 0.0,
+            "f7_recess": 5.0,
+            "f7_diameter": 4.0,
+            "f7_x": -5.0
+          },
+          "features": [
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "y": "f1_y",
+              "x": "f1_x",
+              "diameter": "f1_diameter",
+              "height": "f1_height"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f2_height",
+              "y": "f2_y",
+              "x": "f2_x",
+              "diameter": "f2_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f3_y",
+              "diameter": "f3_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f4_height",
+              "x": "f4_x",
+              "y": "f4_y",
+              "diameter": "f4_diameter"
+            },
+            {
+              "kind": "boss",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "height": "f5_height",
+              "diameter": "f5_diameter",
+              "x": "f5_x",
+              "y": "f5_y"
+            },
+            {
+              "kind": "boss_hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 1,
+              "x": "f6_x",
+              "diameter": "f6_diameter",
+              "y": "f6_y"
+            },
+            {
+              "kind": "boss_pocket",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "parent": 4,
+              "y": "f7_y",
+              "recess": "f7_recess",
+              "diameter": "f7_diameter",
+              "x": "f7_x"
+            }
+          ],
+          "edits": []
+        },
+        "questions": [
+          "Clause 7: bind the narrowest boss to feature 1 and retain that link after edits?",
+          "Clause 8: bind the leftmost boss to feature 4 and retain that link after edits?"
+        ],
+        "error": null,
+        "generated": [],
+        "passed": true
+      }
+    }
+  ]
+}

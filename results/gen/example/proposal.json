@@ -1,0 +1,331 @@
+{
+  "prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm. Set feature 2 diameter to plate thickness minus 4 mm. Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm. Make feature 4 recess half the height of its parent.",
+  "mode": "gen",
+  "review_required": true,
+  "questions": [
+    "Clause 5: bind the tallest boss to feature 1 and retain that link after edits?",
+    "Should f2_diameter follow 1 \u00d7 thickness -4 after edits?",
+    "Should f4_diameter follow 0.5 \u00d7 f2_diameter +3 after edits?",
+    "Should f4_recess follow 0.5 \u00d7 f1_height +0 after edits?"
+  ],
+  "warnings": [
+    "Verify the proposed operations, units and links before export. The score is uncalibrated.",
+    "Unfamiliar words: tallest"
+  ],
+  "request": {
+    "parameters": {
+      "width": 180.0,
+      "depth": 100.0,
+      "thickness": 10.0,
+      "f1_x": -48.0,
+      "f1_y": 0.0,
+      "f1_diameter": 36.0,
+      "f1_height": 12.0,
+      "f2_x": 0.0,
+      "f2_y": 25.0,
+      "f3_x": 48.0,
+      "f3_y": 0.0,
+      "f3_diameter": 44.0,
+      "f3_height": 8.0,
+      "f4_x": 4.0,
+      "f4_y": 0.0
+    },
+    "features": [
+      {
+        "kind": "boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "height": "f1_height"
+      },
+      {
+        "kind": "hole",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter"
+      },
+      {
+        "kind": "boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "height": "f3_height"
+      },
+      {
+        "kind": "boss_pocket",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": 1,
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "recess": "f4_recess"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_diameter": {
+        "source": "thickness",
+        "scale": 1.0,
+        "offset": -4.0
+      },
+      "f4_diameter": {
+        "source": "f2_diameter",
+        "scale": 0.5,
+        "offset": 3.0
+      },
+      "f4_recess": {
+        "source": "f1_height",
+        "scale": 0.5,
+        "offset": 0.0
+      }
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "180 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "100 mm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "10 mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "-48 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_diameter",
+      "source": "36 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f1_height",
+      "source": "12 mm",
+      "field": "height"
+    },
+    {
+      "parameter": "f2_x",
+      "source": "0 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f2_y",
+      "source": "25 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f2_diameter",
+      "source": "6 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f3_x",
+      "source": "48 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f3_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f3_diameter",
+      "source": "44 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f3_height",
+      "source": "8 mm",
+      "field": "height"
+    },
+    {
+      "parameter": "f4_x",
+      "source": "4 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f4_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f4_diameter",
+      "source": "6 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f4_recess",
+      "source": "6 mm",
+      "field": "recess"
+    }
+  ],
+  "score": 0.999859071280727,
+  "rank": 1,
+  "repairs": [],
+  "original": null,
+  "rejected": [],
+  "trace": [
+    {
+      "neural": {
+        "kind": "plate",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "fourth"
+      },
+      "explicit_mirror": null,
+      "reference": null
+    },
+    {
+      "neural": {
+        "kind": "boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "first"
+      },
+      "explicit_mirror": "none",
+      "reference": null
+    },
+    {
+      "neural": {
+        "kind": "hole",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "first"
+      },
+      "explicit_mirror": "none",
+      "reference": null
+    },
+    {
+      "neural": {
+        "kind": "boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "first"
+      },
+      "explicit_mirror": "none",
+      "reference": null
+    },
+    {
+      "neural": {
+        "kind": "boss_pocket",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "previous"
+      },
+      "explicit_mirror": null,
+      "reference": "tallest",
+      "pointer": {
+        "predicted": 1,
+        "selector": "tallest",
+        "probability": 0.9999995231628418,
+        "source": "symbolic",
+        "nominal_check": 1
+      }
+    }
+  ],
+  "encoder": "context",
+  "stock_clause": 0,
+  "normalized_clauses": [],
+  "axis_changes": [],
+  "cross_attention": true,
+  "symbolic": true,
+  "operation_prompt": "Plate width 180 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 6 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 44 mm, height 8 mm. Blind pocket on the tallest boss, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 6 mm",
+  "generated": [
+    {
+      "target": 2,
+      "field": "diameter",
+      "source": "plate",
+      "source_field": "thickness",
+      "scale": 1.0,
+      "offset": -4.0,
+      "tokens": [
+        "bind",
+        "ref0",
+        "diameter",
+        "plate",
+        "thickness",
+        "one",
+        "subtract"
+      ],
+      "confidence": 0.9933022260665894,
+      "text": "Set feature 2 diameter to plate thickness minus 4 mm",
+      "kind": "link",
+      "parameter": "thickness",
+      "formula": "1 \u00d7 thickness -4"
+    },
+    {
+      "target": 4,
+      "field": "diameter",
+      "source": 2,
+      "source_field": "diameter",
+      "scale": 0.5,
+      "offset": 3.0,
+      "tokens": [
+        "bind",
+        "ref0",
+        "diameter",
+        "ref1",
+        "diameter",
+        "scalar",
+        "add"
+      ],
+      "confidence": 0.9916486740112305,
+      "text": "Make feature 4 diameter 0.5 times feature 2 diameter plus 3 mm",
+      "kind": "link",
+      "parameter": "f2_diameter",
+      "formula": "0.5 \u00d7 f2_diameter +3"
+    },
+    {
+      "target": 4,
+      "field": "recess",
+      "source": "parent",
+      "source_field": "height",
+      "scale": 0.5,
+      "offset": 0.0,
+      "tokens": [
+        "bind",
+        "ref0",
+        "recess",
+        "parent",
+        "height",
+        "half",
+        "zero"
+      ],
+      "confidence": 0.9948959946632385,
+      "text": "Make feature 4 recess half the height of its parent",
+      "kind": "link",
+      "parameter": "f1_height",
+      "formula": "0.5 \u00d7 f1_height +0"
+    }
+  ],
+  "route": "ranked"
+}

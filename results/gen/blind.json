@@ -1,0 +1,44 @@
+{
+  "selectors": {
+    "leftmost": ["the boss farthest left", "the boss with the more negative X position", "whichever boss sits closer to the left edge"],
+    "rightmost": ["the boss farther to the right", "the boss with the higher X value", "whichever boss is nearer the right edge"],
+    "tallest": ["the taller boss", "the boss of maximum height", "whichever boss projects farther above the top surface"],
+    "shortest": ["the shorter boss", "the boss of minimum height", "whichever boss barely rises above the top compared with the other one"],
+    "widest": ["the wider boss", "the boss of greater diameter", "whichever boss has the larger circular footprint"],
+    "narrowest": ["the slimmer boss", "the boss with less diameter", "whichever boss occupies less area when viewed from above"],
+    "earliest": ["the first boss added", "the boss that came earlier in the feature list", "whichever boss I described before the other boss"],
+    "latest": ["the last boss added", "the boss that came later in the feature list", "whichever boss I described after the other boss"]
+  },
+  "diameter": [
+    "Set feature 4 diameter equal to feature 2 diameter.",
+    "Make the diameter of feature 4 match feature 2 diameter.",
+    "For feature 4 keep its diameter tied to the diameter of feature 2.",
+    "Give feature 4 the same diameter as feature 2.",
+    "The diameter on feature 4 should follow the diameter on feature 2.",
+    "Have feature 4 use the hole diameter from feature 2.",
+    "If the diameter of feature 2 changes have the diameter of feature 4 track it.",
+    "Size the opening on feature 4 by reusing the diameter dimension from feature 2."
+  ],
+  "recess": [
+    "Set feature 4 recess depth equal to parent height.",
+    "Make feature 4 recess match the height of its parent boss.",
+    "For feature 4 tie the recess to the parent height.",
+    "Give feature 4 a recess as deep as its parent is tall.",
+    "The depth of feature 4 should follow its supporting boss height.",
+    "Have feature 4 take its pocket depth from the height of the parent.",
+    "Whenever the parent height changes adjust feature 4 recess depth to match.",
+    "Keep the bottom of the pocket in feature 4 flush with the base of its boss by using the boss height for its depth."
+  ],
+  "negative": [
+    ["ambiguous choice", "the tallest boss", "the taller or wider boss"],
+    ["conflicting comparison", "the tallest boss", "the tallest and widest boss"],
+    ["negated comparison", "the tallest boss", "the boss that is not the tallest"],
+    ["tied maximum", "height 8 mm", "height 12 mm"],
+    ["future reference", "feature 2 diameter.", "feature 7 diameter."],
+    ["cycle", "feature 2 diameter.", "feature 4 diameter."],
+    ["different nominal dimensions", "feature 2 diameter.", "feature 3 diameter."],
+    ["ambiguous dimension source", "feature 2 diameter.", "feature 2 diameter or parent height."],
+    ["negated link", "Link feature 4 diameter to feature 2 diameter.", "Do not link feature 4 diameter to feature 2 diameter."],
+    ["unsupported varying factor", "Link feature 4 recess to parent height.", "Make feature 4 recess equal to parent height only until the plate thickness changes."]
+  ]
+}

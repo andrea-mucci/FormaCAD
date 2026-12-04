@@ -1,4 +1,26 @@
-# CAD model development, Phases 0 and 1
+# FormaCAD
+
+FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
+
+**[Gen-1 results and quick start](GEN.md)** · [Model training](GEN_MODEL.md) · [Geometry and formulas](AFFINE.md) · [Evaluation protocol](GEN_EVAL.md)
+
+The Gen-1 transformer generates short relationship programs. Existing neural parsers interpret the individual operations. A constrained geometry engine checks placements and rebuilds edited parts. The supported vocabulary and part families are limited. Review every proposed link before manufacturing.
+
+Gen-1 passed all 32 controlled formula designs. On 48 separately authored requests combining unfamiliar descriptions and dimension instructions, it solved 24 and rejected 24. These evaluations reuse a small set of layouts. The [benchmark report](GEN.md#measured-results) separates those results from historical regression coverage.
+
+After setup, run the included example from the project root.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py=.venv/bin/python
+prompt=$("$py" -c 'import json; print(json.load(open("results/gen/example/proposal.json"))["prompt"])')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen --output runs/my-design
+````
+
+Open the generated review page locally. See the [editable FreeCAD example](results/gen/demo/part.FCStd) and [CadQuery source](results/gen/demo/part.py). To explore the measured cases offline, run `.venv/bin/python scripts/gen-report.py results.html` and open the resulting file.
+
+<details>
+<summary>Earlier milestones and datasets</summary>
 
 Start with the [whole-design transformer](CONTEXT.md) for cross-operation attention, relative parent selection and explicit dimension sharing. Try the [linked pocket example](results/context/example/review.html).
 
@@ -12,9 +34,11 @@ The preceding milestone covers [relative placement, machining and the direct OCC
 
 This project measures the cost and correctness of a small CAD workload and exercises a randomly initialized language model. See [measured results](RESULTS.md), [FreeCAD setup and edit example](FREECAD.md) and [training details](TRAINING.md).
 
+</details>
+
 ## Run locally
 
-The supplied working directory already has a CPU environment. A fresh checkout or extracted archive needs Linux x86-64, GNU Make, uv, CPython 3.14 and a compatible FreeCAD 1.1 installation. Allow several GB for packages and a temporary 1.2 GB checkpoint. The CPU dependency snapshot pins versions for this platform. FreeCAD uses a separate native Python and OCCT runtime. The launcher defaults to the installed Ubuntu Snap layout. See FREECAD.md for other installations.
+A fresh checkout or extracted archive needs Linux x86-64, GNU Make, uv, CPython 3.14 and a compatible FreeCAD 1.1 installation. Allow several GB for packages and a temporary 1.2 GB checkpoint. The CPU dependency snapshot pins versions for this platform. FreeCAD uses a separate native Python and OCCT runtime. The launcher defaults to the installed Ubuntu Snap layout. See FREECAD.md for other installations.
 
 Run commands from this directory. Use a fresh output name for every run.
 
@@ -28,7 +52,7 @@ make cpu-target OUT=runs/pilot  # full decoder, short CPU timing run
 make forecast OUT=runs/pilot
 ```
 
-Use the Make targets to select the correct environment. The CPU snapshot is requirements-cpu.lock. Running a generic dependency resolver against pyproject.toml alone can select different wheels. The results directory contains the original measurements. The downloadable archive excludes environments, caches and bulk regenerated CAD files except the example plate.
+Use the Make targets to select the correct environment. The CPU snapshot is requirements-cpu.lock. Running a generic dependency resolver against pyproject.toml alone can select different wheels. The results directory contains the original measurements. The repository includes model checkpoints and selected CAD examples. Environments, caches and bulk regenerated CAD files are excluded.
 
 ## CAD benchmark
 

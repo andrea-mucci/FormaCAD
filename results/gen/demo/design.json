@@ -1,0 +1,263 @@
+{
+  "final": "result8",
+  "metadata": {
+    "frame_features": [
+      {
+        "diameter": "f1_diameter",
+        "height": "f1_height",
+        "kind": "boss",
+        "mirror": "none",
+        "x": "f1_x",
+        "x_from": "center",
+        "y": "f1_y",
+        "y_from": "center"
+      },
+      {
+        "diameter": "f2_diameter",
+        "kind": "hole",
+        "mirror": "none",
+        "x": "f2_x",
+        "x_from": "center",
+        "y": "f2_y",
+        "y_from": "center"
+      },
+      {
+        "diameter": "f3_diameter",
+        "height": "f3_height",
+        "kind": "boss",
+        "mirror": "none",
+        "x": "f3_x",
+        "x_from": "center",
+        "y": "f3_y",
+        "y_from": "center"
+      },
+      {
+        "diameter": "f4_diameter",
+        "kind": "boss_pocket",
+        "mirror": "none",
+        "parent": 1,
+        "recess": "f4_recess",
+        "x": "f4_x",
+        "x_from": "center",
+        "y": "f4_y",
+        "y_from": "center"
+      }
+    ],
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "circle",
+            "(f1_x)",
+            "(f1_y)",
+            "f1_diameter/2+0.005",
+            "f1_diameter/2+0.005"
+          ],
+          [
+            "circle",
+            "(f2_x)",
+            "(f2_y)",
+            "((thickness)*(1)+(-4))/2+0.005",
+            "((thickness)*(1)+(-4))/2+0.005"
+          ],
+          [
+            "circle",
+            "(f3_x)",
+            "(f3_y)",
+            "f3_diameter/2+0.005",
+            "f3_diameter/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "profiles": [
+          [
+            "circle",
+            0,
+            0,
+            "f1_diameter/2-0.005",
+            "f1_diameter/2-0.005"
+          ],
+          [
+            "circle",
+            "f4_x",
+            "f4_y",
+            "((((thickness)*(1)+(-4)))*(0.5)+(3))/2+0.005",
+            "((((thickness)*(1)+(-4)))*(0.5)+(3))/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "(thickness+f1_height-((f1_height)*(0.5)+(0)))-0.01",
+        "reason": "child pocket must leave a floor",
+        "type": "positive"
+      },
+      {
+        "expression": "(depth)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_diameter)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_height)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(((thickness)*(1)+(-4)))-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f3_diameter)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f3_height)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(((((thickness)*(1)+(-4)))*(0.5)+(3)))-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(((f1_height)*(0.5)+(0)))-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(width)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      }
+    ],
+    "relations": {
+      "f2_diameter": {
+        "offset": -4,
+        "scale": 1,
+        "source": "thickness"
+      },
+      "f4_diameter": {
+        "offset": 3,
+        "scale": 0.5,
+        "source": "f2_diameter"
+      },
+      "f4_recess": {
+        "offset": 0,
+        "scale": 0.5,
+        "source": "f1_height"
+      }
+    },
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "d": "depth",
+      "h": "thickness",
+      "id": "plate",
+      "op": "box",
+      "w": "width",
+      "x": "-width/2",
+      "y": "-depth/2",
+      "z": 0
+    },
+    {
+      "h": "f1_height",
+      "id": "tool1",
+      "op": "cylinder",
+      "r": "f1_diameter/2",
+      "x": "(f1_x)",
+      "y": "(f1_y)",
+      "z": "thickness"
+    },
+    {
+      "a": "plate",
+      "b": "tool1",
+      "id": "result2",
+      "op": "union"
+    },
+    {
+      "h": "thickness+2",
+      "id": "tool3",
+      "op": "cylinder",
+      "r": "((thickness)*(1)+(-4))/2",
+      "x": "(f2_x)",
+      "y": "(f2_y)",
+      "z": -1
+    },
+    {
+      "a": "result2",
+      "b": "tool3",
+      "id": "result4",
+      "op": "cut"
+    },
+    {
+      "h": "f3_height",
+      "id": "tool5",
+      "op": "cylinder",
+      "r": "f3_diameter/2",
+      "x": "(f3_x)",
+      "y": "(f3_y)",
+      "z": "thickness"
+    },
+    {
+      "a": "result4",
+      "b": "tool5",
+      "id": "result6",
+      "op": "union"
+    },
+    {
+      "h": "thickness+f1_height-(thickness+f1_height-((f1_height)*(0.5)+(0)))+1",
+      "id": "tool7",
+      "op": "cylinder",
+      "r": "((((thickness)*(1)+(-4)))*(0.5)+(3))/2",
+      "x": "(f1_x)+(f4_x)",
+      "y": "(f1_y)+(f4_y)",
+      "z": "thickness+f1_height-((f1_height)*(0.5)+(0))"
+    },
+    {
+      "a": "result6",
+      "b": "tool7",
+      "id": "result8",
+      "op": "cut"
+    }
+  ],
+  "parameters": {
+    "depth": 100,
+    "f1_diameter": 36,
+    "f1_height": 12,
+    "f1_x": -48,
+    "f1_y": 0,
+    "f2_x": 0,
+    "f2_y": 25,
+    "f3_diameter": 44,
+    "f3_height": 8,
+    "f3_x": 48,
+    "f3_y": 0,
+    "f4_x": 4,
+    "f4_y": 0,
+    "thickness": 10,
+    "width": 180
+  }
+}

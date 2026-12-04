@@ -203,6 +203,8 @@ def header(graph):
     data = {k: graph[k] for k in ("nodes", "final")}
     if "frame_features" in graph.get("metadata", {}):
         data["frame_features"] = graph["metadata"]["frame_features"]
+        if "relations" in graph["metadata"]:
+            data["relations"] = graph["metadata"]["relations"]
     if graph.get("metadata", {}).get("history_scope") == "profile_snapshot":
         data["history_scope"] = "profile_snapshot"
     operations = {n["op"] for n in graph["nodes"]}
@@ -259,7 +261,8 @@ def read_emitted(tree):
     params = ast.literal_eval(tables[0].value)
     if (
         not isinstance(graph, dict)
-        or set(graph) - {"frame_features"}
+        or ("relations" in graph and "frame_features" not in graph)
+        or set(graph) - {"frame_features", "relations"}
         not in ({"nodes", "final"}, {"nodes", "final", "history_scope"})
         or not isinstance(params, dict)
     ):
@@ -277,7 +280,7 @@ def read_emitted(tree):
     if "frame_features" in graph:
         from .unified_geometry import restore_frames
 
-        restore_frames(graph, graph.pop("frame_features"))
+        restore_frames(graph, graph.pop("frame_features"), graph.pop("relations", None))
     _, code = resolve(graph)
     expected = ast.parse(code)
     # Allow a user to type an integer instead of its equivalent float in p.

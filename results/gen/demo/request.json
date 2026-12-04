@@ -1,0 +1,89 @@
+{
+  "edits": [
+    {
+      "thickness": 12
+    },
+    {
+      "f1_height": 6
+    },
+    {
+      "f1_x": -36
+    }
+  ],
+  "features": [
+    {
+      "diameter": "f1_diameter",
+      "height": "f1_height",
+      "kind": "boss",
+      "mirror": "none",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f1_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f2_diameter",
+      "kind": "hole",
+      "mirror": "none",
+      "x": "f2_x",
+      "x_from": "center",
+      "y": "f2_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f3_diameter",
+      "height": "f3_height",
+      "kind": "boss",
+      "mirror": "none",
+      "x": "f3_x",
+      "x_from": "center",
+      "y": "f3_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f4_diameter",
+      "kind": "boss_pocket",
+      "mirror": "none",
+      "parent": 1,
+      "recess": "f4_recess",
+      "x": "f4_x",
+      "x_from": "center",
+      "y": "f4_y",
+      "y_from": "center"
+    }
+  ],
+  "parameters": {
+    "depth": 100,
+    "f1_diameter": 36,
+    "f1_height": 12,
+    "f1_x": -48,
+    "f1_y": 0,
+    "f2_x": 0,
+    "f2_y": 25,
+    "f3_diameter": 44,
+    "f3_height": 8,
+    "f3_x": 48,
+    "f3_y": 0,
+    "f4_x": 4,
+    "f4_y": 0,
+    "thickness": 10,
+    "width": 180
+  },
+  "relations": {
+    "f2_diameter": {
+      "offset": -4,
+      "scale": 1,
+      "source": "thickness"
+    },
+    "f4_diameter": {
+      "offset": 3,
+      "scale": 0.5,
+      "source": "f2_diameter"
+    },
+    "f4_recess": {
+      "offset": 0,
+      "scale": 0.5,
+      "source": "f1_height"
+    }
+  }
+}

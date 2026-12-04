@@ -60,6 +60,11 @@ def validate_edits(graph, edit=None):
             raise ValueError(message)
 
     params = graph["parameters"] | (edit or {})
+    if relations := graph.get("metadata", {}).get("relations"):
+        from .affine import expand_parameters
+
+        # Enforce bounds on independent, intermediate and final values after every edit.
+        expand_parameters(dict(parameters=graph["parameters"], relations=relations), edit)
 
     def val(s):
         return expression(s, params)[0]

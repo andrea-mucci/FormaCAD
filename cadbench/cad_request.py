@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "gen":
+        from . import gen
+
+        return gen.load().inspect(prompt)
     if kind == "context-language":
         from . import context, context_language
 
@@ -140,6 +144,7 @@ def review(proposal, folder):
             "context",
             "context-ranked",
             "context-language",
+            "gen",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -197,6 +202,7 @@ def main():
             "context",
             "context-ranked",
             "context-language",
+            "gen",
             "frame",
             "frame-cnn",
             "frame-checked",
