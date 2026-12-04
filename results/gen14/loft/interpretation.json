@@ -1,0 +1,65 @@
+{
+  "assignments": [
+    {
+      "field": "upper",
+      "mm": 9.0,
+      "phrase": "upper rise 9 mm",
+      "score": 0.9992515444755554,
+      "tokens": [
+        "upper",
+        "rise"
+      ]
+    },
+    {
+      "field": "top",
+      "mm": 18.0,
+      "phrase": "18 mm cap diameter",
+      "score": 0.9993522763252258,
+      "tokens": [
+        "cap",
+        "diameter"
+      ]
+    },
+    {
+      "field": "base",
+      "mm": 42.0,
+      "phrase": "base diameter 42 mm",
+      "score": 0.998999297618866,
+      "tokens": [
+        "base",
+        "diameter"
+      ]
+    },
+    {
+      "field": "lower",
+      "mm": 14.0,
+      "phrase": "first rise 1.4 cm",
+      "score": 0.9990874528884888,
+      "tokens": [
+        "first",
+        "rise"
+      ]
+    },
+    {
+      "field": "waist",
+      "mm": 32.0,
+      "phrase": "waist diameter 32 mm",
+      "score": 0.9990310668945312,
+      "tokens": [
+        "waist",
+        "diameter"
+      ]
+    }
+  ],
+  "command": "Loft diameters 42.0, 32.0 and 18.0 mm with rises 14.0 and 9.0 mm",
+  "operation": "loft",
+  "parameters": {
+    "base": 42.0,
+    "lower": 14.0,
+    "top": 18.0,
+    "upper": 9.0,
+    "waist": 32.0
+  },
+  "prompt": "Upper rise 9 mm, 18 mm cap diameter, base diameter 42 mm, first rise 1.4 cm, waist diameter 32 mm",
+  "score": 0.9995371103286743
+}

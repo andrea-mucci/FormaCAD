@@ -1,0 +1,293 @@
+{
+  "inputs_sha256": "54140f57bf426576d8b791062683ed62c5f41e837b07244d2e44bdc95f14d9f4",
+  "rows": [
+    {
+      "pair": "4-0",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "4-1",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "4-2",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "4-3",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "4-4",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "4-5",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "5-0",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "refused"
+      }
+    },
+    {
+      "pair": "5-1",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "5-2",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "exact",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "5-3",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "5-4",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "5-5",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "6-0",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "refused"
+      }
+    },
+    {
+      "pair": "6-1",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "6-2",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "6-3",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "6-4",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "6-5",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "7-0",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "7-1",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "7-2",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "7-3",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "7-4",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "7-5",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "8-0",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "8-1",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "8-2",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "8-3",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "8-4",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    },
+    {
+      "pair": "8-5",
+      "scores": {
+        "keep_first_following": "refused",
+        "keep_first_matching": "refused",
+        "omit_first_following": "refused",
+        "omit_first_matching": "exact"
+      }
+    }
+  ],
+  "scope": "Exploratory substitutions after inspecting failures. Same targets and weights. These are not new held-out results.",
+  "totals": {
+    "keep_first_following": {
+      "refused": 30
+    },
+    "keep_first_matching": {
+      "refused": 30
+    },
+    "omit_first_following": {
+      "exact": 1,
+      "refused": 29
+    },
+    "omit_first_matching": {
+      "exact": 28,
+      "refused": 2
+    }
+  },
+  "weights_sha256": "655c67302dcadd2b8a7eec7eb52fa6841a0e87929385cc61cd396641486c3791"
+}

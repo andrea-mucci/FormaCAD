@@ -1,0 +1,1554 @@
+{
+  "source": {
+    "advanced.json": "4d0c0105b1d309e6638f207b72315578829ab6ca2455843c63407809aa99e625",
+    "gen14.py": "727be68cb19ff1ab14acb4ae754c6105f81c09feaa678d29169a35f38d331cc0"
+  },
+  "weights": {
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+    "links3.pt": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2",
+    "human5.pt": "30132169d29f31ac668b32655971ce2f8e8d717817584403933e67b07a09d7c9",
+    "ops5.pt": "35ba9ec191a04d7be9d265b0f9a6ce6327edddc4c0cac9a7b549c899de516f35",
+    "whole6.pt": "d00054c1a2d8554581a3c29eeaf239dc3e37468a8b749a35bea87476299f126e",
+    "ask6.pt": "113f47a79ab904b19b6c91668e139b7d95786aa7e7d0efc6096207bf8532c475",
+    "feedback6.pt": "af2108cbc80e736fe4a2fb943146f85565406635e5fcb6a05217c24f6b4452c1",
+    "whole7.pt": "db2613945983d14495b9295aae1bb1d67e6bed828223eef5f0b7054eebac098e",
+    "model8.pt": "8a24d14bcb199396153463c1ba5cd95825da810566ea660c1fd5ff0a794dca53",
+    "model9.pt": "5c6e0fa200136621f4e12763fee213a72806aa3f8dd4b88a9ef81e6eee933a76",
+    "model10.pt": "286f390b44613d976b84ff062cc854f3b32c22e4761ba3eeed918dd54efbd13c",
+    "model11.pt": "f9e625de6a14636be87f163650b5f659957a2be719557ded4ce3e7f5487a8fab",
+    "model11_small.pt": "bc9068efb9068ac96a194a44c94ec7addc9b13cf90a9495846dd8c4807c27543",
+    "model12.pt": "8f178e50585d2d63441713b7a2817d03cbbb9ab9a5244caa84b9341bdb4baad5",
+    "model12_small.pt": "3b4567a2743b49546f04b4ef6f4a4f2d8a37104ad3e585da181a13a7fc159ccd",
+    "model13.pt": "0322041c20d92e85c0dc8dd006b2ff6d9acdf11f003a87a820fcbe45f5b5d97b",
+    "model14.pt": "655c67302dcadd2b8a7eec7eb52fa6841a0e87929385cc61cd396641486c3791",
+    "advanced14.pt": "36993b3a4130b1546fee45a82aa8bf60355965f1e2c5355d2fb53ea196c2cf04"
+  },
+  "totals": {
+    "controls": {
+      "n": 20,
+      "passed": 20,
+      "verified": 0,
+      "wrong_direct": 0,
+      "refused": 20,
+      "asked": 0
+    },
+    "ordered": {
+      "n": 20,
+      "passed": 20,
+      "verified": 20,
+      "wrong_direct": 0,
+      "refused": 0,
+      "asked": 0
+    },
+    "prose": {
+      "n": 10,
+      "passed": 0,
+      "verified": 0,
+      "wrong_direct": 4,
+      "refused": 2,
+      "asked": 4
+    },
+    "reordered": {
+      "n": 20,
+      "passed": 20,
+      "verified": 20,
+      "wrong_direct": 0,
+      "refused": 0,
+      "asked": 0
+    }
+  },
+  "rows": [
+    {
+      "pair": "counterbore-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "counterbore",
+            "left",
+            "bottom",
+            "diameter",
+            "mouth",
+            "recess",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "counterbore-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "left",
+            "recess",
+            "counterbore",
+            "bottom",
+            "diameter",
+            "mouth",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "counterbore-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "pair": "counterbore-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "counterbore",
+            "right",
+            "top",
+            "diameter",
+            "mouth",
+            "recess",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "counterbore-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_y",
+            "recess",
+            "top",
+            "counterbore",
+            "right",
+            "mouth",
+            "count_x",
+            "diameter",
+            "pitch_x",
+            "count_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "counterbore-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "pair": "counterbore-1",
+      "suite": "prose",
+      "gen14": {
+        "passed": false,
+        "outcome": "asked"
+      }
+    },
+    {
+      "pair": "countersink-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "countersink",
+            "left",
+            "bottom",
+            "diameter",
+            "mouth",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "countersink-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "countersink",
+            "mouth",
+            "pitch_x",
+            "diameter",
+            "bottom",
+            "left"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "countersink-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Unexpected or duplicate measurement. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "countersink-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "countersink",
+            "right",
+            "top",
+            "diameter",
+            "mouth",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "countersink-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "mouth",
+            "pitch_y",
+            "diameter",
+            "pitch_x",
+            "right",
+            "count_x",
+            "countersink",
+            "top",
+            "count_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "countersink-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "pair": "countersink-1",
+      "suite": "prose",
+      "gen14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      }
+    },
+    {
+      "pair": "bored_boss-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "bored_boss",
+            "left",
+            "bottom",
+            "diameter",
+            "height",
+            "bore",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "bored_boss-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "diameter",
+            "bored_boss",
+            "pitch_x",
+            "count_x",
+            "height",
+            "bore",
+            "left",
+            "bottom"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "bored_boss-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "bored_boss-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "bored_boss",
+            "right",
+            "top",
+            "diameter",
+            "height",
+            "bore",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "bored_boss-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "bored_boss",
+            "top",
+            "count_y",
+            "pitch_x",
+            "right",
+            "bore",
+            "height",
+            "diameter",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "bored_boss-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "pair": "bored_boss-1",
+      "suite": "prose",
+      "gen14": {
+        "passed": false,
+        "outcome": "asked"
+      }
+    },
+    {
+      "pair": "recessed_boss-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "recessed_boss",
+            "left",
+            "bottom",
+            "diameter",
+            "height",
+            "bore",
+            "recess",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "recessed_boss-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "height",
+            "bottom",
+            "left",
+            "count_x",
+            "recessed_boss",
+            "recess",
+            "bore",
+            "diameter",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "recessed_boss-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "pair": "recessed_boss-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "recessed_boss",
+            "right",
+            "top",
+            "diameter",
+            "height",
+            "bore",
+            "recess",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "recessed_boss-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "top",
+            "pitch_x",
+            "recess",
+            "right",
+            "count_y",
+            "height",
+            "count_x",
+            "bore",
+            "pitch_y",
+            "recessed_boss",
+            "diameter"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "recessed_boss-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "recessed_boss-1",
+      "suite": "prose",
+      "gen14": {
+        "passed": false,
+        "outcome": "asked"
+      }
+    },
+    {
+      "pair": "slot_x-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_x",
+            "left",
+            "bottom",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_x-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "width",
+            "bottom",
+            "pitch_x",
+            "left",
+            "length",
+            "count_x",
+            "slot_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_x-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "pair": "slot_x-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_x",
+            "right",
+            "top",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_x-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "length",
+            "slot_x",
+            "right",
+            "pitch_x",
+            "top",
+            "width",
+            "pitch_y",
+            "count_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_x-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "slot_x-1",
+      "suite": "prose",
+      "gen14": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      }
+    },
+    {
+      "pair": "slot_y-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_y",
+            "left",
+            "bottom",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_y-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_x",
+            "bottom",
+            "length",
+            "left",
+            "slot_y",
+            "count_x",
+            "width"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_y-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "pair": "slot_y-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_y",
+            "right",
+            "top",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_y-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_y",
+            "count_x",
+            "top",
+            "count_y",
+            "length",
+            "width",
+            "right",
+            "slot_y",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "slot_y-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "pair": "slot_y-1",
+      "suite": "prose",
+      "gen14": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      }
+    },
+    {
+      "pair": "hole-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "hole",
+            "left",
+            "bottom",
+            "diameter",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "hole-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "diameter",
+            "hole",
+            "left",
+            "pitch_x",
+            "count_x",
+            "bottom"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "hole-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Unexpected or duplicate measurement. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "hole-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "hole",
+            "right",
+            "top",
+            "diameter",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "hole-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "top",
+            "right",
+            "pitch_x",
+            "count_x",
+            "count_y",
+            "diameter",
+            "pitch_y",
+            "hole"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "hole-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "pair": "hole-1",
+      "suite": "prose",
+      "gen14": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      }
+    },
+    {
+      "pair": "pocket-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pocket",
+            "left",
+            "bottom",
+            "diameter",
+            "recess",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "pocket-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pocket",
+            "pitch_x",
+            "recess",
+            "left",
+            "count_x",
+            "bottom",
+            "diameter"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "pocket-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "pocket-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pocket",
+            "right",
+            "top",
+            "diameter",
+            "recess",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "pocket-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "diameter",
+            "pitch_x",
+            "pitch_y",
+            "right",
+            "top",
+            "recess",
+            "count_y",
+            "pocket"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "pocket-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "pair": "pocket-1",
+      "suite": "prose",
+      "gen14": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      }
+    },
+    {
+      "pair": "boss-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "boss",
+            "left",
+            "bottom",
+            "diameter",
+            "height",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "boss-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "height",
+            "diameter",
+            "bottom",
+            "pitch_x",
+            "boss",
+            "left"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "boss-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "pair": "boss-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "boss",
+            "right",
+            "top",
+            "diameter",
+            "height",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "boss-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "top",
+            "count_y",
+            "pitch_y",
+            "height",
+            "pitch_x",
+            "boss",
+            "count_x",
+            "right",
+            "diameter"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "boss-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Unexpected or duplicate measurement. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "boss-1",
+      "suite": "prose",
+      "gen14": {
+        "passed": false,
+        "outcome": "asked"
+      }
+    },
+    {
+      "pair": "rectangle-0",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "rectangle",
+            "left",
+            "bottom",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "rectangle-0",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_x",
+            "rectangle",
+            "left",
+            "count_x",
+            "width",
+            "length",
+            "bottom"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "rectangle-0",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "pair": "rectangle-1",
+      "suite": "ordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "rectangle",
+            "right",
+            "top",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "rectangle-1",
+      "suite": "reordered",
+      "gen14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "rectangle",
+            "width",
+            "top",
+            "pitch_x",
+            "count_y",
+            "length",
+            "right",
+            "pitch_y",
+            "count_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "pair": "rectangle-1",
+      "suite": "controls",
+      "gen14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "pair": "rectangle-1",
+      "suite": "prose",
+      "gen14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      }
+    }
+  ]
+}

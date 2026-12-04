@@ -2,6 +2,27 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-14 results and setup](GEN14.md)** · [Language training](MODEL14.md) · [Advanced placement](ADVANCED14.md) · [Lofts and sweeps](SPATIAL14.md) · [Contribute descriptions](HUMAN14.md)
+
+Gen-14 learns to assign dimensions presented in different orders. A second reader predicts operations, edge references, counts and pitches. Try the [editable plate](results/gen14/demo/native/part.FCStd) or inspect its [predicted assignments](results/gen14/demo/initial.html) in a local browser.
+
+The isolated plate reader recovered all six stock dimension orders on 30 new layouts. It refused all 30 freer rewrites. See the [paired comparison](GEN14.md#results) for combined results and limitations.
+
+After [local setup](#run-locally), generate the offline comparison and start a conversation. Use a fresh output directory.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+mkdir -p runs
+"$py" scripts/gen14-report.py runs/gen14-results.html
+prompt=$("$py" -c 'from cadbench.example14 import PART; print(PART)')
+"$py" -m cadbench.chat14 --prompt "$prompt" --output runs/my-chat14
+```
+
+Use `--mode gen14` for combined proposals and `--mode gen14-whole` for the order-trained plate reader alone. The public fit uses synthetic descriptions. The [offline collection kit](HUMAN14.md) supports private training and separate evaluation with independent writers.
+
+## Gen-13
+
 **[Gen-13 results and setup](GEN13.md)** · [Language reader](MODEL13.md) · [Human-authored measurements](HUMAN13.md) · [Geometry correction](REPAIR13.md)
 
 Gen-13 can ask for missing dimensions, distinguish a fixed length from a live reference, and propose changing a second dimension when an edit fails. The [nine-feature example](results/gen13/demo/native/part.FCStd) combines a counterbore grid, two bosses and a slot. There are also standalone [loft](results/gen13/loft/part.FCStd) and [sweep](results/gen13/sweep/part.FCStd) examples.

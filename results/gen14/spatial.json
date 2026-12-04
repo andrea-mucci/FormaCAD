@@ -1,0 +1,1752 @@
+{
+  "weights": "c9703a72793b12c3453ba95897228d86a83ed89b607b185772a74f4036f6c4a4",
+  "totals": {
+    "control": {
+      "n": 10,
+      "lookup": 10,
+      "passed": 10,
+      "wrong": 0
+    },
+    "free": {
+      "n": 4,
+      "lookup": 2,
+      "passed": 2,
+      "wrong": 0
+    },
+    "held_order": {
+      "n": 63,
+      "lookup": 63,
+      "passed": 63,
+      "wrong": 0
+    }
+  },
+  "rows": [
+    {
+      "suite": "held_order",
+      "text": "base diameter should be 42.0 mm, please use 32 mm for the waist diameter, cap diameter should be 18 mm, please use 9 mm for the top section height, lower rise should be 14 mm",
+      "target": {
+        "base": 42.0,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "upper": 9.0,
+        "lower": 14.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "bottom diameter should be 42.1 mm, please use 32 mm for the centre diameter, bottom section height should be 14 mm, please use 9 mm for the upper rise, upper end diameter should be 18 mm",
+      "target": {
+        "base": 42.1,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.1,
+        "waist": 32.0,
+        "lower": 14.0,
+        "upper": 9.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "lower end diameter should be 42.2 mm, please use 32 mm for the diameter at waist, upper rise should be 9 mm, please use 14 mm for the first rise, cap diameter should be 18 mm",
+      "target": {
+        "base": 42.2,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.2,
+        "waist": 32.0,
+        "upper": 9.0,
+        "lower": 14.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at base should be 42.3 mm, please use 18 mm for the top diameter, waist diameter should be 32 mm, please use 9 mm for the waist to top height, bottom section height should be 14 mm",
+      "target": {
+        "base": 42.3,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.3,
+        "top": 18.0,
+        "waist": 32.0,
+        "upper": 9.0,
+        "lower": 14.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "base diameter should be 42.4 mm, please use 18 mm for the upper end diameter, base to waist height should be 14 mm, please use 9 mm for the top section height, middle diameter should be 32 mm",
+      "target": {
+        "base": 42.4,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.4,
+        "top": 18.0,
+        "lower": 14.0,
+        "upper": 9.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "bottom diameter should be 42.5 mm, please use 18 mm for the cap diameter, top section height should be 9 mm, please use 14 mm for the lower rise, waist diameter should be 32 mm",
+      "target": {
+        "base": 42.5,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.5,
+        "top": 18.0,
+        "upper": 9.0,
+        "lower": 14.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "lower end diameter should be 42.6 mm, please use 14 mm for the bottom section height, middle diameter should be 32 mm, please use 9 mm for the second rise, cap diameter should be 18 mm",
+      "target": {
+        "base": 42.6,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.6,
+        "lower": 14.0,
+        "waist": 32.0,
+        "upper": 9.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at base should be 42.7 mm, please use 14 mm for the lower rise, upper end diameter should be 18 mm, please use 9 mm for the waist to top height, diameter at waist should be 32 mm",
+      "target": {
+        "base": 42.7,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.7,
+        "lower": 14.0,
+        "top": 18.0,
+        "upper": 9.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "base diameter should be 42.8 mm, please use 14 mm for the first rise, waist to top height should be 9 mm, please use 18 mm for the diameter at top, middle diameter should be 32 mm",
+      "target": {
+        "base": 42.8,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.8,
+        "lower": 14.0,
+        "upper": 9.0,
+        "top": 18.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "bottom diameter should be 42.9 mm, please use 9 mm for the waist to top height, diameter at waist should be 32 mm, please use 14 mm for the lower rise, upper end diameter should be 18 mm",
+      "target": {
+        "base": 42.9,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.9,
+        "upper": 9.0,
+        "waist": 32.0,
+        "lower": 14.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "lower end diameter should be 43.0 mm, please use 9 mm for the top section height, top diameter should be 18 mm, please use 14 mm for the first rise, centre diameter should be 32 mm",
+      "target": {
+        "base": 43.0,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 43.0,
+        "upper": 9.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at base should be 43.1 mm, please use 9 mm for the upper rise, first rise should be 14 mm, please use 18 mm for the cap diameter, diameter at waist should be 32 mm",
+      "target": {
+        "base": 43.1,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 43.1,
+        "upper": 9.0,
+        "lower": 14.0,
+        "top": 18.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "middle diameter should be 32 mm, please use 43.2 mm for the bottom diameter, cap diameter should be 18 mm, please use 9 mm for the top section height, lower rise should be 14 mm",
+      "target": {
+        "base": 43.2,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "base": 43.2,
+        "top": 18.0,
+        "upper": 9.0,
+        "lower": 14.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "waist diameter should be 32 mm, please use 43.3 mm for the lower end diameter, bottom section height should be 14 mm, please use 9 mm for the upper rise, upper end diameter should be 18 mm",
+      "target": {
+        "base": 43.3,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "base": 43.3,
+        "lower": 14.0,
+        "upper": 9.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "centre diameter should be 32 mm, please use 43.4 mm for the diameter at base, upper rise should be 9 mm, please use 14 mm for the first rise, cap diameter should be 18 mm",
+      "target": {
+        "base": 43.4,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "base": 43.4,
+        "upper": 9.0,
+        "lower": 14.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at waist should be 32 mm, please use 18 mm for the top diameter, bottom diameter should be 43.5 mm, please use 9 mm for the waist to top height, bottom section height should be 14 mm",
+      "target": {
+        "base": 43.5,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "top": 18.0,
+        "base": 43.5,
+        "upper": 9.0,
+        "lower": 14.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "middle diameter should be 32 mm, please use 18 mm for the upper end diameter, base to waist height should be 14 mm, please use 9 mm for the top section height, base diameter should be 43.6 mm",
+      "target": {
+        "base": 43.6,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "upper": 9.0,
+        "base": 43.6
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "waist diameter should be 32 mm, please use 18 mm for the cap diameter, top section height should be 9 mm, please use 14 mm for the lower rise, bottom diameter should be 43.7 mm",
+      "target": {
+        "base": 43.7,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "top": 18.0,
+        "upper": 9.0,
+        "lower": 14.0,
+        "base": 43.7
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "centre diameter should be 32 mm, please use 14 mm for the bottom section height, base diameter should be 43.8 mm, please use 9 mm for the second rise, cap diameter should be 18 mm",
+      "target": {
+        "base": 43.8,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "lower": 14.0,
+        "base": 43.8,
+        "upper": 9.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at waist should be 32 mm, please use 14 mm for the lower rise, upper end diameter should be 18 mm, please use 9 mm for the waist to top height, diameter at base should be 43.9 mm",
+      "target": {
+        "base": 43.9,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "lower": 14.0,
+        "top": 18.0,
+        "upper": 9.0,
+        "base": 43.9
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "middle diameter should be 32 mm, please use 14 mm for the first rise, waist to top height should be 9 mm, please use 18 mm for the diameter at top, base diameter should be 44.0 mm",
+      "target": {
+        "base": 44.0,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "lower": 14.0,
+        "upper": 9.0,
+        "top": 18.0,
+        "base": 44.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "waist diameter should be 32 mm, please use 9 mm for the waist to top height, diameter at base should be 44.1 mm, please use 14 mm for the lower rise, upper end diameter should be 18 mm",
+      "target": {
+        "base": 44.1,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "upper": 9.0,
+        "base": 44.1,
+        "lower": 14.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "centre diameter should be 32 mm, please use 9 mm for the top section height, top diameter should be 18 mm, please use 14 mm for the first rise, lower end diameter should be 44.2 mm",
+      "target": {
+        "base": 44.2,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "upper": 9.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "base": 44.2
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at waist should be 32 mm, please use 9 mm for the upper rise, first rise should be 14 mm, please use 18 mm for the cap diameter, diameter at base should be 44.3 mm",
+      "target": {
+        "base": 44.3,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "waist": 32.0,
+        "upper": 9.0,
+        "lower": 14.0,
+        "top": 18.0,
+        "base": 44.3
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "top diameter should be 18 mm, please use 44.4 mm for the bottom diameter, centre diameter should be 32 mm, please use 9 mm for the top section height, lower rise should be 14 mm",
+      "target": {
+        "base": 44.4,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "base": 44.4,
+        "waist": 32.0,
+        "upper": 9.0,
+        "lower": 14.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "upper end diameter should be 18 mm, please use 44.5 mm for the lower end diameter, bottom section height should be 14 mm, please use 9 mm for the upper rise, waist diameter should be 32 mm",
+      "target": {
+        "base": 44.5,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "base": 44.5,
+        "lower": 14.0,
+        "upper": 9.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "cap diameter should be 18 mm, please use 44.6 mm for the diameter at base, upper rise should be 9 mm, please use 14 mm for the first rise, centre diameter should be 32 mm",
+      "target": {
+        "base": 44.6,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "base": 44.6,
+        "upper": 9.0,
+        "lower": 14.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at top should be 18 mm, please use 32 mm for the middle diameter, bottom diameter should be 44.7 mm, please use 9 mm for the waist to top height, bottom section height should be 14 mm",
+      "target": {
+        "base": 44.7,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "waist": 32.0,
+        "base": 44.7,
+        "upper": 9.0,
+        "lower": 14.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "top diameter should be 18 mm, please use 32 mm for the waist diameter, base to waist height should be 14 mm, please use 9 mm for the top section height, base diameter should be 44.8 mm",
+      "target": {
+        "base": 44.8,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "waist": 32.0,
+        "lower": 14.0,
+        "upper": 9.0,
+        "base": 44.8
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "upper end diameter should be 18 mm, please use 32 mm for the centre diameter, top section height should be 9 mm, please use 14 mm for the lower rise, bottom diameter should be 44.9 mm",
+      "target": {
+        "base": 44.9,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "waist": 32.0,
+        "upper": 9.0,
+        "lower": 14.0,
+        "base": 44.9
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "cap diameter should be 18 mm, please use 14 mm for the bottom section height, base diameter should be 45.0 mm, please use 9 mm for the second rise, centre diameter should be 32 mm",
+      "target": {
+        "base": 45.0,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "lower": 14.0,
+        "base": 45.0,
+        "upper": 9.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at top should be 18 mm, please use 14 mm for the lower rise, waist diameter should be 32 mm, please use 9 mm for the waist to top height, diameter at base should be 45.1 mm",
+      "target": {
+        "base": 45.1,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "lower": 14.0,
+        "waist": 32.0,
+        "upper": 9.0,
+        "base": 45.1
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "top diameter should be 18 mm, please use 14 mm for the first rise, waist to top height should be 9 mm, please use 32 mm for the diameter at waist, base diameter should be 45.2 mm",
+      "target": {
+        "base": 45.2,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "lower": 14.0,
+        "upper": 9.0,
+        "waist": 32.0,
+        "base": 45.2
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "upper end diameter should be 18 mm, please use 9 mm for the waist to top height, diameter at base should be 45.3 mm, please use 14 mm for the lower rise, waist diameter should be 32 mm",
+      "target": {
+        "base": 45.3,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "upper": 9.0,
+        "base": 45.3,
+        "lower": 14.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "cap diameter should be 18 mm, please use 9 mm for the top section height, middle diameter should be 32 mm, please use 14 mm for the first rise, lower end diameter should be 45.4 mm",
+      "target": {
+        "base": 45.4,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "upper": 9.0,
+        "waist": 32.0,
+        "lower": 14.0,
+        "base": 45.4
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "diameter at top should be 18 mm, please use 9 mm for the upper rise, first rise should be 14 mm, please use 32 mm for the centre diameter, diameter at base should be 45.5 mm",
+      "target": {
+        "base": 45.5,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "top": 18.0,
+        "upper": 9.0,
+        "lower": 14.0,
+        "waist": 32.0,
+        "base": 45.5
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "lower rise should be 14 mm, please use 45.6 mm for the bottom diameter, centre diameter should be 32 mm, please use 9 mm for the top section height, top diameter should be 18 mm",
+      "target": {
+        "base": 45.6,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "base": 45.6,
+        "waist": 32.0,
+        "upper": 9.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "first rise should be 14 mm, please use 45.7 mm for the lower end diameter, diameter at top should be 18 mm, please use 9 mm for the upper rise, waist diameter should be 32 mm",
+      "target": {
+        "base": 45.7,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "base": 45.7,
+        "top": 18.0,
+        "upper": 9.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "base to waist height should be 14 mm, please use 45.8 mm for the diameter at base, upper rise should be 9 mm, please use 18 mm for the upper end diameter, centre diameter should be 32 mm",
+      "target": {
+        "base": 45.8,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "base": 45.8,
+        "upper": 9.0,
+        "top": 18.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "bottom section height should be 14 mm, please use 32 mm for the middle diameter, bottom diameter should be 45.9 mm, please use 9 mm for the waist to top height, diameter at top should be 18 mm",
+      "target": {
+        "base": 45.9,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "waist": 32.0,
+        "base": 45.9,
+        "upper": 9.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "lower rise should be 14 mm, please use 32 mm for the waist diameter, cap diameter should be 18 mm, please use 9 mm for the top section height, base diameter should be 46.0 mm",
+      "target": {
+        "base": 46.0,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "upper": 9.0,
+        "base": 46.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "first rise should be 14 mm, please use 32 mm for the centre diameter, top section height should be 9 mm, please use 18 mm for the top diameter, bottom diameter should be 46.1 mm",
+      "target": {
+        "base": 46.1,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "waist": 32.0,
+        "upper": 9.0,
+        "top": 18.0,
+        "base": 46.1
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "base to waist height should be 14 mm, please use 18 mm for the diameter at top, base diameter should be 46.2 mm, please use 9 mm for the second rise, centre diameter should be 32 mm",
+      "target": {
+        "base": 46.2,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "top": 18.0,
+        "base": 46.2,
+        "upper": 9.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "bottom section height should be 14 mm, please use 18 mm for the top diameter, waist diameter should be 32 mm, please use 9 mm for the waist to top height, diameter at base should be 46.3 mm",
+      "target": {
+        "base": 46.3,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "top": 18.0,
+        "waist": 32.0,
+        "upper": 9.0,
+        "base": 46.3
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "lower rise should be 14 mm, please use 18 mm for the upper end diameter, waist to top height should be 9 mm, please use 32 mm for the diameter at waist, base diameter should be 46.4 mm",
+      "target": {
+        "base": 46.4,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "top": 18.0,
+        "upper": 9.0,
+        "waist": 32.0,
+        "base": 46.4
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "first rise should be 14 mm, please use 9 mm for the waist to top height, diameter at base should be 46.5 mm, please use 18 mm for the top diameter, waist diameter should be 32 mm",
+      "target": {
+        "base": 46.5,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "upper": 9.0,
+        "base": 46.5,
+        "top": 18.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "base to waist height should be 14 mm, please use 9 mm for the top section height, middle diameter should be 32 mm, please use 18 mm for the upper end diameter, lower end diameter should be 46.6 mm",
+      "target": {
+        "base": 46.6,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "upper": 9.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "base": 46.6
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "bottom section height should be 14 mm, please use 9 mm for the upper rise, upper end diameter should be 18 mm, please use 32 mm for the centre diameter, diameter at base should be 46.7 mm",
+      "target": {
+        "base": 46.7,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "lower": 14.0,
+        "upper": 9.0,
+        "top": 18.0,
+        "waist": 32.0,
+        "base": 46.7
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "upper rise should be 9 mm, please use 46.8 mm for the bottom diameter, centre diameter should be 32 mm, please use 14 mm for the bottom section height, top diameter should be 18 mm",
+      "target": {
+        "base": 46.8,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "base": 46.8,
+        "waist": 32.0,
+        "lower": 14.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "second rise should be 9 mm, please use 46.9 mm for the lower end diameter, diameter at top should be 18 mm, please use 14 mm for the lower rise, waist diameter should be 32 mm",
+      "target": {
+        "base": 46.9,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "base": 46.9,
+        "top": 18.0,
+        "lower": 14.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "waist to top height should be 9 mm, please use 47.0 mm for the diameter at base, lower rise should be 14 mm, please use 18 mm for the upper end diameter, centre diameter should be 32 mm",
+      "target": {
+        "base": 47.0,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "base": 47.0,
+        "lower": 14.0,
+        "top": 18.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "top section height should be 9 mm, please use 32 mm for the middle diameter, bottom diameter should be 47.1 mm, please use 14 mm for the base to waist height, diameter at top should be 18 mm",
+      "target": {
+        "base": 47.1,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "waist": 32.0,
+        "base": 47.1,
+        "lower": 14.0,
+        "top": 18.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "upper rise should be 9 mm, please use 32 mm for the waist diameter, cap diameter should be 18 mm, please use 14 mm for the bottom section height, base diameter should be 47.2 mm",
+      "target": {
+        "base": 47.2,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "base": 47.2
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "second rise should be 9 mm, please use 32 mm for the centre diameter, bottom section height should be 14 mm, please use 18 mm for the top diameter, bottom diameter should be 47.3 mm",
+      "target": {
+        "base": 47.3,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "waist": 32.0,
+        "lower": 14.0,
+        "top": 18.0,
+        "base": 47.3
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "waist to top height should be 9 mm, please use 18 mm for the diameter at top, base diameter should be 47.4 mm, please use 14 mm for the first rise, centre diameter should be 32 mm",
+      "target": {
+        "base": 47.4,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "top": 18.0,
+        "base": 47.4,
+        "lower": 14.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "top section height should be 9 mm, please use 18 mm for the top diameter, waist diameter should be 32 mm, please use 14 mm for the base to waist height, diameter at base should be 47.5 mm",
+      "target": {
+        "base": 47.5,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "top": 18.0,
+        "waist": 32.0,
+        "lower": 14.0,
+        "base": 47.5
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "upper rise should be 9 mm, please use 18 mm for the upper end diameter, base to waist height should be 14 mm, please use 32 mm for the diameter at waist, base diameter should be 47.6 mm",
+      "target": {
+        "base": 47.6,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "waist": 32.0,
+        "base": 47.6
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "second rise should be 9 mm, please use 14 mm for the base to waist height, diameter at base should be 47.7 mm, please use 18 mm for the top diameter, waist diameter should be 32 mm",
+      "target": {
+        "base": 47.7,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "lower": 14.0,
+        "base": 47.7,
+        "top": 18.0,
+        "waist": 32.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "waist to top height should be 9 mm, please use 14 mm for the bottom section height, middle diameter should be 32 mm, please use 18 mm for the upper end diameter, lower end diameter should be 47.8 mm",
+      "target": {
+        "base": 47.8,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "lower": 14.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "base": 47.8
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "top section height should be 9 mm, please use 14 mm for the lower rise, upper end diameter should be 18 mm, please use 32 mm for the centre diameter, diameter at base should be 47.9 mm",
+      "target": {
+        "base": 47.9,
+        "waist": 32,
+        "top": 18,
+        "lower": 14,
+        "upper": 9
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "upper": 9.0,
+        "lower": 14.0,
+        "top": 18.0,
+        "waist": 32.0,
+        "base": 47.9
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "rod diameter should be 4 mm, please use 5 mm for the horizontal offset, sweep height should be 30 mm",
+      "target": {
+        "diameter": 4,
+        "height": 30,
+        "bend": 5
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "diameter": 4.0,
+        "bend": 5.0,
+        "height": 30.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "total rise should be 31 mm, please use 5 mm for the x displacement, profile diameter should be 4 mm",
+      "target": {
+        "diameter": 4,
+        "height": 31,
+        "bend": 5
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "height": 31.0,
+        "bend": 5.0,
+        "diameter": 4.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "held_order",
+      "text": "x displacement should be 5 mm, please use 32 mm for the vertical travel, rod diameter should be 4 mm",
+      "target": {
+        "diameter": 4,
+        "height": 32,
+        "bend": 5
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "bend": 5.0,
+        "height": 32.0,
+        "diameter": 4.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "free",
+      "text": "The bottom diameter is 42 mm, use 32 mm at the middle diameter, 18 mm at the top diameter, make the lower rise 14 mm, the upper rise 9 mm",
+      "target": {
+        "base": 42.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "upper": 9.0
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "base": 42.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "upper": 9.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "free",
+      "text": "Start at 42 mm across, narrow to 32 mm, finish at 18 mm, climb 14 mm, then another 9 mm",
+      "target": {
+        "base": 42.0,
+        "waist": 32.0,
+        "top": 18.0,
+        "lower": 14.0,
+        "upper": 9.0
+      },
+      "lookup": false,
+      "passed": false,
+      "outcome": "refused",
+      "reason": "Unknown spatial term 'start'. Rephrase before export."
+    },
+    {
+      "suite": "free",
+      "text": "Give me 30 mm of vertical travel, a circle diameter of 4 mm, and a lateral bend of 5 mm",
+      "target": {
+        "diameter": 4.0,
+        "height": 30.0,
+        "bend": 5.0
+      },
+      "lookup": true,
+      "passed": true,
+      "outcome": "verified",
+      "predicted": {
+        "height": 30.0,
+        "diameter": 4.0,
+        "bend": 5.0
+      },
+      "checks": [
+        true,
+        true
+      ]
+    },
+    {
+      "suite": "free",
+      "text": "I want a solid round strand 4 mm thick, lift it 30 mm, drift 5 mm right",
+      "target": {
+        "diameter": 4.0,
+        "height": 30.0,
+        "bend": 5.0
+      },
+      "lookup": false,
+      "passed": false,
+      "outcome": "refused",
+      "reason": "Unknown spatial term 'solid'. Rephrase before export."
+    },
+    {
+      "suite": "control",
+      "text": "Upper rise 9 mm, 18 mm cap diameter, base top diameter 42 mm, first rise 1.4 cm, waist diameter 32 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Clarify the dimension in base top diameter 42 mm"
+    },
+    {
+      "suite": "control",
+      "text": "Horizontal offset 5 mm, 0.4 cm vertical rod diameter, vertical travel 30 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Conflicting or incomplete dimension label in 0.4 cm vertical rod diameter"
+    },
+    {
+      "suite": "control",
+      "text": "Upper rise 9 mm, 18 mm cap diameter, base diameter 42 mm, upper rise 1.4 cm, waist diameter 32 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Two measurements appear to describe upper"
+    },
+    {
+      "suite": "control",
+      "text": "Horizontal offset 50 mm, 0.4 cm rod diameter, vertical travel 30 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Use a gentle bend and a narrower section."
+    },
+    {
+      "suite": "control",
+      "text": "Horizontal offset 5 , 0.4 cm rod diameter, vertical travel 30 ",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Give exactly one explicit length per clause."
+    },
+    {
+      "suite": "control",
+      "text": "Upper rise 9 mm, 18 mm cap diameter, base diameter 42 mm, first rise 1.4 cm, waist diameter 32 mm, drill a hole",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Use one measurement per clause, with units. Separate clauses with commas."
+    },
+    {
+      "suite": "control",
+      "text": "Horizontal offset along y 5 mm, 0.4 cm rod diameter, vertical travel 30 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Unknown spatial term 'y'. Rephrase before export."
+    },
+    {
+      "suite": "control",
+      "text": "Upper rise 9 mm, -18 mm cap diameter, base diameter 42 mm, first rise 1.4 cm, waist diameter 32 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Give exactly one explicit length per clause."
+    },
+    {
+      "suite": "control",
+      "text": "Horizontal offset 5 mm, 0.4 cm rod radius, vertical travel 30 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Unknown spatial term 'radius'. Rephrase before export."
+    },
+    {
+      "suite": "control",
+      "text": "Upper rise 9 mm, 18 mm cap diameter, base diameter 42 mm, first rise 1.4 cm, waist diameter 32 or 34 mm",
+      "target": null,
+      "lookup": true,
+      "passed": true,
+      "outcome": "refused",
+      "reason": "Use plain dimension labels and positive lengths."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "inputs": [
+    {
+      "artifact_hashes": {
+        "part.FCStd": "1bfec1a7c8d95ccdec9b925d3fb1ee1a087566327ae3cc6e2c0cdc5ce502dc7c",
+        "part.py": "583c3e8766281f5f7135ccb23be49e256ce991e1ab6cd224f567e0518e9f3ee6"
+      },
+      "manifest_sha256": "eec81b66f87058bc05d7fc2cbf9f1691427cbf7505b22f1f05bdfb64ebbf29f6",
+      "ok": true,
+      "path": "results/gen14/demo/native",
+      "records": [
+        {
+          "bounds_mm": [
+            -80.0,
+            -50.0,
+            0.0,
+            80.0,
+            50.0,
+            10.0
+          ],
+          "brep_valid": true,
+          "compared_to_manifest": true,
+          "expected_volume_mm3": 155766.77013425258,
+          "path": "results/gen14/demo/native/part.step",
+          "relative_error": 4.29737420842675e-15,
+          "roots": 1,
+          "sha256": "53e828d44e900273402c1f52ce6221ef0c80e16275a40feb6a4e594362fb0fe6",
+          "topology": {
+            "edge": 60,
+            "face": 28,
+            "shell": 1,
+            "solid": 1,
+            "vertex": 40,
+            "wire": 48
+          },
+          "transferred": 1,
+          "volume_mm3": 155766.77013425325
+        },
+        {
+          "bounds_mm": [
+            -85.0,
+            -55.0,
+            0.0,
+            85.0,
+            55.0,
+            10.0
+          ],
+          "brep_valid": true,
+          "compared_to_manifest": true,
+          "expected_volume_mm3": 182766.77013425258,
+          "path": "results/gen14/demo/native/edit-0.step",
+          "relative_error": 3.662526289725269e-15,
+          "roots": 1,
+          "sha256": "ca994176741f5fcbec38ebe7f256033c84516d670b0565d4abfdc4d4b55a0a0b",
+          "topology": {
+            "edge": 60,
+            "face": 28,
+            "shell": 1,
+            "solid": 1,
+            "vertex": 40,
+            "wire": 48
+          },
+          "transferred": 1,
+          "volume_mm3": 182766.77013425325
+        },
+        {
+          "bounds_mm": [
+            -80.0,
+            -50.0,
+            0.0,
+            80.0,
+            50.0,
+            10.0
+          ],
+          "brep_valid": true,
+          "compared_to_manifest": true,
+          "expected_volume_mm3": 155766.77013425258,
+          "path": "results/gen14/demo/native/edit-1.step",
+          "relative_error": 4.484216565314869e-15,
+          "roots": 1,
+          "sha256": "a94e15f027d4b7e7968b9691e406568494612e3245b360edcd49d17c9c3dc2d7",
+          "topology": {
+            "edge": 60,
+            "face": 28,
+            "shell": 1,
+            "solid": 1,
+            "vertex": 40,
+            "wire": 48
+          },
+          "transferred": 1,
+          "volume_mm3": 155766.77013425328
+        },
+        {
+          "bounds_mm": [
+            -80.0,
+            -50.0,
+            0.0,
+            80.0,
+            50.0,
+            10.0
+          ],
+          "brep_valid": true,
+          "compared_to_manifest": true,
+          "expected_volume_mm3": 155486.77013425264,
+          "path": "results/gen14/demo/native/edit-2.step",
+          "relative_error": 4.866649369729114e-15,
+          "roots": 1,
+          "sha256": "e7394bf4097854550cd41d07d2cdfa1bfc650d4a03b9776bc62a28e60dda5621",
+          "topology": {
+            "edge": 60,
+            "face": 28,
+            "shell": 1,
+            "solid": 1,
+            "vertex": 40,
+            "wire": 48
+          },
+          "transferred": 1,
+          "volume_mm3": 155486.7701342534
+        }
+      ]
+    }
+  ],
+  "ocp": "7.9.3.1",
+  "ok": true,
+  "relative_volume_tolerance": 1e-06,
+  "verified_files": 4
+}

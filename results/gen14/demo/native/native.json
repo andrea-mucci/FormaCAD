@@ -1,0 +1,108 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile001",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile002",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile003",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile004",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile005",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile006",
+      "constraints": 22,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_bottom": "Dimensions.Param_f1_bottom",
+    "f1_diameter": "Dimensions.Param_f1_diameter",
+    "f1_left": "Dimensions.Param_f1_left",
+    "f1_mouth": "Dimensions.Param_f1_mouth",
+    "f1_pitch_x": "Dimensions.Param_f1_pitch_x",
+    "f1_pitch_y": "Dimensions.Param_f1_pitch_y",
+    "f1_recess": "Dimensions.Param_f1_recess",
+    "f7_length": "Dimensions.Param_f7_length",
+    "f7_width": "Dimensions.Param_f7_width",
+    "f7_x": "Dimensions.Param_f7_x",
+    "f7_y": "Dimensions.Param_f7_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "tool1": "Revolution",
+    "result2": "Feature001",
+    "tool3": "Revolution001",
+    "result4": "Feature002",
+    "tool5": "Revolution002",
+    "result6": "Feature003",
+    "tool7": "Revolution003",
+    "result8": "Feature004",
+    "tool9": "Revolution004",
+    "result10": "Feature005",
+    "tool11": "Revolution005",
+    "result12": "Feature006",
+    "tool13": "Extrusion",
+    "result14": "Feature007"
+  },
+  "final": "Feature007",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 155766.77013425258
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "depth": 110,
+        "width": 170
+      },
+      "volume_mm3": 182766.77013425258
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "f1_left": 28,
+        "f1_pitch_x": 46
+      },
+      "volume_mm3": 155766.77013425258
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "f1_bottom": 22,
+        "f1_pitch_y": 56,
+        "f7_length": 34
+      },
+      "volume_mm3": 155486.77013425264
+    }
+  ]
+}

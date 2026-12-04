@@ -1,0 +1,1517 @@
+{
+  "route": "model14",
+  "trace": {
+    "operations": [
+      "plate",
+      "hole",
+      "hole",
+      "pocket",
+      "hole"
+    ],
+    "arguments": [
+      {
+        "owner": 0,
+        "field": "thickness",
+        "link": "copy",
+        "value": [
+          "13",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "depth",
+        "link": "copy",
+        "value": [
+          "77",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "width",
+        "link": "copy",
+        "value": [
+          "149",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "y",
+        "link": "copy",
+        "value": [
+          "-12",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "diameter",
+        "link": "copy",
+        "value": [
+          "13",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "51",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "diameter",
+        "link": "same1",
+        "value": null
+      },
+      {
+        "owner": 2,
+        "field": "x",
+        "link": "opposite1",
+        "value": null
+      },
+      {
+        "owner": 2,
+        "field": "y",
+        "link": "same1",
+        "value": null
+      },
+      {
+        "owner": 3,
+        "field": "diameter",
+        "link": "copy",
+        "value": [
+          "13",
+          "mm"
+        ]
+      },
+      {
+        "owner": 3,
+        "field": "y",
+        "link": "copy",
+        "value": [
+          "9",
+          "mm"
+        ]
+      },
+      {
+        "owner": 3,
+        "field": "recess",
+        "link": "copy",
+        "value": [
+          "2",
+          "mm"
+        ]
+      },
+      {
+        "owner": 3,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "16",
+          "mm"
+        ]
+      },
+      {
+        "owner": 4,
+        "field": "y",
+        "link": "same1",
+        "value": null
+      },
+      {
+        "owner": 4,
+        "field": "diameter",
+        "link": "copy",
+        "value": [
+          "11",
+          "mm"
+        ]
+      },
+      {
+        "owner": 4,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "-16",
+          "mm"
+        ]
+      }
+    ],
+    "evidence": {
+      "plate": [
+        22,
+        27
+      ],
+      "f1": [
+        106,
+        110
+      ],
+      "f2": [
+        199,
+        203
+      ],
+      "f3": [
+        336,
+        342
+      ],
+      "f4": [
+        450,
+        454
+      ],
+      "thickness": {
+        "value": [
+          46,
+          48
+        ],
+        "unit": [
+          49,
+          51
+        ]
+      },
+      "depth": {
+        "value": [
+          62,
+          64
+        ],
+        "unit": [
+          65,
+          67
+        ]
+      },
+      "width": {
+        "value": [
+          78,
+          81
+        ],
+        "unit": [
+          82,
+          84
+        ]
+      },
+      "f1_y": {
+        "value": [
+          126,
+          129
+        ],
+        "unit": [
+          130,
+          132
+        ]
+      },
+      "f1_diameter": {
+        "value": [
+          155,
+          157
+        ],
+        "unit": [
+          158,
+          160
+        ]
+      },
+      "f1_x": {
+        "value": [
+          162,
+          164
+        ],
+        "unit": [
+          165,
+          167
+        ]
+      },
+      "f2_diameter": {
+        "link": [
+          226,
+          243
+        ]
+      },
+      "f2_x": {
+        "link": [
+          259,
+          280
+        ]
+      },
+      "f2_y": {
+        "link": [
+          296,
+          314
+        ]
+      },
+      "f3_diameter": {
+        "value": [
+          365,
+          367
+        ],
+        "unit": [
+          368,
+          370
+        ]
+      },
+      "f3_y": {
+        "value": [
+          386,
+          387
+        ],
+        "unit": [
+          388,
+          390
+        ]
+      },
+      "f3_recess": {
+        "value": [
+          392,
+          393
+        ],
+        "unit": [
+          394,
+          396
+        ]
+      },
+      "f3_x": {
+        "value": [
+          426,
+          428
+        ],
+        "unit": [
+          429,
+          431
+        ]
+      },
+      "f4_y": {
+        "link": [
+          470,
+          488
+        ]
+      },
+      "f4_diameter": {
+        "value": [
+          490,
+          492
+        ],
+        "unit": [
+          493,
+          495
+        ]
+      },
+      "f4_x": {
+        "value": [
+          514,
+          517
+        ],
+        "unit": [
+          518,
+          520
+        ]
+      }
+    },
+    "interpreted_text": "For my drawing, use a plate with thickness of 13 mm, depth of 77 mm, width of 149 mm. I would also like a hole, y needs to be -12 mm, diameter needs to be 13 mm, 51 mm for the x. The drawing needs a hole, diameter should stay tied to feature 1, x should stay opposite to the first, y should stay matching the first. The drawing needs a pocket, diameter needs to be 13 mm, y needs to be 9 mm, 2 mm for the depth, x needs to be 16 mm. Please machine a bore, y should stay matching the first, 11 mm for the diameter, -16 mm for the x.",
+    "pointers": {
+      "depth": {
+        "owner": 0,
+        "source": null,
+        "owners": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99656,
+        "sign_score": 0.99964,
+        "raw_role": "depth"
+      },
+      "f1_diameter": {
+        "owner": 1,
+        "source": null,
+        "owners": [
+          1e-05,
+          0.99975,
+          1e-05,
+          1e-05,
+          0.00022
+        ],
+        "sources": null,
+        "role_score": 0.99963,
+        "sign_score": 0.99995,
+        "raw_role": "diameter"
+      },
+      "f2_diameter": {
+        "owner": 2,
+        "source": 1,
+        "owners": [
+          0.0,
+          0.0,
+          0.99928,
+          0.0,
+          0.00072
+        ],
+        "sources": [
+          0.0,
+          0.99998,
+          2e-05,
+          0.0,
+          0.0
+        ],
+        "role_score": 0.99538,
+        "sign_score": 0.99884,
+        "raw_role": "diameter"
+      },
+      "f3_diameter": {
+        "owner": 3,
+        "source": null,
+        "owners": [
+          0.0,
+          0.0,
+          7e-05,
+          0.99992,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99933,
+        "sign_score": 0.9999,
+        "raw_role": "diameter"
+      },
+      "f4_diameter": {
+        "owner": 4,
+        "source": null,
+        "owners": [
+          0.0,
+          3e-05,
+          0.00137,
+          0.00028,
+          0.99833
+        ],
+        "sources": null,
+        "role_score": 0.99337,
+        "sign_score": 0.99994,
+        "raw_role": "diameter"
+      },
+      "f3_recess": {
+        "owner": 3,
+        "source": null,
+        "owners": [
+          0.00047,
+          6e-05,
+          1e-05,
+          0.99946,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.87974,
+        "sign_score": 0.99998,
+        "raw_role": "recess"
+      },
+      "thickness": {
+        "owner": 0,
+        "source": null,
+        "owners": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.9958,
+        "sign_score": 0.99992,
+        "raw_role": "thickness"
+      },
+      "width": {
+        "owner": 0,
+        "source": null,
+        "owners": [
+          0.99997,
+          0.0,
+          0.0,
+          3e-05,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99983,
+        "sign_score": 0.99991,
+        "raw_role": "width"
+      },
+      "f1_x": {
+        "owner": 1,
+        "source": null,
+        "owners": [
+          5e-05,
+          0.9988,
+          7e-05,
+          0.00059,
+          0.00049
+        ],
+        "sources": null,
+        "role_score": 0.99784,
+        "sign_score": 0.99999,
+        "raw_role": "x"
+      },
+      "f2_x": {
+        "owner": 2,
+        "source": 1,
+        "owners": [
+          0.0,
+          0.0,
+          0.99922,
+          9e-05,
+          0.00069
+        ],
+        "sources": [
+          0.0,
+          0.99996,
+          3e-05,
+          0.0,
+          0.0
+        ],
+        "role_score": 0.99698,
+        "sign_score": 0.99897,
+        "raw_role": "x"
+      },
+      "f3_x": {
+        "owner": 3,
+        "source": null,
+        "owners": [
+          0.00085,
+          8e-05,
+          0.00014,
+          0.99892,
+          1e-05
+        ],
+        "sources": null,
+        "role_score": 0.99683,
+        "sign_score": 0.99995,
+        "raw_role": "x"
+      },
+      "f4_x": {
+        "owner": 4,
+        "source": null,
+        "owners": [
+          0.0,
+          0.0,
+          0.00239,
+          0.0034,
+          0.99421
+        ],
+        "sources": null,
+        "role_score": 0.99652,
+        "sign_score": 0.9999,
+        "raw_role": "x"
+      },
+      "f1_y": {
+        "owner": 1,
+        "source": null,
+        "owners": [
+          0.0,
+          0.99989,
+          1e-05,
+          0.0,
+          0.0001
+        ],
+        "sources": null,
+        "role_score": 0.99984,
+        "sign_score": 0.99985,
+        "raw_role": "y"
+      },
+      "f2_y": {
+        "owner": 2,
+        "source": 1,
+        "owners": [
+          0.0,
+          0.0,
+          0.99873,
+          0.00011,
+          0.00116
+        ],
+        "sources": [
+          0.0,
+          0.99994,
+          5e-05,
+          1e-05,
+          0.0
+        ],
+        "role_score": 0.9971,
+        "sign_score": 0.9997,
+        "raw_role": "y"
+      },
+      "f3_y": {
+        "owner": 3,
+        "source": null,
+        "owners": [
+          0.0,
+          0.00017,
+          1e-05,
+          0.99982,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99982,
+        "sign_score": 0.99989,
+        "raw_role": "y"
+      },
+      "f4_y": {
+        "owner": 4,
+        "source": 1,
+        "owners": [
+          0.0,
+          0.0,
+          0.00202,
+          0.00023,
+          0.99775
+        ],
+        "sources": [
+          0.0,
+          0.99994,
+          2e-05,
+          3e-05,
+          0.0
+        ],
+        "role_score": 0.99887,
+        "sign_score": 0.99745,
+        "raw_role": "y"
+      }
+    },
+    "constrained": true,
+    "parameters": 280588
+  },
+  "request": {
+    "parameters": {
+      "thickness": 13.0,
+      "depth": 77.0,
+      "width": 149.0,
+      "f1_y": -12.0,
+      "f1_diameter": 13.0,
+      "f1_x": 51.0,
+      "f3_diameter": 13.0,
+      "f3_y": 9.0,
+      "f3_recess": 2.0,
+      "f3_x": 16.0,
+      "f4_diameter": 11.0,
+      "f4_x": -16.0
+    },
+    "features": [
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter"
+      },
+      {
+        "kind": "pocket",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "recess": "f3_recess"
+      },
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_x": {
+        "source": "f1_x",
+        "scale": -1,
+        "offset": 0
+      },
+      "f2_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "thickness",
+      "field": "thickness",
+      "source": "13 mm"
+    },
+    {
+      "parameter": "depth",
+      "field": "depth",
+      "source": "77 mm"
+    },
+    {
+      "parameter": "width",
+      "field": "width",
+      "source": "149 mm"
+    },
+    {
+      "parameter": "f1_y",
+      "field": "f1_y",
+      "source": "-12 mm"
+    },
+    {
+      "parameter": "f1_diameter",
+      "field": "f1_diameter",
+      "source": "13 mm"
+    },
+    {
+      "parameter": "f1_x",
+      "field": "f1_x",
+      "source": "51 mm"
+    },
+    {
+      "parameter": "f3_diameter",
+      "field": "f3_diameter",
+      "source": "13 mm"
+    },
+    {
+      "parameter": "f3_y",
+      "field": "f3_y",
+      "source": "9 mm"
+    },
+    {
+      "parameter": "f3_recess",
+      "field": "f3_recess",
+      "source": "2 mm"
+    },
+    {
+      "parameter": "f3_x",
+      "field": "f3_x",
+      "source": "16 mm"
+    },
+    {
+      "parameter": "f4_diameter",
+      "field": "f4_diameter",
+      "source": "11 mm"
+    },
+    {
+      "parameter": "f4_x",
+      "field": "f4_x",
+      "source": "-16 mm"
+    }
+  ],
+  "questions": [],
+  "warnings": [
+    "Review dimension assignments, units and live links."
+  ],
+  "source": "Permutation-trained eight-feature pointer transformer",
+  "reading": null,
+  "support": [
+    "Permutation-trained eight-feature pointer transformer"
+  ],
+  "geometry": {
+    "volume_mm3": 144197.06457977905,
+    "bounds_mm": [
+      -74.5,
+      -38.5,
+      0.0,
+      74.5,
+      38.5,
+      13.0
+    ],
+    "faces": 11
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "prompt": "For my drawing, use a plate with thickness of 13 mm, depth of 77 mm, width of 149 mm. I would also like a hole, y needs to be -12 mm, diameter needs to be 13 mm, 51 mm for the x. The drawing needs a hole, diameter should stay tied to feature 1, x should stay opposite to the first, y should stay matching the first. The drawing needs a pocket, diameter needs to be 13 mm, y needs to be 9 mm, 2 mm for the depth, x needs to be 16 mm. Please machine a bore, y should stay matching the first, 11 mm for the diameter, -16 mm for the x.",
+  "mode": "gen14-whole",
+  "review_required": true,
+  "candidates": [
+    {
+      "route": "model14",
+      "trace": {
+        "operations": [
+          "plate",
+          "hole",
+          "hole",
+          "pocket",
+          "hole"
+        ],
+        "arguments": [
+          {
+            "owner": 0,
+            "field": "thickness",
+            "link": "copy",
+            "value": [
+              "13",
+              "mm"
+            ]
+          },
+          {
+            "owner": 0,
+            "field": "depth",
+            "link": "copy",
+            "value": [
+              "77",
+              "mm"
+            ]
+          },
+          {
+            "owner": 0,
+            "field": "width",
+            "link": "copy",
+            "value": [
+              "149",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "y",
+            "link": "copy",
+            "value": [
+              "-12",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "diameter",
+            "link": "copy",
+            "value": [
+              "13",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "51",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "diameter",
+            "link": "same1",
+            "value": null
+          },
+          {
+            "owner": 2,
+            "field": "x",
+            "link": "opposite1",
+            "value": null
+          },
+          {
+            "owner": 2,
+            "field": "y",
+            "link": "same1",
+            "value": null
+          },
+          {
+            "owner": 3,
+            "field": "diameter",
+            "link": "copy",
+            "value": [
+              "13",
+              "mm"
+            ]
+          },
+          {
+            "owner": 3,
+            "field": "y",
+            "link": "copy",
+            "value": [
+              "9",
+              "mm"
+            ]
+          },
+          {
+            "owner": 3,
+            "field": "recess",
+            "link": "copy",
+            "value": [
+              "2",
+              "mm"
+            ]
+          },
+          {
+            "owner": 3,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "16",
+              "mm"
+            ]
+          },
+          {
+            "owner": 4,
+            "field": "y",
+            "link": "same1",
+            "value": null
+          },
+          {
+            "owner": 4,
+            "field": "diameter",
+            "link": "copy",
+            "value": [
+              "11",
+              "mm"
+            ]
+          },
+          {
+            "owner": 4,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "-16",
+              "mm"
+            ]
+          }
+        ],
+        "evidence": {
+          "plate": [
+            22,
+            27
+          ],
+          "f1": [
+            106,
+            110
+          ],
+          "f2": [
+            199,
+            203
+          ],
+          "f3": [
+            336,
+            342
+          ],
+          "f4": [
+            450,
+            454
+          ],
+          "thickness": {
+            "value": [
+              46,
+              48
+            ],
+            "unit": [
+              49,
+              51
+            ]
+          },
+          "depth": {
+            "value": [
+              62,
+              64
+            ],
+            "unit": [
+              65,
+              67
+            ]
+          },
+          "width": {
+            "value": [
+              78,
+              81
+            ],
+            "unit": [
+              82,
+              84
+            ]
+          },
+          "f1_y": {
+            "value": [
+              126,
+              129
+            ],
+            "unit": [
+              130,
+              132
+            ]
+          },
+          "f1_diameter": {
+            "value": [
+              155,
+              157
+            ],
+            "unit": [
+              158,
+              160
+            ]
+          },
+          "f1_x": {
+            "value": [
+              162,
+              164
+            ],
+            "unit": [
+              165,
+              167
+            ]
+          },
+          "f2_diameter": {
+            "link": [
+              226,
+              243
+            ]
+          },
+          "f2_x": {
+            "link": [
+              259,
+              280
+            ]
+          },
+          "f2_y": {
+            "link": [
+              296,
+              314
+            ]
+          },
+          "f3_diameter": {
+            "value": [
+              365,
+              367
+            ],
+            "unit": [
+              368,
+              370
+            ]
+          },
+          "f3_y": {
+            "value": [
+              386,
+              387
+            ],
+            "unit": [
+              388,
+              390
+            ]
+          },
+          "f3_recess": {
+            "value": [
+              392,
+              393
+            ],
+            "unit": [
+              394,
+              396
+            ]
+          },
+          "f3_x": {
+            "value": [
+              426,
+              428
+            ],
+            "unit": [
+              429,
+              431
+            ]
+          },
+          "f4_y": {
+            "link": [
+              470,
+              488
+            ]
+          },
+          "f4_diameter": {
+            "value": [
+              490,
+              492
+            ],
+            "unit": [
+              493,
+              495
+            ]
+          },
+          "f4_x": {
+            "value": [
+              514,
+              517
+            ],
+            "unit": [
+              518,
+              520
+            ]
+          }
+        },
+        "interpreted_text": "For my drawing, use a plate with thickness of 13 mm, depth of 77 mm, width of 149 mm. I would also like a hole, y needs to be -12 mm, diameter needs to be 13 mm, 51 mm for the x. The drawing needs a hole, diameter should stay tied to feature 1, x should stay opposite to the first, y should stay matching the first. The drawing needs a pocket, diameter needs to be 13 mm, y needs to be 9 mm, 2 mm for the depth, x needs to be 16 mm. Please machine a bore, y should stay matching the first, 11 mm for the diameter, -16 mm for the x.",
+        "pointers": {
+          "depth": {
+            "owner": 0,
+            "source": null,
+            "owners": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99656,
+            "sign_score": 0.99964,
+            "raw_role": "depth"
+          },
+          "f1_diameter": {
+            "owner": 1,
+            "source": null,
+            "owners": [
+              1e-05,
+              0.99975,
+              1e-05,
+              1e-05,
+              0.00022
+            ],
+            "sources": null,
+            "role_score": 0.99963,
+            "sign_score": 0.99995,
+            "raw_role": "diameter"
+          },
+          "f2_diameter": {
+            "owner": 2,
+            "source": 1,
+            "owners": [
+              0.0,
+              0.0,
+              0.99928,
+              0.0,
+              0.00072
+            ],
+            "sources": [
+              0.0,
+              0.99998,
+              2e-05,
+              0.0,
+              0.0
+            ],
+            "role_score": 0.99538,
+            "sign_score": 0.99884,
+            "raw_role": "diameter"
+          },
+          "f3_diameter": {
+            "owner": 3,
+            "source": null,
+            "owners": [
+              0.0,
+              0.0,
+              7e-05,
+              0.99992,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99933,
+            "sign_score": 0.9999,
+            "raw_role": "diameter"
+          },
+          "f4_diameter": {
+            "owner": 4,
+            "source": null,
+            "owners": [
+              0.0,
+              3e-05,
+              0.00137,
+              0.00028,
+              0.99833
+            ],
+            "sources": null,
+            "role_score": 0.99337,
+            "sign_score": 0.99994,
+            "raw_role": "diameter"
+          },
+          "f3_recess": {
+            "owner": 3,
+            "source": null,
+            "owners": [
+              0.00047,
+              6e-05,
+              1e-05,
+              0.99946,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.87974,
+            "sign_score": 0.99998,
+            "raw_role": "recess"
+          },
+          "thickness": {
+            "owner": 0,
+            "source": null,
+            "owners": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.9958,
+            "sign_score": 0.99992,
+            "raw_role": "thickness"
+          },
+          "width": {
+            "owner": 0,
+            "source": null,
+            "owners": [
+              0.99997,
+              0.0,
+              0.0,
+              3e-05,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99983,
+            "sign_score": 0.99991,
+            "raw_role": "width"
+          },
+          "f1_x": {
+            "owner": 1,
+            "source": null,
+            "owners": [
+              5e-05,
+              0.9988,
+              7e-05,
+              0.00059,
+              0.00049
+            ],
+            "sources": null,
+            "role_score": 0.99784,
+            "sign_score": 0.99999,
+            "raw_role": "x"
+          },
+          "f2_x": {
+            "owner": 2,
+            "source": 1,
+            "owners": [
+              0.0,
+              0.0,
+              0.99922,
+              9e-05,
+              0.00069
+            ],
+            "sources": [
+              0.0,
+              0.99996,
+              3e-05,
+              0.0,
+              0.0
+            ],
+            "role_score": 0.99698,
+            "sign_score": 0.99897,
+            "raw_role": "x"
+          },
+          "f3_x": {
+            "owner": 3,
+            "source": null,
+            "owners": [
+              0.00085,
+              8e-05,
+              0.00014,
+              0.99892,
+              1e-05
+            ],
+            "sources": null,
+            "role_score": 0.99683,
+            "sign_score": 0.99995,
+            "raw_role": "x"
+          },
+          "f4_x": {
+            "owner": 4,
+            "source": null,
+            "owners": [
+              0.0,
+              0.0,
+              0.00239,
+              0.0034,
+              0.99421
+            ],
+            "sources": null,
+            "role_score": 0.99652,
+            "sign_score": 0.9999,
+            "raw_role": "x"
+          },
+          "f1_y": {
+            "owner": 1,
+            "source": null,
+            "owners": [
+              0.0,
+              0.99989,
+              1e-05,
+              0.0,
+              0.0001
+            ],
+            "sources": null,
+            "role_score": 0.99984,
+            "sign_score": 0.99985,
+            "raw_role": "y"
+          },
+          "f2_y": {
+            "owner": 2,
+            "source": 1,
+            "owners": [
+              0.0,
+              0.0,
+              0.99873,
+              0.00011,
+              0.00116
+            ],
+            "sources": [
+              0.0,
+              0.99994,
+              5e-05,
+              1e-05,
+              0.0
+            ],
+            "role_score": 0.9971,
+            "sign_score": 0.9997,
+            "raw_role": "y"
+          },
+          "f3_y": {
+            "owner": 3,
+            "source": null,
+            "owners": [
+              0.0,
+              0.00017,
+              1e-05,
+              0.99982,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99982,
+            "sign_score": 0.99989,
+            "raw_role": "y"
+          },
+          "f4_y": {
+            "owner": 4,
+            "source": 1,
+            "owners": [
+              0.0,
+              0.0,
+              0.00202,
+              0.00023,
+              0.99775
+            ],
+            "sources": [
+              0.0,
+              0.99994,
+              2e-05,
+              3e-05,
+              0.0
+            ],
+            "role_score": 0.99887,
+            "sign_score": 0.99745,
+            "raw_role": "y"
+          }
+        },
+        "constrained": true,
+        "parameters": 280588
+      },
+      "request": {
+        "parameters": {
+          "thickness": 13.0,
+          "depth": 77.0,
+          "width": 149.0,
+          "f1_y": -12.0,
+          "f1_diameter": 13.0,
+          "f1_x": 51.0,
+          "f3_diameter": 13.0,
+          "f3_y": 9.0,
+          "f3_recess": 2.0,
+          "f3_x": 16.0,
+          "f4_diameter": 11.0,
+          "f4_x": -16.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          },
+          {
+            "kind": "pocket",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "recess": "f3_recess"
+          },
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_x": {
+            "source": "f1_x",
+            "scale": -1,
+            "offset": 0
+          },
+          "f2_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          }
+        }
+      },
+      "bindings": [
+        {
+          "parameter": "thickness",
+          "field": "thickness",
+          "source": "13 mm"
+        },
+        {
+          "parameter": "depth",
+          "field": "depth",
+          "source": "77 mm"
+        },
+        {
+          "parameter": "width",
+          "field": "width",
+          "source": "149 mm"
+        },
+        {
+          "parameter": "f1_y",
+          "field": "f1_y",
+          "source": "-12 mm"
+        },
+        {
+          "parameter": "f1_diameter",
+          "field": "f1_diameter",
+          "source": "13 mm"
+        },
+        {
+          "parameter": "f1_x",
+          "field": "f1_x",
+          "source": "51 mm"
+        },
+        {
+          "parameter": "f3_diameter",
+          "field": "f3_diameter",
+          "source": "13 mm"
+        },
+        {
+          "parameter": "f3_y",
+          "field": "f3_y",
+          "source": "9 mm"
+        },
+        {
+          "parameter": "f3_recess",
+          "field": "f3_recess",
+          "source": "2 mm"
+        },
+        {
+          "parameter": "f3_x",
+          "field": "f3_x",
+          "source": "16 mm"
+        },
+        {
+          "parameter": "f4_diameter",
+          "field": "f4_diameter",
+          "source": "11 mm"
+        },
+        {
+          "parameter": "f4_x",
+          "field": "f4_x",
+          "source": "-16 mm"
+        }
+      ],
+      "questions": [],
+      "warnings": [
+        "Review dimension assignments, units and live links."
+      ],
+      "source": "Permutation-trained eight-feature pointer transformer",
+      "reading": null,
+      "support": [
+        "Permutation-trained eight-feature pointer transformer"
+      ],
+      "geometry": {
+        "volume_mm3": 144197.06457977905,
+        "bounds_mm": [
+          -74.5,
+          -38.5,
+          0.0,
+          74.5,
+          38.5,
+          13.0
+        ],
+        "faces": 11
+      },
+      "initial_rank": 1,
+      "id": 1,
+      "prompt": "For my drawing, use a plate with thickness of 13 mm, depth of 77 mm, width of 149 mm. I would also like a hole, y needs to be -12 mm, diameter needs to be 13 mm, 51 mm for the x. The drawing needs a hole, diameter should stay tied to feature 1, x should stay opposite to the first, y should stay matching the first. The drawing needs a pocket, diameter needs to be 13 mm, y needs to be 9 mm, 2 mm for the depth, x needs to be 16 mm. Please machine a bore, y should stay matching the first, 11 mm for the diameter, -16 mm for the x.",
+      "mode": "gen14-whole",
+      "review_required": true
+    }
+  ],
+  "clarification": null,
+  "selection": {
+    "attempted": 1,
+    "distinct": 1,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "Permutation-trained eight-feature pointer transformer",
+    "rejected": []
+  },
+  "policy": {
+    "action": "pass",
+    "evidence": [],
+    "conflicts": {},
+    "removed": [],
+    "learned": {
+      "decision": "pass",
+      "reason": "no competing choices"
+    }
+  }
+}

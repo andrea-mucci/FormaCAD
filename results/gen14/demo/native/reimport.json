@@ -1,0 +1,28 @@
+[
+  {
+    "edit": {},
+    "relative_difference": 0.0
+  },
+  {
+    "edit": {
+      "width": 170,
+      "depth": 110
+    },
+    "relative_difference": 0.0
+  },
+  {
+    "edit": {
+      "f1_left": 28,
+      "f1_pitch_x": 46
+    },
+    "relative_difference": 0.0
+  },
+  {
+    "edit": {
+      "f1_bottom": 22,
+      "f1_pitch_y": 56,
+      "f7_length": 34
+    },
+    "relative_difference": 0.0
+  }
+]

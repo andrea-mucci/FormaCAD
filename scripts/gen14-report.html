@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD · Gen-14 evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#172d39;font:16px/1.52 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:3vw 5vw 5rem}header{border-top:5px solid #096859;padding-top:1.2rem}small{letter-spacing:.1em;color:#086253;font-weight:700}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.04em;margin:.5em 0}h2{margin:2rem 0 .5rem}p{max-width:80ch}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}article,details,aside{background:white;border:1px solid #c8d4d4;border-radius:7px;padding:1rem}strong{display:block;font-size:1.8rem;color:#086253}label{display:inline-grid;gap:.2rem;margin:.3rem .6rem .3rem 0}select,input,button{font:inherit;padding:.45rem;border:1px solid #60747b;border-radius:4px;background:white;color:inherit;max-width:100%}summary,button{cursor:pointer}button:disabled{opacity:.45}details{margin:.4rem 0;overflow-wrap:anywhere}summary,#stats{font-weight:600}a{color:#075f52}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{padding:.45rem;text-align:right;border-bottom:1px solid #d5dcdc;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}.matrix{display:grid;grid-template-columns:repeat(15,minmax(33px,1fr));gap:4px;min-width:580px;margin:.6rem 0}.matrix button{padding:.28rem 0;font-size:.88rem;border:0}.good{background:#006553;color:white}.miss{background:#ecd3ab;color:#442900}.partial{background:#aadad0;color:#12342e}aside{margin:.7rem 0;overflow-wrap:anywhere}#details p{margin:.3rem 0}
+</style>
+<main><header><small>FORMACAD &nbsp; / &nbsp; GEN-14</small><h1>Does the order of dimensions matter?</h1>
+<p>Thirty new plate designs were each described six times. Only the order of width, depth and thickness changes within each group. A success requires the expected editable graph and matching solids before and after an edit.</p></header>
+<section id="summary"></section>
+<h2>Explore a design</h2>
+<label>Reader<select id="reader"><option value="gen14">Gen-14 combined</option><option value="gen13">Gen-13 combined</option><option value="reader14">Gen-14 plate reader alone</option></select></label>
+<p>Each button shows how many of six orders worked for one design. Select a design and an order to inspect the prompt and decisions. W means width, D depth and T thickness.</p>
+<div class="scroll"><div id="matrix" class="matrix"></div></div><div id="order"></div><aside id="details"></aside>
+<h2>Advanced operations</h2>
+<p>The advanced plate reader predicts operations, placement references and patterns. The separate spatial reader assigns dimensions to a ruled loft or a bent sweep. Both rely on bounded CAD compilers. The two combined prose rows show a rule added after inspecting failures. Treat those ten cases as development data. These generated tests do not measure performance with independent designers.</p>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Cases</th><th>Passed</th><th>Incorrect proposals</th></tr></thead><tbody id="ops"></tbody></table></div>
+<h2>Compare individual requests</h2>
+<p>Language suites count refusals or questions as correct on invalid controls only. Historical tasks retain their original criteria. Earlier results use published Gen-13 decisions. The new order tests rerun both systems. Repeated phrasings share designs.</p>
+<label>Collection<select id="group"></select></label><label>Suite<select id="suite"></select></label><label>Outcome<select id="filter"><option value="">All decisions</option><option value="gain">New passes</option><option value="loss">Regressions</option><option value="fail">Gen-14 failures</option><option value="wrong">Incorrect direct proposals</option></select></label><label>Prompt contains<input type="search" id="query"></label>
+<p id="stats" aria-live="polite"></p><div id="list"></div><button id="prev">Previous</button> <span id="page"></span> <button id="next">Next</button>
+<p><a href="https://github.com/andrea-mucci/FormaCAD/blob/main/GEN14.md">Methods, limitations and reproduction</a></p></main>
+<script>
+const d=/*DATA*/, $=id=>document.getElementById(id);
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+const names={gen13:'Gen-13 combined',gen14:'Gen-14 combined',reader14:'Gen-14 plate reader alone'};
+const groups=Object.entries(d.orders);
+const count=(order,v)=>Object.values(order).filter(i=>d.rows[i].scores[v].passed).length;
+for(const [v,label] of Object.entries(names)){
+ const scores=groups.map(([,row])=>count(row,v)),a=add($('summary'),'article',label);
+ add(a,'strong',scores.filter(n=>n===6).length+' / 30');add(a,'div','designs correct in all six orders');add(a,'div',scores.reduce((a,b)=>a+b,0)+' / 180 individual requests')
+}
+function describe(parent,row){
+ add(parent,'p',row.prompt);
+ for(const [v,s] of Object.entries(row.scores))add(parent,'p',names[v]+' · '+s.outcome+(s.route?' · '+s.route:'')+(s.reason?' · '+s.reason:''))
+}
+function choose(id){
+ $('order').replaceChildren();add($('order'),'p','Design '+id);
+ const select=key=>{$('details').replaceChildren();add($('details'),'b',key.toUpperCase());describe($('details'),d.rows[d.orders[id][key]])};
+ const keys=Object.keys(d.orders[id]).sort();for(const k of keys){const b=add($('order'),'button',k.toUpperCase()+' '+(d.rows[d.orders[id][k]].scores[$('reader').value].passed?'✓':'×'));b.onclick=()=>select(k)}select(keys[0])
+}
+function draw(){
+ $('matrix').replaceChildren();for(const [id,order] of groups){const n=count(order,$('reader').value),b=add($('matrix'),'button',n+'/6');b.className=n===6?'good':n?'partial':'miss';b.title='Design '+id;b.setAttribute('aria-label',b.title+' · '+n+' of six');b.onclick=()=>choose(id)}
+ choose(groups[0][0])
+}
+$('reader').onchange=draw;draw();
+function op(label,n,passed,wrong){const tr=add($('ops'),'tr','');for(const v of [label,n,passed,wrong])add(tr,'td',v)}
+for(const [name,s] of Object.entries(d.advanced))op('Plate · '+name,s.n,s.advanced14.passed,s.advanced14.wrong_direct);
+for(const [name,s] of [['Combined prose before correction',d.before],['Combined prose after correction',d.after]])op(name,s.n,s.passed,s.wrong_direct);
+for(const [name,s] of Object.entries(d.spatial))op('Spatial · '+name,s.n,s.passed,s.wrong);
+let page=0;
+function option(id,v,label=v){add($(id),'option',label).value=v}
+for(const g of new Set(d.rows.map(r=>r.group)))option('group',g);
+$('group').value='New order tests';
+function suites(){
+ $('suite').replaceChildren();option('suite','','All suites');
+ for(const s of [...new Set(d.rows.filter(r=>r.group===$('group').value).map(r=>r.suite))].sort())option('suite',s);
+ $('suite').value='';show()
+}
+function show(n=0){
+ const f=$('filter').value,needle=$('query').value.toLowerCase();
+ const rows=d.rows.filter(r=>{const a=r.scores.gen13,b=r.scores.gen14;return r.group===$('group').value&&(!$('suite').value||r.suite===$('suite').value)&&r.prompt.toLowerCase().includes(needle)&&(!f||({gain:!a.passed&&b.passed,loss:a.passed&&!b.passed,fail:!b.passed,wrong:['incorrect','wrong_direct'].includes(b.outcome)})[f])});
+ const pages=Math.max(1,Math.ceil(rows.length/20));page=Math.min(pages-1,Math.max(0,n));
+ $('stats').textContent=rows.length+' cases · '+rows.filter(r=>r.scores.gen13.passed).length+' passed in Gen-13 · '+rows.filter(r=>r.scores.gen14.passed).length+' passed in Gen-14';
+ $('list').replaceChildren();
+ for(const r of rows.slice(page*20,page*20+20)){
+  const a=add($('list'),'details','');add(a,'summary',r.suite+' · '+r.scores.gen13.outcome+' → '+r.scores.gen14.outcome+' · '+(r.scores.gen14.passed?'pass':'fail'));describe(a,r)
+ }
+ $('prev').disabled=!page;$('next').disabled=page===pages-1;$('page').textContent=(page+1)+' / '+pages;
+}
+$('group').onchange=suites;for(const k of ['suite','filter','query'])$(k).oninput=()=>show();
+$('prev').onclick=()=>show(page-1);$('next').onclick=()=>show(page+1);suites();
+</script></html>

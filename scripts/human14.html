@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>FormaCAD · Describe this part</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#183447;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:clamp(12px,4vw,42px)}
+small{color:#006554;letter-spacing:.1em;font-weight:700}h1{font-size:clamp(26px,5vw,44px);line-height:1.12;margin:.4em 0}
+h2{font-size:1.25rem;margin-top:0}p{max-width:78ch}
+section{background:white;padding:clamp(12px,3vw,26px);border-radius:12px;margin:18px 0}
+svg{width:100%;display:block;margin:16px auto;max-height:320px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #dce8ed}
+b{color:#006554}label{display:block;margin:14px 0}
+textarea,input[type=text],button{font:inherit;padding:10px;border:1px solid #577181;border-radius:6px}
+textarea{display:block;width:100%;min-height:180px}textarea[readonly]{background:#f2f6f7}
+input[type=text]{display:block;max-width:100%}button{cursor:pointer;background:#006554;color:white}
+button:disabled{opacity:.5;cursor:default}#status{font-weight:600}
+</style></head>
+<body><main><small>FORMACAD &nbsp; / &nbsp; VOLUNTARY STUDY</small>
+<h1>How would you ask for this part?</h1>
+<p>Write two requests in your own English, working alone without AI assistance. Start with the wording you would normally use. Include enough information to build and edit the pictured design. You can stop at any time.</p>
+<p>This offline page never uploads your work. If you choose to participate, share the downloaded file privately with your collector. Leave out identifying or confidential information. Your wording and any resulting model weights stay private. Only anonymous aggregate results may be shared. Ask your collector about retention before taking part.</p>
+<p><strong>Permitted use · {{scope}}</strong></p>
+<section><h2>Top view · All dimensions in mm</h2>
+<p>Plate width along X <b>{{width}}</b> · depth along Y <b>{{depth}}</b> · thickness <b>{{thickness}}</b></p>
+<svg role="img" aria-label="Numbered features on the plate. The table gives every dimension." viewBox="{{view}}">{{shapes}}</svg>
+<p>The centre is the origin. Positive X points right and positive Y points up. Dimensions on the top face are measured at each feature centre. Raised heights and pocket depths start from that face.</p>
+<div style="overflow:auto"><table><thead><tr><th>ID</th><th>Feature</th><th>X</th><th>Y</th><th>Size</th></tr></thead><tbody>{{rows}}</tbody></table></div>
+<p><b>↔</b> marks a live link. Keep that value equal to the named source when edited. A minus sign reverses the source. Every unlinked value stays independent even when two current values happen to match.</p>
+</section>
+<form id="form" autocomplete="off">
+<section><h2>1 &nbsp; Your own wording</h2>
+<label>Assigned anonymous writer code<input id="author" type="text" required maxlength="40"></label>
+<label>Your first request<textarea id="natural" required maxlength="3000"></textarea></label>
+<button id="lock" type="button" disabled>Keep my first request and continue</button>
+<p id="notice">Use 2–40 letters, digits, underscores or hyphens for your code. The first request locks when you continue. Closing or reloading the page loses your work.</p>
+</section>
+<section id="second" hidden><h2>2 &nbsp; Change the order</h2>
+<p>Ask for the same editable part again, as a standalone request. Change the order in which you give the plate dimensions and some feature measurements. Keep the same sequence of features as in your first request. Use wording that makes sense to you.</p>
+<label>Your second request<textarea id="reordered" required maxlength="3000"></textarea></label>
+<label><input type="checkbox" id="human_authored"> I wrote both descriptions independently without AI assistance.</label>
+<label><input type="checkbox" id="rights_confirmed"> I have the right to contribute both texts.</label>
+<label><input type="checkbox" id="consent_local_use"> I agree to {{scope}} under the terms above.</label>
+<button id="save" disabled>Download both requests</button>
+</section>
+<p id="status" role="status"></p>
+</form></main>
+<script>
+const card={{payload}},el=id=>document.getElementById(id),flags=['human_authored','rights_confirmed','consent_local_use'];
+let first=null;
+const valid=t=>t.trim().length>=5 && t.length<=3000 && /[a-z0-9]/i.test(t) && !/@|https?:\/\//i.test(t);
+function refresh(reset){
+ if(reset)for(const id of flags)el(id).checked=false;
+ el('lock').disabled=!!first||!/^[A-Za-z0-9_-]{2,40}$/.test(el('author').value)||!valid(el('natural').value);
+ const second=el('reordered').value;
+ el('save').disabled=!first||!valid(second)||second.trim()===first.natural.trim()||!flags.every(id=>el(id).checked);
+}
+el('lock').onclick=()=>{
+ refresh(false);if(el('lock').disabled)return;
+ first={author:el('author').value,natural:el('natural').value};
+ for(const id of ['author','natural'])el(id).readOnly=true;
+ el('lock').hidden=true;el('notice').textContent='First request kept in this page. Download both requests below before closing.';
+ el('second').hidden=false;refresh(true);el('reordered').focus();
+};
+el('form').oninput=e=>refresh(!flags.includes(e.target.id));
+el('form').onsubmit=async e=>{
+ e.preventDefault();refresh(false);if(el('save').disabled)return;
+ const row={...card,...first,reordered:el('reordered').value};
+ for(const id of flags)row[id]=true;
+ refresh(true);
+ try{
+  const data=JSON.stringify([row.design_sha256,row.author,row.natural,row.reordered]);
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data));
+  row.response_sha256=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(row)+'\n'],{type:'application/x-ndjson'}));
+  const a=document.createElement('a');a.href=url;a.download='formacad14-'+row.layout+'-'+row.author+'.jsonl';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  el('status').textContent='Download requested. Check the file before closing. Nothing was uploaded.';
+ }catch{el('status').textContent='Could not create the file. Keep your text and try a browser that supports Web Crypto for local files.'}
+};
+refresh(true);
+</script></body></html>

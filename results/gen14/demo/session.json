@@ -1,0 +1,1275 @@
+{
+  "version": 11,
+  "initial": {
+    "parameters": {
+      "width": 150.0,
+      "depth": 100.0,
+      "thickness": 10.0,
+      "f1_left": 25.0,
+      "f1_bottom": 20.0,
+      "f1_diameter": 5.0,
+      "f1_mouth": 10.0,
+      "f1_recess": 3.0,
+      "f1_pitch_x": 50.0,
+      "f1_pitch_y": 60.0,
+      "f7_x": 0.0,
+      "f7_y": 0.0,
+      "f7_length": 30.0,
+      "f7_width": 7.0
+    },
+    "features": [
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "mouth": "f1_mouth",
+        "recess": "f1_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter",
+        "mouth": "f2_mouth",
+        "recess": "f2_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "mouth": "f3_mouth",
+        "recess": "f3_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "mouth": "f4_mouth",
+        "recess": "f4_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f5_x",
+        "y": "f5_y",
+        "diameter": "f5_diameter",
+        "mouth": "f5_mouth",
+        "recess": "f5_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f6_x",
+        "y": "f6_y",
+        "diameter": "f6_diameter",
+        "mouth": "f6_mouth",
+        "recess": "f6_recess"
+      },
+      {
+        "kind": "slot_x",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f7_x",
+        "y": "f7_y",
+        "length": "f7_length",
+        "width": "f7_width"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f1_x": {
+        "terms": [
+          {
+            "source": "width",
+            "scale": -0.5
+          },
+          {
+            "source": "f1_left",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f1_y": {
+        "terms": [
+          {
+            "source": "depth",
+            "scale": -0.5
+          },
+          {
+            "source": "f1_bottom",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f2_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f2_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f3_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_x": {
+        "source": "f1_x",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f4_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f6_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f6_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "request": {
+    "parameters": {
+      "width": 160.0,
+      "depth": 100.0,
+      "thickness": 10.0,
+      "f1_left": 25.0,
+      "f1_bottom": 20.0,
+      "f1_diameter": 5.0,
+      "f1_mouth": 10.0,
+      "f1_recess": 3.0,
+      "f1_pitch_x": 52.0,
+      "f1_pitch_y": 60.0,
+      "f7_x": 0.0,
+      "f7_y": 0.0,
+      "f7_length": 30.0,
+      "f7_width": 7.0
+    },
+    "features": [
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "mouth": "f1_mouth",
+        "recess": "f1_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter",
+        "mouth": "f2_mouth",
+        "recess": "f2_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "mouth": "f3_mouth",
+        "recess": "f3_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "mouth": "f4_mouth",
+        "recess": "f4_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f5_x",
+        "y": "f5_y",
+        "diameter": "f5_diameter",
+        "mouth": "f5_mouth",
+        "recess": "f5_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f6_x",
+        "y": "f6_y",
+        "diameter": "f6_diameter",
+        "mouth": "f6_mouth",
+        "recess": "f6_recess"
+      },
+      {
+        "kind": "slot_x",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f7_x",
+        "y": "f7_y",
+        "length": "f7_length",
+        "width": "f7_width"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f1_x": {
+        "terms": [
+          {
+            "source": "width",
+            "scale": -0.5
+          },
+          {
+            "source": "f1_left",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f1_y": {
+        "terms": [
+          {
+            "source": "depth",
+            "scale": -0.5
+          },
+          {
+            "source": "f1_bottom",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f2_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f2_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f3_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_x": {
+        "source": "f1_x",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f4_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f6_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f6_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "focus": "f1_pitch_x",
+  "pending": null,
+  "undo": [
+    {
+      "request": {
+        "parameters": {
+          "width": 150.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_left": 25.0,
+          "f1_bottom": 20.0,
+          "f1_diameter": 5.0,
+          "f1_mouth": 10.0,
+          "f1_recess": 3.0,
+          "f1_pitch_x": 50.0,
+          "f1_pitch_y": 60.0,
+          "f7_x": 0.0,
+          "f7_y": 0.0,
+          "f7_length": 30.0,
+          "f7_width": 7.0
+        },
+        "features": [
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "mouth": "f1_mouth",
+            "recess": "f1_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter",
+            "mouth": "f2_mouth",
+            "recess": "f2_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "mouth": "f3_mouth",
+            "recess": "f3_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter",
+            "mouth": "f4_mouth",
+            "recess": "f4_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "diameter": "f5_diameter",
+            "mouth": "f5_mouth",
+            "recess": "f5_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "diameter": "f6_diameter",
+            "mouth": "f6_mouth",
+            "recess": "f6_recess"
+          },
+          {
+            "kind": "slot_x",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f7_x",
+            "y": "f7_y",
+            "length": "f7_length",
+            "width": "f7_width"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f1_x": {
+            "terms": [
+              {
+                "source": "width",
+                "scale": -0.5
+              },
+              {
+                "source": "f1_left",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f1_y": {
+            "terms": [
+              {
+                "source": "depth",
+                "scale": -0.5
+              },
+              {
+                "source": "f1_bottom",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f2_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f2_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f3_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_x": {
+            "source": "f1_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f4_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f6_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f6_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          }
+        }
+      },
+      "focus": null
+    },
+    {
+      "request": {
+        "parameters": {
+          "width": 160.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_left": 25.0,
+          "f1_bottom": 20.0,
+          "f1_diameter": 5.0,
+          "f1_mouth": 10.0,
+          "f1_recess": 3.0,
+          "f1_pitch_x": 50.0,
+          "f1_pitch_y": 60.0,
+          "f7_x": 0.0,
+          "f7_y": 0.0,
+          "f7_length": 30.0,
+          "f7_width": 7.0
+        },
+        "features": [
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "mouth": "f1_mouth",
+            "recess": "f1_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter",
+            "mouth": "f2_mouth",
+            "recess": "f2_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "mouth": "f3_mouth",
+            "recess": "f3_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter",
+            "mouth": "f4_mouth",
+            "recess": "f4_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "diameter": "f5_diameter",
+            "mouth": "f5_mouth",
+            "recess": "f5_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "diameter": "f6_diameter",
+            "mouth": "f6_mouth",
+            "recess": "f6_recess"
+          },
+          {
+            "kind": "slot_x",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f7_x",
+            "y": "f7_y",
+            "length": "f7_length",
+            "width": "f7_width"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f1_x": {
+            "terms": [
+              {
+                "source": "width",
+                "scale": -0.5
+              },
+              {
+                "source": "f1_left",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f1_y": {
+            "terms": [
+              {
+                "source": "depth",
+                "scale": -0.5
+              },
+              {
+                "source": "f1_bottom",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f2_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f2_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f3_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_x": {
+            "source": "f1_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f4_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f6_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f6_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          }
+        }
+      },
+      "focus": "width"
+    }
+  ],
+  "history": [
+    {
+      "text": "set plate width to 160 mm",
+      "status": "applied",
+      "reply": "width = 160 mm (independent). Review the resulting design.",
+      "changed_mm": {
+        "width": 160.0,
+        "f1_x": -55.0,
+        "f2_x": -5.0,
+        "f3_x": 45.0,
+        "f4_x": -55.0,
+        "f5_x": -5.0,
+        "f6_x": 45.0
+      },
+      "request_sha256": "d3490a5c9c6bcdfa3945de0e00ca1695b1cb8106b3bc8d919e6a73316eaea334",
+      "route": "grammar",
+      "command": "set plate width to 160 mm",
+      "trace": {}
+    },
+    {
+      "text": "set parameter f1_pitch_x to 52 mm",
+      "status": "applied",
+      "reply": "f1_pitch_x = 52 mm (independent). Review the resulting design.",
+      "changed_mm": {
+        "f1_pitch_x": 52.0,
+        "f2_x": -3.0,
+        "f3_x": 49.0,
+        "f5_x": -3.0,
+        "f6_x": 49.0
+      },
+      "request_sha256": "49729fc5f9cb180647e113dc2f59f4a2147ffdb035365c938fa42b9adf3b4c3f",
+      "route": "grammar",
+      "command": "set parameter f1_pitch_x to 52 mm",
+      "trace": {}
+    }
+  ],
+  "status": "applied",
+  "reply": "f1_pitch_x = 52 mm (independent). Review the resulting design."
+}

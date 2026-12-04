@@ -84,7 +84,7 @@ function add(parent,tag,text=''){
   const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;
 }
 $('prompt').textContent=q.prompt;
-if(['model8','model9','model10','model11','model12','model13','draft13','explicit12','linked12'].includes(q.route) && q.trace?.evidence){
+if(['model8','model9','model10','model11','model12','model13','model14','advanced14','linked14','draft13','explicit12','linked12'].includes(q.route) && q.trace?.evidence){
   $('evidence').hidden=false;
   const chars=Array.from(q.trace.interpreted_text), reading=$('reading');
   reading.textContent=chars.join('');
@@ -143,7 +143,7 @@ if(q.feedback?.tested){
 }
 if(q.route)add($('sources'),'p','Operation source · '+q.route);
 if(q.pipeline)add($('sources'),'p','Selected pipeline · '+q.pipeline);
-for(const [label,info] of [['Whole program',['whole6','whole7','explicit7','model8','model9','model10','model11','model12','model13','draft13','explicit12','linked12'].includes(q.route)?q.trace:null],['Language normalization',q.normalization],['Repair search and original program',q.repair_report],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole","gen7","gen7-whole","gen8","gen8-whole","gen9","gen9-whole","gen10","gen10-whole","gen11","gen11-whole","gen12","gen12-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
+for(const [label,info] of [['Whole program',['whole6','whole7','explicit7','model8','model9','model10','model11','model12','model13','model14','advanced14','linked14','draft13','explicit12','linked12'].includes(q.route)?q.trace:null],['Language normalization',q.normalization],['Repair search and original program',q.repair_report],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole","gen7","gen7-whole","gen8","gen8-whole","gen9","gen9-whole","gen10","gen10-whole","gen11","gen11-whole","gen12","gen12-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
   if(!info||!Object.keys(info).length)continue;
   add($('sources'),'h3',label);
   const pre=add($('sources'),'pre',JSON.stringify(info,null,2));pre.setAttribute('style','white-space:pre-wrap;overflow-wrap:anywhere');

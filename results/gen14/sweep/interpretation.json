@@ -1,0 +1,43 @@
+{
+  "assignments": [
+    {
+      "field": "bend",
+      "mm": 5.0,
+      "phrase": "horizontal offset 5 mm",
+      "score": 0.99912029504776,
+      "tokens": [
+        "horizontal",
+        "offset"
+      ]
+    },
+    {
+      "field": "diameter",
+      "mm": 4.0,
+      "phrase": "0.4 cm rod diameter",
+      "score": 0.9989312291145325,
+      "tokens": [
+        "rod",
+        "diameter"
+      ]
+    },
+    {
+      "field": "height",
+      "mm": 30.0,
+      "phrase": "vertical travel 30 mm",
+      "score": 0.9990076422691345,
+      "tokens": [
+        "vertical",
+        "travel"
+      ]
+    }
+  ],
+  "command": "Sweep a 4.0 mm diameter circle up 30.0 mm, bending 5.0 mm along X",
+  "operation": "sweep",
+  "parameters": {
+    "bend": 5.0,
+    "diameter": 4.0,
+    "height": 30.0
+  },
+  "prompt": "Horizontal offset 5 mm, 0.4 cm rod diameter, vertical travel 30 mm",
+  "score": 0.9997400641441345
+}

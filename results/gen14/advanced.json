@@ -1,0 +1,3734 @@
+{
+  "weights": "36993b3a4130b1546fee45a82aa8bf60355965f1e2c5355d2fb53ea196c2cf04",
+  "training": 4800,
+  "overlap": 0,
+  "scope": "Synthetic trials on 20 layouts. Overlap counts exact first operation strings in training. Gen-13 uses the full parser. Advanced14 uses only the new operation reader. Verification requires nominal and edited geometry with the named edit drivers. Advanced14 must also recover the gold phrase labels.",
+  "totals": {
+    "controls": {
+      "n": 20,
+      "gen13": {
+        "passed": 20,
+        "verified": 0,
+        "wrong_direct": 0,
+        "refused": 20,
+        "asked": 0
+      },
+      "advanced14": {
+        "passed": 20,
+        "verified": 0,
+        "wrong_direct": 0,
+        "refused": 20,
+        "asked": 0
+      }
+    },
+    "ordered": {
+      "n": 20,
+      "gen13": {
+        "passed": 0,
+        "verified": 0,
+        "wrong_direct": 0,
+        "refused": 20,
+        "asked": 0
+      },
+      "advanced14": {
+        "passed": 20,
+        "verified": 20,
+        "wrong_direct": 0,
+        "refused": 0,
+        "asked": 0
+      }
+    },
+    "prose": {
+      "n": 10,
+      "gen13": {
+        "passed": 0,
+        "verified": 0,
+        "wrong_direct": 4,
+        "refused": 2,
+        "asked": 4
+      },
+      "advanced14": {
+        "passed": 0,
+        "verified": 0,
+        "wrong_direct": 0,
+        "refused": 10,
+        "asked": 0
+      }
+    },
+    "reordered": {
+      "n": 20,
+      "gen13": {
+        "passed": 0,
+        "verified": 0,
+        "wrong_direct": 0,
+        "refused": 20,
+        "asked": 0
+      },
+      "advanced14": {
+        "passed": 20,
+        "verified": 20,
+        "wrong_direct": 0,
+        "refused": 0,
+        "asked": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "suite": "ordered",
+      "pair": "counterbore-0",
+      "text": "Plate 160 x 104 x 12 mm. counterbored hole, from the left edge 28 mm, from the bottom edge 22 mm, pilot 5 mm, mouth 10 mm, depth 3 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "counterbore",
+          "left",
+          "bottom",
+          "diameter",
+          "mouth",
+          "recess",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "counterbore",
+      "width": 160,
+      "depth": 104,
+      "grid": false,
+      "sizes": [
+        5,
+        10,
+        3
+      ],
+      "edit": {
+        "width": 164,
+        "depth": 108,
+        "f1_pitch_x": 49,
+        "f1_diameter": 6
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "counterbore",
+            "left",
+            "bottom",
+            "diameter",
+            "mouth",
+            "recess",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "counterbore-0",
+      "text": "Plate 160 x 104 x 12 mm. 2.8 cm from left edge, the depth of 0.3 cm, make the counterbored hole, 2.2 cm from bottom edge, the pilot of 0.5 cm, the mouth of 1 cm, the columns of 3, the column spacing of 5.2 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "left",
+          "recess",
+          "counterbore",
+          "bottom",
+          "diameter",
+          "mouth",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "counterbore",
+      "width": 160,
+      "depth": 104,
+      "grid": false,
+      "sizes": [
+        5,
+        10,
+        3
+      ],
+      "edit": {
+        "width": 164,
+        "depth": 108,
+        "f1_pitch_x": 49,
+        "f1_diameter": 6
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "left",
+            "recess",
+            "counterbore",
+            "bottom",
+            "diameter",
+            "mouth",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "counterbore-0",
+      "text": "Plate 160 x 104 x 12 mm. counterbored hole, from the left edge 28 mm, from the bottom edge 22 mm, pilot 5 mm, mouth 10 mm, depth 3 mm, 3 columns, column spacing 1 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 1 mm"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "counterbore-1",
+      "text": "Plate 160 x 104 x 12 mm. counterbored hole, from the right edge 132 mm, from the top edge 82 mm, pilot 5 mm, mouth 10 mm, depth 3 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "counterbore",
+          "right",
+          "top",
+          "diameter",
+          "mouth",
+          "recess",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "counterbore",
+      "width": 160,
+      "depth": 104,
+      "grid": true,
+      "sizes": [
+        5,
+        10,
+        3
+      ],
+      "edit": {
+        "width": 164,
+        "depth": 108,
+        "f1_pitch_x": 49,
+        "f1_diameter": 6,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "counterbore",
+            "right",
+            "top",
+            "diameter",
+            "mouth",
+            "recess",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "counterbore-1",
+      "text": "Plate 160 x 104 x 12 mm. the row spacing of 6 cm, the depth of 0.3 cm, 8.2 cm from top edge, make the counterbored hole, 13.2 cm from right edge, the mouth of 1 cm, the columns of 3, the pilot of 0.5 cm, the column spacing of 5.2 cm, the rows of 2. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "pitch_y",
+          "recess",
+          "top",
+          "counterbore",
+          "right",
+          "mouth",
+          "count_x",
+          "diameter",
+          "pitch_x",
+          "count_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "counterbore",
+      "width": 160,
+      "depth": 104,
+      "grid": true,
+      "sizes": [
+        5,
+        10,
+        3
+      ],
+      "edit": {
+        "width": 164,
+        "depth": 108,
+        "f1_pitch_x": 49,
+        "f1_diameter": 6,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_y",
+            "recess",
+            "top",
+            "counterbore",
+            "right",
+            "mouth",
+            "count_x",
+            "diameter",
+            "pitch_x",
+            "count_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "counterbore-1",
+      "text": "Plate 160 x 104 x 12 mm. counterbored hole, from the right edge 132 mm, from the top edge 82 mm, pilot 5 mm, mouth 10 mm, depth 3 mm, 3 mm columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns",
+        "3 mm columns"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "counterbore-1",
+      "text": "Plate 160 x 104 x 12 mm. Put a counterbored hole 132 mm from the right and 82 mm from the top, with pilot 5 mm, mouth 10 mm, depth 3 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "counterbore",
+          "right",
+          "top",
+          "diameter",
+          "mouth",
+          "recess",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "counterbore",
+      "width": 160,
+      "depth": 104,
+      "grid": true,
+      "sizes": [
+        5,
+        10,
+        3
+      ],
+      "edit": {
+        "width": 164,
+        "depth": 108,
+        "f1_pitch_x": 49,
+        "f1_diameter": 6,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "asked"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "countersink-0",
+      "text": "Plate 162 x 106 x 12 mm. countersunk hole, from the left edge 29 mm, from the bottom edge 23 mm, diameter 6 mm, head diameter 11 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "countersink",
+          "left",
+          "bottom",
+          "diameter",
+          "mouth",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "countersink",
+      "width": 162,
+      "depth": 106,
+      "grid": false,
+      "sizes": [
+        6,
+        11
+      ],
+      "edit": {
+        "width": 166,
+        "depth": 110,
+        "f1_pitch_x": 49,
+        "f1_diameter": 7
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "countersink",
+            "left",
+            "bottom",
+            "diameter",
+            "mouth",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "countersink-0",
+      "text": "Plate 162 x 106 x 12 mm. the columns of 3, make the countersunk hole, the head diameter of 1.1 cm, the column spacing of 5.2 cm, the diameter of 0.6 cm, 2.3 cm from bottom edge, 2.9 cm from left edge. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "count_x",
+          "countersink",
+          "mouth",
+          "pitch_x",
+          "diameter",
+          "bottom",
+          "left"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "countersink",
+      "width": 162,
+      "depth": 106,
+      "grid": false,
+      "sizes": [
+        6,
+        11
+      ],
+      "edit": {
+        "width": 166,
+        "depth": 110,
+        "f1_pitch_x": 49,
+        "f1_diameter": 7
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "countersink",
+            "mouth",
+            "pitch_x",
+            "diameter",
+            "bottom",
+            "left"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "countersink-0",
+      "text": "Plate 162 x 106 x 12 mm. countersunk hole, from the left edge 29 mm, from the bottom edge 23 mm, diameter 6 mm, head diameter 11 mm, 3 columns, column spacing 52 mm, x spacing 49. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 52 mm, x spacing 49"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Unexpected or duplicate measurement. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "countersink-1",
+      "text": "Plate 162 x 106 x 12 mm. countersunk hole, from the right edge 133 mm, from the top edge 83 mm, diameter 6 mm, head diameter 11 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "countersink",
+          "right",
+          "top",
+          "diameter",
+          "mouth",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "countersink",
+      "width": 162,
+      "depth": 106,
+      "grid": true,
+      "sizes": [
+        6,
+        11
+      ],
+      "edit": {
+        "width": 166,
+        "depth": 110,
+        "f1_pitch_x": 49,
+        "f1_diameter": 7,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "countersink",
+            "right",
+            "top",
+            "diameter",
+            "mouth",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "countersink-1",
+      "text": "Plate 162 x 106 x 12 mm. the head diameter of 1.1 cm, the row spacing of 6 cm, the diameter of 0.6 cm, the column spacing of 5.2 cm, 13.3 cm from right edge, the columns of 3, make the countersunk hole, 8.3 cm from top edge, the rows of 2. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "mouth",
+          "pitch_y",
+          "diameter",
+          "pitch_x",
+          "right",
+          "count_x",
+          "countersink",
+          "top",
+          "count_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "countersink",
+      "width": 162,
+      "depth": 106,
+      "grid": true,
+      "sizes": [
+        6,
+        11
+      ],
+      "edit": {
+        "width": 166,
+        "depth": 110,
+        "f1_pitch_x": 49,
+        "f1_diameter": 7,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "mouth",
+            "pitch_y",
+            "diameter",
+            "pitch_x",
+            "right",
+            "count_x",
+            "countersink",
+            "top",
+            "count_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "countersink-1",
+      "text": "Plate 162 x 106 x 12 mm. countersunk hole, from the right edge 133 mm, from the top edge 83 mm, diameter 6 mm, head diameter 11 mm, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns, ",
+        ""
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "countersink-1",
+      "text": "Plate 162 x 106 x 12 mm. Put a countersunk hole 133 mm from the right and 83 mm from the top, with diameter 6 mm, head diameter 11 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "countersink",
+          "right",
+          "top",
+          "diameter",
+          "mouth",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "countersink",
+      "width": 162,
+      "depth": 106,
+      "grid": true,
+      "sizes": [
+        6,
+        11
+      ],
+      "edit": {
+        "width": 166,
+        "depth": 110,
+        "f1_pitch_x": 49,
+        "f1_diameter": 7,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "bored_boss-0",
+      "text": "Plate 164 x 108 x 12 mm. drilled post, from the left edge 30 mm, from the bottom edge 24 mm, outside diameter 16 mm, height 5 mm, inner diameter 7 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "bored_boss",
+          "left",
+          "bottom",
+          "diameter",
+          "height",
+          "bore",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "bored_boss",
+      "width": 164,
+      "depth": 108,
+      "grid": false,
+      "sizes": [
+        16,
+        5,
+        7
+      ],
+      "edit": {
+        "width": 168,
+        "depth": 112,
+        "f1_pitch_x": 49,
+        "f1_diameter": 17
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "bored_boss",
+            "left",
+            "bottom",
+            "diameter",
+            "height",
+            "bore",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "bored_boss-0",
+      "text": "Plate 164 x 108 x 12 mm. the outside diameter of 1.6 cm, make the drilled post, the column spacing of 5.2 cm, the columns of 3, the height of 0.5 cm, the inner diameter of 0.7 cm, 3 cm from left edge, 2.4 cm from bottom edge. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "diameter",
+          "bored_boss",
+          "pitch_x",
+          "count_x",
+          "height",
+          "bore",
+          "left",
+          "bottom"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "bored_boss",
+      "width": 164,
+      "depth": 108,
+      "grid": false,
+      "sizes": [
+        16,
+        5,
+        7
+      ],
+      "edit": {
+        "width": 168,
+        "depth": 112,
+        "f1_pitch_x": 49,
+        "f1_diameter": 17
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "diameter",
+            "bored_boss",
+            "pitch_x",
+            "count_x",
+            "height",
+            "bore",
+            "left",
+            "bottom"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "bored_boss-0",
+      "text": "Plate 164 x 108 x 12 mm. drilled post, from the left edge 30 mm, from the bottom edge 24 mm, outside diameter 16 mm, height 5 mm, inner diameter 7 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, round all edges, x 0, y 0.",
+      "change": [
+        "diameter 6 mm",
+        "diameter 6 mm, round all edges"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "bored_boss-1",
+      "text": "Plate 164 x 108 x 12 mm. drilled post, from the right edge 134 mm, from the top edge 84 mm, outside diameter 16 mm, height 5 mm, inner diameter 7 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "bored_boss",
+          "right",
+          "top",
+          "diameter",
+          "height",
+          "bore",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "bored_boss",
+      "width": 164,
+      "depth": 108,
+      "grid": true,
+      "sizes": [
+        16,
+        5,
+        7
+      ],
+      "edit": {
+        "width": 168,
+        "depth": 112,
+        "f1_pitch_x": 49,
+        "f1_diameter": 17,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "bored_boss",
+            "right",
+            "top",
+            "diameter",
+            "height",
+            "bore",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "bored_boss-1",
+      "text": "Plate 164 x 108 x 12 mm. the columns of 3, make the drilled post, 8.4 cm from top edge, the rows of 2, the column spacing of 5.2 cm, 13.4 cm from right edge, the inner diameter of 0.7 cm, the height of 0.5 cm, the outside diameter of 1.6 cm, the row spacing of 6 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "count_x",
+          "bored_boss",
+          "top",
+          "count_y",
+          "pitch_x",
+          "right",
+          "bore",
+          "height",
+          "diameter",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "bored_boss",
+      "width": 164,
+      "depth": 108,
+      "grid": true,
+      "sizes": [
+        16,
+        5,
+        7
+      ],
+      "edit": {
+        "width": 168,
+        "depth": 112,
+        "f1_pitch_x": 49,
+        "f1_diameter": 17,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "bored_boss",
+            "top",
+            "count_y",
+            "pitch_x",
+            "right",
+            "bore",
+            "height",
+            "diameter",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "bored_boss-1",
+      "text": "Plate 164 x 108 x 12 mm. drilled post, from the right edge 134 mm, from the top edge 84 mm, outside diameter 16 mm, height 5 mm, inner diameter 7 mm, 3 columns, column spacing 1 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 1 mm"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "bored_boss-1",
+      "text": "Plate 164 x 108 x 12 mm. Put a drilled post 134 mm from the right and 84 mm from the top, with outside diameter 16 mm, height 5 mm, inner diameter 7 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "bored_boss",
+          "right",
+          "top",
+          "diameter",
+          "height",
+          "bore",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "bored_boss",
+      "width": 164,
+      "depth": 108,
+      "grid": true,
+      "sizes": [
+        16,
+        5,
+        7
+      ],
+      "edit": {
+        "width": 168,
+        "depth": 112,
+        "f1_pitch_x": 49,
+        "f1_diameter": 17,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "asked"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "recessed_boss-0",
+      "text": "Plate 166 x 110 x 12 mm. blind standoff, from the left edge 31 mm, from the bottom edge 25 mm, dia 18 mm, height 6 mm, bore 9 mm, depth 4 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "recessed_boss",
+          "left",
+          "bottom",
+          "diameter",
+          "height",
+          "bore",
+          "recess",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "recessed_boss",
+      "width": 166,
+      "depth": 110,
+      "grid": false,
+      "sizes": [
+        18,
+        6,
+        9,
+        4
+      ],
+      "edit": {
+        "width": 170,
+        "depth": 114,
+        "f1_pitch_x": 49,
+        "f1_diameter": 19
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "recessed_boss",
+            "left",
+            "bottom",
+            "diameter",
+            "height",
+            "bore",
+            "recess",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "recessed_boss-0",
+      "text": "Plate 166 x 110 x 12 mm. the height of 0.6 cm, 2.5 cm from bottom edge, 3.1 cm from left edge, the columns of 3, make the blind standoff, the depth of 0.4 cm, the bore of 0.9 cm, the dia of 1.8 cm, the column spacing of 5.2 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "height",
+          "bottom",
+          "left",
+          "count_x",
+          "recessed_boss",
+          "recess",
+          "bore",
+          "diameter",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "recessed_boss",
+      "width": 166,
+      "depth": 110,
+      "grid": false,
+      "sizes": [
+        18,
+        6,
+        9,
+        4
+      ],
+      "edit": {
+        "width": 170,
+        "depth": 114,
+        "f1_pitch_x": 49,
+        "f1_diameter": 19
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "height",
+            "bottom",
+            "left",
+            "count_x",
+            "recessed_boss",
+            "recess",
+            "bore",
+            "diameter",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "recessed_boss-0",
+      "text": "Plate 166 x 110 x 12 mm. blind standoff, from the left edge 31 mm, from the bottom edge 25 mm, dia 18 mm, height 6 mm, bore 9 mm, depth 4 mm, 3 mm columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns",
+        "3 mm columns"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "recessed_boss-1",
+      "text": "Plate 166 x 110 x 12 mm. blind standoff, from the right edge 135 mm, from the top edge 85 mm, dia 18 mm, height 6 mm, bore 9 mm, depth 4 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "recessed_boss",
+          "right",
+          "top",
+          "diameter",
+          "height",
+          "bore",
+          "recess",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "recessed_boss",
+      "width": 166,
+      "depth": 110,
+      "grid": true,
+      "sizes": [
+        18,
+        6,
+        9,
+        4
+      ],
+      "edit": {
+        "width": 170,
+        "depth": 114,
+        "f1_pitch_x": 49,
+        "f1_diameter": 19,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "recessed_boss",
+            "right",
+            "top",
+            "diameter",
+            "height",
+            "bore",
+            "recess",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "recessed_boss-1",
+      "text": "Plate 166 x 110 x 12 mm. 8.5 cm from top edge, the column spacing of 5.2 cm, the depth of 0.4 cm, 13.5 cm from right edge, the rows of 2, the height of 0.6 cm, the columns of 3, the bore of 0.9 cm, the row spacing of 6 cm, make the blind standoff, the dia of 1.8 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "top",
+          "pitch_x",
+          "recess",
+          "right",
+          "count_y",
+          "height",
+          "count_x",
+          "bore",
+          "pitch_y",
+          "recessed_boss",
+          "diameter"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "recessed_boss",
+      "width": 166,
+      "depth": 110,
+      "grid": true,
+      "sizes": [
+        18,
+        6,
+        9,
+        4
+      ],
+      "edit": {
+        "width": 170,
+        "depth": 114,
+        "f1_pitch_x": 49,
+        "f1_diameter": 19,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "top",
+            "pitch_x",
+            "recess",
+            "right",
+            "count_y",
+            "height",
+            "count_x",
+            "bore",
+            "pitch_y",
+            "recessed_boss",
+            "diameter"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "recessed_boss-1",
+      "text": "Plate 166 x 110 x 12 mm. blind standoff, from the right edge 135 mm, from the top edge 85 mm, dia 18 mm, height 6 mm, bore 9 mm, depth 4 mm, 3 columns, column spacing 52 mm, x spacing 49, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 52 mm, x spacing 49"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "recessed_boss-1",
+      "text": "Plate 166 x 110 x 12 mm. Put a blind standoff 135 mm from the right and 85 mm from the top, with dia 18 mm, height 6 mm, bore 9 mm, depth 4 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "recessed_boss",
+          "right",
+          "top",
+          "diameter",
+          "height",
+          "bore",
+          "recess",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "recessed_boss",
+      "width": 166,
+      "depth": 110,
+      "grid": true,
+      "sizes": [
+        18,
+        6,
+        9,
+        4
+      ],
+      "edit": {
+        "width": 170,
+        "depth": 114,
+        "f1_pitch_x": 49,
+        "f1_diameter": 19,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "asked"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "slot_x-0",
+      "text": "Plate 168 x 112 x 12 mm. horizontal slot, from the left edge 32 mm, from the bottom edge 26 mm, length 22 mm, width 7 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "slot_x",
+          "left",
+          "bottom",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_x",
+      "width": 168,
+      "depth": 112,
+      "grid": false,
+      "sizes": [
+        22,
+        7
+      ],
+      "edit": {
+        "width": 172,
+        "depth": 116,
+        "f1_pitch_x": 49,
+        "f1_length": 23
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_x",
+            "left",
+            "bottom",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "slot_x-0",
+      "text": "Plate 168 x 112 x 12 mm. the width of 0.7 cm, 2.6 cm from bottom edge, the column spacing of 5.2 cm, 3.2 cm from left edge, the length of 2.2 cm, the columns of 3, make the horizontal slot. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "width",
+          "bottom",
+          "pitch_x",
+          "left",
+          "length",
+          "count_x",
+          "slot_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_x",
+      "width": 168,
+      "depth": 112,
+      "grid": false,
+      "sizes": [
+        22,
+        7
+      ],
+      "edit": {
+        "width": 172,
+        "depth": 116,
+        "f1_pitch_x": 49,
+        "f1_length": 23
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "width",
+            "bottom",
+            "pitch_x",
+            "left",
+            "length",
+            "count_x",
+            "slot_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "slot_x-0",
+      "text": "Plate 168 x 112 x 12 mm. horizontal slot, from the left edge 32 mm, from the bottom edge 26 mm, length 22 mm, width 7 mm, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns, ",
+        ""
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "slot_x-1",
+      "text": "Plate 168 x 112 x 12 mm. horizontal slot, from the right edge 136 mm, from the top edge 86 mm, length 22 mm, width 7 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "slot_x",
+          "right",
+          "top",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_x",
+      "width": 168,
+      "depth": 112,
+      "grid": true,
+      "sizes": [
+        22,
+        7
+      ],
+      "edit": {
+        "width": 172,
+        "depth": 116,
+        "f1_pitch_x": 49,
+        "f1_length": 23,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_x",
+            "right",
+            "top",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "slot_x-1",
+      "text": "Plate 168 x 112 x 12 mm. the columns of 3, the length of 2.2 cm, make the horizontal slot, 13.6 cm from right edge, the column spacing of 5.2 cm, 8.6 cm from top edge, the width of 0.7 cm, the row spacing of 6 cm, the rows of 2. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "count_x",
+          "length",
+          "slot_x",
+          "right",
+          "pitch_x",
+          "top",
+          "width",
+          "pitch_y",
+          "count_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_x",
+      "width": 168,
+      "depth": 112,
+      "grid": true,
+      "sizes": [
+        22,
+        7
+      ],
+      "edit": {
+        "width": 172,
+        "depth": 116,
+        "f1_pitch_x": 49,
+        "f1_length": 23,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "length",
+            "slot_x",
+            "right",
+            "pitch_x",
+            "top",
+            "width",
+            "pitch_y",
+            "count_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "slot_x-1",
+      "text": "Plate 168 x 112 x 12 mm. horizontal slot, from the right edge 136 mm, from the top edge 86 mm, length 22 mm, width 7 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, round all edges, x 0, y 0.",
+      "change": [
+        "diameter 6 mm",
+        "diameter 6 mm, round all edges"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "slot_x-1",
+      "text": "Plate 168 x 112 x 12 mm. Put a horizontal slot 136 mm from the right and 86 mm from the top, with length 22 mm, width 7 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "slot_x",
+          "right",
+          "top",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_x",
+      "width": 168,
+      "depth": 112,
+      "grid": true,
+      "sizes": [
+        22,
+        7
+      ],
+      "edit": {
+        "width": 172,
+        "depth": 116,
+        "f1_pitch_x": 49,
+        "f1_length": 23,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "slot_y-0",
+      "text": "Plate 170 x 114 x 12 mm. slot along y, from the left edge 33 mm, from the bottom edge 27 mm, length 19 mm, width 6 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "slot_y",
+          "left",
+          "bottom",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_y",
+      "width": 170,
+      "depth": 114,
+      "grid": false,
+      "sizes": [
+        19,
+        6
+      ],
+      "edit": {
+        "width": 174,
+        "depth": 118,
+        "f1_pitch_x": 49,
+        "f1_length": 20
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_y",
+            "left",
+            "bottom",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "slot_y-0",
+      "text": "Plate 170 x 114 x 12 mm. the column spacing of 5.2 cm, 2.7 cm from bottom edge, the length of 1.9 cm, 3.3 cm from left edge, make the slot along y, the columns of 3, the width of 0.6 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "pitch_x",
+          "bottom",
+          "length",
+          "left",
+          "slot_y",
+          "count_x",
+          "width"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_y",
+      "width": 170,
+      "depth": 114,
+      "grid": false,
+      "sizes": [
+        19,
+        6
+      ],
+      "edit": {
+        "width": 174,
+        "depth": 118,
+        "f1_pitch_x": 49,
+        "f1_length": 20
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_x",
+            "bottom",
+            "length",
+            "left",
+            "slot_y",
+            "count_x",
+            "width"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "slot_y-0",
+      "text": "Plate 170 x 114 x 12 mm. slot along y, from the left edge 33 mm, from the bottom edge 27 mm, length 19 mm, width 6 mm, 3 columns, column spacing 1 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 1 mm"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "slot_y-1",
+      "text": "Plate 170 x 114 x 12 mm. slot along y, from the right edge 137 mm, from the top edge 87 mm, length 19 mm, width 6 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "slot_y",
+          "right",
+          "top",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_y",
+      "width": 170,
+      "depth": 114,
+      "grid": true,
+      "sizes": [
+        19,
+        6
+      ],
+      "edit": {
+        "width": 174,
+        "depth": 118,
+        "f1_pitch_x": 49,
+        "f1_length": 20,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "slot_y",
+            "right",
+            "top",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "slot_y-1",
+      "text": "Plate 170 x 114 x 12 mm. the row spacing of 6 cm, the columns of 3, 8.7 cm from top edge, the rows of 2, the length of 1.9 cm, the width of 0.6 cm, 13.7 cm from right edge, make the slot along y, the column spacing of 5.2 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "pitch_y",
+          "count_x",
+          "top",
+          "count_y",
+          "length",
+          "width",
+          "right",
+          "slot_y",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_y",
+      "width": 170,
+      "depth": 114,
+      "grid": true,
+      "sizes": [
+        19,
+        6
+      ],
+      "edit": {
+        "width": 174,
+        "depth": 118,
+        "f1_pitch_x": 49,
+        "f1_length": 20,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_y",
+            "count_x",
+            "top",
+            "count_y",
+            "length",
+            "width",
+            "right",
+            "slot_y",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "slot_y-1",
+      "text": "Plate 170 x 114 x 12 mm. slot along y, from the right edge 137 mm, from the top edge 87 mm, length 19 mm, width 6 mm, 3 mm columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns",
+        "3 mm columns"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "slot_y-1",
+      "text": "Plate 170 x 114 x 12 mm. Put a slot along y 137 mm from the right and 87 mm from the top, with length 19 mm, width 6 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "slot_y",
+          "right",
+          "top",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "slot_y",
+      "width": 170,
+      "depth": 114,
+      "grid": true,
+      "sizes": [
+        19,
+        6
+      ],
+      "edit": {
+        "width": 174,
+        "depth": 118,
+        "f1_pitch_x": 49,
+        "f1_length": 20,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "hole-0",
+      "text": "Plate 172 x 116 x 12 mm. through hole, from the left edge 34 mm, from the bottom edge 28 mm, dia 8 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "hole",
+          "left",
+          "bottom",
+          "diameter",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "hole",
+      "width": 172,
+      "depth": 116,
+      "grid": false,
+      "sizes": [
+        8
+      ],
+      "edit": {
+        "width": 176,
+        "depth": 120,
+        "f1_pitch_x": 49,
+        "f1_diameter": 9
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "hole",
+            "left",
+            "bottom",
+            "diameter",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "hole-0",
+      "text": "Plate 172 x 116 x 12 mm. the dia of 0.8 cm, make the through hole, 3.4 cm from left edge, the column spacing of 5.2 cm, the columns of 3, 2.8 cm from bottom edge. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "diameter",
+          "hole",
+          "left",
+          "pitch_x",
+          "count_x",
+          "bottom"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "hole",
+      "width": 172,
+      "depth": 116,
+      "grid": false,
+      "sizes": [
+        8
+      ],
+      "edit": {
+        "width": 176,
+        "depth": 120,
+        "f1_pitch_x": 49,
+        "f1_diameter": 9
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "diameter",
+            "hole",
+            "left",
+            "pitch_x",
+            "count_x",
+            "bottom"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "hole-0",
+      "text": "Plate 172 x 116 x 12 mm. through hole, from the left edge 34 mm, from the bottom edge 28 mm, dia 8 mm, 3 columns, column spacing 52 mm, x spacing 49. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 52 mm, x spacing 49"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Unexpected or duplicate measurement. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "hole-1",
+      "text": "Plate 172 x 116 x 12 mm. through hole, from the right edge 138 mm, from the top edge 88 mm, dia 8 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "hole",
+          "right",
+          "top",
+          "diameter",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "hole",
+      "width": 172,
+      "depth": 116,
+      "grid": true,
+      "sizes": [
+        8
+      ],
+      "edit": {
+        "width": 176,
+        "depth": 120,
+        "f1_pitch_x": 49,
+        "f1_diameter": 9,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "hole",
+            "right",
+            "top",
+            "diameter",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "hole-1",
+      "text": "Plate 172 x 116 x 12 mm. 8.8 cm from top edge, 13.8 cm from right edge, the column spacing of 5.2 cm, the columns of 3, the rows of 2, the dia of 0.8 cm, the row spacing of 6 cm, make the through hole. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "top",
+          "right",
+          "pitch_x",
+          "count_x",
+          "count_y",
+          "diameter",
+          "pitch_y",
+          "hole"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "hole",
+      "width": 172,
+      "depth": 116,
+      "grid": true,
+      "sizes": [
+        8
+      ],
+      "edit": {
+        "width": 176,
+        "depth": 120,
+        "f1_pitch_x": 49,
+        "f1_diameter": 9,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "top",
+            "right",
+            "pitch_x",
+            "count_x",
+            "count_y",
+            "diameter",
+            "pitch_y",
+            "hole"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "hole-1",
+      "text": "Plate 172 x 116 x 12 mm. through hole, from the right edge 138 mm, from the top edge 88 mm, dia 8 mm, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns, ",
+        ""
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "hole-1",
+      "text": "Plate 172 x 116 x 12 mm. Put a through hole 138 mm from the right and 88 mm from the top, with dia 8 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "hole",
+          "right",
+          "top",
+          "diameter",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "hole",
+      "width": 172,
+      "depth": 116,
+      "grid": true,
+      "sizes": [
+        8
+      ],
+      "edit": {
+        "width": 176,
+        "depth": 120,
+        "f1_pitch_x": 49,
+        "f1_diameter": 9,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "pocket-0",
+      "text": "Plate 174 x 118 x 12 mm. round pocket, from the left edge 35 mm, from the bottom edge 29 mm, diameter 13 mm, recess 3 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "pocket",
+          "left",
+          "bottom",
+          "diameter",
+          "recess",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "pocket",
+      "width": 174,
+      "depth": 118,
+      "grid": false,
+      "sizes": [
+        13,
+        3
+      ],
+      "edit": {
+        "width": 178,
+        "depth": 122,
+        "f1_pitch_x": 49,
+        "f1_diameter": 14
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pocket",
+            "left",
+            "bottom",
+            "diameter",
+            "recess",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "pocket-0",
+      "text": "Plate 174 x 118 x 12 mm. make the round pocket, the column spacing of 5.2 cm, the recess of 0.3 cm, 3.5 cm from left edge, the columns of 3, 2.9 cm from bottom edge, the diameter of 1.3 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "pocket",
+          "pitch_x",
+          "recess",
+          "left",
+          "count_x",
+          "bottom",
+          "diameter"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "pocket",
+      "width": 174,
+      "depth": 118,
+      "grid": false,
+      "sizes": [
+        13,
+        3
+      ],
+      "edit": {
+        "width": 178,
+        "depth": 122,
+        "f1_pitch_x": 49,
+        "f1_diameter": 14
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pocket",
+            "pitch_x",
+            "recess",
+            "left",
+            "count_x",
+            "bottom",
+            "diameter"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "pocket-0",
+      "text": "Plate 174 x 118 x 12 mm. round pocket, from the left edge 35 mm, from the bottom edge 29 mm, diameter 13 mm, recess 3 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, round all edges, x 0, y 0.",
+      "change": [
+        "diameter 6 mm",
+        "diameter 6 mm, round all edges"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "pocket-1",
+      "text": "Plate 174 x 118 x 12 mm. round pocket, from the right edge 139 mm, from the top edge 89 mm, diameter 13 mm, recess 3 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "pocket",
+          "right",
+          "top",
+          "diameter",
+          "recess",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "pocket",
+      "width": 174,
+      "depth": 118,
+      "grid": true,
+      "sizes": [
+        13,
+        3
+      ],
+      "edit": {
+        "width": 178,
+        "depth": 122,
+        "f1_pitch_x": 49,
+        "f1_diameter": 14,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pocket",
+            "right",
+            "top",
+            "diameter",
+            "recess",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "pocket-1",
+      "text": "Plate 174 x 118 x 12 mm. the columns of 3, the diameter of 1.3 cm, the column spacing of 5.2 cm, the row spacing of 6 cm, 13.9 cm from right edge, 8.9 cm from top edge, the recess of 0.3 cm, the rows of 2, make the round pocket. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "count_x",
+          "diameter",
+          "pitch_x",
+          "pitch_y",
+          "right",
+          "top",
+          "recess",
+          "count_y",
+          "pocket"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "pocket",
+      "width": 174,
+      "depth": 118,
+      "grid": true,
+      "sizes": [
+        13,
+        3
+      ],
+      "edit": {
+        "width": 178,
+        "depth": 122,
+        "f1_pitch_x": 49,
+        "f1_diameter": 14,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "diameter",
+            "pitch_x",
+            "pitch_y",
+            "right",
+            "top",
+            "recess",
+            "count_y",
+            "pocket"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "pocket-1",
+      "text": "Plate 174 x 118 x 12 mm. round pocket, from the right edge 139 mm, from the top edge 89 mm, diameter 13 mm, recess 3 mm, 3 columns, column spacing 1 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 1 mm"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "overlapping inner profiles"
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "pocket-1",
+      "text": "Plate 174 x 118 x 12 mm. Put a round pocket 139 mm from the right and 89 mm from the top, with diameter 13 mm, recess 3 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "pocket",
+          "right",
+          "top",
+          "diameter",
+          "recess",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "pocket",
+      "width": 174,
+      "depth": 118,
+      "grid": true,
+      "sizes": [
+        13,
+        3
+      ],
+      "edit": {
+        "width": 178,
+        "depth": 122,
+        "f1_pitch_x": 49,
+        "f1_diameter": 14,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "route": "generated",
+        "passed": false,
+        "outcome": "wrong_direct",
+        "nominal": false,
+        "reason": "empty edit or unknown parameter"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "boss-0",
+      "text": "Plate 176 x 120 x 12 mm. solid post, from the left edge 36 mm, from the bottom edge 30 mm, diameter 15 mm, height 5 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "boss",
+          "left",
+          "bottom",
+          "diameter",
+          "height",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "boss",
+      "width": 176,
+      "depth": 120,
+      "grid": false,
+      "sizes": [
+        15,
+        5
+      ],
+      "edit": {
+        "width": 180,
+        "depth": 124,
+        "f1_pitch_x": 49,
+        "f1_diameter": 16
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "boss",
+            "left",
+            "bottom",
+            "diameter",
+            "height",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "boss-0",
+      "text": "Plate 176 x 120 x 12 mm. the columns of 3, the height of 0.5 cm, the diameter of 1.5 cm, 3 cm from bottom edge, the column spacing of 5.2 cm, make the solid post, 3.6 cm from left edge. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "count_x",
+          "height",
+          "diameter",
+          "bottom",
+          "pitch_x",
+          "boss",
+          "left"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "boss",
+      "width": 176,
+      "depth": 120,
+      "grid": false,
+      "sizes": [
+        15,
+        5
+      ],
+      "edit": {
+        "width": 180,
+        "depth": 124,
+        "f1_pitch_x": 49,
+        "f1_diameter": 16
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "count_x",
+            "height",
+            "diameter",
+            "bottom",
+            "pitch_x",
+            "boss",
+            "left"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "boss-0",
+      "text": "Plate 176 x 120 x 12 mm. solid post, from the left edge 36 mm, from the bottom edge 30 mm, diameter 15 mm, height 5 mm, 3 mm columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns",
+        "3 mm columns"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Give an integer count from 2 to 16 including the first instance."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "boss-1",
+      "text": "Plate 176 x 120 x 12 mm. solid post, from the right edge 140 mm, from the top edge 90 mm, diameter 15 mm, height 5 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "boss",
+          "right",
+          "top",
+          "diameter",
+          "height",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "boss",
+      "width": 176,
+      "depth": 120,
+      "grid": true,
+      "sizes": [
+        15,
+        5
+      ],
+      "edit": {
+        "width": 180,
+        "depth": 124,
+        "f1_pitch_x": 49,
+        "f1_diameter": 16,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "boss",
+            "right",
+            "top",
+            "diameter",
+            "height",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "boss-1",
+      "text": "Plate 176 x 120 x 12 mm. 9 cm from top edge, the rows of 2, the row spacing of 6 cm, the height of 0.5 cm, the column spacing of 5.2 cm, make the solid post, the columns of 3, 14 cm from right edge, the diameter of 1.5 cm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "top",
+          "count_y",
+          "pitch_y",
+          "height",
+          "pitch_x",
+          "boss",
+          "count_x",
+          "right",
+          "diameter"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "boss",
+      "width": 176,
+      "depth": 120,
+      "grid": true,
+      "sizes": [
+        15,
+        5
+      ],
+      "edit": {
+        "width": 180,
+        "depth": 124,
+        "f1_pitch_x": 49,
+        "f1_diameter": 16,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "top",
+            "count_y",
+            "pitch_y",
+            "height",
+            "pitch_x",
+            "boss",
+            "count_x",
+            "right",
+            "diameter"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "boss-1",
+      "text": "Plate 176 x 120 x 12 mm. solid post, from the right edge 140 mm, from the top edge 90 mm, diameter 15 mm, height 5 mm, 3 columns, column spacing 52 mm, x spacing 49, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "column spacing 52 mm",
+        "column spacing 52 mm, x spacing 49"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Unexpected or duplicate measurement. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "boss-1",
+      "text": "Plate 176 x 120 x 12 mm. Put a solid post 140 mm from the right and 90 mm from the top, with diameter 15 mm, height 5 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "boss",
+          "right",
+          "top",
+          "diameter",
+          "height",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "boss",
+      "width": 176,
+      "depth": 120,
+      "grid": true,
+      "sizes": [
+        15,
+        5
+      ],
+      "edit": {
+        "width": 180,
+        "depth": 124,
+        "f1_pitch_x": 49,
+        "f1_diameter": 16,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "asked"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "rectangle-0",
+      "text": "Plate 178 x 122 x 12 mm. rectangular window, from the left edge 37 mm, from the bottom edge 31 mm, length 20 mm, width 11 mm, 3 columns, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "rectangle",
+          "left",
+          "bottom",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "rectangle",
+      "width": 178,
+      "depth": 122,
+      "grid": false,
+      "sizes": [
+        20,
+        11
+      ],
+      "edit": {
+        "width": 182,
+        "depth": 126,
+        "f1_pitch_x": 49,
+        "f1_length": 21
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "rectangle",
+            "left",
+            "bottom",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "rectangle-0",
+      "text": "Plate 178 x 122 x 12 mm. the column spacing of 5.2 cm, make the rectangular window, 3.7 cm from left edge, the columns of 3, the width of 1.1 cm, the length of 2 cm, 3.1 cm from bottom edge. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "pitch_x",
+          "rectangle",
+          "left",
+          "count_x",
+          "width",
+          "length",
+          "bottom"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "rectangle",
+      "width": 178,
+      "depth": 122,
+      "grid": false,
+      "sizes": [
+        20,
+        11
+      ],
+      "edit": {
+        "width": 182,
+        "depth": 126,
+        "f1_pitch_x": 49,
+        "f1_length": 21
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "pitch_x",
+            "rectangle",
+            "left",
+            "count_x",
+            "width",
+            "length",
+            "bottom"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "rectangle-0",
+      "text": "Plate 178 x 122 x 12 mm. rectangular window, from the left edge 37 mm, from the bottom edge 31 mm, length 20 mm, width 11 mm, column spacing 52 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "change": [
+        "3 columns, ",
+        ""
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Check feature sizes and supply both count and spacing for each repeated axis."
+      }
+    },
+    {
+      "suite": "ordered",
+      "pair": "rectangle-1",
+      "text": "Plate 178 x 122 x 12 mm. rectangular window, from the right edge 141 mm, from the top edge 91 mm, length 20 mm, width 11 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "rectangle",
+          "right",
+          "top",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "rectangle",
+      "width": 178,
+      "depth": 122,
+      "grid": true,
+      "sizes": [
+        20,
+        11
+      ],
+      "edit": {
+        "width": 182,
+        "depth": 126,
+        "f1_pitch_x": 49,
+        "f1_length": 21,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "rectangle",
+            "right",
+            "top",
+            "length",
+            "width",
+            "count_x",
+            "pitch_x",
+            "count_y",
+            "pitch_y"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "reordered",
+      "pair": "rectangle-1",
+      "text": "Plate 178 x 122 x 12 mm. make the rectangular window, the width of 1.1 cm, 9.1 cm from top edge, the column spacing of 5.2 cm, the rows of 2, the length of 2 cm, 14.1 cm from right edge, the row spacing of 6 cm, the columns of 3. Hole, diameter 6 mm, x 0, y 0.",
+      "labels": [
+        [
+          "rectangle",
+          "width",
+          "top",
+          "pitch_x",
+          "count_y",
+          "length",
+          "right",
+          "pitch_y",
+          "count_x"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "rectangle",
+      "width": 178,
+      "depth": 122,
+      "grid": true,
+      "sizes": [
+        20,
+        11
+      ],
+      "edit": {
+        "width": 182,
+        "depth": 126,
+        "f1_pitch_x": 49,
+        "f1_length": 21,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "route": "advanced14",
+        "passed": true,
+        "outcome": "verified",
+        "labels": [
+          [
+            "rectangle",
+            "width",
+            "top",
+            "pitch_x",
+            "count_y",
+            "length",
+            "right",
+            "pitch_y",
+            "count_x"
+          ],
+          [
+            "hole",
+            "diameter",
+            "x",
+            "y"
+          ]
+        ],
+        "assigned": true,
+        "nominal": true,
+        "edited": true
+      }
+    },
+    {
+      "suite": "controls",
+      "pair": "rectangle-1",
+      "text": "Plate 178 x 122 x 12 mm. rectangular window, from the right edge 141 mm, from the top edge 91 mm, length 20 mm, width 11 mm, 3 columns, column spacing 52 mm, 2 rows, row spacing 60 mm. Hole, diameter 6 mm, round all edges, x 0, y 0.",
+      "change": [
+        "diameter 6 mm",
+        "diameter 6 mm, round all edges"
+      ],
+      "gen13": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": true,
+        "outcome": "refused",
+        "reason": "Use one unambiguous cue per phrase. Use one feature per sentence and separate each named measurement with a comma."
+      }
+    },
+    {
+      "suite": "prose",
+      "pair": "rectangle-1",
+      "text": "Plate 178 x 122 x 12 mm. Put a rectangular window 141 mm from the right and 91 mm from the top, with length 20 mm, width 11 mm. Make three columns spaced 52 mm apart and two rows spaced 60 mm apart. Drill a 6 mm hole at the centre.",
+      "labels": [
+        [
+          "rectangle",
+          "right",
+          "top",
+          "length",
+          "width",
+          "count_x",
+          "pitch_x",
+          "count_y",
+          "pitch_y"
+        ],
+        [
+          "hole",
+          "diameter",
+          "x",
+          "y"
+        ]
+      ],
+      "kind": "rectangle",
+      "width": 178,
+      "depth": 122,
+      "grid": true,
+      "sizes": [
+        20,
+        11
+      ],
+      "edit": {
+        "width": 182,
+        "depth": 126,
+        "f1_pitch_x": 49,
+        "f1_length": 21,
+        "f1_pitch_y": 59
+      },
+      "gen13": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes,"
+      },
+      "advanced14": {
+        "passed": false,
+        "outcome": "refused",
+        "reason": "Use one feature per sentence and separate each named measurement with a comma."
+      }
+    }
+  ]
+}

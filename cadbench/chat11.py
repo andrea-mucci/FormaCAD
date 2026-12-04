@@ -24,11 +24,11 @@ def write_json(path, data):
 
 
 def run(state, root, read=input, write=print, *, mode="gen11"):
-    modern = mode in ("gen12", "gen13")
+    modern = mode in ("gen12", "gen13", "gen14")
     help_text = HELP
     if modern:
         help_text += "\n/predict-fit TOLERANCE STEP ranks possible corrections before checking geometry. Use /fit for a guaranteed nearest grid result."
-    if mode == "gen13":
+    if mode in ("gen13", "gen14"):
         help_text += "\n/dimensions TEXT suggests questions about measurements. /fit-pair SECOND_FIELD PRIMARY_TOL SECOND_TOL STEP searches two dimensions in mm."
     root.mkdir(parents=True, exist_ok=False)
     write(help_text)
@@ -69,7 +69,7 @@ def run(state, root, read=input, write=print, *, mode="gen11"):
                     for key, value in sorted(affine.expand_parameters(state["request"]).items()):
                         linked = key in state["request"].get("relations", {})
                         write(f"{key} = {value:g} mm" + (" (linked)" if linked else ""))
-                elif mode == "gen13" and cmd == "/dimensions":
+                elif mode in ("gen13", "gen14") and cmd == "/dimensions":
                     from . import human13
 
                     hints = human13.suggest(" ".join(args))
@@ -98,7 +98,7 @@ def run(state, root, read=input, write=print, *, mode="gen11"):
                 elif (
                     cmd == "/fit"
                     or (modern and cmd == "/predict-fit")
-                    or (mode == "gen13" and cmd == "/fit-pair")
+                    or (mode in ("gen13", "gen14") and cmd == "/fit-pair")
                 ):
                     report = None
                     if cmd == "/fit-pair":

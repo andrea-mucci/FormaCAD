@@ -1,0 +1,15 @@
+{
+  "scope": "Exact operation and field assignments on the two supported phrase suites. No neural predictions, geometry scoring or prompt controls.",
+  "signatures": 77,
+  "conflicts": 0,
+  "totals": {
+    "ordered": {
+      "n": 20,
+      "exact": 20
+    },
+    "reordered": {
+      "n": 20,
+      "exact": 20
+    }
+  }
+}

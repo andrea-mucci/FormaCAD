@@ -29,13 +29,22 @@ def clarify(state, root, read=input, write=print):
                 write(str(exc))
 
 
-def initial(prompt, root, read=input, write=print, *, long_weights=None):
+def initial(prompt, root, read=input, write=print, *, long_weights=None, mode="gen13"):
     from . import gen13, human13
 
-    parser = gen13.load(**({"long_weights": long_weights} if long_weights else {}))
+    backend = gen13
+    if mode == "gen14":
+        from . import gen14 as backend
+    parser = backend.load(**({"long_weights": long_weights} if long_weights else {}))
     attempt = 0
     while True:
         try:
+            if mode == "gen14" and backend.advanced14.eligible(prompt):
+                if "?" in prompt:
+                    from . import clarify14
+
+                    return clarify14.collect(parser, prompt, root, read, write)
+                return parser.inspect(prompt)
             if draft13.dedicated(prompt):
                 partial = draft13.rebuild(prompt)
             else:
@@ -95,7 +104,7 @@ def approve(a, root, read=input, write=print):
     return None
 
 
-def main():
+def main(*, mode="gen13"):
     p = argparse.ArgumentParser(description=__doc__)
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--prompt")
@@ -104,7 +113,7 @@ def main():
     group.add_argument("--resume", type=Path)
     p.add_argument("--output", required=True, type=Path)
     p.add_argument(
-        "--long-weights", type=Path, help="Local Gen-13 reader checkpoint for a new prompt"
+        "--long-weights", type=Path, help="Local matching reader checkpoint for a new prompt"
     )
     args = p.parse_args()
     if args.long_weights and args.prompt is None:
@@ -118,12 +127,18 @@ def main():
             state = dialog11.start(json.loads(args.reviewed.read_text()))
         else:
             if args.draft:
-                a = clarify(draft13.rebuild(**json.loads(args.draft.read_text())), root / "draft")
+                saved = json.loads(args.draft.read_text())
+                if mode == "gen14" and "advanced" in saved:
+                    from . import clarify14, gen14
+
+                    a = clarify14.collect(gen14.load(), root=root / "draft", **saved["advanced"])
+                else:
+                    a = clarify(draft13.rebuild(**saved), root / "draft")
             else:
-                a = initial(args.prompt, root / "draft", long_weights=args.long_weights)
+                a = initial(args.prompt, root / "draft", long_weights=args.long_weights, mode=mode)
             state = approve(a, root / "initial") if a else None
         if state:
-            chat11.run(state, root / "chat", mode="gen13")
+            chat11.run(state, root / "chat", mode=mode)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         p.error(str(exc))
     except (EOFError, KeyboardInterrupt):

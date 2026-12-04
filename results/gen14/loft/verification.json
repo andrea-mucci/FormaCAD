@@ -1,0 +1,29 @@
+{
+  "comparisons_passed": 12,
+  "files": 2,
+  "files_passed": 2,
+  "parameters": {
+    "base": 42.0,
+    "lower": 14.0,
+    "top": 18.0,
+    "upper": 9.0,
+    "waist": 32.0
+  },
+  "prompt": "Loft diameters 42.0, 32.0 and 18.0 mm with rises 14.0 and 9.0 mm",
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 6,
+      "sha256": "b9b5c0456de824893df7ff8df48924bfe0e09f57853a4a7e5ef51dad5e0560aa",
+      "source": "source.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 6,
+      "sha256": "1a48a27b46df40ded0b9391e2bf69138c7ec4b5bdf0746db2132dbaaadc08b1a",
+      "source": "source.py"
+    }
+  ]
+}
