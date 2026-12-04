@@ -1,0 +1,101 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile001",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile002",
+      "constraints": 20,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile003",
+      "constraints": 20,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile004",
+      "constraints": 20,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "bore": "Dimensions.Param_bore",
+    "center_y": "Dimensions.Param_center_y",
+    "depth": "Dimensions.Param_depth",
+    "head": "Dimensions.Param_head",
+    "row_y": "Dimensions.Param_row_y",
+    "seat_depth": "Dimensions.Param_seat_depth",
+    "spacing": "Dimensions.Param_spacing",
+    "taper_depth": "Dimensions.Param_taper_depth",
+    "taper_mouth": "Dimensions.Param_taper_mouth",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "profile0": "Revolution",
+    "cut0": "Feature001",
+    "profile1": "Revolution001",
+    "cut1": "Feature002",
+    "profile2": "Revolution002",
+    "cut2": "Feature003",
+    "profile3": "Revolution003",
+    "cut3": "Feature004",
+    "profile4": "Revolution004",
+    "cut4": "Feature005"
+  },
+  "final": "Feature005",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 71327.26058540138
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "spacing": 24
+      },
+      "volume_mm3": 71327.26058540138
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "bore": 8
+      },
+      "volume_mm3": 70333.47010931584
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "seat_depth": 6
+      },
+      "volume_mm3": 70909.42876247392
+    },
+    {
+      "step": "edit-3.step",
+      "edit": {
+        "taper_depth": 5
+      },
+      "volume_mm3": 71180.65292823387
+    },
+    {
+      "step": "edit-4.step",
+      "edit": {
+        "thickness": 16
+      },
+      "volume_mm3": 95561.77390775527
+    }
+  ]
+}

@@ -125,6 +125,14 @@ def main():
                 "language_data",
                 "language_eval",
                 "placement",
+                "author_study",
+                "binding",
+                "binding_eval",
+                "cad_request",
+                "machining",
+                "position",
+                "position_data",
+                "position_eval",
             )
         }
         require(actual - later == set(files), "implementation file set changed")

@@ -1,0 +1,97 @@
+{
+  "groups": {
+    "blind": {
+      "agree": 8,
+      "agree_wrong": 0,
+      "exact": 21,
+      "gains": 2,
+      "local": 10,
+      "local_correct": 10,
+      "losses": 0,
+      "matched": 21,
+      "previous": 19,
+      "supported": 40,
+      "total": 40
+    },
+    "blind_shared": {
+      "agree": 0,
+      "agree_wrong": 0,
+      "exact": 2,
+      "gains": 0,
+      "local": 0,
+      "local_correct": 0,
+      "losses": 0,
+      "matched": 2,
+      "previous": 2,
+      "supported": 11,
+      "total": 11
+    },
+    "challenge": {
+      "agree": 3,
+      "agree_wrong": 0,
+      "exact": 13,
+      "gains": 1,
+      "local": 9,
+      "local_correct": 4,
+      "losses": 0,
+      "matched": 13,
+      "previous": 12,
+      "supported": 24,
+      "total": 24
+    },
+    "dimensions": {
+      "agree": 224,
+      "agree_wrong": 0,
+      "exact": 224,
+      "gains": 0,
+      "local": 224,
+      "local_correct": 224,
+      "losses": 0,
+      "matched": 224,
+      "previous": 224,
+      "supported": 224,
+      "total": 224
+    },
+    "test": {
+      "agree": 432,
+      "agree_wrong": 0,
+      "exact": 432,
+      "gains": 0,
+      "local": 432,
+      "local_correct": 432,
+      "losses": 0,
+      "matched": 432,
+      "previous": 432,
+      "supported": 432,
+      "total": 432
+    },
+    "unsupported": {
+      "agree": 1,
+      "agree_wrong": 1,
+      "exact": 0,
+      "gains": 0,
+      "local": 5,
+      "local_correct": 0,
+      "losses": 0,
+      "matched": 0,
+      "previous": 0,
+      "supported": 0,
+      "total": 16
+    },
+    "wording": {
+      "agree": 90,
+      "agree_wrong": 0,
+      "exact": 224,
+      "gains": 134,
+      "local": 224,
+      "local_correct": 224,
+      "losses": 0,
+      "matched": 224,
+      "previous": 90,
+      "supported": 224,
+      "total": 224
+    }
+  },
+  "scores": "9794f4122234016d7574b5346dcd43cd9a0d1b04dd2c948cece5e48d68a340cb",
+  "weights": "5c5d61978462b50f69619ce7dbc11a5c07d7470ba9fce9e3808ba6424484073e"
+}

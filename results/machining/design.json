@@ -1,0 +1,418 @@
+{
+  "final": "cut4",
+  "metadata": {
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "circle",
+            "-spacing",
+            "row_y",
+            "head/2+0.005",
+            "head/2+0.005"
+          ],
+          [
+            "circle",
+            "spacing",
+            "row_y",
+            "head/2+0.005",
+            "head/2+0.005"
+          ],
+          [
+            "circle",
+            "-spacing",
+            "-row_y",
+            "head/2+0.005",
+            "head/2+0.005"
+          ],
+          [
+            "circle",
+            "spacing",
+            "-row_y",
+            "head/2+0.005",
+            "head/2+0.005"
+          ],
+          [
+            "circle",
+            0,
+            "center_y",
+            "taper_mouth/2+0.005",
+            "taper_mouth/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "head/2-bore/2-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "seat_depth-0.01",
+        "reason": "recess too shallow",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-seat_depth-0.01",
+        "reason": "recess leaves insufficient through-hole wall",
+        "type": "positive"
+      },
+      {
+        "expression": "head/2-bore/2-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "seat_depth-0.01",
+        "reason": "recess too shallow",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-seat_depth-0.01",
+        "reason": "recess leaves insufficient through-hole wall",
+        "type": "positive"
+      },
+      {
+        "expression": "head/2-bore/2-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(head/2-bore/2)-0.01",
+        "reason": "recess too shallow",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-(head/2-bore/2)-0.01",
+        "reason": "recess leaves insufficient through-hole wall",
+        "type": "positive"
+      },
+      {
+        "expression": "head/2-bore/2-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(head/2-bore/2)-0.01",
+        "reason": "recess too shallow",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-(head/2-bore/2)-0.01",
+        "reason": "recess leaves insufficient through-hole wall",
+        "type": "positive"
+      },
+      {
+        "expression": "taper_mouth/2-bore/2-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "taper_depth-0.01",
+        "reason": "recess too shallow",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-taper_depth-0.01",
+        "reason": "recess leaves insufficient through-hole wall",
+        "type": "positive"
+      },
+      {
+        "expression": "bore-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "depth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "head-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "seat_depth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "taper_depth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "taper_mouth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "width-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      }
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "d": "depth",
+      "h": "thickness",
+      "id": "plate",
+      "op": "box",
+      "w": "width",
+      "x": "-width/2",
+      "y": "-depth/2",
+      "z": 0
+    },
+    {
+      "angle": 360,
+      "id": "profile0",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "bore/2",
+            -1
+          ],
+          [
+            "bore/2",
+            "thickness-seat_depth"
+          ],
+          [
+            "head/2",
+            "thickness-seat_depth"
+          ],
+          [
+            "head/2",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "-spacing",
+      "y": "row_y",
+      "z": 0
+    },
+    {
+      "a": "plate",
+      "b": "profile0",
+      "id": "cut0",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "profile1",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "bore/2",
+            -1
+          ],
+          [
+            "bore/2",
+            "thickness-seat_depth"
+          ],
+          [
+            "head/2",
+            "thickness-seat_depth"
+          ],
+          [
+            "head/2",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "spacing",
+      "y": "row_y",
+      "z": 0
+    },
+    {
+      "a": "cut0",
+      "b": "profile1",
+      "id": "cut1",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "profile2",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "bore/2",
+            -1
+          ],
+          [
+            "bore/2",
+            "thickness-(head/2-bore/2)"
+          ],
+          [
+            "head/2+(head/2-bore/2)/(head/2-bore/2)",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "-spacing",
+      "y": "-row_y",
+      "z": 0
+    },
+    {
+      "a": "cut1",
+      "b": "profile2",
+      "id": "cut2",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "profile3",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "bore/2",
+            -1
+          ],
+          [
+            "bore/2",
+            "thickness-(head/2-bore/2)"
+          ],
+          [
+            "head/2+(head/2-bore/2)/(head/2-bore/2)",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "spacing",
+      "y": "-row_y",
+      "z": 0
+    },
+    {
+      "a": "cut2",
+      "b": "profile3",
+      "id": "cut3",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "profile4",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "bore/2",
+            -1
+          ],
+          [
+            "bore/2",
+            "thickness-taper_depth"
+          ],
+          [
+            "taper_mouth/2+(taper_mouth/2-bore/2)/taper_depth",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": 0,
+      "y": "center_y",
+      "z": 0
+    },
+    {
+      "a": "cut3",
+      "b": "profile4",
+      "id": "cut4",
+      "op": "cut"
+    }
+  ],
+  "parameters": {
+    "bore": 6,
+    "center_y": -11,
+    "depth": 62,
+    "head": 13,
+    "row_y": 14,
+    "seat_depth": 4,
+    "spacing": 30,
+    "taper_depth": 3,
+    "taper_mouth": 16,
+    "thickness": 12,
+    "width": 100
+  }
+}

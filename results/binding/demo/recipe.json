@@ -1,0 +1,33 @@
+{
+  "edits": [
+    {
+      "p3": 5.45
+    }
+  ],
+  "geometry_verified": true,
+  "intent_verified": false,
+  "operations": [
+    "plate  width @1 = 84.3 mm, depth @0 = 110.7 mm, thickness @2 = 22.6 mm",
+    "boss  diameter @3 = 5.1 mm, height @4 = 2.7 mm",
+    "corners  diameter @3 = 5.1 mm"
+  ],
+  "source": "reviewed recipe",
+  "tokens": [
+    "plate",
+    "@1",
+    "@0",
+    "@2",
+    "boss",
+    "@3",
+    "@4",
+    "corners",
+    "@3"
+  ],
+  "values": [
+    110.7,
+    84.3,
+    22.6,
+    5.1,
+    2.7
+  ]
+}

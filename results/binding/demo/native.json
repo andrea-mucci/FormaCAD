@@ -1,0 +1,41 @@
+{
+  "sketches": [],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "p0": "Dimensions.Param_p0",
+    "p1": "Dimensions.Param_p1",
+    "p2": "Dimensions.Param_p2",
+    "p3": "Dimensions.Param_p3",
+    "p4": "Dimensions.Param_p4"
+  },
+  "objects": {
+    "n0": "Feature",
+    "n1": "Feature001",
+    "n2": "Feature002",
+    "n3": "Feature003",
+    "n4": "Feature004",
+    "n5": "Feature005",
+    "n6": "Feature006",
+    "n7": "Feature007",
+    "n8": "Feature008",
+    "n9": "Feature009",
+    "n10": "Feature010"
+  },
+  "final": "Feature010",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 209111.87231363181
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "p3": 5.45
+      },
+      "volume_mm3": 208857.53505923302
+    }
+  ]
+}

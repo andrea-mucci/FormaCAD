@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title><!--TITLE--></title>
+<style>
+:root{color-scheme:light;--ink:#162e40;--muted:#506578;--line:#ccd8de;--accent:#00665b;--pale:#e6f4ef;--warn:#833817}
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f4;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+header{background:#152f42;color:white}
+.wrap{max-width:1240px;margin:auto;padding:24px clamp(16px,4vw,50px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:740;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
+header .tag{color:#99dfce}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:-.04em;margin:4px 0 0}
+h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px}
+small,.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:clamp(14px,2vw,23px);margin-bottom:16px;min-width:0;overflow-wrap:anywhere}
+.card>:last-child{margin-bottom:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+label{font-size:14px;font-weight:620;display:block}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #94acb8;border-radius:7px;background:#fff;padding:9px 11px;min-width:0;max-width:100%}
+input[type=number],select,textarea{width:100%}
+textarea{resize:vertical;min-height:170px;font-size:16px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0}
+button{cursor:pointer;font-weight:650;font-size:14px}button:hover:not(:disabled){background:#e3f1ef}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button.primary:hover:not(:disabled){background:#004c43}
+button:disabled{opacity:.45;cursor:default}
+button.small{padding:6px 9px;font-size:13px}
+:focus-visible{outline:3px solid #1889bb;outline-offset:2px}
+.field{border-top:1px solid #e0e7eb;padding:13px 0}
+.field:last-child{padding-bottom:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin-top:9px}
+.notice{background:#fff2e2;color:var(--warn);padding:12px 14px;border-radius:8px;margin:12px 0}
+.good{background:var(--pale);color:#00584f;padding:12px 14px;border-radius:8px;margin:12px 0}
+code,.chip{font:600 14px/1.5 ui-monospace,monospace;color:#075656;background:#e5f4f0;padding:2px 5px;border-radius:4px}
+.chip{display:inline-block;margin:2px 4px 2px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;background:#f5f9fa;border-radius:8px}
+.legend{font-size:13px;display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--dot);border:1px solid #4c6979}
+.sticky{position:sticky;top:12px}
+[hidden]{display:none!important}
+#fatal{white-space:pre-wrap}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.sticky{position:static}}
+@media(max-height:780px){.sticky{position:static}}
+</style></head><body>
+<header><div class="wrap"><div><div class="tag">Parametric CAD &nbsp; / &nbsp; Offline workspace</div><h1><!--TITLE--></h1></div><div id="tools"></div></div></header>
+<main class="wrap"><noscript>This local tool requires JavaScript.</noscript><div id="fatal" role="alert"></div><div id="app"></div></main>
+<script>
+"use strict";
+const DATA=/*DATA*/;
+/*SHARED*/
+/*APP*/
+</script></body></html>

@@ -1,0 +1,210 @@
+{
+  "final": "n10",
+  "metadata": {
+    "guards": [
+      {
+        "expression": "p0-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p0",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p1-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p1",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p2-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p2",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p3-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p3",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p4-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p4",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "p1/2-0.005",
+            "p0/2-0.005"
+          ],
+          [
+            "circle",
+            0,
+            0,
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "-p1/4",
+            "-p0/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "-p1/4",
+            "p0/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "p1/4",
+            "-p0/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "p1/4",
+            "p0/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      }
+    ],
+    "recipe": [
+      "plate",
+      "@1",
+      "@0",
+      "@2",
+      "boss",
+      "@3",
+      "@4",
+      "corners",
+      "@3"
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "d": "p0",
+      "h": "p2",
+      "id": "n0",
+      "op": "box",
+      "w": "p1",
+      "x": "-p1/2",
+      "y": "-p0/2",
+      "z": 0
+    },
+    {
+      "h": "p4",
+      "id": "n1",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": 0,
+      "y": 0,
+      "z": "p2"
+    },
+    {
+      "a": "n0",
+      "b": "n1",
+      "id": "n2",
+      "op": "union"
+    },
+    {
+      "h": "p2+2",
+      "id": "n3",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "-p1/4",
+      "y": "-p0/4",
+      "z": -1
+    },
+    {
+      "a": "n2",
+      "b": "n3",
+      "id": "n4",
+      "op": "cut"
+    },
+    {
+      "h": "p2+2",
+      "id": "n5",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "-p1/4",
+      "y": "p0/4",
+      "z": -1
+    },
+    {
+      "a": "n4",
+      "b": "n5",
+      "id": "n6",
+      "op": "cut"
+    },
+    {
+      "h": "p2+2",
+      "id": "n7",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "p1/4",
+      "y": "-p0/4",
+      "z": -1
+    },
+    {
+      "a": "n6",
+      "b": "n7",
+      "id": "n8",
+      "op": "cut"
+    },
+    {
+      "h": "p2+2",
+      "id": "n9",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "p1/4",
+      "y": "p0/4",
+      "z": -1
+    },
+    {
+      "a": "n8",
+      "b": "n9",
+      "id": "n10",
+      "op": "cut"
+    }
+  ],
+  "parameters": {
+    "p0": 110.7,
+    "p1": 84.3,
+    "p2": 22.6,
+    "p3": 5.1,
+    "p4": 2.7
+  }
+}

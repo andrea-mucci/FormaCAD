@@ -1,0 +1,22 @@
+{
+  "parameters": {
+    "width": 100, "depth": 62, "thickness": 12,
+    "spacing": 30, "row_y": 14, "center_y": -11,
+    "bore": 6, "head": 13, "seat_depth": 4,
+    "taper_mouth": 16, "taper_depth": 3
+  },
+  "holes": [
+    {"kind":"counterbore", "x":"-spacing", "y":"row_y", "diameter":"bore", "mouth":"head", "recess":"seat_depth"},
+    {"kind":"counterbore", "x":"spacing", "y":"row_y", "diameter":"bore", "mouth":"head", "recess":"seat_depth"},
+    {"kind":"countersink", "x":"-spacing", "y":"-row_y", "diameter":"bore", "mouth":"head"},
+    {"kind":"countersink", "x":"spacing", "y":"-row_y", "diameter":"bore", "mouth":"head"},
+    {"kind":"countersink", "x":0, "y":"center_y", "diameter":"bore", "mouth":"taper_mouth", "recess":"taper_depth"}
+  ],
+  "edits": [
+    {"spacing":24},
+    {"bore":8},
+    {"seat_depth":6},
+    {"taper_depth":5},
+    {"thickness":16}
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "final": "plate",
+  "metadata": {
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "circle",
+            "f1_x",
+            "f1_y",
+            "f1_diameter/2+0.005",
+            "f1_diameter/2+0.005"
+          ],
+          [
+            "rect",
+            "f2_x",
+            "f2_y",
+            "f2_length/2+0.005",
+            "f2_width/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "f2_length-f2_width-0.01",
+        "reason": "slot needs straight sides",
+        "type": "positive"
+      },
+      {
+        "expression": "depth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "f1_diameter-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "f2_length-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "f2_width-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "width-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      }
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "h": "thickness",
+      "id": "plate",
+      "loops": [
+        [
+          [
+            "-width/2",
+            "-depth/2"
+          ],
+          [
+            "width/2",
+            "-depth/2"
+          ],
+          [
+            "width/2",
+            "depth/2"
+          ],
+          [
+            "-width/2",
+            "depth/2"
+          ],
+          [
+            "-width/2",
+            "-depth/2"
+          ]
+        ],
+        [
+          [
+            "f1_x+f1_diameter/2",
+            "f1_y"
+          ],
+          [
+            "f1_x",
+            "f1_y+f1_diameter/2",
+            "f1_x-f1_diameter/2",
+            "f1_y"
+          ],
+          [
+            "f1_x",
+            "f1_y-f1_diameter/2",
+            "f1_x+f1_diameter/2",
+            "f1_y"
+          ]
+        ],
+        [
+          [
+            "f2_x-(f2_length-f2_width)/2",
+            "f2_y-f2_width/2"
+          ],
+          [
+            "f2_x+(f2_length-f2_width)/2",
+            "f2_y-f2_width/2"
+          ],
+          [
+            "f2_x+f2_length/2",
+            "f2_y",
+            "f2_x+(f2_length-f2_width)/2",
+            "f2_y+f2_width/2"
+          ],
+          [
+            "f2_x-(f2_length-f2_width)/2",
+            "f2_y+f2_width/2"
+          ],
+          [
+            "f2_x-f2_length/2",
+            "f2_y",
+            "f2_x-(f2_length-f2_width)/2",
+            "f2_y-f2_width/2"
+          ]
+        ]
+      ],
+      "op": "extrude",
+      "z": 0
+    }
+  ],
+  "parameters": {
+    "depth": 80.0,
+    "f1_diameter": 9.0,
+    "f1_x": -28.0,
+    "f1_y": 12.0,
+    "f2_length": 24.0,
+    "f2_width": 7.0,
+    "f2_x": 25.0,
+    "f2_y": -10.0,
+    "thickness": 8.0,
+    "width": 120.0
+  }
+}

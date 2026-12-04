@@ -1,0 +1,49 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 52,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_diameter": "Dimensions.Param_f1_diameter",
+    "f1_x": "Dimensions.Param_f1_x",
+    "f1_y": "Dimensions.Param_f1_y",
+    "f2_length": "Dimensions.Param_f2_length",
+    "f2_width": "Dimensions.Param_f2_width",
+    "f2_x": "Dimensions.Param_f2_x",
+    "f2_y": "Dimensions.Param_f2_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Extrusion"
+  },
+  "final": "Extrusion",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 75031.18591006665
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "f1_x": -20
+      },
+      "volume_mm3": 75031.18591007913
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "f2_y": -18
+      },
+      "volume_mm3": 75031.18591006665
+    }
+  ]
+}

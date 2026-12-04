@@ -1,0 +1,37 @@
+{
+  "edits": [
+    {
+      "f1_x": -20
+    },
+    {
+      "f2_y": -18
+    }
+  ],
+  "openings": [
+    {
+      "diameter": "f1_diameter",
+      "kind": "hole",
+      "x": "f1_x",
+      "y": "f1_y"
+    },
+    {
+      "kind": "slot_x",
+      "length": "f2_length",
+      "width": "f2_width",
+      "x": "f2_x",
+      "y": "f2_y"
+    }
+  ],
+  "parameters": {
+    "depth": 80.0,
+    "f1_diameter": 9.0,
+    "f1_x": -28.0,
+    "f1_y": 12.0,
+    "f2_length": 24.0,
+    "f2_width": 7.0,
+    "f2_x": 25.0,
+    "f2_y": -10.0,
+    "thickness": 8.0,
+    "width": 120.0
+  }
+}

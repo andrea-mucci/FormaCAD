@@ -1,0 +1,103 @@
+{
+  "mode": "binding",
+  "issues": [
+    "The two parsers disagree. Check each feature and its dimensions."
+  ],
+  "prompt": "Use a rectangular plate with depth 110.7 mm, width 84.3 mm and thickness 22.6 mm. Add a centered round boss with diameter 5.1 mm and height 2.7 mm. At all four combinations of quarter width and quarter depth offsets, drill through holes with the same diameter as the center feature.",
+  "text": "use a rectangular plate with depth @0 width @1 and thickness @2 add a centered round boss with diameter @3 and height @4 at all four combinations of quarter width and quarter depth offsets drill through holes with the same diameter as the center feature",
+  "values": [
+    110.7,
+    84.3,
+    22.6,
+    5.1,
+    2.7
+  ],
+  "tokens": [
+    "plate",
+    "@1",
+    "@0",
+    "@2",
+    "boss",
+    "@3",
+    "@4",
+    "corners",
+    "@3"
+  ],
+  "operations": [
+    "plate  width @1 = 84.3 mm, depth @0 = 110.7 mm, thickness @2 = 22.6 mm",
+    "boss  diameter @3 = 5.1 mm, height @4 = 2.7 mm",
+    "corners  diameter @3 = 5.1 mm"
+  ],
+  "local": {
+    "tokens": [
+      "plate",
+      "@1",
+      "@0",
+      "@2",
+      "boss",
+      "@3",
+      "@4",
+      "corners",
+      "@3"
+    ],
+    "links": [
+      {
+        "operation": "plate",
+        "role": "width",
+        "slot": "@1",
+        "source": "direct"
+      },
+      {
+        "operation": "plate",
+        "role": "depth",
+        "slot": "@0",
+        "source": "direct"
+      },
+      {
+        "operation": "plate",
+        "role": "thickness",
+        "slot": "@2",
+        "source": "direct"
+      },
+      {
+        "operation": "boss",
+        "role": "diameter",
+        "slot": "@3",
+        "source": "direct"
+      },
+      {
+        "operation": "boss",
+        "role": "height",
+        "slot": "@4",
+        "source": "direct"
+      },
+      {
+        "operation": "corners",
+        "role": "diameter",
+        "slot": "@3",
+        "source": "center"
+      }
+    ],
+    "score": 0.9999992847442627,
+    "clauses": [
+      "use a rectangular plate with depth @0 width @1 and thickness @2",
+      "add a centered round boss with diameter @3 and height @4",
+      "at all four combinations of quarter width and quarter depth offsets drill through holes with the same diameter as the center feature"
+    ],
+    "unknown": []
+  },
+  "previous": [
+    "plate",
+    "@1",
+    "@0",
+    "@2",
+    "boss",
+    "@3",
+    "@4",
+    "studs",
+    "@3",
+    "@4"
+  ],
+  "agreement": false,
+  "review_required": true
+}
