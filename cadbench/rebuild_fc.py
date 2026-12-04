@@ -88,6 +88,10 @@ def compile_doc(doc, job):
         variables.addProperty("App::PropertyFloat", name, "Dimensions (mm)", key + " in mm")
         setattr(variables, name, number(value))
 
+    if job.get("partdesign"):
+        import partdesign_writer
+
+        return partdesign_writer.compile_body(doc, job, scalar)
     names = {}
     for node in job["nodes"]:
         key, op = node["id"], node["op"]
@@ -112,8 +116,12 @@ def checked_shape(doc, job, names, values):
     for obj in doc.Objects:
         if not obj.isValid():
             raise ValueError(f"invalid {obj.Name}: {obj.State}")
+    if job.get("partdesign"):
+        import partdesign_writer
+
+        partdesign_writer.verify(doc, job, names, values, scalar)
     # Check actual property values to catch clipped lengths and lost expressions.
-    for node in job["nodes"]:
+    for node in [] if job.get("partdesign") else job["nodes"]:
         if node["op"] not in DIMS:
             continue
         obj = doc.getObject(names[node["id"]])
@@ -145,6 +153,15 @@ def run(job, out):
     try:
         names = compile_doc(doc, job)
         original = checked_shape(doc, job, names, job["parameters"]).Volume
+        sketches = [
+            dict(
+                name=obj.Name,
+                constraints=obj.ConstraintCount,
+                fully_constrained=bool(obj.FullyConstrained),
+            )
+            for obj in doc.Objects
+            if obj.TypeId == "Sketcher::SketchObject"
+        ]
         doc.saveAs(str(native.resolve()))
     finally:
         App.closeDocument(doc.Name)
@@ -169,6 +186,8 @@ def run(job, out):
             App.closeDocument(doc.Name)
 
     result = dict(
+        sketches=sketches,
+        backend="PartDesign" if job.get("partdesign") else "Part",
         freecad=".".join(App.Version()[:3]),
         occt=Part.OCC_VERSION,
         parameters={key: "Dimensions." + property_name(key) for key in job["parameters"]},

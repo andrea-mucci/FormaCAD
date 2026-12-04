@@ -1,0 +1,35 @@
+{
+  "family": {
+    "block": {
+      "A": 20
+    },
+    "plate": {
+      "A": 20
+    },
+    "tray": {
+      "A": 20
+    },
+    "tube": {
+      "A": 20
+    },
+    "washer": {
+      "A": 20
+    }
+  },
+  "format": {
+    "cadquery": {
+      "A": 50
+    },
+    "freecad": {
+      "A": 50
+    }
+  },
+  "grades": {
+    "A": 100
+  },
+  "outcomes": {
+    "rebuilt": 100
+  },
+  "seconds": 138.596,
+  "total": 100
+}

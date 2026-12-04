@@ -6,14 +6,19 @@ See [the mounting plate](examples/phase1/mounting_plate.py). Its hole pattern de
 
 ## Supported forms
 
-- Import `cadquery` or `Workplane` from it, optionally with an alias. Use simple assignments and one terminal solid. An optional `show_object(part)` must refer to that solid.
+- Import `cadquery` or `Workplane` from it, optionally with an alias. Use simple assignments, flat unpacking of constant numeric tuples and one terminal solid. An optional `show_object(part)` must refer to that solid.
 - Assign numeric parameters and derived arithmetic with parentheses, unary signs and `+ - * /`. Named constants become parameters. Derived names expand into their dependencies. Literal feature sizes receive separate generated names such as `size1`. Equal numbers alone do not imply a design relation.
-- Start on the default, XY or equivalent front plane. An empty plane may have a Z offset. Build boxes with optional centering, centred cylinders, or positive extrusions of a centred rectangle, circle or pair of concentric circles in descending radius order.
+- Start on the default, XY or equivalent front plane. An empty plane may have a Z offset. Build boxes with optional centering, centred cylinders, or positive extrusions of mixed rectangular and circular profiles. The first contour must contain the remaining disjoint inner contours. Use relative `center` shifts and `pushPoints` to position them.
 - Combine complete solids using `cut` or `union`. Translate complete solids by XYZ triples. Translation is folded into the primitives.
 - On supported stock with known height, use `faces(">Z").workplane()` for a blind or through hole. Place holes at the origin, at literal or named XY point lists, on a centred rectangular array with literal counts, or at the vertices of a centred construction rectangle. Through cutters extend 1 mm beyond both ends.
-- Cut a centred rectangular or circular pocket from the top with negative `cutBlind` depth.
+- Cut rectangular or circular pockets from the top with negative `cutBlind` depth or use `cutThruAll`. Add a boss by extruding a profile from the top. A plain box can also anchor a workplane at its lower-left top vertex using `vertices("<XY").workplane(centerOption="CenterOfMass")`.
+- Use `cboreHole` with separate shank diameter, recess diameter and recess depth. Apply `edges("|Z").fillet(r)` to rectangular stock with optional round bores. The compiler constructs the rounded outline from two strips and four cylinders, then reapplies the cuts. It conservatively requires bore rims to stay inside the rectangle inset by the fillet radius.
+- Extrude a mirrored rectilinear half-profile using `polyline` or horizontal and vertical line calls followed by `mirrorY`. The path must start and end on the mirror axis, stay to its right, alternate edge directions and avoid self-intersection. The importer fills horizontal strips and joins them into an editable solid.
+- Split supported rectangular stock at an inward offset from the positive Y face and retain the positive side with `split(keepTop=True)`.
 
-Loops, helpers, imports of other dependencies, assemblies, arbitrary selectors and unsupported options are rejected. Keep profiles inline until extrusion or pocketing. Expanded arrays have fixed counts. Edits must remain within the supported geometry, including the original nesting of circular profiles.
+Loops, helpers, imports of other dependencies, assemblies, arbitrary selectors and unsupported options are rejected. Keep pending profile construction on one uninterrupted chain. Intermediate variable assignments are supported, branching is rejected. Expanded arrays have fixed counts. Edits must remain within the supported geometry, including the original nesting of circular profiles.
+
+The source graph stores topology checks for nesting, counterbore dimensions, fillet clearance, split position and mirrored coordinate ordering where applicable. The conversion pipeline reevaluates these checks for requested edits. Standalone exported CAD files preserve arithmetic but omit those guards. Revalidate new edits against independent references.
 
 Metadata preserves comments, import aliases, call spans, parameter spans, generated names and graph node spans. Spans use Python AST conventions with one-based lines and zero-based UTF-8 byte columns. The end offset is exclusive. A translated primitive points to its translation call, and the call list retains the original construction.
 

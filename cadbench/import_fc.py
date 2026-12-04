@@ -1,4 +1,4 @@
-"""Static, single-body FreeCAD Part importer.
+"""Static, single-body FreeCAD Part and PartDesign importer.
 
 Only Document.xml and the terminal stored BREP are read. No source document is
 loaded by FreeCAD. The caller must validate the stored BREP against a rebuild.
@@ -293,9 +293,25 @@ def extract(path: Path, reference: Path) -> dict:
             root = ET.fromstring(xml)
             if root.tag != "Document":
                 raise ValueError("expected FreeCAD Document.xml")
-            graph = _graph(root)
+            from .fc_aux import normalize
+
+            root, extra = normalize(root)
+            if any(obj.get("type") == "PartDesign::Pad" for obj in root.findall("Objects/Object")):
+                from .partdesign import translate
+
+                graph = translate(root)
+            else:
+                graph = _graph(root)
+            graph["metadata"].update(extra)
             brep = _read(archive, graph["metadata"]["terminal_member"], 32 * MIB)
-    except (KeyError, ET.ParseError, zipfile.BadZipFile, SyntaxError, OverflowError) as exc:
+    except (
+        KeyError,
+        ET.ParseError,
+        zipfile.BadZipFile,
+        SyntaxError,
+        OverflowError,
+        TypeError,
+    ) as exc:
         raise ValueError(f"malformed or incomplete FCStd: {exc}") from exc
     graph["metadata"]["reference_sha256"] = hashlib.sha256(brep).hexdigest()
     with Path(reference).open("xb") as out:

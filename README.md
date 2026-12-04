@@ -1,6 +1,6 @@
 # CAD model development, Phases 0 and 1
 
-Start with the [Phase 1 conversion guide and measured coverage](PHASE1.md). Open the [editable mounting plate](results/phase1/plate/part.FCStd) or run `make phase1-demo` after setup. The original Phase 0 measurements remain in [RESULTS.md](RESULTS.md).
+Start with the [expanded Phase 1 results and conversion guide](EXPANDED.md). Open the [constrained PartDesign example](results/phase1-expanded/plate/part.FCStd) or run `make partdesign-demo` after setup. The [first conversion milestone](PHASE1.md) documents the manifest and evidence grades. The original Phase 0 measurements remain in [RESULTS.md](RESULTS.md).
 
 This project measures the cost and correctness of a small CAD workload and exercises a randomly initialized language model. See [measured results](RESULTS.md), [FreeCAD setup and edit example](FREECAD.md) and [training details](TRAINING.md).
 

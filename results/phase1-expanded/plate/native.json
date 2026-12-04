@@ -1,0 +1,126 @@
+{
+  "sketches": [
+    {
+      "name": "Sketch",
+      "constraints": 11,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch001",
+      "constraints": 11,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch002",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch003",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch004",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch005",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch006",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch007",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch008",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch009",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch010",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch011",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch012",
+      "constraints": 2,
+      "fully_constrained": true
+    },
+    {
+      "name": "Sketch013",
+      "constraints": 2,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "PartDesign",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "bore": "Dimensions.Param_bore",
+    "corner": "Dimensions.Param_corner",
+    "depth": "Dimensions.Param_depth",
+    "margin": "Dimensions.Param_margin",
+    "recess": "Dimensions.Param_recess",
+    "seat": "Dimensions.Param_seat",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "n18": "Pad",
+    "n20": "Pad001",
+    "n22": "Pad002",
+    "n24": "Pad003",
+    "n26": "Pad004",
+    "n28": "Pad005",
+    "n29": "Pocket",
+    "n30": "Pocket001",
+    "n31": "Pocket002",
+    "n32": "Pocket003",
+    "n33": "Pocket004",
+    "n34": "Pocket005",
+    "n35": "Pocket006",
+    "n36": "Pocket007"
+  },
+  "final": "Pocket007",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 24312.85181399428
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "width": 92
+      },
+      "volume_mm3": 31352.85181399428
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "corner": 5,
+        "recess": 4
+      },
+      "volume_mm3": 24113.601806458195
+    }
+  ]
+}

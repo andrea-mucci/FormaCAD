@@ -1,4 +1,6 @@
-# Phase 1 · Editable CAD conversion
+# Phase 1 · Initial editable CAD conversion
+
+This page records the first milestone. See [expanded coverage](EXPANDED.md) for current results, additional operations and native PartDesign output. The original commands and evidence grades still apply.
 
 The first implementation translates a restricted set of FreeCAD and CadQuery designs into a common feature graph, rebuilds each part in both systems and checks the resulting geometry. All processing runs locally on CPU. The full 15-operation milestone remains open.
 

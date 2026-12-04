@@ -6,6 +6,7 @@ import io
 import math
 from pathlib import Path
 import tokenize
+from .design import validate_edits
 
 
 def require(condition, message):
@@ -89,6 +90,9 @@ class Work:
     height: Scalar | None = None
     profile: tuple = ()
     points: tuple = ((ZERO, ZERO),)
+    origin: tuple = (ZERO, ZERO)
+    stock: tuple = ()
+    bores: tuple = ()
 
 
 class Reader:
@@ -104,6 +108,9 @@ class Reader:
         self.generated = []
         self.terminals = set()
         self.shown = None
+        self.last_work = None
+        self.guards = []
+        self.pending = None
 
     def parameter(self, key, value):
         self.params[key] = float(value)
@@ -111,6 +118,8 @@ class Reader:
 
     def scalar(self, n):
         if type(literal(n)) in (int, float):
+            if n.value == 0:
+                return ZERO
             return Scalar(repr(n.value), float(n.value))
         if isinstance(n, ast.Name):
             s = self.names.get(n.id)
@@ -189,12 +198,156 @@ class Reader:
         else:
             require(isinstance(f, ast.Attribute), "unsupported function")
             method = f.attr
-            result = self.method(self.work(f.value), method, n)
+            previous = self.work(f.value)
+            if previous.profile or self.pending is not None:
+                require(previous is self.pending, "branched or unfinished pending profiles")
+            result = self.method(previous, method, n)
+            self.pending = result if result.profile else None
         self.calls.append(dict(method=method, span=span(n)))
         return result
 
+    def positive(self, expr, reason):
+        self.guards.append(dict(type="positive", expression=expr.text, reason=reason))
+
+    def nested(self, profiles, kind="nested"):
+        self.guards.append(
+            dict(
+                type=kind,
+                profiles=[[kind, *(v.text for v in values)] for kind, *values in profiles],
+            )
+        )
+
+    def prism(self, n, profile, z, h):
+        kind, x, y, a, b = profile
+        if kind == "circle":
+            return self.add(n, "cylinder", x=x, y=y, z=z, r=a, h=h)
+        return self.add(n, "box", x=x - a, y=y - b, z=z, w=a + a, d=b + b, h=h)
+
+    def rounded(self, w, n, r):
+        require(w.stock, "vertical fillets require rectangular stock")
+        x, y, dx, dy = w.stock
+        z, h = w.bottom, w.height
+        a, b = dx.half() - r, dy.half() - r
+        self.nested([("rect", x + dx.half(), y + dy.half(), a, b), *w.bores])
+        # Two crossing strips plus four corner cylinders. Replay the original
+        # circular cuts only after confirming their outer rims clear the corners.
+        left = self.add(n, "box", x=x + r, y=y, z=z, w=a + a, d=dy, h=h)
+        right = self.add(n, "box", x=x, y=y + r, z=z, w=dx, d=b + b, h=h)
+        body = self.add(n, "union", a=left, b=right)
+        for u in (x + r, x + dx - r):
+            for v in (y + r, y + dy - r):
+                corner = self.add(n, "cylinder", x=u, y=v, z=z, r=r, h=h)
+                body = self.add(n, "union", a=body, b=corner)
+        key = w.body
+        cuts = []
+        while self.nodes[key]["op"] == "cut":
+            node = self.nodes[key]
+            cuts.append(node["b"])
+            key = node["a"]
+        require(self.nodes[key]["op"] == "box", "expected plain rectangular stock")
+        for tool in reversed(cuts):
+            body = self.add(n, "cut", a=body, b=tool)
+        self.terminals.discard(w.body)
+        return Work("solid", body, z, h)
+
+    def mirrored(self, w, n, h):
+        """Fill a simple orthogonal half-profile by horizontal scan lines."""
+        points = w.profile
+        require(
+            4 <= len(points) <= 64 and points[0][0].text == points[-1][0].text == "0",
+            "mirror endpoints must lie on Y axis",
+        )
+        require(all(x.value > 0 for x, y in points[1:-1]), "mirror half must stay right of Y axis")
+        for index in (0, 1):
+            levels = sorted(set(p[index] for p in points), key=lambda v: v.value)
+            for a, b in zip(levels, levels[1:]):
+                self.positive(b - a, "distinct profile coordinates must retain ordering")
+        vertical = []
+        edges = list(zip(points, points[1:] + points[:1]))
+        for i, ((x, y), (u, v)) in enumerate(edges):
+            require((x == u) != (y == v), "expected nondegenerate axis-aligned segments")
+            # Reject crossings, touching non-neighbours and retracing.
+            for j, ((a, b), (c, d)) in enumerate(edges[:i]):
+                if j == i - 1 or (j == 0 and i == len(edges) - 1):
+                    require(
+                        (x == u) != (a == c),
+                        "expected alternating horizontal and vertical segments",
+                    )
+                    continue
+                require(
+                    any(
+                        max(min(f, g), min(k, end)) > min(max(f, g), max(k, end))
+                        for f, g, k, end in [
+                            (x.value, u.value, a.value, c.value),
+                            (y.value, v.value, b.value, d.value),
+                        ]
+                    ),
+                    "self-intersecting half profile",
+                )
+            if x == u:
+                vertical.append((x, min(y.value, v.value), max(y.value, v.value)))
+        strips = []
+        for lo, hi in zip(levels, levels[1:]):
+            hits = sorted(
+                (x for x, a, b in vertical if a <= lo.value and hi.value <= b),
+                key=lambda x: x.value,
+            )
+            require(hits and len(hits) % 2 == 0, "invalid profile scan")
+            for left, right in zip(hits[::2], hits[1::2]):
+                if left.value == 0:
+                    strips.append((ZERO - right, right, lo, hi))
+                else:
+                    strips.extend([(left, right, lo, hi), (ZERO - right, ZERO - left, lo, hi)])
+        placed = []
+        body = None
+        while strips:
+            for strip in strips:
+                x, u, y, v = strip
+                if not placed or any(
+                    (d == y or b == v) and max(x.value, a.value) < min(u.value, c.value)
+                    for a, c, b, d in placed
+                ):
+                    strips.remove(strip)
+                    placed.append(strip)
+                    part = self.add(n, "box", x=x, y=y, z=w.bottom, w=u - x, d=v - y, h=h)
+                    body = self.add(n, "union", a=body, b=part) if body else part
+                    break
+            else:
+                raise ValueError("disconnected mirrored profile")
+        return Work("solid", body, w.bottom, h)
+
     def method(self, w, method, n):
         mode = w.mode
+        if method == "polyline" and mode == "plane":
+            (arg,) = arguments(n, "listOfXYTuple", 1)
+            points = self.names.get(arg.id) if isinstance(arg, ast.Name) else self.point_list(arg)
+            require(
+                w.origin == (ZERO, ZERO)
+                and isinstance(points, tuple)
+                and points
+                and all(len(p) == 2 for p in points),
+                "expected XY polyline on unshifted plane",
+            )
+            return replace(w, mode="lines", profile=points)
+        if method in ("hLine", "vLine", "hLineTo", "vLineTo") and mode in ("plane", "lines"):
+            require(
+                len(n.args) == 1 and not n.keywords and w.origin == (ZERO, ZERO),
+                "expected one positional distance",
+            )
+            points = w.profile or ((ZERO, ZERO),)
+            x, y = points[-1]
+            a = self.scalar(n.args[0])
+            if method.startswith("h"):
+                x = a if method.endswith("To") else x + a
+            else:
+                y = a if method.endswith("To") else y + a
+            return replace(w, mode="lines", profile=points + ((x, y),))
+        if method == "mirrorY" and mode == "lines":
+            arguments(n, "", 0)
+            return replace(w, mode="mirrored")
+        if method == "extrude" and mode == "mirrored":
+            (depth,) = arguments(n, "until", 1)
+            return self.mirrored(w, n, self.dimension(depth))
         if method == "workplane" and mode == "plane":
             (offset,) = arguments(n, "offset", 0)
             return replace(w, bottom=w.bottom + (self.scalar(offset) if offset else ZERO))
@@ -204,54 +357,88 @@ class Reader:
             cx, cy, cz = centered(center, 3)
             x, y = ZERO - dx.half() if cx else ZERO, ZERO - dy.half() if cy else ZERO
             z = w.bottom - h.half() if cz else w.bottom
+            require(w.origin == (ZERO, ZERO), "shifted box origin unsupported")
             body = self.add(n, "box", x=x, y=y, z=z, w=dx, d=dy, h=h)
-            return Work("solid", body, z, h)
+            return Work("solid", body, z, h, stock=(x, y, dx, dy))
         if method == "cylinder" and mode == "plane":
+            require(w.origin == (ZERO, ZERO), "shifted cylinder origin unsupported")
             height, radius = arguments(n, "height radius", 2)
             h, r = map(self.dimension, (height, radius))
             z = w.bottom - h.half()
             return Work("solid", self.add(n, "cylinder", x=ZERO, y=ZERO, z=z, r=r, h=h), z, h)
-        if method == "circle" and mode in ("plane", "drill", "circle"):
+        if method == "edges" and mode == "solid":
+            (selector,) = arguments(n, "selector", 1)
+            require(
+                literal(selector) == "|Z" and w.stock, "only vertical edges of rectangular stock"
+            )
+            return replace(w, mode="vertical")
+        if method == "fillet" and mode == "vertical":
             (radius,) = arguments(n, "radius", 1)
-            r = self.dimension(radius)
-            if mode == "circle":
-                require(
-                    not w.body and len(w.profile) == 1 and r.value < w.profile[0].value,
-                    "expected outer then inner radius",
-                )
-            return replace(w, mode="circle", profile=w.profile + (r,))
-        if method == "rect" and mode in ("plane", "drill"):
-            a, b, center, flag = arguments(n, "xLen yLen centered forConstruction", 2)
-            require(all(centered(center, 2)), "only centered rectangles")
-            construction = literal(flag) if flag is not None else False
-            require(type(construction) is bool, "expected literal construction flag")
-            dims = (self.dimension(a), self.dimension(b))
-            if construction is True:
-                require(mode == "drill", "construction rectangle requires top face")
-            return replace(w, mode="corners" if construction else "rect", profile=dims)
-        if method in ("extrude", "cutBlind") and mode in ("rect", "circle"):
-            (depth,) = arguments(n, "until", 1)
-            if method == "extrude":
-                require(not w.body, "only standalone positive extrusion")
-                h = self.dimension(depth)
-                z = w.bottom
+            return self.rounded(w, n, self.dimension(radius))
+        if method == "center" and mode in ("plane", "profile", "drill"):
+            dx, dy = map(self.scalar, arguments(n, "x y", 2))
+            origin = (w.origin[0] + dx, w.origin[1] + dy)
+            return replace(w, origin=origin, points=(origin,))
+        if method in ("circle", "rect") and mode in ("plane", "drill", "profile", "points"):
+            if method == "circle":
+                (radius,) = arguments(n, "radius", 1)
+                a = b = self.dimension(radius)
             else:
-                require(
-                    w.body and self.scalar(depth).value < 0, "expected negative top pocket depth"
-                )
-                h = ZERO - self.scalar(depth)
-                z = w.bottom + w.height - h
-            a = w.profile[0]
-            if mode == "rect":
-                b = w.profile[1]
-                body = self.add(n, "box", x=ZERO - a.half(), y=ZERO - b.half(), z=z, w=a, d=b, h=h)
+                x, y, center, flag = arguments(n, "xLen yLen centered forConstruction", 2)
+                require(all(centered(center, 2)), "only centered rectangles")
+                construction = literal(flag) if flag is not None else False
+                require(type(construction) is bool, "expected literal construction flag")
+                dx, dy = self.dimension(x), self.dimension(y)
+                if construction:
+                    require(
+                        mode == "drill" and not w.profile,
+                        "construction rectangle requires top face",
+                    )
+                    return replace(w, mode="corners", profile=(dx, dy))
+                a, b = dx.half(), dy.half()
+            profiles = w.profile + tuple((method, x, y, a, b) for x, y in w.points)
+            require(len(profiles) <= 33, "too many profiles")
+            return replace(w, mode="profile", profile=profiles, points=w.points)
+        if method in ("extrude", "cutBlind", "cutThruAll") and mode == "profile":
+            if method == "cutThruAll":
+                arguments(n, "", 0)
+                require(w.body, "through cut requires a solid")
+                h, z = w.height + ONE + ONE, w.bottom - ONE
             else:
-                body = self.add(n, "cylinder", x=ZERO, y=ZERO, z=z, r=a, h=h)
-                if len(w.profile) == 2:
-                    tool = self.add(n, "cylinder", x=ZERO, y=ZERO, z=z, r=w.profile[1], h=h)
-                    body = self.add(n, "cut", a=body, b=tool)
+                (depth,) = arguments(n, "until", 1)
+                if method == "extrude":
+                    h = self.dimension(depth)
+                    z = w.bottom + w.height if w.body else w.bottom
+                else:
+                    require(
+                        w.body and self.scalar(depth).value < 0,
+                        "expected negative top pocket depth",
+                    )
+                    h = ZERO - self.scalar(depth)
+                    z = w.bottom + w.height - h
+            if w.body and method != "extrude":
+                self.nested(w.profile, "separate")
+                body = w.body
+                for profile in w.profile:
+                    body = self.add(n, "cut", a=body, b=self.prism(n, profile, z, h))
+                return Work(
+                    "solid",
+                    body,
+                    w.bottom,
+                    w.height,
+                    stock=w.stock
+                    if not w.bores
+                    and method == "cutThruAll"
+                    and all(p[0] == "circle" for p in w.profile)
+                    else (),
+                    bores=w.profile,
+                )
+            self.nested(w.profile)
+            body = self.prism(n, w.profile[0], z, h)
+            for profile in w.profile[1:]:
+                body = self.add(n, "cut", a=body, b=self.prism(n, profile, z, h))
             if w.body:
-                return Work("solid", self.add(n, "cut", a=w.body, b=body))
+                return Work("solid", self.add(n, "union", a=w.body, b=body))
             return Work("solid", body, z, h)
         if method in ("union", "cut") and mode == "solid":
             (arg,) = arguments(n, "toUnion" if method == "union" else "toCut", 1)
@@ -265,19 +452,64 @@ class Reader:
             return Work("solid", self.translate(n, w.body, delta))
         if method == "faces" and mode == "solid":
             (selector,) = arguments(n, "selector", 1)
+            if literal(selector) == ">Y" and w.stock:
+                return replace(w, mode="yface")
             require(
                 literal(selector) == ">Z" and w.height is not None, "requires a known top plane"
             )
             return replace(w, mode="top")
+        if method == "vertices" and mode == "top":
+            (selector,) = arguments(n, "selector", 1)
+            require(
+                literal(selector) == "<XY" and w.stock and not w.bores,
+                "expected lower left top vertex on plain box",
+            )
+            return replace(w, mode="corner")
+        if method == "workplane" and mode == "corner":
+            require(
+                not n.args
+                and len(n.keywords) == 1
+                and n.keywords[0].arg == "centerOption"
+                and literal(n.keywords[0].value) == "CenterOfMass",
+                "expected vertex centre",
+            )
+            origin = w.stock[:2]
+            return replace(w, mode="drill", origin=origin, points=(origin,))
+        if method == "workplane" and mode == "yface":
+            (offset,) = arguments(n, "offset", 1)
+            return replace(w, mode="ysplit", origin=(ZERO, self.scalar(offset)))
+        if method == "split" and mode == "ysplit":
+            top, bottom = arguments(n, "keepTop keepBottom", 0)
+            require(
+                literal(top, False) is True and literal(bottom, False) is False,
+                "only keepTop Y split",
+            )
+            x, y, dx, dy = w.stock
+            offset = w.origin[1]
+            self.positive(ZERO - offset, "split must lie below +Y")
+            self.positive(dy + offset, "split must lie above -Y")
+            cutter = self.add(
+                n,
+                "box",
+                x=x - ONE,
+                y=y - ONE,
+                z=w.bottom - ONE,
+                w=dx + ONE + ONE,
+                d=dy + offset + ONE,
+                h=w.height + ONE + ONE,
+            )
+            return Work("solid", self.add(n, "cut", a=w.body, b=cutter))
         if method == "workplane" and mode == "top":
             arguments(n, "", 0)
             return replace(w, mode="drill")
         if method == "vertices" and mode == "corners":
             arguments(n, "", 0)
             dx, dy = (a.half() for a in w.profile)
-            points = tuple((x, y) for x in (ZERO - dx, dx) for y in (ZERO - dy, dy))
-            return replace(w, mode="points", points=points)
-        if method == "pushPoints" and mode == "drill":
+            points = tuple(
+                (w.origin[0] + x, w.origin[1] + y) for x in (ZERO - dx, dx) for y in (ZERO - dy, dy)
+            )
+            return replace(w, mode="points", points=points, profile=())
+        if method == "pushPoints" and mode in ("drill", "profile"):
             (pts,) = arguments(n, "pntList", 1)
             points = self.names.get(pts.id) if isinstance(pts, ast.Name) else self.point_list(pts)
             require(isinstance(points, tuple), "expected a point list")
@@ -285,7 +517,11 @@ class Reader:
                 1 <= len(points) <= 32 and all(len(p) == 2 for p in points),
                 "expected 1–32 XY points",
             )
-            return replace(w, mode="points", points=points)
+            return replace(
+                w,
+                mode="points",
+                points=tuple((w.origin[0] + x, w.origin[1] + y) for x, y in points),
+            )
         if method == "rarray" and mode == "drill":
             a, b, nx, ny = arguments(n, "xSpacing ySpacing xCount yCount", 4)
             dx, dy = map(self.scalar, (a, b))
@@ -305,21 +541,55 @@ class Reader:
             return replace(
                 w,
                 mode="points",
-                points=tuple((x, y) for x in offsets(dx, nx) for y in offsets(dy, ny)),
+                points=tuple(
+                    (w.origin[0] + x, w.origin[1] + y)
+                    for x in offsets(dx, nx)
+                    for y in offsets(dy, ny)
+                ),
             )
-        if method == "hole" and mode in ("drill", "points"):
-            dia, depth = arguments(n, "diameter depth", 1)
+        if (
+            method in ("hole", "cboreHole")
+            and mode in ("drill", "points")
+            and w.body
+            and not w.profile
+        ):
+            if method == "hole":
+                dia, depth = arguments(n, "diameter depth", 1)
+            else:
+                dia, diameter, counter_depth, depth = arguments(
+                    n, "diameter cboreDiameter cboreDepth depth", 3
+                )
             r = self.dimension(dia).half()
             if depth is None or literal(depth, False) is None:
                 z, h = w.bottom - ONE, w.height + ONE + ONE
             else:
                 h = self.dimension(depth)
                 z = w.bottom + w.height - h
+            outer = r
+            if method == "cboreHole":
+                outer = self.dimension(diameter).half()
+                recess = self.dimension(counter_depth)
+                self.positive(outer - r, "counterbore must exceed shank diameter")
+                self.positive(w.height - recess, "counterbore must leave a shoulder")
+                self.positive(h - recess, "counterbore must be shallower than shank hole")
             body = w.body
+            bores = list(w.bores)
             for x, y in w.points:
                 tool = self.add(n, "cylinder", x=x, y=y, z=z, r=r, h=h)
                 body = self.add(n, "cut", a=body, b=tool)
-            return Work("solid", body, w.bottom, w.height)
+                if method == "cboreHole":
+                    tool = self.add(
+                        n,
+                        "cylinder",
+                        x=x,
+                        y=y,
+                        z=w.bottom + w.height - recess,
+                        r=outer,
+                        h=recess + ONE,
+                    )
+                    body = self.add(n, "cut", a=body, b=tool)
+                bores.append(("circle", x, y, outer, outer))
+            return Work("solid", body, w.bottom, w.height, stock=w.stock, bores=tuple(bores))
         raise ValueError(f"unsupported CadQuery operation {method} on {mode}")
 
     def point_list(self, n):
@@ -357,6 +627,25 @@ class Reader:
             self.shown = self.work(s.value.args[0])
             require(self.shown.mode == "solid", "expected displayed solid")
             return
+        if (
+            isinstance(s, ast.Assign)
+            and len(s.targets) == 1
+            and isinstance(s.targets[0], ast.Tuple)
+        ):
+            names = s.targets[0].elts
+            values = sequence(s.value)
+            require(
+                len(names) == len(values) and all(isinstance(k, ast.Name) for k in names),
+                "expected flat tuple assignment",
+            )
+            require(
+                not any(isinstance(x, ast.Name) for x in ast.walk(s.value)),
+                "tuple values must be constant numbers",
+            )
+            for key, val in zip(names, values):
+                self.scalar(val)
+                self.statement(ast.Assign(targets=[key], value=val))
+            return
         require(
             isinstance(s, ast.Assign)
             and len(s.targets) == 1
@@ -378,7 +667,7 @@ class Reader:
         ):
             require(prev is None or isinstance(prev, Work), "cannot overwrite a scalar or import")
             obj = self.work(n)
-            require(obj.mode in ("solid", "plane"), "only bind complete solids or empty workplanes")
+            self.last_work = obj
             self.names[key] = obj
         else:
             require(prev is None, "cannot overwrite a parameter")
@@ -389,8 +678,14 @@ class Reader:
             self.names[key] = value
 
     def finish(self, comments):
+        require(self.pending is None, "unfinished profile")
         require(len(self.terminals) == 1, "expected exactly one terminal solid")
         final = next(iter(self.terminals))
+        output = self.shown or self.last_work
+        require(
+            output is not None and output.mode == "solid" and output.body == final,
+            "expected a final solid output",
+        )
         require(
             self.shown is None or self.shown.body == final,
             "displayed output differs from terminal solid",
@@ -412,8 +707,11 @@ class Reader:
             generated_parameters=self.generated,
             parameter_spans=self.parameter_spans,
             source_executed=False,
+            guards=self.guards,
         )
-        return dict(parameters=self.params, nodes=nodes, final=final, metadata=metadata)
+        graph = dict(parameters=self.params, nodes=nodes, final=final, metadata=metadata)
+        validate_edits(graph)
+        return graph
 
 
 def emitted_scalar(node, params):

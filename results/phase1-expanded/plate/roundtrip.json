@@ -1,0 +1,21 @@
+{
+  "comparisons_passed": 6,
+  "files": 2,
+  "files_passed": 2,
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6d3382cb8dcd4a3a3094ddd190bb3044a292580b66849a9110222c792fc28bbd",
+      "source": "bracket_plate.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a318f48a64e089fb479e20d97ca52c4ca0db66a823d502b2f2720d00b1097322",
+      "source": "bracket_plate.py"
+    }
+  ]
+}

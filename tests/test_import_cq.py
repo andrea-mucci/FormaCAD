@@ -169,3 +169,98 @@ result=base.union(top)
             self.assertNotEqual(variant, code)
             with self.assertRaises(ValueError):
                 self.read(variant)
+
+    def test_mixed_profiles_center_and_points(self):
+        g = self.read("""import cadquery as cq
+radius=5
+p=cq.Workplane().circle(radius).center(1,0).rect(1,1)
+p=p.center(-1,0).pushPoints([(-2,0),(0,2)]).circle(.3)
+result=p.extrude(2)
+""")
+        self.same(
+            g,
+            cq.Workplane()
+            .circle(5)
+            .center(1, 0)
+            .rect(1, 1)
+            .center(-1, 0)
+            .pushPoints([(-2, 0), (0, 2)])
+            .circle(0.3)
+            .extrude(2),
+        )
+        with self.assertRaisesRegex(ValueError, "inside outer"):
+            build(g, {"radius": 2})
+
+    def test_counterbores_and_rounded_stock(self):
+        g = self.read("""import cadquery as cq
+length=24
+r=1
+part=cq.Workplane().box(length,18,5).faces(">Z").workplane().rarray(length-12,8,2,2).cboreHole(2,4,1).edges("|Z").fillet(r)
+""")
+        for length in (24, 30):
+            shape, _ = build(g, {"length": length})
+            ref = (
+                cq.Workplane()
+                .box(length, 18, 5)
+                .faces(">Z")
+                .workplane()
+                .rarray(length - 12, 8, 2, 2)
+                .cboreHole(2, 4, 1)
+                .edges("|Z")
+                .fillet(1)
+            )
+            self.assertTrue(compare_shapes(shape, ref.val())["ok"])
+        with self.assertRaisesRegex(ValueError, "inside outer"):
+            build(g, {"r": 5})
+
+    def test_mirrored_orthogonal_profile(self):
+        g = self.read("""import cadquery as cq
+(H,t)=(6,1)
+points=[(0,H),(2,H),(2,H-t),(1,H-t),(1,0),(0,0)]
+part=cq.Workplane().polyline(points).mirrorY().extrude(3)
+""")
+        for t in (1, 2):
+            shape, _ = build(g, {"t": t})
+            self.assertAlmostEqual(shape.Volume(), (4 * t + 2 * (6 - t)) * 3)
+        with self.assertRaisesRegex(ValueError, "ordering"):
+            build(g, {"t": 7})
+
+    def test_y_split_and_vertex_through_cut(self):
+        for chain, ref in [
+            (
+                '.faces(">Z").vertices("<XY").workplane(centerOption="CenterOfMass").circle(1).cutThruAll()',
+                cq.Workplane()
+                .box(4, 3, 2)
+                .faces(">Z")
+                .vertices("<XY")
+                .workplane(centerOption="CenterOfMass")
+                .circle(1)
+                .cutThruAll(),
+            ),
+            (
+                '.faces(">Z").workplane().circle(.5).cutThruAll().faces(">Y").workplane(-1.5).split(keepTop=True)',
+                cq.Workplane()
+                .box(4, 3, 2)
+                .faces(">Z")
+                .workplane()
+                .circle(0.5)
+                .cutThruAll()
+                .faces(">Y")
+                .workplane(-1.5)
+                .split(keepTop=True),
+            ),
+        ]:
+            self.same(self.read("import cadquery as cq\np=cq.Workplane().box(4,3,2)" + chain), ref)
+
+    def test_reject_ambiguous_or_intersecting_features(self):
+        for chain in [
+            ".circle(2).rect(4,2).extrude(1)",
+            ".circle(4).pushPoints([(0,0),(.5,0)]).circle(1).extrude(2)",
+            '.box(10,10,4).faces(">Z").workplane().cboreHole(4,2,1)',
+            '.box(10,10,4).faces(">Z").workplane().cboreHole(2,4,5)',
+            '.box(10,10,4).edges(">Z").fillet(1)',
+            ".polyline([(0,0),(1,0),(2,1),(0,1)]).mirrorY().extrude(2)",
+            ".circle(2)\na=p.center(1,0).circle(.1)\nb=p.extrude(1)",
+        ]:
+            with self.subTest(chain=chain), self.assertRaises(ValueError):
+                self.read("import cadquery as cq\np=cq.Workplane()" + chain)

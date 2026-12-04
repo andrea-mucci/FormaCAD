@@ -1,0 +1,1 @@
+{"source":"bracket_plate.py","partdesign":true,"reference":"nominal.step","edits":[{"set":{"width":92},"reference":"wide.step"},{"set":{"recess":4,"corner":5},"reference":"deeper.step"}]}

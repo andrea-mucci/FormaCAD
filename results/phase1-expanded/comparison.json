@@ -1,0 +1,988 @@
+{
+  "baseline_commit": "8c41e90",
+  "groups": {
+    "all": {
+      "after": 23,
+      "before": 5,
+      "gained": [
+        "Mod/CAM/CAMTests/Fixtures/OpHelix_v0-21.FCStd",
+        "Mod/CAM/CAMTests/boxtest.fcstd",
+        "Mod/CAM/CAMTests/boxtest1.fcstd",
+        "Mod/CAM/CAMTests/dressuptest.FCStd",
+        "Mod/CAM/CAMTests/drill_test1.FCStd",
+        "Mod/CAM/CAMTests/test_holes00.fcstd",
+        "Mod/Fem/femtest/data/calculix/box.FCStd",
+        "Mod/Fem/femtest/data/calculix/box_frequency.FCStd",
+        "Mod/Fem/femtest/data/calculix/box_static.FCStd",
+        "Ex003_Pillow_Block_With_Counterbored_Holes.py",
+        "Ex004_Extruded_Cylindrical_Plate.py",
+        "Ex006_Moving_the_Current_Working_Point.py",
+        "Ex007_Using_Point_Lists.py",
+        "Ex009_Polylines.py",
+        "Ex011_Mirroring_Symmetric_Geometry.py",
+        "Ex013_Locating_a_Workplane_on_a_Vertex.py",
+        "Ex020_Rounding_Corners_with_Fillets.py",
+        "Ex021_Splitting_an_Object.py"
+      ],
+      "grades": {
+        "A": 23
+      },
+      "lost": [],
+      "matched": 23,
+      "total": 73,
+      "verified_edits": 46
+    },
+    "cadquery": {
+      "after": 13,
+      "before": 4,
+      "gained": [
+        "Ex003_Pillow_Block_With_Counterbored_Holes.py",
+        "Ex004_Extruded_Cylindrical_Plate.py",
+        "Ex006_Moving_the_Current_Working_Point.py",
+        "Ex007_Using_Point_Lists.py",
+        "Ex009_Polylines.py",
+        "Ex011_Mirroring_Symmetric_Geometry.py",
+        "Ex013_Locating_a_Workplane_on_a_Vertex.py",
+        "Ex020_Rounding_Corners_with_Fillets.py",
+        "Ex021_Splitting_an_Object.py"
+      ],
+      "grades": {
+        "A": 13
+      },
+      "lost": [],
+      "matched": 13,
+      "total": 28,
+      "verified_edits": 26
+    },
+    "freecad": {
+      "after": 10,
+      "before": 1,
+      "gained": [
+        "Mod/CAM/CAMTests/Fixtures/OpHelix_v0-21.FCStd",
+        "Mod/CAM/CAMTests/boxtest.fcstd",
+        "Mod/CAM/CAMTests/boxtest1.fcstd",
+        "Mod/CAM/CAMTests/dressuptest.FCStd",
+        "Mod/CAM/CAMTests/drill_test1.FCStd",
+        "Mod/CAM/CAMTests/test_holes00.fcstd",
+        "Mod/Fem/femtest/data/calculix/box.FCStd",
+        "Mod/Fem/femtest/data/calculix/box_frequency.FCStd",
+        "Mod/Fem/femtest/data/calculix/box_static.FCStd"
+      ],
+      "grades": {
+        "A": 10
+      },
+      "lost": [],
+      "matched": 10,
+      "total": 45,
+      "verified_edits": 20
+    }
+  },
+  "inventory_sha256": "7a91b4fbe711c66780578250d6944c0b22c6840dfadbade955510a46ef8d309a",
+  "matching_nominal_geometry": [
+    [
+      "Mod/CAM/CAMTests/Fixtures/OpHelix_v0-21.FCStd"
+    ],
+    [
+      "Mod/CAM/CAMTests/boxtest.fcstd",
+      "Mod/CAM/CAMTests/dressuptest.FCStd",
+      "Mod/Fem/femtest/data/calculix/box.FCStd",
+      "Mod/Fem/femtest/data/calculix/box_frequency.FCStd",
+      "Mod/Fem/femtest/data/calculix/box_static.FCStd"
+    ],
+    [
+      "Mod/CAM/CAMTests/boxtest1.fcstd"
+    ],
+    [
+      "Mod/CAM/CAMTests/drill_test1.FCStd"
+    ],
+    [
+      "Mod/CAM/CAMTests/test_adaptive.fcstd"
+    ],
+    [
+      "Mod/CAM/CAMTests/test_holes00.fcstd"
+    ],
+    [
+      "Ex001_Simple_Block.py"
+    ],
+    [
+      "Ex002_Block_With_Bored_Center_Hole.py"
+    ],
+    [
+      "Ex003_Pillow_Block_With_Counterbored_Holes.py"
+    ],
+    [
+      "Ex004_Extruded_Cylindrical_Plate.py"
+    ],
+    [
+      "Ex006_Moving_the_Current_Working_Point.py"
+    ],
+    [
+      "Ex007_Using_Point_Lists.py"
+    ],
+    [
+      "Ex009_Polylines.py"
+    ],
+    [
+      "Ex011_Mirroring_Symmetric_Geometry.py"
+    ],
+    [
+      "Ex012_Creating_Workplanes_on_Faces.py"
+    ],
+    [
+      "Ex013_Locating_a_Workplane_on_a_Vertex.py"
+    ],
+    [
+      "Ex016_Using_Construction_Geometry.py"
+    ],
+    [
+      "Ex020_Rounding_Corners_with_Fillets.py"
+    ],
+    [
+      "Ex021_Splitting_an_Object.py"
+    ]
+  ],
+  "records": [
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/Fixtures/OpHelix_v0-21.FCStd",
+      "references": [
+        {
+          "path": "fc-85d9b34419fa92b1-edit-0.brep",
+          "sha256": "7116c17d14f9eeef3864c1ac3fd8a1dc1adafcfd300662fd0ecadab26299cb0f"
+        },
+        {
+          "path": "fc-85d9b34419fa92b1-edit-1.brep",
+          "sha256": "2f8458c6af2411ebafc84f85ac43f6ca2f565d70e9fa6b3448736c065f59f244"
+        }
+      ],
+      "sha256": "85d9b34419fa92b1de954dff2cd8dfe1e0b964e7859b6841e991329d7de931a3",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Cylinder_Radius": 2
+        },
+        {
+          "Box_Height": 12
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/boxtest.fcstd",
+      "references": [
+        {
+          "path": "fc-8356cbdcb11cb7ee-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-8356cbdcb11cb7ee-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "8356cbdcb11cb7ee0f0c83fc31b1821c10636d176808a2eef1fb433212d044ec",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/boxtest1.fcstd",
+      "references": [
+        {
+          "path": "fc-98bcd14bd2e52e4e-edit-0.brep",
+          "sha256": "4c823040b74d55ab261dda846a992ee67751c93c58d5b6249d3d8a846102ab8e"
+        },
+        {
+          "path": "fc-98bcd14bd2e52e4e-edit-1.brep",
+          "sha256": "878c2cc45edeb99032ac52da8a1c7c3f5a98d11da0ac99dda28f90cf9ebe660e"
+        }
+      ],
+      "sha256": "98bcd14bd2e52e4ec4fd991fdacf23d0d9dd388a22e7d84a8b1e43f4a72da446",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 5
+        },
+        {
+          "Box_Height": 6
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/dressuptest.FCStd",
+      "references": [
+        {
+          "path": "fc-b53113f12a679edc-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-b53113f12a679edc-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "b53113f12a679edcb1bce48be1a1f6319bd3721cf0203be9e1c52cfdd04ee4f9",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "PartDesign",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 3,
+        "cylinder": 3
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/drill_test1.FCStd",
+      "references": [
+        {
+          "path": "drill_test1-edited-0.brep",
+          "sha256": "39fe648cb79adbded61a21753565cba851d47e41d0a93c377e4e29ece8017d68"
+        },
+        {
+          "path": "drill_test1-edited-1.brep",
+          "sha256": "22159795c856685260328e30170e8bfe67bc08c0cfddfd9cb56eceb641ebcf43"
+        }
+      ],
+      "sha256": "2d71a9e69df097bbd756c23cb130c1fe2cd2f1c0839b74437589d83112e3c7e0",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Pad_Length": 7
+        },
+        {
+          "Sketch_C11": 1.2
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 3,
+        "cut": 1,
+        "union": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/test_adaptive.fcstd",
+      "references": [
+        {
+          "path": "fc-34207b128f433c53-edit-0.brep",
+          "sha256": "cdb88a430fe79ca6a1977d4aba9e32a6fb7ffc54ec0aa082181e20a23bbc74a4"
+        },
+        {
+          "path": "fc-34207b128f433c53-edit-1.brep",
+          "sha256": "8b4dbc61283b16e41433bc14d81dc0a8c66065513afdc01675cbe1b4889734ee"
+        }
+      ],
+      "sha256": "34207b128f433c53b68f09e58a14412eac6eff36bb6f25c7baaff659bf5d7375",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Height": 12
+        },
+        {
+          "Box002_Width": 7
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "PartDesign",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 9,
+        "cylinder": 9
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/test_holes00.fcstd",
+      "references": [
+        {
+          "path": "test_holes00-edited-0.brep",
+          "sha256": "3f580819dabc91510e5d4b6adc650c0763cf6f874b6fda7089f45e44cbac775c"
+        },
+        {
+          "path": "test_holes00-edited-1.brep",
+          "sha256": "100ce3a56e86d1f1b622c9c0a48c90fa1795c7f695fe33c4ff135f5a45ba9561"
+        }
+      ],
+      "sha256": "781032119db8d718e0a9e2cbf90691e1e496f8f1d292abf40cee25fa6ed9b7bb",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Pad_Length": 12
+        },
+        {
+          "Sketch_C8": 2.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/Fem/femtest/data/calculix/box.FCStd",
+      "references": [
+        {
+          "path": "fc-7b3af35a37e9048f-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-7b3af35a37e9048f-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "7b3af35a37e9048f9e70e9143ba1c60abb568d92494a209d4c3fca5113c93b9b",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/Fem/femtest/data/calculix/box_frequency.FCStd",
+      "references": [
+        {
+          "path": "fc-5ddd8687c9a9f0c7-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-5ddd8687c9a9f0c7-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "5ddd8687c9a9f0c73f2863dec1c550c046c79985efd45a83c3b89cc0de2b64dd",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/Fem/femtest/data/calculix/box_static.FCStd",
+      "references": [
+        {
+          "path": "fc-2f963ff6722a4556-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-2f963ff6722a4556-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "2f963ff6722a4556c07bbe19ba1da4c461cb1629d4183585dad024b79b0045e9",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Ex001_Simple_Block.py",
+      "references": [
+        {
+          "path": "Ex001_Simple_Block.brep",
+          "sha256": "b788fd5c140c24e4c06853ddeb1031e3796aa18efd6cd8fc8a394ed1a7afe629"
+        },
+        {
+          "path": "Ex001_Simple_Block-edit-0.brep",
+          "sha256": "a0e67a0f2761c17d23a113ce71cd0bb6872e4b57f5eb5bf220b66d56a2f2c82c"
+        },
+        {
+          "path": "Ex001_Simple_Block-edit-1.brep",
+          "sha256": "55b38656baabaa96f9c38238ece03d7b97c08084f1f6f046da78d45d3200cb83"
+        }
+      ],
+      "sha256": "6631d2a286d88a948c01391c14237b5707b92b5f81587a0dc71a8e81474a464e",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex002_Block_With_Bored_Center_Hole.py",
+      "references": [
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole.brep",
+          "sha256": "c46d86d836d1f2e6a50fff4f58ea79ef29e9e3a9d31b92a933141c72cdb92164"
+        },
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole-edit-0.brep",
+          "sha256": "afbca2415f846cd66ff7926fb39fab5a01eb1458276a1d31c125530336393a32"
+        },
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole-edit-1.brep",
+          "sha256": "f87288715c4795fa081d5a10af41e50bab1cd3372139ecdabb7b370aaece763c"
+        }
+      ],
+      "sha256": "e48ff0acee3428758479a0ec912763219cdc591db95c01ef43796b1db86b0c8f",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 2,
+        "cut": 9,
+        "cylinder": 13,
+        "union": 5
+      },
+      "passed": 8,
+      "path": "Ex003_Pillow_Block_With_Counterbored_Holes.py",
+      "references": [
+        {
+          "path": "Ex003_Pillow_Block_With_Counterbored_Holes.brep",
+          "sha256": "de0558fb74e6ced2d9f8d4a58b2a48ee72a92c9cb2989f2b773d9bdb3e0b5a89"
+        },
+        {
+          "path": "Ex003_Pillow_Block_With_Counterbored_Holes-edit-0.brep",
+          "sha256": "f784707357d6430747a08681579e94e577016c456559c778772d1f66f28889a8"
+        },
+        {
+          "path": "Ex003_Pillow_Block_With_Counterbored_Holes-edit-1.brep",
+          "sha256": "3e822900ab8ae1bfbe05bfea701266f4f2db9c87eeb234c5bb858929c9abc671"
+        }
+      ],
+      "sha256": "72403fa9c43a7792c2d645cd9101979ca0db839f4e5dc0075f0516e4d71311d7",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex004_Extruded_Cylindrical_Plate.py",
+      "references": [
+        {
+          "path": "Ex004_Extruded_Cylindrical_Plate.brep",
+          "sha256": "5ab69ff15f3dbf7ad3bc25df85dddfdba8dcbcf20e625e6a636a239c10851b13"
+        },
+        {
+          "path": "Ex004_Extruded_Cylindrical_Plate-edit-0.brep",
+          "sha256": "5d8f240bd2cf1c7893ebc45bcdd9e685d52e6dc68438b14b1fdb144a7e128cb6"
+        },
+        {
+          "path": "Ex004_Extruded_Cylindrical_Plate-edit-1.brep",
+          "sha256": "646a29bac02b361f62b5ad79b14924ada7026ada0ad87bf431c5dac38b6591f9"
+        }
+      ],
+      "sha256": "fdf41954c86c52b8f69b811c2d3ced09a41be27a51e73d0cf84a4840619e52cf",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "rectangle_width": 16.25
+        },
+        {
+          "rectangle_width": 19.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 2,
+        "cylinder": 2
+      },
+      "passed": 8,
+      "path": "Ex006_Moving_the_Current_Working_Point.py",
+      "references": [
+        {
+          "path": "Ex006_Moving_the_Current_Working_Point.brep",
+          "sha256": "d8974fa6f24ce4af0322e59744774f6c37238344fa7a39fd4613a1a4c04b1cb6"
+        },
+        {
+          "path": "Ex006_Moving_the_Current_Working_Point-edit-0.brep",
+          "sha256": "0280e27ee3bed4dfef6e61c84820eddea4899dcf2d9f34a2515014b97680ab19"
+        },
+        {
+          "path": "Ex006_Moving_the_Current_Working_Point-edit-1.brep",
+          "sha256": "ff13c38b1a5cbc564e1f7a7e79be07eab1cd941038ec307d663b7ffe65e341ef"
+        }
+      ],
+      "sha256": "31caf6c761c674c0768a82f7637e361a919dc0c20727db1e22eea63c1ad9dbf1",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "circle_radius": 3.75
+        },
+        {
+          "circle_radius": 4.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "cut": 4,
+        "cylinder": 5
+      },
+      "passed": 8,
+      "path": "Ex007_Using_Point_Lists.py",
+      "references": [
+        {
+          "path": "Ex007_Using_Point_Lists.brep",
+          "sha256": "849bfcc484c5036409286912fb60138b6db0322442066d1fc5b8a72103074390"
+        },
+        {
+          "path": "Ex007_Using_Point_Lists-edit-0.brep",
+          "sha256": "f00c338919ad35bf673c92e13e7d72d1b61ec6b0b963055cb5e076b11d4faa70"
+        },
+        {
+          "path": "Ex007_Using_Point_Lists-edit-1.brep",
+          "sha256": "30a7c02430c8a535f6563d958feddb9b0ec6fbdf0e1722717976d60939533af2"
+        }
+      ],
+      "sha256": "cb0f6fe75fdf81a7697b7d8964a9e3b9576a8f32acb2a00b5b0207665d517dde",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "plate_radius": 2.5
+        },
+        {
+          "plate_radius": 3.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 3,
+        "union": 2
+      },
+      "passed": 8,
+      "path": "Ex009_Polylines.py",
+      "references": [
+        {
+          "path": "Ex009_Polylines.brep",
+          "sha256": "49138cda001a79630b5daae32c2c5ef2607b047914612d9c47a75be998921355"
+        },
+        {
+          "path": "Ex009_Polylines-edit-0.brep",
+          "sha256": "9e1aad422287f2948e46ba742a92f3604829163dfae3cd9281cb1299acc975da"
+        },
+        {
+          "path": "Ex009_Polylines-edit-1.brep",
+          "sha256": "b4a64eef849965621d62a3c8e99874c5ad5983f401fa5476245b50fd8b518ee1"
+        }
+      ],
+      "sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "t": 1.25
+        },
+        {
+          "t": 1.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 3,
+        "union": 2
+      },
+      "passed": 8,
+      "path": "Ex011_Mirroring_Symmetric_Geometry.py",
+      "references": [
+        {
+          "path": "Ex011_Mirroring_Symmetric_Geometry.brep",
+          "sha256": "310c2e23ab6f847d77c9262068582afdc57ca28f1cac76ba6ff18426942c8acd"
+        },
+        {
+          "path": "Ex011_Mirroring_Symmetric_Geometry-edit-0.brep",
+          "sha256": "574a009c9e43744bab1ba9414fa3acaf7e9b0c79821c6200b6e685d677af9f44"
+        },
+        {
+          "path": "Ex011_Mirroring_Symmetric_Geometry-edit-1.brep",
+          "sha256": "c41bb45d6d639ec85aaf859e413f6d60796cecd157b1c053b7596352b067261b"
+        }
+      ],
+      "sha256": "fa5eb53926c83b94520864c25531e544d0c5d84beb4af428abe8be553ec50bcc",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 0.3125
+        },
+        {
+          "size1": 0.375
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex012_Creating_Workplanes_on_Faces.py",
+      "references": [
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces.brep",
+          "sha256": "7bbeed894151c63c17f572e81b09cd16a78d96e6f211ca370b199a885b185510"
+        },
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces-edit-0.brep",
+          "sha256": "1009f4a21b7d38d3b54bd0f6c982a734d5508c77ce260ed736c254e304cf8e4f"
+        },
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces-edit-1.brep",
+          "sha256": "f6d7782172787833c20679a9b944019c6c867598b2e72cc846370ff03c2f50dd"
+        }
+      ],
+      "sha256": "457cfe3fdffa1552f72de3140e8789787232d6181f25ace435cba9e4cdf7407a",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 2.5
+        },
+        {
+          "size1": 3.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex013_Locating_a_Workplane_on_a_Vertex.py",
+      "references": [
+        {
+          "path": "Ex013_Locating_a_Workplane_on_a_Vertex.brep",
+          "sha256": "8ef28ade177ee830abd86227e1fff7583da8bb55ce9020c3575297b8617e2db0"
+        },
+        {
+          "path": "Ex013_Locating_a_Workplane_on_a_Vertex-edit-0.brep",
+          "sha256": "835fbbfe55eed0197faf92298f0e0916a0f8d87319c26f1c0c810ef6a12d54ff"
+        },
+        {
+          "path": "Ex013_Locating_a_Workplane_on_a_Vertex-edit-1.brep",
+          "sha256": "8b868f0521fc34f29428a36f403bee0144778e4e6c48828d2003b2fe06bb2190"
+        }
+      ],
+      "sha256": "35e61093b8b61cdbca62c552744b4415e40c4454751edaac6391c263ba7a13e6",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 3.75
+        },
+        {
+          "size1": 4.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 4,
+        "cylinder": 4
+      },
+      "passed": 8,
+      "path": "Ex016_Using_Construction_Geometry.py",
+      "references": [
+        {
+          "path": "Ex016_Using_Construction_Geometry.brep",
+          "sha256": "8155b00c4caa65168dcda46649fb3ecd557a46e1c99c598da6837819266996d3"
+        },
+        {
+          "path": "Ex016_Using_Construction_Geometry-edit-0.brep",
+          "sha256": "54dfb1f3f69a5adfda907ca8b24d16a58951c02017aa71ce7843a60153365619"
+        },
+        {
+          "path": "Ex016_Using_Construction_Geometry-edit-1.brep",
+          "sha256": "4e855256140db5b3142d23822dcd163298b5c2d8cd3f669956db2e5f92afe708"
+        }
+      ],
+      "sha256": "b336b1ed5036bf0ae9fc3ec79bf3f99b7231b83fea200037f500afd2e84e390d",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 2.5
+        },
+        {
+          "size1": 3.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 2,
+        "cylinder": 4,
+        "union": 5
+      },
+      "passed": 8,
+      "path": "Ex020_Rounding_Corners_with_Fillets.py",
+      "references": [
+        {
+          "path": "Ex020_Rounding_Corners_with_Fillets.brep",
+          "sha256": "2b4a021a8c028f85ac444ad15aba97678c12521b1be4f9de7cdcbfe200a50031"
+        },
+        {
+          "path": "Ex020_Rounding_Corners_with_Fillets-edit-0.brep",
+          "sha256": "953b29ad62ee0f9959853393b81dfd3ff072311f239ee87c8511cdf6c528024e"
+        },
+        {
+          "path": "Ex020_Rounding_Corners_with_Fillets-edit-1.brep",
+          "sha256": "d162d85047ab38efd67eeab13d41861630f9d1f65a0fde7d328542e99bb45d83"
+        }
+      ],
+      "sha256": "5e81c34b35302ecd29d9edefd614a50fa864552afdbf35552c4ae88adbdd7f38",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size3": 0.625
+        },
+        {
+          "size3": 0.75
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 2,
+        "cut": 2,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex021_Splitting_an_Object.py",
+      "references": [
+        {
+          "path": "Ex021_Splitting_an_Object.brep",
+          "sha256": "6b41c1d6b8ea08149df23cf3987a46da8791473e33a0100960240c85a2108c0d"
+        },
+        {
+          "path": "Ex021_Splitting_an_Object-edit-0.brep",
+          "sha256": "acaba4d9904b9fd1958669a4ffc6abf65ac5b0448dbc24db7629a27280d01539"
+        },
+        {
+          "path": "Ex021_Splitting_an_Object-edit-1.brep",
+          "sha256": "299d1ac8ff38e8e375ddddbc3cb075ee38c9acc906d368ddeaac5731536f5739"
+        }
+      ],
+      "sha256": "66d7e5d1410ea7db8f1d889594e6dcde263f33432c8db72cd899e752774e7f51",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 1.25
+        },
+        {
+          "size1": 1.5
+        }
+      ],
+      "training_approved": false
+    }
+  ],
+  "scope": "Pinned files, including related variants. FreeCAD originals use stored BREP. CadQuery originals and edit targets are manually specified. No source execution or training clearance."
+}

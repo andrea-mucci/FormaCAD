@@ -40,3 +40,10 @@ phase1-demo:
 	$(PY) -m cadbench.phase1 examples/phase1/demo.jsonl --output "$(OUT)" --jobs "$(JOBS)"
 phase1-pilot:
 	$(PY) -m cadbench.pilot --output "$(OUT)" --count 100 --jobs "$(JOBS)"
+
+.PHONY: partdesign-demo partdesign-pilot
+partdesign-demo:
+	$(PY) -m cadbench.phase1 examples/partdesign/demo.jsonl --output "$(OUT)" --timeout 240
+partdesign-pilot:
+	$(PY) -m cadbench.pilot --partdesign --output "$(OUT)" --count 100 --jobs "$(JOBS)"
+	$(PY) -m cadbench.roundtrip "$(OUT)" --output "$(OUT)/roundtrip.json"

@@ -98,10 +98,18 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--count", type=int, default=100)
     p.add_argument("--jobs", type=int, choices=range(1, 9), default=2)
+    p.add_argument(
+        "--partdesign", action="store_true", help="rebuild as native constrained sketches"
+    )
     a = p.parse_args()
     root = a.output.resolve()
     rows, specs = prepare(root, a.count)
+    if a.partdesign:
+        for spec in specs:
+            spec["partdesign"] = True
+        write_rows(root / "manifest.jsonl", specs)
     report = run(specs, root, root / "converted", a.jobs)
+    sketches = []
     checks = []
     for i, row in enumerate(rows):
         out = root / "converted" / f"{i:05d}"
@@ -109,12 +117,17 @@ def main():
         if record["grade"] != "A":
             checks.append(dict(id=row["id"], ok=False, error=record.get("error", "grade below A")))
             continue
+        sketches.extend(json.loads((out / "native/native.json").read_text())["sketches"])
         for j, case in enumerate([row, *variants(row)]):
             file = "part.step" if not j else f"edit-{j - 1}.step"
             result = validate(case, read_shape(out / "native" / file))
             checks.append(dict(id=row["id"], file=file, **result))
     write_rows(root / "analytical.jsonl", checks)
     report.update(
+        backend="PartDesign" if a.partdesign else "Part",
+        sketches=len(sketches),
+        fully_constrained=sum(sk["fully_constrained"] for sk in sketches),
+        constraints=sum(sk["constraints"] for sk in sketches),
         analytical_checks=len(checks),
         analytical_passed=sum(c["ok"] for c in checks),
         scope="Seed 17 synthetic fixtures. Width edits only. No external conversion yield or training approval.",

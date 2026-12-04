@@ -1,4 +1,4 @@
-"""Reimport both generated formats from a controlled pilot and replay the tested patches."""
+"""Reimport both generated formats and replay reference-backed patches."""
 
 import argparse
 import json
@@ -16,20 +16,28 @@ def verify(root):
     rows = []
     for i, spec in enumerate(specs):
         out = root / "converted" / f"{i:05d}"
-        mapping = json.loads((out / "native/native.json").read_text())["parameters"]
+
         for kind, source in [("cadquery", out / "part.py"), ("freecad", out / "native/part.FCStd")]:
             row = dict(
-                source=spec["source"], format=kind, sha256=fingerprint(source), passed=0, ok=False
+                source=Path(spec["source"]).name
+                if Path(spec["source"]).is_absolute()
+                else spec["source"],
+                format=kind,
+                passed=0,
+                ok=False,
             )
             rows.append(row)
             try:
+                row["sha256"] = fingerprint(source)
+                mapping = json.loads((out / "native/native.json").read_text())["parameters"]
                 with tempfile.TemporaryDirectory() as tmp:
                     graph = (
                         import_cq.extract(source)
                         if kind == "cadquery"
                         else import_fc.extract(source, Path(tmp) / "saved.brep")
                     )
-                for e in [dict(reference=spec["reference"]), *spec["edits"]]:
+                nominal = spec.get("reference") or str((out / "stored.brep").resolve())
+                for e in [dict(reference=nominal), *spec.get("edits", [])]:
                     edit = e.get("set")
                     if edit and kind == "freecad":
                         edit = {mapping[k].split(".")[-1]: v for k, v in edit.items()}

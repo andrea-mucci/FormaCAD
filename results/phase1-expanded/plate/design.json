@@ -1,0 +1,587 @@
+{
+  "final": "n36",
+  "frame": "source XYZ",
+  "metadata": {
+    "calls": [
+      {
+        "method": "Workplane",
+        "span": [
+          14,
+          4,
+          14,
+          22
+        ]
+      },
+      {
+        "method": "box",
+        "span": [
+          14,
+          4,
+          15,
+          33
+        ]
+      },
+      {
+        "method": "faces",
+        "span": [
+          14,
+          4,
+          16,
+          16
+        ]
+      },
+      {
+        "method": "workplane",
+        "span": [
+          14,
+          4,
+          17,
+          16
+        ]
+      },
+      {
+        "method": "rarray",
+        "span": [
+          14,
+          4,
+          18,
+          57
+        ]
+      },
+      {
+        "method": "cboreHole",
+        "span": [
+          14,
+          4,
+          19,
+          34
+        ]
+      },
+      {
+        "method": "edges",
+        "span": [
+          14,
+          4,
+          20,
+          16
+        ]
+      },
+      {
+        "method": "fillet",
+        "span": [
+          14,
+          4,
+          21,
+          19
+        ]
+      }
+    ],
+    "comments": [],
+    "generated_parameters": [],
+    "guards": [
+      {
+        "expression": "((seat/2)-(bore/2))",
+        "reason": "counterbore must exceed shank diameter",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness-recess)",
+        "reason": "counterbore must leave a shoulder",
+        "type": "positive"
+      },
+      {
+        "expression": "(((thickness+1)+1)-recess)",
+        "reason": "counterbore must be shallower than shank hole",
+        "type": "positive"
+      },
+      {
+        "profiles": [
+          [
+            "rect",
+            "((0-(width/2))+(width/2))",
+            "((0-(depth/2))+(depth/2))",
+            "((width/2)-corner)",
+            "((depth/2)-corner)"
+          ],
+          [
+            "circle",
+            "(0+((width-(2*margin))*-0.5))",
+            "(0+((depth-(2*margin))*-0.5))",
+            "(seat/2)",
+            "(seat/2)"
+          ],
+          [
+            "circle",
+            "(0+((width-(2*margin))*-0.5))",
+            "(0+((depth-(2*margin))*0.5))",
+            "(seat/2)",
+            "(seat/2)"
+          ],
+          [
+            "circle",
+            "(0+((width-(2*margin))*0.5))",
+            "(0+((depth-(2*margin))*-0.5))",
+            "(seat/2)",
+            "(seat/2)"
+          ],
+          [
+            "circle",
+            "(0+((width-(2*margin))*0.5))",
+            "(0+((depth-(2*margin))*0.5))",
+            "(seat/2)",
+            "(seat/2)"
+          ]
+        ],
+        "type": "nested"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "cq",
+        "kind": "module",
+        "span": [
+          2,
+          0,
+          2,
+          21
+        ]
+      }
+    ],
+    "node_spans": {
+      "n10": [
+        14,
+        4,
+        19,
+        34
+      ],
+      "n12": [
+        14,
+        4,
+        19,
+        34
+      ],
+      "n14": [
+        14,
+        4,
+        19,
+        34
+      ],
+      "n16": [
+        14,
+        4,
+        19,
+        34
+      ],
+      "n18": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n19": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n2": [
+        14,
+        4,
+        19,
+        34
+      ],
+      "n20": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n21": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n22": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n23": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n24": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n25": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n26": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n27": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n28": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n29": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n30": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n31": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n32": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n33": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n34": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n35": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n36": [
+        14,
+        4,
+        21,
+        19
+      ],
+      "n4": [
+        14,
+        4,
+        19,
+        34
+      ],
+      "n6": [
+        14,
+        4,
+        19,
+        34
+      ],
+      "n8": [
+        14,
+        4,
+        19,
+        34
+      ]
+    },
+    "parameter_spans": {
+      "bore": [
+        8,
+        7,
+        8,
+        10
+      ],
+      "corner": [
+        11,
+        9,
+        11,
+        10
+      ],
+      "depth": [
+        5,
+        8,
+        5,
+        10
+      ],
+      "margin": [
+        7,
+        9,
+        7,
+        11
+      ],
+      "recess": [
+        10,
+        9,
+        10,
+        10
+      ],
+      "seat": [
+        9,
+        7,
+        9,
+        8
+      ],
+      "thickness": [
+        6,
+        12,
+        6,
+        13
+      ],
+      "width": [
+        4,
+        8,
+        4,
+        10
+      ]
+    },
+    "source_executed": false
+  },
+  "nodes": [
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n2",
+      "op": "cylinder",
+      "r": "(bore/2)",
+      "x": "(0+((width-(2*margin))*-0.5))",
+      "y": "(0+((depth-(2*margin))*-0.5))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "h": "(recess+1)",
+      "id": "n4",
+      "op": "cylinder",
+      "r": "(seat/2)",
+      "x": "(0+((width-(2*margin))*-0.5))",
+      "y": "(0+((depth-(2*margin))*-0.5))",
+      "z": "(((0-(thickness/2))+thickness)-recess)"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n6",
+      "op": "cylinder",
+      "r": "(bore/2)",
+      "x": "(0+((width-(2*margin))*-0.5))",
+      "y": "(0+((depth-(2*margin))*0.5))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "h": "(recess+1)",
+      "id": "n8",
+      "op": "cylinder",
+      "r": "(seat/2)",
+      "x": "(0+((width-(2*margin))*-0.5))",
+      "y": "(0+((depth-(2*margin))*0.5))",
+      "z": "(((0-(thickness/2))+thickness)-recess)"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n10",
+      "op": "cylinder",
+      "r": "(bore/2)",
+      "x": "(0+((width-(2*margin))*0.5))",
+      "y": "(0+((depth-(2*margin))*-0.5))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "h": "(recess+1)",
+      "id": "n12",
+      "op": "cylinder",
+      "r": "(seat/2)",
+      "x": "(0+((width-(2*margin))*0.5))",
+      "y": "(0+((depth-(2*margin))*-0.5))",
+      "z": "(((0-(thickness/2))+thickness)-recess)"
+    },
+    {
+      "h": "((thickness+1)+1)",
+      "id": "n14",
+      "op": "cylinder",
+      "r": "(bore/2)",
+      "x": "(0+((width-(2*margin))*0.5))",
+      "y": "(0+((depth-(2*margin))*0.5))",
+      "z": "((0-(thickness/2))-1)"
+    },
+    {
+      "h": "(recess+1)",
+      "id": "n16",
+      "op": "cylinder",
+      "r": "(seat/2)",
+      "x": "(0+((width-(2*margin))*0.5))",
+      "y": "(0+((depth-(2*margin))*0.5))",
+      "z": "(((0-(thickness/2))+thickness)-recess)"
+    },
+    {
+      "d": "depth",
+      "h": "thickness",
+      "id": "n18",
+      "op": "box",
+      "w": "(((width/2)-corner)+((width/2)-corner))",
+      "x": "((0-(width/2))+corner)",
+      "y": "(0-(depth/2))",
+      "z": "(0-(thickness/2))"
+    },
+    {
+      "d": "(((depth/2)-corner)+((depth/2)-corner))",
+      "h": "thickness",
+      "id": "n19",
+      "op": "box",
+      "w": "width",
+      "x": "(0-(width/2))",
+      "y": "((0-(depth/2))+corner)",
+      "z": "(0-(thickness/2))"
+    },
+    {
+      "a": "n18",
+      "b": "n19",
+      "id": "n20",
+      "op": "union"
+    },
+    {
+      "h": "thickness",
+      "id": "n21",
+      "op": "cylinder",
+      "r": "corner",
+      "x": "((0-(width/2))+corner)",
+      "y": "((0-(depth/2))+corner)",
+      "z": "(0-(thickness/2))"
+    },
+    {
+      "a": "n20",
+      "b": "n21",
+      "id": "n22",
+      "op": "union"
+    },
+    {
+      "h": "thickness",
+      "id": "n23",
+      "op": "cylinder",
+      "r": "corner",
+      "x": "((0-(width/2))+corner)",
+      "y": "(((0-(depth/2))+depth)-corner)",
+      "z": "(0-(thickness/2))"
+    },
+    {
+      "a": "n22",
+      "b": "n23",
+      "id": "n24",
+      "op": "union"
+    },
+    {
+      "h": "thickness",
+      "id": "n25",
+      "op": "cylinder",
+      "r": "corner",
+      "x": "(((0-(width/2))+width)-corner)",
+      "y": "((0-(depth/2))+corner)",
+      "z": "(0-(thickness/2))"
+    },
+    {
+      "a": "n24",
+      "b": "n25",
+      "id": "n26",
+      "op": "union"
+    },
+    {
+      "h": "thickness",
+      "id": "n27",
+      "op": "cylinder",
+      "r": "corner",
+      "x": "(((0-(width/2))+width)-corner)",
+      "y": "(((0-(depth/2))+depth)-corner)",
+      "z": "(0-(thickness/2))"
+    },
+    {
+      "a": "n26",
+      "b": "n27",
+      "id": "n28",
+      "op": "union"
+    },
+    {
+      "a": "n28",
+      "b": "n2",
+      "id": "n29",
+      "op": "cut"
+    },
+    {
+      "a": "n29",
+      "b": "n4",
+      "id": "n30",
+      "op": "cut"
+    },
+    {
+      "a": "n30",
+      "b": "n6",
+      "id": "n31",
+      "op": "cut"
+    },
+    {
+      "a": "n31",
+      "b": "n8",
+      "id": "n32",
+      "op": "cut"
+    },
+    {
+      "a": "n32",
+      "b": "n10",
+      "id": "n33",
+      "op": "cut"
+    },
+    {
+      "a": "n33",
+      "b": "n12",
+      "id": "n34",
+      "op": "cut"
+    },
+    {
+      "a": "n34",
+      "b": "n14",
+      "id": "n35",
+      "op": "cut"
+    },
+    {
+      "a": "n35",
+      "b": "n16",
+      "id": "n36",
+      "op": "cut"
+    }
+  ],
+  "parameters": {
+    "bore": 4.5,
+    "corner": 4.0,
+    "depth": 44.0,
+    "margin": 11.0,
+    "recess": 3.0,
+    "seat": 8.0,
+    "thickness": 8.0,
+    "width": 72.0
+  },
+  "schema": "cadbench.solid/1",
+  "source_sha256": "d2994462e1bc86cb4d81aa5a82c3e8420bfc06a80b27cc7672c566247fa6c9a8",
+  "units": "mm"
+}

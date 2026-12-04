@@ -41,8 +41,11 @@ def fingerprint(path):
 
 def convert(spec, base, out, record):
 
-    if set(spec) - {"source", "reference", "edits", "license", "revision", "family"}:
+    if set(spec) - {"source", "reference", "edits", "license", "revision", "family", "partdesign"}:
         raise ValueError("unknown manifest fields")
+    if type(spec.get("partdesign", False)) is not bool:
+        raise ValueError("partdesign must be boolean")
+    record["backend"] = "PartDesign" if spec.get("partdesign") else "Part"
     for key in ("source", "license", "revision", "family"):
         if key in spec and not isinstance(spec[key], str):
             raise ValueError(f"{key} must be a string")
@@ -129,6 +132,7 @@ def convert(spec, base, out, record):
         check(label, shape, baseline)
     record["stage"] = "freecad"
     job = {k: graph[k] for k in ("parameters", "nodes", "final")}
+    job["partdesign"] = spec.get("partdesign", False)
     job["edits"] = [e["set"] for e in edits]
     write_json(out / "job.json", job)
     subprocess.run(
@@ -262,6 +266,11 @@ def main():
         default=[],
         help='JSON such as {"set":{"w":80},"reference":"wide.step"}',
     )
+    p.add_argument(
+        "--partdesign",
+        action="store_true",
+        help="emit constrained sketches, pads and pockets for linear feature chains",
+    )
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--timeout", type=int, default=120)
     p.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
@@ -279,6 +288,9 @@ def main():
     else:
         specs = [dict(source=str(a.source), reference=a.reference, edits=a.edit)]
         base = Path.cwd()
+    if a.partdesign:
+        for spec in specs:
+            spec["partdesign"] = True
     return int(bool(run(specs, base, a.output, a.jobs, a.timeout)["grades"].get("D")))
 
 

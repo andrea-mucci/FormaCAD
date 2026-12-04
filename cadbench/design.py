@@ -51,6 +51,60 @@ def expression(value, params):
     return visit(tree.body)
 
 
+def validate_edits(graph, edit=None):
+    """Check assumptions made when lowering profiles and selectors to CSG."""
+
+    def require(condition, message):
+        if not condition:
+            raise ValueError(message)
+
+    params = graph["parameters"] | (edit or {})
+
+    def val(s):
+        return expression(s, params)[0]
+
+    def profile(raw):
+        kind, *fields = raw
+        x, y, a, b = map(val, fields)
+        require(a > 0 and b > 0, "nonpositive profile dimension")
+        return kind, x, y, a, b
+
+    def inside(outer, inner):
+        k, x, y, a, b = outer
+        t, u, v, c, d = inner
+        dx, dy = abs(u - x), abs(v - y)
+        if k == "rect":
+            return dx + c < a and dy + d < b
+        if t == "circle":
+            return math.hypot(dx, dy) + c < a
+        return math.hypot(dx + c, dy + d) < a
+
+    def apart(left, right):
+        k, x, y, a, b = left
+        t, u, v, c, d = right
+        dx, dy = abs(u - x), abs(v - y)
+        if k == t == "rect":
+            return dx > a + c or dy > b + d
+        if k == t == "circle":
+            return math.hypot(dx, dy) > a + c
+        if k == "circle":
+            return apart(right, left)
+        return math.hypot(max(dx - a, 0), max(dy - b, 0)) > c
+
+    for guard in graph.get("metadata", {}).get("guards", []):
+        if guard["type"] == "positive":
+            require(val(guard["expression"]) > 0, guard["reason"])
+        elif guard["type"] in ("nested", "separate"):
+            holes = list(map(profile, guard["profiles"]))
+            outer = holes.pop(0) if guard["type"] == "nested" else None
+            for i, hole in enumerate(holes):
+                if outer:
+                    require(inside(outer, hole), "inner profile must stay inside outer profile")
+                require(all(apart(hole, prev) for prev in holes[:i]), "overlapping inner profiles")
+        else:
+            raise ValueError("unknown profile topology guard")
+
+
 def resolve(graph, edit=None):
     params = graph["parameters"].copy()
     if len(params) > 256 or any(
@@ -64,6 +118,8 @@ def resolve(graph, edit=None):
     params = {k: number(v) for k, v in params.items()}
     if not 1 <= len(graph["nodes"]) <= 512:
         raise ValueError("invalid graph size")
+    if graph.get("metadata", {}).get("guards"):
+        validate_edits(graph, edit)
     seen, dependencies, resolved = {}, {}, []
     code = [
         "import cadquery as cq",

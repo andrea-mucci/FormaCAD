@@ -1,0 +1,191 @@
+"""Paired Phase 1 coverage on the pinned inventory, followed by native rebuilds."""
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+from . import coverage_survey, upstream_pilot
+from .fixtures import write_json, write_rows
+from .phase1 import ROOT, run
+
+
+def sketch_edits(source, root):
+    """Independent profiles transcribed from the two shipped CAM sketches."""
+    import cadquery as cq
+
+    if source.name == "test_holes00.fcstd":
+        patches = [{"Pad_Length": 12}, {"Sketch_C8": 2.5}]
+    elif source.name == "drill_test1.FCStd":
+        patches = [{"Pad_Length": 7}, {"Sketch_C11": 1.2}]
+    else:
+        return []
+    result = []
+    for i, patch in enumerate(patches):
+        if source.name == "test_holes00.fcstd":
+            height = patch.get("Pad_Length", 10)
+            stock = cq.Solid.makeBox(100, 10, height, (0, -5, -height))
+            holes = [(10 * n, 0, patch.get("Sketch_C8", 2) if n == 2 else n) for n in range(1, 10)]
+        else:
+            height = patch.get("Pad_Length", 5)
+            stock = cq.Solid.makeBox(5, 5, height)
+            holes = [(1, 1, patch.get("Sketch_C11", 1)), (1.5, 3.75, 2), (3.25, 1.75, 3)]
+        for x, y, d in holes:
+            stock = stock.cut(cq.Solid.makeCylinder(d / 2, 2 * height + 2, (x, y, -height - 1)))
+        name = f"{source.stem}-edited-{i}.brep"
+        stock.exportBrep(str(root / name))
+        result.append(dict(set=patch, reference=name))
+    return result
+
+
+def paired(before, after):
+    if before["inventory_sha256"] != after["inventory_sha256"]:
+        raise ValueError("different inventories")
+
+    def index(report):
+        return {
+            (r["source"], r["path"], r["sha256"]): r["status"] == "translated"
+            for r in report["records"]
+        }
+
+    a, b = index(before), index(after)
+    if a.keys() != b.keys() or len(a) != len(before["records"]) or len(b) != len(after["records"]):
+        raise ValueError("mismatched source identities")
+    groups = {}
+    for kind in ("freecad", "cadquery", "all"):
+        keys = [k for k in a if k[0] == kind or kind == "all"]
+        groups[kind] = dict(
+            total=len(keys),
+            before=sum(a[k] for k in keys),
+            after=sum(b[k] for k in keys),
+            gained=[k[1] for k in keys if b[k] and not a[k]],
+            lost=[k[1] for k in keys if a[k] and not b[k]],
+        )
+    return groups
+
+
+def geometry_groups(root, records):
+    """Group coincident solids, retaining distinct source histories in the report."""
+    from .design import compare_shapes, metrics
+    from .geometry import MM
+    from .phase1 import read_shape
+
+    groups = []
+    for i, r in enumerate(records):
+        if r["grade"] not in ("A", "B"):
+            continue
+        solid = read_shape(root / "converted" / f"{i:05d}" / "native/part.step")
+        bounds = metrics(solid)["bounds_mm"]
+        for other, box, paths in groups:
+            if any(abs(a - b) > MM for a, b in zip(bounds, box)):
+                continue
+            check = compare_shapes(other, solid)
+            if check["status"] == "inconclusive":
+                raise ValueError("cannot determine duplicate geometry")
+            if check["ok"]:
+                paths.append(r["path"])
+                break
+        else:
+            groups.append((solid, bounds, [r["path"]]))
+    return [paths for _, _, paths in groups]
+
+
+def benchmark(roots, root, jobs):
+    from . import cq_references, fc_references
+
+    root.mkdir(parents=True, exist_ok=False)
+    baseline = json.loads((ROOT / "results/phase1/coverage.json").read_text())
+    current = coverage_survey.survey(ROOT / "results/sources/inventory.jsonl", roots)
+    write_json(root / "coverage.json", current)
+    groups = paired(baseline, current)
+    examples = roots["cadquery"]
+    originals, _ = upstream_pilot.prepare(examples, root)
+    refs = {Path(s["source"]).name: s for s in originals + cq_references.cases(examples, root)}
+    translated = [r for r in current["records"] if r["status"] == "translated"]
+    specs = []
+    for r in translated:
+        source = (roots[r["source"]] / r["path"]).resolve()
+        if r["source"] == "cadquery":
+            spec = refs.get(source.name, {}) | dict(source=str(source))
+        else:
+            patches = sketch_edits(source, root) or fc_references.edits(source, root)
+            spec = dict(
+                source=str(source),
+                edits=patches,
+                partdesign=source.name in ("test_holes00.fcstd", "drill_test1.FCStd"),
+            )
+        specs.append(spec)
+    write_rows(root / "manifest.jsonl", specs)
+    run(specs, root, root / "converted", jobs)
+    evidence = []
+    for i, r in enumerate(translated):
+        out = root / "converted" / f"{i:05d}"
+        row = json.loads((out / "record.json").read_text())
+        if row.get("sha256") != r["sha256"]:
+            raise ValueError(f"source changed: {r['path']}")
+        checks = row.get("checks", [])
+        info = {
+            k: row[k]
+            for k in (
+                "grade",
+                "stage",
+                "backend",
+                "error",
+                "tested_patches",
+                "references",
+                "training_approved",
+                "operations",
+            )
+            if k in row
+        }
+        for ref in info.get("references", []):
+            ref["path"] = Path(ref["path"]).name
+        evidence.append(
+            dict(
+                source=r["source"],
+                path=r["path"],
+                sha256=r["sha256"],
+                **info,
+                checks=len(checks),
+                passed=sum(c["passed"] for c in checks),
+                max_equal_relative_difference=max(
+                    (
+                        c["relative_difference"]
+                        for c in checks
+                        if not c["expect_change"] and c["relative_difference"] is not None
+                    ),
+                    default=None,
+                ),
+            )
+        )
+    for kind, group in groups.items():
+        rows = [r for r in evidence if kind == "all" or r["source"] == kind]
+        group["grades"] = dict(Counter(r["grade"] for r in rows))
+        group["matched"] = sum(r["grade"] in ("A", "B") for r in rows)
+        group["verified_edits"] = sum(len(r["tested_patches"]) for r in rows if r["grade"] == "A")
+    report = dict(
+        baseline_commit="8c41e90",
+        inventory_sha256=current["inventory_sha256"],
+        groups=groups,
+        matching_nominal_geometry=geometry_groups(root, evidence),
+        scope="Pinned files, including related variants. FreeCAD originals use stored BREP. CadQuery originals and edit targets are manually specified. No source execution or training clearance.",
+        records=evidence,
+    )
+    write_json(root / "comparison.json", report)
+    print(json.dumps(groups, indent=2))
+    return int(bool(groups["all"]["lost"] or groups["all"]["grades"].get("D")))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("freecad", "cadquery", "output"):
+        p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--jobs", type=int, default=2, choices=range(1, 9))
+    a = p.parse_args()
+    return benchmark(
+        dict(freecad=a.freecad.resolve(), cadquery=a.cadquery.resolve()), a.output.resolve(), a.jobs
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
