@@ -1,0 +1,239 @@
+{
+  "contrast_pairs": [
+    {
+      "ids": [
+        "blind0000",
+        "blind0001"
+      ],
+      "both": true,
+      "exact": true
+    },
+    {
+      "ids": [
+        "blind0002",
+        "blind0003"
+      ],
+      "both": false,
+      "exact": false
+    },
+    {
+      "ids": [
+        "blind0004",
+        "blind0005"
+      ],
+      "both": true,
+      "exact": true
+    },
+    {
+      "ids": [
+        "blind0006",
+        "blind0007"
+      ],
+      "both": false,
+      "exact": false
+    },
+    {
+      "ids": [
+        "blind0008",
+        "blind0009"
+      ],
+      "both": true,
+      "exact": true
+    },
+    {
+      "ids": [
+        "blind0010",
+        "blind0011"
+      ],
+      "both": true,
+      "exact": true
+    },
+    {
+      "ids": [
+        "blind0012",
+        "blind0013"
+      ],
+      "both": true,
+      "exact": true
+    },
+    {
+      "ids": [
+        "blind0014",
+        "blind0015"
+      ],
+      "both": true,
+      "exact": true
+    },
+    {
+      "ids": [
+        "blind0016",
+        "blind0017"
+      ],
+      "both": true,
+      "exact": true
+    },
+    {
+      "ids": [
+        "blind0018",
+        "blind0019"
+      ],
+      "both": true,
+      "exact": true
+    }
+  ],
+  "blind_sha256": "59c08da1b753a64bbab453032a879dff1e43c700346e6feffe8467f27b9008cb",
+  "weights_sha256": "db8788b7b989d0806e3f4f65897b5368bb26eca83681ae716449317ce29849df",
+  "previous_sha256": "c1eea315dae30f35f8e7adc0e51ca9dbd9fc25dd066a50485a819e2a23fa011a",
+  "fresh_sha256": "cfdf9e6e0631f7a102c202d664c98bfe042006660a2bc755712b3c72da61448c",
+  "trials_sha256": "571f5840767a6e9012edf13c89299e70e7211e37e7a34f87457a74ee4f3e21a9",
+  "splits": {
+    "test": {
+      "n": 60,
+      "reference_states": 159,
+      "returned": 60,
+      "changed": 0,
+      "recovered": 0,
+      "raw": {
+        "exact": 60,
+        "nominal": 60,
+        "all_states": 60
+      },
+      "final": {
+        "exact": 60,
+        "nominal": 60,
+        "all_states": 60
+      },
+      "without_normalization": 60,
+      "previous": 60,
+      "gained": 0,
+      "lost": 0,
+      "no_question": 60,
+      "no_question_correct": 60
+    },
+    "wording": {
+      "n": 60,
+      "reference_states": 144,
+      "returned": 60,
+      "changed": 1,
+      "recovered": 1,
+      "raw": {
+        "exact": 59,
+        "nominal": 59,
+        "all_states": 59
+      },
+      "final": {
+        "exact": 60,
+        "nominal": 60,
+        "all_states": 60
+      },
+      "without_normalization": 60,
+      "previous": 47,
+      "gained": 13,
+      "lost": 0,
+      "no_question": 46,
+      "no_question_correct": 46,
+      "question": 14,
+      "question_correct": 14
+    },
+    "challenge": {
+      "n": 16,
+      "reference_states": 43,
+      "returned": 16,
+      "changed": 1,
+      "recovered": 1,
+      "raw": {
+        "exact": 14,
+        "nominal": 14,
+        "all_states": 14
+      },
+      "final": {
+        "exact": 15,
+        "nominal": 15,
+        "all_states": 15
+      },
+      "without_normalization": 15,
+      "previous": 11,
+      "gained": 4,
+      "lost": 0,
+      "no_question": 9,
+      "no_question_correct": 9,
+      "question": 7,
+      "question_correct": 6
+    },
+    "advanced": {
+      "n": 48,
+      "reference_states": 240,
+      "returned": 48,
+      "changed": 0,
+      "recovered": 0,
+      "raw": {
+        "exact": 48,
+        "nominal": 48,
+        "all_states": 48
+      },
+      "final": {
+        "exact": 48,
+        "nominal": 48,
+        "all_states": 48
+      },
+      "without_normalization": 46,
+      "previous": 0,
+      "gained": 48,
+      "lost": 0,
+      "no_question": 47,
+      "no_question_correct": 47,
+      "question": 1,
+      "question_correct": 1
+    },
+    "fresh": {
+      "n": 16,
+      "reference_states": 57,
+      "returned": 16,
+      "changed": 4,
+      "recovered": 4,
+      "raw": {
+        "exact": 11,
+        "nominal": 11,
+        "all_states": 11
+      },
+      "final": {
+        "exact": 15,
+        "nominal": 15,
+        "all_states": 15
+      },
+      "without_normalization": 15,
+      "previous": 0,
+      "gained": 15,
+      "lost": 0,
+      "question": 5,
+      "question_correct": 5,
+      "no_question": 11,
+      "no_question_correct": 10
+    },
+    "blind": {
+      "n": 20,
+      "reference_states": 60,
+      "returned": 20,
+      "changed": 0,
+      "recovered": 0,
+      "raw": {
+        "exact": 17,
+        "nominal": 17,
+        "all_states": 17
+      },
+      "final": {
+        "exact": 17,
+        "nominal": 17,
+        "all_states": 17
+      },
+      "without_normalization": 17,
+      "previous": 0,
+      "gained": 17,
+      "lost": 0,
+      "no_question": 16,
+      "no_question_correct": 14,
+      "question": 4,
+      "question_correct": 3
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "prompt": "Plate width 180 mm, depth 120 mm, thickness 14 mm. Tilted hole about X, mirror top and bottom, center X -50 mm, center Y 30 mm, diameter 7 mm, angle 20 degrees. Bored boss, single, center X 0 mm, center Y 0 mm, outer diameter 26 mm, height 10 mm, bore diameter 8 mm. Recessed boss, single, right inset 30 mm, center Y 0 mm, outer diameter 24 mm, height 12 mm, reuse the previous inner bore diameter, recess depth 9 mm.",
+  "mode": "general",
+  "review_required": true,
+  "questions": [],
+  "warnings": [
+    "Verify the proposed operations, units and links before export. The score is uncalibrated."
+  ],
+  "request": {
+    "parameters": {
+      "width": 180.0,
+      "depth": 120.0,
+      "thickness": 14.0,
+      "f1_x": -50.0,
+      "f1_y": 30.0,
+      "f1_diameter": 7.0,
+      "f1_angle": 20.0,
+      "f2_x": 0.0,
+      "f2_y": 0.0,
+      "f2_diameter": 26.0,
+      "f2_height": 10.0,
+      "f2_bore": 8.0,
+      "f3_x": 30.0,
+      "f3_y": 0.0,
+      "f3_diameter": 24.0,
+      "f3_height": 12.0,
+      "f3_recess": 9.0
+    },
+    "features": [
+      {
+        "kind": "tilted_x",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "y",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "angle": "f1_angle"
+      },
+      {
+        "kind": "bored_boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter",
+        "height": "f2_height",
+        "bore": "f2_bore"
+      },
+      {
+        "kind": "recessed_boss",
+        "x_from": "right",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "height": "f3_height",
+        "bore": "f2_bore",
+        "recess": "f3_recess"
+      }
+    ],
+    "edits": []
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "180 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "120 mm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "14 mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "-50 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "30 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_diameter",
+      "source": "7 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f1_angle",
+      "source": "20 degrees",
+      "field": "angle"
+    },
+    {
+      "parameter": "f2_x",
+      "source": "0 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f2_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f2_diameter",
+      "source": "26 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f2_height",
+      "source": "10 mm",
+      "field": "height"
+    },
+    {
+      "parameter": "f2_bore",
+      "source": "8 mm",
+      "field": "bore"
+    },
+    {
+      "parameter": "f3_x",
+      "source": "30 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f3_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f3_diameter",
+      "source": "24 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f3_height",
+      "source": "12 mm",
+      "field": "height"
+    },
+    {
+      "parameter": "f2_bore",
+      "source": "reuse",
+      "field": "bore"
+    },
+    {
+      "parameter": "f3_recess",
+      "source": "9 mm",
+      "field": "recess"
+    }
+  ],
+  "score": 0.9998778145325058,
+  "rank": 1,
+  "repairs": [],
+  "original": null,
+  "rejected": [],
+  "normalized_clauses": []
+}

@@ -64,6 +64,7 @@ def signature(root, recipe):
     live = any(n.get("live") and n["op"] == "fc_planes" for n in recipe["nodes"])
     shell = any(n["op"] == "shell_top" for n in recipe["nodes"])
     mixed = any(n["op"] == "mixed" for n in recipe["nodes"])
+    tilted = {recipe["names"][n["id"]] for n in recipe["nodes"] if n["op"] == "tilted_cylinder"}
     deps = {}
     for name, obj in data.items():
         props = indexed(obj.findall("Properties/Property"))
@@ -73,7 +74,7 @@ def signature(root, recipe):
                 e.get("path", "").lstrip(".")
                 for e in obj.findall("Properties/Property/ExpressionEngine/Expression")
             }
-            if mixed
+            if mixed or name in tilted
             else set()
         )
         deps[name] = {
@@ -132,6 +133,10 @@ def signature(root, recipe):
                 "Suppressed",
             }
         }
+        if name in tilted and "Placement" in driven:
+            # The entire placement is expression-driven. Its cached quaternion
+            # changes on an angle edit. Keep hashing the driving expression.
+            deps[name].pop("Placement", None)
     raw = json.dumps([types, deps, recipe], sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode()).hexdigest()
 
@@ -210,7 +215,7 @@ def recover(root):
     else:
         nodes = [
             {
-                k: v if k in ("id", "op", "a", "b", "plane", "selector") else rename(v)
+                k: v if k in ("id", "op", "a", "b", "plane", "selector", "axis") else rename(v)
                 for k, v in n.items()
             }
             for n in recipe["nodes"]

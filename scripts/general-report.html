@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural CAD · Benchmark explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#162e37;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:32px 20px}h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:.4em 0}h2{margin-top:2em}p{max-width:78ch}small{font-weight:700;letter-spacing:.09em;color:#27665d}section,details{background:white;border:1px solid #ccd9d6;border-radius:10px;padding:16px;margin:10px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px;border-bottom:1px solid #dce3e1}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:bold}meter{width:100%;height:16px;accent-color:#12786c}select,input{display:block;font:inherit;max-width:100%;padding:8px;border:1px solid #78908d;border-radius:5px;background:white;color:inherit}label{font-size:14px;font-weight:600}nav,.grid{display:flex;flex-wrap:wrap;gap:14px}.grid>div{flex:1 1 310px;min-width:0}pre{background:#edf3f1;overflow:auto;padding:12px;font-size:13px}summary{cursor:pointer;font-weight:600}.miss{color:#963c1e}.pass{color:#106658}section{overflow:auto}button{font:inherit;padding:8px 16px;cursor:pointer} @media(max-width:600px){td,th{padding:6px;font-size:13px}td:nth-child(4),th:nth-child(4){display:none}}
+</style><main><small>NEURAL CAD &nbsp; / &nbsp; MODEL EVALUATION</small><h1>Which designs survived editing?</h1>
+<p>A pass means the generated solid matched the intended shape at its original dimensions and after every tested edit. Rejected prompts count as misses. All prompts are synthetic or AI-authored.</p>
+<section><table><thead><tr><th>Prompt set</th><th>Previous</th><th>Current</th><th>Current pass rate</th><th>Change</th></tr></thead><tbody id="totals"></tbody></table></section>
+<p>The first five mixed sets and the historical cases informed development. The final contrast set contains ten pairs with small changes in design intent. Both prompts passed in <strong id="pairs"></strong> pairs. These tests share the OCCT geometry kernel.</p>
+<h2>Inspect individual predictions</h2><p>Expand a case to compare the original request with the proposal. Historical targets use older field names. An exact match checks the editable graph and measurement bindings on the mixed sets. A geometry pass alone covers only the edits shown.</p>
+<nav><label>Prompt set<select id="group"><option value="">All sets</option></select></label><label>Outcome<select id="filter"><option value="all">All outcomes</option><option value="miss">Missed</option><option value="gain">Newly solved</option><option value="loss">Regressed</option><option value="reject">Rejected</option><option value="ask">Asked for review</option></select></label><label>Search prompts<input type="search" id="search"></label></nav><p id="count" aria-live="polite"></p><div id="list"></div><button id="more">Show more</button></main>
+<script>
+const rows=/*CASES*/, names={test:'Unseen combinations',wording:'Earlier wording',challenge:'Earlier AI prompts',advanced:'Advanced wording',fresh:'Advanced AI prompts',blind:'Contrast pairs','position-plus':'Absolute placement',seat:'Recessed holes','relative-plus':'Relative placement'};
+const $=id=>document.getElementById(id),add=(p,t,s)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;p.append(e);return e};
+for(const [group,name] of Object.entries(names)){
+ const a=rows.filter(r=>r.group===group),o=a.filter(r=>r.old).length,n=a.filter(r=>r.ok).length,t=add($('totals'),'tr');
+ add($('group'),'option',name).value=group;add(t,'td',name);add(t,'td',o+'/'+a.length);add(t,'td',n+'/'+a.length);
+ const d=add(t,'td');add(d,'span',(100*n/a.length).toFixed(1)+'%');const m=add(d,'meter');m.max=a.length;m.value=n;m.setAttribute('aria-label',name);
+ add(t,'td',(n>o?'+':'')+(n-o)).className=n<o?'miss':'pass'
+}
+const b=rows.filter(r=>r.group==='blind');$('pairs').textContent=b.filter((r,i)=>i%2===0&&r.ok&&b[i+1].ok).length+' of '+b.length/2;
+let limit=30;
+function show(){
+ const f=$('filter').value,q=$('search').value.toLowerCase(),g=$('group').value;
+ const a=rows.filter(r=>(!g||r.group===g)&&(r.prompt+' '+r.id).toLowerCase().includes(q)&&({all:true,miss:!r.ok,gain:r.ok&&!r.old,loss:!r.ok&&r.old,reject:!r.actual,ask:r.questions.length})[f]);
+ $('count').textContent=a.length+' matching cases';$('list').replaceChildren();$('more').hidden=a.length<=limit;
+ for(const r of a.slice(0,limit)){
+ const d=add($('list'),'details'),status=r.ok?'Passed':r.actual?'Missed':'Rejected';
+ add(d,'summary',status+' · '+names[r.group]+' · '+r.id).className=r.ok?'pass':'miss';
+ add(d,'p',r.prompt);add(d,'p','Previous model '+(r.old?'passed':'missed')+(r.exact===undefined?'':r.exact?'. Exact graph and bindings matched.':'. Exact graph or bindings differed.'));
+ for(const s of [r.reason,...r.questions,...r.changes])if(s)add(d,'p',s);
+ const grid=add(d,'div');grid.className='grid';for(const [name,obj] of [['Target and edit probes',r.target],['Proposed design',r.actual]]){const panel=add(grid,'div');add(panel,'strong',name);add(panel,'pre',JSON.stringify(obj,null,2))}
+ }}
+for(const id of ['search','group','filter'])$(id).oninput=()=>{limit=30;show()};$('more').onclick=()=>{limit+=30;show()};show()
+</script></html>

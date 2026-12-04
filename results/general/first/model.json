@@ -1,0 +1,89 @@
+{
+  "seed": 813,
+  "counts": {
+    "original/train": 17429,
+    "original/validation": 1049,
+    "advanced/train": 20040,
+    "advanced/validation": 1003,
+    "replay/train": 6400,
+    "relative/train": 5200
+  },
+  "parameters": 48276,
+  "supervision_sha256": "3fe0b72524a300504e7ac74b239042e418c55ba76a8202e6a28558adc6b5358d",
+  "checkpoint_sha256": "8e951eae28c38980c4780a0697b152cdd25dbbe5a34e3175b909b38dba5c2360",
+  "selected": 14,
+  "history": [
+    {
+      "epoch": 1,
+      "train": 1.39162384060177,
+      "validation": 0.05531746205704951
+    },
+    {
+      "epoch": 2,
+      "train": 0.21484651405622932,
+      "validation": 0.02174225798127247
+    },
+    {
+      "epoch": 3,
+      "train": 0.16182109995185084,
+      "validation": 0.01508865432476091
+    },
+    {
+      "epoch": 4,
+      "train": 0.14144763716722064,
+      "validation": 0.01197685762063453
+    },
+    {
+      "epoch": 5,
+      "train": 0.13375453130538906,
+      "validation": 0.010022177115867012
+    },
+    {
+      "epoch": 6,
+      "train": 0.12669165543295516,
+      "validation": 0.008538404229091622
+    },
+    {
+      "epoch": 7,
+      "train": 0.11818639596737765,
+      "validation": 0.008869224995897528
+    },
+    {
+      "epoch": 8,
+      "train": 0.11288123744992568,
+      "validation": 0.006019227566164837
+    },
+    {
+      "epoch": 9,
+      "train": 0.10915091195119067,
+      "validation": 0.006239698355614442
+    },
+    {
+      "epoch": 10,
+      "train": 0.1092223708954519,
+      "validation": 0.004394488599783147
+    },
+    {
+      "epoch": 11,
+      "train": 0.08489219676149383,
+      "validation": 0.0024902397026008334
+    },
+    {
+      "epoch": 12,
+      "train": 0.07488824622635543,
+      "validation": 0.0024695751238178612
+    },
+    {
+      "epoch": 13,
+      "train": 0.07847202263974282,
+      "validation": 0.002558765118010342
+    },
+    {
+      "epoch": 14,
+      "train": 0.07934612665335956,
+      "validation": 0.002094102048516622
+    }
+  ],
+  "seconds": 122.46446915902197,
+  "torch": "2.15.0+cpu"
+}

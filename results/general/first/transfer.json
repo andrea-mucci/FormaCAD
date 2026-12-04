@@ -1,0 +1,174 @@
+{
+  "evaluator_sha256": "9cf8bf91b176b88ac2837623da07152aa74408d30e991ad833c79577b5a19ca1",
+  "groups": {
+    "position-plus": {
+      "overall": {
+        "accepted": 144,
+        "both": 143,
+        "edited": 143,
+        "gains": 3,
+        "losses": 0,
+        "nominal": 143,
+        "rejections": {},
+        "specialist_both": 140,
+        "total": 144
+      },
+      "splits": {
+        "fresh": {
+          "accepted": 24,
+          "both": 23,
+          "edited": 23,
+          "gains": 3,
+          "losses": 0,
+          "nominal": 23,
+          "rejections": {},
+          "specialist_both": 20,
+          "total": 24
+        },
+        "order": {
+          "accepted": 60,
+          "both": 60,
+          "edited": 60,
+          "gains": 0,
+          "losses": 0,
+          "nominal": 60,
+          "rejections": {},
+          "specialist_both": 60,
+          "total": 60
+        },
+        "wording": {
+          "accepted": 60,
+          "both": 60,
+          "edited": 60,
+          "gains": 0,
+          "losses": 0,
+          "nominal": 60,
+          "rejections": {},
+          "specialist_both": 60,
+          "total": 60
+        }
+      }
+    },
+    "relative-plus": {
+      "overall": {
+        "accepted": 85,
+        "both": 84,
+        "edited": 84,
+        "gains": 2,
+        "losses": 3,
+        "nominal": 84,
+        "rejections": {
+          "Could not separate plate and feature dimensions.": 1,
+          "Group each feature and its dimensions in one sentence.": 2
+        },
+        "specialist_both": 85,
+        "total": 88
+      },
+      "splits": {
+        "fresh": {
+          "accepted": 13,
+          "both": 12,
+          "edited": 12,
+          "gains": 2,
+          "losses": 3,
+          "nominal": 12,
+          "rejections": {
+            "Could not separate plate and feature dimensions.": 1,
+            "Group each feature and its dimensions in one sentence.": 2
+          },
+          "specialist_both": 13,
+          "total": 16
+        },
+        "order": {
+          "accepted": 36,
+          "both": 36,
+          "edited": 36,
+          "gains": 0,
+          "losses": 0,
+          "nominal": 36,
+          "rejections": {},
+          "specialist_both": 36,
+          "total": 36
+        },
+        "wording": {
+          "accepted": 36,
+          "both": 36,
+          "edited": 36,
+          "gains": 0,
+          "losses": 0,
+          "nominal": 36,
+          "rejections": {},
+          "specialist_both": 36,
+          "total": 36
+        }
+      }
+    },
+    "seat": {
+      "overall": {
+        "accepted": 79,
+        "both": 66,
+        "edited": 66,
+        "gains": 14,
+        "losses": 14,
+        "nominal": 66,
+        "rejections": {
+          "No feasible interpretation in 32 candidates. mouth must exceed bore radius by more than 0.01 mm": 17
+        },
+        "specialist_both": 66,
+        "total": 96
+      },
+      "splits": {
+        "order": {
+          "accepted": 48,
+          "both": 48,
+          "edited": 48,
+          "gains": 4,
+          "losses": 0,
+          "nominal": 48,
+          "rejections": {},
+          "specialist_both": 44,
+          "total": 48
+        },
+        "wording": {
+          "accepted": 31,
+          "both": 18,
+          "edited": 18,
+          "gains": 10,
+          "losses": 14,
+          "nominal": 18,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. mouth must exceed bore radius by more than 0.01 mm": 17
+          },
+          "specialist_both": 22,
+          "total": 48
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "position-plus/scores": "8654ffe16c255950380807e7d0f31a6b22d5266d1884df6bed78c97e7ee694ca",
+    "relative-plus/fresh": "c8143d7a899ac37a6f1abc02f9722b99e2f03c4022defeba06d44be0452ddd4a",
+    "relative-plus/scores": "02be42561f64f3410fe1ce5cef7edf04ba635bbcace94e3c0f60cbbc29aaadd7",
+    "relative/trials": "890b15e2faca174b24dfecc71978b0789f849a3a95821ff1dbccf7cd27b8b5ea",
+    "seat/scores": "c3e7d19a03beff7c1db144ced5f01b539df736948852b93f44bec3a22667f32b",
+    "seat/trials": "7c19705617de9cb099aaea3bc2ad2e061ad539149e82469419305e0a56e099ea"
+  },
+  "overall": {
+    "accepted": 308,
+    "both": 293,
+    "edited": 293,
+    "gains": 19,
+    "losses": 17,
+    "nominal": 293,
+    "rejections": {
+      "Could not separate plate and feature dimensions.": 1,
+      "Group each feature and its dimensions in one sentence.": 2,
+      "No feasible interpretation in 32 candidates. mouth must exceed bore radius by more than 0.01 mm": 17
+    },
+    "specialist_both": 291,
+    "total": 328
+  },
+  "parser_sha256": "94e14dc633361caac79c77d18239b0b30ef04823bfa789696d464741b27cb778",
+  "scores_sha256": "e0d66f8e95ffbed73542283e289ef7d74c5e8492fa04687d987fca842c9c54c4",
+  "weights_sha256": "8e951eae28c38980c4780a0697b152cdd25dbbe5a34e3175b909b38dba5c2360"
+}

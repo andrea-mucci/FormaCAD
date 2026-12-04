@@ -22,6 +22,10 @@ SIZES = {
     "counterbore": ("diameter", "mouth", "recess"),
     "countersink": ("diameter", "mouth"),
     "square": ("side",),
+    "tilted_x": ("diameter", "angle"),
+    "tilted_y": ("diameter", "angle"),
+    "bored_boss": ("diameter", "height", "bore"),
+    "recessed_boss": ("diameter", "height", "bore", "recess"),
 }
 ANCHORS = {"x": ("left", "right", "center"), "y": ("bottom", "top", "center")}
 
@@ -80,6 +84,45 @@ def _tool(f, x, y, guards, profiles):
     return dict(op="revolve", plane="XZ", angle=360, loops=[section], x=x, y=y, z=0)
 
 
+def _tools(f, x, y, sx, sy, guards, profiles):
+    kind = f["kind"]
+    if kind in ("tilted_x", "tilted_y"):
+        axis = kind[-1]
+        sign = sy if axis == "x" else sx
+        angle = ("-" if sign < 0 else "") + f["angle"]
+        radius = f["diameter"] + "/2"
+        profiles.append([kind, x, y, radius, angle, "thickness"])
+        # For |tilt| <= 45 degrees, this axial half-length clears both faces,
+        # including the full elliptical opening at the oblique exit.
+        yield (
+            "cut",
+            dict(
+                op="tilted_cylinder",
+                x=x,
+                y=y,
+                z="thickness",
+                axis=axis,
+                angle=angle,
+                r=radius,
+                reach=f"2*thickness+{radius}+1",
+            ),
+        )
+    elif kind in ("bored_boss", "recessed_boss"):
+        yield "union", _tool(dict(f, kind="boss"), x, y, guards, profiles)
+        _positive(guards, f"{f['diameter']}/2-{f['bore']}/2", "boss wall must exceed 0.01 mm")
+        top = f"thickness+{f['height']}"
+        floor = -1
+        if kind == "recessed_boss":
+            floor = f"{top}-{f['recess']}"
+            _positive(guards, floor, "boss recess must leave a floor")
+        yield (
+            "cut",
+            dict(op="cylinder", x=x, y=y, z=floor, r=f["bore"] + "/2", h=f"{top}-({floor})+1"),
+        )
+    else:
+        yield ("union" if kind == "boss" else "cut"), _tool(f, x, y, guards, profiles)
+
+
 def _instances(request, p):
     """Resolve positions numerically, independently of graph expression generation."""
     for f in request["features"]:
@@ -101,7 +144,10 @@ def _instances(request, p):
             y = p["depth"] / 2 - y
         sizes = {k: p[v] for k, v in f.items() if k in (*SIZES[f["kind"]], "recess")}
         for sx, sy in _signs(f["mirror"]):
-            yield f["kind"], sx * x, sy * y, sizes
+            actual = sizes.copy()
+            if "angle" in actual:
+                actual["angle"] *= sy if f["kind"] == "tilted_x" else sx
+            yield f["kind"], sx * x, sy * y, actual
 
 
 def _signature(request, p):
@@ -125,6 +171,8 @@ def compile_graph(request):
         isinstance(features, list) and 1 <= len(features) <= 16,
         "expected one to sixteen feature groups",
     )
+    coordinates = set()
+    angles = set()
     lengths = set(STOCK)
     used = set(STOCK)
     nodes = [
@@ -142,7 +190,10 @@ def compile_graph(request):
     profiles = [["rect", 0, 0, "width/2-0.005", "depth/2-0.005"]]
     guards = [dict(type="nested", profiles=profiles)]
     final = "plate"
-    for f in features:
+    # Cut inclined holes before adding bosses. Their long construction cylinders
+    # extend into free space above the plate, where they must not cut another boss.
+    require(all(isinstance(f, dict) for f in features), "unknown feature")
+    for f in sorted(features, key=lambda f: f.get("kind") not in ("tilted_x", "tilted_y")):
         require(
             isinstance(f, dict) and isinstance(f.get("kind"), str) and f["kind"] in SIZES,
             "unknown feature",
@@ -164,24 +215,30 @@ def compile_graph(request):
                 isinstance(ref, str) and ref.removeprefix("-") in p,
                 "expected zero or a named coordinate",
             )
-            used.add(ref.removeprefix("-"))
+            coord = ref.removeprefix("-")
+            used.add(coord)
+            coordinates.add(coord)
         for key in sizes:
             require(isinstance(f[key], str) and f[key] in p, "expected named dimension")
-            lengths.add(f[key])
+            (angles if key == "angle" else lengths).add(f[key])
             used.add(f[key])
         for sx, sy in _signs(f["mirror"]):
-            tool = _tool(f, _coordinate(f, "x", sx), _coordinate(f, "y", sy), guards, profiles)
-            name = f"tool{len(nodes)}"
-            nodes.append(dict(id=name, **tool))
-            op = "union" if f["kind"] == "boss" else "cut"
-            nodes.append(dict(id=f"result{len(nodes)}", op=op, a=final, b=name))
-            final = nodes[-1]["id"]
+            for op, tool in _tools(
+                f, _coordinate(f, "x", sx), _coordinate(f, "y", sy), sx, sy, guards, profiles
+            ):
+                name = f"tool{len(nodes)}"
+                nodes.append(dict(id=name, **tool))
+                nodes.append(dict(id=f"result{len(nodes)}", op=op, a=final, b=name))
+                final = nodes[-1]["id"]
+    require(angles.isdisjoint(lengths | coordinates), "angle cannot also be a length")
     require(used == p.keys(), "unused parameter")
     for k in sorted(lengths):
         _positive(guards, k, "length must exceed 0.01 mm")
     graph = dict(
         parameters=p.copy(), nodes=nodes, final=final, metadata=dict(units="mm", guards=guards)
     )
+    if angles:
+        graph["metadata"]["degrees"] = sorted(angles)
     resolve(graph)
     edits = request.get("edits", [])
     require(
@@ -203,7 +260,9 @@ def oracle(request, edit):
     w, d, t = (p[k] for k in ("width", "depth", "thickness"))
     part = cq.Workplane("XY").box(w, d, t, centered=(True, True, False))
     volume = w * d * t
-    for kind, x, y, s in _instances(request, p):
+    for kind, x, y, s in sorted(
+        _instances(request, p), key=lambda item: not item[0].startswith("tilted_")
+    ):
         top = cq.Workplane("XY", origin=(x, y, t)).newObject([part.val()]).pushPoints([(0, 0)])
         if kind.startswith("slot_"):
             length, width = s["length"], s["width"]
@@ -215,9 +274,29 @@ def oracle(request, edit):
         else:
             diameter = s["diameter"]
             area = math.pi * diameter**2 / 4
-            if kind == "boss":
+            if kind in ("boss", "bored_boss", "recessed_boss"):
                 part = top.circle(diameter / 2).extrude(s["height"])
                 volume += area * s["height"]
+                if "bore" in s:
+                    z = t + s["height"]
+                    face = (
+                        cq.Workplane("XY", origin=(x, y, z))
+                        .newObject([part.val()])
+                        .pushPoints([(0, 0)])
+                    )
+                    part = face.hole(s["bore"], depth=s.get("recess", z + 1))
+                    volume -= math.pi * s["bore"] ** 2 / 4 * s.get("recess", z)
+            elif kind.startswith("tilted_"):
+                a = math.radians(s["angle"])
+                sin = math.sin(a)
+                cos = math.cos(a)
+                normal = (0, -sin, cos) if kind == "tilted_x" else (sin, 0, cos)
+                plane = cq.Plane((x, y, t), normal=normal)
+                cutter = (
+                    cq.Workplane(plane).circle(diameter / 2).extrude(3 * (t + diameter), both=True)
+                )
+                part = part.cut(cutter)
+                volume -= area * t / cos
             elif kind in ("hole", "pocket"):
                 part = top.hole(diameter, depth=s.get("recess", t + 1))
                 volume -= area * s.get("recess", t)

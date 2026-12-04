@@ -17,9 +17,10 @@ from .hybrid_native import require
 ROOT = Path(__file__).resolve().parents[1]
 WEIGHTS = ROOT / "weights/unified.pt"
 STOCK = ("width", "depth", "thickness")
-ROLES = sorted(set(STOCK + ("x", "y") + sum(SIZES.values(), ())))
+LEGACY = ("hole", "slot_x", "slot_y", "pocket", "boss", "counterbore", "countersink", "square")
+ROLES = sorted(set(STOCK + ("x", "y") + sum((SIZES[k] for k in LEGACY), ())))
 HEADS = dict(
-    kind=("plate", *SIZES),
+    kind=("plate", *LEGACY),
     x_from=ANCHORS["x"],
     y_from=ANCHORS["y"],
     mirror=("none", "x", "y", "both"),
@@ -136,12 +137,13 @@ def labels(row):
 
 
 class Net(nn.Module):
-    def __init__(self, n):
+    def __init__(self, n, roles=ROLES, heads=HEADS):
         super().__init__()
         self.emb = nn.Embedding(n, 48, padding_idx=0)
         self.blocks = nn.ModuleList(nn.Conv1d(48, 48, 5, padding=2) for _ in range(3))
-        self.role = nn.Linear(48, len(ROLES))
-        self.tags = nn.Linear(48, sum(map(len, HEADS.values())))
+        self.splits = list(map(len, heads.values()))
+        self.role = nn.Linear(48, len(roles))
+        self.tags = nn.Linear(48, sum(self.splits))
 
     def forward(self, x):
         mask = x.ne(0).unsqueeze(1)
@@ -150,7 +152,7 @@ class Net(nn.Module):
             h = (h + torch.relu(layer(h))) * mask
         return self.role(h.transpose(1, 2)), self.tags(
             h.masked_fill(~mask, -torch.inf).amax(2)
-        ).split(list(map(len, HEADS.values())), 1)
+        ).split(self.splits, 1)
 
 
 def encode(words, vocab):
@@ -246,7 +248,7 @@ def train(epochs=14):
     dest.write_text(json.dumps(report, indent=2) + "\n")
 
 
-def ranked(words, role_scores, tag_scores, stock, limit):
+def ranked(words, role_scores, tag_scores, stock, limit, units=None, role_maps=None):
     """Top additive log scores. Pruning to K per independent factor preserves top K."""
     import heapq
 
@@ -258,10 +260,17 @@ def ranked(words, role_scores, tag_scores, stock, limit):
         signature = fields(kind, "rightangle" in words)
         if (kind == "plate") != stock or len(signature) != len(role_scores):
             continue
+        mapping = (role_maps or {}).get(kind, {})
         for roles in itertools.permutations(signature):
+            if units is not None and any(
+                unit != "link" and (role == "angle") != (unit == "angle")
+                for role, unit in zip(roles, units, strict=True)
+            ):
+                continue
             candidates.append(
                 (
-                    score + sum(s[r] for s, r in zip(role_scores, roles, strict=True)),
+                    score
+                    + sum(s[mapping.get(r, r)] for s, r in zip(role_scores, roles, strict=True)),
                     (dict(kind=kind), roles),
                 )
             )

@@ -66,6 +66,17 @@ def validate_edits(graph, edit=None):
 
     def profile(raw):
         kind, *fields = raw
+        if kind in ("tilted_x", "tilted_y"):
+            x, y, r, angle, t = map(val, fields)
+            require(abs(angle) <= 45, "tilt outside ±45 degrees")
+            require(r > 0 and t > 0, "nonpositive tilted dimensions")
+            # Bound the whole oblique hole including both elliptical footprints.
+            a = math.radians(angle)
+            half = t * math.tan(a) / 2
+            wide = r / math.cos(a) + abs(half) + 0.005
+            if kind == "tilted_x":
+                return "rect", x, y + half, r + 0.005, wide
+            return "rect", x - half, y, wide, r + 0.005
         x, y, a, b = map(val, fields)
         require(a > 0 and b > 0, "nonpositive profile dimension")
         return kind, x, y, a, b
@@ -148,6 +159,25 @@ def resolve(graph, edit=None):
             method = "makeBox" if op == "box" else "makeCylinder"
             line = f"cq.Solid.{method}({args}, ({pos}))"
             dependencies[key] = set()
+        elif op == "tilted_cylinder":
+            if set(n) != {"id", "op", "axis", "x", "y", "z", "r", "angle", "reach"} or n[
+                "axis"
+            ] not in ("x", "y"):
+                raise ValueError("invalid tilted cylinder")
+            out["axis"] = n["axis"]
+            expr = {}
+            for f in ("x", "y", "z", "r", "angle", "reach"):
+                out[f], expr[f] = expression(n[f], params)
+            if min(out["r"], out["reach"]) <= 1e-6 or abs(out["angle"]) > 45:
+                raise ValueError("invalid tilted radius, reach or angle")
+            axis = (1, 0, 0) if n["axis"] == "x" else (0, 1, 0)
+            reach = expr["reach"]
+            pos = ", ".join(expr[f] for f in "xyz")
+            line = (
+                f"cq.Solid.makeCylinder({expr['r']},2*{reach},(0,0,-{reach}))"
+                f".rotate((0,0,0),{axis},{expr['angle']}).translate(({pos}))"
+            )
+            dependencies[key] = set()
         elif op in spatial.OPS:
             if len(graph["nodes"]) != 1:
                 raise ValueError("expected one spatial recipe")
@@ -193,7 +223,7 @@ def resolve(graph, edit=None):
             "",
         ]
     )
-    if any(n["op"] in advanced.OPS | spatial.OPS for n in resolved):
+    if any(n["op"] in advanced.OPS | spatial.OPS | {"tilted_cylinder"} for n in resolved):
         code = advanced.header(graph) + code
     return resolved, "\n".join(code)
 
@@ -225,6 +255,14 @@ def build(graph, edit=None):
             pos = tuple(n[f] for f in "xyz")
             fn = cq.Solid.makeBox if op == "box" else cq.Solid.makeCylinder
             s = fn(*(n[f] for f in FIELDS[op][3:]), pos)
+        elif op == "tilted_cylinder":
+            reach = n["reach"]
+            axis = (1, 0, 0) if n["axis"] == "x" else (0, 1, 0)
+            s = (
+                cq.Solid.makeCylinder(n["r"], 2 * reach, (0, 0, -reach))
+                .rotate((0, 0, 0), axis, n["angle"])
+                .translate(tuple(n[k] for k in "xyz"))
+            )
         elif op in spatial.OPS:
             s = spatial.module(op).build(n["resolved"])
         elif op in advanced.OPS:

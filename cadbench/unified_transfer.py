@@ -119,7 +119,7 @@ def stats(group):
     )
 
 
-def evaluate(out, jobs):
+def evaluate(out, jobs, parser_module=unified):
     import torch
 
     torch.set_num_threads(1)
@@ -127,8 +127,8 @@ def evaluate(out, jobs):
     scores = out / "transfer.jsonl"
     summary = out / "transfer.json"
     require(not scores.exists() and not summary.exists(), "choose a fresh output")
-    weights = digest(unified.WEIGHTS)
-    model = unified.load()
+    weights = digest(parser_module.WEIGHTS)
+    model = parser_module.load()
     tasks = []
     for family, row, previous in sources():
         try:
@@ -138,7 +138,7 @@ def evaluate(out, jobs):
         tasks.append((family, row, previous, pred, error))
     with ProcessPoolExecutor(jobs, initializer=worker, mp_context=get_context("spawn")) as pool:
         scored = list(pool.map(score, tasks))
-    require(weights == digest(unified.WEIGHTS), "weights changed during benchmark")
+    require(weights == digest(parser_module.WEIGHTS), "weights changed during benchmark")
     groups = {}
     for family in ORACLES:
         subset = [r for r in scored if r["family"] == family]
@@ -157,7 +157,7 @@ def evaluate(out, jobs):
             weights_sha256=weights,
             scores_sha256=digest(scores),
             evaluator_sha256=digest(Path(__file__)),
-            parser_sha256=digest(Path(unified.__file__)),
+            parser_sha256=digest(Path(parser_module.__file__)),
             groups=groups,
             overall=stats(scored),
         ),

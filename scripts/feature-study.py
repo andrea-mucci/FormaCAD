@@ -141,7 +141,7 @@ def compare(kind, target, pred):
     return result
 
 
-def score(files, out, use_unified=False):
+def score(files, out, use_unified=False, use_general=False):
     targets = tasks()
     answers = list(validate(files, targets))
     if not answers:
@@ -150,8 +150,11 @@ def score(files, out, use_unified=False):
         "relative": relative_plus if relative_plus.WEIGHTS.exists() else relative,
         "seat": seat,
     }
-    if use_unified:
-        from cadbench import unified
+    if use_unified or use_general:
+        if use_general:
+            from cadbench import general as unified
+        else:
+            from cadbench import unified
 
         model = unified.load()
         models = dict.fromkeys(models, unified)
@@ -179,7 +182,11 @@ def score(files, out, use_unified=False):
 
     report = dict(
         scope="Self-attested human replies. Rejections count as misses. Only aggregates may be shared.",
-        mode="unified" if use_unified else "specialist selected by known task type",
+        mode="general"
+        if use_general
+        else "unified"
+        if use_unified
+        else "specialist selected by known task type",
         authors=len(authors),
         unanswered=len(authors) * len(targets) - len(records),
         overall=counts(records),
@@ -199,11 +206,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("answers", nargs="*", type=Path)
     p.add_argument("--output", required=True, type=Path)
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--general", action="store_true", help="Use the advanced shared checkpoint")
+    mode.add_argument(
         "--unified", action="store_true", help="Use the shared checkpoint for every reply"
     )
     a = p.parse_args()
     if a.answers:
-        score(a.answers, a.output, a.unified)
+        score(a.answers, a.output, a.unified, a.general)
     else:
         render(a.output)

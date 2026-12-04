@@ -1,0 +1,73 @@
+{
+  "edits": [
+    {
+      "f1_angle": -25.0
+    },
+    {
+      "thickness": 19.0
+    },
+    {
+      "f2_bore": 10.0
+    },
+    {
+      "f3_height": 7.0
+    },
+    {
+      "width": 200.0
+    }
+  ],
+  "features": [
+    {
+      "angle": "f1_angle",
+      "diameter": "f1_diameter",
+      "kind": "tilted_x",
+      "mirror": "y",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f1_y",
+      "y_from": "center"
+    },
+    {
+      "bore": "f2_bore",
+      "diameter": "f2_diameter",
+      "height": "f2_height",
+      "kind": "bored_boss",
+      "mirror": "none",
+      "x": "f2_x",
+      "x_from": "center",
+      "y": "f2_y",
+      "y_from": "center"
+    },
+    {
+      "bore": "f2_bore",
+      "diameter": "f3_diameter",
+      "height": "f3_height",
+      "kind": "recessed_boss",
+      "mirror": "none",
+      "recess": "f3_recess",
+      "x": "f3_x",
+      "x_from": "right",
+      "y": "f3_y",
+      "y_from": "center"
+    }
+  ],
+  "parameters": {
+    "depth": 120.0,
+    "f1_angle": 20.0,
+    "f1_diameter": 7.0,
+    "f1_x": -50.0,
+    "f1_y": 30.0,
+    "f2_bore": 8.0,
+    "f2_diameter": 26.0,
+    "f2_height": 10.0,
+    "f2_x": 0.0,
+    "f2_y": 0.0,
+    "f3_diameter": 24.0,
+    "f3_height": 12.0,
+    "f3_recess": 9.0,
+    "f3_x": 30.0,
+    "f3_y": 0.0,
+    "thickness": 14.0,
+    "width": 180.0
+  }
+}

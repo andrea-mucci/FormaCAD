@@ -1,0 +1,53 @@
+{
+  "train_validation_sha256": "3d40f73de74169220d4d6cdab6fbf0e3631ff24be64fae6d34b712b33a46fb1a",
+  "compiled": {
+    "train": {
+      "rows": 5000,
+      "edits": 11722
+    },
+    "validation": {
+      "rows": 250,
+      "edits": 580
+    }
+  },
+  "rebuilt_train": {
+    "method": "First qualifying row per stratum, one for each new first operation and each of four reflection modes. Compare each base and independent edit against the CadQuery workplane oracle and its analytic volume check.",
+    "rows": 16,
+    "edits": 38,
+    "ids": [
+      "general_train0018",
+      "general_train0025",
+      "general_train0055",
+      "general_train0054",
+      "general_train0062",
+      "general_train0041",
+      "general_train0002",
+      "general_train0028",
+      "general_train0017",
+      "general_train0067",
+      "general_train0004",
+      "general_train0038",
+      "general_train0099",
+      "general_train0042",
+      "general_train0019",
+      "general_train0057"
+    ],
+    "feature_groups_by_kind": {
+      "tilted_x": 5,
+      "slot_y": 4,
+      "boss": 3,
+      "slot_x": 4,
+      "hole": 4,
+      "tilted_y": 4,
+      "countersink": 1,
+      "counterbore": 3,
+      "recessed_boss": 8,
+      "square": 1,
+      "bored_boss": 5,
+      "pocket": 2
+    },
+    "max_relative_difference": 0.0,
+    "max_bound_error_mm": 2.4868995751603507e-14
+  },
+  "ok": true
+}

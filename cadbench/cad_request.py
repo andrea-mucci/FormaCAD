@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "general":
+        from . import general
+
+        return general.load().inspect(prompt)
     if kind == "unified":
         from . import unified
 
@@ -112,7 +116,7 @@ def review(proposal, folder):
             if proposal["mode"] in ("seat", "relative", "relative-original")
             else "position-review.html"
         )
-        if proposal["mode"] == "unified":
+        if proposal["mode"] in ("unified", "general"):
             page_name = "unified-review.html"
         template = (ROOT / "scripts" / page_name).read_text()
         data = json.dumps(proposal, allow_nan=False).replace("<", "\\u003c")
@@ -162,6 +166,7 @@ def main():
         choices=[
             "auto",
             "unified",
+            "general",
             "binding",
             "position",
             "position-original",
@@ -182,6 +187,8 @@ def main():
             proposal = propose(a.prompt, a.mode)
             page = review(proposal, a.output)
             print("Selected parser", proposal["mode"])
+            for question in proposal.get("questions", []):
+                print(question)
             print("Check every feature and dimension in", page)
         else:
             export_reviewed(json.loads(a.reviewed.read_text()), a.output, a.edit)

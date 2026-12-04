@@ -82,10 +82,47 @@ def dimensions(node, params):
         yield "Placement.Base." + axis, *scalar(node[axis], params)
 
 
+def tilted(doc, node, params):
+    if node["axis"] not in ("x", "y"):
+        raise ValueError("unknown rotation axis")
+    obj = doc.addObject("Part::Cylinder", "TiltedTool")
+    dims = {k: scalar(node[k], params)[0] for k in ("x", "y", "z", "r", "angle", "reach")}
+    angle = f"(({dims['angle']}) / 1 mm * 1 deg)"
+    c, s = f"cos({angle})", f"sin({angle})"
+    axis, normal = ("1;0;0", ("0", f"(-{s})", c)) if node["axis"] == "x" else ("0;1;0", (s, "0", c))
+    base = ";".join(
+        f"(({dims[k]}) - ({dims['reach']}) * {d}) / 1 mm"
+        for k, d in zip("xyz", normal, strict=True)
+    )
+    obj.setExpression("Radius", dims["r"])
+    obj.setExpression("Height", f"2 * ({dims['reach']})")
+    obj.setExpression("Placement", f"placement(vector({base}); rotation(vector({axis}); {angle}))")
+    return obj
+
+
+def verify_tilt(obj, node, values):
+    v = {k: scalar(node[k], values)[1] for k in ("x", "y", "z", "r", "angle", "reach")}
+    a = math.radians(v["angle"])
+    s, c = math.sin(a), math.cos(a)
+    normal = (0, -s, c) if node["axis"] == "x" else (s, 0, c)
+    base = [v[k] - v["reach"] * d for k, d in zip("xyz", normal, strict=True)]
+    actual = obj.Placement.Rotation.multVec(App.Vector(0, 0, 1))
+    if any(
+        not math.isclose(a, b, abs_tol=1e-7)
+        for a, b in zip(
+            (*base, *normal, v["r"], 2 * v["reach"]),
+            (*obj.Placement.Base, *actual, obj.Radius.Value, obj.Height.Value),
+            strict=True,
+        )
+    ):
+        raise ValueError("tilted placement or dimensions changed unexpectedly")
+
+
 def compile_doc(doc, job):
     params = job["parameters"]
     variables = doc.addObject("App::VarSet", "Dimensions")
     angles = [n["angle"] for n in job["nodes"] if n["op"] == "revolve"]
+    angles.extend(job.get("metadata", {}).get("degrees", []))
     for key, value in params.items():
         name = property_name(key)
         description = key + " (degrees)" if key in angles else key
@@ -125,6 +162,11 @@ def compile_doc(doc, job):
     names = {}
     for node in job["nodes"]:
         key, op = node["id"], node["op"]
+        if op == "tilted_cylinder" and key not in names:
+            obj = tilted(doc, node, params)
+            obj.Visibility = key == job["final"]
+            names[key] = obj.Name
+            continue
         if op in native_graph.ADVANCED and key not in names:
             import curve_writer
 
@@ -175,6 +217,9 @@ def checked_shape(doc, job, names, values):
             if hasattr(writer, "verify"):
                 writer.verify(doc, node, values, scalar)
             continue
+        if node["op"] == "tilted_cylinder":
+            verify_tilt(doc.getObject(names[node["id"]]), node, values)
+            continue
         if node["op"] in native_graph.ADVANCED:
             import curve_writer
 
@@ -219,7 +264,9 @@ def run(job, out):
             for obj in doc.Objects
             if obj.TypeId == "Sketcher::SketchObject"
         ]
-        if any(n["op"] in native_graph.ADVANCED for n in job["nodes"]):
+        if any(
+            n["op"] in native_graph.ADVANCED or n["op"] == "tilted_cylinder" for n in job["nodes"]
+        ):
             native_graph.attach(doc, job, names, native)
         doc.saveAs(str(native.resolve()))
     finally:

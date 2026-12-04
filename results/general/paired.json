@@ -1,0 +1,33 @@
+{
+  "position-plus": {
+    "total": 144,
+    "previous": 141,
+    "current": 143,
+    "gained": 3,
+    "lost": 1,
+    "no_question": 125,
+    "no_question_correct": 125,
+    "question": 19,
+    "question_correct": 18
+  },
+  "seat": {
+    "total": 96,
+    "previous": 90,
+    "current": 96,
+    "gained": 6,
+    "lost": 0,
+    "no_question": 94,
+    "no_question_correct": 94,
+    "question": 2,
+    "question_correct": 2
+  },
+  "relative-plus": {
+    "total": 88,
+    "previous": 73,
+    "current": 85,
+    "gained": 12,
+    "lost": 0,
+    "no_question": 85,
+    "no_question_correct": 85
+  }
+}

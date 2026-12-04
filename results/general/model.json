@@ -1,0 +1,90 @@
+{
+  "seed": 813,
+  "counts": {
+    "original/train": 17429,
+    "original/validation": 1049,
+    "advanced/train": 20040,
+    "advanced/validation": 1003,
+    "replay/train": 6400,
+    "paraphrases/train": 7000,
+    "relative/train": 5200
+  },
+  "parameters": 48947,
+  "supervision_sha256": "312a35a1aa1d8b72cd76c54fd8457de69cff7175706a77345e767c674b85224b",
+  "checkpoint_sha256": "db8788b7b989d0806e3f4f65897b5368bb26eca83681ae716449317ce29849df",
+  "selected": 14,
+  "history": [
+    {
+      "epoch": 1,
+      "train": 1.251609916915325,
+      "validation": 0.03655503147788215
+    },
+    {
+      "epoch": 2,
+      "train": 0.20147785579396657,
+      "validation": 0.017781669883961567
+    },
+    {
+      "epoch": 3,
+      "train": 0.15515087841278927,
+      "validation": 0.013628449694019312
+    },
+    {
+      "epoch": 4,
+      "train": 0.141408250038505,
+      "validation": 0.0076299174988304665
+    },
+    {
+      "epoch": 5,
+      "train": 0.13142458448345742,
+      "validation": 0.009953275900225194
+    },
+    {
+      "epoch": 6,
+      "train": 0.11859436416328945,
+      "validation": 0.006491977425989265
+    },
+    {
+      "epoch": 7,
+      "train": 0.1182408882438739,
+      "validation": 0.004667349497390072
+    },
+    {
+      "epoch": 8,
+      "train": 0.11051207040693278,
+      "validation": 0.0033946417282983573
+    },
+    {
+      "epoch": 9,
+      "train": 0.11095577962725121,
+      "validation": 0.006484861605479355
+    },
+    {
+      "epoch": 10,
+      "train": 0.1123777782597414,
+      "validation": 0.005743886981355517
+    },
+    {
+      "epoch": 11,
+      "train": 0.08840631181831805,
+      "validation": 0.002393800694473654
+    },
+    {
+      "epoch": 12,
+      "train": 0.08266711322953045,
+      "validation": 0.002045826273643526
+    },
+    {
+      "epoch": 13,
+      "train": 0.08271738021436874,
+      "validation": 0.0017343838821704451
+    },
+    {
+      "epoch": 14,
+      "train": 0.08150358069662689,
+      "validation": 0.0017043158319392051
+    }
+  ],
+  "seconds": 141.290644771012,
+  "torch": "2.15.0+cpu"
+}

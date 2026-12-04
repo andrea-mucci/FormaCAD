@@ -17,19 +17,20 @@ label,.row{display:flex;gap:9px;align-items:center;justify-content:space-between
 #centers{font-variant-numeric:tabular-nums}#centers p{margin:.35em 0}label.check{justify-content:start}
 @media(max-width:810px){main{display:flex;flex-direction:column}aside{position:static;max-height:none}main>*{width:100%}body{padding:14px}section,aside{padding:12px}}
 </style>
-<small>NEURAL CAD &nbsp; / &nbsp; MILLIMETRES</small>
+<small>NEURAL CAD &nbsp; / &nbsp; MILLIMETRES AND DEGREES</small>
 <h1>Review the proposed part</h1>
 <p id="prompt"></p>
+<section id="questions" hidden><h2>Check these choices before downloading</h2><ol id="choices"></ol></section>
 <ul id="warnings"></ul>
 <details><summary>Original prediction and measurement assignments</summary><div id="sources"></div></details>
 <main>
 <aside>
 <h2>Top view</h2>
 <svg id="plan" viewBox="0 0 500 320" role="img" aria-label="Plate and numbered features, viewed from above"></svg>
-<p>Black openings go through the plate. Gold marks a recess and green marks a raised boss. Coordinates start at the plate center, with X right and Y up.</p>
+<p>Black openings go through the plate. Gold marks a recess and green marks a raised boss. For a tilted hole, the arrow leads from the top entry to the dashed exit on the underside. Coordinates start at the plate center, with X right and Y up.</p>
 <div id="centers"></div>
 <div id="errors" role="status"></div>
-<label class="check"><input type="checkbox" id="confirm">I checked the operations, dimensions, links and positions.</label>
+<label class="check"><input type="checkbox" id="confirm">I checked the operations, dimensions, links, positions and any questions above.</label>
 <button id="save" disabled>Download reviewed.json</button>
 <p>This preview checks basic dimensions and clearances, including rectangular clearance around slots. Run the project export command to rebuild and verify the solid. The download contains the current design with an empty edits list.</p>
 </aside>
@@ -47,6 +48,10 @@ const kinds={
   hole:['Through hole','diameter'], square:['Through square','side'],
   slot_x:['Horizontal slot','length','width'], slot_y:['Vertical slot','length','width'],
   pocket:['Round pocket','diameter','recess'], boss:['Round boss','diameter','height'],
+  tilted_x:['Through hole tilted about X','diameter','angle'],
+  tilted_y:['Through hole tilted about Y','diameter','angle'],
+  bored_boss:['Boss with through bore','diameter','height','bore'],
+  recessed_boss:['Boss with blind recess','diameter','height','bore','recess'],
   counterbore:['Counterbore','diameter','mouth','recess'], countersink:['Countersink','diameter','mouth']
 };
 const sizes=f=>[...kinds[f.kind].slice(1),...(f.kind==='countersink' && 'recess' in f?['recess']:[])];
@@ -58,6 +63,10 @@ function add(parent,tag,text=''){
   const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;
 }
 $('prompt').textContent=q.prompt;
+for(const question of q.questions||[]){
+  $('questions').hidden=false;
+  add($('choices'),'li',question);
+}
 for(const w of [...(q.warnings||[]),...(q.repairs||[])])add($('warnings'),'li',w);
 add($('sources'),'p','Model score '+(q.score??'unavailable'));
 for(const b of q.bindings||[])add($('sources'),'p',b.field+' ← '+b.parameter+' · '+b.source);
@@ -76,7 +85,7 @@ function convert(i,kind,depth=false){
   const f={kind,x,y,x_from,y_from,mirror};
   if(kind==='countersink'&&depth)f.recess=old.recess??independent(i,'recess',(value(old.mouth)-value(old.diameter))/2);
   const d=value(old.diameter??old.side??old.width??6);
-  const defaults={diameter:d,side:d,width:d,length:2*d,mouth:d+4,recess:p.thickness/3,height:5};
+  const defaults={diameter:d,side:d,width:d,length:2*d,mouth:d+4,recess:p.thickness/3,height:5,bore:d/2,angle:20};
   for(const k of sizes(f))f[k]=old[k]??f[k]??independent(i,k,defaults[k]);
   r.features[i]=f;
 }
@@ -108,11 +117,14 @@ function number(parent,label,key){
 function form(){
   inputs.clear();$('stock').replaceChildren();$('fields').replaceChildren();
   for(const k of stock)number($('stock'),k,k);
-  const names=Object.keys(request().parameters).map(k=>[k,k]);
+  const angles=new Set(r.features.map(f=>f.angle).filter(Boolean));
+  const keys=Object.keys(request().parameters);
   r.features.forEach((f,i)=>{
     const box=add($('fields'),'section');
     add(box,'h2','Feature '+(i+1));
     menu(box,'Operation',Object.fromEntries(Object.entries(kinds).map(([k,[name]])=>[k,name])),f.kind,k=>convert(i,k));
+    if(f.kind.startsWith('tilted_'))add(box,'p','X and Y locate the top entry. Rotate the downward drill axis by up to 45°. A positive angle about X moves the exit toward +Y. A positive angle about Y moves it toward −X. Reflection moves the entry and exit together.');
+    if(f.bore)add(box,'p','The bore follows the center of the raised boss. '+(f.recess?'Measure the blind depth from the boss top. It can extend into the plate.':'The bore passes through the boss and plate.'));
     if(f.kind==='countersink')menu(box,'Profile',{angle:'90° included angle',depth:'Specified depth'},'recess' in f?'depth':'angle',k=>convert(i,f.kind,k==='depth'));
     menu(box,'X origin',{left:'Left edge',center:'Center',right:'Right edge'},f.x_from,v=>f.x_from=v);
     menu(box,'Y origin',{bottom:'Bottom edge',center:'Center',top:'Top edge'},f.y_from,v=>f.y_from=v);
@@ -120,7 +132,11 @@ function form(){
     for(const k of dimensions(f)){
       const row=add(box,'div');row.className='row';
       if(typeof f[k]==='number')add(row,'span',k+' = '+f[k]);
-      else number(row,f[k].startsWith('-')?k+' (negated)':k,nameOf(f[k]));
+      else {
+        const title=({angle:'Tilt (°)',bore:'Bore diameter',recess:'Recess depth',diameter:f.bore?'Boss diameter':'Diameter'})[k]??k;
+        number(row,title+(f[k].startsWith('-')?' (negated)':''),nameOf(f[k]));
+      }
+      const names=keys.filter(v=>angles.has(v)===(k==='angle')).map(k=>[k,k]);
       const opts=[...names,['@','Independent']];
       if(k==='x'||k==='y'){
         opts.unshift(['0','Fixed zero']);
@@ -149,11 +165,27 @@ function instances(){
     const w=f.kind==='slot_x'?a.length:d,h=f.kind==='slot_y'?a.length:d;
     const radius=f.kind==='square'?0:d/2;
     if(f.kind==='countersink')a.recess??=(a.mouth-a.diameter)/2;
-    for(const cx of ['x','both'].includes(f.mirror)?[x,-x]:[x])
-      for(const cy of ['y','both'].includes(f.mirror)?[y,-y]:[y])
-        result.push({...a,i,kind:f.kind,x:cx,y:cy,w,h,radius});
+    for(const sx of ['x','both'].includes(f.mirror)?[1,-1]:[1])
+      for(const sy of ['y','both'].includes(f.mirror)?[1,-1]:[1]){
+        const instance={...a,i,kind:f.kind,x:sx*x,y:sy*y,w,h,radius};
+        if('angle' in a){
+          const aboutX=f.kind==='tilted_x';
+          instance.angle=a.angle*(aboutX?sy:sx);
+          const radians=instance.angle*Math.PI/180, shift=p.thickness*Math.tan(radians);
+          instance.dx=aboutX?0:-shift;
+          instance.dy=aboutX?shift:0;
+          const stretch=1/Math.abs(Math.cos(radians));
+          instance.w=d*(aboutX?1:stretch);
+          instance.h=d*(aboutX?stretch:1);
+        }
+        result.push(instance);
+      }
   }
   return result;
+}
+function envelope(a){
+  if(!('angle' in a))return a;
+  return {...a,kind:'square',x:a.x+a.dx/2,y:a.y+a.dy/2,w:a.w+Math.abs(a.dx),h:a.h+Math.abs(a.dy)};
 }
 function apart(a,b){
   const rect=f=>f.kind==='square'||f.kind.startsWith('slot_');
@@ -167,27 +199,40 @@ function draw(){
   const errors=new Set(),list=instances(),{width:w,depth:h,thickness:t}=p;
   const values=Object.values(request().parameters);
   if(!list.length||r.features.length>16)errors.add('Use 1 to 16 feature groups.');
-  if(values.length>64||!values.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))errors.add('Use up to 64 finite parameters within ±1000 mm.');
+  if(values.length>64||!values.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))errors.add('Use up to 64 finite parameters within ±1000. Angles have tighter limits.');
   if(!(Math.min(w,h,t)>.01))errors.add('Check the plate dimensions.');
   const s=w>0&&h>0?Math.min(450/w,270/h):1;
   let svg=w>0&&h>0?`<rect x="${250-w*s/2}" y="${160-h*s/2}" width="${w*s}" height="${h*s}" fill="#cce2eb"/><path d="M15 160H485M250 15V305" stroke="#65808b" stroke-dasharray="4 4"/>`:'';
   $('centers').replaceChildren();
   list.forEach((a,j)=>{
     const n=a.i+1,f=r.features[a.i],prefix='Feature '+n+' · ';
-    if(!sizes(f).every(k=>a[k]>.01)||('length' in a&&!(a.length>a.width+.01))||
-       ('mouth' in a&&!(a.mouth>a.diameter+.02))||('recess' in a&&!(a.recess>.01&&a.recess<t-.01)))
+    if('angle' in a && !(Math.abs(a.angle)<=45))
+      errors.add(prefix+'Use a signed tilt up to 45°.');
+    if(!sizes(f).every(k=>k==='angle'||a[k]>.01)||('length' in a&&!(a.length>a.width+.01))||
+       ('bore' in a&&!(a.diameter>a.bore+.02))||
+       ('mouth' in a&&!(a.mouth>a.diameter+.02))||('recess' in a&&!(a.recess>.01&&a.recess<t+(a.height??0)-.01)))
       errors.add(prefix+'Check profile dimensions and depth.');
-    if(!(Math.abs(a.x)+a.w/2+.01<w/2&&Math.abs(a.y)+a.h/2+.01<h/2))
+    const box=envelope(a);
+    if(!(Math.abs(box.x)+box.w/2+.01<w/2&&Math.abs(box.y)+box.h/2+.01<h/2))
       errors.add(prefix+'Keep the entire profile inside the plate.');
-    for(const b of list.slice(0,j))if(!apart(a,b))
+    for(const b of list.slice(0,j))if(!apart(box,envelope(b)))
       errors.add(prefix+(b.i===a.i?'Mirrored copies overlap or touch.':'Too close to feature '+(b.i+1)+'.'));
     const desc=a.height!==undefined?' · raised '+fmt(a.height):a.recess!==undefined?' · recess '+fmt(a.recess):' · through';
     const angle=a.kind==='countersink'?' · '+fmt(360/Math.PI*Math.atan2(a.mouth-a.diameter,2*a.recess))+'°':'';
-    add($('centers'),'p',n+' · '+kinds[a.kind][0]+' ('+fmt(a.x)+', '+fmt(a.y)+')'+desc+angle);
+    const exit='angle' in a?' · '+fmt(a.angle)+'° · exit ('+fmt(a.x+a.dx)+', '+fmt(a.y+a.dy)+')':'';
+    const bore='bore' in a?' · bore Ø'+fmt(a.bore)+(a.recess!==undefined?' · depth '+fmt(a.recess)+' · floor '+fmt(t+a.height-a.recess):' · through'):'';
+    add($('centers'),'p',n+' · '+kinds[a.kind][0]+' ('+fmt(a.x)+', '+fmt(a.y)+')'+desc+angle+exit+bore);
     const x=250+s*a.x,y=160-s*a.y;
     if(!Number.isFinite(x+y+a.w+a.h)||Math.min(a.w,a.h)<=0)return;
-    const color=a.kind==='boss'?'#00866f':a.recess!==undefined?'#e6a449':'#102330';
-    svg+=`<rect x="${x-s*a.w/2}" y="${y-s*a.h/2}" width="${s*a.w}" height="${s*a.h}" rx="${s*a.radius}" fill="${color}" stroke="#112b39"/>`;
+    const color='height' in a?'#00866f':a.recess!==undefined?'#e6a449':'#102330';
+    if('angle' in a){
+      const u=x+s*a.dx,v=y-s*a.dy;
+      const ellipse=`rx="${s*a.w/2}" ry="${s*a.h/2}"`;
+      svg+=`<ellipse cx="${x}" cy="${y}" ${ellipse} fill="#102330"/><ellipse cx="${u}" cy="${v}" ${ellipse} fill="none" stroke="#a2361d" stroke-width="2" stroke-dasharray="3 2"/>`;
+      const dir=Math.atan2(v-y,u-x)*180/Math.PI;
+      if(a.angle!==0)svg+=`<path d="M${x} ${y}L${u} ${v}" stroke="#ff7149" stroke-width="2"/><path d="M0 0L-6 -3V3Z" fill="#ff7149" transform="translate(${u} ${v}) rotate(${dir})"/>`;
+    }else svg+=`<rect x="${x-s*a.w/2}" y="${y-s*a.h/2}" width="${s*a.w}" height="${s*a.h}" rx="${s*a.radius}" fill="${color}" stroke="#112b39"/>`;
+    if(a.bore>0)svg+=`<circle cx="${x}" cy="${y}" r="${s*a.bore/2}" fill="${'recess' in a?'#e6a449':'#102330'}"/>`;
     if(a.mouth&&a.diameter>0)svg+=`<circle cx="${x}" cy="${y}" r="${s*a.diameter/2}" fill="#102330"/>`;
     svg+=`<text x="${x}" y="${y-5-s*a.h/2}" text-anchor="middle" fill="white" stroke="#132f43" stroke-width="3" paint-order="stroke">${n}</text>`;
   });
