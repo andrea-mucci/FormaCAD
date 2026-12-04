@@ -1,0 +1,583 @@
+{
+  "route": "stock",
+  "stock_text": "Plate 160 x 120 x 10 mm.",
+  "request": {
+    "parameters": {
+      "width": 160.0,
+      "depth": 120.0,
+      "thickness": 10.0,
+      "f1_x": -40.0,
+      "f1_y": -20.0,
+      "f1_length": 20.0,
+      "f1_width": 12.0,
+      "pitch_x": 40.0,
+      "pitch_y": 40.0,
+      "finish_size": 4.0
+    },
+    "features": [
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f4_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f5_x",
+        "y": "f5_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f6_x",
+        "y": "f6_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f4_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f6_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f6_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      }
+    },
+    "finish": {
+      "kind": "fillet",
+      "edges": "vertical",
+      "size": "finish_size"
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "field": "width",
+      "source": "Plate 160 x 120 x 10 mm."
+    },
+    {
+      "parameter": "depth",
+      "field": "depth",
+      "source": "Plate 160 x 120 x 10 mm."
+    },
+    {
+      "parameter": "thickness",
+      "field": "thickness",
+      "source": "Plate 160 x 120 x 10 mm."
+    },
+    {
+      "parameter": "f1_x",
+      "field": "f1_x",
+      "source": "-40 mm"
+    },
+    {
+      "parameter": "f1_y",
+      "field": "f1_y",
+      "source": "-20 mm"
+    },
+    {
+      "parameter": "f1_length",
+      "field": "f1_length",
+      "source": "20 mm"
+    },
+    {
+      "parameter": "f1_width",
+      "field": "f1_width",
+      "source": "12 mm"
+    },
+    {
+      "parameter": "pitch_x",
+      "field": "pitch_x",
+      "source": "40 mm"
+    },
+    {
+      "parameter": "pitch_y",
+      "field": "pitch_y",
+      "source": "40 mm"
+    },
+    {
+      "parameter": "finish_size",
+      "field": "finish_size",
+      "source": "4 mm"
+    }
+  ],
+  "questions": [
+    "Is the rectangular through sketch centered at the specified X and Y, with length along X and width along Y?",
+    "Repeat feature 1 in 3 columns and 2 rows including the original? Counts are fixed. Sizes and pitch remain editable.",
+    "Apply the 4 mm fillet to all four vertical exterior plate edges, leaving cut rims and bosses untouched?"
+  ],
+  "warnings": [],
+  "feature_spec": {
+    "pattern": {
+      "index": 1,
+      "counts": {
+        "x": 3,
+        "y": 2
+      },
+      "pitch": {
+        "x": 40.0,
+        "y": 40.0
+      }
+    },
+    "rectangle": {
+      "x": -40.0,
+      "y": -20.0,
+      "length": 20.0,
+      "width": 12.0
+    }
+  },
+  "finish_spec": {
+    "kind": "fillet",
+    "edges": "vertical",
+    "size": 4.0,
+    "text": "Fillet the four outside vertical edges to radius 4 mm",
+    "source": "4 mm"
+  },
+  "source": "explicit stock and sketch",
+  "reading": null,
+  "support": [
+    "explicit stock and sketch"
+  ],
+  "geometry": {
+    "volume_mm3": 177462.65482457433,
+    "bounds_mm": [
+      -80.0,
+      -60.0,
+      0.0,
+      80.0,
+      60.0,
+      10.0
+    ],
+    "faces": 34
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "prompt": "Plate 160 x 120 x 10 mm. Rectangular through opening, X -40 mm, Y -20 mm, length 20 mm, width 12 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 40 mm and Y pitch 40 mm. Fillet the four outside vertical edges to radius 4 mm.",
+  "mode": "gen4",
+  "review_required": true,
+  "candidates": [
+    {
+      "route": "stock",
+      "stock_text": "Plate 160 x 120 x 10 mm.",
+      "request": {
+        "parameters": {
+          "width": 160.0,
+          "depth": 120.0,
+          "thickness": 10.0,
+          "f1_x": -40.0,
+          "f1_y": -20.0,
+          "f1_length": 20.0,
+          "f1_width": 12.0,
+          "pitch_x": 40.0,
+          "pitch_y": 40.0,
+          "finish_size": 4.0
+        },
+        "features": [
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f4_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f4_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f6_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          }
+        },
+        "finish": {
+          "kind": "fillet",
+          "edges": "vertical",
+          "size": "finish_size"
+        }
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "field": "width",
+          "source": "Plate 160 x 120 x 10 mm."
+        },
+        {
+          "parameter": "depth",
+          "field": "depth",
+          "source": "Plate 160 x 120 x 10 mm."
+        },
+        {
+          "parameter": "thickness",
+          "field": "thickness",
+          "source": "Plate 160 x 120 x 10 mm."
+        },
+        {
+          "parameter": "f1_x",
+          "field": "f1_x",
+          "source": "-40 mm"
+        },
+        {
+          "parameter": "f1_y",
+          "field": "f1_y",
+          "source": "-20 mm"
+        },
+        {
+          "parameter": "f1_length",
+          "field": "f1_length",
+          "source": "20 mm"
+        },
+        {
+          "parameter": "f1_width",
+          "field": "f1_width",
+          "source": "12 mm"
+        },
+        {
+          "parameter": "pitch_x",
+          "field": "pitch_x",
+          "source": "40 mm"
+        },
+        {
+          "parameter": "pitch_y",
+          "field": "pitch_y",
+          "source": "40 mm"
+        },
+        {
+          "parameter": "finish_size",
+          "field": "finish_size",
+          "source": "4 mm"
+        }
+      ],
+      "questions": [
+        "Is the rectangular through sketch centered at the specified X and Y, with length along X and width along Y?",
+        "Repeat feature 1 in 3 columns and 2 rows including the original? Counts are fixed. Sizes and pitch remain editable.",
+        "Apply the 4 mm fillet to all four vertical exterior plate edges, leaving cut rims and bosses untouched?"
+      ],
+      "warnings": [],
+      "feature_spec": {
+        "pattern": {
+          "index": 1,
+          "counts": {
+            "x": 3,
+            "y": 2
+          },
+          "pitch": {
+            "x": 40.0,
+            "y": 40.0
+          }
+        },
+        "rectangle": {
+          "x": -40.0,
+          "y": -20.0,
+          "length": 20.0,
+          "width": 12.0
+        }
+      },
+      "finish_spec": {
+        "kind": "fillet",
+        "edges": "vertical",
+        "size": 4.0,
+        "text": "Fillet the four outside vertical edges to radius 4 mm",
+        "source": "4 mm"
+      },
+      "source": "explicit stock and sketch",
+      "reading": null,
+      "support": [
+        "explicit stock and sketch"
+      ],
+      "geometry": {
+        "volume_mm3": 177462.65482457433,
+        "bounds_mm": [
+          -80.0,
+          -60.0,
+          0.0,
+          80.0,
+          60.0,
+          10.0
+        ],
+        "faces": 34
+      },
+      "initial_rank": 1,
+      "id": 1,
+      "prompt": "Plate 160 x 120 x 10 mm. Rectangular through opening, X -40 mm, Y -20 mm, length 20 mm, width 12 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 40 mm and Y pitch 40 mm. Fillet the four outside vertical edges to radius 4 mm.",
+      "mode": "gen4",
+      "review_required": true
+    }
+  ],
+  "clarification": null,
+  "selection": {
+    "attempted": 1,
+    "distinct": 1,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "explicit stock and sketch",
+    "rejected": []
+  }
+}

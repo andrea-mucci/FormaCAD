@@ -6,7 +6,7 @@ import math
 from itertools import product
 from pathlib import Path
 
-from . import affine
+from . import affine, finish4
 from .affine import expand_parameters as expand_parameters
 from .design import build, compare_shapes, resolve
 from .fixtures import write_json, write_rows
@@ -32,6 +32,8 @@ SIZES = {
     "boss_pocket": ("diameter", "recess"),
     "boss_hole": ("diameter",),
 }
+# Keep the original training vocabulary stable for earlier checkpoints.
+GEOMETRY_SIZES = SIZES | {"rectangle": ("length", "width")}
 CHILDREN = ("boss_hole", "boss_pocket")
 INCLINED = ("tilted_x", "tilted_y", "compound")
 ANCHORS = {"x": ("left", "right", "center"), "y": ("bottom", "top", "center")}
@@ -57,15 +59,23 @@ def _positive(guards, expr, reason):
 def _tool(f, x, y, guards, profiles):
     kind = f["kind"]
     a = b = f.get("mouth", f.get("diameter", f.get("side")))
+    if kind == "rectangle":
+        a, b = f["length"], f["width"]
     if kind.startswith("slot_"):
         a, b = f["length"], f["width"]
         _positive(guards, f"{a}-{b}", "slot needs straight sides")
         if kind == "slot_y":
             a, b = b, a
-    shape = "rect" if kind in ("slot_x", "slot_y", "square") else "circle"
+    shape = "rect" if kind in ("slot_x", "slot_y", "square", "rectangle") else "circle"
     profiles.append([shape, x, y, f"{a}/2+0.005", f"{b}/2+0.005"])
     if kind.startswith("slot_"):
         return dict(op="extrude", loops=[loop(dict(f, x=x, y=y))], z=-1, h="thickness+2")
+    if kind == "rectangle":
+        points = [
+            [f"({x}){sx}{a}/2", f"({y}){sy}{b}/2"]
+            for sx, sy in [("-", "-"), ("+", "-"), ("+", "+"), ("-", "+"), ("-", "-")]
+        ]
+        return dict(op="extrude", loops=[points], z=-1, h="thickness+2")
     if kind == "square":
         return dict(op="box", x=f"{x}-{a}/2", y=f"{y}-{a}/2", z=-1, w=a, d=a, h="thickness+2")
     r = f["diameter"] + "/2"
@@ -171,7 +181,7 @@ def _instances(request, p):
             y -= p["depth"] / 2
         elif f["y_from"] == "top":
             y = p["depth"] / 2 - y
-        sizes = {k: p[v] for k, v in f.items() if k in (*SIZES[f["kind"]], "recess")}
+        sizes = {k: p[v] for k, v in f.items() if k in (*GEOMETRY_SIZES[f["kind"]], "recess")}
         mirror = f["mirror"]
         if f["kind"] == "boss":
             bosses[i] = (x, y, mirror, sizes["height"])
@@ -190,8 +200,13 @@ def _instances(request, p):
 
 
 def _signature(request, p):
-    return tuple(p[k] for k in sorted(STOCK)), sorted(
-        (kind, x, y, tuple(sorted(sizes.items()))) for kind, x, y, sizes in _instances(request, p)
+    return (
+        tuple(p[k] for k in sorted(STOCK)),
+        p["finish_size"] if "finish" in request else None,
+        sorted(
+            (kind, x, y, tuple(sorted(sizes.items())))
+            for kind, x, y, sizes in _instances(request, p)
+        ),
     )
 
 
@@ -199,8 +214,8 @@ def compile_graph(request):
     """Lower validated features into ordinary editable CAD graph nodes."""
     require(
         isinstance(request, dict)
-        and set(request) - {"edits", "relations"} == {"parameters", "features"},
-        "expected parameters, features and optional relations and edits",
+        and set(request) - {"edits", "relations", "finish"} == {"parameters", "features"},
+        "expected parameters, features and optional finish, relations and edits",
     )
     p, relations = affine.plan(request)
     require(STOCK <= p.keys(), "missing stock dimensions")
@@ -228,6 +243,24 @@ def compile_graph(request):
     profiles = [["rect", 0, 0, "width/2-0.005", "depth/2-0.005"]]
     guards = [dict(type="nested", profiles=profiles)]
     final = "plate"
+    if "finish" in request:
+        finish = request["finish"]
+        finish4.validate(finish)
+        require(
+            "finish_size" in request["parameters"], "Finish size needs an independent parameter."
+        )
+        lengths.add("finish_size")
+        used.add("finish_size")
+        nodes.append(
+            dict(
+                id="finished_plate",
+                op=finish["kind"],
+                a=final,
+                size=finish["size"],
+                selector=finish4.SELECTORS[finish["edges"]],
+            )
+        )
+        final = "finished_plate"
     # Cut inclined holes before adding bosses. Their long construction cylinders
     # extend into free space above the plate, where they must not cut another boss.
     require(all(isinstance(f, dict) for f in features), "unknown feature")
@@ -236,10 +269,10 @@ def compile_graph(request):
         enumerate(features, 1), key=lambda item: item[1].get("kind") not in INCLINED
     ):
         require(
-            isinstance(f, dict) and isinstance(f.get("kind"), str) and f["kind"] in SIZES,
+            isinstance(f, dict) and isinstance(f.get("kind"), str) and f["kind"] in GEOMETRY_SIZES,
             "unknown feature",
         )
-        sizes = set(SIZES[f["kind"]])
+        sizes = set(GEOMETRY_SIZES[f["kind"]])
         if f["kind"] == "countersink" and "recess" in f:
             sizes.add("recess")
         child = f["kind"] in CHILDREN
@@ -326,9 +359,15 @@ def compile_graph(request):
         final=final,
         metadata=dict(units="mm", guards=guards),
     )
+    if "finish" in request:
+        graph["metadata"]["plate_finish"] = finish.copy()
     if relations:
         affine.lower(graph, relations)
-    if relations or any(f["kind"] in (*CHILDREN, "compound") for f in features):
+    if (
+        "finish" in request
+        or relations
+        or any(f["kind"] in (*CHILDREN, "compound") for f in features)
+    ):
         graph["metadata"]["frame_features"] = [f.copy() for f in features]
     if angles:
         graph["metadata"]["degrees"] = sorted(angles & graph["parameters"].keys())
@@ -348,13 +387,14 @@ def compile_graph(request):
     return graph
 
 
-def restore_frames(graph, features, relations=None):
+def restore_frames(graph, features, relations=None, finish=None):
     """Recover the explicit parent references and all edit guards from the stored intent."""
     rebuilt = compile_graph(
         dict(
             parameters=graph["parameters"],
             features=features,
             relations={} if relations is None else relations,
+            **({"finish": finish} if finish is not None else {}),
         )
     )
     require(
@@ -373,12 +413,23 @@ def oracle(request, edit):
     w, d, t = (p[k] for k in ("width", "depth", "thickness"))
     part = cq.Workplane("XY").box(w, d, t, centered=(True, True, False))
     volume = w * d * t
+    if "finish" in request:
+        finish = request["finish"]
+        finish4.validate(finish)
+        size = p[finish["size"]]
+        selected = part.edges(finish4.SELECTORS[finish["edges"]])
+        require(selected.size() == 4, "Expected four exterior edges.")
+        part = selected.fillet(size) if finish["kind"] == "fillet" else selected.chamfer(size)
+        volume -= finish4.removed_volume(finish, w, d, t, size)
     for kind, x, y, s in sorted(_instances(request, p), key=lambda item: item[0] not in INCLINED):
         top = cq.Workplane("XY", origin=(x, y, t)).newObject([part.val()]).pushPoints([(0, 0)])
         if kind.startswith("slot_"):
             length, width = s["length"], s["width"]
             part = top.slot2D(length, width, 90 if kind == "slot_y" else 0).cutBlind(-t - 1)
             volume -= t * ((length - width) * width + math.pi * width**2 / 4)
+        elif kind == "rectangle":
+            part = top.rect(s["length"], s["width"]).cutBlind(-t - 1)
+            volume -= t * s["length"] * s["width"]
         elif kind == "square":
             part = top.rect(s["side"], s["side"]).cutBlind(-t - 1)
             volume -= t * s["side"] ** 2

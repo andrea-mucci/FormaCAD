@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>FormaCAD · Volunteer language collection</title>
+<style>
+*{box-sizing:border-box}body{max-width:720px;margin:auto;padding:30px 20px;font:16px/1.5 system-ui;background:#f0f5f5;color:#163447}main{background:white;padding:clamp(16px,5vw,36px);border-radius:16px}small{letter-spacing:.14em;color:#006b62;font-weight:700}h1{line-height:1.15}label{display:block;margin:14px 0}input:not([type=checkbox]),select,textarea,button{width:100%;padding:10px;font:inherit;border:1px solid #65808c;border-radius:7px}textarea{min-height:140px}button{background:#116457;color:white;cursor:pointer}button:disabled{opacity:.55;cursor:default}aside{padding:12px;background:#eef6f5}code{font-size:1.3em}
+</style>
+<main><small>FORMACAD  /  VOLUNTARY CONTRIBUTION</small>
+<h1>Describe a part in your own words</h1>
+<p>Write in English without AI assistance. Use original, non-confidential designs. Leave out names, contact details and employer information. Participation is optional.</p>
+<aside>This page works offline. It downloads one record and sends nothing. Share the file privately with the collector only if you agree. The collector may use it for local model training and evaluation. Your words and the resulting private weights stay private. Only anonymous aggregate counts may be shared.</aside>
+<form id="form" autocomplete="off">
+<label>Anonymous contributor code<input id="author" required pattern="[a-zA-Z0-9_\-]{2,40}" placeholder="Use the same assigned code each time"></label>
+<label>Design family code<input id="layout" required pattern="[a-zA-Z0-9_\-]{2,40}" placeholder="Reuse the code for related designs"></label>
+<label>Task<select id="task"><option value="segment">Mark operations in a whole design</option><option value="intent">Describe one operation</option></select></label>
+<p id="help"></p>
+<label id="kind" hidden>Intended operation<select id="label"><option value="">Choose one</option><option>hole</option><option>extrusion</option><option>mirror</option><option>fillet</option><option>chamfer</option><option>shell</option><option>loft</option><option>revolve</option><option>sweep</option></select></label>
+<label>Your description<textarea id="text" minlength="5" maxlength="3000" required></textarea></label>
+<label><input type="checkbox" id="human_authored" required> I wrote this description myself without AI assistance.</label>
+<label><input type="checkbox" id="rights_confirmed" required> I have the right to contribute these words and design information.</label>
+<label><input type="checkbox" id="consent_local_training" required> I agree to private local training and evaluation and anonymous aggregate reporting under the terms above.</label>
+<button id="save" disabled>Download my contribution</button><p id="status" role="status"></p>
+</form></main>
+<script>
+const el=id=>document.getElementById(id),flags=['human_authored','rights_confirmed','consent_local_training'];
+function refresh(reset){
+ if(reset)for(const id of flags)el(id).checked=false;
+ const seg=el('task').value==='segment';
+ el('kind').hidden=seg;el('label').required=!seg;
+ el('help').textContent=seg?'Describe one rectangular plate and one to sixteen features. Give each operation three to six explicit measurements with units. Omit later relationship instructions. Write naturally, then insert | immediately before each new operation after the first. Keep any connecting words before the mark.':'Choose the main operation and describe it naturally. You may describe an operation the current generator cannot construct.';
+ const t=el('text').value.trim();
+ const valid=t.length>=5&&!/@|https?:\/\//i.test(t)&&(seg?t.includes('|')&&t.split('|').length<=17&&t.split('|').every(x=>x.trim()):!t.includes('|'));
+ el('save').disabled=!valid||!flags.every(id=>el(id).checked)||!el('form').checkValidity();
+ el('status').textContent=valid?'':seg?'Enter a description with at least one | boundary.':'Enter a single description without boundary marks.';
+}
+el('form').oninput=e=>refresh(!flags.includes(e.target.id));
+el('form').onsubmit=e=>{
+ e.preventDefault();refresh(false);if(el('save').disabled)return;
+ const row={schema:'formacad.private.v1'};
+ for(const id of ['author','layout','task','text','label'])row[id]=el(id).value;
+ if(row.task==='segment')row.label='';
+ for(const id of flags)row[id]=el(id).checked;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(row)+'\n'],{type:'application/x-ndjson'}));
+ const a=document.createElement('a');a.href=url;a.download='formacad-'+row.task+'-'+row.layout+'.jsonl';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);refresh(true);el('status').textContent='Download requested. Nothing was uploaded.';
+};
+refresh(true);
+</script></html>

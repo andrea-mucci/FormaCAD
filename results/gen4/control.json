@@ -1,0 +1,585 @@
+{
+  "injected": true,
+  "rows": [
+    {
+      "group": "invalid nominal",
+      "order": [
+        "outside",
+        "inside"
+      ],
+      "same_nominal": null,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 1,
+        "edit_failures": 0,
+        "geometry_changed": true,
+        "selected": 1,
+        "source": "inside",
+        "rejected": [
+          {
+            "source": "outside",
+            "stage": "solid",
+            "error": "inner profile must stay inside outer profile"
+          }
+        ]
+      },
+      "clarification": null,
+      "candidates": [
+        {
+          "source": "inside",
+          "geometry": {
+            "volume_mm3": 109455.61065788307,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 7,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110554.69065788307
+            }
+          },
+          "initial_rank": 2
+        }
+      ]
+    },
+    {
+      "group": "invalid nominal",
+      "order": [
+        "inside",
+        "outside"
+      ],
+      "same_nominal": null,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 1,
+        "edit_failures": 0,
+        "geometry_changed": false,
+        "selected": 1,
+        "source": "inside",
+        "rejected": [
+          {
+            "source": "outside",
+            "stage": "solid",
+            "error": "inner profile must stay inside outer profile"
+          }
+        ]
+      },
+      "clarification": null,
+      "candidates": [
+        {
+          "source": "inside",
+          "geometry": {
+            "volume_mm3": 109455.61065788307,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 7,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110554.69065788307
+            }
+          },
+          "initial_rank": 1
+        }
+      ]
+    },
+    {
+      "group": "fragile edit",
+      "order": [
+        "edge",
+        "center"
+      ],
+      "same_nominal": true,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 0,
+        "edit_failures": 1,
+        "geometry_changed": true,
+        "selected": 1,
+        "source": "center",
+        "rejected": []
+      },
+      "clarification": {
+        "question": "Which feature 1 X reference did you intend?",
+        "options": [
+          {
+            "id": 1,
+            "label": "feature 1 X reference = center"
+          },
+          {
+            "id": 2,
+            "label": "feature 1 X reference = left"
+          }
+        ],
+        "required": true
+      },
+      "candidates": [
+        {
+          "source": "center",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110102.30131576612
+            }
+          },
+          "initial_rank": 2
+        },
+        {
+          "source": "edge",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": false,
+              "edit": {
+                "width": 143.42
+              },
+              "error": "overlapping inner profiles"
+            }
+          },
+          "initial_rank": 1
+        }
+      ]
+    },
+    {
+      "group": "fragile edit",
+      "order": [
+        "center",
+        "edge"
+      ],
+      "same_nominal": true,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 0,
+        "edit_failures": 1,
+        "geometry_changed": false,
+        "selected": 1,
+        "source": "center",
+        "rejected": []
+      },
+      "clarification": {
+        "question": "Which feature 1 X reference did you intend?",
+        "options": [
+          {
+            "id": 1,
+            "label": "feature 1 X reference = center"
+          },
+          {
+            "id": 2,
+            "label": "feature 1 X reference = left"
+          }
+        ],
+        "required": true
+      },
+      "candidates": [
+        {
+          "source": "center",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110102.30131576612
+            }
+          },
+          "initial_rank": 1
+        },
+        {
+          "source": "edge",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": false,
+              "edit": {
+                "width": 143.42
+              },
+              "error": "overlapping inner profiles"
+            }
+          },
+          "initial_rank": 2
+        }
+      ]
+    },
+    {
+      "group": "same nominal",
+      "order": [
+        "edge",
+        "center"
+      ],
+      "same_nominal": true,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": false,
+        "selected": 1,
+        "source": "edge",
+        "rejected": []
+      },
+      "clarification": {
+        "question": "Which feature 1 X reference did you intend?",
+        "options": [
+          {
+            "id": 1,
+            "label": "feature 1 X reference = left"
+          },
+          {
+            "id": 2,
+            "label": "feature 1 X reference = center"
+          }
+        ],
+        "required": true
+      },
+      "candidates": [
+        {
+          "source": "edge",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110102.30131576612
+            }
+          },
+          "initial_rank": 1
+        },
+        {
+          "source": "center",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110102.30131576612
+            }
+          },
+          "initial_rank": 2
+        }
+      ]
+    },
+    {
+      "group": "same nominal",
+      "order": [
+        "center",
+        "edge"
+      ],
+      "same_nominal": true,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": false,
+        "selected": 1,
+        "source": "center",
+        "rejected": []
+      },
+      "clarification": {
+        "question": "Which feature 1 X reference did you intend?",
+        "options": [
+          {
+            "id": 1,
+            "label": "feature 1 X reference = center"
+          },
+          {
+            "id": 2,
+            "label": "feature 1 X reference = left"
+          }
+        ],
+        "required": true
+      },
+      "candidates": [
+        {
+          "source": "center",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110102.30131576612
+            }
+          },
+          "initial_rank": 1
+        },
+        {
+          "source": "edge",
+          "geometry": {
+            "volume_mm3": 109003.22131576613,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 8,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110102.30131576612
+            }
+          },
+          "initial_rank": 2
+        }
+      ]
+    },
+    {
+      "group": "different nominal",
+      "order": [
+        "left",
+        "right"
+      ],
+      "same_nominal": false,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": false,
+        "selected": 1,
+        "source": "left",
+        "rejected": []
+      },
+      "clarification": {
+        "question": "Which feature 1 X reference did you intend?",
+        "options": [
+          {
+            "id": 1,
+            "label": "feature 1 X reference = left"
+          },
+          {
+            "id": 2,
+            "label": "feature 1 X reference = right"
+          }
+        ],
+        "required": true
+      },
+      "candidates": [
+        {
+          "source": "left",
+          "geometry": {
+            "volume_mm3": 109455.61065788305,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 7,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110554.69065788307
+            }
+          },
+          "initial_rank": 1
+        },
+        {
+          "source": "right",
+          "geometry": {
+            "volume_mm3": 109455.61065788307,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 7,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110554.69065788305
+            }
+          },
+          "initial_rank": 2
+        }
+      ]
+    },
+    {
+      "group": "different nominal",
+      "order": [
+        "right",
+        "left"
+      ],
+      "same_nominal": false,
+      "selection": {
+        "attempted": 2,
+        "distinct": 2,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": false,
+        "selected": 1,
+        "source": "right",
+        "rejected": []
+      },
+      "clarification": {
+        "question": "Which feature 1 X reference did you intend?",
+        "options": [
+          {
+            "id": 1,
+            "label": "feature 1 X reference = right"
+          },
+          {
+            "id": 2,
+            "label": "feature 1 X reference = left"
+          }
+        ],
+        "required": true
+      },
+      "candidates": [
+        {
+          "source": "right",
+          "geometry": {
+            "volume_mm3": 109455.61065788307,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 7,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110554.69065788305
+            }
+          },
+          "initial_rank": 1
+        },
+        {
+          "source": "left",
+          "geometry": {
+            "volume_mm3": 109455.61065788305,
+            "bounds_mm": [
+              -71.0,
+              -43.0,
+              0.0,
+              71.0,
+              43.0,
+              9.0
+            ],
+            "faces": 7,
+            "probe": {
+              "ok": true,
+              "edit": {
+                "width": 143.42
+              },
+              "volume_mm3": 110554.69065788307
+            }
+          },
+          "initial_rank": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 16,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile001",
+      "constraints": 16,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile002",
+      "constraints": 16,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile003",
+      "constraints": 16,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile004",
+      "constraints": 16,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile005",
+      "constraints": 16,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_length": "Dimensions.Param_f1_length",
+    "f1_width": "Dimensions.Param_f1_width",
+    "f1_x": "Dimensions.Param_f1_x",
+    "f1_y": "Dimensions.Param_f1_y",
+    "finish_size": "Dimensions.Param_finish_size",
+    "pitch_x": "Dimensions.Param_pitch_x",
+    "pitch_y": "Dimensions.Param_pitch_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "finished_plate": "FinishBody",
+    "tool2": "Extrusion",
+    "result3": "Feature001",
+    "tool4": "Extrusion001",
+    "result5": "Feature002",
+    "tool6": "Extrusion002",
+    "result7": "Feature003",
+    "tool8": "Extrusion003",
+    "result9": "Feature004",
+    "tool10": "Extrusion004",
+    "result11": "Feature005",
+    "tool12": "Extrusion005",
+    "result13": "Feature006"
+  },
+  "final": "Feature006",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 177462.65482457433
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "pitch_x": 44
+      },
+      "volume_mm3": 177462.65482457433
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "pitch_y": 34
+      },
+      "volume_mm3": 177462.65482457436
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "f1_length": 16
+      },
+      "volume_mm3": 180342.65482457433
+    },
+    {
+      "step": "edit-3.step",
+      "edit": {
+        "f1_width": 24
+      },
+      "volume_mm3": 163062.65482457433
+    },
+    {
+      "step": "edit-4.step",
+      "edit": {
+        "finish_size": 7
+      },
+      "volume_mm3": 177179.380400259
+    },
+    {
+      "step": "edit-5.step",
+      "edit": {
+        "f1_x": -45,
+        "f1_y": -25,
+        "pitch_x": 45,
+        "pitch_y": 50
+      },
+      "volume_mm3": 177462.65482457433
+    }
+  ]
+}

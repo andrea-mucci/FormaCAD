@@ -123,7 +123,20 @@ def validate_edits(graph, edit=None):
             return apart(right, left)
         return math.hypot(max(dx - a, 0), max(dy - b, 0)) > c
 
-    for guard in graph.get("metadata", {}).get("guards", []):
+    metadata = graph.get("metadata", {})
+    if "plate_finish" in metadata:
+        from .finish4 import clearance
+
+        stock = metadata["guards"][0]
+        clearance(
+            metadata["plate_finish"],
+            params["width"],
+            params["depth"],
+            params["thickness"],
+            params["finish_size"],
+            map(profile, stock["profiles"][1:]),
+        )
+    for guard in metadata.get("guards", []):
         if guard["type"] == "positive":
             require(val(guard["expression"]) > 0, guard["reason"])
         elif guard["type"] in ("nested", "separate"):

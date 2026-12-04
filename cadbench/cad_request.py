@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "gen4":
+        from . import gen4
+
+        return gen4.load().inspect(prompt)
     if kind in ("gen3", "gen3-strict"):
         from . import gen3
 
@@ -135,6 +139,35 @@ def propose(prompt, mode="auto"):
     return dict(mode=kind, issues=issues, **r)
 
 
+def embedded(data):
+    return json.dumps(data, allow_nan=False).replace("<", "\\u003c")
+
+
+def chooser(proposal, template):
+    question = proposal["clarification"]
+    candidates = {a["id"]: a for a in proposal["candidates"]}
+    options = []
+    for option in question["options"]:
+        a = candidates[option["id"]]
+        geometry = a["geometry"]
+        detail = f"{geometry['volume_mm3']:,.2f} mm³ · {geometry['faces']} faces"
+        if geometry.get("probe", {}).get("ok") is False:
+            detail += " · trial width edit failed"
+        page = template.replace(
+            "/*PROPOSAL*/",
+            embedded(
+                a
+                | dict(selection=proposal["selection"] | dict(selected=a["id"], source=a["source"]))
+            ),
+        )
+        options.append(option | dict(page=page, detail=detail))
+    wrapper = (ROOT / "scripts/choose4.html").read_text()
+    return wrapper.replace(
+        "/*DATA*/",
+        embedded(dict(prompt=proposal["prompt"], question=question["question"], options=options)),
+    )
+
+
 def review(proposal, folder):
     folder.mkdir(parents=True, exist_ok=False)
     source = folder / "proposal.json"
@@ -157,6 +190,7 @@ def review(proposal, folder):
             "gen2-strict",
             "gen3",
             "gen3-strict",
+            "gen4",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -164,7 +198,11 @@ def review(proposal, folder):
             page_name = "unified-review.html"
         template = (ROOT / "scripts" / page_name).read_text()
         data = json.dumps(proposal, allow_nan=False).replace("<", "\\u003c")
-        page.write_text(template.replace("/*PROPOSAL*/", data))
+        page.write_text(
+            chooser(proposal, template)
+            if proposal.get("clarification")
+            else template.replace("/*PROPOSAL*/", data)
+        )
     else:
         subprocess.run(
             [sys.executable, str(ROOT / "scripts/review-editor.py"), str(source), str(page)],
@@ -219,6 +257,7 @@ def main():
             "gen2-strict",
             "gen3",
             "gen3-strict",
+            "gen4",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -233,6 +272,12 @@ def main():
         default="auto",
     )
     q.add_argument("--output", type=Path, required=True)
+    q.add_argument("--segment-weights", type=Path, help="Local Gen-4 boundary checkpoint")
+    q.add_argument("--intent-weights", type=Path, help="Local Gen-4 clarification checkpoint")
+    answer = sub.add_parser("answer", help="Select a numbered interpretation for review")
+    answer.add_argument("proposal", type=Path)
+    answer.add_argument("--choice", type=int, required=True)
+    answer.add_argument("--output", type=Path, required=True)
     e = sub.add_parser("export")
     e.add_argument("reviewed", type=Path)
     e.add_argument("--output", type=Path, required=True)
@@ -240,12 +285,28 @@ def main():
     a = p.parse_args()
     try:
         if a.action == "propose":
-            proposal = propose(a.prompt, a.mode)
+            if a.segment_weights or a.intent_weights:
+                if a.mode != "gen4":
+                    raise ValueError("Local checkpoints require --mode gen4.")
+                from . import gen4
+
+                proposal = gen4.load(
+                    segment_weights=a.segment_weights, intent_weights=a.intent_weights
+                ).inspect(a.prompt)
+            else:
+                proposal = propose(a.prompt, a.mode)
             page = review(proposal, a.output)
             print("Selected parser", proposal["mode"])
             for question in proposal.get("questions", []):
                 print(question)
+            for option in (proposal.get("clarification") or {}).get("options", []):
+                print(option["id"], option["label"])
             print("Check every feature and dimension in", page)
+        elif a.action == "answer":
+            from .search4 import answer as resolve_choice
+
+            selected = resolve_choice(json.loads(a.proposal.read_text()), a.choice)
+            print("Review the selected design in", review(selected, a.output))
         else:
             export_reviewed(json.loads(a.reviewed.read_text()), a.output, a.edit)
             print("Verified geometry", a.output / "part.FCStd")

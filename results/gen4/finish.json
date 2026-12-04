@@ -1,0 +1,528 @@
+{
+  "cases": 6,
+  "states": 24,
+  "rows": [
+    {
+      "prompt": "Plate width 80 mm, depth 60 mm, thickness 9 mm. Through hole, single, center X -12 mm, center Y 8 mm, diameter 6 mm. Round the four outside vertical edges to radius 2 mm.",
+      "request": {
+        "parameters": {
+          "width": 80.0,
+          "depth": 60.0,
+          "thickness": 9.0,
+          "f1_x": -12.0,
+          "f1_y": 8.0,
+          "f1_diameter": 6.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          }
+        ],
+        "edits": [
+          {
+            "finish_size": 3.25
+          },
+          {
+            "width": 100,
+            "thickness": 12
+          },
+          {
+            "f1_diameter": 9
+          }
+        ],
+        "finish": {
+          "kind": "fillet",
+          "edges": "vertical",
+          "size": "finish_size"
+        }
+      },
+      "states": [
+        {
+          "edit": {},
+          "volume_mm3": 42914.628330588464,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "finish_size": 3.25
+          },
+          "volume_mm3": 42863.92864669111,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "width": 100,
+            "thickness": 12
+          },
+          "volume_mm3": 71619.50444078461,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "f1_diameter": 9
+          },
+          "volume_mm3": 42596.542074412486,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Plate width 80 mm, depth 60 mm, thickness 9 mm. Through hole, single, center X -12 mm, center Y 8 mm, diameter 6 mm. Apply a 0.2 cm chamfer to all four vertical edges.",
+      "request": {
+        "parameters": {
+          "width": 80.0,
+          "depth": 60.0,
+          "thickness": 9.0,
+          "f1_x": -12.0,
+          "f1_y": 8.0,
+          "f1_diameter": 6.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          }
+        ],
+        "edits": [
+          {
+            "finish_size": 3.25
+          },
+          {
+            "width": 100,
+            "thickness": 12
+          },
+          {
+            "f1_diameter": 9
+          }
+        ],
+        "finish": {
+          "kind": "chamfer",
+          "edges": "vertical",
+          "size": "finish_size"
+        }
+      },
+      "states": [
+        {
+          "edit": {},
+          "volume_mm3": 42873.530995059235,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "finish_size": 3.25
+          },
+          "volume_mm3": 42755.405995059235,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "width": 100,
+            "thickness": 12
+          },
+          "volume_mm3": 71564.70799341232,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "f1_diameter": 9
+          },
+          "volume_mm3": 42555.444738883256,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Plate width 80 mm, depth 60 mm, thickness 9 mm. Through hole, single, center X -12 mm, center Y 8 mm, diameter 6 mm. Use a 2 mm fillet around the top perimeter.",
+      "request": {
+        "parameters": {
+          "width": 80.0,
+          "depth": 60.0,
+          "thickness": 9.0,
+          "f1_x": -12.0,
+          "f1_y": 8.0,
+          "f1_diameter": 6.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          }
+        ],
+        "edits": [
+          {
+            "finish_size": 3.25
+          },
+          {
+            "width": 100,
+            "thickness": 12
+          },
+          {
+            "f1_diameter": 9
+          }
+        ],
+        "finish": {
+          "kind": "fillet",
+          "edges": "top",
+          "size": "finish_size"
+        }
+      },
+      "states": [
+        {
+          "edit": {},
+          "volume_mm3": 42708.24478892965,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "finish_size": 3.25
+          },
+          "volume_mm3": 42324.01025933252,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "width": 100,
+            "thickness": 12
+          },
+          "volume_mm3": 71389.08549342563,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "f1_diameter": 9
+          },
+          "volume_mm3": 42390.15853275369,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Plate width 80 mm, depth 60 mm, thickness 9 mm. Through hole, single, center X -12 mm, center Y 8 mm, diameter 6 mm. Chamfer the top exterior edges by 2 mm.",
+      "request": {
+        "parameters": {
+          "width": 80.0,
+          "depth": 60.0,
+          "thickness": 9.0,
+          "f1_x": -12.0,
+          "f1_y": 8.0,
+          "f1_diameter": 6.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          }
+        ],
+        "edits": [
+          {
+            "finish_size": 3.25
+          },
+          {
+            "width": 100,
+            "thickness": 12
+          },
+          {
+            "f1_diameter": 9
+          }
+        ],
+        "finish": {
+          "kind": "chamfer",
+          "edges": "top",
+          "size": "finish_size"
+        }
+      },
+      "states": [
+        {
+          "edit": {},
+          "volume_mm3": 42396.1976617259,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "finish_size": 3.25
+          },
+          "volume_mm3": 41512.55182839257,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "width": 100,
+            "thickness": 12
+          },
+          "volume_mm3": 71031.37466007896,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "f1_diameter": 9
+          },
+          "volume_mm3": 42078.111405549935,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Plate width 80 mm, depth 60 mm, thickness 9 mm. Through hole, single, center X -12 mm, center Y 8 mm, diameter 6 mm. Fillet the bottom rim with a radius of 2 mm.",
+      "request": {
+        "parameters": {
+          "width": 80.0,
+          "depth": 60.0,
+          "thickness": 9.0,
+          "f1_x": -12.0,
+          "f1_y": 8.0,
+          "f1_diameter": 6.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          }
+        ],
+        "edits": [
+          {
+            "finish_size": 3.25
+          },
+          {
+            "width": 100,
+            "thickness": 12
+          },
+          {
+            "f1_diameter": 9
+          }
+        ],
+        "finish": {
+          "kind": "fillet",
+          "edges": "bottom",
+          "size": "finish_size"
+        }
+      },
+      "states": [
+        {
+          "edit": {},
+          "volume_mm3": 42708.24478893295,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "finish_size": 3.25
+          },
+          "volume_mm3": 42324.01025933239,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "width": 100,
+            "thickness": 12
+          },
+          "volume_mm3": 71389.08549342574,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "f1_diameter": 9
+          },
+          "volume_mm3": 42390.15853275698,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "prompt": "Plate width 80 mm, depth 60 mm, thickness 9 mm. Through hole, single, center X -12 mm, center Y 8 mm, diameter 6 mm. Bevel the lower outer edges with a 2 mm setback.",
+      "request": {
+        "parameters": {
+          "width": 80.0,
+          "depth": 60.0,
+          "thickness": 9.0,
+          "f1_x": -12.0,
+          "f1_y": 8.0,
+          "f1_diameter": 6.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          }
+        ],
+        "edits": [
+          {
+            "finish_size": 3.25
+          },
+          {
+            "width": 100,
+            "thickness": 12
+          },
+          {
+            "f1_diameter": 9
+          }
+        ],
+        "finish": {
+          "kind": "chamfer",
+          "edges": "bottom",
+          "size": "finish_size"
+        }
+      },
+      "states": [
+        {
+          "edit": {},
+          "volume_mm3": 42396.19766172589,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "finish_size": 3.25
+          },
+          "volume_mm3": 41512.551828392556,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "width": 100,
+            "thickness": 12
+          },
+          "volume_mm3": 71031.37466007896,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        },
+        {
+          "edit": {
+            "f1_diameter": 9
+          },
+          "volume_mm3": 42078.111405549935,
+          "relative_difference": {
+            "step": 0.0,
+            "cadquery": 0.0,
+            "freecad_graph": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}

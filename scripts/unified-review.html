@@ -46,7 +46,7 @@ const q=/*PROPOSAL*/, r=structuredClone(q.request), p=r.parameters, $=id=>docume
 const relations=r.relations||{}, derivedViews=new Map();
 const stock=['width','depth','thickness'];
 const kinds={
-  hole:['Through hole','diameter'], square:['Through square','side'],
+  rectangle:['Rectangular sketch opening','length','width'], hole:['Through hole','diameter'], square:['Through square','side'],
   slot_x:['Horizontal slot','length','width'], slot_y:['Vertical slot','length','width'],
   pocket:['Round pocket','diameter','recess'], boss:['Round boss','diameter','height'],
   tilted_x:['Through hole tilted about X','diameter','angle'],
@@ -85,7 +85,7 @@ for(const question of q.questions||[]){
 for(const w of [...(q.warnings||[]),...(q.repairs||[])])add($('warnings'),'li',w);
 if(q.route)add($('sources'),'p','Operation source · '+q.route);
 if(q.pipeline)add($('sources'),'p','Selected pipeline · '+q.pipeline);
-for(const [label,info] of [['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
+for(const [label,info] of [['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||q.mode==="gen4"?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
   if(!info||!Object.keys(info).length)continue;
   add($('sources'),'h3',label);
   const pre=add($('sources'),'pre',JSON.stringify(info,null,2));pre.setAttribute('style','white-space:pre-wrap;overflow-wrap:anywhere');
@@ -97,15 +97,17 @@ for(const [i,t] of (q.trace||[]).entries()){
   add($('sources'),'p','Original attachment prediction for clause '+(i+1)+' · '+a.selector+' → feature '+a.predicted+' · model weight '+(100*a.probability).toFixed(1)+'%. Check the selected parent below. The attachment stays on that feature after edits.');
 }
 if(q.dimension_links?.length)add($('warnings'),'li','Shared dimensions stay linked to their original parameters if you manually change the parent. Check the dimension menus after reattaching a cut.');
-for(const item of q.generated||[])add($('sources'),'p',item.text+' → '+(item.formula||item.selector));
+for(const item of q.generated||[])add($('sources'),'p',item.text+' → '+(item.formula||item.selector||item.method||item.kind));
 if(Object.keys(relations).length)add($('warnings'),'li','Formula values follow their named source. Edit the factor or offset below, or choose Independent to detach a field. Changing the parent keeps the original dimension source.');
 for(const link of q.dimension_links||[])add($('sources'),'p',link.instruction+' · originally shared '+link.parameter);
 for(const b of q.bindings||[])add($('sources'),'p',b.field+' ← '+b.parameter+' · '+b.source);
 function request(){
   const used=new Set([...stock,...r.features.flatMap(f=>dimensions(f).map(k=>nameOf(f[k])))]);
+  if(r.finish)used.add(r.finish.size);
   const live={};
   for(const k of used)if(relations[k]){live[k]=relations[k];for(const t of terms(relations[k]))used.add(t.source)}
   const out={parameters:Object.fromEntries(Object.entries(p).filter(([k])=>used.has(k))),features:r.features,edits:[]};
+  if(r.finish)out.finish=r.finish;
   if(Object.keys(live).length)out.relations=live;
   return out;
 }
@@ -155,6 +157,11 @@ function number(parent,label,key){
 function form(){
   inputs.clear();derivedViews.clear();$('stock').replaceChildren();$('fields').replaceChildren();
   for(const k of stock)number($('stock'),k,k);
+  if(r.finish){
+    const f=r.finish;
+    add($('stock'),'p',f.kind+' on all four exterior '+f.edges+' plate edges. The plan shows the projected finish. A dashed inset marks an underside rim. Verify the finish and clearances on export.');
+    number($('stock'),f.kind==='fillet'?'Radius (mm)':'Equal setback (mm)',f.size);
+  }
   const angles=new Set(r.features.flatMap(f=>[f.angle,f.tilt]).filter(Boolean));
   const current=request(),live=current.relations||{};
   const keys=[...Object.keys(current.parameters),...Object.keys(live)];
@@ -235,8 +242,8 @@ function instances(){
     const x={center:a.x,left:a.x-p.width/2,right:p.width/2-a.x}[f.x_from];
     const y={center:a.y,bottom:a.y-p.depth/2,top:p.depth/2-a.y}[f.y_from];
     const d=a.side??a.width??a.mouth??a.diameter;
-    const w=f.kind==='slot_x'?a.length:d,h=f.kind==='slot_y'?a.length:d;
-    const radius=f.kind==='square'?0:d/2;
+    const w=['slot_x','rectangle'].includes(f.kind)?a.length:d,h=f.kind==='slot_y'?a.length:d;
+    const radius=['square','rectangle'].includes(f.kind)?0:d/2;
     if(f.kind==='countersink')a.recess??=(a.mouth-a.diameter)/2;
     if(child(f.kind)){
       if(!parents(i).includes(f.parent))continue;
@@ -270,12 +277,28 @@ function envelope(a){
   return {...a,kind:'square',x:a.x+a.dx/2,y:a.y+a.dy/2,w:a.w+Math.abs(a.dx),h:a.h+Math.abs(a.dy)};
 }
 function apart(a,b){
-  const rect=f=>f.kind==='square'||f.kind.startsWith('slot_');
+  const rect=f=>['square','rectangle'].includes(f.kind)||f.kind.startsWith('slot_');
   const dx=Math.abs(a.x-b.x),dy=Math.abs(a.y-b.y);
   if(rect(a)&&rect(b))return dx>(a.w+b.w)/2+.01||dy>(a.h+b.h)/2+.01;
   if(!rect(a)&&!rect(b))return Math.hypot(dx,dy)>(a.w+b.w)/2+.01;
   if(!rect(a))return apart(b,a);
   return Math.hypot(Math.max(0,dx-a.w/2-.005),Math.max(0,dy-a.h/2-.005))>b.w/2+.005;
+}
+function plateOutline(w,h,s){
+  const W=w*s,H=h*s,x=250-W/2,y=160-H/2,X=x+W,Y=y+H;
+  const f=r.finish,size=f?p[f.size]:0;
+  const d=Number.isFinite(size)?Math.max(0,Math.min(size*s,W/2,H/2)):0;
+  const radius=f?.edges==='vertical'&&f.kind==='fillet'?d:0;
+  if(f?.edges==='vertical'&&f.kind==='chamfer'){
+    const pts=[[x+d,y],[X-d,y],[X,y+d],[X,Y-d],[X-d,Y],[x+d,Y],[x,Y-d],[x,y+d]];
+    return `<polygon points="${pts.map(v=>v.join(',')).join(' ')}" fill="#cce2eb"/>`;
+  }
+  let outline=`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="${radius}" fill="#cce2eb"/>`;
+  if(f&&f.edges!=='vertical'){
+    const dash=f.edges==='bottom'?' stroke-dasharray="5 4"':'';
+    outline+=`<rect x="${x+d}" y="${y+d}" width="${W-2*d}" height="${H-2*d}" fill="none" stroke="#426579" stroke-width="1.5"${dash}/>`;
+  }
+  return outline;
 }
 function draw(){
   const errors=new Set(),list=instances(),{width:w,depth:h,thickness:t}=p;
@@ -290,8 +313,12 @@ function draw(){
   if(!list.length||r.features.length>16)errors.add('Use 1 to 16 feature groups.');
   if(values.length>64||!values.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))errors.add('Use up to 64 finite parameters within ±1000. Angles have tighter limits.');
   if(!(Math.min(w,h,t)>.01))errors.add('Check the plate dimensions.');
+  if(r.finish){
+    const size=p[r.finish.size];
+    if(!(size>.01&&2*size+.01<Math.min(w,h)&&(r.finish.edges==='vertical'||size+.01<t)))errors.add('Check the exterior finish size against the plate dimensions.');
+  }
   const s=w>0&&h>0?Math.min(450/w,270/h):1;
-  let svg=w>0&&h>0?`<rect x="${250-w*s/2}" y="${160-h*s/2}" width="${w*s}" height="${h*s}" fill="#cce2eb"/><path d="M15 160H485M250 15V305" stroke="#65808b" stroke-dasharray="4 4"/>`:'';
+  let svg=w>0&&h>0?plateOutline(w,h,s)+`<path d="M15 160H485M250 15V305" stroke="#65808b" stroke-dasharray="4 4"/>`:'';
   $('centers').replaceChildren();
   list.forEach((a,j)=>{
     const n=a.i+1,f=r.features[a.i],prefix='Feature '+n+' · ';
@@ -299,7 +326,7 @@ function draw(){
       errors.add(prefix+'Keep both angles within ±35°.');
     if(a.kind!=='compound'&&'angle' in a && !(Math.abs(a.angle)<=45))
       errors.add(prefix+'Use a signed tilt up to 45°.');
-    if(!sizes(f).every(k=>angular(k)||a[k]>.01)||('length' in a&&!(a.length>a.width+.01))||
+    if(!sizes(f).every(k=>angular(k)||a[k]>.01)||(a.kind.startsWith('slot_')&&!(a.length>a.width+.01))||
        ('bore' in a&&!(a.diameter>a.bore+.02))||
        ('mouth' in a&&!(a.mouth>a.diameter+.02))||('recess' in a&&!(a.recess>.01&&a.recess<t+(a.height??a.parent?.height??0)-.01)))
       errors.add(prefix+'Check profile dimensions and depth.');

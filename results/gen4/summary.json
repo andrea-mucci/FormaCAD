@@ -1,0 +1,2747 @@
+{
+  "weights": {
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+    "links3.pt": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2",
+    "human4.pt": "702b048f0a0463ecb8d0b18e0e5b9a5683c189a7fdddfbaaade1ce6329f06963"
+  },
+  "gen3": {
+    "summary.json": "0ee1360315ff1c21c636aaa80cdb6fd99f0c357700d1dcc0f6fb671265d6d9a1",
+    "scores.jsonl": "6d14391ea7983bb430ef828d20ab3e064d93740d5c81803ad7e25be671309626",
+    "blind.json": "d133074f97fdf84a5e528d16726b7abf0356b66d9f0e1395aac12f6519845573",
+    "linear.json": "ee57a0213558ca03f2be04a313b6d3e15538f77769dd2df1e81e34b9703becde",
+    "transfer.json": "285e3891a82b025506459c47bb36fba3dee22b088734e4395df362067d6f0804"
+  },
+  "probes_sha256": "dbd63eb43225999c89b7f48b527cc8291a5097b14f2ac903be42809d657ebc60",
+  "trials_sha256": "3875bbeb5d195dc2f16c8b491fdc7ec953ae0c981107fd2e4e1acfd055e265c0",
+  "suites": {
+    "historical": {
+      "n": 696,
+      "gen3": {
+        "pass": 685,
+        "wrong": 6,
+        "rejected": 5,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 6,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 569,
+          "gen2": 122
+        }
+      },
+      "gen4": {
+        "pass": 687,
+        "wrong": 5,
+        "rejected": 4,
+        "gained": 2,
+        "lost": 0,
+        "clarified": 173,
+        "question_pass": 171,
+        "wrong_without_clarification": 3,
+        "distinct": 895,
+        "multiple": 173,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 2,
+        "reused": 690,
+        "sources": {
+          "original/generated": 688,
+          "partition 1/generated": 2,
+          "original/legacy": 2
+        }
+      }
+    },
+    "language": {
+      "n": 240,
+      "gen3": {
+        "pass": 212,
+        "wrong": 0,
+        "rejected": 28,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 208,
+          "gen2": 4
+        }
+      },
+      "gen4": {
+        "pass": 211,
+        "wrong": 0,
+        "rejected": 29,
+        "gained": 0,
+        "lost": 1,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 211,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 211,
+        "sources": {
+          "original/generated": 211
+        }
+      }
+    },
+    "negative": {
+      "n": 10,
+      "gen3": {
+        "pass": 10,
+        "wrong": 0,
+        "rejected": 10,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {}
+      },
+      "gen4": {
+        "pass": 10,
+        "wrong": 0,
+        "rejected": 10,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {}
+      }
+    },
+    "affine": {
+      "n": 32,
+      "gen3": {
+        "pass": 32,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 32
+        }
+      },
+      "gen4": {
+        "pass": 32,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 32,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 32,
+        "sources": {
+          "original/generated": 32
+        }
+      }
+    },
+    "operations": {
+      "n": 32,
+      "gen3": {
+        "pass": 31,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 1,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 22,
+          "gen2": 10
+        }
+      },
+      "gen4": {
+        "pass": 31,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 5,
+        "question_pass": 4,
+        "wrong_without_clarification": 0,
+        "distinct": 37,
+        "multiple": 5,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 32,
+        "sources": {
+          "original/generated": 27,
+          "original/legacy": 5
+        }
+      }
+    },
+    "links": {
+      "n": 32,
+      "gen3": {
+        "pass": 20,
+        "wrong": 0,
+        "rejected": 12,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 20
+        }
+      },
+      "gen4": {
+        "pass": 20,
+        "wrong": 0,
+        "rejected": 12,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 20,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 20,
+        "sources": {
+          "original/generated": 20
+        }
+      }
+    },
+    "blind": {
+      "n": 40,
+      "gen3": {
+        "pass": 30,
+        "wrong": 0,
+        "rejected": 18,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 22
+        }
+      },
+      "gen4": {
+        "pass": 34,
+        "wrong": 0,
+        "rejected": 14,
+        "gained": 4,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 26,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 22,
+        "sources": {
+          "original/generated": 10,
+          "partition 1/generated": 13,
+          "partition 3/generated": 2,
+          "partition 2/generated": 1
+        }
+      }
+    },
+    "linear": {
+      "n": 24,
+      "gen3": {
+        "pass": 24,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 24
+        }
+      },
+      "gen4": {
+        "pass": 24,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 24,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 24,
+        "sources": {
+          "original/generated": 24
+        }
+      }
+    },
+    "transfer": {
+      "n": 7,
+      "gen3": {
+        "pass": 6,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 1,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 7
+        }
+      },
+      "gen4": {
+        "pass": 7,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 1,
+        "lost": 0,
+        "clarified": 1,
+        "question_pass": 1,
+        "wrong_without_clarification": 0,
+        "distinct": 8,
+        "multiple": 1,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "original/generated": 7
+        }
+      }
+    },
+    "probes": {
+      "n": 16,
+      "gen3": {
+        "pass": 8,
+        "wrong": 6,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 6,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 14
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 4,
+        "gained": 8,
+        "lost": 0,
+        "clarified": 4,
+        "question_pass": 4,
+        "wrong_without_clarification": 0,
+        "distinct": 16,
+        "multiple": 4,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "original/generated": 8,
+          "partition 1/generated": 4
+        }
+      }
+    }
+  },
+  "groups": {
+    "historical/position-plus": {
+      "n": 144,
+      "gen3": {
+        "pass": 144,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 94,
+          "gen2": 50
+        }
+      },
+      "gen4": {
+        "pass": 144,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 46,
+        "question_pass": 46,
+        "wrong_without_clarification": 0,
+        "distinct": 202,
+        "multiple": 46,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 144,
+        "sources": {
+          "original/generated": 144
+        }
+      }
+    },
+    "historical/seat": {
+      "n": 96,
+      "gen3": {
+        "pass": 96,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 84,
+          "gen2": 12
+        }
+      },
+      "gen4": {
+        "pass": 96,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 3,
+        "question_pass": 3,
+        "wrong_without_clarification": 0,
+        "distinct": 99,
+        "multiple": 3,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 96,
+        "sources": {
+          "original/generated": 96
+        }
+      }
+    },
+    "historical/relative-plus": {
+      "n": 88,
+      "gen3": {
+        "pass": 86,
+        "wrong": 0,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 85,
+          "gen2": 1
+        }
+      },
+      "gen4": {
+        "pass": 86,
+        "wrong": 0,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 43,
+        "question_pass": 43,
+        "wrong_without_clarification": 0,
+        "distinct": 131,
+        "multiple": 43,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 86,
+        "sources": {
+          "original/generated": 85,
+          "partition 1/generated": 1
+        }
+      }
+    },
+    "historical/test": {
+      "n": 60,
+      "gen3": {
+        "pass": 60,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 60
+        }
+      },
+      "gen4": {
+        "pass": 60,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 29,
+        "question_pass": 29,
+        "wrong_without_clarification": 0,
+        "distinct": 100,
+        "multiple": 29,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 60,
+        "sources": {
+          "original/generated": 60
+        }
+      }
+    },
+    "historical/wording": {
+      "n": 60,
+      "gen3": {
+        "pass": 60,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 60
+        }
+      },
+      "gen4": {
+        "pass": 60,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 20,
+        "question_pass": 20,
+        "wrong_without_clarification": 0,
+        "distinct": 82,
+        "multiple": 20,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 60,
+        "sources": {
+          "original/generated": 60
+        }
+      }
+    },
+    "historical/challenge": {
+      "n": 16,
+      "gen3": {
+        "pass": 14,
+        "wrong": 2,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 2,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 13,
+          "gen2": 3
+        }
+      },
+      "gen4": {
+        "pass": 15,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 1,
+        "lost": 0,
+        "clarified": 3,
+        "question_pass": 3,
+        "wrong_without_clarification": 1,
+        "distinct": 19,
+        "multiple": 3,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 15,
+        "sources": {
+          "original/generated": 15,
+          "partition 1/generated": 1
+        }
+      }
+    },
+    "historical/advanced": {
+      "n": 48,
+      "gen3": {
+        "pass": 48,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "gen2": 15,
+          "segmented": 33
+        }
+      },
+      "gen4": {
+        "pass": 48,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 3,
+        "question_pass": 3,
+        "wrong_without_clarification": 0,
+        "distinct": 51,
+        "multiple": 3,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 48,
+        "sources": {
+          "original/generated": 48
+        }
+      }
+    },
+    "historical/fresh": {
+      "n": 16,
+      "gen3": {
+        "pass": 15,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 1,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "gen2": 10,
+          "segmented": 6
+        }
+      },
+      "gen4": {
+        "pass": 15,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 3,
+        "question_pass": 2,
+        "wrong_without_clarification": 0,
+        "distinct": 21,
+        "multiple": 3,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 1,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "historical/blind": {
+      "n": 20,
+      "gen3": {
+        "pass": 18,
+        "wrong": 0,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "gen2": 9,
+          "segmented": 9
+        }
+      },
+      "gen4": {
+        "pass": 18,
+        "wrong": 0,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 3,
+        "question_pass": 3,
+        "wrong_without_clarification": 0,
+        "distinct": 22,
+        "multiple": 3,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 18,
+        "sources": {
+          "original/generated": 18
+        }
+      }
+    },
+    "historical/frames": {
+      "n": 36,
+      "gen3": {
+        "pass": 35,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 1,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 33,
+          "gen2": 3
+        }
+      },
+      "gen4": {
+        "pass": 35,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 3,
+        "question_pass": 2,
+        "wrong_without_clarification": 0,
+        "distinct": 39,
+        "multiple": 3,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 1,
+        "reused": 36,
+        "sources": {
+          "original/generated": 35,
+          "original/legacy": 1
+        }
+      }
+    },
+    "historical/independent": {
+      "n": 16,
+      "gen3": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 9,
+          "gen2": 7
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 3,
+        "question_pass": 3,
+        "wrong_without_clarification": 0,
+        "distinct": 19,
+        "multiple": 3,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "historical/reflections": {
+      "n": 16,
+      "gen3": {
+        "pass": 13,
+        "wrong": 2,
+        "rejected": 1,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 2,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 14,
+          "gen2": 1
+        }
+      },
+      "gen4": {
+        "pass": 14,
+        "wrong": 2,
+        "rejected": 0,
+        "gained": 1,
+        "lost": 0,
+        "clarified": 2,
+        "question_pass": 2,
+        "wrong_without_clarification": 2,
+        "distinct": 18,
+        "multiple": 2,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 15,
+        "sources": {
+          "original/generated": 15,
+          "original/legacy": 1
+        }
+      }
+    },
+    "historical/axis_probe": {
+      "n": 16,
+      "gen3": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 5,
+          "gen2": 11
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 2,
+        "question_pass": 2,
+        "wrong_without_clarification": 0,
+        "distinct": 18,
+        "multiple": 2,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "historical/context_wording": {
+      "n": 32,
+      "gen3": {
+        "pass": 32,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 32
+        }
+      },
+      "gen4": {
+        "pass": 32,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 4,
+        "question_pass": 4,
+        "wrong_without_clarification": 0,
+        "distinct": 36,
+        "multiple": 4,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 32,
+        "sources": {
+          "original/generated": 32
+        }
+      }
+    },
+    "historical/context_length": {
+      "n": 32,
+      "gen3": {
+        "pass": 32,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 32
+        }
+      },
+      "gen4": {
+        "pass": 32,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 6,
+        "question_pass": 6,
+        "wrong_without_clarification": 0,
+        "distinct": 38,
+        "multiple": 6,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 32,
+        "sources": {
+          "original/generated": 32
+        }
+      }
+    },
+    "language/original": {
+      "n": 16,
+      "gen3": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 16
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 16,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "language/stock_last": {
+      "n": 16,
+      "gen3": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 16
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 16,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "language/mixed_units": {
+      "n": 16,
+      "gen3": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 16
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 16,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "language/paraphrase": {
+      "n": 16,
+      "gen3": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 16
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 16,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "language/independent": {
+      "n": 32,
+      "gen3": {
+        "pass": 32,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 32
+        }
+      },
+      "gen4": {
+        "pass": 31,
+        "wrong": 0,
+        "rejected": 1,
+        "gained": 0,
+        "lost": 1,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 31,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 31,
+        "sources": {
+          "original/generated": 31
+        }
+      }
+    },
+    "language/fresh_selector": {
+      "n": 48,
+      "gen3": {
+        "pass": 46,
+        "wrong": 0,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 44,
+          "gen2": 2
+        }
+      },
+      "gen4": {
+        "pass": 46,
+        "wrong": 0,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 46,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 46,
+        "sources": {
+          "original/generated": 46
+        }
+      }
+    },
+    "language/fresh_links": {
+      "n": 48,
+      "gen3": {
+        "pass": 36,
+        "wrong": 0,
+        "rejected": 12,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 36
+        }
+      },
+      "gen4": {
+        "pass": 36,
+        "wrong": 0,
+        "rejected": 12,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 36,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 36,
+        "sources": {
+          "original/generated": 36
+        }
+      }
+    },
+    "language/fresh": {
+      "n": 48,
+      "gen3": {
+        "pass": 34,
+        "wrong": 0,
+        "rejected": 14,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 32,
+          "gen2": 2
+        }
+      },
+      "gen4": {
+        "pass": 34,
+        "wrong": 0,
+        "rejected": 14,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 34,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 34,
+        "sources": {
+          "original/generated": 34
+        }
+      }
+    },
+    "negative/negative": {
+      "n": 10,
+      "gen3": {
+        "pass": 10,
+        "wrong": 0,
+        "rejected": 10,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {}
+      },
+      "gen4": {
+        "pass": 10,
+        "wrong": 0,
+        "rejected": 10,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {}
+      }
+    },
+    "affine/half": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "affine/double": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "affine/clearance": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "affine/allowance": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "affine/combined": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "affine/chain": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "affine/minus_six": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "affine/plus_three": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "operations/compact": {
+      "n": 16,
+      "gen3": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 16
+        }
+      },
+      "gen4": {
+        "pass": 16,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 16,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 16
+        }
+      }
+    },
+    "operations/prose": {
+      "n": 16,
+      "gen3": {
+        "pass": 15,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 1,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 6,
+          "gen2": 10
+        }
+      },
+      "gen4": {
+        "pass": 15,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 5,
+        "question_pass": 4,
+        "wrong_without_clarification": 0,
+        "distinct": 21,
+        "multiple": 5,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 16,
+        "sources": {
+          "original/generated": 11,
+          "original/legacy": 5
+        }
+      }
+    },
+    "links/independent": {
+      "n": 32,
+      "gen3": {
+        "pass": 20,
+        "wrong": 0,
+        "rejected": 12,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 20
+        }
+      },
+      "gen4": {
+        "pass": 20,
+        "wrong": 0,
+        "rejected": 12,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 20,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 20,
+        "sources": {
+          "original/generated": 20
+        }
+      }
+    },
+    "blind/control": {
+      "n": 8,
+      "gen3": {
+        "pass": 8,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 8
+        }
+      },
+      "gen4": {
+        "pass": 8,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 8,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 8,
+        "sources": {
+          "original/generated": 8
+        }
+      }
+    },
+    "blind/joined": {
+      "n": 8,
+      "gen3": {
+        "pass": 5,
+        "wrong": 0,
+        "rejected": 3,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 5
+        }
+      },
+      "gen4": {
+        "pass": 7,
+        "wrong": 0,
+        "rejected": 1,
+        "gained": 2,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 7,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 5,
+        "sources": {
+          "partition 1/generated": 3,
+          "original/generated": 2,
+          "partition 3/generated": 1,
+          "partition 2/generated": 1
+        }
+      }
+    },
+    "blind/conversational": {
+      "n": 8,
+      "gen3": {
+        "pass": 5,
+        "wrong": 0,
+        "rejected": 3,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 5
+        }
+      },
+      "gen4": {
+        "pass": 6,
+        "wrong": 0,
+        "rejected": 2,
+        "gained": 1,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 6,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 5,
+        "sources": {
+          "partition 1/generated": 6
+        }
+      }
+    },
+    "blind/mixed": {
+      "n": 8,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 4,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 5,
+        "wrong": 0,
+        "rejected": 3,
+        "gained": 1,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 5,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "partition 1/generated": 4,
+          "partition 3/generated": 1
+        }
+      }
+    },
+    "blind/negative": {
+      "n": 8,
+      "gen3": {
+        "pass": 8,
+        "wrong": 0,
+        "rejected": 8,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {}
+      },
+      "gen4": {
+        "pass": 8,
+        "wrong": 0,
+        "rejected": 8,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {}
+      }
+    },
+    "linear/midpoint_weighted": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "linear/midpoint_difference": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "linear/weighted_weighted": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "linear/weighted_difference": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "linear/sum_weighted": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "linear/sum_difference": {
+      "n": 4,
+      "gen3": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 4,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 4,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "transfer/upstream": {
+      "n": 7,
+      "gen3": {
+        "pass": 6,
+        "wrong": 1,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 1,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 7
+        }
+      },
+      "gen4": {
+        "pass": 7,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 1,
+        "lost": 0,
+        "clarified": 1,
+        "question_pass": 1,
+        "wrong_without_clarification": 0,
+        "distinct": 8,
+        "multiple": 1,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "original/generated": 7
+        }
+      }
+    },
+    "probes/ask": {
+      "n": 4,
+      "gen3": {
+        "pass": 0,
+        "wrong": 2,
+        "rejected": 2,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 2,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 2
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 4,
+        "lost": 0,
+        "clarified": 4,
+        "question_pass": 4,
+        "wrong_without_clarification": 0,
+        "distinct": 8,
+        "multiple": 4,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "original/generated": 4
+        }
+      }
+    },
+    "probes/explicit": {
+      "n": 8,
+      "gen3": {
+        "pass": 8,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 8
+        }
+      },
+      "gen4": {
+        "pass": 8,
+        "wrong": 0,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 8,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "original/generated": 4,
+          "partition 1/generated": 4
+        }
+      }
+    },
+    "probes/invalid": {
+      "n": 4,
+      "gen3": {
+        "pass": 0,
+        "wrong": 4,
+        "rejected": 0,
+        "gained": 0,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 4,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {
+          "segmented": 4
+        }
+      },
+      "gen4": {
+        "pass": 4,
+        "wrong": 0,
+        "rejected": 4,
+        "gained": 4,
+        "lost": 0,
+        "clarified": 0,
+        "question_pass": 0,
+        "wrong_without_clarification": 0,
+        "distinct": 0,
+        "multiple": 0,
+        "invalid": 0,
+        "edit_failures": 0,
+        "geometry_changed": 0,
+        "changed_pass": 0,
+        "alternative_recovery": 0,
+        "reused": 0,
+        "sources": {}
+      }
+    }
+  },
+  "scores_sha256": "d6684a24d10f4d44ba1a8853b84d6450e85ad1da83cba6add5d55a6ccf853297"
+}

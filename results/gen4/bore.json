@@ -1,0 +1,176 @@
+{
+  "main_inputs_unchanged": 1129,
+  "challenge_sha256": "f3e21b9e2a846fff7c6f829305bf4bcf8d1e6ecb89cf3d37d88ea3a4804d5e85",
+  "post_test": true,
+  "passed": 24,
+  "rows": [
+    {
+      "id": "slot",
+      "group": "ask",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "slot1",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "slot2",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "diameter",
+      "group": "ask",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "diameter1",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "diameter2",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "depth",
+      "group": "ask",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "depth1",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "depth2",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "parent",
+      "group": "ask",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "parent1",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "parent2",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "datum",
+      "group": "ask",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "datum1",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "datum2",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "direction",
+      "group": "ask",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "direction1",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "direction2",
+      "group": "explicit",
+      "changed": false,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "slot-overhang",
+      "group": "invalid",
+      "changed": false,
+      "passed": true,
+      "error": "No valid solid. The proposal changes an explicit operation. Check the requested dimensions and clearances. No valid generated program. inner profile must stay inside outer profile No feasible interpretation in 32 candidates. inner profile must stay inside outer profile Which operation, reference edges and signed dimensions should define each feature?"
+    },
+    {
+      "id": "wrong-mouth",
+      "group": "invalid",
+      "changed": true,
+      "passed": true,
+      "error": "The stated mouth (9 mm) must be wider than the through hole (14 mm). Which diameter should change?"
+    },
+    {
+      "id": "too-deep",
+      "group": "invalid",
+      "changed": false,
+      "passed": true,
+      "error": "No valid solid. The proposed height contradicts the written recess at 7 mm. Check the measurement roles. The proposed recess contradicts the written y at 3 mm. Check the measurement roles. Should a profile follow a path? Which profile and path are intended?"
+    },
+    {
+      "id": "collision",
+      "group": "invalid",
+      "changed": false,
+      "passed": true,
+      "error": "No valid solid. No valid generated program. overlapping inner profiles Explicit X and Y labels conflict with the proposed geometry. Please restate the coordinates. overlapping inner profiles No valid generated program. nonpositive profile dimension No feasible interpretation in 32 candidates. nonpositive profile dimension For the opening, what are its diameter, centre coordinates and depth, or should it go through?"
+    },
+    {
+      "id": "side",
+      "group": "invalid",
+      "changed": false,
+      "passed": true,
+      "error": "No valid solid. The Y coordinate must use the stated top reference. Check placement and clearance. Explicit X and Y labels conflict with the proposed geometry. Please restate the coordinates. inner profile must stay inside outer profile For the opening, what are its diameter, centre coordinates and depth, or should it go through?"
+    },
+    {
+      "id": "boss",
+      "group": "invalid",
+      "changed": false,
+      "passed": true,
+      "error": "No valid solid. Explicit X and Y labels conflict with the proposed geometry. Please restate the coordinates. inner profile must stay inside outer profile The proposed depth contradicts the written width at 124 mm. Check the measurement roles. No valid generated program. nonpositive profile dimension No feasible interpretation in 32 candidates. nonpositive profile dimension Should a profile follow a path? Which profile and path are intended?"
+    }
+  ]
+}

@@ -1,0 +1,670 @@
+{
+  "mode": "gen4",
+  "prompt": "Plate 120 x 80 x 8 mm. Horizontal or vertical through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm.",
+  "review_required": true,
+  "request": {
+    "parameters": {
+      "width": 120.0,
+      "depth": 80.0,
+      "thickness": 8.0,
+      "f1_x": 15.0,
+      "f1_y": 0.0,
+      "f1_length": 22.0,
+      "f1_width": 5.0
+    },
+    "features": [
+      {
+        "kind": "slot_x",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f1_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      }
+    ],
+    "edits": []
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "120 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "80 mm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "8 mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "15 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_length",
+      "source": "22 mm",
+      "field": "length"
+    },
+    {
+      "parameter": "f1_width",
+      "source": "5 mm",
+      "field": "width"
+    }
+  ],
+  "program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=slot_x",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=length",
+      "arg=width",
+      "end"
+    ]
+  ],
+  "raw_program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=slot_x",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=length",
+      "arg=width",
+      "end"
+    ]
+  ],
+  "program_inputs": [
+    [
+      [
+        "120 mm",
+        120.0
+      ],
+      [
+        "80 mm",
+        80.0
+      ],
+      [
+        "8 mm",
+        8.0
+      ]
+    ],
+    [
+      [
+        "15 mm",
+        15.0
+      ],
+      [
+        "0 mm",
+        0.0
+      ],
+      [
+        "22 mm",
+        22.0
+      ],
+      [
+        "5 mm",
+        5.0
+      ]
+    ]
+  ],
+  "program_order": [
+    0,
+    1
+  ],
+  "questions": [
+    "Which feature 1 operation did you intend?",
+    "Check the expanded operation wording and dimension order. Plate width 120 mm, depth 80 mm, thickness 8 mm. Horizontal through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm."
+  ],
+  "warnings": [
+    "Review all generated operations and dimensions before export. The program score is uncalibrated."
+  ],
+  "repairs": [],
+  "rejected": [],
+  "rank": 1,
+  "score": 0.8541913839083395,
+  "prior_weight": 1.0,
+  "decoder_weight": 1.0,
+  "route": "generated",
+  "operation_prompt": "Plate width 120 mm, depth 80 mm, thickness 8 mm. Horizontal through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm.",
+  "generated": [],
+  "source": "original/generated",
+  "reading": "Horizontal",
+  "support": [
+    "original/generated",
+    "original/legacy",
+    "partition 1/generated",
+    "partition 1/legacy",
+    "partition 2/generated",
+    "partition 2/legacy",
+    "partition 3/generated",
+    "partition 3/legacy"
+  ],
+  "geometry": {
+    "volume_mm3": 75962.92036732052,
+    "bounds_mm": [
+      -60.0,
+      -40.0,
+      0.0,
+      60.0,
+      40.0,
+      8.0
+    ],
+    "faces": 10,
+    "probe": {
+      "ok": true,
+      "edit": {
+        "width": 121.2
+      },
+      "volume_mm3": 76730.9203673205
+    }
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "candidates": [
+    {
+      "mode": "gen4",
+      "prompt": "Plate 120 x 80 x 8 mm. Horizontal or vertical through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm.",
+      "review_required": true,
+      "request": {
+        "parameters": {
+          "width": 120.0,
+          "depth": 80.0,
+          "thickness": 8.0,
+          "f1_x": 15.0,
+          "f1_y": 0.0,
+          "f1_length": 22.0,
+          "f1_width": 5.0
+        },
+        "features": [
+          {
+            "kind": "slot_x",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          }
+        ],
+        "edits": []
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "source": "120 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "depth",
+          "source": "80 mm",
+          "field": "depth"
+        },
+        {
+          "parameter": "thickness",
+          "source": "8 mm",
+          "field": "thickness"
+        },
+        {
+          "parameter": "f1_x",
+          "source": "15 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f1_y",
+          "source": "0 mm",
+          "field": "y"
+        },
+        {
+          "parameter": "f1_length",
+          "source": "22 mm",
+          "field": "length"
+        },
+        {
+          "parameter": "f1_width",
+          "source": "5 mm",
+          "field": "width"
+        }
+      ],
+      "program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=length",
+          "arg=width",
+          "end"
+        ]
+      ],
+      "raw_program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=length",
+          "arg=width",
+          "end"
+        ]
+      ],
+      "program_inputs": [
+        [
+          [
+            "120 mm",
+            120.0
+          ],
+          [
+            "80 mm",
+            80.0
+          ],
+          [
+            "8 mm",
+            8.0
+          ]
+        ],
+        [
+          [
+            "15 mm",
+            15.0
+          ],
+          [
+            "0 mm",
+            0.0
+          ],
+          [
+            "22 mm",
+            22.0
+          ],
+          [
+            "5 mm",
+            5.0
+          ]
+        ]
+      ],
+      "program_order": [
+        0,
+        1
+      ],
+      "questions": [
+        "Check the expanded operation wording and dimension order. Plate width 120 mm, depth 80 mm, thickness 8 mm. Horizontal through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm."
+      ],
+      "warnings": [
+        "Review all generated operations and dimensions before export. The program score is uncalibrated."
+      ],
+      "repairs": [],
+      "rejected": [],
+      "rank": 1,
+      "score": 0.8541913839083395,
+      "prior_weight": 1.0,
+      "decoder_weight": 1.0,
+      "route": "generated",
+      "operation_prompt": "Plate width 120 mm, depth 80 mm, thickness 8 mm. Horizontal through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm.",
+      "generated": [],
+      "source": "original/generated",
+      "reading": "Horizontal",
+      "support": [
+        "original/generated",
+        "original/legacy",
+        "partition 1/generated",
+        "partition 1/legacy",
+        "partition 2/generated",
+        "partition 2/legacy",
+        "partition 3/generated",
+        "partition 3/legacy"
+      ],
+      "geometry": {
+        "volume_mm3": 75962.92036732052,
+        "bounds_mm": [
+          -60.0,
+          -40.0,
+          0.0,
+          60.0,
+          40.0,
+          8.0
+        ],
+        "faces": 10,
+        "probe": {
+          "ok": true,
+          "edit": {
+            "width": 121.2
+          },
+          "volume_mm3": 76730.9203673205
+        }
+      },
+      "initial_rank": 1,
+      "id": 1
+    },
+    {
+      "mode": "gen4",
+      "prompt": "Plate 120 x 80 x 8 mm. Horizontal or vertical through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm.",
+      "review_required": true,
+      "request": {
+        "parameters": {
+          "width": 120.0,
+          "depth": 80.0,
+          "thickness": 8.0,
+          "f1_x": 15.0,
+          "f1_y": 0.0,
+          "f1_length": 22.0,
+          "f1_width": 5.0
+        },
+        "features": [
+          {
+            "kind": "slot_y",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          }
+        ],
+        "edits": []
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "source": "120 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "depth",
+          "source": "80 mm",
+          "field": "depth"
+        },
+        {
+          "parameter": "thickness",
+          "source": "8 mm",
+          "field": "thickness"
+        },
+        {
+          "parameter": "f1_x",
+          "source": "15 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f1_y",
+          "source": "0 mm",
+          "field": "y"
+        },
+        {
+          "parameter": "f1_length",
+          "source": "22 mm",
+          "field": "length"
+        },
+        {
+          "parameter": "f1_width",
+          "source": "5 mm",
+          "field": "width"
+        }
+      ],
+      "program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_y",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=length",
+          "arg=width",
+          "end"
+        ]
+      ],
+      "raw_program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_y",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=length",
+          "arg=width",
+          "end"
+        ]
+      ],
+      "program_inputs": [
+        [
+          [
+            "120 mm",
+            120.0
+          ],
+          [
+            "80 mm",
+            80.0
+          ],
+          [
+            "8 mm",
+            8.0
+          ]
+        ],
+        [
+          [
+            "15 mm",
+            15.0
+          ],
+          [
+            "0 mm",
+            0.0
+          ],
+          [
+            "22 mm",
+            22.0
+          ],
+          [
+            "5 mm",
+            5.0
+          ]
+        ]
+      ],
+      "program_order": [
+        0,
+        1
+      ],
+      "questions": [
+        "Check the expanded operation wording and dimension order. Plate width 120 mm, depth 80 mm, thickness 8 mm. vertical through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm."
+      ],
+      "warnings": [
+        "Review all generated operations and dimensions before export. The program score is uncalibrated."
+      ],
+      "repairs": [],
+      "rejected": [],
+      "rank": 1,
+      "score": 0.8528399955203416,
+      "prior_weight": 1.0,
+      "decoder_weight": 1.0,
+      "route": "generated",
+      "operation_prompt": "Plate width 120 mm, depth 80 mm, thickness 8 mm. vertical through slot, X 15 mm, Y 0 mm, length 22 mm, width 5 mm.",
+      "generated": [],
+      "source": "original/generated",
+      "reading": "vertical",
+      "support": [
+        "original/generated",
+        "original/legacy",
+        "partition 1/generated",
+        "partition 1/legacy"
+      ],
+      "geometry": {
+        "volume_mm3": 75962.92036732052,
+        "bounds_mm": [
+          -60.0,
+          -40.0,
+          0.0,
+          60.0,
+          40.0,
+          8.0
+        ],
+        "faces": 10,
+        "probe": {
+          "ok": true,
+          "edit": {
+            "width": 121.2
+          },
+          "volume_mm3": 76730.9203673205
+        }
+      },
+      "initial_rank": 2,
+      "id": 2
+    }
+  ],
+  "clarification": {
+    "question": "Which feature 1 operation did you intend?",
+    "options": [
+      {
+        "id": 1,
+        "label": "feature 1 operation = horizontal slot"
+      },
+      {
+        "id": 2,
+        "label": "feature 1 operation = vertical slot"
+      }
+    ],
+    "required": true
+  },
+  "selection": {
+    "attempted": 10,
+    "distinct": 2,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "original/generated",
+    "rejected": [
+      {
+        "source": "partition 4/generated",
+        "stage": "parse",
+        "error": "No valid generated program. inner profile must stay inside outer profile"
+      },
+      {
+        "source": "partition 4/legacy",
+        "stage": "parse",
+        "error": "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile"
+      },
+      {
+        "source": "partition 2/generated",
+        "stage": "explicit evidence",
+        "error": "The proposal changes an explicit operation. Check the requested dimensions and clearances."
+      },
+      {
+        "source": "partition 2/legacy",
+        "stage": "explicit evidence",
+        "error": "The proposal changes an explicit operation. Check the requested dimensions and clearances."
+      },
+      {
+        "source": "partition 3/generated",
+        "stage": "explicit evidence",
+        "error": "The proposal changes an explicit operation. Check the requested dimensions and clearances."
+      },
+      {
+        "source": "partition 3/legacy",
+        "stage": "explicit evidence",
+        "error": "The proposal changes an explicit operation. Check the requested dimensions and clearances."
+      },
+      {
+        "source": "partition 4/generated",
+        "stage": "parse",
+        "error": "No valid generated program. inner profile must stay inside outer profile"
+      },
+      {
+        "source": "partition 4/legacy",
+        "stage": "parse",
+        "error": "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile"
+      }
+    ]
+  }
+}

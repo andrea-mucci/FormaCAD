@@ -1,0 +1,817 @@
+{
+  "mode": "gen4",
+  "prompt": "Plate width 200 mm, depth 100 mm, thickness 10 mm. Through hole, single, center X -81 mm, center Y 0 mm, diameter 10 mm. Through hole, single, X inset 30 mm from the left or right edge, center Y 0 mm, diameter 10 mm.",
+  "review_required": true,
+  "request": {
+    "parameters": {
+      "width": 200.0,
+      "depth": 100.0,
+      "thickness": 10.0,
+      "f1_x": -81.0,
+      "f1_y": 0.0,
+      "f1_diameter": 10.0,
+      "f2_x": 30.0,
+      "f2_y": 0.0,
+      "f2_diameter": 10.0
+    },
+    "features": [
+      {
+        "kind": "hole",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter"
+      },
+      {
+        "kind": "hole",
+        "x_from": "right",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter"
+      }
+    ],
+    "edits": []
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "200 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "100 mm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "10 mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "-81 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_diameter",
+      "source": "10 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f2_x",
+      "source": "30 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f2_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f2_diameter",
+      "source": "10 mm",
+      "field": "diameter"
+    }
+  ],
+  "program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=hole",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "next"
+    ],
+    [
+      "kind=hole",
+      "x_from=right",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "end"
+    ]
+  ],
+  "raw_program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=hole",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "next"
+    ],
+    [
+      "kind=hole",
+      "x_from=right",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "end"
+    ]
+  ],
+  "program_inputs": [
+    [
+      [
+        "200 mm",
+        200.0
+      ],
+      [
+        "100 mm",
+        100.0
+      ],
+      [
+        "10 mm",
+        10.0
+      ]
+    ],
+    [
+      [
+        "-81 mm",
+        -81.0
+      ],
+      [
+        "0 mm",
+        0.0
+      ],
+      [
+        "10 mm",
+        10.0
+      ]
+    ],
+    [
+      [
+        "30 mm",
+        30.0
+      ],
+      [
+        "0 mm",
+        0.0
+      ],
+      [
+        "10 mm",
+        10.0
+      ]
+    ]
+  ],
+  "program_order": [
+    0,
+    1,
+    2
+  ],
+  "questions": [
+    "Which feature 2 X reference did you intend?"
+  ],
+  "warnings": [
+    "Review all generated operations and dimensions before export. The program score is uncalibrated."
+  ],
+  "repairs": [],
+  "rejected": [],
+  "rank": 1,
+  "score": 0.8849800548376558,
+  "prior_weight": 1.0,
+  "decoder_weight": 1.0,
+  "route": "generated",
+  "operation_prompt": "Plate width 200 mm, depth 100 mm, thickness 10 mm. Through hole, single, center X -81 mm, center Y 0 mm, diameter 10 mm. Through hole, single, X inset 30 mm from the right edge, center Y 0 mm, diameter 10 mm.",
+  "generated": [],
+  "source": "original/generated",
+  "reading": "right",
+  "support": [
+    "original/generated",
+    "original/legacy",
+    "partition 1/generated",
+    "partition 1/legacy",
+    "partition 4/generated",
+    "partition 4/legacy"
+  ],
+  "geometry": {
+    "volume_mm3": 198429.20367320505,
+    "bounds_mm": [
+      -100.0,
+      -50.0,
+      0.0,
+      100.0,
+      50.0,
+      10.0
+    ],
+    "faces": 8,
+    "probe": {
+      "ok": true,
+      "edit": {
+        "width": 202.0
+      },
+      "volume_mm3": 200429.2036732051
+    }
+  },
+  "initial_rank": 2,
+  "id": 1,
+  "candidates": [
+    {
+      "mode": "gen4",
+      "prompt": "Plate width 200 mm, depth 100 mm, thickness 10 mm. Through hole, single, center X -81 mm, center Y 0 mm, diameter 10 mm. Through hole, single, X inset 30 mm from the left or right edge, center Y 0 mm, diameter 10 mm.",
+      "review_required": true,
+      "request": {
+        "parameters": {
+          "width": 200.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -81.0,
+          "f1_y": 0.0,
+          "f1_diameter": 10.0,
+          "f2_x": 30.0,
+          "f2_y": 0.0,
+          "f2_diameter": 10.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "hole",
+            "x_from": "right",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          }
+        ],
+        "edits": []
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "source": "200 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "depth",
+          "source": "100 mm",
+          "field": "depth"
+        },
+        {
+          "parameter": "thickness",
+          "source": "10 mm",
+          "field": "thickness"
+        },
+        {
+          "parameter": "f1_x",
+          "source": "-81 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f1_y",
+          "source": "0 mm",
+          "field": "y"
+        },
+        {
+          "parameter": "f1_diameter",
+          "source": "10 mm",
+          "field": "diameter"
+        },
+        {
+          "parameter": "f2_x",
+          "source": "30 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f2_y",
+          "source": "0 mm",
+          "field": "y"
+        },
+        {
+          "parameter": "f2_diameter",
+          "source": "10 mm",
+          "field": "diameter"
+        }
+      ],
+      "program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=right",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "end"
+        ]
+      ],
+      "raw_program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=right",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "end"
+        ]
+      ],
+      "program_inputs": [
+        [
+          [
+            "200 mm",
+            200.0
+          ],
+          [
+            "100 mm",
+            100.0
+          ],
+          [
+            "10 mm",
+            10.0
+          ]
+        ],
+        [
+          [
+            "-81 mm",
+            -81.0
+          ],
+          [
+            "0 mm",
+            0.0
+          ],
+          [
+            "10 mm",
+            10.0
+          ]
+        ],
+        [
+          [
+            "30 mm",
+            30.0
+          ],
+          [
+            "0 mm",
+            0.0
+          ],
+          [
+            "10 mm",
+            10.0
+          ]
+        ]
+      ],
+      "program_order": [
+        0,
+        1,
+        2
+      ],
+      "questions": [],
+      "warnings": [
+        "Review all generated operations and dimensions before export. The program score is uncalibrated."
+      ],
+      "repairs": [],
+      "rejected": [],
+      "rank": 1,
+      "score": 0.8849800548376558,
+      "prior_weight": 1.0,
+      "decoder_weight": 1.0,
+      "route": "generated",
+      "operation_prompt": "Plate width 200 mm, depth 100 mm, thickness 10 mm. Through hole, single, center X -81 mm, center Y 0 mm, diameter 10 mm. Through hole, single, X inset 30 mm from the right edge, center Y 0 mm, diameter 10 mm.",
+      "generated": [],
+      "source": "original/generated",
+      "reading": "right",
+      "support": [
+        "original/generated",
+        "original/legacy",
+        "partition 1/generated",
+        "partition 1/legacy",
+        "partition 4/generated",
+        "partition 4/legacy"
+      ],
+      "geometry": {
+        "volume_mm3": 198429.20367320505,
+        "bounds_mm": [
+          -100.0,
+          -50.0,
+          0.0,
+          100.0,
+          50.0,
+          10.0
+        ],
+        "faces": 8,
+        "probe": {
+          "ok": true,
+          "edit": {
+            "width": 202.0
+          },
+          "volume_mm3": 200429.2036732051
+        }
+      },
+      "initial_rank": 2,
+      "id": 1
+    },
+    {
+      "mode": "gen4",
+      "prompt": "Plate width 200 mm, depth 100 mm, thickness 10 mm. Through hole, single, center X -81 mm, center Y 0 mm, diameter 10 mm. Through hole, single, X inset 30 mm from the left or right edge, center Y 0 mm, diameter 10 mm.",
+      "review_required": true,
+      "request": {
+        "parameters": {
+          "width": 200.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -81.0,
+          "f1_y": 0.0,
+          "f1_diameter": 10.0,
+          "f2_x": 30.0,
+          "f2_y": 0.0,
+          "f2_diameter": 10.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "hole",
+            "x_from": "left",
+            "y_from": "center",
+            "mirror": "none",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter"
+          }
+        ],
+        "edits": []
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "source": "200 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "depth",
+          "source": "100 mm",
+          "field": "depth"
+        },
+        {
+          "parameter": "thickness",
+          "source": "10 mm",
+          "field": "thickness"
+        },
+        {
+          "parameter": "f1_x",
+          "source": "-81 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f1_y",
+          "source": "0 mm",
+          "field": "y"
+        },
+        {
+          "parameter": "f1_diameter",
+          "source": "10 mm",
+          "field": "diameter"
+        },
+        {
+          "parameter": "f2_x",
+          "source": "30 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f2_y",
+          "source": "0 mm",
+          "field": "y"
+        },
+        {
+          "parameter": "f2_diameter",
+          "source": "10 mm",
+          "field": "diameter"
+        }
+      ],
+      "program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=left",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "end"
+        ]
+      ],
+      "raw_program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "next"
+        ],
+        [
+          "kind=hole",
+          "x_from=left",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=x",
+          "arg=y",
+          "arg=diameter",
+          "end"
+        ]
+      ],
+      "program_inputs": [
+        [
+          [
+            "200 mm",
+            200.0
+          ],
+          [
+            "100 mm",
+            100.0
+          ],
+          [
+            "10 mm",
+            10.0
+          ]
+        ],
+        [
+          [
+            "-81 mm",
+            -81.0
+          ],
+          [
+            "0 mm",
+            0.0
+          ],
+          [
+            "10 mm",
+            10.0
+          ]
+        ],
+        [
+          [
+            "30 mm",
+            30.0
+          ],
+          [
+            "0 mm",
+            0.0
+          ],
+          [
+            "10 mm",
+            10.0
+          ]
+        ]
+      ],
+      "program_order": [
+        0,
+        1,
+        2
+      ],
+      "questions": [],
+      "warnings": [
+        "Review all generated operations and dimensions before export. The program score is uncalibrated.",
+        "The trial width edit failed. Inspect the geometry report before changing the plate."
+      ],
+      "repairs": [],
+      "rejected": [],
+      "rank": 1,
+      "score": 0.9094091484540828,
+      "prior_weight": 1.0,
+      "decoder_weight": 1.0,
+      "route": "generated",
+      "operation_prompt": "Plate width 200 mm, depth 100 mm, thickness 10 mm. Through hole, single, center X -81 mm, center Y 0 mm, diameter 10 mm. Through hole, single, X inset 30 mm from the left edge, center Y 0 mm, diameter 10 mm.",
+      "generated": [],
+      "source": "original/generated",
+      "reading": "left",
+      "support": [
+        "original/generated",
+        "original/legacy",
+        "partition 1/generated",
+        "partition 1/legacy",
+        "partition 4/generated",
+        "partition 4/legacy"
+      ],
+      "geometry": {
+        "volume_mm3": 198429.20367320505,
+        "bounds_mm": [
+          -100.0,
+          -50.0,
+          0.0,
+          100.0,
+          50.0,
+          10.0
+        ],
+        "faces": 8,
+        "probe": {
+          "ok": false,
+          "edit": {
+            "width": 202.0
+          },
+          "error": "overlapping inner profiles"
+        }
+      },
+      "initial_rank": 1,
+      "id": 2
+    }
+  ],
+  "clarification": {
+    "question": "Which feature 2 X reference did you intend?",
+    "options": [
+      {
+        "id": 1,
+        "label": "feature 2 X reference = right"
+      },
+      {
+        "id": 2,
+        "label": "feature 2 X reference = left"
+      }
+    ],
+    "required": true
+  },
+  "selection": {
+    "attempted": 10,
+    "distinct": 2,
+    "invalid": 0,
+    "edit_failures": 1,
+    "geometry_changed": true,
+    "selected": 1,
+    "source": "original/generated",
+    "rejected": [
+      {
+        "source": "partition 2/generated",
+        "stage": "parse",
+        "error": "No valid generated program. inner profile must stay inside outer profile"
+      },
+      {
+        "source": "partition 2/legacy",
+        "stage": "parse",
+        "error": "No feasible interpretation in 32 candidates. boss wall must exceed 0.01 mm"
+      },
+      {
+        "source": "partition 3/generated",
+        "stage": "parse",
+        "error": "No valid generated program. nonpositive profile dimension"
+      },
+      {
+        "source": "partition 3/legacy",
+        "stage": "parse",
+        "error": "No feasible interpretation in 32 candidates. nonpositive profile dimension"
+      },
+      {
+        "source": "partition 2/generated",
+        "stage": "parse",
+        "error": "No valid generated program. boss wall must exceed 0.01 mm"
+      },
+      {
+        "source": "partition 2/legacy",
+        "stage": "parse",
+        "error": "No feasible interpretation in 32 candidates. boss wall must exceed 0.01 mm"
+      },
+      {
+        "source": "partition 3/generated",
+        "stage": "parse",
+        "error": "No valid generated program. nonpositive profile dimension"
+      },
+      {
+        "source": "partition 3/legacy",
+        "stage": "parse",
+        "error": "No feasible interpretation in 32 candidates. nonpositive profile dimension"
+      }
+    ]
+  }
+}

@@ -156,6 +156,8 @@ def attach(doc, job, names, path):
     )
     if "frame_features" in job.get("metadata", {}):
         recipe["frame_features"] = job["metadata"]["frame_features"]
+        if "plate_finish" in job["metadata"]:
+            recipe["plate_finish"] = job["metadata"]["plate_finish"]
         if "relations" in job["metadata"]:
             recipe["relations"] = job["metadata"]["relations"]
     if job.get("history_scope") == "profile_snapshot":
@@ -239,7 +241,9 @@ def recover(root):
     if "frame_features" in recipe:
         from .unified_geometry import restore_frames
 
-        restore_frames(graph, recipe["frame_features"], recipe.get("relations"))
+        restore_frames(
+            graph, recipe["frame_features"], recipe.get("relations"), recipe.get("plate_finish")
+        )
         graph["metadata"]["original_parameter_keys"] = True
     if any(n["op"] in SPATIAL for n in nodes):
         graph["metadata"]["original_parameter_keys"] = True

@@ -73,7 +73,7 @@ class Parser:
         normalized, commands, selectors, relative = self.previous.prepare(prompt)
         return self.prepared(prompt, normalized, commands, selectors, relative)
 
-    def prepared(self, prompt, normalized, commands, selectors, relative):
+    def interpretations(self, prompt, normalized, commands, selectors, relative):
         expanded = wording2.normalize(normalized)
         routes = [("generated", self.operations)]
         if not self.strict:
@@ -97,6 +97,10 @@ class Parser:
                 valid[route] = self.finish(base, prompt, used, selectors, commands, route)
             except ValueError as exc:
                 errors[route] = str(exc)
+        return valid, errors
+
+    def prepared(self, prompt, normalized, commands, selectors, relative):
+        valid, errors = self.interpretations(prompt, normalized, commands, selectors, relative)
         require(valid, " ".join(dict.fromkeys(errors.values())))
         if len(valid) == 2 and signature(valid["generated"]) != signature(valid["legacy"]):
             a = valid["legacy"]

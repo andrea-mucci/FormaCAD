@@ -2,22 +2,22 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
-**[Gen-3 results and reproduction](GEN3.md)** · [Learned segmentation](SEGMENT3.md) · [Neural formulas](FORMULA3.md) · [Independent challenge](BLIND3.md) · [Gen-2](GEN2.md) · [Gen-1](GEN.md)
+**[Gen-4 results and reproduction](GEN4.md)** · [Candidate benchmarks](BENCH4.md) · [Human language data](HUMAN4.md) · [Exterior finishes](FINISH4.md) · [Gen-3](GEN3.md)
 
-Gen-3 learns where operations begin and how several dimensions drive another. You can combine operations in one sentence. Give explicit measurements, then append dimension relationships as separate sentences. Review the predicted boundaries, references and units. The supported geometry remains rectangular plates with up to 16 feature groups.
+Gen-4 considers multiple editable interpretations, checks them against the wording and builds candidate solids with OCCT. If several survive, the review page asks you to choose. It also supports rectangular sketch openings, fixed-count linear and grid patterns, and exterior plate fillets and chamfers. Historical CadQuery prose trains a separate adviser that suggests follow-up questions.
 
-On eight separately authored layouts with four descriptions each, Gen-3 solved 22/32 valid prompts versus 10/32 for Gen-2. Both rejected all eight invalid prompts. These are small, paired tests. See the [full comparison](GEN3.md#measured-results) for failures and regression coverage.
+Gen-4 matched 26/32 valid prompts on the paired Gen-3 challenge and 7/7 published CAD examples. One of those seven still needs a user choice. The [measured results](GEN4.md#measured-results) distinguish provisional matches, rejections and regressions.
 
-After setup, run the included example from the project root.
+After [setup](#run-locally), try an ambiguous placement. Both positions fit initially. One fails when the plate gets wider.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 py=.venv/bin/python
-prompt=$("$py" -c 'import json; print(json.load(open("results/gen3/example/proposal.json"))["prompt"])')
-"$py" -m cadbench.cad_request propose "$prompt" --mode gen3 --output runs/my-design
+prompt=$("$py" -c 'from cadbench.example4 import PROBE; print(PROBE)')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen4 --output runs/my-design
 ```
 
-Open the generated review page locally. See the [editable FreeCAD example](results/gen3/demo/part.FCStd) and [CadQuery source](results/gen3/demo/part.py). To explore the measured cases offline, run `.venv/bin/python scripts/gen3-report.py results.html` and open the resulting file.
+Open `runs/my-design/review.html`, choose the intended reference edge and inspect the dimensions. For the patterned sketch example see the [FreeCAD document](results/gen4/demo/part.FCStd) and [CadQuery source](results/gen4/demo/part.py). Build the offline benchmark explorer with `.venv/bin/python scripts/gen4-report.py results.html`.
 
 <details>
 <summary>Earlier milestones and datasets</summary>
