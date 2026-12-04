@@ -24,10 +24,12 @@ def write_json(path, data):
 
 
 def run(state, root, read=input, write=print, *, mode="gen11"):
-    modern = mode == "gen12"
+    modern = mode in ("gen12", "gen13")
     help_text = HELP
     if modern:
         help_text += "\n/predict-fit TOLERANCE STEP ranks possible corrections before checking geometry. Use /fit for a guaranteed nearest grid result."
+    if mode == "gen13":
+        help_text += "\n/dimensions TEXT suggests questions about measurements. /fit-pair SECOND_FIELD PRIMARY_TOL SECOND_TOL STEP searches two dimensions in mm."
     root.mkdir(parents=True, exist_ok=False)
     write(help_text)
     while True:
@@ -67,6 +69,14 @@ def run(state, root, read=input, write=print, *, mode="gen11"):
                     for key, value in sorted(affine.expand_parameters(state["request"]).items()):
                         linked = key in state["request"].get("relations", {})
                         write(f"{key} = {value:g} mm" + (" (linked)" if linked else ""))
+                elif mode == "gen13" and cmd == "/dimensions":
+                    from . import human13
+
+                    hints = human13.suggest(" ".join(args))
+                    if not hints:
+                        write("No explicit measurements found. Include the length and its unit.")
+                    for item in hints:
+                        write(item["question"])
                 elif cmd == "/rank":
                     if modern:
                         from . import human12 as ranker
@@ -85,10 +95,22 @@ def run(state, root, read=input, write=print, *, mode="gen11"):
                     path = folder / "request.json"
                     write_json(path, dialog11.reviewed(state))
                     write(f"Review before export · {path}")
-                elif cmd == "/fit" or (modern and cmd == "/predict-fit"):
+                elif (
+                    cmd == "/fit"
+                    or (modern and cmd == "/predict-fit")
+                    or (mode == "gen13" and cmd == "/fit-pair")
+                ):
                     report = None
-                    require(len(args) == 2, f"Use {cmd} TOLERANCE STEP in mm.")
-                    if cmd == "/predict-fit":
+                    if cmd == "/fit-pair":
+                        require(
+                            len(args) == 4,
+                            "Use /fit-pair SECOND_FIELD PRIMARY_TOL SECOND_TOL STEP.",
+                        )
+                    else:
+                        require(len(args) == 2, f"Use {cmd} TOLERANCE STEP in mm.")
+                    if cmd == "/fit-pair":
+                        from . import repair13 as engine
+                    elif cmd == "/predict-fit":
                         from . import repair12 as engine
                     else:
                         engine = repair11
@@ -99,11 +121,11 @@ def run(state, root, read=input, write=print, *, mode="gen11"):
                     write(
                         f"Requested {report['field']} = {report['requested_mm']:g} mm. No change applied. Details in {path}"
                     )
-                    if cmd == "/predict-fit" and report["choices"]:
+                    if cmd in ("/predict-fit", "/fit-pair") and report["choices"]:
                         write(
                             "Nearest grid distance verified."
                             if report["nearest_certified"]
-                            else "Geometry verified. A closer value may exist. Use /fit to check."
+                            else "Geometry verified. A closer value may exist."
                         )
                     if not report["choices"]:
                         write("No different verified value on this grid.")

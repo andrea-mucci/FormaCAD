@@ -1,0 +1,781 @@
+{
+  "prior": {
+    "n": 19,
+    "passed": 13,
+    "rows": [
+      {
+        "text": "Plate 221 x 81 x 12 mm. Boss X -57 Y 8 diameter 18. Hole X -16 Y same as feature 1. Window X 19 Y opposite of feature 2 length 22. Pocket X 59 Y 3 diameter same as feature 1. Set feature 1 height 5. Set feature 2 diameter 10. Set feature 3 width 13.",
+        "question": "What is the feature 4 recess? Give a length (default mm).",
+        "answer": "4 mm",
+        "exact": true,
+        "edit": {
+          "depth": 81.03125,
+          "f1_diameter": 18.0625,
+          "f1_height": 5.09375,
+          "f1_x": -56.875,
+          "f1_y": 8.15625,
+          "f2_diameter": 10.1875,
+          "f2_x": -15.78125,
+          "f3_length": 22.25,
+          "f3_width": 13.28125,
+          "f3_x": 19.3125,
+          "f4_recess": 4.34375,
+          "f4_x": 59.375,
+          "f4_y": 3.40625,
+          "thickness": 12.4375,
+          "width": 221.46875
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 222 x 82 x 12 mm. Window X -51 Y -4 length 19. Pocket X -17 Y 3 diameter 17. Pocket X 17 Y opposite of feature 2 diameter 13. Window X 51 Y same as feature 1 length same as feature 1. Set feature 1 width 12. Set feature 2 depth 4. Set feature 3 depth same as feature 2.",
+        "question": "What is the feature 4 width? Give a length (default mm). To keep it linked, say 'same as feature 1'.",
+        "answer": "16 mm",
+        "exact": true,
+        "edit": {
+          "depth": 82.03125,
+          "f1_length": 19.0625,
+          "f1_width": 12.09375,
+          "f1_x": -50.875,
+          "f1_y": -3.84375,
+          "f2_diameter": 17.1875,
+          "f2_recess": 4.21875,
+          "f2_x": -16.75,
+          "f2_y": 3.28125,
+          "f3_diameter": 13.3125,
+          "f3_x": 17.34375,
+          "f4_width": 16.375,
+          "f4_x": 51.40625,
+          "thickness": 12.4375,
+          "width": 222.46875
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 223 x 83 x 12 mm. Hole X -61 Y 6. Boss X -22 Y 1 diameter 15. Boss X 22 Y same as feature 1 diameter same as feature 2. Hole X 61 Y opposite of feature 1. Set feature 1 diameter 9. Set feature 2 height 6. Set feature 3 height same as feature 2.",
+        "question": "What is the feature 4 diameter? Give a length (default mm). To keep it linked, say 'same as feature 1'.",
+        "answer": "1",
+        "exact": false,
+        "edit": {
+          "depth": 83.03125,
+          "f1_diameter": 9.0625,
+          "f1_x": -60.90625,
+          "f1_y": 6.125,
+          "f2_diameter": 15.15625,
+          "f2_height": 6.1875,
+          "f2_x": -21.78125,
+          "f2_y": 1.25,
+          "f3_x": 22.28125,
+          "f4_x": 61.3125,
+          "thickness": 12.34375,
+          "width": 223.375
+        },
+        "nominal": false,
+        "edited": false,
+        "passed": false
+      },
+      {
+        "text": "Plate 224 x 84 x 12 mm. Pocket X -72 Y 6 diameter 16. Hole X -34 Y -4. Window X 0 Y same as feature 2 length 18. Boss X 35 Y opposite of feature 3 diameter same as feature 1. Pocket X 71 Y same as feature 4 diameter same as feature 2. Set feature 1 depth 3. Set feature 2 diameter 11. Set feature 3 width 15. Set feature 4 height 5.",
+        "question": "What is the feature 5 recess? Give a length (default mm). To keep it linked, say 'same as feature 1'.",
+        "answer": "1",
+        "exact": false,
+        "edit": {
+          "depth": 84.03125,
+          "f1_diameter": 16.0625,
+          "f1_recess": 3.09375,
+          "f1_x": -71.875,
+          "f1_y": 6.15625,
+          "f2_diameter": 11.1875,
+          "f2_x": -33.78125,
+          "f2_y": -3.75,
+          "f3_length": 18.28125,
+          "f3_width": 15.3125,
+          "f3_x": 0.34375,
+          "f4_height": 5.375,
+          "f4_x": 35.40625,
+          "f5_x": 71.4375,
+          "thickness": 12.46875,
+          "width": 224.5
+        },
+        "nominal": false,
+        "edited": false,
+        "passed": false
+      },
+      {
+        "text": "Plate 225 x 85 x 12 mm. Window X -70 Y -6 length 20. Window X -36 Y 9 length 16. Hole X 1 Y same as feature 1. Window X 37 Y same as feature 2 length same as feature 1. Boss X 73 Y opposite of feature 3 diameter 18. Set feature 1 width 13. Set feature 2 width 14. Set feature 3 diameter 10. Set feature 4 width same as feature 2.",
+        "question": "What is the feature 5 height? Give a length (default mm).",
+        "answer": "7 mm",
+        "exact": true,
+        "edit": {
+          "depth": 85.03125,
+          "f1_length": 20.0625,
+          "f1_width": 13.09375,
+          "f1_x": -69.875,
+          "f1_y": -5.84375,
+          "f2_length": 16.1875,
+          "f2_width": 14.21875,
+          "f2_x": -35.75,
+          "f2_y": 9.28125,
+          "f3_diameter": 10.3125,
+          "f3_x": 1.34375,
+          "f4_x": 37.375,
+          "f5_diameter": 18.40625,
+          "f5_height": 7.4375,
+          "f5_x": 73.46875,
+          "thickness": 12.5,
+          "width": 225.53125
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 226 x 86 x 12 mm. Boss X -74 Y -8 diameter 17. Pocket X -37 Y 4 diameter 15. Hole X 0 Y opposite of feature 2. Pocket X 37 Y same as feature 1 diameter same as feature 2. Boss X 74 Y same as feature 3 diameter same as feature 1. Set feature 1 height 4. Set feature 2 depth 5. Set feature 3 diameter 8. Set feature 4 depth same as feature 2.",
+        "question": "What is the feature 5 height? Give a length (default mm). To keep it linked, say 'same as feature 1'.",
+        "answer": "1",
+        "exact": false,
+        "edit": {
+          "depth": 86.03125,
+          "f1_diameter": 17.0625,
+          "f1_height": 4.09375,
+          "f1_x": -73.875,
+          "f1_y": -7.84375,
+          "f2_diameter": 15.1875,
+          "f2_recess": 5.21875,
+          "f2_x": -36.75,
+          "f2_y": 4.28125,
+          "f3_diameter": 8.3125,
+          "f3_x": 0.34375,
+          "f4_x": 37.375,
+          "f5_x": 74.40625,
+          "thickness": 12.4375,
+          "width": 226.46875
+        },
+        "nominal": false,
+        "edited": false,
+        "passed": false
+      },
+      {
+        "text": "Plate 227 x 87 x 12 mm. Hole X -88 Y -5. Window X -54 Y 5 length 17. Pocket X -19 Y 7 diameter 19. Boss X 19 Y same as feature 2 diameter same as feature 3. Hole X 54 Y opposite of feature 4. Window X 88 Y same as feature 5 length same as feature 2. Set feature 1 diameter 8. Set feature 2 width 12. Set feature 3 depth 4. Set feature 4 height 6. Set feature 5 diameter same as feature 1.",
+        "question": "What is the feature 6 width? Give a length (default mm). To keep it linked, say 'same as feature 2'.",
+        "answer": "2",
+        "exact": false,
+        "edit": {
+          "depth": 87.03125,
+          "f1_diameter": 8.0625,
+          "f1_x": -87.90625,
+          "f1_y": -4.875,
+          "f2_length": 17.15625,
+          "f2_width": 12.1875,
+          "f2_x": -53.78125,
+          "f2_y": 5.25,
+          "f3_diameter": 19.28125,
+          "f3_recess": 4.3125,
+          "f3_x": -18.65625,
+          "f3_y": 7.375,
+          "f4_height": 6.40625,
+          "f4_x": 19.4375,
+          "f5_x": 54.46875,
+          "f6_x": 88.5,
+          "thickness": 12.53125,
+          "width": 227.5625
+        },
+        "nominal": false,
+        "edited": false,
+        "passed": false
+      },
+      {
+        "text": "Plate 228 x 88 x 12 mm. Pocket X -90 Y 7 diameter 14. Pocket X -53 Y 6 diameter 17. Pocket X -18 Y opposite of feature 2 diameter 12. Pocket X 18 Y same as feature 1 diameter same as feature 3. Pocket X 53 Y same as feature 4 diameter same as feature 2. Pocket X 90 Y opposite of feature 5 diameter same as feature 1. Set feature 1 depth 3. Set feature 2 depth 5. Set feature 3 depth same as feature 1. Set feature 4 depth same as feature 2. Set feature 5 depth 4.",
+        "question": "What is the feature 6 recess? Give a length (default mm). To keep it linked, say 'same as feature 1'.",
+        "answer": "3",
+        "exact": false,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 14.0625,
+          "f1_recess": 3.09375,
+          "f1_x": -89.875,
+          "f1_y": 7.15625,
+          "f2_diameter": 17.1875,
+          "f2_recess": 5.21875,
+          "f2_x": -52.75,
+          "f2_y": 6.28125,
+          "f3_diameter": 12.3125,
+          "f3_x": -17.65625,
+          "f4_x": 18.375,
+          "f5_recess": 4.40625,
+          "f5_x": 53.4375,
+          "f6_x": 90.46875,
+          "thickness": 12.5,
+          "width": 228.53125
+        },
+        "nominal": true,
+        "edited": false,
+        "passed": false
+      },
+      {
+        "text": "Plate 229 x 89 x 12 mm. Boss X -89 Y 4 diameter 16. Hole X -55 Y -7. Window X -18 Y same as feature 2 length 21. Window X 18 Y opposite of feature 3 length same as feature 3. Hole X 55 Y same as feature 4. Boss X 89 Y opposite of feature 1 diameter same as feature 1. Set feature 1 height 5. Set feature 2 diameter 10. Set feature 3 width 13. Set feature 4 width 16. Set feature 5 diameter same as feature 2.",
+        "question": "What is the feature 6 height? Give a length (default mm). To keep it linked, say 'same as feature 1'.",
+        "answer": "1",
+        "exact": false,
+        "edit": {
+          "depth": 89.03125,
+          "f1_diameter": 16.0625,
+          "f1_height": 5.09375,
+          "f1_x": -88.875,
+          "f1_y": 4.15625,
+          "f2_diameter": 10.1875,
+          "f2_x": -54.78125,
+          "f2_y": -6.75,
+          "f3_length": 21.28125,
+          "f3_width": 13.3125,
+          "f3_x": -17.65625,
+          "f4_width": 16.375,
+          "f4_x": 18.40625,
+          "f5_x": 55.4375,
+          "f6_x": 89.46875,
+          "thickness": 12.5,
+          "width": 229.53125
+        },
+        "nominal": false,
+        "edited": false,
+        "passed": false
+      },
+      {
+        "text": "Plate 246 x 88 x 14 mm. Hole X 35 Y -6 diameter 11. Pocket X -48 Y 4 diameter 18 depth 5. Boss X 0 Y same as feature 2 diameter 16 height 7. Window X 72 Y opposite of feature 1 length 21 width.",
+        "question": "What is the feature 4 width? Give a length (default mm).",
+        "answer": "12 mm",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 11.0625,
+          "f1_x": 35.09375,
+          "f1_y": -5.875,
+          "f2_diameter": 18.15625,
+          "f2_recess": 5.1875,
+          "f2_x": -47.78125,
+          "f2_y": 4.25,
+          "f3_diameter": 16.28125,
+          "f3_height": 7.3125,
+          "f3_x": 0.34375,
+          "f4_length": 21.375,
+          "f4_width": 12.40625,
+          "f4_x": 72.4375,
+          "thickness": 14.46875,
+          "width": 246.5
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 247 x 88 x 14 mm. Window X -62 Y 8 length 22 width 14. Boss X -12 Y -6 diameter 20 height 4. Window X 36 Y same as feature 1 length same as feature 1 width 10. Hole X 70 Y same as feature 2 diameter.",
+        "question": "What is the feature 4 diameter? Give a length (default mm). To keep it linked, say 'same as feature 2'.",
+        "answer": "9 mm",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_length": 22.0625,
+          "f1_width": 14.09375,
+          "f1_x": -61.875,
+          "f1_y": 8.15625,
+          "f2_diameter": 20.1875,
+          "f2_height": 4.21875,
+          "f2_x": -11.75,
+          "f2_y": -5.71875,
+          "f3_width": 10.3125,
+          "f3_x": 36.34375,
+          "f4_diameter": 9.375,
+          "f4_x": 70.40625,
+          "thickness": 14.4375,
+          "width": 247.46875
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 248 x 88 x 14 mm. Boss X -64 Y -5 diameter 15 height 5. Hole X -31 Y 2 diameter 7. Pocket X 1 Y opposite of feature 2 diameter 16 depth 4. Boss X 36 Y same as feature 1 diameter same as feature 1 height same as feature 1. Hole X 77 Y same as feature 3 diameter same as feature.",
+        "question": "Which earlier feature supplies f5_diameter (same as feature)? Give its number.",
+        "answer": "2",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 15.0625,
+          "f1_height": 5.09375,
+          "f1_x": -63.875,
+          "f1_y": -4.84375,
+          "f2_diameter": 7.1875,
+          "f2_x": -30.78125,
+          "f2_y": 2.25,
+          "f3_diameter": 16.28125,
+          "f3_recess": 4.3125,
+          "f3_x": 1.34375,
+          "f4_x": 36.375,
+          "f5_x": 77.40625,
+          "thickness": 14.4375,
+          "width": 248.46875
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 249 x 88 x 14 mm. Pocket X -80 Y 4 diameter 21 depth 6. Window X -42 Y -2 length 18 width 13. Hole X 0 Y 1 diameter 10. Window X 42 Y opposite of feature 2 length same as feature 2 width same as feature 2. Pocket X 80 Y same as feature 1 diameter 17 depth same as feature.",
+        "question": "Which earlier feature supplies f5_recess (same as feature)? Give its number.",
+        "answer": "1",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 21.0625,
+          "f1_recess": 6.09375,
+          "f1_x": -79.875,
+          "f1_y": 4.15625,
+          "f2_length": 18.1875,
+          "f2_width": 13.21875,
+          "f2_x": -41.75,
+          "f2_y": -1.71875,
+          "f3_diameter": 10.3125,
+          "f3_x": 0.34375,
+          "f3_y": 1.375,
+          "f4_x": 42.40625,
+          "f5_diameter": 17.4375,
+          "f5_x": 80.46875,
+          "thickness": 14.5,
+          "width": 249.53125
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 250 x 88 x 14 mm. Hole X -90 Y -4 diameter 8. Boss X -55 Y 9 diameter 16 height 7. Pocket X -19 Y 0 diameter 15 depth 3. Window X 15 Y same as feature 2 length 19 width 13. Boss X 53 Y opposite of feature 4 diameter 18 height same as feature 2. Hole X 90 Y same as feature 1 diameter same as feature.",
+        "question": "Which earlier feature supplies f6_diameter (same as feature)? Give its number.",
+        "answer": "1",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 8.0625,
+          "f1_x": -89.90625,
+          "f1_y": -3.875,
+          "f2_diameter": 16.15625,
+          "f2_height": 7.1875,
+          "f2_x": -54.78125,
+          "f2_y": 9.25,
+          "f3_diameter": 15.28125,
+          "f3_recess": 3.3125,
+          "f3_x": -18.65625,
+          "f3_y": 0.375,
+          "f4_length": 19.40625,
+          "f4_width": 13.4375,
+          "f4_x": 15.46875,
+          "f5_diameter": 18.5,
+          "f5_x": 53.53125,
+          "f6_x": 90.5625,
+          "thickness": 14.59375,
+          "width": 250.625
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 251 x 88 x 14 mm. Boss X -77 Y 18 diameter 19 height 6. Boss X -77 Y -18 diameter same as feature 1 height same as feature 1. Hole X -15 Y 0 diameter 12. Pocket X 24 Y 16 diameter 16 depth 5. Pocket X 24 Y opposite of feature 4 diameter same as feature 4 depth same as feature 4. Window X 74 Y 0 length 24 width.",
+        "question": "What is the feature 6 width? Give a length (default mm).",
+        "answer": "18 mm",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 19.0625,
+          "f1_height": 6.09375,
+          "f1_x": -76.875,
+          "f1_y": 18.15625,
+          "f2_x": -76.8125,
+          "f2_y": -17.78125,
+          "f3_diameter": 12.25,
+          "f3_x": -14.71875,
+          "f3_y": 0.3125,
+          "f4_diameter": 16.34375,
+          "f4_recess": 5.375,
+          "f4_x": 24.40625,
+          "f4_y": 16.4375,
+          "f5_x": 24.46875,
+          "f6_length": 24.5,
+          "f6_width": 18.53125,
+          "f6_x": 74.5625,
+          "f6_y": 0.59375,
+          "thickness": 14.625,
+          "width": 251.65625
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 252 x 88 x 14 mm. Window X -94 Y 0 length 19 width 12. Hole X -62 Y 3 diameter 8. Boss X -31 Y 7 diameter 16 height 5. Pocket X 0 Y -3 diameter 17 depth 4. Boss X 31 Y opposite of feature 3 diameter same as feature 3 height same as feature 3. Hole X 62 Y same as feature 2 diameter same as feature 2. Window X 94 Y same as feature 1 length same as feature 1 width same as feature.",
+        "question": "Which earlier feature supplies f7_width (same as feature)? Give its number.",
+        "answer": "1",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_length": 19.0625,
+          "f1_width": 12.09375,
+          "f1_x": -93.875,
+          "f1_y": 0.15625,
+          "f2_diameter": 8.1875,
+          "f2_x": -61.78125,
+          "f2_y": 3.25,
+          "f3_diameter": 16.28125,
+          "f3_height": 5.3125,
+          "f3_x": -30.65625,
+          "f3_y": 7.375,
+          "f4_diameter": 17.40625,
+          "f4_recess": 4.4375,
+          "f4_x": 0.46875,
+          "f4_y": -2.5,
+          "f5_x": 31.53125,
+          "f6_x": 62.5625,
+          "f7_x": 94.59375,
+          "thickness": 14.625,
+          "width": 252.65625
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 253 x 88 x 14 mm. Hole X -96 Y 12 diameter 10. Pocket X -65 Y -9 diameter 17 depth 4. Hole X -33 Y same as feature 1 diameter same as feature 1. Boss X 0 Y 0 diameter 20 height 6. Hole X 33 Y same as feature 3 diameter same as feature 1. Pocket X 65 Y same as feature 2 diameter same as feature 2 depth same as feature 2. Hole X 96 Y same as feature 5 diameter same as feature.",
+        "question": "Which earlier feature supplies f7_diameter (same as feature)? Give its number.",
+        "answer": "1",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 10.0625,
+          "f1_x": -95.90625,
+          "f1_y": 12.125,
+          "f2_diameter": 17.15625,
+          "f2_recess": 4.1875,
+          "f2_x": -64.78125,
+          "f2_y": -8.75,
+          "f3_x": -32.71875,
+          "f4_diameter": 20.3125,
+          "f4_height": 6.34375,
+          "f4_x": 0.375,
+          "f4_y": 0.40625,
+          "f5_x": 33.4375,
+          "f6_x": 65.46875,
+          "f7_x": 96.5,
+          "thickness": 14.53125,
+          "width": 253.5625
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 254 x 88 x 14 mm. Hole X -98 Y 11 diameter 9. Hole X -98 Y -11 diameter same as feature 1. Window X -51 Y 0 length 24 width 16. Boss X -8 Y 16 diameter 18 height 6. Boss X -8 Y opposite of feature 4 diameter same as feature 4 height same as feature 4. Pocket X 40 Y 0 diameter 20 depth 5. Hole X 93 Y same as feature 1 diameter same as feature 1. Hole X 93 Y same as feature 2 diameter same as feature.",
+        "question": "Which earlier feature supplies f8_diameter (same as feature)? Give its number.",
+        "answer": "1",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 9.0625,
+          "f1_x": -97.90625,
+          "f1_y": 11.125,
+          "f2_x": -97.84375,
+          "f2_y": -10.8125,
+          "f3_length": 24.21875,
+          "f3_width": 16.25,
+          "f3_x": -50.71875,
+          "f3_y": 0.3125,
+          "f4_diameter": 18.34375,
+          "f4_height": 6.375,
+          "f4_x": -7.59375,
+          "f4_y": 16.4375,
+          "f5_x": -7.53125,
+          "f6_diameter": 20.5,
+          "f6_recess": 5.53125,
+          "f6_x": 40.5625,
+          "f6_y": 0.59375,
+          "f7_x": 93.625,
+          "f8_x": 93.65625,
+          "thickness": 14.6875,
+          "width": 254.71875
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      },
+      {
+        "text": "Plate 255 x 88 x 14 mm. Pocket X -100 Y 6 diameter 18 depth 7. Hole X -71 Y -3 diameter 10. Boss X -43 Y 4 diameter 17 height 5. Window X -15 Y 0 length 18 width 12. Window X 15 Y same as feature 4 length same as feature 4 width same as feature 4. Boss X 43 Y same as feature 3 diameter same as feature 3 height same as feature 3. Hole X 71 Y same as feature 2 diameter same as feature 2. Pocket X 100 Y same as feature 1 diameter same as feature 1 depth same as feature.",
+        "question": "Which earlier feature supplies f8_recess (same as feature)? Give its number.",
+        "answer": "1",
+        "exact": true,
+        "edit": {
+          "depth": 88.03125,
+          "f1_diameter": 18.0625,
+          "f1_recess": 7.09375,
+          "f1_x": -99.875,
+          "f1_y": 6.15625,
+          "f2_diameter": 10.1875,
+          "f2_x": -70.78125,
+          "f2_y": -2.75,
+          "f3_diameter": 17.28125,
+          "f3_height": 5.3125,
+          "f3_x": -42.65625,
+          "f3_y": 4.375,
+          "f4_length": 18.40625,
+          "f4_width": 12.4375,
+          "f4_x": -14.53125,
+          "f4_y": 0.5,
+          "f5_x": 15.53125,
+          "f6_x": 43.5625,
+          "f7_x": 71.59375,
+          "f8_x": 100.625,
+          "thickness": 14.65625,
+          "width": 255.6875
+        },
+        "nominal": true,
+        "edited": true,
+        "passed": true
+      }
+    ]
+  },
+  "patterns": {
+    "n": 12,
+    "passed": 12,
+    "rows": [
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a counterbore diameter 5 mouth 10 depth 3 at (-36, -15) repeat 3 along X pitch ?",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 6
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a counterbore diameter 5 mouth 10 depth 3 at (-36, -15) repeat 3 along X pitch ? repeat 2 along Y pitch 30",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 6
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a countersunk hole diameter 5 mouth 11 at (-36, -15) repeat 3 along X pitch ?",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 6
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a countersunk hole diameter 5 mouth 11 at (-36, -15) repeat 3 along X pitch ? repeat 2 along Y pitch 30",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 6
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a bored boss diameter 16 height 5 bore 6 at (-36, -15) repeat 3 along X pitch ?",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 17
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a bored boss diameter 16 height 5 bore 6 at (-36, -15) repeat 3 along X pitch ? repeat 2 along Y pitch 30",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 17
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a recessed boss diameter 18 height 6 bore 8 depth 4 at (-36, -15) repeat 3 along X pitch ?",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 19
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a recessed boss diameter 18 height 6 bore 8 depth 4 at (-36, -15) repeat 3 along X pitch ? repeat 2 along Y pitch 30",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_diameter": 19
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a horizontal slot length 18 width 6 at (-36, -15) repeat 3 along X pitch ?",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_length": 19
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a horizontal slot length 18 width 6 at (-36, -15) repeat 3 along X pitch ? repeat 2 along Y pitch 30",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_length": 19
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a vertical slot length 17 width 5 at (-36, -15) repeat 3 along X pitch ?",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_length": 18
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "text": "Plate 118 x 68 x 9 mm. Place a vertical slot length 17 width 5 at (-36, -15) repeat 3 along X pitch ? repeat 2 along Y pitch 30",
+        "question": "What is the feature 1 pitch x? Give a length (default mm).",
+        "answer": "3.6 cm",
+        "checks": [
+          {
+            "edit": {},
+            "ok": true
+          },
+          {
+            "edit": {
+              "f1_pitch_x": 33,
+              "f1_length": 18
+            },
+            "ok": true
+          }
+        ],
+        "passed": true
+      }
+    ]
+  }
+}

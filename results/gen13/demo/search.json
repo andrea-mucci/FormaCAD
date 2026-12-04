@@ -1,0 +1,81 @@
+{
+  "method": "pair",
+  "state_sha256": "b827a23a0eab82bde09005a47d0e385a7cc94805629ae71f2041aff0959727a9",
+  "field": "f1_recess",
+  "requested_mm": 12.0,
+  "secondary_field": "thickness",
+  "secondary_mm": 10.0,
+  "tolerance_mm": 0.0,
+  "secondary_tolerance_mm": 3.0,
+  "step_mm": 0.5,
+  "failure": {
+    "ok": false,
+    "stage": "constraints",
+    "edit": null,
+    "reason": "recess must leave material below its floor",
+    "checked": []
+  },
+  "grid_points": 12,
+  "screened": 9,
+  "rejections": {
+    "nominal: recess must leave material below its floor": 9
+  },
+  "attempts": [
+    {
+      "values_mm": {
+        "f1_recess": 12.0,
+        "thickness": 12.5
+      },
+      "ok": true,
+      "checked": [
+        {
+          "edit": {},
+          "volume_mm3": 183477.273401,
+          "relative_difference": 0.0
+        }
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "values_mm": {
+        "f1_recess": 12.0,
+        "thickness": 12.5
+      },
+      "distance_mm": 2.5,
+      "command": "set pair f1_recess 12.0 thickness 12.5",
+      "changed_mm": {
+        "thickness": [
+          10.0,
+          12.5
+        ],
+        "f1_recess": [
+          3.0,
+          12.0
+        ],
+        "f2_recess": [
+          3.0,
+          12.0
+        ],
+        "f3_recess": [
+          3.0,
+          12.0
+        ],
+        "f4_recess": [
+          3.0,
+          12.0
+        ],
+        "f5_recess": [
+          3.0,
+          12.0
+        ],
+        "f6_recess": [
+          3.0,
+          12.0
+        ]
+      }
+    }
+  ],
+  "nearest_certified": true,
+  "inconclusive": false
+}

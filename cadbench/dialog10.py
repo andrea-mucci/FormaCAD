@@ -14,7 +14,19 @@ from .placement import STOCK
 
 # Deliberately narrow. A shared parameter, a reflected edge distance or an
 # angular field needs a different interpretation of "move its X by 2 mm".
-KINDS = {"hole", "boss", "rectangle", "pocket", "slot_x", "slot_y", "square"}
+KINDS = {
+    "hole",
+    "boss",
+    "rectangle",
+    "pocket",
+    "slot_x",
+    "slot_y",
+    "square",
+    "counterbore",
+    "countersink",
+    "bored_boss",
+    "recessed_boss",
+}
 ORDINALS = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth")
 NUMBER = r"(?:\d+/[1-9]\d*|\d+(?:\.\d+)?|\.\d+)"
 LENGTH = re.compile(rf'([+-]?{NUMBER})\s*(mm|cm|in|inch|inches|")?')
@@ -37,7 +49,7 @@ def fields(request):
         kind = f["kind"]
         require(
             kind in KINDS and f["mirror"] == "none" and f["x_from"] == f["y_from"] == "center",
-            "Use centered, unmirrored holes, bosses, pockets, slots, squares or windows.",
+            "Use centered, unmirrored features supported by the plate editor.",
         )
         ordinal = counts.get(kind, 0)
         counts[kind] = ordinal + 1

@@ -1,0 +1,889 @@
+{
+  "rows": [
+    {
+      "edit": {
+        "depth": 82.03125,
+        "f1_diameter": 8.0625,
+        "f1_x": -60.90625,
+        "f1_y": -8.875,
+        "f2_diameter": 14.15625,
+        "f2_height": 5.1875,
+        "f2_x": -22.78125,
+        "f3_length": 21.25,
+        "f3_width": 13.28125,
+        "f3_x": 19.3125,
+        "f3_y": 8.34375,
+        "f4_diameter": 17.375,
+        "f4_recess": 4.40625,
+        "f4_x": 62.4375,
+        "thickness": 11.46875,
+        "width": 176.5
+      },
+      "pair": 0,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "height": "f2_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f3_length",
+            "mirror": "none",
+            "width": "f3_width",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f4_recess",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 82,
+          "f1_diameter": 8,
+          "f1_x": -61,
+          "f1_y": -9,
+          "f2_diameter": 14,
+          "f2_height": 5,
+          "f2_x": -23,
+          "f3_length": 21,
+          "f3_width": 13,
+          "f3_x": 19,
+          "f3_y": 8,
+          "f4_diameter": 17,
+          "f4_recess": 4,
+          "f4_x": 62,
+          "thickness": 11,
+          "width": 176
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "exact",
+        "gen13": "exact",
+        "large": "exact",
+        "unconstrained": "exact"
+      },
+      "suite": "note",
+      "text": "Plate 176 x 82 x 11 mm. Hole diameter 8 x -61 y -9. Boss x -23 y same as feature 1 height 5 diameter 14. Window length 21 width 13 x 19 y 8. Pocket x 62 y opposite of feature 3 diameter 17 depth 4."
+    },
+    {
+      "edit": {
+        "depth": 82.03125,
+        "f1_diameter": 8.0625,
+        "f1_x": -60.90625,
+        "f1_y": -8.875,
+        "f2_diameter": 14.15625,
+        "f2_height": 5.1875,
+        "f2_x": -22.78125,
+        "f3_length": 21.25,
+        "f3_width": 13.28125,
+        "f3_x": 19.3125,
+        "f3_y": 8.34375,
+        "f4_diameter": 17.375,
+        "f4_recess": 4.40625,
+        "f4_x": 62.4375,
+        "thickness": 11.46875,
+        "width": 176.5
+      },
+      "pair": 0,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "height": "f2_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f3_length",
+            "mirror": "none",
+            "width": "f3_width",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f4_recess",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 82,
+          "f1_diameter": 8,
+          "f1_x": -61,
+          "f1_y": -9,
+          "f2_diameter": 14,
+          "f2_height": 5,
+          "f2_x": -23,
+          "f3_length": 21,
+          "f3_width": 13,
+          "f3_x": 19,
+          "f3_y": 8,
+          "f4_diameter": 17,
+          "f4_recess": 4,
+          "f4_x": 62,
+          "thickness": 11,
+          "width": 176
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "refused",
+        "gen13": "refused",
+        "large": "refused",
+        "unconstrained": "refused"
+      },
+      "suite": "conversational",
+      "text": "I'm laying out a plate 176 by 82 by 11 mm. Drill an 8 mm hole at (-61,-9). Put a boss at X -23 and tie its Y to the hole's Y. Make it 14 across and 5 tall. Open a window 21 long by 13 wide at (19,8). The pocket should be 17 across and 4 deep, at X 62 with Y tracking the negative of the window's Y."
+    },
+    {
+      "edit": {
+        "depth": 77.03125,
+        "f1_diameter": 20.0625,
+        "f1_recess": 5.09375,
+        "f1_x": 68.125,
+        "f1_y": 7.15625,
+        "f2_diameter": 11.1875,
+        "f2_x": 22.21875,
+        "f2_y": -4.75,
+        "f3_x": -21.71875,
+        "f3_y": 6.3125,
+        "f4_diameter": 16.34375,
+        "f4_height": 8.375,
+        "f4_x": -65.59375,
+        "f4_y": 4.4375,
+        "thickness": 12.46875,
+        "width": 193.5
+      },
+      "pair": 1,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 77,
+          "f1_diameter": 20,
+          "f1_recess": 5,
+          "f1_x": 68,
+          "f1_y": 7,
+          "f2_diameter": 11,
+          "f2_x": 22,
+          "f2_y": -5,
+          "f3_x": -22,
+          "f3_y": 6,
+          "f4_diameter": 16,
+          "f4_height": 8,
+          "f4_x": -66,
+          "f4_y": 4,
+          "thickness": 12,
+          "width": 193
+        },
+        "relations": {
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f2_diameter"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "exact",
+        "gen13": "exact",
+        "large": "refused",
+        "unconstrained": "exact"
+      },
+      "suite": "note",
+      "text": "Make the plate 193 wide, 77 deep and 12 thick in mm. A pocket at (68,7), depth 5, diameter 20. Hole at (22,-5), diameter 11. Hole at (-22,6), diameter matching the second. Boss at (-66,4), diameter 16, height 8."
+    },
+    {
+      "edit": {
+        "depth": 77.03125,
+        "f1_diameter": 20.0625,
+        "f1_recess": 5.09375,
+        "f1_x": 68.125,
+        "f1_y": 7.15625,
+        "f2_diameter": 11.1875,
+        "f2_x": 22.21875,
+        "f2_y": -4.75,
+        "f3_x": -21.71875,
+        "f3_y": 6.3125,
+        "f4_diameter": 16.34375,
+        "f4_height": 8.375,
+        "f4_x": -65.59375,
+        "f4_y": 4.4375,
+        "thickness": 12.46875,
+        "width": 193.5
+      },
+      "pair": 1,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f1_recess",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 77,
+          "f1_diameter": 20,
+          "f1_recess": 5,
+          "f1_x": 68,
+          "f1_y": 7,
+          "f2_diameter": 11,
+          "f2_x": 22,
+          "f2_y": -5,
+          "f3_x": -22,
+          "f3_y": 6,
+          "f4_diameter": 16,
+          "f4_height": 8,
+          "f4_x": -66,
+          "f4_y": 4,
+          "thickness": 12,
+          "width": 193
+        },
+        "relations": {
+          "f3_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f2_diameter"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "refused",
+        "gen13": "refused",
+        "large": "refused",
+        "unconstrained": "refused"
+      },
+      "suite": "conversational",
+      "text": "Going right to left on a 193 x 77 x 12 mm plate, I'd like a pocket 5 deep and 20 across centred at (68,7), then an 11 diameter hole at (22,-5). Cut another hole at (-22,6) and keep its diameter equal to that of the previous hole. Finally raise a 16 diameter boss by 8 at (-66,4)."
+    },
+    {
+      "edit": {
+        "depth": 85.03125,
+        "f1_length": 20.0625,
+        "f1_width": 10.09375,
+        "f1_x": -79.875,
+        "f1_y": 6.15625,
+        "f2_diameter": 13.1875,
+        "f2_height": 7.21875,
+        "f2_x": -40.75,
+        "f2_y": 0.28125,
+        "f3_diameter": 9.3125,
+        "f3_x": 0.34375,
+        "f3_y": -9.625,
+        "f4_diameter": 15.40625,
+        "f4_recess": 4.4375,
+        "f4_x": 39.46875,
+        "f4_y": 11.5,
+        "f5_width": 12.53125,
+        "f5_x": 79.5625,
+        "thickness": 13.59375,
+        "width": 218.625
+      },
+      "pair": 2,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "f1_length",
+            "mirror": "none",
+            "width": "f1_width",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "height": "f2_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f4_recess",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f5_length",
+            "mirror": "none",
+            "width": "f5_width",
+            "x": "f5_x",
+            "x_from": "center",
+            "y": "f5_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 85,
+          "f1_length": 20,
+          "f1_width": 10,
+          "f1_x": -80,
+          "f1_y": 6,
+          "f2_diameter": 13,
+          "f2_height": 7,
+          "f2_x": -41,
+          "f2_y": 0,
+          "f3_diameter": 9,
+          "f3_x": 0,
+          "f3_y": -10,
+          "f4_diameter": 15,
+          "f4_recess": 4,
+          "f4_x": 39,
+          "f4_y": 11,
+          "f5_width": 12,
+          "f5_x": 79,
+          "thickness": 13,
+          "width": 218
+        },
+        "relations": {
+          "f5_length": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_length"
+          },
+          "f5_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "exact",
+        "gen13": "exact",
+        "large": "exact",
+        "unconstrained": "exact"
+      },
+      "suite": "note",
+      "text": "Plate 218 x 85 x 13 mm. Window x -80 y 6 length 20 width 10. Boss x -41 y 0 diameter 13 height 7. Hole x 0 y -10 diameter 9. Pocket x 39 y 11 diameter 15 depth 4. Window x 79 y linked to feature 1 length linked to feature 1 width 12."
+    },
+    {
+      "edit": {
+        "depth": 85.03125,
+        "f1_length": 20.0625,
+        "f1_width": 10.09375,
+        "f1_x": -79.875,
+        "f1_y": 6.15625,
+        "f2_diameter": 13.1875,
+        "f2_height": 7.21875,
+        "f2_x": -40.75,
+        "f2_y": 0.28125,
+        "f3_diameter": 9.3125,
+        "f3_x": 0.34375,
+        "f3_y": -9.625,
+        "f4_diameter": 15.40625,
+        "f4_recess": 4.4375,
+        "f4_x": 39.46875,
+        "f4_y": 11.5,
+        "f5_width": 12.53125,
+        "f5_x": 79.5625,
+        "thickness": 13.59375,
+        "width": 218.625
+      },
+      "pair": 2,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "kind": "rectangle",
+            "length": "f1_length",
+            "mirror": "none",
+            "width": "f1_width",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "height": "f2_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f4_recess",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f5_length",
+            "mirror": "none",
+            "width": "f5_width",
+            "x": "f5_x",
+            "x_from": "center",
+            "y": "f5_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 85,
+          "f1_length": 20,
+          "f1_width": 10,
+          "f1_x": -80,
+          "f1_y": 6,
+          "f2_diameter": 13,
+          "f2_height": 7,
+          "f2_x": -41,
+          "f2_y": 0,
+          "f3_diameter": 9,
+          "f3_x": 0,
+          "f3_y": -10,
+          "f4_diameter": 15,
+          "f4_recess": 4,
+          "f4_x": 39,
+          "f4_y": 11,
+          "f5_width": 12,
+          "f5_x": 79,
+          "thickness": 13,
+          "width": 218
+        },
+        "relations": {
+          "f5_length": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_length"
+          },
+          "f5_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "refused",
+        "gen13": "refused",
+        "large": "refused",
+        "unconstrained": "refused"
+      },
+      "suite": "conversational",
+      "text": "For a plate 218 mm wide and 85 mm deep, use 13 mm stock. From the centre, cut a through window 20 long and 10 wide at (-80,6). Add a boss 7 tall and 13 across at (-41,0). I need a 9 mm hole at (0,-10) and a round pocket 15 across, 4 deep at (39,11). Finish with a second window at X 79, width 12. Link its Y and length to the corresponding dimensions of the first window."
+    },
+    {
+      "edit": {
+        "depth": 90.03125,
+        "f1_diameter": 12.0625,
+        "f1_height": 6.09375,
+        "f1_x": -59.875,
+        "f1_y": 10.15625,
+        "f2_diameter": 16.1875,
+        "f2_recess": 5.21875,
+        "f2_x": -19.75,
+        "f2_y": -6.71875,
+        "f3_diameter": 12.3125,
+        "f3_x": 20.34375,
+        "f3_y": 3.375,
+        "f4_diameter": 10.40625,
+        "f4_x": 60.4375,
+        "thickness": 14.46875,
+        "width": 184.5
+      },
+      "pair": 3,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 90,
+          "f1_diameter": 12,
+          "f1_height": 6,
+          "f1_x": -60,
+          "f1_y": 10,
+          "f2_diameter": 16,
+          "f2_recess": 5,
+          "f2_x": -20,
+          "f2_y": -7,
+          "f3_diameter": 12,
+          "f3_x": 20,
+          "f3_y": 3,
+          "f4_diameter": 10,
+          "f4_x": 60,
+          "thickness": 14,
+          "width": 184
+        },
+        "relations": {
+          "f3_height": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_height"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "exact",
+        "gen13": "exact",
+        "large": "exact",
+        "unconstrained": "exact"
+      },
+      "suite": "note",
+      "text": "Plate 184 x 90 x 14 mm. Boss diameter 12 height 6 at (-60,10). Pocket diameter 16 depth 5 at (-20,-7). Boss diameter 12 height tied to the first at (20,3). Hole diameter 10 x 60 y opposite of the first."
+    },
+    {
+      "edit": {
+        "depth": 90.03125,
+        "f1_diameter": 12.0625,
+        "f1_height": 6.09375,
+        "f1_x": -59.875,
+        "f1_y": 10.15625,
+        "f2_diameter": 16.1875,
+        "f2_recess": 5.21875,
+        "f2_x": -19.75,
+        "f2_y": -6.71875,
+        "f3_diameter": 12.3125,
+        "f3_x": 20.34375,
+        "f3_y": 3.375,
+        "f4_diameter": 10.40625,
+        "f4_x": 60.4375,
+        "thickness": 14.46875,
+        "width": 184.5
+      },
+      "pair": 3,
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "height": "f1_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f2_recess",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "height": "f3_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 90,
+          "f1_diameter": 12,
+          "f1_height": 6,
+          "f1_x": -60,
+          "f1_y": 10,
+          "f2_diameter": 16,
+          "f2_recess": 5,
+          "f2_x": -20,
+          "f2_y": -7,
+          "f3_diameter": 12,
+          "f3_x": 20,
+          "f3_y": 3,
+          "f4_diameter": 10,
+          "f4_x": 60,
+          "thickness": 14,
+          "width": 184
+        },
+        "relations": {
+          "f3_height": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_height"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "scores": {
+        "diverse": "refused",
+        "gen13": "refused",
+        "large": "refused",
+        "unconstrained": "refused"
+      },
+      "suite": "conversational",
+      "text": "All dimensions in mm. My plate is 184 across and 90 deep with thickness 14. I want a boss at (-60,10), 12 in diameter and 6 tall. Sink a pocket 5 deep at (-20,-7) with diameter 16. At (20,3) make another boss with its own diameter of 12 but tie its height to the first boss. The last feature is a hole of diameter 10 at X 60. Its Y should always be the negative of the first boss's Y."
+    }
+  ],
+  "scope": "Assistant-written paired examples authored after freezing inference. Four graphs, each checked before and after an edit. Exact graph plus replay. No human evaluation.",
+  "totals": {
+    "conversational": {
+      "diverse": {
+        "refused": 4
+      },
+      "gen13": {
+        "refused": 4
+      },
+      "large": {
+        "refused": 4
+      },
+      "unconstrained": {
+        "refused": 4
+      }
+    },
+    "note": {
+      "diverse": {
+        "exact": 4
+      },
+      "gen13": {
+        "exact": 4
+      },
+      "large": {
+        "exact": 3,
+        "refused": 1
+      },
+      "unconstrained": {
+        "exact": 4
+      }
+    }
+  },
+  "weights": {
+    "model12.pt": "8f178e50585d2d63441713b7a2817d03cbbb9ab9a5244caa84b9341bdb4baad5",
+    "model12_diverse.pt": "8a6c5afdd2890fc2c2f3e58313a638776884d9a47e0f7ed0fdc1bafb73054f3f",
+    "model13.pt": "0322041c20d92e85c0dc8dd006b2ff6d9acdf11f003a87a820fcbe45f5b5d97b"
+  }
+}

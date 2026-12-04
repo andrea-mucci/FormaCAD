@@ -1,0 +1,6228 @@
+{
+  "diagonal": {
+    "rows": [
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 12,
+              "f1_x": -80,
+              "f1_y": -12,
+              "f2_diameter": 12,
+              "f2_x": -40,
+              "f2_y": -4.199999999999999,
+              "f3_height": 5,
+              "f3_x": 0,
+              "f4_diameter": 17,
+              "f4_recess": 2,
+              "f4_x": 40,
+              "f4_y": 9,
+              "f5_diameter": 18,
+              "f5_recess": 3,
+              "f5_x": 80,
+              "f5_y": -5,
+              "thickness": 10,
+              "width": 210
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -39,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -30.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 33,
+          "solid_pairs": 1,
+          "values": [
+            -30.5
+          ]
+        },
+        "single": {
+          "checks": 34,
+          "solid_pairs": 1,
+          "values": [
+            -30.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 12,
+              "f1_x": -100,
+              "f1_y": -12,
+              "f2_diameter": 12,
+              "f2_x": -60,
+              "f2_y": -1.8000000000000007,
+              "f3_height": 5,
+              "f3_x": -20,
+              "f4_diameter": 17,
+              "f4_recess": 4,
+              "f4_x": 20,
+              "f4_y": -6,
+              "f5_diameter": 20,
+              "f5_recess": 2,
+              "f5_x": 60,
+              "f5_y": 2,
+              "f6_diameter": 19,
+              "f6_recess": 4,
+              "f6_x": 100,
+              "f6_y": 11,
+              "thickness": 10,
+              "width": 250
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -62,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -66.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 17,
+          "solid_pairs": 1,
+          "values": [
+            -66.5
+          ]
+        },
+        "single": {
+          "checks": 18,
+          "solid_pairs": 1,
+          "values": [
+            -66.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 12,
+              "f1_x": -120,
+              "f1_y": -12,
+              "f2_diameter": 18,
+              "f2_x": -80,
+              "f2_y": 0.75,
+              "f3_height": 5,
+              "f3_x": -40,
+              "f4_diameter": 13,
+              "f4_recess": 3,
+              "f4_x": 0,
+              "f4_y": 2,
+              "f5_diameter": 17,
+              "f5_recess": 3,
+              "f5_x": 40,
+              "f5_y": -2,
+              "f6_diameter": 16,
+              "f6_recess": 2,
+              "f6_x": 80,
+              "f6_y": -1,
+              "f7_diameter": 14,
+              "f7_recess": 4,
+              "f7_x": 120,
+              "f7_y": 2,
+              "thickness": 10,
+              "width": 290
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -78,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -72.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 23,
+          "solid_pairs": 1,
+          "values": [
+            -72.0
+          ]
+        },
+        "single": {
+          "checks": 24,
+          "solid_pairs": 1,
+          "values": [
+            -72.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f8_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f8_recess",
+                "x": "f8_x",
+                "x_from": "center",
+                "y": "f8_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 14,
+              "f1_x": -140,
+              "f1_y": -12,
+              "f2_diameter": 18,
+              "f2_x": -100,
+              "f2_y": 1.5999999999999996,
+              "f3_height": 5,
+              "f3_x": -60,
+              "f4_diameter": 16,
+              "f4_recess": 3,
+              "f4_x": -20,
+              "f4_y": -12,
+              "f5_diameter": 17,
+              "f5_recess": 2,
+              "f5_x": 20,
+              "f5_y": 0,
+              "f6_diameter": 12,
+              "f6_recess": 4,
+              "f6_x": 60,
+              "f6_y": 5,
+              "f7_diameter": 12,
+              "f7_recess": 6,
+              "f7_x": 100,
+              "f7_y": -12,
+              "f8_diameter": 14,
+              "f8_recess": 3,
+              "f8_x": 140,
+              "f8_y": 0,
+              "thickness": 10,
+              "width": 330
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -102,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -108.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 25,
+          "solid_pairs": 1,
+          "values": [
+            -108.5
+          ]
+        },
+        "single": {
+          "checks": 26,
+          "solid_pairs": 1,
+          "values": [
+            -108.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 14,
+              "f1_x": -80,
+              "f1_y": -12,
+              "f2_length": 12,
+              "f2_width": 12,
+              "f2_x": -40,
+              "f2_y": -1.4500000000000002,
+              "f3_height": 5,
+              "f3_x": 0,
+              "f4_diameter": 11,
+              "f4_recess": 4,
+              "f4_x": 40,
+              "f4_y": -3,
+              "f5_diameter": 13,
+              "f5_recess": 2,
+              "f5_x": 80,
+              "f5_y": 7,
+              "thickness": 10,
+              "width": 210
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -46,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -52.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 21,
+          "solid_pairs": 1,
+          "values": [
+            -51.5
+          ]
+        },
+        "single": {
+          "checks": 22,
+          "solid_pairs": 1,
+          "values": [
+            -51.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 18,
+              "f1_x": -100,
+              "f1_y": -12,
+              "f2_length": 12,
+              "f2_width": 12,
+              "f2_x": -60,
+              "f2_y": 2.549999999999999,
+              "f3_height": 5,
+              "f3_x": -20,
+              "f4_diameter": 10,
+              "f4_recess": 2,
+              "f4_x": 20,
+              "f4_y": 9,
+              "f5_diameter": 20,
+              "f5_recess": 6,
+              "f5_x": 60,
+              "f5_y": -7,
+              "f6_diameter": 15,
+              "f6_recess": 3,
+              "f6_x": 100,
+              "f6_y": 11,
+              "thickness": 10,
+              "width": 250
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -66,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -70.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 11,
+          "solid_pairs": 1,
+          "values": [
+            -69.0
+          ]
+        },
+        "single": {
+          "checks": 12,
+          "solid_pairs": 1,
+          "values": [
+            -69.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 16,
+              "f1_x": -120,
+              "f1_y": -12,
+              "f2_length": 18,
+              "f2_width": 18,
+              "f2_x": -80,
+              "f2_y": 3.0,
+              "f3_height": 5,
+              "f3_x": -40,
+              "f4_diameter": 14,
+              "f4_recess": 6,
+              "f4_x": 0,
+              "f4_y": -8,
+              "f5_diameter": 18,
+              "f5_recess": 2,
+              "f5_x": 40,
+              "f5_y": -10,
+              "f6_diameter": 20,
+              "f6_recess": 3,
+              "f6_x": 80,
+              "f6_y": -1,
+              "f7_diameter": 17,
+              "f7_recess": 5,
+              "f7_x": 120,
+              "f7_y": -3,
+              "thickness": 10,
+              "width": 290
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -88,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -96.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 25,
+          "solid_pairs": 1,
+          "values": [
+            -94.5
+          ]
+        },
+        "single": {
+          "checks": 26,
+          "solid_pairs": 1,
+          "values": [
+            -94.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f8_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f8_recess",
+                "x": "f8_x",
+                "x_from": "center",
+                "y": "f8_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 10,
+              "f1_x": -140,
+              "f1_y": -12,
+              "f2_length": 12,
+              "f2_width": 12,
+              "f2_x": -100,
+              "f2_y": -2.25,
+              "f3_height": 5,
+              "f3_x": -60,
+              "f4_diameter": 13,
+              "f4_recess": 2,
+              "f4_x": -20,
+              "f4_y": 2,
+              "f5_diameter": 14,
+              "f5_recess": 5,
+              "f5_x": 20,
+              "f5_y": -6,
+              "f6_diameter": 12,
+              "f6_recess": 2,
+              "f6_x": 60,
+              "f6_y": -1,
+              "f7_diameter": 10,
+              "f7_recess": 4,
+              "f7_x": 100,
+              "f7_y": -9,
+              "f8_diameter": 20,
+              "f8_recess": 6,
+              "f8_x": 140,
+              "f8_y": 1,
+              "thickness": 10,
+              "width": 330
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -106,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -110.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 13,
+          "solid_pairs": 1,
+          "values": [
+            -109.5
+          ]
+        },
+        "single": {
+          "checks": 14,
+          "solid_pairs": 1,
+          "values": [
+            -109.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 18,
+              "f1_x": -80,
+              "f1_y": -12,
+              "f2_diameter": 18,
+              "f2_x": -40,
+              "f2_y": 5.099999999999998,
+              "f3_height": 5,
+              "f3_x": 0,
+              "f4_diameter": 18,
+              "f4_recess": 6,
+              "f4_x": 40,
+              "f4_y": 10,
+              "f5_diameter": 17,
+              "f5_recess": 2,
+              "f5_x": 80,
+              "f5_y": 6,
+              "thickness": 10,
+              "width": 210
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -41,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -46.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 19,
+          "solid_pairs": 1,
+          "values": [
+            -46.0
+          ]
+        },
+        "single": {
+          "checks": 20,
+          "solid_pairs": 1,
+          "values": [
+            -46.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 16,
+              "f1_x": -100,
+              "f1_y": -12,
+              "f2_diameter": 12,
+              "f2_x": -60,
+              "f2_y": -0.09999999999999964,
+              "f3_height": 5,
+              "f3_x": -20,
+              "f4_diameter": 18,
+              "f4_recess": 5,
+              "f4_x": 20,
+              "f4_y": 12,
+              "f5_diameter": 19,
+              "f5_recess": 4,
+              "f5_x": 60,
+              "f5_y": 12,
+              "f6_diameter": 14,
+              "f6_recess": 4,
+              "f6_x": 100,
+              "f6_y": 2,
+              "thickness": 10,
+              "width": 250
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -61,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -67.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 25,
+          "solid_pairs": 1,
+          "values": [
+            -67.5
+          ]
+        },
+        "single": {
+          "checks": 26,
+          "solid_pairs": 1,
+          "values": [
+            -67.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 14,
+              "f1_x": -120,
+              "f1_y": -12,
+              "f2_diameter": 18,
+              "f2_x": -80,
+              "f2_y": 1.5999999999999996,
+              "f3_height": 5,
+              "f3_x": -40,
+              "f4_diameter": 14,
+              "f4_recess": 5,
+              "f4_x": 0,
+              "f4_y": 3,
+              "f5_diameter": 10,
+              "f5_recess": 2,
+              "f5_x": 40,
+              "f5_y": -9,
+              "f6_diameter": 13,
+              "f6_recess": 5,
+              "f6_x": 80,
+              "f6_y": -2,
+              "f7_diameter": 20,
+              "f7_recess": 2,
+              "f7_x": 120,
+              "f7_y": 7,
+              "thickness": 10,
+              "width": 290
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -82,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -88.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 25,
+          "solid_pairs": 1,
+          "values": [
+            -88.5
+          ]
+        },
+        "single": {
+          "checks": 26,
+          "solid_pairs": 1,
+          "values": [
+            -88.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f8_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f8_recess",
+                "x": "f8_x",
+                "x_from": "center",
+                "y": "f8_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 12,
+              "f1_x": -140,
+              "f1_y": -12,
+              "f2_diameter": 16,
+              "f2_x": -100,
+              "f2_y": 1.299999999999999,
+              "f3_height": 5,
+              "f3_x": -60,
+              "f4_diameter": 16,
+              "f4_recess": 6,
+              "f4_x": -20,
+              "f4_y": -12,
+              "f5_diameter": 11,
+              "f5_recess": 6,
+              "f5_x": 20,
+              "f5_y": 11,
+              "f6_diameter": 13,
+              "f6_recess": 3,
+              "f6_x": 60,
+              "f6_y": 4,
+              "f7_diameter": 10,
+              "f7_recess": 3,
+              "f7_x": 100,
+              "f7_y": -2,
+              "f8_diameter": 12,
+              "f8_recess": 3,
+              "f8_x": 140,
+              "f8_y": 2,
+              "thickness": 10,
+              "width": 330
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -102,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -104.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 9,
+          "solid_pairs": 1,
+          "values": [
+            -104.5
+          ]
+        },
+        "single": {
+          "checks": 10,
+          "solid_pairs": 1,
+          "values": [
+            -104.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 12,
+              "f1_x": -80,
+              "f1_y": -12,
+              "f2_length": 18,
+              "f2_width": 18,
+              "f2_x": -40,
+              "f2_y": 0.9000000000000004,
+              "f3_height": 5,
+              "f3_x": 0,
+              "f4_diameter": 19,
+              "f4_recess": 6,
+              "f4_x": 40,
+              "f4_y": 3,
+              "f5_diameter": 11,
+              "f5_recess": 6,
+              "f5_x": 80,
+              "f5_y": 2,
+              "thickness": 10,
+              "width": 210
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -48,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -54.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 23,
+          "solid_pairs": 1,
+          "values": [
+            -54.0
+          ]
+        },
+        "single": {
+          "checks": 24,
+          "solid_pairs": 1,
+          "values": [
+            -54.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 18,
+              "f1_x": -100,
+              "f1_y": -12,
+              "f2_length": 12,
+              "f2_width": 12,
+              "f2_x": -60,
+              "f2_y": 1.6499999999999995,
+              "f3_height": 5,
+              "f3_x": -20,
+              "f4_diameter": 11,
+              "f4_recess": 6,
+              "f4_x": 20,
+              "f4_y": 12,
+              "f5_diameter": 20,
+              "f5_recess": 6,
+              "f5_x": 60,
+              "f5_y": -7,
+              "f6_diameter": 12,
+              "f6_recess": 4,
+              "f6_x": 100,
+              "f6_y": -11,
+              "thickness": 10,
+              "width": 250
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -66,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -71.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 19,
+          "solid_pairs": 1,
+          "values": [
+            -71.0
+          ]
+        },
+        "single": {
+          "checks": 20,
+          "solid_pairs": 1,
+          "values": [
+            -71.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 18,
+              "f1_x": -120,
+              "f1_y": -12,
+              "f2_length": 20,
+              "f2_width": 20,
+              "f2_x": -80,
+              "f2_y": 4.75,
+              "f3_height": 5,
+              "f3_x": -40,
+              "f4_diameter": 19,
+              "f4_recess": 4,
+              "f4_x": 0,
+              "f4_y": -5,
+              "f5_diameter": 20,
+              "f5_recess": 6,
+              "f5_x": 40,
+              "f5_y": 9,
+              "f6_diameter": 12,
+              "f6_recess": 6,
+              "f6_x": 80,
+              "f6_y": -1,
+              "f7_diameter": 15,
+              "f7_recess": 5,
+              "f7_x": 120,
+              "f7_y": 0,
+              "thickness": 10,
+              "width": 290
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -89,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -97.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 27,
+          "solid_pairs": 1,
+          "values": [
+            -96.0
+          ]
+        },
+        "single": {
+          "checks": 28,
+          "solid_pairs": 1,
+          "values": [
+            -96.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f8_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f8_recess",
+                "x": "f8_x",
+                "x_from": "center",
+                "y": "f8_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 14,
+              "f1_x": -140,
+              "f1_y": -12,
+              "f2_length": 20,
+              "f2_width": 20,
+              "f2_x": -100,
+              "f2_y": 2.55,
+              "f3_height": 5,
+              "f3_x": -60,
+              "f4_diameter": 19,
+              "f4_recess": 3,
+              "f4_x": -20,
+              "f4_y": 2,
+              "f5_diameter": 10,
+              "f5_recess": 6,
+              "f5_x": 20,
+              "f5_y": 4,
+              "f6_diameter": 13,
+              "f6_recess": 5,
+              "f6_x": 60,
+              "f6_y": 4,
+              "f7_diameter": 18,
+              "f7_recess": 4,
+              "f7_x": 100,
+              "f7_y": -9,
+              "f8_diameter": 17,
+              "f8_recess": 6,
+              "f8_x": 140,
+              "f8_y": -1,
+              "thickness": 10,
+              "width": 330
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -111,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -116.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 17,
+          "solid_pairs": 1,
+          "values": [
+            -115.5
+          ]
+        },
+        "single": {
+          "checks": 18,
+          "solid_pairs": 1,
+          "values": [
+            -115.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 20,
+              "f1_x": -80,
+              "f1_y": -12,
+              "f2_diameter": 12,
+              "f2_x": -40,
+              "f2_y": 0.0,
+              "f3_height": 5,
+              "f3_x": 0,
+              "f4_diameter": 17,
+              "f4_recess": 3,
+              "f4_x": 40,
+              "f4_y": -3,
+              "f5_diameter": 10,
+              "f5_recess": 5,
+              "f5_x": 80,
+              "f5_y": -11,
+              "thickness": 10,
+              "width": 210
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -39,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -29.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 39,
+          "solid_pairs": 1,
+          "values": [
+            -29.0
+          ]
+        },
+        "single": {
+          "checks": 40,
+          "solid_pairs": 1,
+          "values": [
+            -29.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 20,
+              "f1_x": -100,
+              "f1_y": -12,
+              "f2_diameter": 16,
+              "f2_x": -60,
+              "f2_y": 3.299999999999999,
+              "f3_height": 5,
+              "f3_x": -20,
+              "f4_diameter": 18,
+              "f4_recess": 3,
+              "f4_x": 20,
+              "f4_y": 6,
+              "f5_diameter": 13,
+              "f5_recess": 5,
+              "f5_x": 60,
+              "f5_y": -9,
+              "f6_diameter": 14,
+              "f6_recess": 2,
+              "f6_x": 100,
+              "f6_y": 8,
+              "thickness": 10,
+              "width": 250
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -61,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            -70.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 35,
+          "solid_pairs": 1,
+          "values": [
+            -70.0
+          ]
+        },
+        "single": {
+          "checks": 36,
+          "solid_pairs": 1,
+          "values": [
+            -70.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 10,
+              "f1_x": -120,
+              "f1_y": -12,
+              "f2_diameter": 16,
+              "f2_x": -80,
+              "f2_y": -3.549999999999999,
+              "f3_height": 5,
+              "f3_x": -40,
+              "f4_diameter": 18,
+              "f4_recess": 5,
+              "f4_x": 0,
+              "f4_y": -1,
+              "f5_diameter": 17,
+              "f5_recess": 6,
+              "f5_x": 40,
+              "f5_y": -7,
+              "f6_diameter": 11,
+              "f6_recess": 3,
+              "f6_x": 80,
+              "f6_y": 0,
+              "f7_diameter": 14,
+              "f7_recess": 6,
+              "f7_x": 120,
+              "f7_y": -12,
+              "thickness": 10,
+              "width": 290
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -81,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -90.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 35,
+          "solid_pairs": 1,
+          "values": [
+            -90.0
+          ]
+        },
+        "single": {
+          "checks": 36,
+          "solid_pairs": 1,
+          "values": [
+            -90.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "two circles",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f8_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f8_recess",
+                "x": "f8_x",
+                "x_from": "center",
+                "y": "f8_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 20,
+              "f1_x": -140,
+              "f1_y": -12,
+              "f2_diameter": 20,
+              "f2_x": -100,
+              "f2_y": 1.0,
+              "f3_height": 5,
+              "f3_x": -60,
+              "f4_diameter": 10,
+              "f4_recess": 5,
+              "f4_x": -20,
+              "f4_y": 12,
+              "f5_diameter": 12,
+              "f5_recess": 6,
+              "f5_x": 20,
+              "f5_y": 10,
+              "f6_diameter": 15,
+              "f6_recess": 6,
+              "f6_x": 60,
+              "f6_y": -10,
+              "f7_diameter": 14,
+              "f7_recess": 3,
+              "f7_x": 100,
+              "f7_y": 5,
+              "f8_diameter": 18,
+              "f8_recess": 3,
+              "f8_x": 140,
+              "f8_y": 0,
+              "thickness": 10,
+              "width": 330
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -99,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -84.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 57,
+          "solid_pairs": 1,
+          "values": [
+            -84.5
+          ]
+        },
+        "single": {
+          "checks": 58,
+          "solid_pairs": 1,
+          "values": [
+            -84.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 16,
+              "f1_x": -80,
+              "f1_y": -12,
+              "f2_length": 12,
+              "f2_width": 12,
+              "f2_x": -40,
+              "f2_y": 1.5999999999999996,
+              "f3_height": 5,
+              "f3_x": 0,
+              "f4_diameter": 16,
+              "f4_recess": 2,
+              "f4_x": 40,
+              "f4_y": -2,
+              "f5_diameter": 18,
+              "f5_recess": 2,
+              "f5_x": 80,
+              "f5_y": -6,
+              "thickness": 10,
+              "width": 210
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -45,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -49.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 15,
+          "solid_pairs": 1,
+          "values": [
+            -49.0
+          ]
+        },
+        "single": {
+          "checks": 16,
+          "solid_pairs": 1,
+          "values": [
+            -49.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 16,
+              "f1_x": -100,
+              "f1_y": -12,
+              "f2_length": 12,
+              "f2_width": 12,
+              "f2_x": -60,
+              "f2_y": -0.7999999999999998,
+              "f3_height": 5,
+              "f3_x": -20,
+              "f4_diameter": 17,
+              "f4_recess": 5,
+              "f4_x": 20,
+              "f4_y": -4,
+              "f5_diameter": 16,
+              "f5_recess": 3,
+              "f5_x": 60,
+              "f5_y": 1,
+              "f6_diameter": 14,
+              "f6_recess": 3,
+              "f6_x": 100,
+              "f6_y": -4,
+              "thickness": 10,
+              "width": 250
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -66,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -73.0
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 25,
+          "solid_pairs": 1,
+          "values": [
+            -72.5
+          ]
+        },
+        "single": {
+          "checks": 26,
+          "solid_pairs": 1,
+          "values": [
+            -72.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 10,
+              "f1_x": -120,
+              "f1_y": -12,
+              "f2_length": 16,
+              "f2_width": 16,
+              "f2_x": -80,
+              "f2_y": -0.25,
+              "f3_height": 5,
+              "f3_x": -40,
+              "f4_diameter": 18,
+              "f4_recess": 4,
+              "f4_x": 0,
+              "f4_y": 4,
+              "f5_diameter": 20,
+              "f5_recess": 4,
+              "f5_x": 40,
+              "f5_y": -8,
+              "f6_diameter": 15,
+              "f6_recess": 2,
+              "f6_x": 80,
+              "f6_y": 6,
+              "f7_diameter": 13,
+              "f7_recess": 5,
+              "f7_x": 120,
+              "f7_y": 8,
+              "thickness": 10,
+              "width": 290
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -89,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -92.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 9,
+          "solid_pairs": 1,
+          "values": [
+            -91.5
+          ]
+        },
+        "single": {
+          "checks": 10,
+          "solid_pairs": 1,
+          "values": [
+            -91.5
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "window corner",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f3_diameter",
+                "height": "f3_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f4_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f4_recess",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f5_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f5_recess",
+                "x": "f5_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f6_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f6_recess",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f7_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f7_recess",
+                "x": "f7_x",
+                "x_from": "center",
+                "y": "f7_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f8_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f8_recess",
+                "x": "f8_x",
+                "x_from": "center",
+                "y": "f8_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 86,
+              "f1_diameter": 16,
+              "f1_x": -140,
+              "f1_y": -12,
+              "f2_length": 20,
+              "f2_width": 20,
+              "f2_x": -100,
+              "f2_y": 4.0,
+              "f3_height": 5,
+              "f3_x": -60,
+              "f4_diameter": 18,
+              "f4_recess": 6,
+              "f4_x": -20,
+              "f4_y": -3,
+              "f5_diameter": 20,
+              "f5_recess": 4,
+              "f5_x": 20,
+              "f5_y": 8,
+              "f6_diameter": 12,
+              "f6_recess": 4,
+              "f6_x": 60,
+              "f6_y": -6,
+              "f7_diameter": 15,
+              "f7_recess": 6,
+              "f7_x": 100,
+              "f7_y": -2,
+              "f8_diameter": 12,
+              "f8_recess": 3,
+              "f8_x": 140,
+              "f8_y": 12,
+              "thickness": 10,
+              "width": 330
+            },
+            "relations": {
+              "f3_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              },
+              "f3_y": {
+                "offset": 0,
+                "scale": -1,
+                "source": "f1_y"
+              }
+            }
+          },
+          "step": 0.5,
+          "target": -109,
+          "tolerance": 24
+        },
+        "learned": {
+          "checks": 2,
+          "solid_pairs": 1,
+          "values": [
+            -116.5
+          ]
+        },
+        "pair": {
+          "certified": true,
+          "checks": 1,
+          "screened": 25,
+          "solid_pairs": 1,
+          "values": [
+            -115.5
+          ]
+        },
+        "single": {
+          "checks": 26,
+          "solid_pairs": 1,
+          "values": [
+            -115.5
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "learned": {
+        "checks": 50,
+        "choices": 24,
+        "found": 24,
+        "same_as_reference": 13,
+        "solid_pairs": 24
+      },
+      "n": 24,
+      "pair": {
+        "certified": 24,
+        "checks": 24,
+        "choices": 24,
+        "found": 24,
+        "same_as_reference": 24,
+        "screened": 572,
+        "solid_pairs": 24
+      },
+      "single": {
+        "checks": 596,
+        "choices": 24,
+        "found": 24,
+        "same_as_reference": 24,
+        "solid_pairs": 24
+      }
+    }
+  },
+  "learned_weights_sha256": "7769790321cff76976bd9ed27e104f8847639ee7d04b7db8f86c71ab5a71bebc",
+  "paired": {
+    "rows": [
+      {
+        "case": {
+          "family": "counterbore",
+          "key": "f1_diameter",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "counterbore",
+                "mirror": "none",
+                "mouth": "f1_mouth",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 6,
+              "f1_mouth": 14,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_mouth",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 15,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 1,
+          "values": [
+            [
+              14,
+              15
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: mouth must exceed bore radius by more than 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              14.0,
+              15.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "countersink",
+          "key": "f1_mouth",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "countersink",
+                "mirror": "none",
+                "mouth": "f1_mouth",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 6,
+              "f1_mouth": 14,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 5,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 1,
+          "values": [
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: mouth must exceed bore radius by more than 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              6.0,
+              5.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "boss wall",
+          "key": "f1_bore",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "bore": "f1_bore",
+                "diameter": "f1_diameter",
+                "height": "f1_height",
+                "kind": "bored_boss",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_bore": 6,
+              "f1_diameter": 16,
+              "f1_height": 5,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 17,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 1,
+          "values": [
+            [
+              16,
+              17
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: boss wall must exceed 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              16.0,
+              17.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "boss floor",
+          "key": "f1_recess",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "bore": "f1_bore",
+                "diameter": "f1_diameter",
+                "height": "f1_height",
+                "kind": "recessed_boss",
+                "mirror": "none",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_bore": 6,
+              "f1_diameter": 16,
+              "f1_height": 5,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_height",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 15,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 1,
+          "values": [
+            [
+              14,
+              6
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: boss recess must leave a floor": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              14.0,
+              6.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "slot",
+          "key": "f1_width",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "kind": "slot_y",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_length": 18,
+              "f1_width": 8,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_length",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 20,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 0,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "pair": {
+          "accepted_and_undone": 0,
+          "certified": false,
+          "checks": 0,
+          "reasons": {
+            "nominal: slot needs straight sides": 8
+          },
+          "screened": 8,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "edge",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "width",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 55,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 1,
+          "values": [
+            [
+              54,
+              119
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              54.0,
+              119.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "linked diameters",
+          "key": "f1_diameter",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "height": "f2_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": -15,
+              "f1_y": 0,
+              "f2_height": 4,
+              "f2_x": 43,
+              "f2_y": 0,
+              "thickness": 9,
+              "width": 118
+            },
+            "relations": {
+              "f2_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              }
+            }
+          },
+          "second": "f2_x",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 34,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 1,
+          "values": [
+            [
+              33,
+              42
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              33.0,
+              42.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "saved thickness",
+          "key": "f1_recess",
+          "request": {
+            "edits": [
+              {
+                "thickness": 7
+              }
+            ],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "thickness",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 8,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 0,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "pair": {
+          "accepted_and_undone": 0,
+          "certified": false,
+          "checks": 0,
+          "reasons": {
+            "edit 1: recess must leave material below its floor": 5,
+            "nominal: recess must leave material below its floor": 3
+          },
+          "screened": 8,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "saved width",
+          "key": "f1_x",
+          "request": {
+            "edits": [
+              {
+                "width": 100
+              }
+            ],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 46,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 2,
+          "values": [
+            [
+              45,
+              9
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "edit 1: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 2,
+          "values": [
+            [
+              45.0,
+              9.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "round contact",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 12,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_diameter": 12,
+              "f2_x": 0,
+              "f2_y": 10,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": -3,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 0,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "pair": {
+          "accepted_and_undone": 0,
+          "certified": false,
+          "checks": 0,
+          "reasons": {
+            "nominal: overlapping inner profiles": 8
+          },
+          "screened": 8,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "corner contact",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 12,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_length": 10,
+              "f2_width": 10,
+              "f2_x": 0,
+              "f2_y": 9,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": -8,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 1,
+          "solid_pairs": 1,
+          "values": [
+            [
+              -9,
+              -1
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: overlapping inner profiles": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              -9.0,
+              -1.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "coincident",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 2,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_diameter": 2,
+              "f2_x": 0,
+              "f2_y": 0,
+              "thickness": 9,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 1,
+          "step": 1,
+          "target": 0,
+          "tolerance": 1
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 8,
+          "distance_first_checks": 8,
+          "feasible": 0,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "pair": {
+          "accepted_and_undone": 0,
+          "certified": false,
+          "checks": 0,
+          "reasons": {
+            "nominal: overlapping inner profiles": 8
+          },
+          "screened": 8,
+          "solid_pairs": 0,
+          "values": []
+        },
+        "single": {
+          "checks": 2,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "counterbore",
+          "key": "f1_diameter",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "counterbore",
+                "mirror": "none",
+                "mouth": "f1_mouth",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 6,
+              "f1_mouth": 15,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_mouth",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 16,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 6,
+          "solid_pairs": 6,
+          "values": [
+            [
+              15,
+              16
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: mouth must exceed bore radius by more than 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              15.0,
+              16.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            14.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "countersink",
+          "key": "f1_mouth",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "countersink",
+                "mirror": "none",
+                "mouth": "f1_mouth",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 6,
+              "f1_mouth": 15,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 5,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 6,
+          "solid_pairs": 6,
+          "values": [
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: mouth must exceed bore radius by more than 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              6.0,
+              5.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            7.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "boss wall",
+          "key": "f1_bore",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "bore": "f1_bore",
+                "diameter": "f1_diameter",
+                "height": "f1_height",
+                "kind": "bored_boss",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_bore": 6,
+              "f1_diameter": 17,
+              "f1_height": 5,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 18,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 6,
+          "solid_pairs": 6,
+          "values": [
+            [
+              17,
+              18
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: boss wall must exceed 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              17.0,
+              18.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            16.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "boss floor",
+          "key": "f1_recess",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "bore": "f1_bore",
+                "diameter": "f1_diameter",
+                "height": "f1_height",
+                "kind": "recessed_boss",
+                "mirror": "none",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_bore": 6,
+              "f1_diameter": 16,
+              "f1_height": 5,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_height",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 16,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 6,
+          "solid_pairs": 6,
+          "values": [
+            [
+              15,
+              6
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: boss recess must leave a floor": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              15.0,
+              6.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            14.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "slot",
+          "key": "f1_width",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "kind": "slot_y",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_length": 19,
+              "f1_width": 8,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_length",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 21,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 24,
+          "distance_first_checks": 20,
+          "feasible": 3,
+          "solid_pairs": 3,
+          "values": [
+            [
+              19,
+              20
+            ],
+            [
+              20,
+              21
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 2,
+          "certified": true,
+          "checks": 2,
+          "reasons": {
+            "nominal: slot needs straight sides": 18
+          },
+          "screened": 18,
+          "solid_pairs": 2,
+          "values": [
+            [
+              19.0,
+              20.0
+            ],
+            [
+              20.0,
+              21.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "edge",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "width",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 55,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 6,
+          "solid_pairs": 6,
+          "values": [
+            [
+              54,
+              119
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              54.0,
+              119.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            53.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "linked diameters",
+          "key": "f1_diameter",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "height": "f2_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": -15,
+              "f1_y": 0,
+              "f2_height": 4,
+              "f2_x": 43,
+              "f2_y": 0,
+              "thickness": 10,
+              "width": 118
+            },
+            "relations": {
+              "f2_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              }
+            }
+          },
+          "second": "f2_x",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 34,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 6,
+          "solid_pairs": 6,
+          "values": [
+            [
+              33,
+              42
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              33.0,
+              42.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "saved thickness",
+          "key": "f1_recess",
+          "request": {
+            "edits": [
+              {
+                "thickness": 8
+              }
+            ],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "thickness",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 9,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 24,
+          "distance_first_checks": 12,
+          "feasible": 4,
+          "solid_pairs": 8,
+          "values": [
+            [
+              7,
+              10
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "edit 1: recess must leave material below its floor": 6,
+            "nominal: recess must leave material below its floor": 5
+          },
+          "screened": 11,
+          "solid_pairs": 2,
+          "values": [
+            [
+              7.0,
+              10.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 2,
+          "values": [
+            7.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "saved width",
+          "key": "f1_x",
+          "request": {
+            "edits": [
+              {
+                "width": 100
+              }
+            ],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 46,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 6,
+          "solid_pairs": 12,
+          "values": [
+            [
+              45,
+              9
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "edit 1: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 2,
+          "values": [
+            [
+              45.0,
+              9.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 2,
+          "values": [
+            44.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "round contact",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 14,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_diameter": 14,
+              "f2_x": 0,
+              "f2_y": 12,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": -3,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 24,
+          "distance_first_checks": 12,
+          "feasible": 5,
+          "solid_pairs": 5,
+          "values": [
+            [
+              -3,
+              -2
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: overlapping inner profiles": 11
+          },
+          "screened": 11,
+          "solid_pairs": 1,
+          "values": [
+            [
+              -3.0,
+              -2.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "corner contact",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 14,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_length": 10,
+              "f2_width": 10,
+              "f2_x": 0,
+              "f2_y": 10,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": -8,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 24,
+          "distance_first_checks": 8,
+          "feasible": 8,
+          "solid_pairs": 8,
+          "values": [
+            [
+              -9,
+              -1
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: overlapping inner profiles": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              -9.0,
+              -1.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            -10.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "coincident",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 2,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_diameter": 2,
+              "f2_x": 0,
+              "f2_y": 0,
+              "thickness": 10,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 0,
+          "tolerance": 2
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 24,
+          "distance_first_checks": 20,
+          "feasible": 12,
+          "solid_pairs": 12,
+          "values": [
+            [
+              -2,
+              -1
+            ],
+            [
+              -2,
+              1
+            ],
+            [
+              -1,
+              -2
+            ],
+            [
+              -1,
+              2
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 8,
+          "certified": true,
+          "checks": 8,
+          "reasons": {
+            "nominal: overlapping inner profiles": 12
+          },
+          "screened": 12,
+          "solid_pairs": 8,
+          "values": [
+            [
+              -2.0,
+              -1.0
+            ],
+            [
+              -2.0,
+              1.0
+            ],
+            [
+              -1.0,
+              -2.0
+            ],
+            [
+              -1.0,
+              2.0
+            ],
+            [
+              1.0,
+              -2.0
+            ],
+            [
+              1.0,
+              2.0
+            ],
+            [
+              2.0,
+              -1.0
+            ],
+            [
+              2.0,
+              1.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "counterbore",
+          "key": "f1_diameter",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "counterbore",
+                "mirror": "none",
+                "mouth": "f1_mouth",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 6,
+              "f1_mouth": 16,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_mouth",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 17,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 10,
+          "solid_pairs": 10,
+          "values": [
+            [
+              16,
+              17
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: mouth must exceed bore radius by more than 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              16.0,
+              17.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            15.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "countersink",
+          "key": "f1_mouth",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "countersink",
+                "mirror": "none",
+                "mouth": "f1_mouth",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 6,
+              "f1_mouth": 16,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 5,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 10,
+          "solid_pairs": 10,
+          "values": [
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: mouth must exceed bore radius by more than 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              6.0,
+              5.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            7.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "boss wall",
+          "key": "f1_bore",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "bore": "f1_bore",
+                "diameter": "f1_diameter",
+                "height": "f1_height",
+                "kind": "bored_boss",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_bore": 6,
+              "f1_diameter": 18,
+              "f1_height": 5,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 19,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 10,
+          "solid_pairs": 10,
+          "values": [
+            [
+              18,
+              19
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: boss wall must exceed 0.01 mm": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              18.0,
+              19.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            17.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "boss floor",
+          "key": "f1_recess",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "bore": "f1_bore",
+                "diameter": "f1_diameter",
+                "height": "f1_height",
+                "kind": "recessed_boss",
+                "mirror": "none",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_bore": 6,
+              "f1_diameter": 16,
+              "f1_height": 5,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_height",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 17,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 10,
+          "solid_pairs": 10,
+          "values": [
+            [
+              16,
+              6
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: boss recess must leave a floor": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              16.0,
+              6.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            15.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "slot",
+          "key": "f1_width",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "kind": "slot_y",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_length": 20,
+              "f1_width": 8,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_length",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 22,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 34,
+          "distance_first_checks": 20,
+          "feasible": 6,
+          "solid_pairs": 6,
+          "values": [
+            [
+              20,
+              21
+            ],
+            [
+              21,
+              22
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 2,
+          "certified": true,
+          "checks": 2,
+          "reasons": {
+            "nominal: slot needs straight sides": 18
+          },
+          "screened": 18,
+          "solid_pairs": 2,
+          "values": [
+            [
+              20.0,
+              21.0
+            ],
+            [
+              21.0,
+              22.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 6,
+          "solid_pairs": 1,
+          "values": [
+            19.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "edge",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "width",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 55,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 11,
+          "solid_pairs": 11,
+          "values": [
+            [
+              54,
+              119
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              54.0,
+              119.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 1,
+          "values": [
+            53.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "linked diameters",
+          "key": "f1_diameter",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "height": "f2_height",
+                "kind": "boss",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": -15,
+              "f1_y": 0,
+              "f2_height": 4,
+              "f2_x": 43,
+              "f2_y": 0,
+              "thickness": 11,
+              "width": 118
+            },
+            "relations": {
+              "f2_diameter": {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              }
+            }
+          },
+          "second": "f2_x",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 34,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 9,
+          "solid_pairs": 9,
+          "values": [
+            [
+              33,
+              42
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              33.0,
+              42.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 6,
+          "solid_pairs": 1,
+          "values": [
+            31.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "saved thickness",
+          "key": "f1_recess",
+          "request": {
+            "edits": [
+              {
+                "thickness": 9
+              }
+            ],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "pocket",
+                "mirror": "none",
+                "recess": "f1_recess",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_recess": 3,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "thickness",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 10,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 34,
+          "distance_first_checks": 12,
+          "feasible": 8,
+          "solid_pairs": 16,
+          "values": [
+            [
+              8,
+              11
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "edit 1: recess must leave material below its floor": 6,
+            "nominal: recess must leave material below its floor": 5
+          },
+          "screened": 11,
+          "solid_pairs": 2,
+          "values": [
+            [
+              8.0,
+              11.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 2,
+          "values": [
+            8.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "saved width",
+          "key": "f1_x",
+          "request": {
+            "edits": [
+              {
+                "width": 100
+              }
+            ],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 10,
+              "f1_x": 0,
+              "f1_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_diameter",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 46,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 11,
+          "solid_pairs": 22,
+          "values": [
+            [
+              45,
+              9
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "edit 1: inner profile must stay inside outer profile": 7
+          },
+          "screened": 7,
+          "solid_pairs": 2,
+          "values": [
+            [
+              45.0,
+              9.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 4,
+          "solid_pairs": 2,
+          "values": [
+            44.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "round contact",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 16,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_diameter": 16,
+              "f2_x": 0,
+              "f2_y": 14,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": -3,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 34,
+          "distance_first_checks": 12,
+          "feasible": 7,
+          "solid_pairs": 7,
+          "values": [
+            [
+              -3,
+              -2
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: overlapping inner profiles": 11
+          },
+          "screened": 11,
+          "solid_pairs": 1,
+          "values": [
+            [
+              -3.0,
+              -2.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 6,
+          "solid_pairs": 0,
+          "values": []
+        }
+      },
+      {
+        "case": {
+          "family": "corner contact",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f2_length",
+                "mirror": "none",
+                "width": "f2_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 16,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_length": 10,
+              "f2_width": 10,
+              "f2_x": 0,
+              "f2_y": 11,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": -8,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": true,
+          "checks": 34,
+          "distance_first_checks": 8,
+          "feasible": 10,
+          "solid_pairs": 10,
+          "values": [
+            [
+              -9,
+              -1
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 1,
+          "certified": true,
+          "checks": 1,
+          "reasons": {
+            "nominal: overlapping inner profiles": 7
+          },
+          "screened": 7,
+          "solid_pairs": 1,
+          "values": [
+            [
+              -9.0,
+              -1.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 6,
+          "solid_pairs": 1,
+          "values": [
+            -11.0
+          ]
+        }
+      },
+      {
+        "case": {
+          "family": "coincident",
+          "key": "f1_x",
+          "request": {
+            "edits": [],
+            "features": [
+              {
+                "diameter": "f1_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "diameter": "f2_diameter",
+                "kind": "hole",
+                "mirror": "none",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 68,
+              "f1_diameter": 2,
+              "f1_x": -25,
+              "f1_y": 0,
+              "f2_diameter": 2,
+              "f2_x": 0,
+              "f2_y": 0,
+              "thickness": 11,
+              "width": 118
+            }
+          },
+          "second": "f1_y",
+          "secondary_tolerance": 2,
+          "step": 1,
+          "target": 0,
+          "tolerance": 3
+        },
+        "exhaustive": {
+          "can_keep_target": false,
+          "checks": 34,
+          "distance_first_checks": 20,
+          "feasible": 22,
+          "solid_pairs": 22,
+          "values": [
+            [
+              -2,
+              -1
+            ],
+            [
+              -2,
+              1
+            ],
+            [
+              -1,
+              -2
+            ],
+            [
+              -1,
+              2
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "pair": {
+          "accepted_and_undone": 8,
+          "certified": true,
+          "checks": 8,
+          "reasons": {
+            "nominal: overlapping inner profiles": 12
+          },
+          "screened": 12,
+          "solid_pairs": 8,
+          "values": [
+            [
+              -2.0,
+              -1.0
+            ],
+            [
+              -2.0,
+              1.0
+            ],
+            [
+              -1.0,
+              -2.0
+            ],
+            [
+              -1.0,
+              2.0
+            ],
+            [
+              1.0,
+              -2.0
+            ],
+            [
+              1.0,
+              2.0
+            ],
+            [
+              2.0,
+              -1.0
+            ],
+            [
+              2.0,
+              1.0
+            ]
+          ]
+        },
+        "single": {
+          "checks": 6,
+          "solid_pairs": 2,
+          "values": [
+            -3.0,
+            3.0
+          ]
+        }
+      }
+    ],
+    "totals": {
+      "exhaustive": {
+        "can_keep_target": 14,
+        "checks": 792,
+        "choices": 48,
+        "distance_first_checks": 352,
+        "found": 32,
+        "same_as_reference": 36,
+        "solid_pairs": 236
+      },
+      "kept_target_among_nearest": 2,
+      "n": 36,
+      "pair": {
+        "accepted_and_undone": 48,
+        "certified": 32,
+        "checks": 48,
+        "choices": 48,
+        "found": 32,
+        "same_as_reference": 36,
+        "screened": 304,
+        "solid_pairs": 53
+      },
+      "rescued": 13,
+      "single": {
+        "checks": 130,
+        "choices": 20,
+        "found": 19,
+        "solid_pairs": 24
+      },
+      "tied": 4
+    }
+  }
+}

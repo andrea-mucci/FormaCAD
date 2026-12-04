@@ -30,6 +30,14 @@ def explicit(state, text):
 
 def turn(session, text):
     require(session.get("version") == 11, "Start a Gen-11 conversation from a reviewed request.")
+    if isinstance(text, str) and re.match(r"set pair(?: |$)", d.clean(text)):
+        from .repair13 import pair_turn
+
+        return pair_turn(session, text)
+    return _ordinary_turn(session, text)
+
+
+def _ordinary_turn(session, text):
     result = d.turn(session, text)
     route, command, trace = "grammar", text, {}
     if (
@@ -57,7 +65,10 @@ def load(path):
     saved = json.loads(Path(path).read_text())
     state = start(saved["initial"])
     for row in saved["history"]:
-        state = turn(state, row["text"])
+        # A legacy transcript may have interpreted or refused the words "set pair"
+        # before atomic edits existed. Replay it through the original interpreter.
+        replay = turn if row.get("route") == "pair" else _ordinary_turn
+        state = replay(state, row["text"])
     require(state == saved, "Session differs from replay. Start again from a reviewed request.")
     return state
 

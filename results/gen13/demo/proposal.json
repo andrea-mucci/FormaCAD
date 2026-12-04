@@ -1,0 +1,731 @@
+{
+  "route": "draft13",
+  "source": "Explicit dimensions and pattern dependencies",
+  "trace": {
+    "prompt": "Plate 150 x 100 x 10 mm. Add a counterbore at (-50, -30) diameter 5 mouth 10 repeat 3 along X pitch ? repeat 2 along Y pitch 60. Bored boss at (-40, 0) diameter 24 height 6 bore 8. Horizontal slot at (0, 0) length 30 width 7. Recessed boss at (40, 0) height 6 bore 10 depth 4.",
+    "answers": [
+      "3 mm",
+      "5 cm",
+      "same as feature 7"
+    ]
+  },
+  "request": {
+    "parameters": {
+      "width": 150.0,
+      "depth": 100.0,
+      "thickness": 10.0,
+      "f1_x": -50.0,
+      "f1_y": -30.0,
+      "f1_diameter": 5.0,
+      "f1_mouth": 10.0,
+      "f1_recess": 3.0,
+      "f1_pitch_x": 50.0,
+      "f1_pitch_y": 60.0,
+      "f7_x": -40.0,
+      "f7_y": 0.0,
+      "f7_diameter": 24.0,
+      "f7_height": 6.0,
+      "f7_bore": 8.0,
+      "f8_x": 0.0,
+      "f8_y": 0.0,
+      "f8_length": 30.0,
+      "f8_width": 7.0,
+      "f9_x": 40.0,
+      "f9_y": 0.0,
+      "f9_height": 6.0,
+      "f9_bore": 10.0,
+      "f9_recess": 4.0
+    },
+    "features": [
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "mouth": "f1_mouth",
+        "recess": "f1_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter",
+        "mouth": "f2_mouth",
+        "recess": "f2_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "mouth": "f3_mouth",
+        "recess": "f3_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "mouth": "f4_mouth",
+        "recess": "f4_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f5_x",
+        "y": "f5_y",
+        "diameter": "f5_diameter",
+        "mouth": "f5_mouth",
+        "recess": "f5_recess"
+      },
+      {
+        "kind": "counterbore",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f6_x",
+        "y": "f6_y",
+        "diameter": "f6_diameter",
+        "mouth": "f6_mouth",
+        "recess": "f6_recess"
+      },
+      {
+        "kind": "bored_boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f7_x",
+        "y": "f7_y",
+        "diameter": "f7_diameter",
+        "height": "f7_height",
+        "bore": "f7_bore"
+      },
+      {
+        "kind": "slot_x",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f8_x",
+        "y": "f8_y",
+        "length": "f8_length",
+        "width": "f8_width"
+      },
+      {
+        "kind": "recessed_boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f9_x",
+        "y": "f9_y",
+        "diameter": "f9_diameter",
+        "height": "f9_height",
+        "bore": "f9_bore",
+        "recess": "f9_recess"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f2_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f2_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f3_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_x": {
+        "source": "f1_x",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f4_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f4_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f5_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f6_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "f1_pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f6_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_mouth": {
+        "source": "f1_mouth",
+        "scale": 1,
+        "offset": 0
+      },
+      "f6_recess": {
+        "source": "f1_recess",
+        "scale": 1,
+        "offset": 0
+      },
+      "f9_diameter": {
+        "source": "f7_diameter",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "bindings": [],
+  "questions": [],
+  "warnings": [
+    "f1_recess = 3 mm",
+    "f1_pitch_x = 5 cm",
+    "f9_diameter = same as feature 7",
+    "Coordinates are measured from the plate centre. Pattern counts include the first feature. Check the live links."
+  ],
+  "reading": null,
+  "mode": "gen13",
+  "support": [
+    "Explicit dimensions and pattern dependencies"
+  ],
+  "geometry": {
+    "volume_mm3": 150077.03525497773,
+    "bounds_mm": [
+      -75.0,
+      -50.0,
+      0.0,
+      75.0,
+      50.0,
+      16.0
+    ],
+    "faces": 35
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "prompt": "Plate 150 x 100 x 10 mm. Add a counterbore at (-50, -30) diameter 5 mouth 10 repeat 3 along X pitch ? repeat 2 along Y pitch 60. Bored boss at (-40, 0) diameter 24 height 6 bore 8. Horizontal slot at (0, 0) length 30 width 7. Recessed boss at (40, 0) height 6 bore 10 depth 4.",
+  "review_required": true,
+  "candidates": [
+    {
+      "route": "draft13",
+      "source": "Explicit dimensions and pattern dependencies",
+      "trace": {
+        "prompt": "Plate 150 x 100 x 10 mm. Add a counterbore at (-50, -30) diameter 5 mouth 10 repeat 3 along X pitch ? repeat 2 along Y pitch 60. Bored boss at (-40, 0) diameter 24 height 6 bore 8. Horizontal slot at (0, 0) length 30 width 7. Recessed boss at (40, 0) height 6 bore 10 depth 4.",
+        "answers": [
+          "3 mm",
+          "5 cm",
+          "same as feature 7"
+        ]
+      },
+      "request": {
+        "parameters": {
+          "width": 150.0,
+          "depth": 100.0,
+          "thickness": 10.0,
+          "f1_x": -50.0,
+          "f1_y": -30.0,
+          "f1_diameter": 5.0,
+          "f1_mouth": 10.0,
+          "f1_recess": 3.0,
+          "f1_pitch_x": 50.0,
+          "f1_pitch_y": 60.0,
+          "f7_x": -40.0,
+          "f7_y": 0.0,
+          "f7_diameter": 24.0,
+          "f7_height": 6.0,
+          "f7_bore": 8.0,
+          "f8_x": 0.0,
+          "f8_y": 0.0,
+          "f8_length": 30.0,
+          "f8_width": 7.0,
+          "f9_x": 40.0,
+          "f9_y": 0.0,
+          "f9_height": 6.0,
+          "f9_bore": 10.0,
+          "f9_recess": 4.0
+        },
+        "features": [
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter",
+            "mouth": "f1_mouth",
+            "recess": "f1_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "diameter": "f2_diameter",
+            "mouth": "f2_mouth",
+            "recess": "f2_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "mouth": "f3_mouth",
+            "recess": "f3_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f4_x",
+            "y": "f4_y",
+            "diameter": "f4_diameter",
+            "mouth": "f4_mouth",
+            "recess": "f4_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "diameter": "f5_diameter",
+            "mouth": "f5_mouth",
+            "recess": "f5_recess"
+          },
+          {
+            "kind": "counterbore",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "diameter": "f6_diameter",
+            "mouth": "f6_mouth",
+            "recess": "f6_recess"
+          },
+          {
+            "kind": "bored_boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f7_x",
+            "y": "f7_y",
+            "diameter": "f7_diameter",
+            "height": "f7_height",
+            "bore": "f7_bore"
+          },
+          {
+            "kind": "slot_x",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f8_x",
+            "y": "f8_y",
+            "length": "f8_length",
+            "width": "f8_width"
+          },
+          {
+            "kind": "recessed_boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f9_x",
+            "y": "f9_y",
+            "diameter": "f9_diameter",
+            "height": "f9_height",
+            "bore": "f9_bore",
+            "recess": "f9_recess"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f2_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f2_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f3_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_x": {
+            "source": "f1_x",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f4_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f4_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f5_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f6_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "f1_pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f6_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_mouth": {
+            "source": "f1_mouth",
+            "scale": 1,
+            "offset": 0
+          },
+          "f6_recess": {
+            "source": "f1_recess",
+            "scale": 1,
+            "offset": 0
+          },
+          "f9_diameter": {
+            "source": "f7_diameter",
+            "scale": 1,
+            "offset": 0
+          }
+        }
+      },
+      "bindings": [],
+      "questions": [],
+      "warnings": [
+        "f1_recess = 3 mm",
+        "f1_pitch_x = 5 cm",
+        "f9_diameter = same as feature 7",
+        "Coordinates are measured from the plate centre. Pattern counts include the first feature. Check the live links."
+      ],
+      "reading": null,
+      "mode": "gen13",
+      "support": [
+        "Explicit dimensions and pattern dependencies"
+      ],
+      "geometry": {
+        "volume_mm3": 150077.03525497773,
+        "bounds_mm": [
+          -75.0,
+          -50.0,
+          0.0,
+          75.0,
+          50.0,
+          16.0
+        ],
+        "faces": 35
+      },
+      "initial_rank": 1,
+      "id": 1,
+      "prompt": "Plate 150 x 100 x 10 mm. Add a counterbore at (-50, -30) diameter 5 mouth 10 repeat 3 along X pitch ? repeat 2 along Y pitch 60. Bored boss at (-40, 0) diameter 24 height 6 bore 8. Horizontal slot at (0, 0) length 30 width 7. Recessed boss at (40, 0) height 6 bore 10 depth 4.",
+      "review_required": true
+    }
+  ],
+  "clarification": null,
+  "selection": {
+    "attempted": 1,
+    "distinct": 1,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "Explicit dimensions and pattern dependencies",
+    "rejected": []
+  }
+}

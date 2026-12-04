@@ -2,6 +2,27 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-13 results and setup](GEN13.md)** · [Language reader](MODEL13.md) · [Human-authored measurements](HUMAN13.md) · [Geometry correction](REPAIR13.md)
+
+Gen-13 can ask for missing dimensions, distinguish a fixed length from a live reference, and propose changing a second dimension when an edit fails. The [nine-feature example](results/gen13/demo/native/part.FCStd) combines a counterbore grid, two bosses and a slot. There are also standalone [loft](results/gen13/loft/part.FCStd) and [sweep](results/gen13/sweep/part.FCStd) examples.
+
+On 128 new valid prompts, the combined system verified **63**, up from **11**. It handled 59 of 60 descriptions with dimension labels first and none of the 60 reordered versions. The [neural example](results/gen13/reader/review.html) shows how the reader assigned each measurement.
+
+After [local setup](#run-locally), try the conversation. Reply with `3 mm`, `5 cm` and `same as feature 7`, then review the proposed solid. Use a fresh output directory.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+mkdir -p runs
+"$py" scripts/gen13-report.py runs/gen13-results.html
+prompt=$("$py" -c 'from cadbench.example13 import PART; print(PART)')
+"$py" -m cadbench.chat13 --prompt "$prompt" --output runs/my-chat13
+```
+
+Use `--mode gen13` for combined single proposals or `--mode gen13-whole` for the new neural reader alone. Explicit patterns, spatial commands and two-dimensional repair use rules. Human-authored measurements train a separate clarification model. The public design transformer still trains on synthetic programs.
+
+## Gen-12
+
 **[Gen-12 results and setup](GEN12.md)** · [Transformer scaling](MODEL12.md) · [Human training data](HUMAN12.md) · [Learned correction](REPAIR12.md)
 
 Gen-12 supports plates with up to eight linked features. The [worked example](GEN12.md#try-the-example) builds an eight-feature part, edits a shared diameter and suggests a verified alternative for an impossible pocket depth. Download the [editable FreeCAD part](results/gen12/demo/native/part.FCStd), [CadQuery program](results/gen12/demo/native/part.py) or [offline editor](results/gen12/demo/review.html).

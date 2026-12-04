@@ -47,6 +47,10 @@ def replay(a):
         return constrain(replay(t["base"]), t["links"])
     if a["route"] == "explicit12":
         return whole7.lower(a["trace"], max_features=language12.LIMIT)["request"]
+    if a["route"] == "model13":
+        from . import model13
+
+        return model13.replay(a)
     if a["route"] == "model12":
         return model12.replay(a)
     return gen11.replay(a)
@@ -119,7 +123,7 @@ class Parser(gen11.Parser):
         )
         body, *links = LINK.split(prompt)
         if links:
-            require(self.include_previous, "Use combined Gen-12 for explicit formulas.")
+            require(self.include_previous, "Use combined mode for explicit formulas.")
             body += "."
         result = super().inspect(body)
         # Normalization is allowed to retry a failed reading. Never let it
@@ -140,6 +144,7 @@ class Parser(gen11.Parser):
                 in (
                     "model11",
                     "model12",
+                    "model13",
                     "explicit12",
                     "model10",
                     "model9",

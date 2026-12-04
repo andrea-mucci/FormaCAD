@@ -212,6 +212,12 @@ def predict(state, text, path=WEIGHTS):
     entries = list(d.fields(state["request"]))
     by_key = {key: (aliases[0], field) for _, aliases, field, key in entries if key}
     keys = memory(state)
+    # A driver such as pattern pitch can appear in the edit history without
+    # owning a feature field. Dropping it would shift the meaning of "earlier".
+    require(
+        all(k is None or k in by_key for k in keys),
+        "A recent parameter has no feature field. Use set parameter NAME to VALUE mm.",
+    )
     roles = [by_key[k][1] if k else "none" for k in keys]
     model, vocab = load(path)
     unsupported = [w for w in words if w not in vocab and w not in FILLER]

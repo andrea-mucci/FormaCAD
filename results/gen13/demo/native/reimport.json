@@ -1,0 +1,27 @@
+[
+  {
+    "edit": {},
+    "relative_difference": 0.0
+  },
+  {
+    "edit": {
+      "f1_pitch_x": 46,
+      "f1_pitch_y": 63
+    },
+    "relative_difference": 0.0
+  },
+  {
+    "edit": {
+      "f7_diameter": 26,
+      "f8_length": 32
+    },
+    "relative_difference": 0.0
+  },
+  {
+    "edit": {
+      "f1_diameter": 6,
+      "f1_recess": 5
+    },
+    "relative_difference": 0.0
+  }
+]

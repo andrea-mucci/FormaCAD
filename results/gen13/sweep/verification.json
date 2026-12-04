@@ -1,0 +1,27 @@
+{
+  "comparisons_passed": 8,
+  "files": 2,
+  "files_passed": 2,
+  "parameters": {
+    "bend": 5.0,
+    "diameter": 4.0,
+    "height": 30.0
+  },
+  "prompt": "Sweep a 4 mm diameter circle up 30 mm, bending 5 mm along X",
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 4,
+      "sha256": "e398f412248e80c239992970391f94bc4c4a6290b194eee9fc215a4143e7b94d",
+      "source": "source.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 4,
+      "sha256": "623d65c77a36a782fa1ba01b4f07f5e14ffa004805d574f83449056b8276fd1b",
+      "source": "source.py"
+    }
+  ]
+}
