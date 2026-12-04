@@ -1,0 +1,40 @@
+{
+  "edits": [
+    {
+      "p3": 6.0
+    }
+  ],
+  "geometry_verified": true,
+  "intent_verified": false,
+  "operations": [
+    "plate  width @0 = 100.6 mm, depth @1 = 80.5 mm, thickness @2 = 21.8 mm",
+    "boss  diameter @3 = 4.572 mm, height @4 = 3.1 mm",
+    "yposts  diameter @3 = 4.572 mm, height @5 = 5.3 mm",
+    "corners  diameter @3 = 4.572 mm"
+  ],
+  "prompt": "Make a plate of width 100.6 mm, depth 80.5 mm, thickness 2.18 cm. Add a centered round boss of diameter 0.18 in and height 0.31 cm. Add round posts with the same diameter as the center feature and height 5.3 mm at plus and minus a quarter of the depth on the Y axis. Drill through holes at all four combinations of quarter width and quarter depth offsets with the same diameter as the axis pair.",
+  "text": "make a plate of width @0 depth @1 thickness @2 add a centered round boss of diameter @3 and height @4 add round posts with the same diameter as the center feature and height @5 at plus and minus a quarter of the depth on the y axis drill through holes at all four combinations of quarter width and quarter depth offsets with the same diameter as the axis pair",
+  "tokens": [
+    "plate",
+    "@0",
+    "@1",
+    "@2",
+    "boss",
+    "@3",
+    "@4",
+    "yposts",
+    "@3",
+    "@5",
+    "corners",
+    "@3"
+  ],
+  "unfamiliar_words": [],
+  "values": [
+    100.6,
+    80.5,
+    21.8,
+    4.572,
+    3.1,
+    5.3
+  ]
+}

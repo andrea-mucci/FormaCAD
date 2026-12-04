@@ -1,0 +1,202 @@
+{
+  "checkpoint_sha256": "ac489dac34c905a6d1ec992c4146b4e28f7fb45313af25e1829e40dbc712d644",
+  "data_sha256": "77df9aa78a9b3ce4b714d941e0a6b52d85aca1b7c16156dbbc225311c151d3b9",
+  "epochs": 28,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.772239702696703,
+      "validation_loss": 0.22522577312257555
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.09266968535221352,
+      "validation_loss": 0.022067497587866254
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.022589298582882906,
+      "validation_loss": 0.017048337186376255
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.014960023679067286,
+      "validation_loss": 0.009868841928740343
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.011356104735513123,
+      "validation_loss": 0.006470764870755374
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.008562775851436416,
+      "validation_loss": 0.005669032132977413
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.00807037764247887,
+      "validation_loss": 0.004829829183614088
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.007280919254206273,
+      "validation_loss": 0.006126380370308955
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.00791905433348171,
+      "validation_loss": 0.00863587596298506
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.006597259273153863,
+      "validation_loss": 0.006658524071099237
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.005126345166176253,
+      "validation_loss": 0.0034971514639134207
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0044977609810599945,
+      "validation_loss": 0.0027923880552407354
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.004200281702725654,
+      "validation_loss": 0.0024772536384666134
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.0036776267973306987,
+      "validation_loss": 0.002401973529938712
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.003126077535407789,
+      "validation_loss": 0.0022650922765024006
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.003326347668248951,
+      "validation_loss": 0.002394852403085679
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.003453599929937865,
+      "validation_loss": 0.0024520786019921717
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.003711449607793356,
+      "validation_loss": 0.002334433881009722
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.0028450323565155076,
+      "validation_loss": 0.0022218827087069964
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.003313729618806677,
+      "validation_loss": 0.0022526662489528665
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.0029802334372236927,
+      "validation_loss": 0.0022814313011218067
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.002769144923261091,
+      "validation_loss": 0.0022176307425575536
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.0029491239026300515,
+      "validation_loss": 0.0021917794721149323
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.0031351821159418883,
+      "validation_loss": 0.0021513058729599127
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.00306793122314159,
+      "validation_loss": 0.0021700360650558853
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.0030742958703313538,
+      "validation_loss": 0.002198211590035094
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.002848434778719152,
+      "validation_loss": 0.002174928251608637
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.002642962251545158,
+      "validation_loss": 0.002155540759203076
+    }
+  ],
+  "metrics": {
+    "challenge": {
+      "exact": 2,
+      "total": 24,
+      "unconstrained_exact": 0,
+      "unconstrained_valid": 1,
+      "valid": 24
+    },
+    "dimensions": {
+      "exact": 224,
+      "total": 224,
+      "unconstrained_exact": 217,
+      "unconstrained_valid": 217,
+      "valid": 224
+    },
+    "test": {
+      "exact": 432,
+      "total": 432,
+      "unconstrained_exact": 414,
+      "unconstrained_valid": 414,
+      "valid": 432
+    },
+    "validation": {
+      "exact": 216,
+      "total": 216,
+      "unconstrained_exact": 212,
+      "unconstrained_valid": 212,
+      "valid": 216
+    },
+    "wording": {
+      "exact": 18,
+      "total": 224,
+      "unconstrained_exact": 6,
+      "unconstrained_valid": 21,
+      "valid": 224
+    }
+  },
+  "parameters": 113422,
+  "rows": {
+    "challenge": 24,
+    "dimensions": 224,
+    "test": 432,
+    "train": 1568,
+    "validation": 216,
+    "wording": 224
+  },
+  "schema": "hybrid-pointer/1",
+  "scope": "Project-authored synthetic pilot. Exact sequence and structural validity only. Geometry requires separate checks.",
+  "seed": 73,
+  "selected_epoch": 24,
+  "threads": 3,
+  "torch": "2.15.0+cpu",
+  "total_seconds": 132.676587947004,
+  "training_seconds": 128.16422476398293,
+  "vocabulary": 56
+}

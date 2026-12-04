@@ -1,0 +1,15 @@
+{
+  "designs": 2688,
+  "equal_bounds_pairs_checked": 2698,
+  "requests_sha256": "77df9aa78a9b3ce4b714d941e0a6b52d85aca1b7c16156dbbc225311c151d3b9",
+  "scope": "Exact placed solids under the restricted grammar. Geometry comparisons for equal bounds. Rotations, scaling and design similarity are not deduplicated.",
+  "splits": {
+    "challenge": 24,
+    "dimensions": 224,
+    "test": 432,
+    "train": 1568,
+    "validation": 216,
+    "wording": 224
+  },
+  "states": 5376
+}

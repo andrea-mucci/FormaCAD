@@ -72,3 +72,19 @@ pilot-train:
 	$(PY) -m cadbench.tiny_cad train results/phase1-pilot/synthetic-pairs.jsonl "$(OUT)"
 pilot-report:
 	$(PY) scripts/pilot-report.py --dashboard "$(OUT).html"
+
+.PHONY: hybrid-data hybrid-train hybrid-native hybrid-evaluate hybrid-demo
+hybrid-data:
+	$(PY) -m cadbench.hybrid_data --output runs/hybrid-data --jobs $(JOBS)
+	$(PY) scripts/hybrid-challenge.py runs/hybrid-challenge
+	$(PY) -m cadbench.hybrid_eval assemble
+hybrid-train:
+	$(PY) -m cadbench.hybrid_eval train --jobs $(JOBS)
+hybrid-native:
+	$(PY) -m cadbench.hybrid_native runs/hybrid-data/checked.jsonl --refs runs/hybrid-data/refs --output runs/hybrid-native --jobs $(JOBS)
+	$(PY) -m cadbench.hybrid_native runs/hybrid-challenge/checked.jsonl --refs runs/hybrid-challenge/refs --output runs/challenge-native --jobs $(JOBS)
+hybrid-evaluate:
+	$(PY) -m cadbench.hybrid_eval evaluate --jobs $(JOBS)
+hybrid-demo:
+	$(PY) -m cadbench.hybrid --checkpoint "$(CHECKPOINT)" --output "$(OUT)" --edit 'Set @3 to 6 mm' 'Make a plate of width 100.6 mm, depth 80.5 mm, thickness 2.18 cm. Add a centered round boss of diameter 0.18 in and height 0.31 cm. Add round posts with the same diameter as the center feature and height 5.3 mm at plus and minus a quarter of the depth on the Y axis. Drill through holes at all four combinations of quarter width and quarter depth offsets with the same diameter as the axis pair.'
+CHECKPOINT ?= weights/hybrid.pt

@@ -1,0 +1,8 @@
+{
+  "basis": "Seeded project-authored recipes, dimensional ranges and text patterns. The 24 separately written challenge labels are evaluation only. No external design files or pretrained weights enter fitting. No general data license is inferred.",
+  "challenge_sha256": "98dee8cbe41f18885285423cb187d5f6822451367c6ec833412fac1430cea47d",
+  "fit_ids_sha256": "514e8b5b1363fb20c3d732926abfcff77e3b60e2a1d205b5bb317374d6da9041",
+  "fit_rows": 1568,
+  "scope": "local hybrid experiment only",
+  "sha256": "77df9aa78a9b3ce4b714d941e0a6b52d85aca1b7c16156dbbc225311c151d3b9"
+}

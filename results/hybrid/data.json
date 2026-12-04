@@ -1,0 +1,16 @@
+{
+  "checked_sha256": "0d9e9ea94816510b57c59d2d7543ef638747a4c152222801f115a08d151e2f22",
+  "checks": 5328,
+  "families": 148,
+  "requests_sha256": "2bbcb81e9f7778cdc71272134ff85690676e113d6da4d2445d4d58f711f77556",
+  "resumed_rows": 130,
+  "rows": 2664,
+  "seconds_this_invocation": 321.62218738600495,
+  "splits": {
+    "dimensions": 224,
+    "test": 432,
+    "train": 1568,
+    "validation": 216,
+    "wording": 224
+  }
+}

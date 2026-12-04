@@ -1,0 +1,33 @@
+{
+  "batch_size": 10,
+  "checks": 5328,
+  "edits": 2664,
+  "failed": 0,
+  "freecad": [
+    "1.1.4"
+  ],
+  "input_sha256": "0d9e9ea94816510b57c59d2d7543ef638747a4c152222801f115a08d151e2f22",
+  "jobs": 7,
+  "max_bound_error_mm": 3.552713678800501e-15,
+  "max_relative_difference": 0.0,
+  "occt": [
+    "7.8.0"
+  ],
+  "passed": 2664,
+  "records_sha256": "22dc4ede043893a50de952f4e2a1f98ce6332cbbbd7278dcb2f8ac80989dde83",
+  "reference": "verified input BREP",
+  "seconds": 706.194,
+  "timeout_seconds": 600,
+  "timing": "From first native batch manifest. Includes waiting for upstream rows, native conversion, verification and final hash audit.",
+  "total": 2664,
+  "worker_phases": [
+    {
+      "jobs": 4,
+      "rows": 1000
+    },
+    {
+      "jobs": 7,
+      "rows": 1664
+    }
+  ]
+}

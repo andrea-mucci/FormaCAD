@@ -1,0 +1,268 @@
+{
+  "final": "n14",
+  "metadata": {
+    "guards": [
+      {
+        "expression": "p0-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p0",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p1-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p1",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p2-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p2",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p3-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p3",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p4-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p4",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "p5-0.09999999999999999",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "expression": "1000.0000000000001-p5",
+        "reason": "dimension outside pilot range",
+        "type": "positive"
+      },
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "p0/2-0.005",
+            "p1/2-0.005"
+          ],
+          [
+            "circle",
+            0,
+            0,
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            0,
+            "-p1/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            0,
+            "p1/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "-p0/4",
+            "-p1/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "-p0/4",
+            "p1/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "p0/4",
+            "-p1/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ],
+          [
+            "circle",
+            "p0/4",
+            "p1/4",
+            "p3/2+0.005",
+            "p3/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      }
+    ],
+    "recipe": [
+      "plate",
+      "@0",
+      "@1",
+      "@2",
+      "boss",
+      "@3",
+      "@4",
+      "yposts",
+      "@3",
+      "@5",
+      "corners",
+      "@3"
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "d": "p1",
+      "h": "p2",
+      "id": "n0",
+      "op": "box",
+      "w": "p0",
+      "x": "-p0/2",
+      "y": "-p1/2",
+      "z": 0
+    },
+    {
+      "h": "p4",
+      "id": "n1",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": 0,
+      "y": 0,
+      "z": "p2"
+    },
+    {
+      "a": "n0",
+      "b": "n1",
+      "id": "n2",
+      "op": "union"
+    },
+    {
+      "h": "p5",
+      "id": "n3",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": 0,
+      "y": "-p1/4",
+      "z": "p2"
+    },
+    {
+      "a": "n2",
+      "b": "n3",
+      "id": "n4",
+      "op": "union"
+    },
+    {
+      "h": "p5",
+      "id": "n5",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": 0,
+      "y": "p1/4",
+      "z": "p2"
+    },
+    {
+      "a": "n4",
+      "b": "n5",
+      "id": "n6",
+      "op": "union"
+    },
+    {
+      "h": "p2+2",
+      "id": "n7",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "-p0/4",
+      "y": "-p1/4",
+      "z": -1
+    },
+    {
+      "a": "n6",
+      "b": "n7",
+      "id": "n8",
+      "op": "cut"
+    },
+    {
+      "h": "p2+2",
+      "id": "n9",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "-p0/4",
+      "y": "p1/4",
+      "z": -1
+    },
+    {
+      "a": "n8",
+      "b": "n9",
+      "id": "n10",
+      "op": "cut"
+    },
+    {
+      "h": "p2+2",
+      "id": "n11",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "p0/4",
+      "y": "-p1/4",
+      "z": -1
+    },
+    {
+      "a": "n10",
+      "b": "n11",
+      "id": "n12",
+      "op": "cut"
+    },
+    {
+      "h": "p2+2",
+      "id": "n13",
+      "op": "cylinder",
+      "r": "p3/2",
+      "x": "p0/4",
+      "y": "p1/4",
+      "z": -1
+    },
+    {
+      "a": "n12",
+      "b": "n13",
+      "id": "n14",
+      "op": "cut"
+    }
+  ],
+  "parameters": {
+    "p0": 100.6,
+    "p1": 80.5,
+    "p2": 21.8,
+    "p3": 4.572,
+    "p4": 3.1,
+    "p5": 5.3
+  }
+}

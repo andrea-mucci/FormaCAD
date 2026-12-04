@@ -1,0 +1,147 @@
+{
+  "challenge": {
+    "constrained": {
+      "both": 2,
+      "edited": 2,
+      "exact": 2,
+      "grammar": 24,
+      "nominal": 2,
+      "valid_solid": 13
+    },
+    "families": 24,
+    "independent": {
+      "both": 0,
+      "edited": 0,
+      "exact": 0,
+      "grammar": 1,
+      "nominal": 0,
+      "valid_solid": 1
+    },
+    "retrieval": {
+      "both": 8,
+      "edited": 8,
+      "exact": 8,
+      "grammar": 24,
+      "nominal": 8,
+      "valid_solid": 20
+    },
+    "seen_normalized_text": 0,
+    "total": 24
+  },
+  "dimensions": {
+    "constrained": {
+      "both": 224,
+      "edited": 224,
+      "exact": 224,
+      "grammar": 224,
+      "nominal": 224,
+      "valid_solid": 224
+    },
+    "families": 112,
+    "independent": {
+      "both": 217,
+      "edited": 217,
+      "exact": 217,
+      "grammar": 217,
+      "nominal": 217,
+      "valid_solid": 217
+    },
+    "retrieval": {
+      "both": 190,
+      "edited": 190,
+      "exact": 190,
+      "grammar": 224,
+      "nominal": 190,
+      "valid_solid": 216
+    },
+    "seen_normalized_text": 105,
+    "total": 224
+  },
+  "test": {
+    "constrained": {
+      "both": 432,
+      "edited": 432,
+      "exact": 432,
+      "grammar": 432,
+      "nominal": 432,
+      "valid_solid": 432
+    },
+    "families": 24,
+    "independent": {
+      "both": 414,
+      "edited": 414,
+      "exact": 414,
+      "grammar": 414,
+      "nominal": 414,
+      "valid_solid": 414
+    },
+    "retrieval": {
+      "both": 0,
+      "edited": 0,
+      "exact": 0,
+      "grammar": 432,
+      "nominal": 0,
+      "valid_solid": 431
+    },
+    "seen_normalized_text": 0,
+    "total": 432
+  },
+  "validation": {
+    "constrained": {
+      "both": 216,
+      "edited": 216,
+      "exact": 216,
+      "grammar": 216,
+      "nominal": 216,
+      "valid_solid": 216
+    },
+    "families": 12,
+    "independent": {
+      "both": 212,
+      "edited": 212,
+      "exact": 212,
+      "grammar": 212,
+      "nominal": 212,
+      "valid_solid": 212
+    },
+    "retrieval": {
+      "both": 0,
+      "edited": 0,
+      "exact": 0,
+      "grammar": 216,
+      "nominal": 0,
+      "valid_solid": 215
+    },
+    "seen_normalized_text": 0,
+    "total": 216
+  },
+  "wording": {
+    "constrained": {
+      "both": 18,
+      "edited": 18,
+      "exact": 18,
+      "grammar": 224,
+      "nominal": 18,
+      "valid_solid": 147
+    },
+    "families": 112,
+    "independent": {
+      "both": 6,
+      "edited": 6,
+      "exact": 6,
+      "grammar": 21,
+      "nominal": 6,
+      "valid_solid": 19
+    },
+    "retrieval": {
+      "both": 15,
+      "edited": 15,
+      "exact": 15,
+      "grammar": 224,
+      "nominal": 15,
+      "valid_solid": 85
+    },
+    "seen_normalized_text": 0,
+    "total": 224
+  }
+}
