@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "gen5":
+        from . import gen5
+
+        return gen5.load().inspect(prompt)
     if kind == "gen4":
         from . import gen4
 
@@ -144,11 +148,19 @@ def embedded(data):
 
 
 def chooser(proposal, template):
-    question = proposal["clarification"]
+    from .search4 import clarify
+
+    automatic = not proposal.get("clarification")
+    selected = proposal["selection"]["selected"] if automatic else None
+    question = proposal.get("clarification") or clarify(proposal["candidates"])
     candidates = {a["id"]: a for a in proposal["candidates"]}
     options = []
     for option in question["options"]:
         a = candidates[option["id"]]
+        if automatic:
+            a = a | dict(policy=proposal["policy"])
+            if a["id"] == selected:
+                a["questions"] = proposal["questions"]
         geometry = a["geometry"]
         detail = f"{geometry['volume_mm3']:,.2f} mm³ · {geometry['faces']} faces"
         if geometry.get("probe", {}).get("ok") is False:
@@ -164,7 +176,14 @@ def chooser(proposal, template):
     wrapper = (ROOT / "scripts/choose4.html").read_text()
     return wrapper.replace(
         "/*DATA*/",
-        embedded(dict(prompt=proposal["prompt"], question=question["question"], options=options)),
+        embedded(
+            dict(
+                prompt=proposal["prompt"],
+                question=question["question"],
+                options=options,
+                selected=selected,
+            )
+        ),
     )
 
 
@@ -191,6 +210,7 @@ def review(proposal, folder):
             "gen3",
             "gen3-strict",
             "gen4",
+            "gen5",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -201,6 +221,10 @@ def review(proposal, folder):
         page.write_text(
             chooser(proposal, template)
             if proposal.get("clarification")
+            or (
+                proposal.get("policy", {}).get("action") == "resolve"
+                and len(proposal.get("candidates", [])) > 1
+            )
             else template.replace("/*PROPOSAL*/", data)
         )
     else:
@@ -258,6 +282,7 @@ def main():
             "gen3",
             "gen3-strict",
             "gen4",
+            "gen5",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -272,8 +297,10 @@ def main():
         default="auto",
     )
     q.add_argument("--output", type=Path, required=True)
-    q.add_argument("--segment-weights", type=Path, help="Local Gen-4 boundary checkpoint")
-    q.add_argument("--intent-weights", type=Path, help="Local Gen-4 clarification checkpoint")
+    q.add_argument("--segment-weights", type=Path, help="Local Gen-4 or Gen-5 boundary checkpoint")
+    q.add_argument(
+        "--intent-weights", type=Path, help="Local Gen-4 or Gen-5 clarification checkpoint"
+    )
     answer = sub.add_parser("answer", help="Select a numbered interpretation for review")
     answer.add_argument("proposal", type=Path)
     answer.add_argument("--choice", type=int, required=True)
@@ -286,11 +313,12 @@ def main():
     try:
         if a.action == "propose":
             if a.segment_weights or a.intent_weights:
-                if a.mode != "gen4":
-                    raise ValueError("Local checkpoints require --mode gen4.")
-                from . import gen4
+                if a.mode not in ("gen4", "gen5"):
+                    raise ValueError("Local checkpoints require --mode gen4 or gen5.")
+                from . import gen4, gen5
 
-                proposal = gen4.load(
+                parser = gen5 if a.mode == "gen5" else gen4
+                proposal = parser.load(
                     segment_weights=a.segment_weights, intent_weights=a.intent_weights
                 ).inspect(a.prompt)
             else:

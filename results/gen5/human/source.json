@@ -1,0 +1,3507 @@
+{
+  "cadquery": "https://github.com/CadQuery/cadquery",
+  "revision": "184a985066284c3895dc58499c0b6bcafaaaa15f",
+  "external": "https://github.com/FreeCAD/FreeCAD",
+  "external_revision": "d29fd7d9cb9fb280a1eb47f55e3c73c46d637ba2",
+  "weights_sha256": "30132169d29f31ac668b32655971ce2f8e8d717817584403933e67b07a09d7c9",
+  "seed": 1804,
+  "summary": {
+    "train": 113,
+    "train_counts": {
+      "loft": 3,
+      "revolve": 13,
+      "sweep": 14,
+      "hole": 17,
+      "extrusion": 21,
+      "mirror": 14,
+      "fillet": 8,
+      "chamfer": 12,
+      "shell": 11
+    },
+    "test": {
+      "total": 28,
+      "keyword_correct": 26,
+      "keyword_offered": 26,
+      "gen4": {
+        "correct": 22,
+        "offered": 21,
+        "offered_correct": 19,
+        "masked_correct": 11
+      },
+      "gen5": {
+        "correct": 23,
+        "offered": 21,
+        "offered_correct": 18,
+        "masked_correct": 13
+      }
+    },
+    "external": {
+      "total": 21,
+      "keyword_correct": 17,
+      "keyword_offered": 17,
+      "gen4": {
+        "correct": 15,
+        "offered": 14,
+        "offered_correct": 13,
+        "masked_correct": 6
+      },
+      "gen5": {
+        "correct": 18,
+        "offered": 15,
+        "offered_correct": 15,
+        "masked_correct": 6
+      }
+    }
+  },
+  "rows": [
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        362,
+        362
+      ],
+      "authors": [
+        {
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5",
+          "author": "Dave Cowden"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "3d3804a456f6f5ff86c178b6de74ed5fa08220862b47309574392634fe27feb6",
+      "label": "loft",
+      "call": "loft",
+      "call_line": 365
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        400,
+        400
+      ],
+      "authors": [
+        {
+          "commit": "3bf871b0ea3291c7bee0886fc9299256f1e71ddd",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "564084ceba709cbe75947bcbb1586dc9d71ca7749b01561e8086cb865dec14c7",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 411
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        409,
+        409
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "8363ea203c02235b041e3bdaaecda81d1ea021cc4c20e3bbea7e046a2bb84ec2",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 411
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        417,
+        417
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "fac8a630c57ec0429c94929d0e1b4545cd88f9f60922d2bcb271e0f7a2d8a4b4",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 421
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        435,
+        435
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "fc8bc85b4cdfc30b13792269c3c1e2d41c6e255b14b6b2eb62570c0aeeb48386",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 439
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        453,
+        453
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "169a3852ba156c36872828f76eff9faa8655bf173f360429e72603e5b6de87c1",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 457
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        511,
+        511
+      ],
+      "authors": [
+        {
+          "commit": "3bf871b0ea3291c7bee0886fc9299256f1e71ddd",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "68e8e7ffc527b9ee6787e48e35e9c48976d02d229e1b86f01ef700c8bfcee311",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 514
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        753,
+        753
+      ],
+      "authors": [
+        {
+          "commit": "822af6c7f5b54d9d188e1950158bfdef2514f964",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "e3812d0dc7ef52e200729d73d1cb54bd26d022d7f111d3674bddec1c0938d1f1",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 761
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        873,
+        873
+      ],
+      "authors": [
+        {
+          "commit": "e2e045df4214d7978cb2f0f3b1b21f86eb778156",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "2a732f20481e71b9f9740df23cc8d3d3b5ef564a695cc9d9690ddefbfe8dd99f",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 888
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        879,
+        879
+      ],
+      "authors": [
+        {
+          "commit": "e2e045df4214d7978cb2f0f3b1b21f86eb778156",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "a97d5da389256c9d9cb972a7760835e9073deadb9a1ca4155aae75bf0904e72f",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 888
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        891,
+        891
+      ],
+      "authors": [
+        {
+          "commit": "e2e045df4214d7978cb2f0f3b1b21f86eb778156",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "80008b293b165ca0846684cb1742e2b7481903c0de7c778d7e058103034e77f5",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 902
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        938,
+        938
+      ],
+      "authors": [
+        {
+          "commit": "e2e045df4214d7978cb2f0f3b1b21f86eb778156",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "23a39ae2f7520e7469307391508e2e012b7feb761955c6b0d58a89cc366a5a36",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 951
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1209,
+        1209
+      ],
+      "authors": [
+        {
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5",
+          "author": "Dave Cowden"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "76c70a5060d0ac4402fd97c34737265897836df2817fb9bcfb29bc451efb3925",
+      "label": "hole",
+      "call": "cutBlind",
+      "call_line": 1218
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1290,
+        1290
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "30f7e207ad54077ec1cd2f223f609829826ca6c59940c306c24f14c95449a5ec",
+      "label": "hole",
+      "call": "cutBlind",
+      "call_line": 1291
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1403,
+        1403
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "1067b3d490cf05c38418f7bdef55481651db1810bbb9ced8cbf1a5491f0beb3e",
+      "label": "hole",
+      "call": "cutThruAll",
+      "call_line": 1408
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1839,
+        1839
+      ],
+      "authors": [
+        {
+          "commit": "7754cd5f5ba5be31eea2203018b1de1db484ee14",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "68a454d5e10dd50b9b20a443c3defeafb3c215a744cb31127fb4138d87dce225",
+      "label": "hole",
+      "call": "cboreHole",
+      "call_line": 1843
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1854,
+        1854
+      ],
+      "authors": [
+        {
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5",
+          "author": "Dave Cowden"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "140b4f1adfbc9737d6a6da708b39353037abf4ac362a3b8c1a82d5fab4365f55",
+      "label": "hole",
+      "call": "cskHole",
+      "call_line": 1864
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1873,
+        1873
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "2745204c9f6315ccc1cbef8a3bfa89cb527f40fe589caa15fc5a5b4cb772b34a",
+      "label": "hole",
+      "call": "cutThruAll",
+      "call_line": 1874
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1243,
+        1244
+      ],
+      "authors": [
+        {
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5",
+          "author": "Dave Cowden"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "cdfd552d6a9d22e692ebcbf701df7e4c4976f06b706070a9d6fe430b037e347c",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 1247
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1465,
+        1465
+      ],
+      "authors": [
+        {
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5",
+          "author": "Dave Cowden"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "09c51c8387414774b92022fa917c9b25c3ea06046b59edd13742d54cc7b63882",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 1472
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        2697,
+        2697
+      ],
+      "authors": [
+        {
+          "commit": "ced285ac0e3e180ca2be73fd3103d1be46bd4572",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "7c5b15a362a9f60aadc7252f64a8e2f63f28a42f1f53a4818a813b59e7d4de11",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 2704
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        2703,
+        2703
+      ],
+      "authors": [
+        {
+          "commit": "ced285ac0e3e180ca2be73fd3103d1be46bd4572",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "0f29d476a1463022a4cfc583575e29351f2e29c568ea61be22de28c379dce7fc",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 2704
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        2714,
+        2714
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "2319dd8fb0c923cc9cdf5f5dbb8e78d63969bb706c2cb17dc1fbc3be011fae1d",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 2715
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        2735,
+        2735
+      ],
+      "authors": [
+        {
+          "commit": "ced285ac0e3e180ca2be73fd3103d1be46bd4572",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "a63c660024078db992fb51cc42460c85c3ff863ace29e030a83cdec304997e10",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 2736
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        2746,
+        2746
+      ],
+      "authors": [
+        {
+          "commit": "ced285ac0e3e180ca2be73fd3103d1be46bd4572",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "f7b3a0b7c10206e2e62f7b67568121ea5c6bc3080742baac5fe8c2d25f9acbcd",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 2747
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        3250,
+        3252
+      ],
+      "authors": [
+        {
+          "commit": "d1ced40c4e4c61847856bf5beb63c46b76a3bb52",
+          "author": "Marcus Boyd"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "312802f479c95ac0c43893a583bdae11f82b7031963fa1b58b8617212644a186",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 3261
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1681,
+        1681
+      ],
+      "authors": [
+        {
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5",
+          "author": "Dave Cowden"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "4f2cd1f02e12f215eb0be5736ccc7410d904d9fcff15b9142eb42cfd10c0592c",
+      "label": "mirror",
+      "call": "mirrorX",
+      "call_line": 1687
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1695,
+        1695
+      ],
+      "authors": [
+        {
+          "commit": "7754cd5f5ba5be31eea2203018b1de1db484ee14",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "ce5109628f60f522e7987cdea4742a2e42c70557cd55b83dac922a8c1e09fafa",
+      "label": "mirror",
+      "call": "mirrorX",
+      "call_line": 1714
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1755,
+        1755
+      ],
+      "authors": [
+        {
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5",
+          "author": "Dave Cowden"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "397d6002c36038fd60d073c267e8442c88332d9645ee8efe85634d546765e9cb",
+      "label": "mirror",
+      "call": "mirrorY",
+      "call_line": 1778
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1793,
+        1793
+      ],
+      "authors": [
+        {
+          "commit": "7754cd5f5ba5be31eea2203018b1de1db484ee14",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "82024577dab8fa2a446f66954768eb387208cecd8198081095d1d687067e1938",
+      "label": "fillet",
+      "call": "fillet",
+      "call_line": 1802
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        2605,
+        2605
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "4045e36b70f07493b9c8b271659dae45f1755d397e3abc4126eda05991f0d080",
+      "label": "fillet",
+      "call": "fillet",
+      "call_line": 2609
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1809,
+        1809
+      ],
+      "authors": [
+        {
+          "commit": "fd4010704158948db2ffe427fffcb07c8527e7b6",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "9e8a5ff710ff11532087a89f88da3a0a25fd8415892c8bef0f5345fc98c47654",
+      "label": "chamfer",
+      "call": "chamfer",
+      "call_line": 1811
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1817,
+        1817
+      ],
+      "authors": [
+        {
+          "commit": "fd4010704158948db2ffe427fffcb07c8527e7b6",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "edb81c8e70573c7985f2209bb23e75564ac517ea2dde3ecdd940cdc4c97c9853",
+      "label": "chamfer",
+      "call": "chamfer",
+      "call_line": 1819
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1831,
+        1831
+      ],
+      "authors": [
+        {
+          "commit": "fd4010704158948db2ffe427fffcb07c8527e7b6",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "d9fe607e2dd4e108c99591ebd0926bcf5f3d65b27ed1cc7ca8717fb4f36e6d92",
+      "label": "chamfer",
+      "call": "chamfer",
+      "call_line": 1833
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1657,
+        1657
+      ],
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "dbb130235fa6dbf4d42b512fec70baf82f34cdd29821ec22c506c52fe73b0862",
+      "label": "shell",
+      "call": "shell",
+      "call_line": 1658
+    },
+    {
+      "split": "train",
+      "path": "tests/test_cadquery.py",
+      "lines": [
+        1947,
+        1947
+      ],
+      "authors": [
+        {
+          "commit": "2b653887fe429e0358b96d9ec4a4981239f38459",
+          "author": "Adam Urba\u0144czyk"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "text_sha256": "fc55d4d685aca14011f7236aa374e5c9b65e491309845ee64c4ce06868579c2d",
+      "label": "shell",
+      "call": "shell",
+      "call_line": 1949
+    },
+    {
+      "split": "test",
+      "path": "tests/test_workplanes.py",
+      "lines": [
+        157,
+        157
+      ],
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "780b6696db6cc70c24c9ec57243367dba2df049596eab1331f84aeb6ae6c7cb5",
+      "text_sha256": "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1",
+      "label": "mirror",
+      "call": "mirror",
+      "call_line": 159,
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "shell",
+        "offered": false,
+        "masked": "shell"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "tests/test_workplanes.py",
+      "lines": [
+        209,
+        209
+      ],
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "780b6696db6cc70c24c9ec57243367dba2df049596eab1331f84aeb6ae6c7cb5",
+      "text_sha256": "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721",
+      "label": "mirror",
+      "call": "mirror",
+      "call_line": 222,
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "mirror",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "tests/test_workplanes.py",
+      "lines": [
+        238,
+        238
+      ],
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "780b6696db6cc70c24c9ec57243367dba2df049596eab1331f84aeb6ae6c7cb5",
+      "text_sha256": "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd",
+      "label": "mirror",
+      "call": "mirror",
+      "call_line": 247,
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": false,
+        "masked": "revolve"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex004_Extruded_Cylindrical_Plate.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "fdf41954c86c52b8f69b811c2d3ced09a41be27a51e73d0cf84a4840619e52cf",
+      "text_sha256": "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 28,
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex004_Extruded_Cylindrical_Plate.py",
+      "lines": [
+        20,
+        21
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "fdf41954c86c52b8f69b811c2d3ced09a41be27a51e73d0cf84a4840619e52cf",
+      "text_sha256": "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 28,
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "revolve"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "lines": [
+        7,
+        7
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+      "text_sha256": "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 45,
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex005_Extruded_Lines_and_Arcs.py",
+      "lines": [
+        36,
+        36
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+      "text_sha256": "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 45,
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "shell",
+        "offered": false,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex007_Using_Point_Lists.py",
+      "lines": [
+        25,
+        25
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "cb0f6fe75fdf81a7697b7d8964a9e3b9576a8f32acb2a00b5b0207665d517dde",
+      "text_sha256": "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 29,
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "fillet"
+      },
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex009_Polylines.py",
+      "lines": [
+        19,
+        20
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "text_sha256": "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0",
+      "label": "mirror",
+      "call": "mirrorY",
+      "call_line": 34,
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex009_Polylines.py",
+      "lines": [
+        31,
+        32
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "text_sha256": "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141",
+      "label": "mirror",
+      "call": "mirrorY",
+      "call_line": 34,
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "mirror",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex009_Polylines.py",
+      "lines": [
+        33,
+        33
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "text_sha256": "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 34,
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex010_Defining_an_Edge_with_a_Spline.py",
+      "lines": [
+        23,
+        23
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "ce1e7fcca54e345b0df797ee88a9501b1ef686416cc4b8640011f957590de90c",
+      "text_sha256": "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16",
+      "label": "extrusion",
+      "call": "extrude",
+      "call_line": 24,
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex011_Mirroring_Symmetric_Geometry.py",
+      "lines": [
+        16,
+        16
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "fa5eb53926c83b94520864c25531e544d0c5d84beb4af428abe8be553ec50bcc",
+      "text_sha256": "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be",
+      "label": "mirror",
+      "call": "mirrorY",
+      "call_line": 17,
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex015_Rotated_Workplanes.py",
+      "lines": [
+        14,
+        14
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "24c96aec75540393aaf56d246cd255d176a9814416828ae4443f45c0e68a9e34",
+      "text_sha256": "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6",
+      "label": "hole",
+      "call": "hole",
+      "call_line": 24,
+      "keyword": "hole",
+      "gen4": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex015_Rotated_Workplanes.py",
+      "lines": [
+        15,
+        15
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "24c96aec75540393aaf56d246cd255d176a9814416828ae4443f45c0e68a9e34",
+      "text_sha256": "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7",
+      "label": "hole",
+      "call": "hole",
+      "call_line": 24,
+      "keyword": "hole",
+      "gen4": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex017_Shelling_to_Create_Thin_Features.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c476c5a9f5fdc807d3a01495ce10f27fd40f2886584eab18b5c3b8e92deb2ae0",
+      "text_sha256": "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63",
+      "label": "shell",
+      "call": "shell",
+      "call_line": 11,
+      "keyword": null,
+      "gen4": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex017_Shelling_to_Create_Thin_Features.py",
+      "lines": [
+        10,
+        10
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "c476c5a9f5fdc807d3a01495ce10f27fd40f2886584eab18b5c3b8e92deb2ae0",
+      "text_sha256": "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c",
+      "label": "shell",
+      "call": "shell",
+      "call_line": 11,
+      "keyword": "shell",
+      "gen4": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex018_Making_Lofts.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "300a64d23d406cfd31b38f2cbe2ab1bd90ebebc2915a8aff3caeee70dda5ad4a",
+      "text_sha256": "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750",
+      "label": "loft",
+      "call": "loft",
+      "call_line": 21,
+      "keyword": "loft",
+      "gen4": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "revolve"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex018_Making_Lofts.py",
+      "lines": [
+        13,
+        13
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "300a64d23d406cfd31b38f2cbe2ab1bd90ebebc2915a8aff3caeee70dda5ad4a",
+      "text_sha256": "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20",
+      "label": "loft",
+      "call": "loft",
+      "call_line": 21,
+      "keyword": "loft",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "loft",
+        "offered": false,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex019_Counter_Sunk_Holes.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "text_sha256": "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80",
+      "label": "hole",
+      "call": "cskHole",
+      "call_line": 21,
+      "keyword": "hole",
+      "gen4": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex019_Counter_Sunk_Holes.py",
+      "lines": [
+        9,
+        11
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "text_sha256": "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a",
+      "label": "hole",
+      "call": "cskHole",
+      "call_line": 21,
+      "keyword": "hole",
+      "gen4": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex019_Counter_Sunk_Holes.py",
+      "lines": [
+        12,
+        13
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "text_sha256": "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930",
+      "label": "hole",
+      "call": "cskHole",
+      "call_line": 21,
+      "keyword": "hole",
+      "gen4": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex020_Rounding_Corners_with_Fillets.py",
+      "lines": [
+        3,
+        3
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "5e81c34b35302ecd29d9edefd614a50fa864552afdbf35552c4ae88adbdd7f38",
+      "text_sha256": "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85",
+      "label": "fillet",
+      "call": "fillet",
+      "call_line": 10,
+      "keyword": null,
+      "gen4": {
+        "predicted": "revolve",
+        "offered": false,
+        "masked": "revolve"
+      },
+      "gen5": {
+        "predicted": "hole",
+        "offered": true,
+        "masked": "hole"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex020_Rounding_Corners_with_Fillets.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "5e81c34b35302ecd29d9edefd614a50fa864552afdbf35552c4ae88adbdd7f38",
+      "text_sha256": "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780",
+      "label": "fillet",
+      "call": "fillet",
+      "call_line": 10,
+      "keyword": "fillet",
+      "gen4": {
+        "predicted": "fillet",
+        "offered": true,
+        "masked": "fillet"
+      },
+      "gen5": {
+        "predicted": "fillet",
+        "offered": true,
+        "masked": "fillet"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex021_Splitting_an_Object.py",
+      "lines": [
+        10,
+        11
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "66d7e5d1410ea7db8f1d889594e6dcde263f33432c8db72cd899e752774e7f51",
+      "text_sha256": "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef",
+      "label": "hole",
+      "call": "cutThruAll",
+      "call_line": 12,
+      "keyword": "hole",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": false,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": false,
+        "masked": "mirror"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex022_Revolution.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "aa444da5b898ce99a45244c41f34ea51eaf9afdad1b5065081d9abfde7fb693e",
+      "text_sha256": "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb",
+      "label": "revolve",
+      "call": "revolve",
+      "call_line": 11,
+      "keyword": "revolve",
+      "gen4": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "revolve"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex023_Sweep.py",
+      "lines": [
+        9,
+        9
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "text_sha256": "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 10,
+      "keyword": "sweep",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "test",
+      "path": "examples/Ex023_Sweep.py",
+      "lines": [
+        16,
+        16
+      ],
+      "authors": [
+        {
+          "commit": "f1cf831701e2cafb0cb79e016b2a8f8b4429abbe",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "text_sha256": "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc",
+      "label": "sweep",
+      "call": "sweep",
+      "call_line": 17,
+      "keyword": "sweep",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1033,
+        1033
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "3098c90080c77bd057b07615d46e8d1d5feeedb2",
+          "author": "Adam Urba\u0144czyk"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "768ce810488c3187c625f8323ed6c8cd9e74b7cd46f3cea5283174e945367ad8",
+      "definition": "mirror",
+      "definition_line": 1024
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1035,
+        1035
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd",
+          "author": "Adam Urbanczyk"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "8f81975be6f76b2f206209c25348eccb6e98f0c3f20fc61099acc50b5b292912",
+      "definition": "mirror",
+      "definition_line": 1024
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1038,
+        1038
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "d0626e923bc06154f970f79f05d626577f956dc24976a286c208b3101bb5e5c3",
+      "definition": "mirror",
+      "definition_line": 1024
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1040,
+        1040
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "c42fa77ac0b070183f5f86e604104bab28a37861",
+          "author": "Austin Gregg-Smith"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "e8a11631b3cf250dc027a4ce7381db1d4008a1f8339b2e59223d91e593ead84c",
+      "definition": "mirror",
+      "definition_line": 1024
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1958,
+        1958
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "354bc0894ddde751208f64cd25a55b67bc0ff6814907f353eaa629455aa7c81e",
+      "definition": "mirrorY",
+      "definition_line": 1956
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1962,
+        1963
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "dc4de95e3684c425a64c793b83dba62b733fffd457d390f8d19bd0aceac61bbe",
+      "definition": "mirrorY",
+      "definition_line": 1956
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1988,
+        1988
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "1e3e814a68504253201c3ded5d10060edd3033216bebdbeb46d579bad85422fe",
+      "definition": "mirrorX",
+      "definition_line": 1986
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1995,
+        1995
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "f7be66a6d7cdf8db0c784330934d8b690f152efdf07fed4d3f1458da6ed61c56",
+      "definition": "mirrorX",
+      "definition_line": 1986
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1100,
+        1100
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "33d6bd8ce68cd014b14b723746eb8f2c6fd91e58c75550d59921f532c5f4917d",
+      "definition": "shell",
+      "definition_line": 1096
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1102,
+        1102
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "75bb99e8cdd3b60fd0d3ece4702cd3022711cfe1241a1a35f2888f6014829d54",
+      "definition": "shell",
+      "definition_line": 1096
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1104,
+        1104
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "4a0afd54207dfd691f4fcb5b454ff82987e94b2904193a14e2f853c13cec39b7",
+      "definition": "shell",
+      "definition_line": 1096
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1105,
+        1105
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "419e12db99a664b86772228b08c6cf39bb2be37b8f69bb7d6b0c3e9174f155d8",
+      "definition": "shell",
+      "definition_line": 1096
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1111,
+        1112
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "f0ec6e389b6517ec20671201dc5129862c553ea7b96b0936d5934be49a11c81b",
+      "definition": "shell",
+      "definition_line": 1096
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1116,
+        1118
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "f425c4b2d54e42edb0f0749b3dd34db8433fef34f9ec7cac07a33aae4785dfc6",
+      "definition": "shell",
+      "definition_line": 1096
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1127,
+        1129
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "3665d64b5ca487e1765c43e56626c4fa084470d1d15830539a779ee81974749b",
+      "definition": "shell",
+      "definition_line": 1096
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1144,
+        1144
+      ],
+      "label": "fillet",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "c532ff0ff2b2ccb35234e685d4bb54d24456d3eea21b4ef738d6ce1cdb103ef5",
+      "definition": "fillet",
+      "definition_line": 1142
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1146,
+        1147
+      ],
+      "label": "fillet",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "582c8ef54075a648316fdc3a92a64a18710a2267b6d228ff88051f32f857d812",
+      "definition": "fillet",
+      "definition_line": 1142
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1149,
+        1149
+      ],
+      "label": "fillet",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "4b9201ab3ea01d46d0e425e93b1e16bc3b77bde018c021bd0e2b51494bab63f6",
+      "definition": "fillet",
+      "definition_line": 1142
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1155,
+        1155
+      ],
+      "label": "fillet",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "f1d77f5132f571f8e7674d40f206b0581371c53ef61e635be3c8c2b1ac373cad",
+      "definition": "fillet",
+      "definition_line": 1142
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1174,
+        1174
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "46f6001a4a687f7fa4774362b83c60608961efdb",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "b47a6e58a1af2cf91178fc479ff028dc4df6ba18bd8a1fd5f70ebfa42775805a",
+      "definition": "chamfer",
+      "definition_line": 1172
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1176,
+        1178
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "46f6001a4a687f7fa4774362b83c60608961efdb",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "808c8abd443ecd0f1eeb4cebff58181846b9b07eae462245c37804e526add05a",
+      "definition": "chamfer",
+      "definition_line": 1172
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1180,
+        1182
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "46f6001a4a687f7fa4774362b83c60608961efdb",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "7af39ef52d5c965fac51e83e1876f6683e4697013ea5c863965b76adabbcc5fa",
+      "definition": "chamfer",
+      "definition_line": 1172
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1185,
+        1185
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "46f6001a4a687f7fa4774362b83c60608961efdb",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "af51a535ccfd3d47134da63b99e8ad8b1617a8c7ebd63f8b4018f43ab7589c05",
+      "definition": "chamfer",
+      "definition_line": 1172
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1192,
+        1192
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "46f6001a4a687f7fa4774362b83c60608961efdb",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "21f365a5925a496c9d0b47b2090eea426e853bd8089964a7ff8f5210209d6c4d",
+      "definition": "chamfer",
+      "definition_line": 1172
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        1196,
+        1196
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "46f6001a4a687f7fa4774362b83c60608961efdb",
+          "author": "hyOzd"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "42400391dc3a3580cc47f7d205a263c6b4a6d5cfdb1e00ce9cb3ce0f2eb26e53",
+      "definition": "chamfer",
+      "definition_line": 1172
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2500,
+        2500
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "4912033744a3e7aa6c1e482e3308aee11aa4e4b642b8be6c0087da6dee8daa1c",
+      "definition": "cboreHole",
+      "definition_line": 2491
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2502,
+        2502
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "81dd0204152200da298c215d6b9a06aa9b6511fbd5ae8aaad297947521a2464b",
+      "definition": "cboreHole",
+      "definition_line": 2491
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2506,
+        2506
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "f08e38f13a84e9480be3a9c63cc19fd9a4954faaff2686e19aeb9671c91ce9db",
+      "definition": "cboreHole",
+      "definition_line": 2491
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2508,
+        2508
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "49177fb41d8c6458965c79dfaf9dc4e23b7ae059df3b022c0bab50b449d7a870",
+      "definition": "cboreHole",
+      "definition_line": 2491
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2512,
+        2512
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "4bc9a49770cb92463881d593ffff52d97126a97b90c408a8bef074807e5e55b7",
+      "definition": "cboreHole",
+      "definition_line": 2491
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2514,
+        2515
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "67b31cbf57852390136beb329e3fa150a897ed35b4e2197098cb521364d2c40b",
+      "definition": "cboreHole",
+      "definition_line": 2491
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2521,
+        2521
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "b65be00518038c0b3075294605690e81ca431d4a11ac57290733bc29836df1b7",
+      "definition": "cboreHole",
+      "definition_line": 2491
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2555,
+        2555
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "177de06bf287658231f0c5d550325b5a7918bd5ba7ace0cec1b63a265ca190a9",
+      "definition": "cskHole",
+      "definition_line": 2546
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2559,
+        2559
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "9a29c6f43d0fff70fdfdea824bc3a1ea66ae0613ca741ac0cf987a660a0f0756",
+      "definition": "cskHole",
+      "definition_line": 2546
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2561,
+        2561
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "b843a38944dadb95b21f4eeb40509f1259f195e17b8faca4080338d1859b1c2b",
+      "definition": "cskHole",
+      "definition_line": 2546
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2607,
+        2607
+      ],
+      "label": "hole",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "557135878b34e67d8488106a8881ea4a69fb57294d5267b7c1ab8fa8203edb39",
+      "definition": "hole",
+      "definition_line": 2603
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2651,
+        2652
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "88e1d3eb300318dec8ffa466a1043aa11c086a012706372486131998412f4b7d",
+      "definition": "twistExtrude",
+      "definition_line": 2643
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2662,
+        2662
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "157daa40770a9ac9ee6e6feffb98252a1127fa6088d6f858b4b745cac11a2b27",
+      "definition": "twistExtrude",
+      "definition_line": 2643
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2663,
+        2663
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "0a3ca65dbd586b7c09b66dbf02341619de99327a9170750088f2a828f9efc02b",
+      "definition": "twistExtrude",
+      "definition_line": 2643
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2711,
+        2711
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "fdf95ceb676d79766d34da8290ebca2dc57092a863c22ac23d184d3224871c1c",
+      "definition": "extrude",
+      "definition_line": 2702
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2717,
+        2717
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "32160d16a26de9cbb9a67c4190c36b2166abd0f8",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "8810165497e6702c8477bcc01c008ccdb775956c0b780b2aa451807295ef9de9",
+      "definition": "extrude",
+      "definition_line": 2702
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2718,
+        2718
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "ced285ac0e3e180ca2be73fd3103d1be46bd4572",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "a218870369cb8d6f0af3c086b785a0c9a748b9c9eddb3094119ffc2bd59f3034",
+      "definition": "extrude",
+      "definition_line": 2702
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2721,
+        2721
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "81665bc48860db9d5d91971ac04a78686350ecacac2f782bfad71c6b963a0312",
+      "definition": "extrude",
+      "definition_line": 2702
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        3121,
+        3121
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "0dc2e0e8201b9e0b9fbceda79d3e63110b6afe15fa9168ad808c3c50c93bcbfb",
+      "definition": "_extrude",
+      "definition_line": 3117
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2756,
+        2756
+      ],
+      "label": "revolve",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "2dcdf2cb616459771904e135e63c5b3a267dd83660f84df64efced8134eaf217",
+      "definition": "revolve",
+      "definition_line": 2747
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2758,
+        2758
+      ],
+      "label": "revolve",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "13a4c6618b2d7deb8f3f79f1fe60d8a5d2b120db5b59e1945c66846a944df901",
+      "definition": "revolve",
+      "definition_line": 2747
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2759,
+        2759
+      ],
+      "label": "revolve",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "f63280479563c21e3c77f9a3ec84138e2038ec1d6c788261d025ffb04a28bfff",
+      "definition": "revolve",
+      "definition_line": 2747
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2760,
+        2760
+      ],
+      "label": "revolve",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "feb560cb8e26ee5d348d021b832655f8150febf1dcbce4a8ed02329b3bee7a82",
+      "definition": "revolve",
+      "definition_line": 2747
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2762,
+        2762
+      ],
+      "label": "revolve",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "953eceaa01a0adb1b95de1f38eb1477b51f7d83d87d0892a0f26d355ecf49ba8",
+      "definition": "revolve",
+      "definition_line": 2747
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2825,
+        2825
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "3e127263336d2a9260b075d3849175d2793bbc1b",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "05d5fb16fdcdbbbd4217af3348e770b89e8ccfdd6d2398819740dbc96c2e1423",
+      "definition": "sweep",
+      "definition_line": 2811
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2827,
+        2827
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "3e127263336d2a9260b075d3849175d2793bbc1b",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "59b56ecbae942ea7ab21063d8da7de73719518729599b07f715c25c011089d94",
+      "definition": "sweep",
+      "definition_line": 2811
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        2828,
+        2828
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "28d60895273ea83023aeace86a5d6358526b5ecd",
+          "author": "Adam Urba\u0144czyk"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "212f06d5151f9bbd3e12e2336fc39fc2d0121e8dbe1b3ad0bc7799a2a2382c7d",
+      "definition": "sweep",
+      "definition_line": 2811
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        3212,
+        3212
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "3e127263336d2a9260b075d3849175d2793bbc1b",
+          "author": "Jeremy Mack Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "fcb15eebb508d0a47edead7a5fcf5a5110d22a420583a447435ad5d072d241ea",
+      "definition": "_sweep",
+      "definition_line": 3201
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        3216,
+        3216
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "4c797e7e1bba9f4f05f4177b2ac62db4527d937b",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "28cab906fd1a9cb702a3b8607f4a095f3fe06e7c8801c5c0c024e0a58b5cc9ce",
+      "definition": "_sweep",
+      "definition_line": 3201
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        3217,
+        3217
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "4c797e7e1bba9f4f05f4177b2ac62db4527d937b",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "32eb7548c0ba0fa3aebe5e08d4da5596e440f6ba42f69d22562c2dde59c9bfd7",
+      "definition": "_sweep",
+      "definition_line": 3201
+    },
+    {
+      "split": "train",
+      "path": "cadquery/cq.py",
+      "lines": [
+        3102,
+        3102
+      ],
+      "label": "loft",
+      "authors": [
+        {
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d",
+          "author": "Jeremy Wright"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "text_sha256": "88e0007d596e48bd7f9d9233104967c23106f124ef2dc1edb1b78f34dd9ab870",
+      "definition": "loft",
+      "definition_line": 3098
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        509,
+        510
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "3914bc34450eb4485ac47d977b3b2c3eafa1381c",
+          "author": "Marcus Boyd"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "91b41b19711d2e0fab50acf9b7a758508bed1d9c79a3d6e28f47f1733d3f3138",
+      "definition": "mirror",
+      "definition_line": 501
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        512,
+        513
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "3914bc34450eb4485ac47d977b3b2c3eafa1381c",
+          "author": "Marcus Boyd"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "ec1ff57d8f93b806b93443f5532b6594900ed7f23a42fd3aa10fa777a408d671",
+      "definition": "mirror",
+      "definition_line": 501
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        514,
+        514
+      ],
+      "label": "mirror",
+      "authors": [
+        {
+          "commit": "3914bc34450eb4485ac47d977b3b2c3eafa1381c",
+          "author": "Marcus Boyd"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "c01f51e6d2e06caeafb9c37d178b8ec672b7d86ffccde0dbc2c4e5b355dcc61a",
+      "definition": "mirror",
+      "definition_line": 501
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        1919,
+        1919
+      ],
+      "label": "fillet",
+      "authors": [
+        {
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "36a344496cd1a9566e339120e576fee6eb73a3a2145e318575364af969dacebb",
+      "definition": "fillet",
+      "definition_line": 1917
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        1920,
+        1920
+      ],
+      "label": "fillet",
+      "authors": [
+        {
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "9e56b9daf951c9a2517d9da1687c116c4341f5fba2c6288adf43769a3cf56ce9",
+      "definition": "fillet",
+      "definition_line": 1917
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        1937,
+        1937
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "4079886912c489a0fdaa9ca15f4c3a11cf03c2af6e555e2eea2730919586f0b0",
+      "definition": "chamfer",
+      "definition_line": 1933
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        1938,
+        1938
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "efe608c3adbb1b9aba43e7efb656312faa1a7cbd3af604e178842ff59305948d",
+      "definition": "chamfer",
+      "definition_line": 1933
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        1939,
+        1939
+      ],
+      "label": "chamfer",
+      "authors": [
+        {
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "8b6b07cb9e63c80002be0805a41f47d8744cb31d77b7f98cae69ec7493767b7e",
+      "definition": "chamfer",
+      "definition_line": 1933
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        1976,
+        1976
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "f2effe02e8203358c89be24663116414a6aadf6fec3099716cc0553ef83233fb",
+      "definition": "shell",
+      "definition_line": 1968
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        1979,
+        1979
+      ],
+      "label": "shell",
+      "authors": [
+        {
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "46342cb0047c5b1b3f0e36d042561a132c566eca800573acadafdc45b29b5e22",
+      "definition": "shell",
+      "definition_line": 1968
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2277,
+        2277
+      ],
+      "label": "loft",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "04d4c36e8e66e1e80f087e5fd30084e1f0b6e75564f257611f6dc5b7971bee7a",
+      "definition": "makeLoft",
+      "definition_line": 2273
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2365,
+        2365
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "41cebf8c22327052a04bde6fa47337e8df39362da5dc628b2d85671bb62c7351",
+      "definition": "extrudeLinearWithRotation",
+      "definition_line": 2356
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2380,
+        2380
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "049fda41fb9990c170ab677cc5e631fba196032a75a0b22b49bf9de01ba4e720",
+      "definition": "extrudeLinearWithRotation",
+      "definition_line": 2356
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2381,
+        2381
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "6ee2d902abc90385b1b5229c3c2aa6a088fe09319b190ce582841fd9bfe202e7",
+      "definition": "extrudeLinearWithRotation",
+      "definition_line": 2356
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2421,
+        2421
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "cba0b6e6f0dfe2bb285a69c0beb24af73e1a4d14781ec2bbd4ba0f9f6e2901ed",
+      "definition": "extrudeLinear",
+      "definition_line": 2413
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2431,
+        2432
+      ],
+      "label": "extrusion",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "429239a62c596a8d9ae3c41c94fb0be95f47a3b4668e65ec41753842abe38217",
+      "definition": "extrudeLinear",
+      "definition_line": 2413
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2468,
+        2468
+      ],
+      "label": "revolve",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "07696900695c521a6b76c38f19162866863fbb3dd4454143cd8ca80bd0fc21e9",
+      "definition": "revolve",
+      "definition_line": 2459
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2486,
+        2486
+      ],
+      "label": "revolve",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "7d20065429603a787c8f590bb52b4fe44a43c6f4d346125eadda98b4502abb7d",
+      "definition": "revolve",
+      "definition_line": 2459
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2551,
+        2551
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "d4831731cef2150d4e8bc868dd883403246704d1113478d9bfa2ed2cea94f8c6",
+      "definition": "sweep",
+      "definition_line": 2540
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2555,
+        2555
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "ceecbf690502625f91b9f1c0f96e5d2b8cd22835",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "17e79b2468e675398895aac960ad4c2a764f9f13e1c91790fcf21822aaadfab1",
+      "definition": "sweep",
+      "definition_line": 2540
+    },
+    {
+      "split": "train",
+      "path": "cadquery/occ_impl/shapes.py",
+      "lines": [
+        2606,
+        2606
+      ],
+      "label": "sweep",
+      "authors": [
+        {
+          "commit": "e24d83ab3a5b3703df08f9febe260552a307a8a0",
+          "author": "adam-urbanczyk"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "text_sha256": "1e93304175891dd196b5a84e3a79006a21d436e85fa32dd1d68a7d2c7f34d166",
+      "definition": "sweep_multi",
+      "definition_line": 2597
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1323,
+        1323
+      ],
+      "label": "extrusion",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440",
+      "keyword": "extrusion",
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen5": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1403,
+        1403
+      ],
+      "label": "revolve",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0",
+      "keyword": "revolve",
+      "gen4": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1431,
+        1431
+      ],
+      "label": "fillet",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf",
+      "keyword": "fillet",
+      "gen4": {
+        "predicted": "fillet",
+        "offered": true,
+        "masked": "fillet"
+      },
+      "gen5": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1459,
+        1459
+      ],
+      "label": "chamfer",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9",
+      "keyword": "chamfer",
+      "gen4": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "fillet"
+      },
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1487,
+        1487
+      ],
+      "label": "mirror",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c",
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "chamfer"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1584,
+        1584
+      ],
+      "label": "loft",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6",
+      "keyword": "loft",
+      "gen4": {
+        "predicted": "loft",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1613,
+        1613
+      ],
+      "label": "sweep",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108",
+      "keyword": "sweep",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/Part/Gui/Command.cpp",
+      "lines": [
+        1838,
+        1838
+      ],
+      "label": "shell",
+      "file_sha256": "0448e3a3f7d90f2cb3fdae478b67ced6d227f02dc31effde0e53e85f59c0be00",
+      "text_sha256": "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce",
+      "keyword": null,
+      "gen4": {
+        "predicted": "extrusion",
+        "offered": false,
+        "masked": "extrusion"
+      },
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1227,
+        1227
+      ],
+      "label": "extrusion",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4",
+      "keyword": null,
+      "gen4": {
+        "predicted": "hole",
+        "offered": false,
+        "masked": "hole"
+      },
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1325,
+        1325
+      ],
+      "label": "hole",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191",
+      "keyword": "hole",
+      "gen4": {
+        "predicted": "hole",
+        "offered": false,
+        "masked": "shell"
+      },
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1371,
+        1371
+      ],
+      "label": "revolve",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227",
+      "keyword": "revolve",
+      "gen4": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "hole"
+      },
+      "gen5": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1429,
+        1429
+      ],
+      "label": "revolve",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434",
+      "keyword": null,
+      "gen4": {
+        "predicted": "loft",
+        "offered": false,
+        "masked": "loft"
+      },
+      "gen5": {
+        "predicted": "chamfer",
+        "offered": false,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1495,
+        1495
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90",
+      "keyword": "sweep",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1545,
+        1545
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78",
+      "keyword": "sweep",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1694,
+        1694
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032",
+      "keyword": "sweep",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "chamfer"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1764,
+        1764
+      ],
+      "label": "sweep",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4",
+      "keyword": "sweep",
+      "gen4": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "sweep"
+      },
+      "gen5": {
+        "predicted": "sweep",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1595,
+        1595
+      ],
+      "label": "loft",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90",
+      "keyword": "loft",
+      "gen4": {
+        "predicted": "revolve",
+        "offered": false,
+        "masked": "revolve"
+      },
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "loft"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1645,
+        1645
+      ],
+      "label": "loft",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c",
+      "keyword": "loft",
+      "gen4": {
+        "predicted": "revolve",
+        "offered": true,
+        "masked": "revolve"
+      },
+      "gen5": {
+        "predicted": "loft",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        1928,
+        1928
+      ],
+      "label": "fillet",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008",
+      "keyword": "fillet",
+      "gen4": {
+        "predicted": "fillet",
+        "offered": true,
+        "masked": "fillet"
+      },
+      "gen5": {
+        "predicted": "fillet",
+        "offered": false,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        2042,
+        2042
+      ],
+      "label": "shell",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f",
+      "keyword": null,
+      "gen4": {
+        "predicted": "loft",
+        "offered": false,
+        "masked": "loft"
+      },
+      "gen5": {
+        "predicted": "shell",
+        "offered": true,
+        "masked": "shell"
+      }
+    },
+    {
+      "split": "external",
+      "path": "src/Mod/PartDesign/Gui/Command.cpp",
+      "lines": [
+        2190,
+        2190
+      ],
+      "label": "mirror",
+      "file_sha256": "f8720dc660f8dacdc30fd4ba1e5171c00eea4455655f1e5a4120933998ae18b3",
+      "text_sha256": "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709",
+      "keyword": "mirror",
+      "gen4": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      },
+      "gen5": {
+        "predicted": "mirror",
+        "offered": true,
+        "masked": "shell"
+      }
+    }
+  ]
+}

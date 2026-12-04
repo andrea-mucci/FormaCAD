@@ -2,6 +2,26 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-5 results and reproduction](GEN5.md)** · [Neural operations](OPS5.md) · [Clarification policy](POLICY5.md) · [Human language data](HUMAN5.md) · [Independent wording test](BLIND5.md)
+
+Gen-5 opens the editor directly when the description rules out the alternatives. Historical direct matches rose from 516 to 657 of 696. Three incorrect designs still opened without a blocking question. Check all dimensions before export.
+
+A separate transformer generates rectangular sketches, linear and grid patterns, fillets and chamfers. The question adviser trains on 113 attributed CadQuery excerpts. Independent wording remains difficult. Only three of eight explicit requests in the new stress test produced the intended design.
+
+After [setup](#run-locally), try the [patterned window example](results/gen5/demo/part.FCStd).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py=.venv/bin/python
+prompt=$("$py" -c 'from cadbench.example5 import PATTERN; print(PATTERN)')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen5 --output runs/my-pattern
+"$py" scripts/gen5-report.py runs/gen5-results.html
+```
+
+Open the review page in the output directory. The offline report lets you filter individual prompts by outcome and inspect why the system asked or proceeded.
+
+## Previous release
+
 **[Gen-4 results and reproduction](GEN4.md)** · [Candidate benchmarks](BENCH4.md) · [Human language data](HUMAN4.md) · [Exterior finishes](FINISH4.md) · [Gen-3](GEN3.md)
 
 Gen-4 considers multiple editable interpretations, checks them against the wording and builds candidate solids with OCCT. If several survive, the review page asks you to choose. It also supports rectangular sketch openings, fixed-count linear and grid patterns, and exterior plate fillets and chamfers. Historical CadQuery prose trains a separate adviser that suggests follow-up questions.

@@ -1,0 +1,866 @@
+{
+  "mode": "gen5",
+  "prompt": "Make a rectangular base: 150mm wide, depth 9.7 cm, thickness of 12mm. Use a slot along X Y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on X. Make a horizontal through slot: Y=+2cm, width=6 mm, length of 14mm, X of -26mm.",
+  "review_required": true,
+  "request": {
+    "parameters": {
+      "width": 150.0,
+      "depth": 97.0,
+      "thickness": 12.0,
+      "f1_y": -1.0,
+      "f1_width": 5.0,
+      "f1_length": 20.0,
+      "f1_x": 24.0,
+      "f2_y": 20.0,
+      "f2_width": 6.0,
+      "f2_length": 14.0,
+      "f2_x": -26.0
+    },
+    "features": [
+      {
+        "kind": "slot_x",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "y": "f1_y",
+        "width": "f1_width",
+        "length": "f1_length",
+        "x": "f1_x"
+      },
+      {
+        "kind": "slot_x",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "y": "f2_y",
+        "width": "f2_width",
+        "length": "f2_length",
+        "x": "f2_x"
+      }
+    ],
+    "edits": []
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "150mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "9.7 cm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "12mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "-0.1cm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_width",
+      "source": "5 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "f1_length",
+      "source": "2 cm",
+      "field": "length"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "+24 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f2_y",
+      "source": "+2cm",
+      "field": "y"
+    },
+    {
+      "parameter": "f2_width",
+      "source": "6 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "f2_length",
+      "source": "14mm",
+      "field": "length"
+    },
+    {
+      "parameter": "f2_x",
+      "source": "-26mm",
+      "field": "x"
+    }
+  ],
+  "program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=slot_x",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=y",
+      "arg=width",
+      "arg=length",
+      "arg=x",
+      "next"
+    ],
+    [
+      "kind=slot_x",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=y",
+      "arg=width",
+      "arg=length",
+      "arg=x",
+      "end"
+    ]
+  ],
+  "raw_program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=slot_x",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=y",
+      "arg=width",
+      "arg=length",
+      "arg=x",
+      "next"
+    ],
+    [
+      "kind=slot_x",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=y",
+      "arg=width",
+      "arg=length",
+      "arg=x",
+      "end"
+    ]
+  ],
+  "program_inputs": [
+    [
+      [
+        "150mm",
+        150.0
+      ],
+      [
+        "9.7 cm",
+        97.0
+      ],
+      [
+        "12mm",
+        12.0
+      ]
+    ],
+    [
+      [
+        "-0.1cm",
+        -1.0
+      ],
+      [
+        "5 mm",
+        5.0
+      ],
+      [
+        "2 cm",
+        20.0
+      ],
+      [
+        "+24 mm",
+        24.0
+      ]
+    ],
+    [
+      [
+        "+2cm",
+        20.0
+      ],
+      [
+        "6 mm",
+        6.0
+      ],
+      [
+        "14mm",
+        14.0
+      ],
+      [
+        "-26mm",
+        -26.0
+      ]
+    ]
+  ],
+  "program_order": [
+    0,
+    1,
+    2
+  ],
+  "questions": [],
+  "warnings": [
+    "Review all generated operations and dimensions before export. The program score is uncalibrated."
+  ],
+  "repairs": [],
+  "rejected": [],
+  "rank": 1,
+  "score": 0.8833562107376145,
+  "prior_weight": 1.0,
+  "decoder_weight": 1.0,
+  "route": "generated",
+  "operation_prompt": "Make a rectangular base: 150mm wide, depth 9.7 cm, thickness of 12mm. Use a slot along X Y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on X. Make a horizontal through slot: Y=+2cm, width=6 mm, length of 14mm, X of -26mm.",
+  "generated": [],
+  "source": "original/generated",
+  "reading": null,
+  "support": [
+    "original/generated",
+    "original/legacy",
+    "partition 1/generated",
+    "partition 1/legacy",
+    "partition 2/generated",
+    "partition 2/legacy"
+  ],
+  "geometry": {
+    "volume_mm3": 172549.08854439307,
+    "bounds_mm": [
+      -75.0,
+      -48.5,
+      0.0,
+      75.0,
+      48.5,
+      12.0
+    ],
+    "faces": 14,
+    "probe": {
+      "ok": true,
+      "edit": {
+        "width": 151.5
+      },
+      "volume_mm3": 174295.08854439307
+    }
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "candidates": [
+    {
+      "mode": "gen5",
+      "prompt": "Make a rectangular base: 150mm wide, depth 9.7 cm, thickness of 12mm. Use a slot along X Y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on X. Make a horizontal through slot: Y=+2cm, width=6 mm, length of 14mm, X of -26mm.",
+      "review_required": true,
+      "request": {
+        "parameters": {
+          "width": 150.0,
+          "depth": 97.0,
+          "thickness": 12.0,
+          "f1_y": -1.0,
+          "f1_width": 5.0,
+          "f1_length": 20.0,
+          "f1_x": 24.0,
+          "f2_y": 20.0,
+          "f2_width": 6.0,
+          "f2_length": 14.0,
+          "f2_x": -26.0
+        },
+        "features": [
+          {
+            "kind": "slot_x",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "y": "f1_y",
+            "width": "f1_width",
+            "length": "f1_length",
+            "x": "f1_x"
+          },
+          {
+            "kind": "slot_x",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "y": "f2_y",
+            "width": "f2_width",
+            "length": "f2_length",
+            "x": "f2_x"
+          }
+        ],
+        "edits": []
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "source": "150mm",
+          "field": "width"
+        },
+        {
+          "parameter": "depth",
+          "source": "9.7 cm",
+          "field": "depth"
+        },
+        {
+          "parameter": "thickness",
+          "source": "12mm",
+          "field": "thickness"
+        },
+        {
+          "parameter": "f1_y",
+          "source": "-0.1cm",
+          "field": "y"
+        },
+        {
+          "parameter": "f1_width",
+          "source": "5 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "f1_length",
+          "source": "2 cm",
+          "field": "length"
+        },
+        {
+          "parameter": "f1_x",
+          "source": "+24 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f2_y",
+          "source": "+2cm",
+          "field": "y"
+        },
+        {
+          "parameter": "f2_width",
+          "source": "6 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "f2_length",
+          "source": "14mm",
+          "field": "length"
+        },
+        {
+          "parameter": "f2_x",
+          "source": "-26mm",
+          "field": "x"
+        }
+      ],
+      "program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "end"
+        ]
+      ],
+      "raw_program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "end"
+        ]
+      ],
+      "program_inputs": [
+        [
+          [
+            "150mm",
+            150.0
+          ],
+          [
+            "9.7 cm",
+            97.0
+          ],
+          [
+            "12mm",
+            12.0
+          ]
+        ],
+        [
+          [
+            "-0.1cm",
+            -1.0
+          ],
+          [
+            "5 mm",
+            5.0
+          ],
+          [
+            "2 cm",
+            20.0
+          ],
+          [
+            "+24 mm",
+            24.0
+          ]
+        ],
+        [
+          [
+            "+2cm",
+            20.0
+          ],
+          [
+            "6 mm",
+            6.0
+          ],
+          [
+            "14mm",
+            14.0
+          ],
+          [
+            "-26mm",
+            -26.0
+          ]
+        ]
+      ],
+      "program_order": [
+        0,
+        1,
+        2
+      ],
+      "questions": [],
+      "warnings": [
+        "Review all generated operations and dimensions before export. The program score is uncalibrated."
+      ],
+      "repairs": [],
+      "rejected": [],
+      "rank": 1,
+      "score": 0.8833562107376145,
+      "prior_weight": 1.0,
+      "decoder_weight": 1.0,
+      "route": "generated",
+      "operation_prompt": "Make a rectangular base: 150mm wide, depth 9.7 cm, thickness of 12mm. Use a slot along X Y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on X. Make a horizontal through slot: Y=+2cm, width=6 mm, length of 14mm, X of -26mm.",
+      "generated": [],
+      "source": "original/generated",
+      "reading": null,
+      "support": [
+        "original/generated",
+        "original/legacy",
+        "partition 1/generated",
+        "partition 1/legacy",
+        "partition 2/generated",
+        "partition 2/legacy"
+      ],
+      "geometry": {
+        "volume_mm3": 172549.08854439307,
+        "bounds_mm": [
+          -75.0,
+          -48.5,
+          0.0,
+          75.0,
+          48.5,
+          12.0
+        ],
+        "faces": 14,
+        "probe": {
+          "ok": true,
+          "edit": {
+            "width": 151.5
+          },
+          "volume_mm3": 174295.08854439307
+        }
+      },
+      "initial_rank": 1,
+      "id": 1
+    },
+    {
+      "mode": "gen5",
+      "prompt": "Make a rectangular base: 150mm wide, depth 9.7 cm, thickness of 12mm. Use a slot along X Y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on X. Make a horizontal through slot: Y=+2cm, width=6 mm, length of 14mm, X of -26mm.",
+      "review_required": true,
+      "request": {
+        "parameters": {
+          "width": 150.0,
+          "depth": 97.0,
+          "thickness": 12.0,
+          "f1_y": -1.0,
+          "f1_width": 5.0,
+          "f1_length": 20.0,
+          "f1_x": 24.0,
+          "f2_y": 20.0,
+          "f2_width": 6.0,
+          "f2_length": 14.0,
+          "f2_x": -26.0
+        },
+        "features": [
+          {
+            "kind": "slot_x",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "y": "f1_y",
+            "width": "f1_width",
+            "length": "f1_length",
+            "x": "f1_x"
+          },
+          {
+            "kind": "slot_y",
+            "x_from": "center",
+            "y_from": "center",
+            "mirror": "none",
+            "y": "f2_y",
+            "width": "f2_width",
+            "length": "f2_length",
+            "x": "f2_x"
+          }
+        ],
+        "edits": []
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "source": "150mm",
+          "field": "width"
+        },
+        {
+          "parameter": "depth",
+          "source": "9.7 cm",
+          "field": "depth"
+        },
+        {
+          "parameter": "thickness",
+          "source": "12mm",
+          "field": "thickness"
+        },
+        {
+          "parameter": "f1_y",
+          "source": "-0.1cm",
+          "field": "y"
+        },
+        {
+          "parameter": "f1_width",
+          "source": "5 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "f1_length",
+          "source": "2 cm",
+          "field": "length"
+        },
+        {
+          "parameter": "f1_x",
+          "source": "+24 mm",
+          "field": "x"
+        },
+        {
+          "parameter": "f2_y",
+          "source": "+2cm",
+          "field": "y"
+        },
+        {
+          "parameter": "f2_width",
+          "source": "6 mm",
+          "field": "width"
+        },
+        {
+          "parameter": "f2_length",
+          "source": "14mm",
+          "field": "length"
+        },
+        {
+          "parameter": "f2_x",
+          "source": "-26mm",
+          "field": "x"
+        }
+      ],
+      "program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "next"
+        ],
+        [
+          "kind=slot_y",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "end"
+        ]
+      ],
+      "raw_program": [
+        [
+          "kind=plate",
+          "na",
+          "na",
+          "na",
+          "na",
+          "arg=width",
+          "arg=depth",
+          "arg=thickness",
+          "next"
+        ],
+        [
+          "kind=slot_x",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "next"
+        ],
+        [
+          "kind=slot_y",
+          "x_from=center",
+          "y_from=center",
+          "mirror=none",
+          "na",
+          "arg=y",
+          "arg=width",
+          "arg=length",
+          "arg=x",
+          "end"
+        ]
+      ],
+      "program_inputs": [
+        [
+          [
+            "150mm",
+            150.0
+          ],
+          [
+            "9.7 cm",
+            97.0
+          ],
+          [
+            "12mm",
+            12.0
+          ]
+        ],
+        [
+          [
+            "-0.1cm",
+            -1.0
+          ],
+          [
+            "5 mm",
+            5.0
+          ],
+          [
+            "2 cm",
+            20.0
+          ],
+          [
+            "+24 mm",
+            24.0
+          ]
+        ],
+        [
+          [
+            "+2cm",
+            20.0
+          ],
+          [
+            "6 mm",
+            6.0
+          ],
+          [
+            "14mm",
+            14.0
+          ],
+          [
+            "-26mm",
+            -26.0
+          ]
+        ]
+      ],
+      "program_order": [
+        0,
+        1,
+        2
+      ],
+      "questions": [],
+      "warnings": [
+        "Review all generated operations and dimensions before export. The program score is uncalibrated."
+      ],
+      "repairs": [],
+      "rejected": [],
+      "rank": 1,
+      "score": 0.8726679468551076,
+      "prior_weight": 1.0,
+      "decoder_weight": 1.0,
+      "route": "generated",
+      "operation_prompt": "Make a rectangular base: 150mm wide, depth 9.7 cm, thickness of 12mm. Use a slot along X Y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on X, Make a horizontal. through slot: Y=+2cm, width=6 mm, length of 14mm, X of -26mm",
+      "generated": [],
+      "segments": [
+        "Make a rectangular base: 150mm wide, depth 9.7 cm, thickness of 12mm",
+        "Use a slot along X Y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on X, Make a horizontal",
+        "through slot: Y=+2cm, width=6 mm, length of 14mm, X of -26mm"
+      ],
+      "source": "partition 3/generated",
+      "reading": null,
+      "support": [
+        "partition 3/generated",
+        "partition 3/legacy",
+        "partition 4/generated",
+        "partition 4/legacy"
+      ],
+      "geometry": {
+        "volume_mm3": 172549.08854439307,
+        "bounds_mm": [
+          -75.0,
+          -48.5,
+          0.0,
+          75.0,
+          48.5,
+          12.0
+        ],
+        "faces": 14,
+        "probe": {
+          "ok": true,
+          "edit": {
+            "width": 151.5
+          },
+          "volume_mm3": 174295.08854439307
+        }
+      },
+      "initial_rank": 2,
+      "id": 2
+    }
+  ],
+  "clarification": null,
+  "selection": {
+    "attempted": 5,
+    "distinct": 2,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "original/generated",
+    "rejected": []
+  },
+  "policy": {
+    "action": "resolve",
+    "evidence": [
+      {
+        "feature": 1,
+        "sentence": "use a slot along x y=-0.1cm, width of 5 mm, length 2 cm, +24 mm on x",
+        "fields": {
+          "kind": "slot_x"
+        }
+      },
+      {
+        "feature": 2,
+        "sentence": "make a horizontal through slot: y=+2cm, width=6 mm, length of 14mm, x of -26mm",
+        "fields": {
+          "kind": "slot_x"
+        }
+      }
+    ],
+    "conflicts": {
+      "2": "feature 2 kind"
+    },
+    "removed": [
+      "Which feature 2 operation did you intend?"
+    ]
+  }
+}

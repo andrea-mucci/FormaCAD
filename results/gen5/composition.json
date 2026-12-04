@@ -1,0 +1,3234 @@
+{
+  "inputs_sha256": "aedcc93fe2629078a4010f70eb4efa10bedfd2f3c1d322fafa60c5c1be912bcb",
+  "weights": {
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+    "links3.pt": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2",
+    "human5.pt": "30132169d29f31ac668b32655971ce2f8e8d717817584403933e67b07a09d7c9",
+    "ops5.pt": "35ba9ec191a04d7be9d265b0f9a6ce6327edddc4c0cac9a7b549c899de516f35"
+  },
+  "summary": {
+    "composition/ask": {
+      "n": 3,
+      "gen4": {
+        "passed": 2,
+        "asked": 2,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 6
+      },
+      "gen5": {
+        "passed": 3,
+        "asked": 3,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 9
+      }
+    },
+    "composition/design": {
+      "n": 9,
+      "gen4": {
+        "passed": 3,
+        "asked": 0,
+        "direct": 3,
+        "silent_wrong": 0,
+        "rejected": 6,
+        "reminders": 9
+      },
+      "gen5": {
+        "passed": 9,
+        "asked": 0,
+        "direct": 9,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 27
+      }
+    },
+    "composition/reject": {
+      "n": 6,
+      "gen4": {
+        "passed": 6,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      },
+      "gen5": {
+        "passed": 6,
+        "asked": 0,
+        "direct": 0,
+        "silent_wrong": 0,
+        "rejected": 0,
+        "reminders": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "windows0",
+      "group": "canonical",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "reference": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "edit": {
+        "pitch_y": 40,
+        "f1_width": 13,
+        "finish_size": 2
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-34 mm",
+              "y": "-17 mm",
+              "length": "18 mm",
+              "width": "11 mm"
+            },
+            "minimum_score": 0.99806
+          },
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "ny": "2",
+              "px": "34 mm",
+              "py": "35 mm"
+            },
+            "minimum_score": 0.99977
+          },
+          {
+            "source": "neural",
+            "text": "Chamfer the outside bottom edges by 1.5 mm",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "1.5 mm"
+            },
+            "minimum_score": 0.99933
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "windows1",
+      "group": "paraphrase",
+      "prompt": "Plate 176 x 126 x 9 mm. Cut a rectangular window at X -34 mm and Y -17 mm with length 18 mm and width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "reference": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "edit": {
+        "pitch_y": 40,
+        "f1_width": 13,
+        "finish_size": 2
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": false,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Use distinct, comma-separated labelled dimensions with units. Which edges need a bevel and what setback should be used?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Cut a rectangular window at X -34 mm and Y -17 mm with length 18 mm and width 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-34 mm",
+              "y": "-17 mm",
+              "length": "18 mm",
+              "width": "11 mm"
+            },
+            "minimum_score": 0.99952
+          },
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "ny": "2",
+              "px": "34 mm",
+              "py": "35 mm"
+            },
+            "minimum_score": 0.99977
+          },
+          {
+            "source": "neural",
+            "text": "Chamfer the outside bottom edges by 1.5 mm",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "1.5 mm"
+            },
+            "minimum_score": 0.99933
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "windows2",
+      "group": "paraphrase",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Arrange feature 1 in 3 columns and 2 rows, X pitch 34 mm, Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "reference": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "edit": {
+        "pitch_y": 40,
+        "f1_width": 13,
+        "finish_size": 2
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": false,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Put one rectangular cut and one optional pattern after the plate, features and links. Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-34 mm",
+              "y": "-17 mm",
+              "length": "18 mm",
+              "width": "11 mm"
+            },
+            "minimum_score": 0.99806
+          },
+          {
+            "source": "neural",
+            "text": "array feature 1 in 3 columns and 2 rows, X pitch 34 mm, Y pitch 35 mm",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "ny": "2",
+              "px": "34 mm",
+              "py": "35 mm"
+            },
+            "minimum_score": 0.97795,
+            "original": "Arrange feature 1 in 3 columns and 2 rows, X pitch 34 mm, Y pitch 35 mm"
+          },
+          {
+            "source": "neural",
+            "text": "Chamfer the outside bottom edges by 1.5 mm",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "1.5 mm"
+            },
+            "minimum_score": 0.99933
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "windows3",
+      "group": "paraphrase",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Give the underside perimeter a 1.5 mm bevel.",
+      "reference": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "edit": {
+        "pitch_y": 40,
+        "f1_width": 13,
+        "finish_size": 2
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": false,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one exterior edge group and size, for example 'Fillet the four outside vertical edges to radius 2 mm.' Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-34 mm",
+              "y": "-17 mm",
+              "length": "18 mm",
+              "width": "11 mm"
+            },
+            "minimum_score": 0.99806
+          },
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "ny": "2",
+              "px": "34 mm",
+              "py": "35 mm"
+            },
+            "minimum_score": 0.99977
+          },
+          {
+            "source": "neural",
+            "text": "Give the bottom perimeter a 1.5 mm bevel",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "1.5 mm"
+            },
+            "minimum_score": 0.99895,
+            "original": "Give the underside perimeter a 1.5 mm bevel"
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "windows4",
+      "group": "paraphrase",
+      "prompt": "Plate 176 x 126 x 9 mm. Cut a rectangular window at X -34 mm and Y -17 mm with length 18 mm and width 11 mm. Arrange feature 1 in 3 columns and 2 rows, X pitch 34 mm, Y pitch 35 mm. Give the underside perimeter a 1.5 mm bevel.",
+      "reference": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "edit": {
+        "pitch_y": 40,
+        "f1_width": 13,
+        "finish_size": 2
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": false,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one exterior edge group and size, for example 'Fillet the four outside vertical edges to radius 2 mm.' Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Cut a rectangular window at X -34 mm and Y -17 mm with length 18 mm and width 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-34 mm",
+              "y": "-17 mm",
+              "length": "18 mm",
+              "width": "11 mm"
+            },
+            "minimum_score": 0.99952
+          },
+          {
+            "source": "neural",
+            "text": "array feature 1 in 3 columns and 2 rows, X pitch 34 mm, Y pitch 35 mm",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "ny": "2",
+              "px": "34 mm",
+              "py": "35 mm"
+            },
+            "minimum_score": 0.97795,
+            "original": "Arrange feature 1 in 3 columns and 2 rows, X pitch 34 mm, Y pitch 35 mm"
+          },
+          {
+            "source": "neural",
+            "text": "Give the bottom perimeter a 1.5 mm bevel",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "1.5 mm"
+            },
+            "minimum_score": 0.99895,
+            "original": "Give the underside perimeter a 1.5 mm bevel"
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "row0",
+      "group": "canonical",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "reference": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "edit": {
+        "pitch_x": -28,
+        "finish_size": 4
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 along X, 3 instances, pitch -32 mm",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "px": "-32 mm"
+            },
+            "minimum_score": 0.99965
+          },
+          {
+            "source": "neural",
+            "text": "Fillet the four outside vertical edges to radius 3 mm",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99891
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "row1",
+      "group": "paraphrase",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X with 3 instances at a pitch of -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "reference": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "edit": {
+        "pitch_x": -28,
+        "finish_size": 4
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": false,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify columns, rows and both signed pitches. Counts include the seed. Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 along X with 3 instances at a pitch -32 mm",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "px": "-32 mm"
+            },
+            "minimum_score": 0.99105,
+            "original": "Repeat feature 1 along X with 3 instances at a pitch of -32 mm"
+          },
+          {
+            "source": "neural",
+            "text": "Fillet the four outside vertical edges to radius 3 mm",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99891
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "row2",
+      "group": "paraphrase",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Round the four upright edges with a 3 mm radius.",
+      "reference": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "edit": {
+        "pitch_x": -28,
+        "finish_size": 4
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 along X, 3 instances, pitch -32 mm",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "px": "-32 mm"
+            },
+            "minimum_score": 0.99965
+          },
+          {
+            "source": "neural",
+            "text": "Round the four upright edges with a 3 mm radius",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99945
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "row3",
+      "group": "paraphrase",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X with 3 instances at a pitch of -32 mm. Round the four upright edges with a 3 mm radius.",
+      "reference": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "edit": {
+        "pitch_x": -28,
+        "finish_size": 4
+      },
+      "suite": "composition",
+      "task": "design",
+      "gen4": {
+        "passed": false,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify columns, rows and both signed pitches. Counts include the seed. Should a profile follow a path? Which profile and path are intended?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": false,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 along X with 3 instances at a pitch -32 mm",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "px": "-32 mm"
+            },
+            "minimum_score": 0.99105,
+            "original": "Repeat feature 1 along X with 3 instances at a pitch of -32 mm"
+          },
+          {
+            "source": "neural",
+            "text": "Round the four upright edges with a 3 mm radius",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99945
+          }
+        ],
+        "question": null,
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "overlap",
+      "group": "reject",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 6 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "suite": "composition",
+      "task": "reject",
+      "gen4": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. overlapping inner profiles Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. overlapping inner profiles Which edges need a bevel and what setback should be used?",
+        "operations": [],
+        "question": null,
+        "request": null
+      }
+    },
+    {
+      "id": "zero",
+      "group": "reject",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch 0 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "suite": "composition",
+      "task": "reject",
+      "gen4": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Use 2\u201316 positions including the seed and nonzero pitch. Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "operations": [],
+        "question": null,
+        "request": null
+      }
+    },
+    {
+      "id": "missing",
+      "group": "reject",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+      "suite": "composition",
+      "task": "reject",
+      "gen4": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify x, y, length, width. Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. Which edges need a bevel and what setback should be used?",
+        "operations": [],
+        "question": null,
+        "request": null
+      }
+    },
+    {
+      "id": "negated",
+      "group": "reject",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Do not chamfer the bottom edges by 1.5 mm.",
+      "suite": "composition",
+      "task": "reject",
+      "gen4": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one exterior edge group and size, for example 'Fillet the four outside vertical edges to radius 2 mm.' Should a profile follow a path? Which profile and path are intended?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "operations": [],
+        "question": null,
+        "request": null
+      }
+    },
+    {
+      "id": "conflict",
+      "group": "reject",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm. Leave every edge sharp.",
+      "suite": "composition",
+      "task": "reject",
+      "gen4": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Put one rectangular cut and one optional pattern after the plate, features and links. Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. Which edges need a bevel and what setback should be used?",
+        "operations": [],
+        "question": null,
+        "request": null
+      }
+    },
+    {
+      "id": "count",
+      "group": "reject",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 1 instances, pitch -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "suite": "composition",
+      "task": "reject",
+      "gen4": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Use 2\u201316 positions including the seed and nonzero pitch. Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "operations": [],
+        "question": null,
+        "request": null
+      }
+    },
+    {
+      "id": "size",
+      "group": "ask",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm or 2 mm.",
+      "answers": [
+        "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm.",
+        "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 2 mm."
+      ],
+      "suite": "composition",
+      "task": "ask",
+      "gen4": {
+        "passed": true,
+        "returned": true,
+        "asked": true,
+        "reminders": 3,
+        "error": null,
+        "operations": [],
+        "question": {
+          "question": "Which wording did you intend?",
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = 1.5 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = 2 mm"
+            }
+          ],
+          "required": true
+        },
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": true,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-34 mm",
+              "y": "-17 mm",
+              "length": "18 mm",
+              "width": "11 mm"
+            },
+            "minimum_score": 0.99806
+          },
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "ny": "2",
+              "px": "34 mm",
+              "py": "35 mm"
+            },
+            "minimum_score": 0.99977
+          },
+          {
+            "source": "neural",
+            "text": "Chamfer the outside bottom edges by 1.5 mm",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "1.5 mm"
+            },
+            "minimum_score": 0.99933
+          }
+        ],
+        "question": {
+          "question": "Which wording did you intend?",
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = 1.5 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = 2 mm"
+            }
+          ],
+          "required": true
+        },
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitch",
+      "group": "ask",
+      "prompt": "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm or -26 mm. Fillet the four outside vertical edges to radius 3 mm.",
+      "answers": [
+        "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Fillet the four outside vertical edges to radius 3 mm.",
+        "Plate 176 x 126 x 9 mm. Through hole, single, center X 32 mm, center Y 0 mm, diameter 7 mm. Repeat feature 1 along X, 3 instances, pitch -26 mm. Fillet the four outside vertical edges to radius 3 mm."
+      ],
+      "suite": "composition",
+      "task": "ask",
+      "gen4": {
+        "passed": true,
+        "returned": true,
+        "asked": true,
+        "reminders": 3,
+        "error": null,
+        "operations": [],
+        "question": {
+          "question": "Which wording did you intend?",
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = -32 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = -26 mm"
+            }
+          ],
+          "required": true
+        },
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": true,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 along X, 3 instances, pitch -32 mm",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "px": "-32 mm"
+            },
+            "minimum_score": 0.99965
+          },
+          {
+            "source": "neural",
+            "text": "Fillet the four outside vertical edges to radius 3 mm",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99891
+          }
+        ],
+        "question": {
+          "question": "Which wording did you intend?",
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = -32 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = -26 mm"
+            }
+          ],
+          "required": true
+        },
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": 32.0,
+            "f1_y": 0.0,
+            "f1_diameter": 7.0,
+            "pitch_x": -32.0,
+            "finish_size": 3.0
+          },
+          "features": [
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f1_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f2_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            },
+            {
+              "kind": "hole",
+              "x_from": "center",
+              "y_from": "center",
+              "mirror": "none",
+              "x": "f3_x",
+              "y": "f1_y",
+              "diameter": "f1_diameter"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": "finish_size"
+          }
+        }
+      }
+    },
+    {
+      "id": "edge",
+      "group": "ask",
+      "prompt": "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside top or bottom edges by 1.5 mm.",
+      "answers": [
+        "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside top edges by 1.5 mm.",
+        "Plate 176 x 126 x 9 mm. Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm. Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm. Chamfer the outside bottom edges by 1.5 mm."
+      ],
+      "suite": "composition",
+      "task": "ask",
+      "gen4": {
+        "passed": false,
+        "returned": false,
+        "asked": false,
+        "reminders": 0,
+        "error": "No valid solid. Specify one exterior edge group and size, for example 'Fillet the four outside vertical edges to radius 2 mm.' Which operation, reference edges and signed dimensions should define each feature?",
+        "operations": [],
+        "question": null,
+        "request": null
+      },
+      "gen5": {
+        "passed": true,
+        "returned": true,
+        "asked": true,
+        "reminders": 3,
+        "error": null,
+        "operations": [
+          {
+            "source": "neural",
+            "text": "Rectangular through opening, X -34 mm, Y -17 mm, length 18 mm, width 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-34 mm",
+              "y": "-17 mm",
+              "length": "18 mm",
+              "width": "11 mm"
+            },
+            "minimum_score": 0.99806
+          },
+          {
+            "source": "neural",
+            "text": "Repeat feature 1 in 3 columns and 2 rows with X pitch 34 mm and Y pitch 35 mm",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "nx": "3",
+              "ny": "2",
+              "px": "34 mm",
+              "py": "35 mm"
+            },
+            "minimum_score": 0.99977
+          },
+          {
+            "source": "neural",
+            "text": "Chamfer the outside top edges by 1.5 mm",
+            "operation": "chamfer",
+            "edges": "top",
+            "copies": {
+              "size": "1.5 mm"
+            },
+            "minimum_score": 0.99122
+          }
+        ],
+        "question": {
+          "question": "Which edge treatment did you intend?",
+          "options": [
+            {
+              "id": 1,
+              "label": "edge treatment = chamfer top"
+            },
+            {
+              "id": 2,
+              "label": "edge treatment = chamfer bottom"
+            }
+          ],
+          "required": true
+        },
+        "request": {
+          "parameters": {
+            "width": 176.0,
+            "depth": 126.0,
+            "thickness": 9.0,
+            "f1_x": -34.0,
+            "f1_y": -17.0,
+            "f1_length": 18.0,
+            "f1_width": 11.0,
+            "pitch_x": 34.0,
+            "pitch_y": 35.0,
+            "finish_size": 1.5
+          },
+          "features": [
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f2_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f3_x",
+              "y": "f1_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f1_x",
+              "y": "f4_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f5_x",
+              "y": "f5_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            },
+            {
+              "kind": "rectangle",
+              "mirror": "none",
+              "x_from": "center",
+              "y_from": "center",
+              "x": "f6_x",
+              "y": "f6_y",
+              "length": "f1_length",
+              "width": "f1_width"
+            }
+          ],
+          "edits": [],
+          "relations": {
+            "f2_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f3_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f4_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f5_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            },
+            "f6_x": {
+              "terms": [
+                {
+                  "source": "f1_x",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_x",
+                  "scale": 2
+                }
+              ],
+              "offset": 0
+            },
+            "f6_y": {
+              "terms": [
+                {
+                  "source": "f1_y",
+                  "scale": 1
+                },
+                {
+                  "source": "pitch_y",
+                  "scale": 1
+                }
+              ],
+              "offset": 0
+            }
+          },
+          "finish": {
+            "kind": "chamfer",
+            "edges": "top",
+            "size": "finish_size"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -9,21 +9,28 @@ button[aria-pressed=true]{border-color:#006e58;background:#d2f4e7}button:focus-v
 strong,span{display:block}span{font-size:.9rem;margin-top:6px}iframe{width:100%;height:85vh;border:0;border-radius:12px}
 </style>
 <header><small>FORMACAD &nbsp; / &nbsp; DESIGN REVIEW</small><h1 id="question"></h1><p id="prompt"></p></header>
-<p>More than one editable design passed the solid checks. Choose an interpretation to inspect it and download a reviewed design. Switching choices resets unsaved edits.</p>
+<p id="explanation">More than one editable design passed the solid checks. Choose an interpretation to inspect it and download a reviewed design. Switching choices resets unsaved edits.</p>
 <nav id="options" aria-label="Design interpretations"></nav><p role="status" id="status">No interpretation selected.</p>
 <iframe hidden id="editor" title="Review the selected CAD design" sandbox="allow-scripts allow-downloads"></iframe>
 <script>
 const data=/*DATA*/, $=id=>document.getElementById(id);
 $('prompt').textContent=data.prompt;$('question').textContent=data.question;
+if(data.selected){
+  $('question').textContent='Review the suggested design';
+  $('explanation').textContent='Your wording points to choice '+data.selected+'. It is open below. Other interpretations conflict with part of the description. Switching resets unsaved edits.';
+}
+let active=null, initial=null;
 for(const option of data.options){
  const b=document.createElement('button'),label=document.createElement('strong'),detail=document.createElement('span');
  b.setAttribute('aria-pressed','false');label.textContent=option.id+' · '+option.label;
  detail.textContent=option.detail;b.append(label,detail);$('options').append(b);
+ if(data.selected===option.id)initial=b;
  b.onclick=()=>{
-  if(b.getAttribute('aria-pressed')==='true')return;
+  if(active===b)return;active=b;
   for(const other of $('options').children)other.setAttribute('aria-pressed',String(other===b));
   $('editor').srcdoc=option.page;$('editor').hidden=false;
   $('status').textContent='Reviewing choice '+option.id+'. Check the preview and dimensions below.';
  };
 }
+if(initial)initial.onclick();
 </script></html>

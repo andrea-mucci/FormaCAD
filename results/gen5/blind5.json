@@ -1,0 +1,3593 @@
+{
+  "cases": [
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm."
+      ],
+      "gen4": {
+        "error": "No valid solid. Use distinct, comma-separated labelled dimensions with units. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false
+      },
+      "gen5": {
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": false
+      },
+      "id": "window",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Cut a rectangular window all the way through at X 34 mm, Y -24 mm, length 17 mm, width 9 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm."
+      ],
+      "gen4": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": null,
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": null,
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "id": "reordered",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular cutout, width 9 mm, length 1.7 cm, Y -24 mm, X 34 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm."
+      ],
+      "gen4": {
+        "error": "No valid solid. Put one rectangular cut and one optional pattern after the plate, features and links. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false
+      },
+      "gen5": {
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false
+      },
+      "id": "line",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Make a row from feature 1 along X, 3 positions altogether with pitch -32 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -32.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 in 2 columns and 3 rows with X pitch -37 mm and Y pitch 23 mm."
+      ],
+      "gen4": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": -37.0,
+              "pitch_y": 23.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f3_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_y"
+                  }
+                ]
+              },
+              "f4_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f4_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_y"
+                  }
+                ]
+              },
+              "f5_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_y"
+                  }
+                ]
+              },
+              "f6_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f6_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_y"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "ok": true,
+        "question": null,
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f4_x",
+              "x_from": "center",
+              "y": "f4_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f5_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f6_x",
+              "x_from": "center",
+              "y": "f6_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -37.0,
+            "pitch_y": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f4_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f4_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f5_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f6_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f6_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f3_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f4_x",
+                "x_from": "center",
+                "y": "f4_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f5_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f6_x",
+                "x_from": "center",
+                "y": "f6_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": -37.0,
+              "pitch_y": 23.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f3_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_y"
+                  }
+                ]
+              },
+              "f4_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f4_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_y"
+                  }
+                ]
+              },
+              "f5_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_y"
+                  }
+                ]
+              },
+              "f6_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f6_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_y"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "ok": true,
+        "question": null,
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f4_x",
+              "x_from": "center",
+              "y": "f4_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f5_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f6_x",
+              "x_from": "center",
+              "y": "f6_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -37.0,
+            "pitch_y": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f4_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f4_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f5_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f6_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f6_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "id": "grid",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Array feature 1 in 2 columns and 3 rows, X pitch -37 mm, Y pitch 23 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f4_x",
+              "x_from": "center",
+              "y": "f4_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f5_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f6_x",
+              "x_from": "center",
+              "y": "f6_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -37.0,
+            "pitch_y": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f4_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f4_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f5_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f6_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f6_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Fillet the bottom perimeter to radius 2 mm."
+      ],
+      "gen4": {
+        "error": "No valid solid. Specify one exterior edge group and size, for example 'Fillet the four outside vertical edges to radius 2 mm.' Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false
+      },
+      "gen5": {
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": false
+      },
+      "id": "underside",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Give the underside outer perimeter a 2 mm fillet.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "bottom",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Chamfer the top outside rim by 1.6 mm."
+      ],
+      "gen4": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "top",
+              "kind": "chamfer",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 1.6,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": null,
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 1.6,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "top",
+              "kind": "chamfer",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 1.6,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": null,
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 1.6,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "id": "bevel",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Bevel the outside top rim with a setback of 1.6 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 1.6,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Fillet the vertical corners to radius 3 mm."
+      ],
+      "gen4": {
+        "error": "No valid solid. Put one rectangular cut and one optional pattern after the plate, features and links. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false
+      },
+      "gen5": {
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false
+      },
+      "id": "corners",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm. Round off all four exterior vertical corners, radius 3 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "vertical",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 3.0,
+            "pitch_x": -32.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 in 2 columns and 3 rows with X pitch -37 mm and Y pitch 23 mm. Chamfer the top outside rim by 1.6 mm."
+      ],
+      "gen4": {
+        "error": "No valid solid. Specify one exterior edge group and size, for example 'Fillet the four outside vertical edges to radius 2 mm.' Which edges need a bevel and what setback should be used?",
+        "ok": false
+      },
+      "gen5": {
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. Which edges need a bevel and what setback should be used?",
+        "ok": false
+      },
+      "id": "mixed",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Make a rectangular through cut, center Y -24 mm, center X 34 mm, width 9 mm, length 17 mm. Repeat feature 1 in 2 columns and 3 rows with X pitch -37 mm and Y pitch 23 mm. Put a 1.6 mm chamfer around the upper outer rim.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f3_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f4_x",
+              "x_from": "center",
+              "y": "f4_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f5_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f6_x",
+              "x_from": "center",
+              "y": "f6_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 1.6,
+            "pitch_x": -37.0,
+            "pitch_y": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f4_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f4_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f5_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            },
+            "f6_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f6_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_y"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "task": "explicit"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Fillet the top outside rim by 2 mm.",
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Chamfer the top outside rim by 2 mm."
+      ],
+      "gen4": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "top",
+              "kind": "fillet",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 2.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "top",
+              "kind": "chamfer",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 2.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "edge treatment = fillet top"
+            },
+            {
+              "id": 2,
+              "label": "edge treatment = chamfer top"
+            }
+          ],
+          "question": "Which edge treatment did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "top",
+              "kind": "fillet",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 2.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "top",
+              "kind": "chamfer",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 2.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "edge treatment = fillet top"
+            },
+            {
+              "id": 2,
+              "label": "edge treatment = chamfer top"
+            }
+          ],
+          "question": "Which edge treatment did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "id": "treatment",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Fillet or chamfer the top outside rim by 2 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        },
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      ],
+      "task": "ask"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Chamfer the top outside rim by 1.6 mm.",
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Chamfer the bottom outside rim by 1.6 mm."
+      ],
+      "gen4": {
+        "error": "No valid solid. Specify one exterior edge group and size, for example 'Fillet the four outside vertical edges to radius 2 mm.' Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": false
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "top",
+              "kind": "chamfer",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 1.6,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "bottom",
+              "kind": "chamfer",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 1.6,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "edge treatment = chamfer top"
+            },
+            {
+              "id": 2,
+              "label": "edge treatment = chamfer bottom"
+            }
+          ],
+          "question": "Which edge treatment did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 1.6,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "id": "side",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Chamfer the top or bottom outside rim by 1.6 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "top",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 1.6,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        },
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "bottom",
+            "kind": "chamfer",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 1.6,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      ],
+      "task": "ask"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Fillet the bottom perimeter to radius 2 mm.",
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Fillet the bottom perimeter to radius 3 mm."
+      ],
+      "gen4": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "bottom",
+              "kind": "fillet",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 2.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "bottom",
+              "kind": "fillet",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 3.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = 2 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = 3 mm"
+            }
+          ],
+          "question": "Which wording did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "bottom",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "bottom",
+              "kind": "fillet",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 2.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "finish": {
+              "edges": "bottom",
+              "kind": "fillet",
+              "size": "finish_size"
+            },
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "finish_size": 3.0,
+              "thickness": 11.0,
+              "width": 174.0
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = 2 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = 3 mm"
+            }
+          ],
+          "question": "Which wording did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "bottom",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      },
+      "id": "size",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Fillet the bottom perimeter to radius 2 or 3 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "bottom",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 2.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        },
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "finish": {
+            "edges": "bottom",
+            "kind": "fillet",
+            "size": "finish_size"
+          },
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "finish_size": 3.0,
+            "thickness": 11.0,
+            "width": 174.0
+          }
+        }
+      ],
+      "task": "ask"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm.",
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 3 instances, pitch -38 mm."
+      ],
+      "gen4": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": -32.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f3_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_x"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": -38.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f3_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_x"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = -32 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = -38 mm"
+            }
+          ],
+          "question": "Which wording did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -32.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": -32.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f3_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_x"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f3_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": -38.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              },
+              "f3_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 2,
+                    "source": "pitch_x"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "wording = -32 mm"
+            },
+            {
+              "id": 2,
+              "label": "wording = -38 mm"
+            }
+          ],
+          "question": "Which wording did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -32.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "id": "pitch",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 3 instances, pitch -32 mm or -38 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -32.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f3_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": -38.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            },
+            "f3_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 2,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "task": "ask"
+    },
+    {
+      "canonical": [
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 2 instances, pitch 23 mm.",
+        "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along Y, 2 instances, pitch 23 mm."
+      ],
+      "gen4": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": 23.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_y": 23.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_y"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "feature 2 x = f2 x"
+            },
+            {
+              "id": 2,
+              "label": "feature 2 x = 34.0"
+            }
+          ],
+          "question": "Which feature 2 x did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "gen5": {
+        "alternatives": [
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f2_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_x": 23.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_x": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_x"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "edits": [],
+            "features": [
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f1_y",
+                "y_from": "center"
+              },
+              {
+                "kind": "rectangle",
+                "length": "f1_length",
+                "mirror": "none",
+                "width": "f1_width",
+                "x": "f1_x",
+                "x_from": "center",
+                "y": "f2_y",
+                "y_from": "center"
+              }
+            ],
+            "parameters": {
+              "depth": 132.0,
+              "f1_length": 17.0,
+              "f1_width": 9.0,
+              "f1_x": 34.0,
+              "f1_y": -24.0,
+              "pitch_y": 23.0,
+              "thickness": 11.0,
+              "width": 174.0
+            },
+            "relations": {
+              "f2_y": {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 1,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": 1,
+                    "source": "pitch_y"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "ok": true,
+        "question": {
+          "options": [
+            {
+              "id": 1,
+              "label": "feature 2 x = f2 x"
+            },
+            {
+              "id": 2,
+              "label": "feature 2 x = 34.0"
+            }
+          ],
+          "question": "Which feature 2 x did you intend?",
+          "required": true
+        },
+        "selected": {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "id": "axis",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X or Y, 2 instances, pitch 23 mm.",
+      "references": [
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_x": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_x": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_x"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_x"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "edits": [],
+          "features": [
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f1_length",
+              "mirror": "none",
+              "width": "f1_width",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 132.0,
+            "f1_length": 17.0,
+            "f1_width": 9.0,
+            "f1_x": 34.0,
+            "f1_y": -24.0,
+            "pitch_y": 23.0,
+            "thickness": 11.0,
+            "width": 174.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "terms": [
+                {
+                  "scale": 1,
+                  "source": "f1_y"
+                },
+                {
+                  "scale": 1,
+                  "source": "pitch_y"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "task": "ask"
+    },
+    {
+      "canonical": [],
+      "gen4": {
+        "error": "No valid solid. inner profile must stay inside outer profile Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true
+      },
+      "gen5": {
+        "error": "No valid solid. inner profile must stay inside outer profile For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true
+      },
+      "id": "stock_escape",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 86 mm, Y -24 mm, length 17 mm, width 9 mm.",
+      "references": [],
+      "task": "reject"
+    },
+    {
+      "canonical": [],
+      "gen4": {
+        "error": "No valid solid. overlapping inner profiles Should a profile follow a path? Which profile and path are intended?",
+        "ok": true
+      },
+      "gen5": {
+        "error": "No valid solid. overlapping inner profiles Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true
+      },
+      "id": "overlap",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along X, 3 instances, pitch -8 mm.",
+      "references": [],
+      "task": "reject"
+    },
+    {
+      "canonical": [],
+      "gen4": {
+        "error": "No valid solid. inner profile must stay inside outer profile Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true
+      },
+      "gen5": {
+        "error": "No valid solid. inner profile must stay inside outer profile For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true
+      },
+      "id": "grid_escape",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 in 2 columns and 3 rows with X pitch -37 mm and Y pitch 54 mm.",
+      "references": [],
+      "task": "reject"
+    },
+    {
+      "canonical": [],
+      "gen4": {
+        "error": "No valid solid. Rim finish must leave a side wall. Which edges need a bevel and what setback should be used?",
+        "ok": true
+      },
+      "gen5": {
+        "error": "No valid solid. Rim finish must leave a side wall. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true
+      },
+      "id": "deep_bevel",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Chamfer the top outside rim by 14 mm.",
+      "references": [],
+      "task": "reject"
+    },
+    {
+      "canonical": [],
+      "gen4": {
+        "error": "No valid solid. Use 2\u201316 positions including the seed and nonzero pitch. Should a profile follow a path? Which profile and path are intended?",
+        "ok": true
+      },
+      "gen5": {
+        "error": "No valid solid. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true
+      },
+      "id": "zero_pitch",
+      "prompt": "Plate width 174 mm, depth 132 mm, thickness 11 mm. Rectangular through opening, X 34 mm, Y -24 mm, length 17 mm, width 9 mm. Repeat feature 1 along Y, 2 instances, pitch 0 mm.",
+      "references": [],
+      "task": "reject"
+    }
+  ],
+  "input_sha256": "24a06bad58975562b082c378a01384afd32e5933e570de303fe02742c6e47f8d",
+  "totals": {
+    "gen4": {
+      "ask": 4,
+      "explicit": 3,
+      "reject": 5
+    },
+    "gen5": {
+      "ask": 5,
+      "explicit": 3,
+      "reject": 5
+    },
+    "n": {
+      "ask": 5,
+      "explicit": 8,
+      "reject": 5
+    }
+  }
+}

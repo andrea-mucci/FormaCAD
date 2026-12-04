@@ -1,0 +1,3092 @@
+{
+  "weights_sha256": "35ba9ec191a04d7be9d265b0f9a6ce6327edddc4c0cac9a7b549c899de516f35",
+  "parameters": 35492,
+  "training_sentences": 5400,
+  "totals": {
+    "designs": 36,
+    "sentences": 108,
+    "gen4_sentences": 0,
+    "neural_sentences": 97,
+    "exact": 25,
+    "nominal": 25,
+    "edited": 25
+  },
+  "rows": [
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 17 mm and X -31.5 mm and width 0.25 in and Y 28.5 mm. Repeat operation 1 using step 32 mm for 3 total along X. For this plate use 1 mm to fillet the stock vertical edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 17 mm and X -31.5 mm and width 0.25 in and Y 28.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 17.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 17 mm and X -31.5 mm and width 0.25 in and Y 28.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "17 mm",
+              "x": "-31.5 mm",
+              "width": "0.25 in",
+              "y": "28.5 mm"
+            },
+            "minimum_score": 0.99918
+          }
+        },
+        {
+          "text": "Repeat operation 1 using step 32 mm for 3 total along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 1
+            },
+            "pitch": {
+              "x": 32.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Repeat operation 1 using step 32 mm for 3 total along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "32 mm",
+              "nx": "3"
+            },
+            "minimum_score": 0.98291
+          }
+        },
+        {
+          "text": "For this plate use 1 mm to fillet the stock vertical edges",
+          "expected": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": 1.0,
+            "text": "For this plate use 1 mm to fillet the stock vertical edges",
+            "source": "1 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 1 mm to fillet the stock vertical edges",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "1 mm"
+            },
+            "minimum_score": 0.99871
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 30.4
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with width 0.25 in and X 31.5 mm and length 12 mm and Y 28.5 mm. Repeat feature 1 using pitch -3.3 cm for 2 instances along Y. For this plate use setback 2 mm to bevel the plate vertical outer corners.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with width 0.25 in and X 31.5 mm and length 12 mm and Y 28.5 mm",
+          "expected": {
+            "x": 31.5,
+            "y": 28.5,
+            "length": 12.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with width 0.25 in and X 31.5 mm and length 12 mm and Y 28.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "width": "0.25 in",
+              "x": "31.5 mm",
+              "length": "12 mm",
+              "y": "28.5 mm"
+            },
+            "minimum_score": 0.99918
+          }
+        },
+        {
+          "text": "Repeat feature 1 using pitch -3.3 cm for 2 instances along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 2
+            },
+            "pitch": {
+              "y": -33.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use setback 2 mm to bevel the plate vertical outer corners",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "vertical",
+            "size": 2.0,
+            "text": "For this plate use setback 2 mm to bevel the plate vertical outer corners",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use setback 2 mm to bevel the plate vertical outer corners",
+            "operation": "chamfer",
+            "edges": "vertical",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.9993
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with width 0.25 in and length 12 mm and Y 28.5 mm and X 31.5 mm. Replicate operation 1 using Y spacing -3.1 cm and X spacing -30 mm for 2 rows and 2 columns. For this plate use radius 2 mm to round the four vertical edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with width 0.25 in and length 12 mm and Y 28.5 mm and X 31.5 mm",
+          "expected": {
+            "x": 31.5,
+            "y": 28.5,
+            "length": 12.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with width 0.25 in and length 12 mm and Y 28.5 mm and X 31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "width": "0.25 in",
+              "length": "12 mm",
+              "y": "28.5 mm",
+              "x": "31.5 mm"
+            },
+            "minimum_score": 0.99943
+          }
+        },
+        {
+          "text": "Replicate operation 1 using Y spacing -3.1 cm and X spacing -30 mm for 2 rows and 2 columns",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 2
+            },
+            "pitch": {
+              "x": -30.0,
+              "y": -31.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Replicate operation 1 using Y spacing -3.1 cm and X spacing -30 mm for 2 rows and 2 columns",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "-3.1 cm",
+              "px": "-30 mm",
+              "ny": "2",
+              "nx": "2"
+            },
+            "minimum_score": 0.99963
+          }
+        },
+        {
+          "text": "For this plate use radius 2 mm to round the four vertical edges",
+          "expected": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": 2.0,
+            "text": "For this plate use radius 2 mm to round the four vertical edges",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use radius 2 mm to round the four vertical edges",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99957
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -28.5,
+        "pitch_y": -29.45
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y -28.5 mm and X 31.5 mm and width 0.25 in and length 11 mm. Array feature 1 using step -34 mm for 2 positions along X. For this plate use setback 3 mm to bevel the plate top outside rim.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y -28.5 mm and X 31.5 mm and width 0.25 in and length 11 mm",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 11.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y -28.5 mm and X 31.5 mm and width 0.25 in and length 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "-28.5 mm",
+              "x": "31.5 mm",
+              "width": "0.25 in",
+              "length": "11 mm"
+            },
+            "minimum_score": 0.99943
+          }
+        },
+        {
+          "text": "Array feature 1 using step -34 mm for 2 positions along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 1
+            },
+            "pitch": {
+              "x": -34.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array feature 1 using step -34 mm for 2 positions along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-34 mm",
+              "nx": "2"
+            },
+            "minimum_score": 0.94622
+          }
+        },
+        {
+          "text": "For this plate use setback 3 mm to bevel the plate top outside rim",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "top",
+            "size": 3.0,
+            "text": "For this plate use setback 3 mm to bevel the plate top outside rim",
+            "source": "3 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use setback 3 mm to bevel the plate top outside rim",
+            "operation": "chamfer",
+            "edges": "top",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99877
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -32.3
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y 28.5 mm and width 0.25 in and X -31.5 mm and length 11 mm. Repeat operation 1 using spacing -2.7 cm for 3 instances along Y. For this plate use size 4 mm to round the upper outside rim.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y 28.5 mm and width 0.25 in and X -31.5 mm and length 11 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 11.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y 28.5 mm and width 0.25 in and X -31.5 mm and length 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "28.5 mm",
+              "width": "0.25 in",
+              "x": "-31.5 mm",
+              "length": "11 mm"
+            },
+            "minimum_score": 0.99944
+          }
+        },
+        {
+          "text": "Repeat operation 1 using spacing -2.7 cm for 3 instances along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": -27.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Uncertain operation or dimension. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use size 4 mm to round the upper outside rim",
+          "expected": {
+            "kind": "fillet",
+            "edges": "top",
+            "size": 4.0,
+            "text": "For this plate use size 4 mm to round the upper outside rim",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 4 mm to round the upper outside rim",
+            "operation": "fillet",
+            "edges": "top",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99971
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y -28.5 mm and length 11 mm and width 0.25 in and X -31.5 mm. Array feature 1 using Y pitch 2.8 cm and X pitch 28 mm for 2 rows and 3 columns. For this plate use size 4 mm to chamfer the four top outside perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 11 mm and width 0.25 in and X -31.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 11.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 11 mm and width 0.25 in and X -31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "-28.5 mm",
+              "length": "11 mm",
+              "width": "0.25 in",
+              "x": "-31.5 mm"
+            },
+            "minimum_score": 0.99906
+          }
+        },
+        {
+          "text": "Array feature 1 using Y pitch 2.8 cm and X pitch 28 mm for 2 rows and 3 columns",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 2
+            },
+            "pitch": {
+              "x": 28.0,
+              "y": 28.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array feature 1 using Y pitch 2.8 cm and X pitch 28 mm for 2 rows and 3 columns",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "2.8 cm",
+              "px": "28 mm",
+              "ny": "2",
+              "nx": "3"
+            },
+            "minimum_score": 0.99868
+          }
+        },
+        {
+          "text": "For this plate use size 4 mm to chamfer the four top outside perimeter",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "top",
+            "size": 4.0,
+            "text": "For this plate use size 4 mm to chamfer the four top outside perimeter",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 4 mm to chamfer the four top outside perimeter",
+            "operation": "chamfer",
+            "edges": "top",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99883
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 26.599999999999998,
+        "pitch_y": 26.599999999999998
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 18 mm and width 0.25 in and Y -28.5 mm and X 31.5 mm. Pattern operation 1 using pitch -32 mm for 2 positions along X. For this plate use radius 2 mm to fillet the stock lower outside perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 18 mm and width 0.25 in and Y -28.5 mm and X 31.5 mm",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 18.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 18 mm and width 0.25 in and Y -28.5 mm and X 31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "18 mm",
+              "width": "0.25 in",
+              "y": "-28.5 mm",
+              "x": "31.5 mm"
+            },
+            "minimum_score": 0.99936
+          }
+        },
+        {
+          "text": "Pattern operation 1 using pitch -32 mm for 2 positions along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 1
+            },
+            "pitch": {
+              "x": -32.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Pattern operation 1 using pitch -32 mm for 2 positions along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-32 mm",
+              "nx": "2"
+            },
+            "minimum_score": 0.98098
+          }
+        },
+        {
+          "text": "For this plate use radius 2 mm to fillet the stock lower outside perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "bottom",
+            "size": 2.0,
+            "text": "For this plate use radius 2 mm to fillet the stock lower outside perimeter",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use radius 2 mm to fillet the stock lower outside perimeter",
+            "operation": "fillet",
+            "edges": "bottom",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99798
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -30.4
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with X -31.5 mm and length 15 mm and Y 28.5 mm and width 0.25 in. Repeat feature 1 using step -3.2 cm for 2 positions along Y. For this plate use size 2 mm to bevel the four lower outside edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with X -31.5 mm and length 15 mm and Y 28.5 mm and width 0.25 in",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 15.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with X -31.5 mm and length 15 mm and Y 28.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-31.5 mm",
+              "length": "15 mm",
+              "y": "28.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99955
+          }
+        },
+        {
+          "text": "Repeat feature 1 using step -3.2 cm for 2 positions along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 2
+            },
+            "pitch": {
+              "y": -32.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use size 2 mm to bevel the four lower outside edges",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": 2.0,
+            "text": "For this plate use size 2 mm to bevel the four lower outside edges",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 2 mm to bevel the four lower outside edges",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99975
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 15 mm and Y -28.5 mm and X 31.5 mm and width 0.25 in. Pattern operation 1 using X pitch -27 mm and Y pitch 3.1 cm for 2 columns and 3 rows. For this plate use 4 mm to round the stock bottom outside perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 15 mm and Y -28.5 mm and X 31.5 mm and width 0.25 in",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 15.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 15 mm and Y -28.5 mm and X 31.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "15 mm",
+              "y": "-28.5 mm",
+              "x": "31.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99941
+          }
+        },
+        {
+          "text": "Pattern operation 1 using X pitch -27 mm and Y pitch 3.1 cm for 2 columns and 3 rows",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 3
+            },
+            "pitch": {
+              "x": -27.0,
+              "y": 31.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Pattern operation 1 using X pitch -27 mm and Y pitch 3.1 cm for 2 columns and 3 rows",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-27 mm",
+              "py": "3.1 cm",
+              "nx": "2",
+              "ny": "3"
+            },
+            "minimum_score": 0.99458
+          }
+        },
+        {
+          "text": "For this plate use 4 mm to round the stock bottom outside perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "bottom",
+            "size": 4.0,
+            "text": "For this plate use 4 mm to round the stock bottom outside perimeter",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 4 mm to round the stock bottom outside perimeter",
+            "operation": "fillet",
+            "edges": "bottom",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99947
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -25.65,
+        "pitch_y": 29.45
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and Y 28.5 mm and length 18 mm. Tile operation 1 using spacing 28 mm for 2 positions along X. For this plate use setback 1 mm to bevel the stock upright outer edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and Y 28.5 mm and length 18 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 18.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and Y 28.5 mm and length 18 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-31.5 mm",
+              "width": "0.25 in",
+              "y": "28.5 mm",
+              "length": "18 mm"
+            },
+            "minimum_score": 0.99926
+          }
+        },
+        {
+          "text": "Tile operation 1 using spacing 28 mm for 2 positions along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 1
+            },
+            "pitch": {
+              "x": 28.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Tile operation 1 using spacing 28 mm for 2 positions along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "28 mm",
+              "nx": "2"
+            },
+            "minimum_score": 0.98971
+          }
+        },
+        {
+          "text": "For this plate use setback 1 mm to bevel the stock upright outer edges",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "vertical",
+            "size": 1.0,
+            "text": "For this plate use setback 1 mm to bevel the stock upright outer edges",
+            "source": "1 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use setback 1 mm to bevel the stock upright outer edges",
+            "operation": "chamfer",
+            "edges": "vertical",
+            "copies": {
+              "size": "1 mm"
+            },
+            "minimum_score": 0.99958
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 26.599999999999998
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 15 mm and X -31.5 mm and Y -28.5 mm and width 0.25 in. Tile feature 1 using pitch 3.2 cm for 3 total along Y. For this plate use 2 mm to round the exterior upright outside corners.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 15 mm and X -31.5 mm and Y -28.5 mm and width 0.25 in",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 15.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 15 mm and X -31.5 mm and Y -28.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "15 mm",
+              "x": "-31.5 mm",
+              "y": "-28.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99946
+          }
+        },
+        {
+          "text": "Tile feature 1 using pitch 3.2 cm for 3 total along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": 32.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Uncertain operation or dimension. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use 2 mm to round the exterior upright outside corners",
+          "expected": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": 2.0,
+            "text": "For this plate use 2 mm to round the exterior upright outside corners",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 2 mm to round the exterior upright outside corners",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99955
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y -28.5 mm and width 0.25 in and X 31.5 mm and length 16 mm. Array operation 1 using Y pitch 3.0 cm and X pitch -34 mm for 3 rows and 3 columns. For this plate use size 2 mm to chamfer the stock vertical outside corners.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y -28.5 mm and width 0.25 in and X 31.5 mm and length 16 mm",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y -28.5 mm and width 0.25 in and X 31.5 mm and length 16 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "-28.5 mm",
+              "width": "0.25 in",
+              "x": "31.5 mm",
+              "length": "16 mm"
+            },
+            "minimum_score": 0.99944
+          }
+        },
+        {
+          "text": "Array operation 1 using Y pitch 3.0 cm and X pitch -34 mm for 3 rows and 3 columns",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 3
+            },
+            "pitch": {
+              "x": -34.0,
+              "y": 30.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array operation 1 using Y pitch 3.0 cm and X pitch -34 mm for 3 rows and 3 columns",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "3.0 cm",
+              "px": "-34 mm",
+              "ny": "3",
+              "nx": "3"
+            },
+            "minimum_score": 0.99952
+          }
+        },
+        {
+          "text": "For this plate use size 2 mm to chamfer the stock vertical outside corners",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "vertical",
+            "size": 2.0,
+            "text": "For this plate use size 2 mm to chamfer the stock vertical outside corners",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 2 mm to chamfer the stock vertical outside corners",
+            "operation": "chamfer",
+            "edges": "vertical",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99964
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -32.3,
+        "pitch_y": 28.5
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with width 0.25 in and length 17 mm and Y 28.5 mm and X -31.5 mm. Tile feature 1 using spacing 34 mm for 3 total along X. For this plate use radius 3 mm to fillet the four upper outer perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with width 0.25 in and length 17 mm and Y 28.5 mm and X -31.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 17.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with width 0.25 in and length 17 mm and Y 28.5 mm and X -31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "width": "0.25 in",
+              "length": "17 mm",
+              "y": "28.5 mm",
+              "x": "-31.5 mm"
+            },
+            "minimum_score": 0.99943
+          }
+        },
+        {
+          "text": "Tile feature 1 using spacing 34 mm for 3 total along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 1
+            },
+            "pitch": {
+              "x": 34.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Tile feature 1 using spacing 34 mm for 3 total along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "34 mm",
+              "nx": "3"
+            },
+            "minimum_score": 0.9436
+          }
+        },
+        {
+          "text": "For this plate use radius 3 mm to fillet the four upper outer perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "top",
+            "size": 3.0,
+            "text": "For this plate use radius 3 mm to fillet the four upper outer perimeter",
+            "source": "3 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use radius 3 mm to fillet the four upper outer perimeter",
+            "operation": "fillet",
+            "edges": "top",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99853
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 32.3
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 18 mm and X -31.5 mm and Y -28.5 mm and width 0.25 in. Array feature 1 using spacing 2.8 cm for 2 positions along Y. For this plate use 1 mm to bevel the upper outside edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 18 mm and X -31.5 mm and Y -28.5 mm and width 0.25 in",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 18.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 18 mm and X -31.5 mm and Y -28.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "18 mm",
+              "x": "-31.5 mm",
+              "y": "-28.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99946
+          }
+        },
+        {
+          "text": "Array feature 1 using spacing 2.8 cm for 2 positions along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 2
+            },
+            "pitch": {
+              "y": 28.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Uncertain operation or dimension. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use 1 mm to bevel the upper outside edges",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "top",
+            "size": 1.0,
+            "text": "For this plate use 1 mm to bevel the upper outside edges",
+            "source": "1 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 1 mm to bevel the upper outside edges",
+            "operation": "chamfer",
+            "edges": "top",
+            "copies": {
+              "size": "1 mm"
+            },
+            "minimum_score": 0.99738
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y -28.5 mm and length 16 mm and width 0.25 in and X 31.5 mm. Array operation 1 using Y pitch 2.8 cm and X pitch -26 mm for 3 columns and 2 rows. For this plate use 4 mm to fillet the plate upper rim.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 16 mm and width 0.25 in and X 31.5 mm",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 16 mm and width 0.25 in and X 31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "-28.5 mm",
+              "length": "16 mm",
+              "width": "0.25 in",
+              "x": "31.5 mm"
+            },
+            "minimum_score": 0.99906
+          }
+        },
+        {
+          "text": "Array operation 1 using Y pitch 2.8 cm and X pitch -26 mm for 3 columns and 2 rows",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 2
+            },
+            "pitch": {
+              "x": -26.0,
+              "y": 28.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array operation 1 using Y pitch 2.8 cm and X pitch -26 mm for 3 columns and 2 rows",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "2.8 cm",
+              "px": "-26 mm",
+              "nx": "3",
+              "ny": "2"
+            },
+            "minimum_score": 0.99927
+          }
+        },
+        {
+          "text": "For this plate use 4 mm to fillet the plate upper rim",
+          "expected": {
+            "kind": "fillet",
+            "edges": "top",
+            "size": 4.0,
+            "text": "For this plate use 4 mm to fillet the plate upper rim",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 4 mm to fillet the plate upper rim",
+            "operation": "fillet",
+            "edges": "top",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99693
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -24.7,
+        "pitch_y": 26.599999999999998
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 12 mm and Y -28.5 mm and width 0.25 in and X 31.5 mm. Array operation 1 using step -30 mm for 2 positions along X. For this plate use size 3 mm to chamfer the exterior bottom perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 12 mm and Y -28.5 mm and width 0.25 in and X 31.5 mm",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 12.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 12 mm and Y -28.5 mm and width 0.25 in and X 31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "12 mm",
+              "y": "-28.5 mm",
+              "width": "0.25 in",
+              "x": "31.5 mm"
+            },
+            "minimum_score": 0.99916
+          }
+        },
+        {
+          "text": "Array operation 1 using step -30 mm for 2 positions along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 1
+            },
+            "pitch": {
+              "x": -30.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array operation 1 using step -30 mm for 2 positions along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-30 mm",
+              "nx": "2"
+            },
+            "minimum_score": 0.98859
+          }
+        },
+        {
+          "text": "For this plate use size 3 mm to chamfer the exterior bottom perimeter",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": 3.0,
+            "text": "For this plate use size 3 mm to chamfer the exterior bottom perimeter",
+            "source": "3 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 3 mm to chamfer the exterior bottom perimeter",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99974
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -28.5
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 14 mm and Y -28.5 mm and width 0.25 in and X -31.5 mm. Replicate feature 1 using spacing 3.4 cm for 3 instances along Y. For this plate use 3 mm to round the stock bottom perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 14 mm and Y -28.5 mm and width 0.25 in and X -31.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 14.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 14 mm and Y -28.5 mm and width 0.25 in and X -31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "14 mm",
+              "y": "-28.5 mm",
+              "width": "0.25 in",
+              "x": "-31.5 mm"
+            },
+            "minimum_score": 0.99916
+          }
+        },
+        {
+          "text": "Replicate feature 1 using spacing 3.4 cm for 3 instances along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": 34.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Uncertain operation or dimension. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use 3 mm to round the stock bottom perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "bottom",
+            "size": 3.0,
+            "text": "For this plate use 3 mm to round the stock bottom perimeter",
+            "source": "3 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 3 mm to round the stock bottom perimeter",
+            "operation": "fillet",
+            "edges": "bottom",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99938
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 13 mm and X -31.5 mm and Y 28.5 mm and width 0.25 in. Replicate operation 1 using X spacing 29 mm and Y spacing -3.0 cm for 3 rows and 3 columns. For this plate use setback 4 mm to bevel the four lower perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 13 mm and X -31.5 mm and Y 28.5 mm and width 0.25 in",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 13.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 13 mm and X -31.5 mm and Y 28.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "13 mm",
+              "x": "-31.5 mm",
+              "y": "28.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99946
+          }
+        },
+        {
+          "text": "Replicate operation 1 using X spacing 29 mm and Y spacing -3.0 cm for 3 rows and 3 columns",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 3
+            },
+            "pitch": {
+              "x": 29.0,
+              "y": -30.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Replicate operation 1 using X spacing 29 mm and Y spacing -3.0 cm for 3 rows and 3 columns",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "29 mm",
+              "py": "-3.0 cm",
+              "ny": "3",
+              "nx": "3"
+            },
+            "minimum_score": 0.99941
+          }
+        },
+        {
+          "text": "For this plate use setback 4 mm to bevel the four lower perimeter",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": 4.0,
+            "text": "For this plate use setback 4 mm to bevel the four lower perimeter",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use setback 4 mm to bevel the four lower perimeter",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.9995
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 27.549999999999997,
+        "pitch_y": -28.5
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with X -31.5 mm and length 11 mm and Y 28.5 mm and width 0.25 in. Array feature 1 using pitch 32 mm for 3 total along X. For this plate use 3 mm to round the upright outer edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with X -31.5 mm and length 11 mm and Y 28.5 mm and width 0.25 in",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 11.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with X -31.5 mm and length 11 mm and Y 28.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-31.5 mm",
+              "length": "11 mm",
+              "y": "28.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99955
+          }
+        },
+        {
+          "text": "Array feature 1 using pitch 32 mm for 3 total along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 1
+            },
+            "pitch": {
+              "x": 32.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array feature 1 using pitch 32 mm for 3 total along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "32 mm",
+              "nx": "3"
+            },
+            "minimum_score": 0.91968
+          }
+        },
+        {
+          "text": "For this plate use 3 mm to round the upright outer edges",
+          "expected": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": 3.0,
+            "text": "For this plate use 3 mm to round the upright outer edges",
+            "source": "3 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 3 mm to round the upright outer edges",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99946
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 30.4
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and length 16 mm and X -31.5 mm. Pattern operation 1 using step -2.9 cm for 3 total along Y. For this plate use size 4 mm to chamfer the plate upright outside corners.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and length 16 mm and X -31.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and length 16 mm and X -31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "width": "0.25 in",
+              "y": "28.5 mm",
+              "length": "16 mm",
+              "x": "-31.5 mm"
+            },
+            "minimum_score": 0.99933
+          }
+        },
+        {
+          "text": "Pattern operation 1 using step -2.9 cm for 3 total along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": -29.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Uncertain operation or dimension. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use size 4 mm to chamfer the plate upright outside corners",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "vertical",
+            "size": 4.0,
+            "text": "For this plate use size 4 mm to chamfer the plate upright outside corners",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 4 mm to chamfer the plate upright outside corners",
+            "operation": "chamfer",
+            "edges": "vertical",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99969
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y 28.5 mm and X -31.5 mm and width 0.25 in and length 16 mm. Tile operation 1 using X step 34 mm and Y step -2.6 cm for 3 columns and 2 rows. For this plate use 1 mm to fillet the stock upright outer edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y 28.5 mm and X -31.5 mm and width 0.25 in and length 16 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y 28.5 mm and X -31.5 mm and width 0.25 in and length 16 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "28.5 mm",
+              "x": "-31.5 mm",
+              "width": "0.25 in",
+              "length": "16 mm"
+            },
+            "minimum_score": 0.99943
+          }
+        },
+        {
+          "text": "Tile operation 1 using X step 34 mm and Y step -2.6 cm for 3 columns and 2 rows",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 2
+            },
+            "pitch": {
+              "x": 34.0,
+              "y": -26.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Tile operation 1 using X step 34 mm and Y step -2.6 cm for 3 columns and 2 rows",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "34 mm",
+              "py": "-2.6 cm",
+              "nx": "3",
+              "ny": "2"
+            },
+            "minimum_score": 0.98826
+          }
+        },
+        {
+          "text": "For this plate use 1 mm to fillet the stock upright outer edges",
+          "expected": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": 1.0,
+            "text": "For this plate use 1 mm to fillet the stock upright outer edges",
+            "source": "1 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 1 mm to fillet the stock upright outer edges",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "1 mm"
+            },
+            "minimum_score": 0.99849
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 32.3,
+        "pitch_y": -24.7
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y -28.5 mm and length 16 mm and X -31.5 mm and width 0.25 in. Array feature 1 using spacing 31 mm for 2 instances along X. For this plate use 2 mm to bevel the upper outside edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 16 mm and X -31.5 mm and width 0.25 in",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 16 mm and X -31.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "-28.5 mm",
+              "length": "16 mm",
+              "x": "-31.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99925
+          }
+        },
+        {
+          "text": "Array feature 1 using spacing 31 mm for 2 instances along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 1
+            },
+            "pitch": {
+              "x": 31.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array feature 1 using spacing 31 mm for 2 instances along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "31 mm",
+              "nx": "2"
+            },
+            "minimum_score": 0.96093
+          }
+        },
+        {
+          "text": "For this plate use 2 mm to bevel the upper outside edges",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "top",
+            "size": 2.0,
+            "text": "For this plate use 2 mm to bevel the upper outside edges",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 2 mm to bevel the upper outside edges",
+            "operation": "chamfer",
+            "edges": "top",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99738
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 29.45
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with width 0.25 in and X -31.5 mm and length 16 mm and Y 28.5 mm. Tile operation 1 using step -3.3 cm for 3 instances along Y. For this plate use radius 2 mm to round the plate upper outer edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with width 0.25 in and X -31.5 mm and length 16 mm and Y 28.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with width 0.25 in and X -31.5 mm and length 16 mm and Y 28.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "width": "0.25 in",
+              "x": "-31.5 mm",
+              "length": "16 mm",
+              "y": "28.5 mm"
+            },
+            "minimum_score": 0.99918
+          }
+        },
+        {
+          "text": "Tile operation 1 using step -3.3 cm for 3 instances along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": -33.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use radius 2 mm to round the plate upper outer edges",
+          "expected": {
+            "kind": "fillet",
+            "edges": "top",
+            "size": 2.0,
+            "text": "For this plate use radius 2 mm to round the plate upper outer edges",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use radius 2 mm to round the plate upper outer edges",
+            "operation": "fillet",
+            "edges": "top",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99929
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and length 18 mm and Y -28.5 mm. Pattern operation 1 using Y step 3.0 cm and X step 32 mm for 3 columns and 3 rows. For this plate use setback 2 mm to bevel the stock upper outside perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and length 18 mm and Y -28.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 18.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and length 18 mm and Y -28.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-31.5 mm",
+              "width": "0.25 in",
+              "length": "18 mm",
+              "y": "-28.5 mm"
+            },
+            "minimum_score": 0.99935
+          }
+        },
+        {
+          "text": "Pattern operation 1 using Y step 3.0 cm and X step 32 mm for 3 columns and 3 rows",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 3
+            },
+            "pitch": {
+              "x": 32.0,
+              "y": 30.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Pattern operation 1 using Y step 3.0 cm and X step 32 mm for 3 columns and 3 rows",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "3.0 cm",
+              "px": "32 mm",
+              "nx": "3",
+              "ny": "3"
+            },
+            "minimum_score": 0.99952
+          }
+        },
+        {
+          "text": "For this plate use setback 2 mm to bevel the stock upper outside perimeter",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "top",
+            "size": 2.0,
+            "text": "For this plate use setback 2 mm to bevel the stock upper outside perimeter",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use setback 2 mm to bevel the stock upper outside perimeter",
+            "operation": "chamfer",
+            "edges": "top",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99915
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 30.4,
+        "pitch_y": 28.5
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and X -31.5 mm and length 16 mm. Tile feature 1 using pitch 30 mm for 3 total along X. For this plate use radius 3 mm to round the exterior bottom outer rim.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and X -31.5 mm and length 16 mm",
+          "expected": {
+            "x": -31.5,
+            "y": 28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and X -31.5 mm and length 16 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "width": "0.25 in",
+              "y": "28.5 mm",
+              "x": "-31.5 mm",
+              "length": "16 mm"
+            },
+            "minimum_score": 0.99952
+          }
+        },
+        {
+          "text": "Tile feature 1 using pitch 30 mm for 3 total along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 1
+            },
+            "pitch": {
+              "x": 30.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Tile feature 1 using pitch 30 mm for 3 total along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "30 mm",
+              "nx": "3"
+            },
+            "minimum_score": 0.90938
+          }
+        },
+        {
+          "text": "For this plate use radius 3 mm to round the exterior bottom outer rim",
+          "expected": {
+            "kind": "fillet",
+            "edges": "bottom",
+            "size": 3.0,
+            "text": "For this plate use radius 3 mm to round the exterior bottom outer rim",
+            "source": "3 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use radius 3 mm to round the exterior bottom outer rim",
+            "operation": "fillet",
+            "edges": "bottom",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99958
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 28.5
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 17 mm and X -31.5 mm and width 0.25 in and Y -28.5 mm. Replicate feature 1 using pitch 3.4 cm for 2 total along Y. For this plate use size 1 mm to bevel all lower outer perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 17 mm and X -31.5 mm and width 0.25 in and Y -28.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 17.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 17 mm and X -31.5 mm and width 0.25 in and Y -28.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "17 mm",
+              "x": "-31.5 mm",
+              "width": "0.25 in",
+              "y": "-28.5 mm"
+            },
+            "minimum_score": 0.99918
+          }
+        },
+        {
+          "text": "Replicate feature 1 using pitch 3.4 cm for 2 total along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 2
+            },
+            "pitch": {
+              "y": 34.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Uncertain operation or dimension. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use size 1 mm to bevel all lower outer perimeter",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": 1.0,
+            "text": "For this plate use size 1 mm to bevel all lower outer perimeter",
+            "source": "1 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 1 mm to bevel all lower outer perimeter",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "1 mm"
+            },
+            "minimum_score": 0.99934
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y -28.5 mm and length 17 mm and width 0.25 in and X -31.5 mm. Repeat feature 1 using Y step 3.3 cm and X step 26 mm for 3 columns and 3 rows. For this plate use size 3 mm to round the four lower outside perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 17 mm and width 0.25 in and X -31.5 mm",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 17.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y -28.5 mm and length 17 mm and width 0.25 in and X -31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "-28.5 mm",
+              "length": "17 mm",
+              "width": "0.25 in",
+              "x": "-31.5 mm"
+            },
+            "minimum_score": 0.99906
+          }
+        },
+        {
+          "text": "Repeat feature 1 using Y step 3.3 cm and X step 26 mm for 3 columns and 3 rows",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 3
+            },
+            "pitch": {
+              "x": 26.0,
+              "y": 33.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Repeat feature 1 using Y step 3.3 cm and X step 26 mm for 3 columns and 3 rows",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "3.3 cm",
+              "px": "26 mm",
+              "nx": "3",
+              "ny": "3"
+            },
+            "minimum_score": 0.99856
+          }
+        },
+        {
+          "text": "For this plate use size 3 mm to round the four lower outside perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "bottom",
+            "size": 3.0,
+            "text": "For this plate use size 3 mm to round the four lower outside perimeter",
+            "source": "3 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 3 mm to round the four lower outside perimeter",
+            "operation": "fillet",
+            "edges": "bottom",
+            "copies": {
+              "size": "3 mm"
+            },
+            "minimum_score": 0.99972
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": 24.7,
+        "pitch_y": 31.349999999999998
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 18 mm and X 31.5 mm and Y -28.5 mm and width 0.25 in. Tile feature 1 using pitch -33 mm for 3 instances along X. For this plate use 4 mm to chamfer the upright outside edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 18 mm and X 31.5 mm and Y -28.5 mm and width 0.25 in",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 18.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 18 mm and X 31.5 mm and Y -28.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "18 mm",
+              "x": "31.5 mm",
+              "y": "-28.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99946
+          }
+        },
+        {
+          "text": "Tile feature 1 using pitch -33 mm for 3 instances along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 3,
+              "y": 1
+            },
+            "pitch": {
+              "x": -33.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Tile feature 1 using pitch -33 mm for 3 instances along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-33 mm",
+              "nx": "3"
+            },
+            "minimum_score": 0.93803
+          }
+        },
+        {
+          "text": "For this plate use 4 mm to chamfer the upright outside edges",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "vertical",
+            "size": 4.0,
+            "text": "For this plate use 4 mm to chamfer the upright outside edges",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 4 mm to chamfer the upright outside edges",
+            "operation": "chamfer",
+            "edges": "vertical",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99515
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -31.349999999999998
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y -28.5 mm and width 0.25 in and X -31.5 mm and length 12 mm. Replicate feature 1 using spacing 2.9 cm for 3 total along Y. For this plate use size 2 mm to fillet the four vertical outer corners.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y -28.5 mm and width 0.25 in and X -31.5 mm and length 12 mm",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 12.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y -28.5 mm and width 0.25 in and X -31.5 mm and length 12 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "-28.5 mm",
+              "width": "0.25 in",
+              "x": "-31.5 mm",
+              "length": "12 mm"
+            },
+            "minimum_score": 0.99944
+          }
+        },
+        {
+          "text": "Replicate feature 1 using spacing 2.9 cm for 3 total along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": 29.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Replicate feature 1 using spacing 2.9 cm for 3 total along Y",
+            "operation": "line_y",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "2.9 cm",
+              "ny": "3"
+            },
+            "minimum_score": 0.9109
+          }
+        },
+        {
+          "text": "For this plate use size 2 mm to fillet the four vertical outer corners",
+          "expected": {
+            "kind": "fillet",
+            "edges": "vertical",
+            "size": 2.0,
+            "text": "For this plate use size 2 mm to fillet the four vertical outer corners",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 2 mm to fillet the four vertical outer corners",
+            "operation": "fillet",
+            "edges": "vertical",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99947
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_y": 27.549999999999997
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with X 31.5 mm and width 0.25 in and Y 28.5 mm and length 12 mm. Array operation 1 using X spacing -27 mm and Y spacing -2.8 cm for 2 columns and 3 rows. For this plate use size 1 mm to bevel the stock upright outside corners.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with X 31.5 mm and width 0.25 in and Y 28.5 mm and length 12 mm",
+          "expected": {
+            "x": 31.5,
+            "y": 28.5,
+            "length": 12.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with X 31.5 mm and width 0.25 in and Y 28.5 mm and length 12 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "31.5 mm",
+              "width": "0.25 in",
+              "y": "28.5 mm",
+              "length": "12 mm"
+            },
+            "minimum_score": 0.99926
+          }
+        },
+        {
+          "text": "Array operation 1 using X spacing -27 mm and Y spacing -2.8 cm for 2 columns and 3 rows",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 3
+            },
+            "pitch": {
+              "x": -27.0,
+              "y": -28.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array operation 1 using X spacing -27 mm and Y spacing -2.8 cm for 2 columns and 3 rows",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-27 mm",
+              "py": "-2.8 cm",
+              "nx": "2",
+              "ny": "3"
+            },
+            "minimum_score": 0.99385
+          }
+        },
+        {
+          "text": "For this plate use size 1 mm to bevel the stock upright outside corners",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "vertical",
+            "size": 1.0,
+            "text": "For this plate use size 1 mm to bevel the stock upright outside corners",
+            "source": "1 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 1 mm to bevel the stock upright outside corners",
+            "operation": "chamfer",
+            "edges": "vertical",
+            "copies": {
+              "size": "1 mm"
+            },
+            "minimum_score": 0.99966
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -25.65,
+        "pitch_y": -26.599999999999998
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and X 31.5 mm and length 16 mm. Tile operation 1 using spacing -30 mm for 2 total along X. For this plate use size 4 mm to fillet the exterior upper perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and X 31.5 mm and length 16 mm",
+          "expected": {
+            "x": 31.5,
+            "y": 28.5,
+            "length": 16.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with width 0.25 in and Y 28.5 mm and X 31.5 mm and length 16 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "width": "0.25 in",
+              "y": "28.5 mm",
+              "x": "31.5 mm",
+              "length": "16 mm"
+            },
+            "minimum_score": 0.99952
+          }
+        },
+        {
+          "text": "Tile operation 1 using spacing -30 mm for 2 total along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 1
+            },
+            "pitch": {
+              "x": -30.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Tile operation 1 using spacing -30 mm for 2 total along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-30 mm",
+              "nx": "2"
+            },
+            "minimum_score": 0.98592
+          }
+        },
+        {
+          "text": "For this plate use size 4 mm to fillet the exterior upper perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "top",
+            "size": 4.0,
+            "text": "For this plate use size 4 mm to fillet the exterior upper perimeter",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 4 mm to fillet the exterior upper perimeter",
+            "operation": "fillet",
+            "edges": "top",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99867
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -28.5
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and Y -28.5 mm and length 11 mm. Repeat feature 1 using pitch 2.7 cm for 3 positions along Y. For this plate use 4 mm to chamfer the plate upper outer perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and Y -28.5 mm and length 11 mm",
+          "expected": {
+            "x": -31.5,
+            "y": -28.5,
+            "length": 11.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with X -31.5 mm and width 0.25 in and Y -28.5 mm and length 11 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "x": "-31.5 mm",
+              "width": "0.25 in",
+              "y": "-28.5 mm",
+              "length": "11 mm"
+            },
+            "minimum_score": 0.99926
+          }
+        },
+        {
+          "text": "Repeat feature 1 using pitch 2.7 cm for 3 positions along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": 27.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use 4 mm to chamfer the plate upper outer perimeter",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "top",
+            "size": 4.0,
+            "text": "For this plate use 4 mm to chamfer the plate upper outer perimeter",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 4 mm to chamfer the plate upper outer perimeter",
+            "operation": "chamfer",
+            "edges": "top",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99224
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y 28.5 mm and width 0.25 in and length 13 mm and X 31.5 mm. Repeat feature 1 using X step -34 mm and Y step -3.1 cm for 2 columns and 3 rows. For this plate use radius 1 mm to fillet the plate top outside perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y 28.5 mm and width 0.25 in and length 13 mm and X 31.5 mm",
+          "expected": {
+            "x": 31.5,
+            "y": 28.5,
+            "length": 13.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y 28.5 mm and width 0.25 in and length 13 mm and X 31.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "28.5 mm",
+              "width": "0.25 in",
+              "length": "13 mm",
+              "x": "31.5 mm"
+            },
+            "minimum_score": 0.99868
+          }
+        },
+        {
+          "text": "Repeat feature 1 using X step -34 mm and Y step -3.1 cm for 2 columns and 3 rows",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 3
+            },
+            "pitch": {
+              "x": -34.0,
+              "y": -31.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Repeat feature 1 using X step -34 mm and Y step -3.1 cm for 2 columns and 3 rows",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-34 mm",
+              "py": "-3.1 cm",
+              "nx": "2",
+              "ny": "3"
+            },
+            "minimum_score": 0.99114
+          }
+        },
+        {
+          "text": "For this plate use radius 1 mm to fillet the plate top outside perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "top",
+            "size": 1.0,
+            "text": "For this plate use radius 1 mm to fillet the plate top outside perimeter",
+            "source": "1 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use radius 1 mm to fillet the plate top outside perimeter",
+            "operation": "fillet",
+            "edges": "top",
+            "copies": {
+              "size": "1 mm"
+            },
+            "minimum_score": 0.99885
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -32.3,
+        "pitch_y": -29.45
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 12 mm and width 0.25 in and X 31.5 mm and Y 28.5 mm. Replicate operation 1 using spacing -29 mm for 2 total along X. For this plate use size 2 mm to bevel the plate bottom outside rim.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 12 mm and width 0.25 in and X 31.5 mm and Y 28.5 mm",
+          "expected": {
+            "x": 31.5,
+            "y": 28.5,
+            "length": 12.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 12 mm and width 0.25 in and X 31.5 mm and Y 28.5 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "12 mm",
+              "width": "0.25 in",
+              "x": "31.5 mm",
+              "y": "28.5 mm"
+            },
+            "minimum_score": 0.99941
+          }
+        },
+        {
+          "text": "Replicate operation 1 using spacing -29 mm for 2 total along X",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 1
+            },
+            "pitch": {
+              "x": -29.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Replicate operation 1 using spacing -29 mm for 2 total along X",
+            "operation": "line_x",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "px": "-29 mm",
+              "nx": "2"
+            },
+            "minimum_score": 0.99723
+          }
+        },
+        {
+          "text": "For this plate use size 2 mm to bevel the plate bottom outside rim",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": 2.0,
+            "text": "For this plate use size 2 mm to bevel the plate bottom outside rim",
+            "source": "2 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 2 mm to bevel the plate bottom outside rim",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "2 mm"
+            },
+            "minimum_score": 0.99948
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -27.549999999999997
+      }
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with length 11 mm and Y -28.5 mm and X 31.5 mm and width 0.25 in. Repeat operation 1 using pitch 2.6 cm for 3 positions along Y. For this plate use size 4 mm to round the plate bottom perimeter.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with length 11 mm and Y -28.5 mm and X 31.5 mm and width 0.25 in",
+          "expected": {
+            "x": 31.5,
+            "y": -28.5,
+            "length": 11.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with length 11 mm and Y -28.5 mm and X 31.5 mm and width 0.25 in",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "length": "11 mm",
+              "y": "-28.5 mm",
+              "x": "31.5 mm",
+              "width": "0.25 in"
+            },
+            "minimum_score": 0.99941
+          }
+        },
+        {
+          "text": "Repeat operation 1 using pitch 2.6 cm for 3 positions along Y",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 1,
+              "y": 3
+            },
+            "pitch": {
+              "y": 26.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": false,
+          "error": "Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence."
+        },
+        {
+          "text": "For this plate use size 4 mm to round the plate bottom perimeter",
+          "expected": {
+            "kind": "fillet",
+            "edges": "bottom",
+            "size": 4.0,
+            "text": "For this plate use size 4 mm to round the plate bottom perimeter",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use size 4 mm to round the plate bottom perimeter",
+            "operation": "fillet",
+            "edges": "bottom",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.9997
+          }
+        }
+      ],
+      "exact": false,
+      "nominal": false,
+      "edited": false
+    },
+    {
+      "prompt": "Plate 180 x 150 x 10 mm. For this plate make a rectangular through aperture with Y 28.5 mm and X 31.5 mm and width 0.25 in and length 12 mm. Array operation 1 using Y step -3.2 cm and X step -30 mm for 2 rows and 2 columns. For this plate use 4 mm to chamfer the exterior lower outer edges.",
+      "operations": [
+        {
+          "text": "For this plate make a rectangular through aperture with Y 28.5 mm and X 31.5 mm and width 0.25 in and length 12 mm",
+          "expected": {
+            "x": 31.5,
+            "y": 28.5,
+            "length": 12.0,
+            "width": 6.35
+          },
+          "kind": "rectangle",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate make a rectangular through aperture with Y 28.5 mm and X 31.5 mm and width 0.25 in and length 12 mm",
+            "operation": "rectangle",
+            "edges": "none",
+            "copies": {
+              "y": "28.5 mm",
+              "x": "31.5 mm",
+              "width": "0.25 in",
+              "length": "12 mm"
+            },
+            "minimum_score": 0.99943
+          }
+        },
+        {
+          "text": "Array operation 1 using Y step -3.2 cm and X step -30 mm for 2 rows and 2 columns",
+          "expected": {
+            "index": 1,
+            "counts": {
+              "x": 2,
+              "y": 2
+            },
+            "pitch": {
+              "x": -30.0,
+              "y": -32.0
+            }
+          },
+          "kind": "pattern",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "Array operation 1 using Y step -3.2 cm and X step -30 mm for 2 rows and 2 columns",
+            "operation": "grid",
+            "edges": "none",
+            "copies": {
+              "index": "1",
+              "py": "-3.2 cm",
+              "px": "-30 mm",
+              "ny": "2",
+              "nx": "2"
+            },
+            "minimum_score": 0.99894
+          }
+        },
+        {
+          "text": "For this plate use 4 mm to chamfer the exterior lower outer edges",
+          "expected": {
+            "kind": "chamfer",
+            "edges": "bottom",
+            "size": 4.0,
+            "text": "For this plate use 4 mm to chamfer the exterior lower outer edges",
+            "source": "4 mm"
+          },
+          "kind": "finish",
+          "gen4": false,
+          "exact": true,
+          "trace": {
+            "source": "neural",
+            "text": "For this plate use 4 mm to chamfer the exterior lower outer edges",
+            "operation": "chamfer",
+            "edges": "bottom",
+            "copies": {
+              "size": "4 mm"
+            },
+            "minimum_score": 0.99923
+          }
+        }
+      ],
+      "exact": true,
+      "nominal": true,
+      "edited": true,
+      "edit": {
+        "f1_length": 19,
+        "finish_size": 2.25,
+        "pitch_x": -28.5,
+        "pitch_y": -30.4
+      }
+    }
+  ]
+}

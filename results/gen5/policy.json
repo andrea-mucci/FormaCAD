@@ -1,0 +1,74 @@
+{
+  "affine": {
+    "alternative_selected_asked": 0,
+    "correct_resolutions": 0,
+    "disjunction_asked": 0,
+    "questions": 0,
+    "reminders_removed": 0,
+    "resolved": 0
+  },
+  "blind": {
+    "alternative_selected_asked": 0,
+    "correct_resolutions": 0,
+    "disjunction_asked": 0,
+    "questions": 0,
+    "reminders_removed": 0,
+    "resolved": 0
+  },
+  "historical": {
+    "alternative_selected_asked": 141,
+    "correct_resolutions": 141,
+    "disjunction_asked": 141,
+    "questions": 173,
+    "reminders_removed": 311,
+    "resolved": 141
+  },
+  "language": {
+    "alternative_selected_asked": 0,
+    "correct_resolutions": 0,
+    "disjunction_asked": 0,
+    "questions": 0,
+    "reminders_removed": 0,
+    "resolved": 0
+  },
+  "linear": {
+    "alternative_selected_asked": 0,
+    "correct_resolutions": 0,
+    "disjunction_asked": 0,
+    "questions": 0,
+    "reminders_removed": 0,
+    "resolved": 0
+  },
+  "links": {
+    "alternative_selected_asked": 0,
+    "correct_resolutions": 0,
+    "disjunction_asked": 0,
+    "questions": 0,
+    "reminders_removed": 0,
+    "resolved": 0
+  },
+  "operations": {
+    "alternative_selected_asked": 1,
+    "correct_resolutions": 1,
+    "disjunction_asked": 1,
+    "questions": 5,
+    "reminders_removed": 5,
+    "resolved": 1
+  },
+  "probes": {
+    "alternative_selected_asked": 0,
+    "correct_resolutions": 0,
+    "disjunction_asked": 0,
+    "questions": 4,
+    "reminders_removed": 0,
+    "resolved": 0
+  },
+  "transfer": {
+    "alternative_selected_asked": 1,
+    "correct_resolutions": 1,
+    "disjunction_asked": 1,
+    "questions": 1,
+    "reminders_removed": 2,
+    "resolved": 1
+  }
+}

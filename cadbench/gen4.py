@@ -95,6 +95,19 @@ class Parser:
         if segment_weights:
             self.learned.segment = segment3.load(segment_weights)
 
+    def split_extensions(self, text):
+        remaining, finish = finish4.split(text)
+        remaining, spec = features4.split(remaining)
+        if finish and spec:
+            require(
+                text.strip().removesuffix(".").endswith(finish["text"]),
+                "Place the exterior finish last, after the sketch or pattern.",
+            )
+        return remaining, spec, finish, []
+
+    def interpretations(self, prompt):
+        return (evidence4.choices(prompt) if self.guard else None) or readings(prompt)
+
     def inspect(self, prompt):
         require(
             isinstance(prompt, str) and 0 < len(prompt) <= 6000,
@@ -109,17 +122,9 @@ class Parser:
         def reject(source, stage, exc):
             errors.append(dict(source=source, stage=stage, error=str(exc)))
 
-        for reading, text in (evidence4.choices(prompt) if self.guard else None) or readings(
-            prompt
-        ):
+        for reading, text in self.interpretations(prompt):
             try:
-                remaining, finish = finish4.split(text)
-                remaining, spec = features4.split(remaining)
-                if finish and spec:
-                    require(
-                        text.strip().removesuffix(".").endswith(finish["text"]),
-                        "Place the exterior finish last, after the sketch or pattern.",
-                    )
+                remaining, spec, finish, trace = self.split_extensions(text)
                 body, commands = gen.split(remaining)
                 require(
                     not gen3.UNSUPPORTED.search(remaining),
@@ -151,6 +156,8 @@ class Parser:
                 try:
                     candidate = finish4.apply(features4.apply(deepcopy(a), spec), finish)
                     candidate.update(source=source, reading=reading)
+                    if trace:
+                        candidate["neural_operations"] = deepcopy(trace)
                     proposals.append(candidate)
                 except ValueError as exc:
                     reject(source, "extension", exc)

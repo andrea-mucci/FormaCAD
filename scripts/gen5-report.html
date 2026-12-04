@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-5 • Evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1110px;padding:clamp(16px,4vw,48px);background:#f2f5f5;color:#163243;font:16px/1.55 system-ui}
+header,article,details{border-radius:12px;padding:20px;background:white}header{background:#103043;color:white;padding:clamp(20px,4vw,44px)}
+small{letter-spacing:.16em;color:#8ae6ce;font-weight:700}h1{font-size:clamp(26px,4vw,44px);line-height:1.15;margin:.4em 0}h2{font-size:21px;margin:1.5em 0 .5em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:16px 0}strong{display:block;font-size:28px;color:#006755}article p{margin-bottom:0}
+label{display:grid;gap:4px}select,input,button{padding:10px;font:inherit;border:1px solid #72919e;border-radius:6px;background:white;color:inherit;min-width:0}
+button,summary{cursor:pointer}button:disabled{opacity:.45;cursor:default}details{margin:8px 0;padding:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f6;padding:12px}
+nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}summary{font-weight:600}.meta{font-size:.9rem;color:#526573}
+</style>
+<header><small>FORMACAD &nbsp; / &nbsp; GENERATION 05</small><h1>Which designs still need a decision?</h1>
+The historical comparison counts a direct match when the default design passes all required checks and no choice blocks the editor. Every design still needs review.</header>
+<div class="grid" id="cards"></div>
+<h2>What the models learned</h2><div class="grid" id="models"></div>
+<h2>Inspect individual requests</h2>
+<p>Historical and earlier suites are regression tests. Composition includes examples used for corrections. Independent prompts were frozen separately and share one plate family. Both new suites are AI-authored. A passing ambiguity test requires a question. A passing invalid control requires rejection.</p>
+<div class="grid"><label>Suite<select id="suite"><option value="">All suites</option></select></label>
+<label>Outcome<select id="filter"><option value="">All outcomes</option><option value="resolved">Question removed</option><option value="ask">Still asks</option><option value="wrong">Failed check</option><option value="silent">Wrong without a question</option><option value="gain">New pass</option><option value="loss">Lost pass</option></select></label>
+<label>Find wording or case<input id="search" type="search" placeholder="Try pitch or mirror"></label></div>
+<nav><button id="prev">Previous</button><span id="count" role="status"></span><button id="next">Next</button></nav>
+<div id="rows"></div>
+<script>
+const d=/*DATA*/, $=id=>document.getElementById(id);
+function add(parent,tag,text){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function card(id,title,value,note){const e=add($(id),'article',title);add(e,'strong',value);add(e,'p',note)}
+const h=d.history,m=d.human,o=d.ops;
+for(const [title,key,note] of [['Direct matches','direct','Out of '+h.n+' historical designs.'],['Blocking questions','asked','Other review reminders are counted separately.'],['Wrong without a question','silent_wrong','Returned designs that failed a reference check.']])card('cards',title,h.gen4[key]+' → '+h.gen5[key],note);
+card('models','Historical language',m.train+' excerpts','The question adviser classified '+m.test.gen5.correct+'/28 CadQuery excerpts and '+m.external.gen5.correct+'/21 FreeCAD tooltips. It does not generate geometry.');
+card('models','Neural operations',o.neural_sentences+' / '+o.sentences,o.edited+' of '+o.designs+' full programs also matched after editing. These synthetic development frames informed training changes.');
+const sum=obj=>Object.values(obj).reduce((a,b)=>a+b,0);
+card('models','Independent prompts',sum(d.blind.gen4)+' → '+sum(d.blind.gen5),'Out of '+sum(d.blind.n)+' designs, required questions and invalid controls. Select independent below to inspect failures.');
+for(const s of [...new Set(d.rows.map(r=>r.suite))].sort())add($('suite'),'option',s).value=s;
+let page=0;
+function show(){
+ const q=$('search').value.toLowerCase(),f=$('filter').value,s=$('suite').value;
+ const rows=d.rows.filter(r=>{const a=r.gen4,b=r.gen5;return (!s||r.suite===s)&&(!q||(r.id+' '+r.prompt).toLowerCase().includes(q))&&(!f||({resolved:a.asked&&!b.asked&&b.returned,ask:b.asked,wrong:!b.passed,silent:!b.passed&&b.returned&&!b.asked,gain:!a.passed&&b.passed,loss:a.passed&&!b.passed})[f])});
+ const n=rows.length,i=page*20;
+ $('prev').disabled=!page;$('next').disabled=i+20>=n;$('count').textContent=n?(i+1)+'–'+Math.min(i+20,n)+' of '+n:'No matching requests';
+ $('rows').replaceChildren();
+ for(const r of rows.slice(i,i+20)){
+  const e=add($('rows'),'details',''),fmt=a=>(a.passed?'Pass':'Fail')+(a.asked?' · asks':a.returned?' · direct':' · rejected');
+  add(e,'summary',r.suite+' / '+r.id+' — '+fmt(r.gen5));add(e,'p',r.prompt);
+  add(e,'p','Gen-4 '+fmt(r.gen4)+'   →   Gen-5 '+fmt(r.gen5));
+  add(e,'pre',JSON.stringify({task:r.task,reason:r.error||r.gen5.error,question:r.question||r.gen5.question,policy:r.policy,operations:r.gen5.operations,reusedGeometryScore:r.reused},null,2))
+ }
+}
+for(const id of ['search','suite','filter'])$(id).oninput=()=>{page=0;show()};
+$('prev').onclick=()=>{if(page)page--;show()};$('next').onclick=()=>{page++;show()};show();
+</script></html>

@@ -1,0 +1,667 @@
+{
+  "route": "stock",
+  "stock_text": "Plate 180 x 150 x 10 mm.",
+  "request": {
+    "parameters": {
+      "width": 180.0,
+      "depth": 150.0,
+      "thickness": 10.0,
+      "f1_x": -30.0,
+      "f1_y": -20.0,
+      "f1_length": 16.0,
+      "f1_width": 12.0,
+      "pitch_x": 30.0,
+      "pitch_y": 35.0,
+      "finish_size": 2.0
+    },
+    "features": [
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f1_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f4_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f5_x",
+        "y": "f5_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f6_x",
+        "y": "f6_y",
+        "length": "f1_length",
+        "width": "f1_width"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f4_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f5_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      },
+      "f6_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 1
+          },
+          {
+            "source": "pitch_x",
+            "scale": 2
+          }
+        ],
+        "offset": 0
+      },
+      "f6_y": {
+        "terms": [
+          {
+            "source": "f1_y",
+            "scale": 1
+          },
+          {
+            "source": "pitch_y",
+            "scale": 1
+          }
+        ],
+        "offset": 0
+      }
+    },
+    "finish": {
+      "kind": "chamfer",
+      "edges": "top",
+      "size": "finish_size"
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "field": "width",
+      "source": "Plate 180 x 150 x 10 mm."
+    },
+    {
+      "parameter": "depth",
+      "field": "depth",
+      "source": "Plate 180 x 150 x 10 mm."
+    },
+    {
+      "parameter": "thickness",
+      "field": "thickness",
+      "source": "Plate 180 x 150 x 10 mm."
+    },
+    {
+      "parameter": "f1_x",
+      "field": "f1_x",
+      "source": "-30 mm"
+    },
+    {
+      "parameter": "f1_y",
+      "field": "f1_y",
+      "source": "-20 mm"
+    },
+    {
+      "parameter": "f1_length",
+      "field": "f1_length",
+      "source": "16 mm"
+    },
+    {
+      "parameter": "f1_width",
+      "field": "f1_width",
+      "source": "12 mm"
+    },
+    {
+      "parameter": "pitch_x",
+      "field": "pitch_x",
+      "source": "30 mm"
+    },
+    {
+      "parameter": "pitch_y",
+      "field": "pitch_y",
+      "source": "35 mm"
+    },
+    {
+      "parameter": "finish_size",
+      "field": "finish_size",
+      "source": "2 mm"
+    }
+  ],
+  "questions": [
+    "Is the rectangular through sketch centered at the specified X and Y, with length along X and width along Y?",
+    "Repeat feature 1 in 3 columns and 2 rows including the original? Counts are fixed. Sizes and pitch remain editable.",
+    "Apply the 2 mm chamfer to all four top exterior plate edges, leaving cut rims and bosses untouched?"
+  ],
+  "warnings": [],
+  "feature_spec": {
+    "rectangle": {
+      "x": -30.0,
+      "y": -20.0,
+      "length": 16.0,
+      "width": 12.0
+    },
+    "pattern": {
+      "index": 1,
+      "counts": {
+        "x": 3,
+        "y": 2
+      },
+      "pitch": {
+        "x": 30.0,
+        "y": 35.0
+      }
+    }
+  },
+  "finish_spec": {
+    "kind": "chamfer",
+    "edges": "top",
+    "size": 2.0,
+    "text": "On the upper outside edges apply a 2 mm bevel",
+    "source": "2 mm"
+  },
+  "source": "explicit stock and sketch",
+  "reading": null,
+  "neural_operations": [
+    {
+      "source": "neural",
+      "text": "Cut a rectangular window at X -30 mm and Y -20 mm with length 16 mm and width 12 mm",
+      "operation": "rectangle",
+      "edges": "none",
+      "copies": {
+        "x": "-30 mm",
+        "y": "-20 mm",
+        "length": "16 mm",
+        "width": "12 mm"
+      },
+      "minimum_score": 0.99952
+    },
+    {
+      "source": "neural",
+      "text": "Tile feature 1 in 3 columns and 2 rows with X spacing 30 mm and Y spacing 35 mm",
+      "operation": "grid",
+      "edges": "none",
+      "copies": {
+        "index": "1",
+        "nx": "3",
+        "ny": "2",
+        "px": "30 mm",
+        "py": "35 mm"
+      },
+      "minimum_score": 0.99973
+    },
+    {
+      "source": "neural",
+      "text": "On the upper outside edges apply a 2 mm bevel",
+      "operation": "chamfer",
+      "edges": "top",
+      "copies": {
+        "size": "2 mm"
+      },
+      "minimum_score": 0.99823
+    }
+  ],
+  "support": [
+    "explicit stock and sketch"
+  ],
+  "geometry": {
+    "volume_mm3": 257170.66666666674,
+    "bounds_mm": [
+      -90.0,
+      -75.0,
+      0.0,
+      90.0,
+      75.0,
+      10.0
+    ],
+    "faces": 34
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "prompt": "Plate 180 x 150 x 10 mm. Cut a rectangular window at X -30 mm and Y -20 mm with length 16 mm and width 12 mm. Tile feature 1 in 3 columns and 2 rows with X spacing 30 mm and Y spacing 35 mm. On the upper outside edges apply a 2 mm bevel.",
+  "mode": "gen5",
+  "review_required": true,
+  "candidates": [
+    {
+      "route": "stock",
+      "stock_text": "Plate 180 x 150 x 10 mm.",
+      "request": {
+        "parameters": {
+          "width": 180.0,
+          "depth": 150.0,
+          "thickness": 10.0,
+          "f1_x": -30.0,
+          "f1_y": -20.0,
+          "f1_length": 16.0,
+          "f1_width": 12.0,
+          "pitch_x": 30.0,
+          "pitch_y": 35.0,
+          "finish_size": 2.0
+        },
+        "features": [
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f1_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f4_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f5_x",
+            "y": "f5_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f6_x",
+            "y": "f6_y",
+            "length": "f1_length",
+            "width": "f1_width"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f3_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f4_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f5_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          },
+          "f6_x": {
+            "terms": [
+              {
+                "source": "f1_x",
+                "scale": 1
+              },
+              {
+                "source": "pitch_x",
+                "scale": 2
+              }
+            ],
+            "offset": 0
+          },
+          "f6_y": {
+            "terms": [
+              {
+                "source": "f1_y",
+                "scale": 1
+              },
+              {
+                "source": "pitch_y",
+                "scale": 1
+              }
+            ],
+            "offset": 0
+          }
+        },
+        "finish": {
+          "kind": "chamfer",
+          "edges": "top",
+          "size": "finish_size"
+        }
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "field": "width",
+          "source": "Plate 180 x 150 x 10 mm."
+        },
+        {
+          "parameter": "depth",
+          "field": "depth",
+          "source": "Plate 180 x 150 x 10 mm."
+        },
+        {
+          "parameter": "thickness",
+          "field": "thickness",
+          "source": "Plate 180 x 150 x 10 mm."
+        },
+        {
+          "parameter": "f1_x",
+          "field": "f1_x",
+          "source": "-30 mm"
+        },
+        {
+          "parameter": "f1_y",
+          "field": "f1_y",
+          "source": "-20 mm"
+        },
+        {
+          "parameter": "f1_length",
+          "field": "f1_length",
+          "source": "16 mm"
+        },
+        {
+          "parameter": "f1_width",
+          "field": "f1_width",
+          "source": "12 mm"
+        },
+        {
+          "parameter": "pitch_x",
+          "field": "pitch_x",
+          "source": "30 mm"
+        },
+        {
+          "parameter": "pitch_y",
+          "field": "pitch_y",
+          "source": "35 mm"
+        },
+        {
+          "parameter": "finish_size",
+          "field": "finish_size",
+          "source": "2 mm"
+        }
+      ],
+      "questions": [
+        "Is the rectangular through sketch centered at the specified X and Y, with length along X and width along Y?",
+        "Repeat feature 1 in 3 columns and 2 rows including the original? Counts are fixed. Sizes and pitch remain editable.",
+        "Apply the 2 mm chamfer to all four top exterior plate edges, leaving cut rims and bosses untouched?"
+      ],
+      "warnings": [],
+      "feature_spec": {
+        "rectangle": {
+          "x": -30.0,
+          "y": -20.0,
+          "length": 16.0,
+          "width": 12.0
+        },
+        "pattern": {
+          "index": 1,
+          "counts": {
+            "x": 3,
+            "y": 2
+          },
+          "pitch": {
+            "x": 30.0,
+            "y": 35.0
+          }
+        }
+      },
+      "finish_spec": {
+        "kind": "chamfer",
+        "edges": "top",
+        "size": 2.0,
+        "text": "On the upper outside edges apply a 2 mm bevel",
+        "source": "2 mm"
+      },
+      "source": "explicit stock and sketch",
+      "reading": null,
+      "neural_operations": [
+        {
+          "source": "neural",
+          "text": "Cut a rectangular window at X -30 mm and Y -20 mm with length 16 mm and width 12 mm",
+          "operation": "rectangle",
+          "edges": "none",
+          "copies": {
+            "x": "-30 mm",
+            "y": "-20 mm",
+            "length": "16 mm",
+            "width": "12 mm"
+          },
+          "minimum_score": 0.99952
+        },
+        {
+          "source": "neural",
+          "text": "Tile feature 1 in 3 columns and 2 rows with X spacing 30 mm and Y spacing 35 mm",
+          "operation": "grid",
+          "edges": "none",
+          "copies": {
+            "index": "1",
+            "nx": "3",
+            "ny": "2",
+            "px": "30 mm",
+            "py": "35 mm"
+          },
+          "minimum_score": 0.99973
+        },
+        {
+          "source": "neural",
+          "text": "On the upper outside edges apply a 2 mm bevel",
+          "operation": "chamfer",
+          "edges": "top",
+          "copies": {
+            "size": "2 mm"
+          },
+          "minimum_score": 0.99823
+        }
+      ],
+      "support": [
+        "explicit stock and sketch"
+      ],
+      "geometry": {
+        "volume_mm3": 257170.66666666674,
+        "bounds_mm": [
+          -90.0,
+          -75.0,
+          0.0,
+          90.0,
+          75.0,
+          10.0
+        ],
+        "faces": 34
+      },
+      "initial_rank": 1,
+      "id": 1,
+      "prompt": "Plate 180 x 150 x 10 mm. Cut a rectangular window at X -30 mm and Y -20 mm with length 16 mm and width 12 mm. Tile feature 1 in 3 columns and 2 rows with X spacing 30 mm and Y spacing 35 mm. On the upper outside edges apply a 2 mm bevel.",
+      "mode": "gen5",
+      "review_required": true
+    }
+  ],
+  "clarification": null,
+  "selection": {
+    "attempted": 1,
+    "distinct": 1,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "explicit stock and sketch",
+    "rejected": []
+  },
+  "policy": {
+    "action": "pass",
+    "evidence": [],
+    "conflicts": {},
+    "removed": []
+  }
+}
