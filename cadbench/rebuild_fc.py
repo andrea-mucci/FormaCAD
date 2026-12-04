@@ -96,6 +96,17 @@ def compile_doc(doc, job):
         variables.addProperty("App::PropertyFloat", name, "Design parameters", description)
         setattr(variables, name, number(value))
 
+    if any(n["op"] in native_graph.SPATIAL for n in job["nodes"]):
+        if len(job["nodes"]) != 1 or job.get("partdesign"):
+            raise ValueError("use default backend for a single spatial recipe")
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from cadbench import spatial
+
+        node = job["nodes"][0]
+        spatial.resolve(node, params)
+        obj = spatial.native(node["op"]).create(doc, node, params, scalar)
+        return {node["id"]: obj.Name}
+
     if any("solver" in n for n in job["nodes"]):
         if len(job["nodes"]) != 1 or job.get("partdesign"):
             raise ValueError("use the default backend for a single solved profile")
@@ -156,6 +167,13 @@ def checked_shape(doc, job, names, values):
             doc.recompute()
             if not sketch.isValid() or not doc.getObject(names[node["id"]]).isValid():
                 raise ValueError("invalid solved feature")
+            continue
+        if node["op"] in native_graph.SPATIAL:
+            from cadbench import spatial
+
+            writer = spatial.native(node["op"])
+            if hasattr(writer, "verify"):
+                writer.verify(doc, node, values, scalar)
             continue
         if node["op"] in native_graph.ADVANCED:
             import curve_writer

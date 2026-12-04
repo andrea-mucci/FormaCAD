@@ -1,0 +1,146 @@
+[
+  {
+    "path": "Ex023_defaultSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex023_frenetShell.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex023_defaultRect.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex023_plineSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex023_arcSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex024_defaultSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex024_circletorectSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex024_recttocircleSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex024_specialSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "Ex024_arcSweep.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "section_scale": 0.95
+    }
+  },
+  {
+    "path": "bent_rod.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "height": 14
+    }
+  },
+  {
+    "path": "test_filenaming.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Pocket011_Length": 6
+    }
+  },
+  {
+    "path": "TestTangentMode3-0.21.FCStd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Pad_Length": 19
+    }
+  },
+  {
+    "path": "PartDesignExample.FCStd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Pad_Length": 105
+    }
+  },
+  {
+    "path": "Ex010_Defining_an_Edge_with_a_Spline.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "height": 0.8
+    }
+  },
+  {
+    "path": "Ex015_Rotated_Workplanes.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "tilt": 55
+    }
+  },
+  {
+    "path": "Ex018_Making_Lofts.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "rise1": 3.5
+    }
+  },
+  {
+    "path": "Ex100_Lego_Brick.py",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "pitch": 8.4
+    }
+  }
+]

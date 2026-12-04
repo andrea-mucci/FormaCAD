@@ -97,10 +97,15 @@ def benchmark(roots, root, jobs):
         curve_references,
         solver_references,
         turning_references,
+        sections_refs,
+        sweeps_refs,
+        inclined_refs,
+        branch_refs,
+        fc_planes_refs,
     )
 
     root.mkdir(parents=True, exist_ok=False)
-    previous = ROOT / "results/phase1-curves"
+    previous = ROOT / "results/phase1-constraints"
     baseline = json.loads((previous / "coverage.json").read_text())
     old_grades = {
         (r["source"], r["path"]): r["grade"]
@@ -116,6 +121,10 @@ def benchmark(roots, root, jobs):
         for s in originals
         + cq_references.cases(examples, root)
         + curve_references.cases(examples, root)
+        + sections_refs.cases(examples, root)
+        + sweeps_refs.cases(examples, root)
+        + inclined_refs.cases(examples, root)
+        + branch_refs.cases(examples, root)
     }
     translated = [r for r in current["records"] if r["status"] == "translated"]
     specs = []
@@ -127,6 +136,7 @@ def benchmark(roots, root, jobs):
             patches = (
                 sketch_edits(source, root)
                 or fc_references.edits(source, root)
+                or fc_planes_refs.edits(source, root)
                 or (
                     turning_references.edits(source, root)
                     if r.get("history_scope") == "profile_snapshot"
@@ -144,7 +154,11 @@ def benchmark(roots, root, jobs):
                 spec.update(reference=cases[0]["reference"], solver_evidence=proof.name)
         specs.append(spec)
     write_rows(root / "manifest.jsonl", specs)
-    run(specs, root, root / "converted", jobs, timeout=300)
+    run(specs, root, root / "converted", jobs, timeout=900)
+    return summarize(root, translated, groups, current, old_grades)
+
+
+def summarize(root, translated, groups, current, old_grades):
     evidence = []
     for i, r in enumerate(translated):
         out = root / "converted" / f"{i:05d}"
@@ -183,6 +197,7 @@ def benchmark(roots, root, jobs):
                 previous_grade=old_grades.get((r["source"], r["path"])),
                 sha256=r["sha256"],
                 **info,
+                bounds_only_change_checks=sum(c["status"] == "different_bounds" for c in checks),
                 checks=len(checks),
                 passed=sum(c["passed"] for c in checks),
                 max_equal_relative_difference=max(
@@ -198,7 +213,9 @@ def benchmark(roots, root, jobs):
     for kind, group in groups.items():
         rows = [r for r in evidence if kind == "all" or r["source"] == kind]
         group["grades"] = dict(Counter(r["grade"] for r in rows))
-        group["previous_grades"] = dict(Counter(r["previous_grade"] for r in rows))
+        group["previous_grades"] = dict(
+            Counter(r["previous_grade"] for r in rows if r["previous_grade"] is not None)
+        )
         group["upgraded"] = [
             r["path"] for r in rows if r["grade"] == "A" and r["previous_grade"] == "B"
         ]
@@ -206,6 +223,9 @@ def benchmark(roots, root, jobs):
             r["path"]
             for r in rows
             if r["previous_grade"] in ("A", "B") and r["grade"] > r["previous_grade"]
+        ]
+        group["new_matches"] = [
+            r["path"] for r in rows if r["previous_grade"] is None and r["grade"] in ("A", "B")
         ]
         group["matched"] = sum(r["grade"] in ("A", "B") for r in rows)
         group["verified_edits"] = sum(len(r["tested_patches"]) for r in rows if r["grade"] == "A")
@@ -218,11 +238,11 @@ def benchmark(roots, root, jobs):
             r.get("history_scope") == "profile_snapshot" and r["grade"] == "B" for r in rows
         )
     report = dict(
-        baseline_commit="68db5a9",
+        baseline_commit="70cd3e1",
         inventory_sha256=current["inventory_sha256"],
         groups=groups,
         matching_nominal_geometry=geometry_groups(root, evidence),
-        scope="Pinned related examples. The benchmark recomputes hash-verified copies of eligible previous FreeCAD snapshots in the original solver. It checks recovered relations, dimensions and edited solids. Other references follow the prior benchmark. Grade A covers tested edits only. No training approval.",
+        scope="Pinned related examples. The benchmark recomputes hash-verified copies of eligible FreeCAD histories in the original solver. It checks recovered relations, dimensions and edited solids. Other references follow the prior benchmark. Grade A covers tested edits only. No training approval.",
         records=evidence,
     )
     write_json(root / "comparison.json", report)

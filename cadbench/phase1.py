@@ -109,6 +109,12 @@ def convert(spec, base, out, record):
         graph.update(
             schema="cadbench.solid/2", angle_units="degrees", solver_runtime="FreeCAD Sketcher"
         )
+    from .spatial import OPS as spatial_ops
+
+    if any(n["op"] in spatial_ops for n in graph["nodes"]):
+        graph.update(schema="cadbench.solid/3", angle_units="degrees")
+    if any(n["op"] == "fc_planes" for n in graph["nodes"]):
+        graph.setdefault("metadata", {})["history_scope"] = "profile_snapshot"
     record["history_scope"] = graph.get("metadata", {}).get("history_scope", "translated")
     resolve(graph)
     write_json(out / "design.json", graph)
@@ -132,7 +138,27 @@ def convert(spec, base, out, record):
     checks = record["checks"] = []
 
     def check(label, a, b, changed=False):
-        result = compare_shapes(a, b)
+        result = None
+        if changed and any(n["op"] in spatial_ops for n in graph["nodes"]):
+            from .geometry import MM
+
+            # Separated extrema already prove an edit changed the geometry.
+            # Avoid unreliable intersections of crossing spline surfaces here.
+            # Every equality target still requires the full Boolean comparison.
+            ma, mb = metrics(a), metrics(b)
+            delta = max(abs(x - y) for x, y in zip(ma["bounds_mm"], mb["bounds_mm"]))
+            if delta > 100 * MM:
+                result = dict(
+                    status="different_bounds",
+                    ok=False,
+                    error="distinct absolute bounds",
+                    max_bound_error_mm=delta,
+                    reference=ma,
+                    candidate=mb,
+                    relative_difference=None,
+                )
+        if result is None:
+            result = compare_shapes(a, b)
         result.update(
             check=label,
             expect_change=changed,

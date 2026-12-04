@@ -1,5 +1,7 @@
 # CadQuery source import
 
+See [spatial operations](SPATIAL.md) for the newer spline, loft, sweep, rotated plane and fixed branch subsets. The limits below describe the earlier grammar.
+
 The importer reads UTF-8 Python syntax and never runs the input program. It translates a limited set of workplane calls into editable primitives, profiles, revolutions, edge finishes and Boolean operations in millimetres. A successful translation alone cannot prove that the original script produces the same geometry. Supply an independently exported STEP or BREP reference for the original and each tested edit.
 
 See [the mounting plate](examples/phase1/mounting_plate.py). Its hole pattern depends on `w`, `d` and `margin`. Changing `w` from 60 to 80 mm changes the horizontal spacing from 50 to 70 mm.

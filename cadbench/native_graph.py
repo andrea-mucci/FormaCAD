@@ -11,7 +11,8 @@ import re
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-ADVANCED = {"extrude", "revolve", "fillet", "chamfer"}
+SPATIAL = {"sections", "sweeps", "inclined", "fc_planes"}
+ADVANCED = {"extrude", "revolve", "fillet", "chamfer"} | SPATIAL
 
 
 def indexed(elements):
@@ -48,6 +49,7 @@ def signature(root, recipe):
     data = indexed(root.findall("ObjectData/Object"))
     if types.keys() != data.keys() or len(types) > 2048:
         raise ValueError("inconsistent native feature list")
+    spatial = any(n["op"] in SPATIAL for n in recipe["nodes"])
     deps = {}
     for name, obj in data.items():
         props = indexed(obj.findall("Properties/Property"))
@@ -55,6 +57,22 @@ def signature(root, recipe):
             k: tree(p)
             for k, p in props.items()
             if "Link" in p.get("type", "")
+            or (
+                spatial
+                and k
+                in {
+                    "Frenet",
+                    "Transition",
+                    "Linearize",
+                    "Ruled",
+                    "Parameterization",
+                    "Close",
+                    "Closed",
+                    "MakeFace",
+                    "Fuse",
+                    "Refine",
+                }
+            )
             or k
             in {
                 "ExpressionEngine",
@@ -134,7 +152,7 @@ def recover(root):
         return ast.unparse(expr.body)
 
     solved = any("solver" in n for n in recipe["nodes"])
-    if solved:
+    if solved or any(n["op"] in SPATIAL for n in recipe["nodes"]):
         # Solver bindings already target Param_* properties. Keep the original driver keys.
         params = {k: params["Param_" + k] for k in recipe["parameters"]}
         nodes = recipe["nodes"]
@@ -158,6 +176,8 @@ def recover(root):
             recovery="embedded graph with checked native dependency signature",
         ),
     )
+    if any(n["op"] in SPATIAL for n in nodes):
+        graph["metadata"]["original_parameter_keys"] = True
     if solved:
         graph["metadata"]["history_scope"] = "original_constraints"
     if recipe.get("history_scope") == "profile_snapshot":

@@ -164,6 +164,14 @@ def header(graph):
         data["history_scope"] = "profile_snapshot"
     operations = {n["op"] for n in graph["nodes"]}
     lines = ["CAD_GRAPH = " + pformat(data, width=96, sort_dicts=False), ""]
+    from .spatial import OPS as spatial_ops
+
+    if operations & spatial_ops:
+        return lines + [
+            "# Requires this cadbench checkout on the Python import path.",
+            "from cadbench.spatial import build as spatial_build",
+            "",
+        ]
     if any("solver" in n for n in graph["nodes"]):
         return lines + [
             "# Requires this cadbench checkout and its FreeCAD runtime.",

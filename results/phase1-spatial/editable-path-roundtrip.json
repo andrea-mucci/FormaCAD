@@ -1,0 +1,21 @@
+{
+  "comparisons_passed": 6,
+  "files": 2,
+  "files_passed": 2,
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "85762326245de7be9cb261be76a95dc38d59d4c658fd637c07acfba33bf276df",
+      "source": "bent_rod.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f19a6264ca2959aeb3ebf229ac4e3a4dddbfea9c6b0f902a0df23be97e283952",
+      "source": "bent_rod.py"
+    }
+  ]
+}

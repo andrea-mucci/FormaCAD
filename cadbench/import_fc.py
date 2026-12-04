@@ -308,7 +308,13 @@ def extract(path: Path, reference: Path, *, snapshot=False) -> dict:
             else:
                 root, extra = normalize(root)
                 types = {obj.get("type") for obj in root.findall("Objects/Object")}
-                if "PartDesign::Revolution" in types or (
+                from .fc_planes import needs_frames
+
+                if "PartDesign::Pad" in types and needs_frames(root, types):
+                    from .fc_planes import translate
+
+                    graph = translate(root)
+                elif "PartDesign::Revolution" in types or (
                     "PartDesign::Pad" in types and root.find(".//Geometry/ArcOfCircle") is not None
                 ):
                     from .turning import translate

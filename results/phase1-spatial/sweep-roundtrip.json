@@ -1,0 +1,147 @@
+{
+  "comparisons_passed": 60,
+  "files": 20,
+  "files_passed": 20,
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "702ee1ea534093d9f7d475d5d7b4c9c10ee3e8c763d6fb09e570fb16e06e9779",
+      "source": "Ex023_defaultSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8149982239087190348551cdf5786d589c79b6d42ef68045ccc04c948cd501a5",
+      "source": "Ex023_defaultSweep.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a8f5757fb27c45d0d68ea7f42f7ebe1b484487e85dc071395d7bc7524fd08e2d",
+      "source": "Ex023_frenetShell.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "dfd437c4f1dd9d716e3af1c8c1ab84ca55afa1667aa4bcf0b00bddaf2f925878",
+      "source": "Ex023_frenetShell.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "70a0b45cce85a2583e840005a853ac71d7ca34ebab22a47b52b60e9d299197e5",
+      "source": "Ex023_defaultRect.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ba7a2b0b45482ad06305d2f55fa7c87f774bb0f858ac88571ac02d19940f1575",
+      "source": "Ex023_defaultRect.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ea289d2e6b23a20c9b38493cc7511ff68faeb9549173f9eea4af6430e0b5db61",
+      "source": "Ex023_plineSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f4e4e89f0e2ff6098695625d5f009017e1412472a314ab8e5eb9a78a8f4c0ff1",
+      "source": "Ex023_plineSweep.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "313ec2d0777057f2b8a3a64d3546e08558d6104d43906551b67de2258bd049e4",
+      "source": "Ex023_arcSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7267ee3fd4ff69f226379bbf06a7f33f8477c93a76ab3ec79611036a16a0c482",
+      "source": "Ex023_arcSweep.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "12800587b71452f527f0ee9c0442f9dce6940d61d6c551555d2d2ebbaf89393e",
+      "source": "Ex024_defaultSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0be7ff02322f2e21ad4c23b2d929fc5d4e0328ef1c9038ca6783d8d70b4ae31c",
+      "source": "Ex024_defaultSweep.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "451fe1448c224743f1debc6209d41ec17d207880fc8fbe7384138f1a53adabce",
+      "source": "Ex024_circletorectSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ab5499ae51f37f453bc3c097d155e350a7daa7822cd7ccf7f54f6bbd225cb822",
+      "source": "Ex024_circletorectSweep.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "9f858cef06201f4cf52bab4e32f9a1f133748635f480c7ce7fa6d621d8ca27d4",
+      "source": "Ex024_recttocircleSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0dd707048e4a45ae4a8675c4c3d2f83ff35d0789a4e388e5a639423a9c6fc190",
+      "source": "Ex024_recttocircleSweep.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2403838be24a4c163ddd939b68ae7faf833e70feae8398848f6cd0391eafeca0",
+      "source": "Ex024_specialSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "416aed0426f0b0fdc5ff7afb85f85a7468c915c2669009d46c2577ec6bb6decf",
+      "source": "Ex024_specialSweep.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "763810c1d3f6f331272942aec7b899cc63cb6a34155f32413269bad8a10b7467",
+      "source": "Ex024_arcSweep.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e12e3a80a80b4c370cebaaabefc102825db698c4dd47cf0a05f559d9de4e3c45",
+      "source": "Ex024_arcSweep.py"
+    }
+  ]
+}

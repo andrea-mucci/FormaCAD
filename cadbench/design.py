@@ -4,7 +4,7 @@ import ast
 import math
 import operator
 import re
-from . import advanced
+from . import advanced, spatial
 
 FIELDS = {"box": "xyzwdh", "cylinder": "xyzrh"}
 OPS = {
@@ -148,6 +148,12 @@ def resolve(graph, edit=None):
             method = "makeBox" if op == "box" else "makeCylinder"
             line = f"cq.Solid.{method}({args}, ({pos}))"
             dependencies[key] = set()
+        elif op in spatial.OPS:
+            if len(graph["nodes"]) != 1:
+                raise ValueError("expected one spatial recipe")
+            out["resolved"] = spatial.resolve(n, params)
+            line = "spatial_build(CAD_GRAPH['nodes'][0], p)"
+            dependencies[key] = set()
         elif "solver" in n:
             from .solver_schema import validate
 
@@ -187,7 +193,7 @@ def resolve(graph, edit=None):
             "",
         ]
     )
-    if any(n["op"] in advanced.OPS for n in resolved):
+    if any(n["op"] in advanced.OPS | spatial.OPS for n in resolved):
         code = advanced.header(graph) + code
     return resolved, "\n".join(code)
 
@@ -219,6 +225,8 @@ def build(graph, edit=None):
             pos = tuple(n[f] for f in "xyz")
             fn = cq.Solid.makeBox if op == "box" else cq.Solid.makeCylinder
             s = fn(*(n[f] for f in FIELDS[op][3:]), pos)
+        elif op in spatial.OPS:
+            s = spatial.module(op).build(n["resolved"])
         elif op in advanced.OPS:
             s = advanced.construct(n, shapes)
         else:

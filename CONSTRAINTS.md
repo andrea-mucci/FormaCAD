@@ -1,5 +1,7 @@
 # Phase 1 · Recovering original FreeCAD sketch constraints
 
+Historical baseline at `70cd3e1`. The benchmark command now runs the [current comparison](SPATIAL.md).
+
 4 December 2026 · FreeCAD 1.1.4 · Local CPU · No cloud charges
 
 ## What improved

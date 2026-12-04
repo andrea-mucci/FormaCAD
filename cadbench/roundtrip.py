@@ -43,6 +43,7 @@ def verify_pair(task):
                     edit
                     and kind == "freecad"
                     and graph["metadata"].get("history_scope") != "original_constraints"
+                    and not graph["metadata"].get("original_parameter_keys")
                 ):
                     edit = {mapping[k].split(".")[-1]: v for k, v in edit.items()}
                 rebuilt, _ = build(graph, edit)

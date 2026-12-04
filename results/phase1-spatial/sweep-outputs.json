@@ -1,0 +1,137 @@
+{
+  "records": [
+    {
+      "checks": 8,
+      "derived_sha256": "53533ec0599dc9cecaa51b0a6590fee3e78cfd0d88496ba8cd0132809870da76",
+      "display_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "index": 0,
+      "original_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "output": "Ex023_defaultSweep",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "082543e5a44232a09b6ea0c65dfdfa3ac0a56c00853d56236bbf7b07ee68df04",
+      "display_translation_mm": [
+        5.0,
+        0.0,
+        0.0
+      ],
+      "index": 1,
+      "original_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "output": "Ex023_frenetShell",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "40173a60d82578bdf20c694b2fc93d42e8b4fc8c7df1ab5e3ee447b74edf889f",
+      "display_translation_mm": [
+        10.0,
+        0.0,
+        0.0
+      ],
+      "index": 2,
+      "original_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "output": "Ex023_defaultRect",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "b6dba35b7bdf05599f639bdbdde2b1a2dc63337015effeaa30073339d5472aa2",
+      "display_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "index": 3,
+      "original_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "output": "Ex023_plineSweep",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "a7b089b061237d65e840e399a49132246fd9bf24d7a217321b828cc347358c32",
+      "display_translation_mm": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "index": 4,
+      "original_sha256": "8b4ca6915c4d45c7b8bccff5050b79b1dfefe82251c8b832c359bf4e3021b8a3",
+      "output": "Ex023_arcSweep",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "c6b7d352a6668f2c1ae147d0778f37a8c308f230cfb54a5f546b1c76c4cda47a",
+      "display_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "index": 5,
+      "original_sha256": "bcbb61922e17a0520627e3e27b75601809ea7be5973f204a808b64b5034e9676",
+      "output": "Ex024_defaultSweep",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "6596e7706ff7b3204580f2a4e9bbd6750e3227464bd1a76e6f79b56c60a435be",
+      "display_translation_mm": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "index": 6,
+      "original_sha256": "bcbb61922e17a0520627e3e27b75601809ea7be5973f204a808b64b5034e9676",
+      "output": "Ex024_circletorectSweep",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "fa6d1e589a55cfddbbbdec5c6d6876719a4d47b931e6e9fe6389cdb8f7850c43",
+      "display_translation_mm": [
+        0.0,
+        10.0,
+        0.0
+      ],
+      "index": 7,
+      "original_sha256": "bcbb61922e17a0520627e3e27b75601809ea7be5973f204a808b64b5034e9676",
+      "output": "Ex024_recttocircleSweep",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "3502e794f6272fd1309dcb8f8c5de691ec3de2c08c8bbe40c14adce0e194123d",
+      "display_translation_mm": [
+        0.0,
+        15.0,
+        0.0
+      ],
+      "index": 8,
+      "original_sha256": "bcbb61922e17a0520627e3e27b75601809ea7be5973f204a808b64b5034e9676",
+      "output": "Ex024_specialSweep",
+      "status": "verified"
+    },
+    {
+      "checks": 8,
+      "derived_sha256": "55fd22af908eff60983c11c1203fef376274511f96b29fc7d98d727ee32b8fd8",
+      "display_translation_mm": [
+        0.0,
+        -5.0,
+        0.0
+      ],
+      "index": 9,
+      "original_sha256": "bcbb61922e17a0520627e3e27b75601809ea7be5973f204a808b64b5034e9676",
+      "output": "Ex024_arcSweep",
+      "status": "verified"
+    }
+  ],
+  "scope": "Separate named solids from hash-verified multi-output examples. Display translations recorded separately. Section size scale added for two edits. No original script executed. Excluded from whole-file coverage.",
+  "total": 10,
+  "verified": 10
+}

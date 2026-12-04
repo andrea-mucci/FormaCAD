@@ -738,7 +738,7 @@ class Reader:
             for profile in w.profile[1:]:
                 body = self.add(n, "cut", a=body, b=self.prism(n, profile, z, h))
             if w.body:
-                return Work("solid", self.add(n, "union", a=w.body, b=body))
+                return Work("solid", self.add(n, "union", a=w.body, b=body), w.bottom, w.height + h)
             return Work("solid", body, z, h)
         if method in ("union", "cut") and mode == "solid":
             (arg,) = arguments(n, "toUnion" if method == "union" else "toCut", 1)
@@ -752,6 +752,8 @@ class Reader:
             return Work("solid", self.translate(n, w.body, delta))
         if method == "faces" and mode == "solid":
             (selector,) = arguments(n, "selector", 1)
+            if literal(selector) == "<Z" and w.height is not None:
+                return replace(w, mode="bottom")
             if literal(selector) in ("+Z", ">Z") and w.stock and not w.bores:
                 return replace(w, mode="top")
             if literal(selector) == ">Y" and w.stock:
@@ -760,6 +762,38 @@ class Reader:
                 literal(selector) == ">Z" and w.height is not None, "requires a known top plane"
             )
             return replace(w, mode="top")
+        if method == "workplane" and mode == "bottom":
+            require(
+                not n.args
+                and len(n.keywords) == 1
+                and n.keywords[0].arg == "invert"
+                and literal(n.keywords[0].value) is True,
+                "expected inverted bottom plane",
+            )
+            # Keep the original stock as context. Only an unused plane is supported here.
+            return replace(w, mode="bottom_plane")
+        if method == "shell" and mode == "bottom":
+            require(
+                w.stock and not w.bores and self.nodes[w.body]["op"] == "box",
+                "bottom shell needs plain stock",
+            )
+            t = ZERO - self.scalar(arguments(n, "thickness", 1)[0])
+            x, y, dx, dy = w.stock
+            self.positive(t, "bottom shell requires negative thickness")
+            self.positive(w.height - t, "shell must leave a roof")
+            self.positive(dx - t - t, "shell closes in X")
+            self.positive(dy - t - t, "shell closes in Y")
+            tool = self.add(
+                n,
+                "box",
+                x=x + t,
+                y=y + t,
+                z=w.bottom - ONE,
+                w=dx - t - t,
+                d=dy - t - t,
+                h=w.height - t + ONE,
+            )
+            return Work("solid", self.add(n, "cut", a=w.body, b=tool), w.bottom, w.height)
         if method == "shell" and mode == "top":
             require(
                 w.stock and not w.bores and self.nodes[w.body]["op"] == "box",
@@ -1200,12 +1234,25 @@ def extract(path: Path):
             and isinstance(tree.body[1].value, ast.Dict)
         ):
             return read_emitted(tree, comments)
+        from .spatial import extract as spatial_extract
+
+        graph = spatial_extract(tree)
+        if graph is not None:
+            graph.setdefault("metadata", {}).update(comments=comments, source_executed=False)
+            return graph
         reader = Reader(tree)
-        for s in tree.body:
+        statements, branch_info = tree.body, {}
+        if any(isinstance(s, ast.If) for s in statements):
+            from .fixed_branches import specialize
+
+            statements, branch_info = specialize(tree)
+        for s in statements:
             try:
                 reader.statement(s)
             except ValueError as exc:
                 raise ValueError(f"line {s.lineno}: {exc}") from exc
-        return reader.finish(comments)
+        graph = reader.finish(comments)
+        graph["metadata"].update(branch_info)
+        return graph
     except (SyntaxError, tokenize.TokenError, RecursionError, OverflowError) as exc:
         raise ValueError(f"invalid or excessive CadQuery syntax: {exc}") from exc

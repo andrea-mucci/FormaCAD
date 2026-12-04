@@ -1,4 +1,4 @@
-"""Qualify previous Grade B entries using source evidence, interchange and repeated native edits."""
+"""Check recovered sketches and snapshot fallbacks using source evidence, interchange and repeated native edits."""
 
 import argparse
 import json
@@ -20,11 +20,14 @@ def qualify(root, repeat):
     trials = iter(repeat["records"])
     results = []
     for i, r in enumerate(rows):
-        if r["previous_grade"] != "B":
+        if (
+            r.get("history_scope") not in ("original_constraints", "profile_snapshot")
+            and r["previous_grade"] != "B"
+        ):
             continue
         grade = r["grade"]
         reason = r.get("solver_fallback", r.get("error", ""))
-        entry = dict(path=r["path"], sha256=r["sha256"], previous_grade="B")
+        entry = dict(path=r["path"], sha256=r["sha256"], previous_grade=r["previous_grade"])
         if r.get("history_scope") == "original_constraints":
             trial = next(trials, None)
             if not trial or trial["sha256"] != r["sha256"]:
@@ -49,13 +52,13 @@ def qualify(root, repeat):
             ):
                 grade = "B" if grade == "A" else grade
                 reason = "Export replay failed or file changed"
-        results.append(dict(**entry, grade=grade, reason=reason))
+        results.append(dict(**entry, grade=grade, reason=reason, downgraded=grade != r["grade"]))
     if next(trials, None) is not None or not results:
         raise ValueError("unexpected repeat report or empty cohort")
     return dict(
         repeats=repeat["repeats"],
-        previous_B=len(results),
-        upgraded=sum(r["grade"] == "A" for r in results),
+        previous_B=sum(r["previous_grade"] == "B" for r in results),
+        upgraded=sum(r["grade"] == "A" and r["previous_grade"] == "B" for r in results),
         records=results,
     )
 
@@ -82,7 +85,10 @@ def main():
     write_json(a.run / "qualification.json", report)
     print(f"Upgraded {report['upgraded']} of {report['previous_B']} previous Grade B entries")
     return int(
-        bool(proc.returncode or any(r["grade"] not in ("A", "B") for r in report["records"]))
+        bool(
+            proc.returncode
+            or any(r["downgraded"] or r["grade"] not in ("A", "B") for r in report["records"])
+        )
     )
 
 
