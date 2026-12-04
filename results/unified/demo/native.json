@@ -1,0 +1,105 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile001",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile002",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile003",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile004",
+      "constraints": 20,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile005",
+      "constraints": 22,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_diameter": "Dimensions.Param_f1_diameter",
+    "f1_mouth": "Dimensions.Param_f1_mouth",
+    "f1_recess": "Dimensions.Param_f1_recess",
+    "f1_x": "Dimensions.Param_f1_x",
+    "f1_y": "Dimensions.Param_f1_y",
+    "f2_x": "Dimensions.Param_f2_x",
+    "f2_y": "Dimensions.Param_f2_y",
+    "f3_length": "Dimensions.Param_f3_length",
+    "f3_width": "Dimensions.Param_f3_width",
+    "f3_x": "Dimensions.Param_f3_x",
+    "f3_y": "Dimensions.Param_f3_y",
+    "f4_diameter": "Dimensions.Param_f4_diameter",
+    "f4_height": "Dimensions.Param_f4_height",
+    "f4_x": "Dimensions.Param_f4_x",
+    "f4_y": "Dimensions.Param_f4_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "tool1": "Revolution",
+    "result2": "Feature001",
+    "tool3": "Revolution001",
+    "result4": "Feature002",
+    "tool5": "Revolution002",
+    "result6": "Feature003",
+    "tool7": "Revolution003",
+    "result8": "Feature004",
+    "tool9": "Revolution004",
+    "result10": "Feature005",
+    "tool11": "Extrusion",
+    "result12": "Feature006",
+    "tool13": "Feature007",
+    "result14": "Feature008",
+    "tool15": "Feature009",
+    "result16": "Feature010"
+  },
+  "final": "Feature010",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 146962.8319736493
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "width": 160.0
+      },
+      "volume_mm3": 168562.8319736493
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "f1_diameter": 7.0
+      },
+      "volume_mm3": 146541.59675868036
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "f3_length": 45.0
+      },
+      "volume_mm3": 146290.8319736493
+    }
+  ]
+}

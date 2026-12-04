@@ -1,0 +1,514 @@
+{
+  "final": "result16",
+  "metadata": {
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "circle",
+            "(f1_x-width/2)",
+            "(f1_y-depth/2)",
+            "f1_mouth/2+0.005",
+            "f1_mouth/2+0.005"
+          ],
+          [
+            "circle",
+            "(f1_x-width/2)",
+            "-(f1_y-depth/2)",
+            "f1_mouth/2+0.005",
+            "f1_mouth/2+0.005"
+          ],
+          [
+            "circle",
+            "-(f1_x-width/2)",
+            "(f1_y-depth/2)",
+            "f1_mouth/2+0.005",
+            "f1_mouth/2+0.005"
+          ],
+          [
+            "circle",
+            "-(f1_x-width/2)",
+            "-(f1_y-depth/2)",
+            "f1_mouth/2+0.005",
+            "f1_mouth/2+0.005"
+          ],
+          [
+            "circle",
+            "(f2_x)",
+            "(f2_y)",
+            "f1_mouth/2+0.005",
+            "f1_mouth/2+0.005"
+          ],
+          [
+            "rect",
+            "(f3_x)",
+            "(f3_y)",
+            "f3_length/2+0.005",
+            "f3_width/2+0.005"
+          ],
+          [
+            "circle",
+            "(f4_x)",
+            "(f4_y)",
+            "f4_diameter/2+0.005",
+            "f4_diameter/2+0.005"
+          ],
+          [
+            "circle",
+            "-(f4_x)",
+            "(f4_y)",
+            "f4_diameter/2+0.005",
+            "f4_diameter/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "(thickness-f1_recess)-0.01",
+        "reason": "recess must leave material below its floor",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_mouth/2-f1_diameter/2)-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness-f1_recess)-0.01",
+        "reason": "recess must leave material below its floor",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_mouth/2-f1_diameter/2)-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness-f1_recess)-0.01",
+        "reason": "recess must leave material below its floor",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_mouth/2-f1_diameter/2)-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness-f1_recess)-0.01",
+        "reason": "recess must leave material below its floor",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_mouth/2-f1_diameter/2)-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness-(f1_mouth/2-f1_diameter/2))-0.01",
+        "reason": "recess must leave material below its floor",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_mouth/2-f1_diameter/2)-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f3_length-f3_width)-0.01",
+        "reason": "slot needs straight sides",
+        "type": "positive"
+      },
+      {
+        "expression": "(depth)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_diameter)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_mouth)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f1_recess)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f3_length)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f3_width)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f4_diameter)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(f4_height)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(thickness)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(width)-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      }
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "d": "depth",
+      "h": "thickness",
+      "id": "plate",
+      "op": "box",
+      "w": "width",
+      "x": "-width/2",
+      "y": "-depth/2",
+      "z": 0
+    },
+    {
+      "angle": 360,
+      "id": "tool1",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "(f1_x-width/2)",
+      "y": "(f1_y-depth/2)",
+      "z": 0
+    },
+    {
+      "a": "plate",
+      "b": "tool1",
+      "id": "result2",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "tool3",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "(f1_x-width/2)",
+      "y": "-(f1_y-depth/2)",
+      "z": 0
+    },
+    {
+      "a": "result2",
+      "b": "tool3",
+      "id": "result4",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "tool5",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "-(f1_x-width/2)",
+      "y": "(f1_y-depth/2)",
+      "z": 0
+    },
+    {
+      "a": "result4",
+      "b": "tool5",
+      "id": "result6",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "tool7",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness-f1_recess"
+          ],
+          [
+            "f1_mouth/2",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "-(f1_x-width/2)",
+      "y": "-(f1_y-depth/2)",
+      "z": 0
+    },
+    {
+      "a": "result6",
+      "b": "tool7",
+      "id": "result8",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "tool9",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            -1
+          ],
+          [
+            "f1_diameter/2",
+            "thickness-(f1_mouth/2-f1_diameter/2)"
+          ],
+          [
+            "f1_mouth/2+(f1_mouth/2-f1_diameter/2)/(f1_mouth/2-f1_diameter/2)",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "(f2_x)",
+      "y": "(f2_y)",
+      "z": 0
+    },
+    {
+      "a": "result8",
+      "b": "tool9",
+      "id": "result10",
+      "op": "cut"
+    },
+    {
+      "h": "thickness+2",
+      "id": "tool11",
+      "loops": [
+        [
+          [
+            "(f3_x)-(f3_length-f3_width)/2",
+            "(f3_y)-f3_width/2"
+          ],
+          [
+            "(f3_x)+(f3_length-f3_width)/2",
+            "(f3_y)-f3_width/2"
+          ],
+          [
+            "(f3_x)+f3_length/2",
+            "(f3_y)",
+            "(f3_x)+(f3_length-f3_width)/2",
+            "(f3_y)+f3_width/2"
+          ],
+          [
+            "(f3_x)-(f3_length-f3_width)/2",
+            "(f3_y)+f3_width/2"
+          ],
+          [
+            "(f3_x)-f3_length/2",
+            "(f3_y)",
+            "(f3_x)-(f3_length-f3_width)/2",
+            "(f3_y)-f3_width/2"
+          ]
+        ]
+      ],
+      "op": "extrude",
+      "z": -1
+    },
+    {
+      "a": "result10",
+      "b": "tool11",
+      "id": "result12",
+      "op": "cut"
+    },
+    {
+      "h": "f4_height",
+      "id": "tool13",
+      "op": "cylinder",
+      "r": "f4_diameter/2",
+      "x": "(f4_x)",
+      "y": "(f4_y)",
+      "z": "thickness"
+    },
+    {
+      "a": "result12",
+      "b": "tool13",
+      "id": "result14",
+      "op": "union"
+    },
+    {
+      "h": "f4_height",
+      "id": "tool15",
+      "op": "cylinder",
+      "r": "f4_diameter/2",
+      "x": "-(f4_x)",
+      "y": "(f4_y)",
+      "z": "thickness"
+    },
+    {
+      "a": "result14",
+      "b": "tool15",
+      "id": "result16",
+      "op": "union"
+    }
+  ],
+  "parameters": {
+    "depth": 90.0,
+    "f1_diameter": 6.0,
+    "f1_mouth": 12.0,
+    "f1_recess": 4.0,
+    "f1_x": 15.0,
+    "f1_y": 14.0,
+    "f2_x": 0.0,
+    "f2_y": 20.0,
+    "f3_length": 38.0,
+    "f3_width": 8.0,
+    "f3_x": 0.0,
+    "f3_y": -20.0,
+    "f4_diameter": 16.0,
+    "f4_height": 6.0,
+    "f4_x": 42.0,
+    "f4_y": 0.0,
+    "thickness": 12.0,
+    "width": 140.0
+  }
+}

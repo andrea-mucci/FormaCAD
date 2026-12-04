@@ -1,0 +1,166 @@
+{
+  "evaluator_sha256": "d1dc19010b056b201bfcf4395f1656ddb200282ce9ac33a8c2c9f22364bbba11",
+  "groups": {
+    "position-plus": {
+      "overall": {
+        "accepted": 144,
+        "both": 141,
+        "edited": 141,
+        "gains": 4,
+        "losses": 3,
+        "nominal": 141,
+        "rejections": {},
+        "specialist_both": 140,
+        "total": 144
+      },
+      "splits": {
+        "fresh": {
+          "accepted": 24,
+          "both": 24,
+          "edited": 24,
+          "gains": 4,
+          "losses": 0,
+          "nominal": 24,
+          "rejections": {},
+          "specialist_both": 20,
+          "total": 24
+        },
+        "order": {
+          "accepted": 60,
+          "both": 57,
+          "edited": 57,
+          "gains": 0,
+          "losses": 3,
+          "nominal": 57,
+          "rejections": {},
+          "specialist_both": 60,
+          "total": 60
+        },
+        "wording": {
+          "accepted": 60,
+          "both": 60,
+          "edited": 60,
+          "gains": 0,
+          "losses": 0,
+          "nominal": 60,
+          "rejections": {},
+          "specialist_both": 60,
+          "total": 60
+        }
+      }
+    },
+    "relative-plus": {
+      "overall": {
+        "accepted": 79,
+        "both": 73,
+        "edited": 73,
+        "gains": 2,
+        "losses": 14,
+        "nominal": 73,
+        "rejections": {
+          "Use one clause per operation with 3 to 5 measurements or explicit links.": 9
+        },
+        "specialist_both": 85,
+        "total": 88
+      },
+      "splits": {
+        "fresh": {
+          "accepted": 7,
+          "both": 7,
+          "edited": 7,
+          "gains": 2,
+          "losses": 8,
+          "nominal": 7,
+          "rejections": {
+            "Use one clause per operation with 3 to 5 measurements or explicit links.": 9
+          },
+          "specialist_both": 13,
+          "total": 16
+        },
+        "order": {
+          "accepted": 36,
+          "both": 30,
+          "edited": 30,
+          "gains": 0,
+          "losses": 6,
+          "nominal": 30,
+          "rejections": {},
+          "specialist_both": 36,
+          "total": 36
+        },
+        "wording": {
+          "accepted": 36,
+          "both": 36,
+          "edited": 36,
+          "gains": 0,
+          "losses": 0,
+          "nominal": 36,
+          "rejections": {},
+          "specialist_both": 36,
+          "total": 36
+        }
+      }
+    },
+    "seat": {
+      "overall": {
+        "accepted": 96,
+        "both": 90,
+        "edited": 90,
+        "gains": 28,
+        "losses": 4,
+        "nominal": 90,
+        "rejections": {},
+        "specialist_both": 66,
+        "total": 96
+      },
+      "splits": {
+        "order": {
+          "accepted": 48,
+          "both": 48,
+          "edited": 48,
+          "gains": 4,
+          "losses": 0,
+          "nominal": 48,
+          "rejections": {},
+          "specialist_both": 44,
+          "total": 48
+        },
+        "wording": {
+          "accepted": 48,
+          "both": 42,
+          "edited": 42,
+          "gains": 24,
+          "losses": 4,
+          "nominal": 42,
+          "rejections": {},
+          "specialist_both": 22,
+          "total": 48
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "position-plus/scores": "8654ffe16c255950380807e7d0f31a6b22d5266d1884df6bed78c97e7ee694ca",
+    "relative-plus/fresh": "c8143d7a899ac37a6f1abc02f9722b99e2f03c4022defeba06d44be0452ddd4a",
+    "relative-plus/scores": "02be42561f64f3410fe1ce5cef7edf04ba635bbcace94e3c0f60cbbc29aaadd7",
+    "relative/trials": "890b15e2faca174b24dfecc71978b0789f849a3a95821ff1dbccf7cd27b8b5ea",
+    "seat/scores": "c3e7d19a03beff7c1db144ced5f01b539df736948852b93f44bec3a22667f32b",
+    "seat/trials": "7c19705617de9cb099aaea3bc2ad2e061ad539149e82469419305e0a56e099ea"
+  },
+  "overall": {
+    "accepted": 319,
+    "both": 304,
+    "edited": 304,
+    "gains": 34,
+    "losses": 21,
+    "nominal": 304,
+    "rejections": {
+      "Use one clause per operation with 3 to 5 measurements or explicit links.": 9
+    },
+    "specialist_both": 291,
+    "total": 328
+  },
+  "parser_sha256": "b97e5b8c60810eb9fae29b9041d1bb6e99f44cab8e89c4d97143154e9f9cc460",
+  "scores_sha256": "5cfc77b1c93e85b177eb5ad4e83f95ed37bd65e8c127383f0f04298e09675b65",
+  "weights_sha256": "c1eea315dae30f35f8e7adc0e51ca9dbd9fc25dd066a50485a819e2a23fa011a"
+}

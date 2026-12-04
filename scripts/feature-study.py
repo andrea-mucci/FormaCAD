@@ -129,14 +129,19 @@ def compare(kind, target, pred):
     inverse = {v: k for k, v in actual.items()}
     rename = {k: inverse[v] for k, v in source.items()}
     patch = {rename[k]: v for k, v in target["edits"][0].items()}
-    graph = compiler.compile_graph(dict(pred, edits=[patch]))
+    build_with = compiler
+    if "features" in pred:
+        from cadbench import unified_geometry
+
+        build_with = unified_geometry
+    graph = build_with.compile_graph(dict(pred, edits=[patch]))
     result = {}
     for label, a, b in [("nominal", {}, {}), ("edited", target["edits"][0], patch)]:
         result[label] = compare_shapes(compiler.oracle(target, a), build(graph, b or None)[0])["ok"]
     return result
 
 
-def score(files, out):
+def score(files, out, use_unified=False):
     targets = tasks()
     answers = list(validate(files, targets))
     if not answers:
@@ -145,7 +150,14 @@ def score(files, out):
         "relative": relative_plus if relative_plus.WEIGHTS.exists() else relative,
         "seat": seat,
     }
-    parsers = {k: m.load() for k, m in models.items()}
+    if use_unified:
+        from cadbench import unified
+
+        model = unified.load()
+        models = dict.fromkeys(models, unified)
+        parsers = dict.fromkeys(models, model)
+    else:
+        parsers = {k: m.load() for k, m in models.items()}
     records = []
     for row in answers:
         kind, target = targets[row["id"]]
@@ -166,7 +178,8 @@ def score(files, out):
         )
 
     report = dict(
-        scope="Self-attested human replies. Known task type selects parser. Rejections count as misses. Only aggregates may be shared.",
+        scope="Self-attested human replies. Rejections count as misses. Only aggregates may be shared.",
+        mode="unified" if use_unified else "specialist selected by known task type",
         authors=len(authors),
         unanswered=len(authors) * len(targets) - len(records),
         overall=counts(records),
@@ -186,8 +199,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("answers", nargs="*", type=Path)
     p.add_argument("--output", required=True, type=Path)
+    p.add_argument(
+        "--unified", action="store_true", help="Use the shared checkpoint for every reply"
+    )
     a = p.parse_args()
     if a.answers:
-        score(a.answers, a.output)
+        score(a.answers, a.output, a.unified)
     else:
         render(a.output)

@@ -1,0 +1,57 @@
+{
+  "checkpoint_sha256": "423322a8d8043370baceb6d6eec3d02c2689d027ce7f14ba7fed794b8e83b10d",
+  "challenge_sha256": "9b7f0f5f05784d384ff33f7363d6318d91fabaf3f4a8ac927bf2a5a1edee7b49",
+  "splits": {
+    "test": {
+      "n": 60,
+      "reference_states": 159,
+      "returned": 60,
+      "changed": 0,
+      "recovered": 0,
+      "raw": {
+        "exact": 60,
+        "nominal": 60,
+        "all_states": 60
+      },
+      "final": {
+        "exact": 60,
+        "nominal": 60,
+        "all_states": 60
+      }
+    },
+    "wording": {
+      "n": 60,
+      "reference_states": 144,
+      "returned": 56,
+      "changed": 34,
+      "recovered": 9,
+      "raw": {
+        "exact": 3,
+        "nominal": 3,
+        "all_states": 3
+      },
+      "final": {
+        "exact": 12,
+        "nominal": 12,
+        "all_states": 12
+      }
+    },
+    "challenge": {
+      "n": 16,
+      "reference_states": 43,
+      "returned": 15,
+      "changed": 9,
+      "recovered": 3,
+      "raw": {
+        "exact": 4,
+        "nominal": 4,
+        "all_states": 4
+      },
+      "final": {
+        "exact": 7,
+        "nominal": 7,
+        "all_states": 7
+      }
+    }
+  }
+}

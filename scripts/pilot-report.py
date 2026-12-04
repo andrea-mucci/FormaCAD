@@ -144,6 +144,12 @@ def main():
                 "seat",
                 "seat_data",
                 "seat_eval",
+                "unified",
+                "unified_geometry",
+                "unified_data",
+                "unified_eval",
+                "unified_transfer",
+                "unified_replay",
             )
         }
         require(actual - later == set(files), "implementation file set changed")

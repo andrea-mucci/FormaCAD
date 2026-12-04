@@ -1,0 +1,210 @@
+{
+  "evaluator_sha256": "d1dc19010b056b201bfcf4395f1656ddb200282ce9ac33a8c2c9f22364bbba11",
+  "groups": {
+    "position-plus": {
+      "overall": {
+        "accepted": 34,
+        "both": 2,
+        "edited": 2,
+        "gains": 0,
+        "losses": 138,
+        "nominal": 2,
+        "rejections": {
+          "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 33,
+          "No feasible interpretation in 32 candidates. nonpositive profile dimension": 17,
+          "No feasible interpretation in 32 candidates. slot needs straight sides": 1,
+          "No supported operation has these fields or angle.": 59
+        },
+        "specialist_both": 140,
+        "total": 144
+      },
+      "splits": {
+        "fresh": {
+          "accepted": 18,
+          "both": 0,
+          "edited": 0,
+          "gains": 0,
+          "losses": 20,
+          "nominal": 0,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 4,
+            "No supported operation has these fields or angle.": 2
+          },
+          "specialist_both": 20,
+          "total": 24
+        },
+        "order": {
+          "accepted": 16,
+          "both": 2,
+          "edited": 2,
+          "gains": 0,
+          "losses": 58,
+          "nominal": 2,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 4,
+            "No feasible interpretation in 32 candidates. nonpositive profile dimension": 9,
+            "No feasible interpretation in 32 candidates. slot needs straight sides": 1,
+            "No supported operation has these fields or angle.": 30
+          },
+          "specialist_both": 60,
+          "total": 60
+        },
+        "wording": {
+          "accepted": 0,
+          "both": 0,
+          "edited": 0,
+          "gains": 0,
+          "losses": 60,
+          "nominal": 0,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 25,
+            "No feasible interpretation in 32 candidates. nonpositive profile dimension": 8,
+            "No supported operation has these fields or angle.": 27
+          },
+          "specialist_both": 60,
+          "total": 60
+        }
+      }
+    },
+    "relative-plus": {
+      "overall": {
+        "accepted": 55,
+        "both": 15,
+        "edited": 15,
+        "gains": 0,
+        "losses": 70,
+        "nominal": 15,
+        "rejections": {
+          "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 19,
+          "No feasible interpretation in 32 candidates. nonpositive profile dimension": 5,
+          "Use one clause per operation with 3 to 5 measurements or explicit links.": 9
+        },
+        "specialist_both": 85,
+        "total": 88
+      },
+      "splits": {
+        "fresh": {
+          "accepted": 5,
+          "both": 3,
+          "edited": 3,
+          "gains": 0,
+          "losses": 10,
+          "nominal": 3,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. nonpositive profile dimension": 2,
+            "Use one clause per operation with 3 to 5 measurements or explicit links.": 9
+          },
+          "specialist_both": 13,
+          "total": 16
+        },
+        "order": {
+          "accepted": 25,
+          "both": 12,
+          "edited": 12,
+          "gains": 0,
+          "losses": 24,
+          "nominal": 12,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 11
+          },
+          "specialist_both": 36,
+          "total": 36
+        },
+        "wording": {
+          "accepted": 25,
+          "both": 0,
+          "edited": 0,
+          "gains": 0,
+          "losses": 36,
+          "nominal": 0,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 8,
+            "No feasible interpretation in 32 candidates. nonpositive profile dimension": 3
+          },
+          "specialist_both": 36,
+          "total": 36
+        }
+      }
+    },
+    "seat": {
+      "overall": {
+        "accepted": 1,
+        "both": 0,
+        "edited": 0,
+        "gains": 0,
+        "losses": 66,
+        "nominal": 0,
+        "rejections": {
+          "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 20,
+          "No feasible interpretation in 32 candidates. mouth must exceed bore radius by more than 0.01 mm": 1,
+          "No feasible interpretation in 32 candidates. nonpositive profile dimension": 12,
+          "No supported operation has these fields or angle.": 62
+        },
+        "specialist_both": 66,
+        "total": 96
+      },
+      "splits": {
+        "order": {
+          "accepted": 1,
+          "both": 0,
+          "edited": 0,
+          "gains": 0,
+          "losses": 44,
+          "nominal": 0,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 10,
+            "No feasible interpretation in 32 candidates. mouth must exceed bore radius by more than 0.01 mm": 1,
+            "No feasible interpretation in 32 candidates. nonpositive profile dimension": 2,
+            "No supported operation has these fields or angle.": 34
+          },
+          "specialist_both": 44,
+          "total": 48
+        },
+        "wording": {
+          "accepted": 0,
+          "both": 0,
+          "edited": 0,
+          "gains": 0,
+          "losses": 22,
+          "nominal": 0,
+          "rejections": {
+            "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 10,
+            "No feasible interpretation in 32 candidates. nonpositive profile dimension": 10,
+            "No supported operation has these fields or angle.": 28
+          },
+          "specialist_both": 22,
+          "total": 48
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "position-plus/scores": "8654ffe16c255950380807e7d0f31a6b22d5266d1884df6bed78c97e7ee694ca",
+    "relative-plus/fresh": "c8143d7a899ac37a6f1abc02f9722b99e2f03c4022defeba06d44be0452ddd4a",
+    "relative-plus/scores": "02be42561f64f3410fe1ce5cef7edf04ba635bbcace94e3c0f60cbbc29aaadd7",
+    "relative/trials": "890b15e2faca174b24dfecc71978b0789f849a3a95821ff1dbccf7cd27b8b5ea",
+    "seat/scores": "c3e7d19a03beff7c1db144ced5f01b539df736948852b93f44bec3a22667f32b",
+    "seat/trials": "7c19705617de9cb099aaea3bc2ad2e061ad539149e82469419305e0a56e099ea"
+  },
+  "overall": {
+    "accepted": 90,
+    "both": 17,
+    "edited": 17,
+    "gains": 0,
+    "losses": 274,
+    "nominal": 17,
+    "rejections": {
+      "No feasible interpretation in 32 candidates. inner profile must stay inside outer profile": 72,
+      "No feasible interpretation in 32 candidates. mouth must exceed bore radius by more than 0.01 mm": 1,
+      "No feasible interpretation in 32 candidates. nonpositive profile dimension": 34,
+      "No feasible interpretation in 32 candidates. slot needs straight sides": 1,
+      "No supported operation has these fields or angle.": 121,
+      "Use one clause per operation with 3 to 5 measurements or explicit links.": 9
+    },
+    "specialist_both": 291,
+    "total": 328
+  },
+  "parser_sha256": "47c59a63f7312e0cd11f3e7b11e263b9db708bc29433048c4561ae51bf0560b9",
+  "scores_sha256": "869b9691abc6406e86a8a7b594c86f610998f3a4c3f05d4512e26bd7a6a0c7ad",
+  "weights_sha256": "423322a8d8043370baceb6d6eec3d02c2689d027ce7f14ba7fed794b8e83b10d"
+}

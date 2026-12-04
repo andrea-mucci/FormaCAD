@@ -1,0 +1,57 @@
+{
+  "train_validation_sha256": "d6e22d99261676174fbfd1fbb517f882180965549a48d7677c378e0749f25c99",
+  "compiled": {
+    "train": {
+      "rows": 5000,
+      "edits": 7134
+    },
+    "validation": {
+      "rows": 300,
+      "edits": 423
+    }
+  },
+  "rebuilt_train": {
+    "method": "First qualifying row per stratum, three per first operation and six per feature count. Compare each base and independent edit against the CadQuery workplane oracle and its analytic volume check.",
+    "rows": 24,
+    "edits": 30,
+    "ids": [
+      "train0049",
+      "train0003",
+      "train0016",
+      "train0095",
+      "train0002",
+      "train0000",
+      "train0048",
+      "train0019",
+      "train0005",
+      "train0036",
+      "train0011",
+      "train0004",
+      "train0022",
+      "train0007",
+      "train0001",
+      "train0176",
+      "train0027",
+      "train0069",
+      "train0105",
+      "train0006",
+      "train0035",
+      "train0093",
+      "train0021",
+      "train0020"
+    ],
+    "feature_groups_by_kind": {
+      "boss": 9,
+      "square": 7,
+      "slot_y": 8,
+      "hole": 6,
+      "slot_x": 8,
+      "counterbore": 9,
+      "countersink": 6,
+      "pocket": 7
+    },
+    "max_relative_difference": 0.0,
+    "max_bound_error_mm": 0.0
+  },
+  "ok": true
+}

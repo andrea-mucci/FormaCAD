@@ -1,0 +1,181 @@
+{
+  "prompt": "Plate width 140 mm, depth 90 mm, thickness 12 mm. Counterbore, mirror across both axes, left inset 15 mm, bottom inset 14 mm, bore diameter 6 mm, mouth diameter 12 mm, recess depth 4 mm. Countersink 90 degrees, single, center x 0 mm, center y 20 mm, reuse previous bore diameter, reuse previous mouth diameter. Horizontal slot, single, center x 0 mm, center y -20 mm, length 38 mm, width 8 mm. Round boss, mirror left and right, center x 42 mm, center y 0 mm, diameter 16 mm, height 6 mm.",
+  "mode": "unified",
+  "review_required": true,
+  "warnings": [
+    "Check every operation, anchor, reflection and shared dimension before export."
+  ],
+  "request": {
+    "parameters": {
+      "width": 140.0,
+      "depth": 90.0,
+      "thickness": 12.0,
+      "f1_x": 15.0,
+      "f1_y": 14.0,
+      "f1_diameter": 6.0,
+      "f1_mouth": 12.0,
+      "f1_recess": 4.0,
+      "f2_x": 0.0,
+      "f2_y": 20.0,
+      "f3_x": 0.0,
+      "f3_y": -20.0,
+      "f3_length": 38.0,
+      "f3_width": 8.0,
+      "f4_x": 42.0,
+      "f4_y": 0.0,
+      "f4_diameter": 16.0,
+      "f4_height": 6.0
+    },
+    "features": [
+      {
+        "kind": "counterbore",
+        "x_from": "left",
+        "y_from": "bottom",
+        "mirror": "both",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "mouth": "f1_mouth",
+        "recess": "f1_recess"
+      },
+      {
+        "kind": "countersink",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f1_diameter",
+        "mouth": "f1_mouth"
+      },
+      {
+        "kind": "slot_x",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f3_x",
+        "y": "f3_y",
+        "length": "f3_length",
+        "width": "f3_width"
+      },
+      {
+        "kind": "boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "x",
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "height": "f4_height"
+      }
+    ],
+    "edits": []
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "140 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "90 mm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "12 mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "15 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "14 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_diameter",
+      "source": "6 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f1_mouth",
+      "source": "12 mm",
+      "field": "mouth"
+    },
+    {
+      "parameter": "f1_recess",
+      "source": "4 mm",
+      "field": "recess"
+    },
+    {
+      "parameter": "f2_x",
+      "source": "0 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f2_y",
+      "source": "20 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_diameter",
+      "source": "reuse",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f1_mouth",
+      "source": "reuse",
+      "field": "mouth"
+    },
+    {
+      "parameter": "f3_x",
+      "source": "0 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f3_y",
+      "source": "-20 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f3_length",
+      "source": "38 mm",
+      "field": "length"
+    },
+    {
+      "parameter": "f3_width",
+      "source": "8 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "f4_x",
+      "source": "42 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f4_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f4_diameter",
+      "source": "16 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f4_height",
+      "source": "6 mm",
+      "field": "height"
+    }
+  ],
+  "score": 0.9997466633624296,
+  "rank": 1,
+  "repairs": [],
+  "original": null,
+  "rejected": []
+}

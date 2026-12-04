@@ -60,3 +60,11 @@ class StudyTests(unittest.TestCase):
         kind, target = tasks["relative1"]
         bad = dict(target, pattern=dict(target["pattern"], mirror="none"))
         self.assertFalse(study["compare"](kind, target, bad)["nominal"])
+
+    def test_shared_model_uses_original_reference(self):
+        kind, target = study["tasks"]()["relative1"]
+        pred = dict(
+            parameters=target["parameters"],
+            features=[dict(kind="hole", x="x", y="y", diameter="diameter", **target["pattern"])],
+        )
+        self.assertEqual(study["compare"](kind, target, pred), dict(nominal=True, edited=True))

@@ -1,0 +1,76 @@
+{
+  "edits": [
+    {
+      "width": 160.0
+    },
+    {
+      "f1_diameter": 7.0
+    },
+    {
+      "f3_length": 45.0
+    }
+  ],
+  "features": [
+    {
+      "diameter": "f1_diameter",
+      "kind": "counterbore",
+      "mirror": "both",
+      "mouth": "f1_mouth",
+      "recess": "f1_recess",
+      "x": "f1_x",
+      "x_from": "left",
+      "y": "f1_y",
+      "y_from": "bottom"
+    },
+    {
+      "diameter": "f1_diameter",
+      "kind": "countersink",
+      "mirror": "none",
+      "mouth": "f1_mouth",
+      "x": "f2_x",
+      "x_from": "center",
+      "y": "f2_y",
+      "y_from": "center"
+    },
+    {
+      "kind": "slot_x",
+      "length": "f3_length",
+      "mirror": "none",
+      "width": "f3_width",
+      "x": "f3_x",
+      "x_from": "center",
+      "y": "f3_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f4_diameter",
+      "height": "f4_height",
+      "kind": "boss",
+      "mirror": "x",
+      "x": "f4_x",
+      "x_from": "center",
+      "y": "f4_y",
+      "y_from": "center"
+    }
+  ],
+  "parameters": {
+    "depth": 90.0,
+    "f1_diameter": 6.0,
+    "f1_mouth": 12.0,
+    "f1_recess": 4.0,
+    "f1_x": 15.0,
+    "f1_y": 14.0,
+    "f2_x": 0.0,
+    "f2_y": 20.0,
+    "f3_length": 38.0,
+    "f3_width": 8.0,
+    "f3_x": 0.0,
+    "f3_y": -20.0,
+    "f4_diameter": 16.0,
+    "f4_height": 6.0,
+    "f4_x": 42.0,
+    "f4_y": 0.0,
+    "thickness": 12.0,
+    "width": 140.0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "test": {
+    "total": 60,
+    "same_as_generated_training_sequence": 0,
+    "every_clause_seen": 0,
+    "some_clause_seen": 60,
+    "clauses": 240,
+    "seen_clauses": 61
+  },
+  "wording": {
+    "total": 60,
+    "same_as_generated_training_sequence": 0,
+    "every_clause_seen": 0,
+    "some_clause_seen": 0,
+    "clauses": 207,
+    "seen_clauses": 0
+  },
+  "challenge": {
+    "total": 16,
+    "same_as_generated_training_sequence": 0,
+    "every_clause_seen": 0,
+    "some_clause_seen": 0,
+    "clauses": 52,
+    "seen_clauses": 0
+  },
+  "position-plus": {
+    "total": 144,
+    "same_as_generated_training_sequence": 0,
+    "every_clause_seen": 0,
+    "some_clause_seen": 0,
+    "clauses": 416,
+    "seen_clauses": 0
+  },
+  "seat": {
+    "total": 96,
+    "same_as_generated_training_sequence": 0,
+    "every_clause_seen": 0,
+    "some_clause_seen": 0,
+    "clauses": 288,
+    "seen_clauses": 0
+  },
+  "relative-plus": {
+    "total": 88,
+    "same_as_generated_training_sequence": 0,
+    "every_clause_seen": 0,
+    "some_clause_seen": 0,
+    "clauses": 158,
+    "seen_clauses": 0,
+    "unparseable": 9
+  }
+}

@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "unified":
+        from . import unified
+
+        return unified.load().inspect(prompt)
     if kind in ("position", "position-original", "relative", "relative-original", "seat"):
         parser = {
             "position": position_plus,
@@ -108,6 +112,8 @@ def review(proposal, folder):
             if proposal["mode"] in ("seat", "relative", "relative-original")
             else "position-review.html"
         )
+        if proposal["mode"] == "unified":
+            page_name = "unified-review.html"
         template = (ROOT / "scripts" / page_name).read_text()
         data = json.dumps(proposal, allow_nan=False).replace("<", "\\u003c")
         page.write_text(template.replace("/*PROPOSAL*/", data))
@@ -120,8 +126,12 @@ def review(proposal, folder):
 
 
 def export_reviewed(r, out, edits):
-    if any(key in r for key in ("openings", "holes", "pattern")):
+    if any(key in r for key in ("openings", "holes", "pattern", "features")):
         compiler = relative if "pattern" in r else machining if "holes" in r else placement
+        if "features" in r:
+            from . import unified_geometry
+
+            compiler = unified_geometry
         request = dict(r, edits=list(r.get("edits", [])))
         for command in edits:
             key, value = command.split("=", 1)
@@ -151,6 +161,7 @@ def main():
         "--mode",
         choices=[
             "auto",
+            "unified",
             "binding",
             "position",
             "position-original",
