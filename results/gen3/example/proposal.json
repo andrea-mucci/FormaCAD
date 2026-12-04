@@ -1,0 +1,564 @@
+{
+  "mode": "gen3-strict",
+  "prompt": "Plate width 190 mm, depth 100 mm, thickness 10 mm, then Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm, then Round boss, single, center X 48 mm, center Y 0 mm, diameter 42 mm, height 8 mm, then Through hole, single, center X 0 mm, center Y 25 mm, diameter 7 mm, then Blind pocket on the first feature, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 9 mm. Keep feature 3 x halfway between feature 1 x and feature 2 x. Set feature 3 diameter to half of feature 1 height plus 1/4 times feature 2 height minus 1 mm. Set feature 4 diameter to feature 3 diameter minus half of plate thickness plus 4 mm. Set feature 4 recess to the average of parent height and plate thickness minus 2 mm.",
+  "review_required": true,
+  "request": {
+    "parameters": {
+      "width": 190.0,
+      "depth": 100.0,
+      "thickness": 10.0,
+      "f1_x": -48.0,
+      "f1_y": 0.0,
+      "f1_diameter": 36.0,
+      "f1_height": 12.0,
+      "f2_x": 48.0,
+      "f2_y": 0.0,
+      "f2_diameter": 42.0,
+      "f2_height": 8.0,
+      "f3_y": 25.0,
+      "f4_x": 4.0,
+      "f4_y": 0.0
+    },
+    "features": [
+      {
+        "kind": "boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "height": "f1_height"
+      },
+      {
+        "kind": "boss",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter",
+        "height": "f2_height"
+      },
+      {
+        "kind": "hole",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter"
+      },
+      {
+        "kind": "boss_pocket",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": 1,
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter",
+        "recess": "f4_recess"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f3_x": {
+        "terms": [
+          {
+            "source": "f1_x",
+            "scale": 0.5
+          },
+          {
+            "source": "f2_x",
+            "scale": 0.5
+          }
+        ],
+        "offset": 0.0
+      },
+      "f3_diameter": {
+        "terms": [
+          {
+            "source": "f1_height",
+            "scale": 0.5
+          },
+          {
+            "source": "f2_height",
+            "scale": 0.25
+          }
+        ],
+        "offset": -1.0
+      },
+      "f4_diameter": {
+        "terms": [
+          {
+            "source": "f3_diameter",
+            "scale": 1
+          },
+          {
+            "source": "thickness",
+            "scale": -0.5
+          }
+        ],
+        "offset": 4.0
+      },
+      "f4_recess": {
+        "terms": [
+          {
+            "source": "f1_height",
+            "scale": 0.5
+          },
+          {
+            "source": "thickness",
+            "scale": 0.5
+          }
+        ],
+        "offset": -2.0
+      }
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "190 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "100 mm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "10 mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "-48 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_diameter",
+      "source": "36 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f1_height",
+      "source": "12 mm",
+      "field": "height"
+    },
+    {
+      "parameter": "f2_x",
+      "source": "48 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f2_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f2_diameter",
+      "source": "42 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f2_height",
+      "source": "8 mm",
+      "field": "height"
+    },
+    {
+      "parameter": "f3_x",
+      "source": "0 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f3_y",
+      "source": "25 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f3_diameter",
+      "source": "7 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f4_x",
+      "source": "4 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f4_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f4_diameter",
+      "source": "6 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f4_recess",
+      "source": "9 mm",
+      "field": "recess"
+    }
+  ],
+  "program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=boss",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "arg=height",
+      "next"
+    ],
+    [
+      "kind=boss",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "arg=height",
+      "next"
+    ],
+    [
+      "kind=hole",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "next"
+    ],
+    [
+      "kind=boss_pocket",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "parent=first",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "arg=recess",
+      "end"
+    ]
+  ],
+  "raw_program": [
+    [
+      "kind=plate",
+      "na",
+      "na",
+      "na",
+      "na",
+      "arg=width",
+      "arg=depth",
+      "arg=thickness",
+      "next"
+    ],
+    [
+      "kind=boss",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "arg=height",
+      "next"
+    ],
+    [
+      "kind=boss",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "arg=height",
+      "next"
+    ],
+    [
+      "kind=hole",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "na",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "next"
+    ],
+    [
+      "kind=boss_pocket",
+      "x_from=center",
+      "y_from=center",
+      "mirror=none",
+      "parent=first",
+      "arg=x",
+      "arg=y",
+      "arg=diameter",
+      "arg=recess",
+      "end"
+    ]
+  ],
+  "program_inputs": [
+    [
+      [
+        "190 mm",
+        190.0
+      ],
+      [
+        "100 mm",
+        100.0
+      ],
+      [
+        "10 mm",
+        10.0
+      ]
+    ],
+    [
+      [
+        "-48 mm",
+        -48.0
+      ],
+      [
+        "0 mm",
+        0.0
+      ],
+      [
+        "36 mm",
+        36.0
+      ],
+      [
+        "12 mm",
+        12.0
+      ]
+    ],
+    [
+      [
+        "48 mm",
+        48.0
+      ],
+      [
+        "0 mm",
+        0.0
+      ],
+      [
+        "42 mm",
+        42.0
+      ],
+      [
+        "8 mm",
+        8.0
+      ]
+    ],
+    [
+      [
+        "0 mm",
+        0.0
+      ],
+      [
+        "25 mm",
+        25.0
+      ],
+      [
+        "7 mm",
+        7.0
+      ]
+    ],
+    [
+      [
+        "4 mm",
+        4.0
+      ],
+      [
+        "0 mm",
+        0.0
+      ],
+      [
+        "6 mm",
+        6.0
+      ],
+      [
+        "9 mm",
+        9.0
+      ]
+    ]
+  ],
+  "program_order": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "questions": [
+    "Should feature 4 remain attached to feature 1 after edits?",
+    "Should f3_x follow 0.5 \u00d7 f1_x +0.5 \u00d7 f2_x +0 after edits?",
+    "Should f3_diameter follow 0.5 \u00d7 f1_height +0.25 \u00d7 f2_height -1 after edits?",
+    "Should f4_diameter follow 1 \u00d7 f3_diameter -0.5 \u00d7 thickness +4 after edits?",
+    "Should f4_recess follow 0.5 \u00d7 f1_height +0.5 \u00d7 thickness -2 after edits?",
+    "Check the predicted operation boundaries, measurements and their order."
+  ],
+  "warnings": [
+    "Review all generated operations and dimensions before export. The program score is uncalibrated."
+  ],
+  "repairs": [],
+  "rejected": [],
+  "rank": 1,
+  "score": 0.9574555516771476,
+  "prior_weight": 1.0,
+  "decoder_weight": 1.0,
+  "route": "generated",
+  "operation_prompt": "Plate width 190 mm, depth 100 mm, thickness 10 mm. Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm. Round boss, single, center X 48 mm, center Y 0 mm, diameter 42 mm, height 8 mm. Through hole, single, center X 0 mm, center Y 25 mm, diameter 7 mm. Blind pocket on the first feature, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 9 mm",
+  "generated": [
+    {
+      "kind": "linear",
+      "method": "formula3",
+      "text": "Keep feature 3 x halfway between feature 1 x and feature 2 x",
+      "target": 3,
+      "field": "x",
+      "terms": [
+        {
+          "source": 1,
+          "source_field": "x",
+          "scale": 0.5
+        },
+        {
+          "source": 2,
+          "source_field": "x",
+          "scale": 0.5
+        }
+      ],
+      "offset": 0.0,
+      "tags": [
+        "target",
+        "half",
+        "half"
+      ],
+      "confidence": 0.9957072138786316,
+      "formula": "0.5 \u00d7 f1_x +0.5 \u00d7 f2_x +0"
+    },
+    {
+      "kind": "linear",
+      "method": "formula3",
+      "text": "Set feature 3 diameter to half of feature 1 height plus 1/4 times feature 2 height minus 1 mm",
+      "target": 3,
+      "field": "diameter",
+      "terms": [
+        {
+          "source": 1,
+          "source_field": "height",
+          "scale": 0.5
+        },
+        {
+          "source": 2,
+          "source_field": "height",
+          "scale": 0.25
+        }
+      ],
+      "offset": -1.0,
+      "tags": [
+        "target",
+        "half",
+        "copy",
+        "-offset"
+      ],
+      "confidence": 0.9983823299407959,
+      "formula": "0.5 \u00d7 f1_height +0.25 \u00d7 f2_height -1"
+    },
+    {
+      "kind": "linear",
+      "method": "formula3",
+      "text": "Set feature 4 diameter to feature 3 diameter minus half of plate thickness plus 4 mm",
+      "target": 4,
+      "field": "diameter",
+      "terms": [
+        {
+          "source": 3,
+          "source_field": "diameter",
+          "scale": 1
+        },
+        {
+          "source": "plate",
+          "source_field": "thickness",
+          "scale": -0.5
+        }
+      ],
+      "offset": 4.0,
+      "tags": [
+        "target",
+        "one",
+        "-half",
+        "offset"
+      ],
+      "confidence": 0.9946539402008057,
+      "formula": "1 \u00d7 f3_diameter -0.5 \u00d7 thickness +4"
+    },
+    {
+      "kind": "linear",
+      "method": "formula3",
+      "text": "Set feature 4 recess to the average of parent height and plate thickness minus 2 mm",
+      "target": 4,
+      "field": "recess",
+      "terms": [
+        {
+          "source": "parent",
+          "source_field": "height",
+          "scale": 0.5
+        },
+        {
+          "source": "plate",
+          "source_field": "thickness",
+          "scale": 0.5
+        }
+      ],
+      "offset": -2.0,
+      "tags": [
+        "target",
+        "half",
+        "half",
+        "-offset"
+      ],
+      "confidence": 0.9987888932228088,
+      "formula": "0.5 \u00d7 f1_height +0.5 \u00d7 thickness -2"
+    }
+  ],
+  "route_errors": {},
+  "pipeline": "segmented",
+  "segments": [
+    "Plate width 190 mm, depth 100 mm, thickness 10 mm",
+    "Round boss, single, center X -48 mm, center Y 0 mm, diameter 36 mm, height 12 mm",
+    "Round boss, single, center X 48 mm, center Y 0 mm, diameter 42 mm, height 8 mm",
+    "Through hole, single, center X 0 mm, center Y 25 mm, diameter 7 mm",
+    "Blind pocket on the first feature, local X 4 mm, local Y 0 mm, diameter 6 mm, recess depth 9 mm"
+  ]
+}

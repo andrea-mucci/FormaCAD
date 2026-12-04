@@ -1,0 +1,1632 @@
+{
+  "weights": {
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+    "links3.pt": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2"
+  },
+  "trials_sha256": "e18c6d702e8544c7ee53fc55975d71d6586e187aab960d8f8dbfd8879ffa71eb",
+  "suites": {
+    "historical": {
+      "n": 696,
+      "gen2": {
+        "pass": 685,
+        "rejected": 5,
+        "wrong": 6,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 689,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 567,
+        "rejected": 105,
+        "wrong": 24,
+        "gained": 4,
+        "lost": 122,
+        "segmented": 591,
+        "replayed": 591,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 685,
+        "rejected": 5,
+        "wrong": 6,
+        "gained": 1,
+        "lost": 1,
+        "segmented": 569,
+        "replayed": 689,
+        "disagreed": 26,
+        "methods": {}
+      }
+    },
+    "language": {
+      "n": 240,
+      "gen2": {
+        "pass": 212,
+        "rejected": 28,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 212,
+        "disagreed": 0,
+        "methods": {
+          "links2": 424,
+          "selector": 128
+        }
+      },
+      "strict": {
+        "pass": 208,
+        "rejected": 32,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 4,
+        "segmented": 208,
+        "replayed": 208,
+        "disagreed": 0,
+        "methods": {
+          "links3": 416,
+          "selector": 124
+        }
+      },
+      "hybrid": {
+        "pass": 212,
+        "rejected": 28,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 208,
+        "replayed": 212,
+        "disagreed": 0,
+        "methods": {
+          "links3": 416,
+          "selector": 128,
+          "links2": 8
+        }
+      }
+    },
+    "negative": {
+      "n": 10,
+      "gen2": {
+        "pass": 10,
+        "rejected": 10,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 0,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 10,
+        "rejected": 10,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 0,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 10,
+        "rejected": 10,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 0,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "affine": {
+      "n": 32,
+      "gen2": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {
+          "links2": 68
+        }
+      },
+      "strict": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {
+          "links3": 68
+        }
+      },
+      "hybrid": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {
+          "links3": 68
+        }
+      }
+    },
+    "operations": {
+      "n": 32,
+      "gen2": {
+        "pass": 31,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 27,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 19,
+        "rejected": 11,
+        "wrong": 2,
+        "gained": 0,
+        "lost": 12,
+        "segmented": 21,
+        "replayed": 21,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 31,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 22,
+        "replayed": 27,
+        "disagreed": 3,
+        "methods": {}
+      }
+    },
+    "links": {
+      "n": 32,
+      "gen2": {
+        "pass": 20,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 20,
+        "disagreed": 0,
+        "methods": {
+          "links2": 40
+        }
+      },
+      "strict": {
+        "pass": 20,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 20,
+        "replayed": 20,
+        "disagreed": 0,
+        "methods": {
+          "links3": 40
+        }
+      },
+      "hybrid": {
+        "pass": 20,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 20,
+        "replayed": 20,
+        "disagreed": 0,
+        "methods": {
+          "links3": 40
+        }
+      }
+    }
+  },
+  "groups": {
+    "historical/position-plus": {
+      "n": 144,
+      "gen2": {
+        "pass": 144,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 144,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 94,
+        "rejected": 47,
+        "wrong": 3,
+        "gained": 0,
+        "lost": 50,
+        "segmented": 97,
+        "replayed": 97,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 144,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 94,
+        "replayed": 144,
+        "disagreed": 7,
+        "methods": {}
+      }
+    },
+    "historical/seat": {
+      "n": 96,
+      "gen2": {
+        "pass": 96,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 96,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 84,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 12,
+        "segmented": 84,
+        "replayed": 84,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 96,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 84,
+        "replayed": 96,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "historical/relative-plus": {
+      "n": 88,
+      "gen2": {
+        "pass": 85,
+        "rejected": 3,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 85,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 85,
+        "rejected": 2,
+        "wrong": 1,
+        "gained": 1,
+        "lost": 1,
+        "segmented": 86,
+        "replayed": 86,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 86,
+        "rejected": 2,
+        "wrong": 0,
+        "gained": 1,
+        "lost": 0,
+        "segmented": 85,
+        "replayed": 86,
+        "disagreed": 1,
+        "methods": {}
+      }
+    },
+    "historical/test": {
+      "n": 60,
+      "gen2": {
+        "pass": 60,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 60,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 60,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 60,
+        "replayed": 60,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 60,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 60,
+        "replayed": 60,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "historical/wording": {
+      "n": 60,
+      "gen2": {
+        "pass": 60,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 60,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 60,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 60,
+        "replayed": 60,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 60,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 60,
+        "replayed": 60,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "historical/challenge": {
+      "n": 16,
+      "gen2": {
+        "pass": 14,
+        "rejected": 0,
+        "wrong": 2,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 13,
+        "rejected": 2,
+        "wrong": 1,
+        "gained": 1,
+        "lost": 2,
+        "segmented": 14,
+        "replayed": 14,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 14,
+        "rejected": 0,
+        "wrong": 2,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 13,
+        "replayed": 16,
+        "disagreed": 1,
+        "methods": {}
+      }
+    },
+    "historical/advanced": {
+      "n": 48,
+      "gen2": {
+        "pass": 48,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 48,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 33,
+        "rejected": 5,
+        "wrong": 10,
+        "gained": 0,
+        "lost": 15,
+        "segmented": 43,
+        "replayed": 43,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 48,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 33,
+        "replayed": 48,
+        "disagreed": 10,
+        "methods": {}
+      }
+    },
+    "historical/fresh": {
+      "n": 16,
+      "gen2": {
+        "pass": 15,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 7,
+        "rejected": 6,
+        "wrong": 3,
+        "gained": 1,
+        "lost": 9,
+        "segmented": 10,
+        "replayed": 10,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 15,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 6,
+        "replayed": 16,
+        "disagreed": 4,
+        "methods": {}
+      }
+    },
+    "historical/blind": {
+      "n": 20,
+      "gen2": {
+        "pass": 18,
+        "rejected": 2,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 18,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 9,
+        "rejected": 9,
+        "wrong": 2,
+        "gained": 0,
+        "lost": 9,
+        "segmented": 11,
+        "replayed": 11,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 18,
+        "rejected": 2,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 9,
+        "replayed": 18,
+        "disagreed": 2,
+        "methods": {}
+      }
+    },
+    "historical/frames": {
+      "n": 36,
+      "gen2": {
+        "pass": 35,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 35,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 33,
+        "rejected": 3,
+        "wrong": 0,
+        "gained": 1,
+        "lost": 3,
+        "segmented": 33,
+        "replayed": 33,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 35,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 33,
+        "replayed": 35,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "historical/independent": {
+      "n": 16,
+      "gen2": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 9,
+        "rejected": 7,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 7,
+        "segmented": 9,
+        "replayed": 9,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 9,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "historical/reflections": {
+      "n": 16,
+      "gen2": {
+        "pass": 14,
+        "rejected": 0,
+        "wrong": 2,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 15,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 11,
+        "rejected": 1,
+        "wrong": 4,
+        "gained": 0,
+        "lost": 3,
+        "segmented": 15,
+        "replayed": 15,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 13,
+        "rejected": 1,
+        "wrong": 2,
+        "gained": 0,
+        "lost": 1,
+        "segmented": 14,
+        "replayed": 14,
+        "disagreed": 1,
+        "methods": {}
+      }
+    },
+    "historical/axis_probe": {
+      "n": 16,
+      "gen2": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 5,
+        "rejected": 11,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 11,
+        "segmented": 5,
+        "replayed": 5,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 5,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "historical/context_wording": {
+      "n": 32,
+      "gen2": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "historical/context_length": {
+      "n": 32,
+      "gen2": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "language/original": {
+      "n": 16,
+      "gen2": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links2": 32
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links3": 32
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links3": 32
+        }
+      }
+    },
+    "language/stock_last": {
+      "n": 16,
+      "gen2": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links2": 32
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links3": 32
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links3": 32
+        }
+      }
+    },
+    "language/mixed_units": {
+      "n": 16,
+      "gen2": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links2": 32
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links3": 32
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "links3": 32
+        }
+      }
+    },
+    "language/paraphrase": {
+      "n": 16,
+      "gen2": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "selector": 16,
+          "links2": 32
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "selector": 16,
+          "links3": 32
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {
+          "selector": 16,
+          "links3": 32
+        }
+      }
+    },
+    "language/independent": {
+      "n": 32,
+      "gen2": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {
+          "selector": 32,
+          "links2": 64
+        }
+      },
+      "strict": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {
+          "selector": 32,
+          "links3": 64
+        }
+      },
+      "hybrid": {
+        "pass": 32,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {
+          "selector": 32,
+          "links3": 64
+        }
+      }
+    },
+    "language/fresh_selector": {
+      "n": 48,
+      "gen2": {
+        "pass": 46,
+        "rejected": 2,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 46,
+        "disagreed": 0,
+        "methods": {
+          "selector": 46,
+          "links2": 92
+        }
+      },
+      "strict": {
+        "pass": 44,
+        "rejected": 4,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 2,
+        "segmented": 44,
+        "replayed": 44,
+        "disagreed": 0,
+        "methods": {
+          "selector": 44,
+          "links3": 88
+        }
+      },
+      "hybrid": {
+        "pass": 46,
+        "rejected": 2,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 44,
+        "replayed": 46,
+        "disagreed": 0,
+        "methods": {
+          "selector": 46,
+          "links3": 88,
+          "links2": 4
+        }
+      }
+    },
+    "language/fresh_links": {
+      "n": 48,
+      "gen2": {
+        "pass": 36,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 36,
+        "disagreed": 0,
+        "methods": {
+          "links2": 72
+        }
+      },
+      "strict": {
+        "pass": 36,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 36,
+        "replayed": 36,
+        "disagreed": 0,
+        "methods": {
+          "links3": 72
+        }
+      },
+      "hybrid": {
+        "pass": 36,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 36,
+        "replayed": 36,
+        "disagreed": 0,
+        "methods": {
+          "links3": 72
+        }
+      }
+    },
+    "language/fresh": {
+      "n": 48,
+      "gen2": {
+        "pass": 34,
+        "rejected": 14,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 34,
+        "disagreed": 0,
+        "methods": {
+          "selector": 34,
+          "links2": 68
+        }
+      },
+      "strict": {
+        "pass": 32,
+        "rejected": 16,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 2,
+        "segmented": 32,
+        "replayed": 32,
+        "disagreed": 0,
+        "methods": {
+          "selector": 32,
+          "links3": 64
+        }
+      },
+      "hybrid": {
+        "pass": 34,
+        "rejected": 14,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 32,
+        "replayed": 34,
+        "disagreed": 0,
+        "methods": {
+          "selector": 34,
+          "links3": 64,
+          "links2": 4
+        }
+      }
+    },
+    "negative/negative": {
+      "n": 10,
+      "gen2": {
+        "pass": 10,
+        "rejected": 10,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 0,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 10,
+        "rejected": 10,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 0,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 10,
+        "rejected": 10,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 0,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "affine/half": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 8
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      }
+    },
+    "affine/double": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 8
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      }
+    },
+    "affine/clearance": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 8
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      }
+    },
+    "affine/allowance": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 8
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      }
+    },
+    "affine/combined": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 8
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      }
+    },
+    "affine/chain": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 12
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 12
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 12
+        }
+      }
+    },
+    "affine/minus_six": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 8
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      }
+    },
+    "affine/plus_three": {
+      "n": 4,
+      "gen2": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links2": 8
+        }
+      },
+      "strict": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      },
+      "hybrid": {
+        "pass": 4,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 4,
+        "replayed": 4,
+        "disagreed": 0,
+        "methods": {
+          "links3": 8
+        }
+      }
+    },
+    "operations/compact": {
+      "n": 16,
+      "gen2": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 16,
+        "rejected": 0,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 16,
+        "replayed": 16,
+        "disagreed": 0,
+        "methods": {}
+      }
+    },
+    "operations/prose": {
+      "n": 16,
+      "gen2": {
+        "pass": 15,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 11,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "strict": {
+        "pass": 3,
+        "rejected": 11,
+        "wrong": 2,
+        "gained": 0,
+        "lost": 12,
+        "segmented": 5,
+        "replayed": 5,
+        "disagreed": 0,
+        "methods": {}
+      },
+      "hybrid": {
+        "pass": 15,
+        "rejected": 0,
+        "wrong": 1,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 6,
+        "replayed": 11,
+        "disagreed": 3,
+        "methods": {}
+      }
+    },
+    "links/independent": {
+      "n": 32,
+      "gen2": {
+        "pass": 20,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 0,
+        "replayed": 20,
+        "disagreed": 0,
+        "methods": {
+          "links2": 40
+        }
+      },
+      "strict": {
+        "pass": 20,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 20,
+        "replayed": 20,
+        "disagreed": 0,
+        "methods": {
+          "links3": 40
+        }
+      },
+      "hybrid": {
+        "pass": 20,
+        "rejected": 12,
+        "wrong": 0,
+        "gained": 0,
+        "lost": 0,
+        "segmented": 20,
+        "replayed": 20,
+        "disagreed": 0,
+        "methods": {
+          "links3": 40
+        }
+      }
+    }
+  },
+  "scores_sha256": "6d14391ea7983bb430ef828d20ab3e064d93740d5c81803ad7e25be671309626"
+}

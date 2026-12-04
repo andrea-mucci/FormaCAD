@@ -1,0 +1,825 @@
+{
+  "weights": {
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+    "links3.pt": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2"
+  },
+  "summary": {
+    "gen2": {
+      "nominal": 6,
+      "edits": 12,
+      "ok": 6
+    },
+    "strict": {
+      "nominal": 6,
+      "edits": 12,
+      "ok": 6
+    },
+    "hybrid": {
+      "nominal": 6,
+      "edits": 12,
+      "ok": 6
+    }
+  },
+  "cases": [
+    {
+      "name": "OpHelix_v0-21.FCStd",
+      "scope": "plate",
+      "prompt": "Plate width 10 mm, depth 10 mm, thickness 10 mm. Blind round pocket, single, center X 0 mm, center Y 0 mm, diameter 6 mm, recess depth 5 mm. Set feature 1 recess to plate thickness minus 5 mm.",
+      "edits": [
+        {
+          "source": {
+            "Cylinder_Radius": 2
+          },
+          "measurement": 5,
+          "value": 4
+        },
+        {
+          "source": {
+            "Box_Height": 12
+          },
+          "measurement": 2,
+          "value": 12
+        }
+      ],
+      "sha256": "85d9b34419fa92b1de954dff2cd8dfe1e0b964e7859b6841e991329d7de931a3",
+      "predictions": {
+        "gen2": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f1_diameter": 4
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 12
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "strict": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 2,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f1_diameter": 4
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 12
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "hybrid": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 2,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f1_diameter": 4
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 12
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "drill_test1.FCStd",
+      "scope": "plate",
+      "prompt": "Plate width 5 mm, depth 5 mm, thickness 5 mm. Through hole, single, center X 0.75 mm, center Y -0.75 mm, diameter 3 mm. Through hole, single, center X -1 mm, center Y 1.25 mm, diameter 2 mm. Through hole, single, center X -1.5 mm, center Y -1.5 mm, diameter 1 mm.",
+      "edits": [
+        {
+          "source": {
+            "Pad_Length": 7
+          },
+          "measurement": 2,
+          "value": 7
+        },
+        {
+          "source": {
+            "Sketch_C11": 1.2
+          },
+          "measurement": 11,
+          "value": 1.2
+        }
+      ],
+      "sha256": "2d71a9e69df097bbd756c23cb130c1fe2cd2f1c0839b74437589d83112e3c7e0",
+      "predictions": {
+        "gen2": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 0,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 7
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f3_diameter": 1.2
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "strict": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 7
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f3_diameter": 1.2
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "hybrid": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 7
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f3_diameter": 1.2
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "test_holes00.fcstd",
+      "scope": "plate",
+      "prompt": "Plate width 100 mm, depth 10 mm, thickness 10 mm. Through hole, single, center X -40 mm, center Y 0 mm, diameter 1 mm. Through hole, single, center X -30 mm, center Y 0 mm, diameter 2 mm. Through hole, single, center X -20 mm, center Y 0 mm, diameter 3 mm. Through hole, single, center X -10 mm, center Y 0 mm, diameter 4 mm. Through hole, single, center X 0 mm, center Y 0 mm, diameter 5 mm. Through hole, single, center X 10 mm, center Y 0 mm, diameter 6 mm. Through hole, single, center X 20 mm, center Y 0 mm, diameter 7 mm. Through hole, single, center X 30 mm, center Y 0 mm, diameter 8 mm. Through hole, single, center X 40 mm, center Y 0 mm, diameter 9 mm.",
+      "edits": [
+        {
+          "source": {
+            "Pad_Length": 12
+          },
+          "measurement": 2,
+          "value": 12
+        },
+        {
+          "source": {
+            "Sketch_C8": 2.5
+          },
+          "measurement": 8,
+          "value": 2.5
+        }
+      ],
+      "sha256": "781032119db8d718e0a9e2cbf90691e1e496f8f1d292abf40cee25fa6ed9b7bb",
+      "predictions": {
+        "gen2": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 0,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 12
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f2_diameter": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "strict": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 12
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f2_diameter": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "hybrid": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "thickness": 12
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "f2_diameter": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ex002_Block_With_Bored_Center_Hole.py",
+      "scope": "plate",
+      "prompt": "Plate width 80 mm, depth 60 mm, thickness 10 mm. Through hole, single, center X 0 mm, center Y 0 mm, diameter 22 mm.",
+      "edits": [
+        {
+          "source": {
+            "length": 100
+          },
+          "measurement": 0,
+          "value": 100
+        },
+        {
+          "source": {
+            "length": 120
+          },
+          "measurement": 0,
+          "value": 120
+        }
+      ],
+      "sha256": "e48ff0acee3428758479a0ec912763219cdc591db95c01ef43796b1db86b0c8f",
+      "predictions": {
+        "gen2": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 0,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 100
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 120
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "strict": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 100
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 120
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "hybrid": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 100
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 120
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ex003_Pillow_Block_With_Counterbored_Holes.py",
+      "scope": "unsupported_fillet",
+      "prompt": "Plate width 80 mm, depth 100 mm, thickness 10 mm. Through hole, single, center X 0 mm, center Y 0 mm, diameter 22 mm. Counterbore, mirror both axes, left inset 6 mm, bottom inset 6 mm, through diameter 2.4 mm, mouth diameter 4.4 mm, recess depth 2.1 mm. Round the four outside vertical edges to radius 2 mm.",
+      "edits": [
+        {
+          "source": {
+            "length": 100
+          },
+          "measurement": 0,
+          "value": 100
+        },
+        {
+          "source": {
+            "length": 120
+          },
+          "measurement": 0,
+          "value": 120
+        }
+      ],
+      "sha256": "72403fa9c43a7792c2d645cd9101979ca0db839f4e5dc0075f0516e4d71311d7",
+      "predictions": {
+        "gen2": {
+          "ok": false,
+          "nominal": false,
+          "edits": 0,
+          "error": "Group each feature and its dimensions in one sentence."
+        },
+        "strict": {
+          "ok": false,
+          "nominal": false,
+          "edits": 0,
+          "route": "generated",
+          "questions": 2,
+          "states": [
+            {
+              "patch": {},
+              "ok": false,
+              "relative_difference": 0.00509499064720456,
+              "error": "absolute bounding box mismatch"
+            },
+            {
+              "patch": {
+                "width": 100
+              },
+              "ok": false,
+              "relative_difference": 0.0040366466168140205,
+              "error": "absolute bounding box mismatch"
+            },
+            {
+              "patch": {
+                "width": 120
+              },
+              "ok": false,
+              "relative_difference": 0.003342362773411736,
+              "error": "absolute bounding box mismatch"
+            }
+          ]
+        },
+        "hybrid": {
+          "ok": false,
+          "nominal": false,
+          "edits": 0,
+          "route": "generated",
+          "questions": 2,
+          "states": [
+            {
+              "patch": {},
+              "ok": false,
+              "relative_difference": 0.00509499064720456,
+              "error": "absolute bounding box mismatch"
+            },
+            {
+              "patch": {
+                "width": 100
+              },
+              "ok": false,
+              "relative_difference": 0.0040366466168140205,
+              "error": "absolute bounding box mismatch"
+            },
+            {
+              "patch": {
+                "width": 120
+              },
+              "ok": false,
+              "relative_difference": 0.003342362773411736,
+              "error": "absolute bounding box mismatch"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ex012_Creating_Workplanes_on_Faces.py",
+      "scope": "plate",
+      "prompt": "Plate width 2 mm, depth 3 mm, thickness 0.5 mm. Through hole, single, center X 0 mm, center Y 0 mm, diameter 0.5 mm.",
+      "edits": [
+        {
+          "source": {
+            "size1": 2.5
+          },
+          "measurement": 0,
+          "value": 2.5
+        },
+        {
+          "source": {
+            "size1": 3
+          },
+          "measurement": 0,
+          "value": 3
+        }
+      ],
+      "sha256": "457cfe3fdffa1552f72de3140e8789787232d6181f25ace435cba9e4cdf7407a",
+      "predictions": {
+        "gen2": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 0,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 3
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "strict": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 3
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "hybrid": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 3
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ex016_Using_Construction_Geometry.py",
+      "scope": "plate",
+      "prompt": "Plate width 2 mm, depth 2 mm, thickness 0.5 mm. Through hole, mirror both axes, center X 0.75 mm, center Y 0.75 mm, diameter 0.125 mm.",
+      "edits": [
+        {
+          "source": {
+            "size1": 2.5
+          },
+          "measurement": 0,
+          "value": 2.5
+        },
+        {
+          "source": {
+            "size1": 3
+          },
+          "measurement": 0,
+          "value": 3
+        }
+      ],
+      "sha256": "b336b1ed5036bf0ae9fc3ec79bf3f99b7231b83fea200037f500afd2e84e390d",
+      "predictions": {
+        "gen2": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 1,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 3
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "strict": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 2,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 3
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        },
+        "hybrid": {
+          "ok": true,
+          "nominal": true,
+          "edits": 2,
+          "route": "generated",
+          "questions": 2,
+          "states": [
+            {
+              "patch": {},
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 2.5
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            },
+            {
+              "patch": {
+                "width": 3
+              },
+              "ok": true,
+              "relative_difference": 0.0,
+              "error": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

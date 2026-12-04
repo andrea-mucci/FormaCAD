@@ -1,0 +1,131 @@
+{
+  "edits": [
+    {
+      "f1_x": -40
+    },
+    {
+      "f2_x": 42
+    },
+    {
+      "f1_height": 14
+    },
+    {
+      "f2_height": 9
+    },
+    {
+      "thickness": 12
+    }
+  ],
+  "features": [
+    {
+      "diameter": "f1_diameter",
+      "height": "f1_height",
+      "kind": "boss",
+      "mirror": "none",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f1_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f2_diameter",
+      "height": "f2_height",
+      "kind": "boss",
+      "mirror": "none",
+      "x": "f2_x",
+      "x_from": "center",
+      "y": "f2_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f3_diameter",
+      "kind": "hole",
+      "mirror": "none",
+      "x": "f3_x",
+      "x_from": "center",
+      "y": "f3_y",
+      "y_from": "center"
+    },
+    {
+      "diameter": "f4_diameter",
+      "kind": "boss_pocket",
+      "mirror": "none",
+      "parent": 1,
+      "recess": "f4_recess",
+      "x": "f4_x",
+      "x_from": "center",
+      "y": "f4_y",
+      "y_from": "center"
+    }
+  ],
+  "parameters": {
+    "depth": 100,
+    "f1_diameter": 36,
+    "f1_height": 12,
+    "f1_x": -48,
+    "f1_y": 0,
+    "f2_diameter": 42,
+    "f2_height": 8,
+    "f2_x": 48,
+    "f2_y": 0,
+    "f3_y": 25,
+    "f4_x": 4,
+    "f4_y": 0,
+    "thickness": 10,
+    "width": 190
+  },
+  "relations": {
+    "f3_diameter": {
+      "offset": -1,
+      "terms": [
+        {
+          "scale": 0.5,
+          "source": "f1_height"
+        },
+        {
+          "scale": 0.25,
+          "source": "f2_height"
+        }
+      ]
+    },
+    "f3_x": {
+      "offset": 0,
+      "terms": [
+        {
+          "scale": 0.5,
+          "source": "f1_x"
+        },
+        {
+          "scale": 0.5,
+          "source": "f2_x"
+        }
+      ]
+    },
+    "f4_diameter": {
+      "offset": 4,
+      "terms": [
+        {
+          "scale": 1,
+          "source": "f3_diameter"
+        },
+        {
+          "scale": -0.5,
+          "source": "thickness"
+        }
+      ]
+    },
+    "f4_recess": {
+      "offset": -2,
+      "terms": [
+        {
+          "scale": 0.5,
+          "source": "f1_height"
+        },
+        {
+          "scale": 0.5,
+          "source": "thickness"
+        }
+      ]
+    }
+  }
+}

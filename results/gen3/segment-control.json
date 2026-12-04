@@ -1,0 +1,22 @@
+{
+  "data": {
+    "train": {
+      "n": 6000,
+      "sha256": "8f41e641acbf817a4b9f84eedf58d8ecdcf4554d7e560e679d0f52c4d3f30d96"
+    },
+    "test": {
+      "n": 455,
+      "sha256": "6104c8192b9ecab3a1e5e440820bfc7351dd711e54852983417d4bcf26d7c749"
+    }
+  },
+  "unigram": {
+    "n": 455,
+    "predicted": 1425,
+    "gold": 1488,
+    "matched": 1328,
+    "exact_starts": 322,
+    "groups": 380,
+    "exact_clauses": 322,
+    "punctuation_groups": 3
+  }
+}

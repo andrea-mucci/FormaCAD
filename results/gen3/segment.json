@@ -1,0 +1,673 @@
+{
+  "seed": 907,
+  "parameters": 25825,
+  "torch": "2.15.0+cpu",
+  "data": {
+    "train": {
+      "n": 6000,
+      "sha256": "8f41e641acbf817a4b9f84eedf58d8ecdcf4554d7e560e679d0f52c4d3f30d96"
+    },
+    "validation": {
+      "n": 455,
+      "sha256": "3b6f27a3dafaf5dbd06498816b76ba842ce2ecfa76be12046abb0fd85c2064e6"
+    },
+    "test": {
+      "n": 455,
+      "sha256": "6104c8192b9ecab3a1e5e440820bfc7351dd711e54852983417d4bcf26d7c749"
+    }
+  },
+  "history": [
+    {
+      "n": 455,
+      "predicted": 1460,
+      "gold": 1464,
+      "matched": 1411,
+      "exact_starts": 404,
+      "groups": 451,
+      "exact_clauses": 404,
+      "punctuation_groups": 8
+    },
+    {
+      "n": 455,
+      "predicted": 1459,
+      "gold": 1464,
+      "matched": 1420,
+      "exact_starts": 412,
+      "groups": 450,
+      "exact_clauses": 412,
+      "punctuation_groups": 8
+    },
+    {
+      "n": 455,
+      "predicted": 1463,
+      "gold": 1464,
+      "matched": 1443,
+      "exact_starts": 434,
+      "groups": 454,
+      "exact_clauses": 434,
+      "punctuation_groups": 8
+    },
+    {
+      "n": 455,
+      "predicted": 1458,
+      "gold": 1464,
+      "matched": 1412,
+      "exact_starts": 404,
+      "groups": 449,
+      "exact_clauses": 404,
+      "punctuation_groups": 8
+    },
+    {
+      "n": 455,
+      "predicted": 1463,
+      "gold": 1464,
+      "matched": 1423,
+      "exact_starts": 415,
+      "groups": 454,
+      "exact_clauses": 415,
+      "punctuation_groups": 8
+    },
+    {
+      "n": 455,
+      "predicted": 1463,
+      "gold": 1464,
+      "matched": 1422,
+      "exact_starts": 414,
+      "groups": 454,
+      "exact_clauses": 414,
+      "punctuation_groups": 8
+    },
+    {
+      "n": 455,
+      "predicted": 1464,
+      "gold": 1464,
+      "matched": 1446,
+      "exact_starts": 437,
+      "groups": 455,
+      "exact_clauses": 437,
+      "punctuation_groups": 8
+    }
+  ],
+  "selected": 7,
+  "test": {
+    "n": 455,
+    "predicted": 1482,
+    "gold": 1488,
+    "matched": 1442,
+    "exact_starts": 414,
+    "groups": 449,
+    "exact_clauses": 414,
+    "punctuation_groups": 3,
+    "errors": [
+      {
+        "id": "validation0021",
+        "starts": [
+          72,
+          194,
+          327
+        ],
+        "gold": [
+          79,
+          201,
+          327
+        ]
+      },
+      {
+        "id": "validation0031",
+        "starts": [
+          116,
+          234,
+          294,
+          414
+        ],
+        "gold": [
+          116,
+          234,
+          301,
+          414
+        ]
+      },
+      {
+        "id": "validation0043",
+        "starts": [
+          125,
+          218,
+          360
+        ],
+        "gold": [
+          136,
+          218,
+          360
+        ]
+      },
+      {
+        "id": "validation0051",
+        "starts": [
+          142,
+          263,
+          352
+        ],
+        "gold": [
+          142,
+          274,
+          352
+        ]
+      },
+      {
+        "id": "validation0065",
+        "starts": [
+          163,
+          242,
+          356,
+          486
+        ],
+        "gold": [
+          163,
+          242,
+          361,
+          486
+        ]
+      },
+      {
+        "id": "validation0069",
+        "starts": [
+          67,
+          165
+        ],
+        "gold": [
+          67,
+          176
+        ]
+      },
+      {
+        "id": "validation0099",
+        "starts": [
+          133,
+          271,
+          389
+        ],
+        "gold": [
+          140,
+          276,
+          389
+        ]
+      },
+      {
+        "id": "validation0103",
+        "starts": [
+          142,
+          251,
+          336
+        ],
+        "gold": [
+          142,
+          262,
+          336
+        ]
+      },
+      {
+        "id": "validation0123",
+        "starts": [
+          123,
+          277,
+          341
+        ],
+        "gold": [
+          130,
+          277,
+          341
+        ]
+      },
+      {
+        "id": "validation0131",
+        "starts": [
+          113,
+          189
+        ],
+        "gold": [
+          113,
+          194
+        ]
+      },
+      {
+        "id": "validation0141",
+        "starts": [
+          193
+        ],
+        "gold": [
+          193,
+          312
+        ]
+      },
+      {
+        "id": "validation0173",
+        "starts": [
+          164,
+          268,
+          425
+        ],
+        "gold": [
+          169,
+          268,
+          425
+        ]
+      },
+      {
+        "id": "validation0195",
+        "starts": [
+          163,
+          340,
+          396
+        ],
+        "gold": [
+          163,
+          340,
+          403
+        ]
+      },
+      {
+        "id": "validation0207",
+        "starts": [
+          67,
+          196
+        ],
+        "gold": [
+          67,
+          203
+        ]
+      },
+      {
+        "id": "validation0211",
+        "starts": [
+          106,
+          227
+        ],
+        "gold": [
+          106,
+          227,
+          301
+        ]
+      },
+      {
+        "id": "validation0219",
+        "starts": [
+          64,
+          219,
+          352
+        ],
+        "gold": [
+          64,
+          224,
+          352
+        ]
+      },
+      {
+        "id": "validation0229",
+        "starts": [
+          70,
+          194,
+          301
+        ],
+        "gold": [
+          70,
+          194,
+          312
+        ]
+      },
+      {
+        "id": "validation0233",
+        "starts": [
+          111
+        ],
+        "gold": [
+          122
+        ]
+      },
+      {
+        "id": "validation0241",
+        "starts": [
+          160,
+          337
+        ],
+        "gold": [
+          160,
+          266,
+          344
+        ]
+      },
+      {
+        "id": "validation0257",
+        "starts": [
+          117,
+          200,
+          346
+        ],
+        "gold": [
+          128,
+          205,
+          346
+        ]
+      },
+      {
+        "id": "validation0285",
+        "starts": [
+          64,
+          180
+        ],
+        "gold": [
+          69,
+          180
+        ]
+      },
+      {
+        "id": "general_validation0033",
+        "starts": [
+          120,
+          210,
+          341,
+          514
+        ],
+        "gold": [
+          120,
+          210,
+          346,
+          514
+        ]
+      },
+      {
+        "id": "general_validation0057",
+        "starts": [
+          163,
+          308,
+          503
+        ],
+        "gold": [
+          163,
+          308,
+          434,
+          503
+        ]
+      },
+      {
+        "id": "general_validation0087",
+        "starts": [
+          150,
+          367,
+          446
+        ],
+        "gold": [
+          161,
+          367,
+          446
+        ]
+      },
+      {
+        "id": "general_validation0095",
+        "starts": [
+          158,
+          292,
+          482
+        ],
+        "gold": [
+          158,
+          299,
+          482
+        ]
+      },
+      {
+        "id": "general_validation0099",
+        "starts": [
+          73,
+          235,
+          343,
+          471
+        ],
+        "gold": [
+          78,
+          235,
+          348,
+          471
+        ]
+      },
+      {
+        "id": "general_validation0115",
+        "starts": [
+          154,
+          346,
+          489,
+          559
+        ],
+        "gold": [
+          154,
+          353,
+          489,
+          559
+        ]
+      },
+      {
+        "id": "general_validation0185",
+        "starts": [
+          98,
+          213,
+          314,
+          437
+        ],
+        "gold": [
+          98,
+          213,
+          314,
+          442
+        ]
+      },
+      {
+        "id": "context_validation_0003",
+        "starts": [
+          87,
+          162,
+          237,
+          308,
+          404
+        ],
+        "gold": [
+          87,
+          162,
+          242,
+          308,
+          404
+        ]
+      },
+      {
+        "id": "context_validation_0011",
+        "starts": [
+          93,
+          171,
+          240,
+          295,
+          375
+        ],
+        "gold": [
+          93,
+          171,
+          245,
+          295,
+          375
+        ]
+      },
+      {
+        "id": "context_validation_0013",
+        "starts": [
+          73,
+          147,
+          222,
+          298
+        ],
+        "gold": [
+          80,
+          147,
+          222,
+          298
+        ]
+      },
+      {
+        "id": "context_validation_0035",
+        "starts": [
+          72,
+          152,
+          220,
+          292,
+          412
+        ],
+        "gold": [
+          72,
+          152,
+          227,
+          292,
+          412
+        ]
+      },
+      {
+        "id": "context_validation_0049",
+        "starts": [
+          77,
+          151,
+          223,
+          287
+        ],
+        "gold": [
+          77,
+          151,
+          230,
+          287
+        ]
+      },
+      {
+        "id": "context_validation_0057",
+        "starts": [
+          68,
+          134,
+          212,
+          298
+        ],
+        "gold": [
+          75,
+          134,
+          212,
+          298
+        ]
+      },
+      {
+        "id": "context_validation_0069",
+        "starts": [
+          141,
+          234,
+          321,
+          422
+        ],
+        "gold": [
+          76,
+          141,
+          234,
+          321,
+          422
+        ]
+      },
+      {
+        "id": "context_validation_0101",
+        "starts": [
+          76,
+          156,
+          223,
+          282,
+          368
+        ],
+        "gold": [
+          76,
+          156,
+          230,
+          282,
+          368
+        ]
+      },
+      {
+        "id": "context_validation_0129",
+        "starts": [
+          63,
+          159,
+          247,
+          303
+        ],
+        "gold": [
+          63,
+          159,
+          252,
+          303
+        ]
+      },
+      {
+        "id": "context_validation_0137",
+        "starts": [
+          93,
+          168,
+          239,
+          304
+        ],
+        "gold": [
+          93,
+          168,
+          246,
+          304
+        ]
+      },
+      {
+        "id": "context_validation_0157",
+        "starts": [
+          73,
+          136,
+          210,
+          283,
+          347
+        ],
+        "gold": [
+          73,
+          136,
+          210,
+          290,
+          347
+        ]
+      },
+      {
+        "id": "context_validation_0173",
+        "starts": [
+          84,
+          147,
+          243,
+          373,
+          449
+        ],
+        "gold": [
+          89,
+          147,
+          243,
+          373,
+          449
+        ]
+      },
+      {
+        "id": "context_validation_0197",
+        "starts": [
+          91,
+          225,
+          297
+        ],
+        "gold": [
+          91,
+          167,
+          225,
+          297
+        ]
+      }
+    ]
+  },
+  "seconds": 40.43374736199621,
+  "sha256": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92"
+}

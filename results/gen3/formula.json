@@ -1,0 +1,86 @@
+{
+  "seed": 7400,
+  "torch": "2.15.0+cpu",
+  "data": {
+    "train": {
+      "n": 14400,
+      "sha256": "6c81a95afb9d0b09b45323ceea63cc4e17fcb5fc755a86fb14178a20b74c10a3"
+    },
+    "validation": {
+      "n": 900,
+      "sha256": "607738fd495fdc81b901cee7128abab1c9394ac33c1599c365d5b1f1365df608"
+    },
+    "test": {
+      "n": 900,
+      "sha256": "5cf25e835818c257f12a6e79e76458bfc16dd123c14fecb300d08d258fa4af3d"
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.07618970232871697,
+      "exact": 821
+    },
+    {
+      "epoch": 2,
+      "loss": 0.038026440282323465,
+      "exact": 854
+    },
+    {
+      "epoch": 3,
+      "loss": 0.03368154069800026,
+      "exact": 856
+    },
+    {
+      "epoch": 4,
+      "loss": 0.03473146014364398,
+      "exact": 855
+    },
+    {
+      "epoch": 5,
+      "loss": 0.04428750861114486,
+      "exact": 848
+    },
+    {
+      "epoch": 6,
+      "loss": 0.03508643046076669,
+      "exact": 854
+    }
+  ],
+  "parameters": 30655,
+  "selected": 3,
+  "test": {
+    "reverse": {
+      "n": 121,
+      "correct": 117,
+      "rejected": 4,
+      "wrong": 0
+    },
+    "weighted": {
+      "n": 408,
+      "correct": 400,
+      "rejected": 8,
+      "wrong": 0
+    },
+    "difference": {
+      "n": 132,
+      "correct": 130,
+      "rejected": 2,
+      "wrong": 0
+    },
+    "average": {
+      "n": 116,
+      "correct": 111,
+      "rejected": 5,
+      "wrong": 0
+    },
+    "sum": {
+      "n": 123,
+      "correct": 123,
+      "rejected": 0,
+      "wrong": 0
+    }
+  },
+  "sha256": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2",
+  "seconds": 20.290904291003244
+}

@@ -2,20 +2,22 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
-**[Gen-2 results and reproduction](GEN2.md)** · [Operation generator](OPS2.md) · [Multi-source formulas](CONSTRAINTS2.md) · [Benchmark protocol](BENCH2.md) · [Gen-1](GEN.md)
+**[Gen-3 results and reproduction](GEN3.md)** · [Learned segmentation](SEGMENT3.md) · [Neural formulas](FORMULA3.md) · [Independent challenge](BLIND3.md) · [Gen-2](GEN2.md) · [Gen-1](GEN.md)
 
-Gen-2 generates typed programs for rectangular plates with up to 16 feature groups. You can link dimensions to several earlier measurements and inspect competing interpretations before export. The generator needs explicit dimensions and separate operation clauses. Check every proposal, especially when using conversational descriptions.
+Gen-3 learns where operations begin and how several dimensions drive another. You can combine operations in one sentence. Give explicit measurements, then append dimension relationships as separate sentences. Review the predicted boundaries, references and units. The supported geometry remains rectangular plates with up to 16 feature groups.
+
+On eight separately authored layouts with four descriptions each, Gen-3 solved 22/32 valid prompts versus 10/32 for Gen-2. Both rejected all eight invalid prompts. These are small, paired tests. See the [full comparison](GEN3.md#measured-results) for failures and regression coverage.
 
 After setup, run the included example from the project root.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 py=.venv/bin/python
-prompt=$("$py" -c 'import json; print(json.load(open("results/gen2/example/proposal.json"))["prompt"])')
-"$py" -m cadbench.cad_request propose "$prompt" --mode gen2-strict --output runs/my-design
+prompt=$("$py" -c 'import json; print(json.load(open("results/gen3/example/proposal.json"))["prompt"])')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen3 --output runs/my-design
 ```
 
-Open the generated review page locally. See the [editable FreeCAD example](results/gen2/demo/part.FCStd) and [CadQuery source](results/gen2/demo/part.py). To explore the measured cases offline, run `.venv/bin/python scripts/gen2-report.py results.html` and open the resulting file.
+Open the generated review page locally. See the [editable FreeCAD example](results/gen3/demo/part.FCStd) and [CadQuery source](results/gen3/demo/part.py). To explore the measured cases offline, run `.venv/bin/python scripts/gen3-report.py results.html` and open the resulting file.
 
 <details>
 <summary>Earlier milestones and datasets</summary>

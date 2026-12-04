@@ -1,0 +1,81 @@
+{
+  "seed": 831,
+  "parameters": 1121895,
+  "base": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f",
+  "data": {
+    "train": {
+      "n": 9400,
+      "sha256": "b2ee565a2e1c3a59303c3e99ab09cf2d35ba7abb9fc2be0a1502f689347dbbd2"
+    },
+    "validation": {
+      "n": 600,
+      "sha256": "2e9996859cd5a603acdefe55d0c5d110bae8e9b13ae896ae31f465e9d98943af"
+    },
+    "test": {
+      "n": 300,
+      "sha256": "921c523cf0b9725768c2bec17142406f4bc790c7b011533e6d0d22ea76a729c2"
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 0.055933846546593474,
+        "exact": 8073,
+        "n": 9400
+      },
+      "validation": {
+        "loss": 0.07948012740550843,
+        "exact": 443,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 0.03972034829462922,
+        "exact": 8535,
+        "n": 9400
+      },
+      "validation": {
+        "loss": 0.08117148727930332,
+        "exact": 445,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 0.03400909445634434,
+        "exact": 8658,
+        "n": 9400
+      },
+      "validation": {
+        "loss": 0.07449766582343421,
+        "exact": 468,
+        "n": 600
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 0.027027742763172928,
+        "exact": 8849,
+        "n": 9400
+      },
+      "validation": {
+        "loss": 0.07000406230586378,
+        "exact": 483,
+        "n": 600
+      }
+    }
+  ],
+  "selected": 4,
+  "seconds": 46.23741815102403,
+  "sha256": "0455a17b1b89443c9739a09c3225e3821c26821e6029fd842736c74ce2e95191",
+  "test": {
+    "correct": 249,
+    "rejected": 49,
+    "n": 300
+  }
+}

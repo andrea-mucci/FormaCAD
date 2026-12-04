@@ -1,0 +1,1090 @@
+{
+  "inputs_sha256": "dda91557972c6b00f2e802311d7bd04965157e8eb3a5a6303aa0ef4407e925fd",
+  "weights": {
+    "segment3.pt": "0fca059af29d0c6063fef1c2ac425ea9827fadcad7f55d38daf6a51437469e92",
+    "formula3.pt": "e26725c147af88dfe2afeacb80d60c7754f5b924723459703715ae2f258a99c2"
+  },
+  "summary": {
+    "separate": 8,
+    "joined": 5,
+    "controlled": 8,
+    "conversational": 5
+  },
+  "probes": {
+    "separate": [
+      {
+        "layout": 0,
+        "ok": true,
+        "clauses": [
+          "Plate width 132 mm, depth 84 mm, thickness 9 mm",
+          "Through hole, single, center X -39 mm, center Y 17 mm, diameter 8 mm",
+          "Square through opening, single, center X 27 mm, center Y 14 mm, side 11 mm",
+          "Through hole, single, center X -6 mm, center Y -21 mm, diameter 6 mm"
+        ],
+        "measurements": [
+          [
+            132.0,
+            84.0,
+            9.0
+          ],
+          [
+            -39.0,
+            17.0,
+            8.0
+          ],
+          [
+            27.0,
+            14.0,
+            11.0
+          ],
+          [
+            -6.0,
+            -21.0,
+            6.0
+          ]
+        ]
+      },
+      {
+        "layout": 1,
+        "ok": true,
+        "clauses": [
+          "Plate width 154 mm, depth 92 mm, thickness 12 mm",
+          "Round boss, single, center X 42 mm, center Y 19 mm, diameter 24 mm, height 9 mm",
+          "Blind round pocket, single, center X -26 mm, center Y 13 mm, diameter 17 mm, recess depth 4 mm",
+          "Square through opening, single, center X 8 mm, center Y -22 mm, side 13 mm"
+        ],
+        "measurements": [
+          [
+            154.0,
+            92.0,
+            12.0
+          ],
+          [
+            42.0,
+            19.0,
+            24.0,
+            9.0
+          ],
+          [
+            -26.0,
+            13.0,
+            17.0,
+            4.0
+          ],
+          [
+            8.0,
+            -22.0,
+            13.0
+          ]
+        ]
+      },
+      {
+        "layout": 2,
+        "ok": true,
+        "clauses": [
+          "Plate width 143 mm, depth 103 mm, thickness 14 mm",
+          "Vertical through slot, single, center X -29 mm, center Y -18 mm, length 31 mm, width 7 mm",
+          "Through hole, single, center X 41 mm, center Y 0 mm, diameter 9 mm",
+          "Blind round pocket, single, center X -4 mm, center Y 28 mm, diameter 16 mm, recess depth 7 mm"
+        ],
+        "measurements": [
+          [
+            143.0,
+            103.0,
+            14.0
+          ],
+          [
+            -29.0,
+            -18.0,
+            31.0,
+            7.0
+          ],
+          [
+            41.0,
+            0.0,
+            9.0
+          ],
+          [
+            -4.0,
+            28.0,
+            16.0,
+            7.0
+          ]
+        ]
+      },
+      {
+        "layout": 3,
+        "ok": true,
+        "clauses": [
+          "Plate width 178 mm, depth 104 mm, thickness 10 mm",
+          "Square through opening, single, center X 59 mm, center Y -22 mm, side 16 mm",
+          "Round boss, single, center X -46 mm, center Y -20 mm, diameter 32 mm, height 10 mm",
+          "Horizontal through slot, single, center X 4 mm, center Y 29 mm, length 33 mm, width 9 mm"
+        ],
+        "measurements": [
+          [
+            178.0,
+            104.0,
+            10.0
+          ],
+          [
+            59.0,
+            -22.0,
+            16.0
+          ],
+          [
+            -46.0,
+            -20.0,
+            32.0,
+            10.0
+          ],
+          [
+            4.0,
+            29.0,
+            33.0,
+            9.0
+          ]
+        ]
+      },
+      {
+        "layout": 4,
+        "ok": true,
+        "clauses": [
+          "Plate width 126 mm, depth 118 mm, thickness 16 mm",
+          "Through hole, single, center X -37 mm, center Y 30 mm, diameter 5 mm",
+          "Blind round pocket, single, center X 22 mm, center Y -18 mm, diameter 14 mm, recess depth 6 mm",
+          "Counterbore, single, center X 19 mm, center Y 12 mm, through diameter 7 mm, mouth diameter 18 mm, recess depth 4 mm"
+        ],
+        "measurements": [
+          [
+            126.0,
+            118.0,
+            16.0
+          ],
+          [
+            -37.0,
+            30.0,
+            5.0
+          ],
+          [
+            22.0,
+            -18.0,
+            14.0,
+            6.0
+          ],
+          [
+            19.0,
+            12.0,
+            7.0,
+            18.0,
+            4.0
+          ]
+        ]
+      },
+      {
+        "layout": 5,
+        "ok": true,
+        "clauses": [
+          "Plate width 161 mm, depth 95 mm, thickness 11 mm",
+          "Round boss, single, center X 48 mm, center Y -12 mm, diameter 19 mm, height 7 mm",
+          "Round boss, single, center X -22 mm, center Y 23 mm, diameter 27 mm, height 15 mm",
+          "Through hole, single, center X -17 mm, center Y -24 mm, diameter 13 mm"
+        ],
+        "measurements": [
+          [
+            161.0,
+            95.0,
+            11.0
+          ],
+          [
+            48.0,
+            -12.0,
+            19.0,
+            7.0
+          ],
+          [
+            -22.0,
+            23.0,
+            27.0,
+            15.0
+          ],
+          [
+            -17.0,
+            -24.0,
+            13.0
+          ]
+        ]
+      },
+      {
+        "layout": 6,
+        "ok": true,
+        "clauses": [
+          "Plate width 193 mm, depth 122 mm, thickness 13 mm",
+          "Blind round pocket, single, center X 58 mm, center Y 25 mm, diameter 20 mm, recess depth 8 mm",
+          "Horizontal through slot, single, center X -40 mm, center Y -29 mm, length 35 mm, width 10 mm",
+          "Square through opening, single, center X 17 mm, center Y -29 mm, side 15 mm",
+          "Through hole, single, center X -48 mm, center Y 27 mm, diameter 9 mm"
+        ],
+        "measurements": [
+          [
+            193.0,
+            122.0,
+            13.0
+          ],
+          [
+            58.0,
+            25.0,
+            20.0,
+            8.0
+          ],
+          [
+            -40.0,
+            -29.0,
+            35.0,
+            10.0
+          ],
+          [
+            17.0,
+            -29.0,
+            15.0
+          ],
+          [
+            -48.0,
+            27.0,
+            9.0
+          ]
+        ]
+      },
+      {
+        "layout": 7,
+        "ok": true,
+        "clauses": [
+          "Plate width 184 mm, depth 111 mm, thickness 15 mm",
+          "Through hole, single, center X -55 mm, center Y 23 mm, diameter 10 mm",
+          "Square through opening, single, center X 56 mm, center Y -26 mm, side 12 mm",
+          "Round boss, single, center X 27 mm, center Y 28 mm, diameter 26 mm, height 8 mm",
+          "Vertical through slot, single, center X -8 mm, center Y -17 mm, length 30 mm, width 11 mm"
+        ],
+        "measurements": [
+          [
+            184.0,
+            111.0,
+            15.0
+          ],
+          [
+            -55.0,
+            23.0,
+            10.0
+          ],
+          [
+            56.0,
+            -26.0,
+            12.0
+          ],
+          [
+            27.0,
+            28.0,
+            26.0,
+            8.0
+          ],
+          [
+            -8.0,
+            -17.0,
+            30.0,
+            11.0
+          ]
+        ]
+      }
+    ],
+    "joined": [
+      {
+        "layout": 0,
+        "ok": false,
+        "clauses": [
+          "Plate width 132 mm, depth 84 mm, thickness 9 mm",
+          "a through hole, single, center X -39 mm, center Y 17 mm, diameter 8 mm",
+          "and a square through opening, single, center X 27 mm, center Y 14 mm, side 11 mm, followed by a through hole, single, center X -6 mm, center Y -21 mm, diameter 6 mm"
+        ],
+        "measurements": [
+          [
+            132.0,
+            84.0,
+            9.0
+          ],
+          [
+            -39.0,
+            17.0,
+            8.0
+          ],
+          [
+            27.0,
+            14.0,
+            11.0,
+            -6.0,
+            -21.0,
+            6.0
+          ]
+        ]
+      },
+      {
+        "layout": 1,
+        "ok": true,
+        "clauses": [
+          "Plate width 154 mm, depth 92 mm, thickness 12 mm",
+          "with a round boss, single, center X 42 mm, center Y 19 mm, diameter 24 mm, height 9 mm",
+          "a blind round pocket, single, center X -26 mm, center Y 13 mm, diameter 17 mm, recess depth 4 mm and a",
+          "square through opening, single, center X 8 mm, center Y -22 mm, side 13 mm"
+        ],
+        "measurements": [
+          [
+            154.0,
+            92.0,
+            12.0
+          ],
+          [
+            42.0,
+            19.0,
+            24.0,
+            9.0
+          ],
+          [
+            -26.0,
+            13.0,
+            17.0,
+            4.0
+          ],
+          [
+            8.0,
+            -22.0,
+            13.0
+          ]
+        ]
+      },
+      {
+        "layout": 2,
+        "ok": true,
+        "clauses": [
+          "Plate width 143 mm, depth 103 mm, thickness 14 mm",
+          "cut a vertical through slot, single, center X -29 mm, center Y -18 mm, length 31 mm, width 7 mm",
+          "drill a through hole, single, center X 41 mm, center Y 0 mm, diameter 9 mm",
+          "add a blind round pocket, single, center X -4 mm, center Y 28 mm, diameter 16 mm, recess depth 7 mm"
+        ],
+        "measurements": [
+          [
+            143.0,
+            103.0,
+            14.0
+          ],
+          [
+            -29.0,
+            -18.0,
+            31.0,
+            7.0
+          ],
+          [
+            41.0,
+            0.0,
+            9.0
+          ],
+          [
+            -4.0,
+            28.0,
+            16.0,
+            7.0
+          ]
+        ]
+      },
+      {
+        "layout": 3,
+        "ok": true,
+        "clauses": [
+          "Plate width 178 mm, depth 104 mm, thickness 10 mm",
+          "add a square through opening, single, center X 59 mm, center Y -22 mm, side 16 mm",
+          "add a round boss, single, center X -46 mm, center Y -20 mm, diameter 32 mm, height 10 mm",
+          "finish with a horizontal through slot, single, center X 4 mm, center Y 29 mm, length 33 mm, width 9 mm"
+        ],
+        "measurements": [
+          [
+            178.0,
+            104.0,
+            10.0
+          ],
+          [
+            59.0,
+            -22.0,
+            16.0
+          ],
+          [
+            -46.0,
+            -20.0,
+            32.0,
+            10.0
+          ],
+          [
+            4.0,
+            29.0,
+            33.0,
+            9.0
+          ]
+        ]
+      },
+      {
+        "layout": 4,
+        "ok": true,
+        "clauses": [
+          "Plate width 126 mm, depth 118 mm, thickness 16 mm",
+          "through hole, single, center X -37 mm, center Y 30 mm, diameter 5 mm",
+          "blind round pocket, single, center X 22 mm, center Y -18 mm, diameter 14 mm, recess depth 6 mm",
+          "counterbore, single, center X 19 mm, center Y 12 mm, through diameter 7 mm, mouth diameter 18 mm, recess depth 4 mm"
+        ],
+        "measurements": [
+          [
+            126.0,
+            118.0,
+            16.0
+          ],
+          [
+            -37.0,
+            30.0,
+            5.0
+          ],
+          [
+            22.0,
+            -18.0,
+            14.0,
+            6.0
+          ],
+          [
+            19.0,
+            12.0,
+            7.0,
+            18.0,
+            4.0
+          ]
+        ]
+      },
+      {
+        "layout": 5,
+        "ok": true,
+        "clauses": [
+          "Plate width 161 mm, depth 95 mm, thickness 11 mm, put in a",
+          "round boss, single, center X 48 mm, center Y -12 mm, diameter 19 mm, height 7 mm along",
+          "with a round boss, single, center X -22 mm, center Y 23 mm, diameter 27 mm, height 15 mm",
+          "finally a through hole, single, center X -17 mm, center Y -24 mm, diameter 13 mm"
+        ],
+        "measurements": [
+          [
+            161.0,
+            95.0,
+            11.0
+          ],
+          [
+            48.0,
+            -12.0,
+            19.0,
+            7.0
+          ],
+          [
+            -22.0,
+            23.0,
+            27.0,
+            15.0
+          ],
+          [
+            -17.0,
+            -24.0,
+            13.0
+          ]
+        ]
+      },
+      {
+        "layout": 6,
+        "ok": false,
+        "clauses": [
+          "Plate width 193 mm, depth 122 mm, thickness 13 mm",
+          "a blind round pocket, single, center X 58 mm, center Y 25 mm, diameter 20 mm, recess depth 8 mm plus a",
+          "horizontal through slot, single, center X -40 mm, center Y -29 mm, length 35 mm, width 10 mm, a",
+          "square through opening, single, center X 17 mm, center Y -29 mm, side 15 mm and a through hole, single, center X -48 mm, center Y 27 mm, diameter 9 mm"
+        ],
+        "measurements": [
+          [
+            193.0,
+            122.0,
+            13.0
+          ],
+          [
+            58.0,
+            25.0,
+            20.0,
+            8.0
+          ],
+          [
+            -40.0,
+            -29.0,
+            35.0,
+            10.0
+          ],
+          [
+            17.0,
+            -29.0,
+            15.0,
+            -48.0,
+            27.0,
+            9.0
+          ]
+        ]
+      },
+      {
+        "layout": 7,
+        "ok": false,
+        "clauses": [
+          "Plate width 184 mm, depth 111 mm, thickness 15 mm",
+          "a through hole, single, center X -55 mm, center Y 23 mm, diameter 10 mm then a square through opening, single, center X 56 mm, center Y -26 mm, side 12 mm then a",
+          "round boss, single, center X 27 mm, center Y 28 mm, diameter 26 mm, height 8 mm then a",
+          "vertical through slot, single, center X -8 mm, center Y -17 mm, length 30 mm, width 11 mm"
+        ],
+        "measurements": [
+          [
+            184.0,
+            111.0,
+            15.0
+          ],
+          [
+            -55.0,
+            23.0,
+            10.0,
+            56.0,
+            -26.0,
+            12.0
+          ],
+          [
+            27.0,
+            28.0,
+            26.0,
+            8.0
+          ],
+          [
+            -8.0,
+            -17.0,
+            30.0,
+            11.0
+          ]
+        ]
+      }
+    ],
+    "controlled": [
+      {
+        "layout": 0,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 3 x to the average of feature 1 x and feature 2 x",
+            "target": 3,
+            "field": "x",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "x",
+                "scale": 0.5
+              },
+              {
+                "source": 2,
+                "source_field": "x",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "half",
+              "half"
+            ],
+            "confidence": 0.9963619112968445,
+            "formula": "0.5 \u00d7 f1_x +0.5 \u00d7 f2_x +0"
+          }
+        ]
+      },
+      {
+        "layout": 1,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 3 side to the sum of feature 1 height and feature 2 recess",
+            "target": 3,
+            "field": "side",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "height",
+                "scale": 1
+              },
+              {
+                "source": 2,
+                "source_field": "recess",
+                "scale": 1
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "one",
+              "one"
+            ],
+            "confidence": 0.9963762164115906,
+            "formula": "1 \u00d7 f1_height +1 \u00d7 f2_recess +0"
+          }
+        ]
+      },
+      {
+        "layout": 2,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 3 recess to plate thickness minus feature 1 width",
+            "target": 3,
+            "field": "recess",
+            "terms": [
+              {
+                "source": "plate",
+                "source_field": "thickness",
+                "scale": 1
+              },
+              {
+                "source": 1,
+                "source_field": "width",
+                "scale": -1
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "one",
+              "-one"
+            ],
+            "confidence": 0.9985429048538208,
+            "formula": "1 \u00d7 thickness -1 \u00d7 f1_width +0"
+          }
+        ]
+      },
+      {
+        "layout": 3,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 3 width to 0.25 times feature 1 side plus 0.4 times feature 2 height plus 1 mm",
+            "target": 3,
+            "field": "width",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "side",
+                "scale": 0.25
+              },
+              {
+                "source": 2,
+                "source_field": "height",
+                "scale": 0.4
+              }
+            ],
+            "offset": 1.0,
+            "tags": [
+              "target",
+              "copy",
+              "copy",
+              "offset"
+            ],
+            "confidence": 0.9986695051193237,
+            "formula": "0.25 \u00d7 f1_side +0.4 \u00d7 f2_height +1"
+          }
+        ]
+      },
+      {
+        "layout": 4,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 3 y to the sum of feature 1 y and feature 2 y",
+            "target": 3,
+            "field": "y",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "y",
+                "scale": 1
+              },
+              {
+                "source": 2,
+                "source_field": "y",
+                "scale": 1
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "one",
+              "one"
+            ],
+            "confidence": 0.9963762164115906,
+            "formula": "1 \u00d7 f1_y +1 \u00d7 f2_y +0"
+          }
+        ]
+      },
+      {
+        "layout": 5,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 3 diameter to the mean of feature 1 height and feature 2 height plus 2 mm",
+            "target": 3,
+            "field": "diameter",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "height",
+                "scale": 0.5
+              },
+              {
+                "source": 2,
+                "source_field": "height",
+                "scale": 0.5
+              }
+            ],
+            "offset": 2.0,
+            "tags": [
+              "target",
+              "half",
+              "half",
+              "offset"
+            ],
+            "confidence": 0.9988033771514893,
+            "formula": "0.5 \u00d7 f1_height +0.5 \u00d7 f2_height +2"
+          }
+        ]
+      },
+      {
+        "layout": 6,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 3 side to the average of feature 1 diameter and feature 2 width",
+            "target": 3,
+            "field": "side",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "diameter",
+                "scale": 0.5
+              },
+              {
+                "source": 2,
+                "source_field": "width",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "half",
+              "half"
+            ],
+            "confidence": 0.9963619112968445,
+            "formula": "0.5 \u00d7 f1_diameter +0.5 \u00d7 f2_width +0"
+          },
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 4 diameter to feature 3 side minus plate thickness plus 7 mm",
+            "target": 4,
+            "field": "diameter",
+            "terms": [
+              {
+                "source": 3,
+                "source_field": "side",
+                "scale": 1
+              },
+              {
+                "source": "plate",
+                "source_field": "thickness",
+                "scale": -1
+              }
+            ],
+            "offset": 7.0,
+            "tags": [
+              "target",
+              "one",
+              "-one",
+              "offset"
+            ],
+            "confidence": 0.9990512728691101,
+            "formula": "1 \u00d7 f3_side -1 \u00d7 thickness +7"
+          }
+        ]
+      },
+      {
+        "layout": 7,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Set feature 4 length to feature 1 diameter plus feature 2 side plus feature 3 height",
+            "target": 4,
+            "field": "length",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "diameter",
+                "scale": 1
+              },
+              {
+                "source": 2,
+                "source_field": "side",
+                "scale": 1
+              },
+              {
+                "source": 3,
+                "source_field": "height",
+                "scale": 1
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "one",
+              "one",
+              "one"
+            ],
+            "confidence": 0.9941117167472839,
+            "formula": "1 \u00d7 f1_diameter +1 \u00d7 f2_side +1 \u00d7 f3_height +0"
+          }
+        ]
+      }
+    ],
+    "conversational": [
+      {
+        "layout": 0,
+        "ok": false,
+        "error": "Clarify the linear expression."
+      },
+      {
+        "layout": 1,
+        "ok": false,
+        "error": "Name exactly one target feature."
+      },
+      {
+        "layout": 2,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "The depth of feature 3 should always be the plate thickness less the width of feature 1",
+            "target": 3,
+            "field": "recess",
+            "terms": [
+              {
+                "source": "plate",
+                "source_field": "thickness",
+                "scale": 1
+              },
+              {
+                "source": 1,
+                "source_field": "width",
+                "scale": -1
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "one",
+              "-one"
+            ],
+            "confidence": 0.999126136302948,
+            "formula": "1 \u00d7 thickness -1 \u00d7 f1_width +0"
+          }
+        ]
+      },
+      {
+        "layout": 3,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Make feature 3 width a quarter of feature 1 side plus 0.4 times feature 2 height, with another 1 mm added",
+            "target": 3,
+            "field": "width",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "side",
+                "scale": 0.25
+              },
+              {
+                "source": 2,
+                "source_field": "height",
+                "scale": 0.4
+              }
+            ],
+            "offset": 1.0,
+            "tags": [
+              "target",
+              "quarter",
+              "copy",
+              "offset"
+            ],
+            "confidence": 0.9775537848472595,
+            "formula": "0.25 \u00d7 f1_side +0.4 \u00d7 f2_height +1"
+          }
+        ]
+      },
+      {
+        "layout": 4,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "I want feature 3 y to track feature 1 y plus feature 2 y",
+            "target": 3,
+            "field": "y",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "y",
+                "scale": 1
+              },
+              {
+                "source": 2,
+                "source_field": "y",
+                "scale": 1
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "one",
+              "one"
+            ],
+            "confidence": 0.9969673752784729,
+            "formula": "1 \u00d7 f1_y +1 \u00d7 f2_y +0"
+          }
+        ]
+      },
+      {
+        "layout": 5,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Keep the diameter of feature 3 at the average of the first feature height and the second feature height, plus 2 mm",
+            "target": 3,
+            "field": "diameter",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "height",
+                "scale": 0.5
+              },
+              {
+                "source": 2,
+                "source_field": "height",
+                "scale": 0.5
+              }
+            ],
+            "offset": 2.0,
+            "tags": [
+              "target",
+              "half",
+              "half",
+              "offset"
+            ],
+            "confidence": 0.9987340569496155,
+            "formula": "0.5 \u00d7 f1_height +0.5 \u00d7 f2_height +2"
+          }
+        ]
+      },
+      {
+        "layout": 6,
+        "ok": true,
+        "links": [
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "Make feature 3 side the average of feature 1 diameter and feature 2 width",
+            "target": 3,
+            "field": "side",
+            "terms": [
+              {
+                "source": 1,
+                "source_field": "diameter",
+                "scale": 0.5
+              },
+              {
+                "source": 2,
+                "source_field": "width",
+                "scale": 0.5
+              }
+            ],
+            "offset": 0.0,
+            "tags": [
+              "target",
+              "half",
+              "half"
+            ],
+            "confidence": 0.997088611125946,
+            "formula": "0.5 \u00d7 f1_diameter +0.5 \u00d7 f2_width +0"
+          },
+          {
+            "kind": "linear",
+            "method": "formula3",
+            "text": "For feature 4 diameter use feature 3 side minus plate thickness, then add 7 mm",
+            "target": 4,
+            "field": "diameter",
+            "terms": [
+              {
+                "source": 3,
+                "source_field": "side",
+                "scale": 1
+              },
+              {
+                "source": "plate",
+                "source_field": "thickness",
+                "scale": -1
+              }
+            ],
+            "offset": 7.0,
+            "tags": [
+              "target",
+              "one",
+              "-one",
+              "offset"
+            ],
+            "confidence": 0.9991554021835327,
+            "formula": "1 \u00d7 f3_side -1 \u00d7 thickness +7"
+          }
+        ]
+      },
+      {
+        "layout": 7,
+        "ok": false,
+        "error": "Ambiguous formula. Spell out each signed term."
+      }
+    ]
+  }
+}

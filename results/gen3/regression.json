@@ -1,0 +1,2254 @@
+{
+  "scores_sha256": "6d14391ea7983bb430ef828d20ab3e064d93740d5c81803ad7e25be671309626",
+  "counts": {
+    "n": 696,
+    "previous_strict": 685,
+    "strict": 567,
+    "hybrid": 685,
+    "recovered": 121,
+    "lost": 121,
+    "grouping_same": 601,
+    "grouping_different": 91,
+    "lost_grouping_different": 91,
+    "lost_grouping_same": 29,
+    "grouping_unavailable": 4,
+    "lost_grouping_unavailable": 1
+  },
+  "groups": {
+    "position-plus": {
+      "n": 144,
+      "previous_strict": 144,
+      "strict": 94,
+      "hybrid": 144,
+      "recovered": 50,
+      "lost": 50,
+      "grouping_same": 94,
+      "grouping_different": 50,
+      "lost_grouping_different": 50
+    },
+    "seat": {
+      "n": 96,
+      "previous_strict": 96,
+      "strict": 84,
+      "hybrid": 96,
+      "recovered": 12,
+      "lost": 12,
+      "grouping_same": 93,
+      "grouping_different": 2,
+      "lost_grouping_different": 2,
+      "lost_grouping_same": 9,
+      "grouping_unavailable": 1,
+      "lost_grouping_unavailable": 1
+    },
+    "relative-plus": {
+      "n": 88,
+      "previous_strict": 85,
+      "strict": 85,
+      "hybrid": 86,
+      "recovered": 1,
+      "lost": 1,
+      "grouping_same": 85,
+      "lost_grouping_same": 1,
+      "grouping_unavailable": 3
+    },
+    "test": {
+      "n": 60,
+      "previous_strict": 60,
+      "strict": 60,
+      "hybrid": 60,
+      "recovered": 0,
+      "lost": 0,
+      "grouping_same": 60
+    },
+    "wording": {
+      "n": 60,
+      "previous_strict": 60,
+      "strict": 60,
+      "hybrid": 60,
+      "recovered": 0,
+      "lost": 0,
+      "grouping_same": 60
+    },
+    "challenge": {
+      "n": 16,
+      "previous_strict": 14,
+      "strict": 13,
+      "hybrid": 14,
+      "recovered": 2,
+      "lost": 2,
+      "grouping_same": 14,
+      "grouping_different": 2,
+      "lost_grouping_different": 2
+    },
+    "advanced": {
+      "n": 48,
+      "previous_strict": 48,
+      "strict": 33,
+      "hybrid": 48,
+      "recovered": 15,
+      "lost": 15,
+      "grouping_different": 15,
+      "lost_grouping_different": 15,
+      "grouping_same": 33
+    },
+    "fresh": {
+      "n": 16,
+      "previous_strict": 15,
+      "strict": 7,
+      "hybrid": 15,
+      "recovered": 9,
+      "lost": 9,
+      "grouping_same": 9,
+      "lost_grouping_same": 2,
+      "grouping_different": 7,
+      "lost_grouping_different": 7
+    },
+    "blind": {
+      "n": 20,
+      "previous_strict": 18,
+      "strict": 9,
+      "hybrid": 18,
+      "recovered": 9,
+      "lost": 9,
+      "grouping_different": 8,
+      "lost_grouping_different": 8,
+      "grouping_same": 12,
+      "lost_grouping_same": 1
+    },
+    "frames": {
+      "n": 36,
+      "previous_strict": 36,
+      "strict": 33,
+      "hybrid": 35,
+      "recovered": 3,
+      "lost": 3,
+      "grouping_same": 33,
+      "grouping_different": 3,
+      "lost_grouping_different": 3
+    },
+    "independent": {
+      "n": 16,
+      "previous_strict": 16,
+      "strict": 9,
+      "hybrid": 16,
+      "recovered": 7,
+      "lost": 7,
+      "grouping_same": 15,
+      "grouping_different": 1,
+      "lost_grouping_different": 1,
+      "lost_grouping_same": 6
+    },
+    "reflections": {
+      "n": 16,
+      "previous_strict": 13,
+      "strict": 11,
+      "hybrid": 13,
+      "recovered": 2,
+      "lost": 2,
+      "grouping_same": 16,
+      "lost_grouping_same": 2
+    },
+    "axis_probe": {
+      "n": 16,
+      "previous_strict": 16,
+      "strict": 5,
+      "hybrid": 16,
+      "recovered": 11,
+      "lost": 11,
+      "grouping_same": 13,
+      "grouping_different": 3,
+      "lost_grouping_different": 3,
+      "lost_grouping_same": 8
+    },
+    "context_wording": {
+      "n": 32,
+      "previous_strict": 32,
+      "strict": 32,
+      "hybrid": 32,
+      "recovered": 0,
+      "lost": 0,
+      "grouping_same": 32
+    },
+    "context_length": {
+      "n": 32,
+      "previous_strict": 32,
+      "strict": 32,
+      "hybrid": 32,
+      "recovered": 0,
+      "lost": 0,
+      "grouping_same": 32
+    }
+  },
+  "losses": [
+    {
+      "id": "order015",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        3
+      ],
+      "predicted": [
+        4,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording000",
+      "group": "position-plus",
+      "original": [
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. nonpositive profile dimension"
+    },
+    {
+      "id": "wording001",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "wording003",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "wording004",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording006",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        3
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording008",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording010",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        4,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording011",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        6,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording012",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "wording013",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording014",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording016",
+      "group": "position-plus",
+      "original": [
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        6,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording018",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        3
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording019",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording020",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording023",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        6,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording024",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording025",
+      "group": "position-plus",
+      "original": [
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        5,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. nonpositive profile dimension"
+    },
+    {
+      "id": "wording026",
+      "group": "position-plus",
+      "original": [
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. recess must leave material below its floor"
+    },
+    {
+      "id": "wording027",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "wording028",
+      "group": "position-plus",
+      "original": [
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. boss wall must exceed 0.01 mm"
+    },
+    {
+      "id": "wording029",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "wording030",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording031",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        4,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. nonpositive profile dimension"
+    },
+    {
+      "id": "wording032",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "wording033",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        3
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording034",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "wording035",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "wording036",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording037",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "wording038",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording039",
+      "group": "position-plus",
+      "original": [
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. nonpositive profile dimension"
+    },
+    {
+      "id": "wording040",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        6,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording041",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording042",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. length must exceed 0.01 mm"
+    },
+    {
+      "id": "wording043",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording045",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording047",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        6,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording048",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        6,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording049",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        6,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording054",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording055",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        4,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording056",
+      "group": "position-plus",
+      "original": [
+        4,
+        3,
+        3
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "wording057",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. nonpositive profile dimension"
+    },
+    {
+      "id": "wording059",
+      "group": "position-plus",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        4,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. nonpositive profile dimension"
+    },
+    {
+      "id": "fresh13",
+      "group": "position-plus",
+      "original": [
+        3,
+        4
+      ],
+      "predicted": [
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "fresh17",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        6,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "fresh19",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        3
+      ],
+      "predicted": [
+        3,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. nonpositive profile dimension"
+    },
+    {
+      "id": "fresh22",
+      "group": "position-plus",
+      "original": [
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        6,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order006",
+      "group": "seat",
+      "original": [
+        5,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        6,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "order008",
+      "group": "seat",
+      "original": [
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        4,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order010",
+      "group": "seat",
+      "original": [
+        5,
+        3,
+        5
+      ],
+      "predicted": [
+        4,
+        4,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order016",
+      "group": "seat",
+      "original": [
+        5,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order024",
+      "group": "seat",
+      "original": [
+        5,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order025",
+      "group": "seat",
+      "original": [
+        5,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "order034",
+      "group": "seat",
+      "original": [
+        5,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "order035",
+      "group": "seat",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order042",
+      "group": "seat",
+      "original": [
+        5,
+        3,
+        4
+      ],
+      "predicted": [
+        5,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order043",
+      "group": "seat",
+      "original": [
+        3,
+        5,
+        4
+      ],
+      "predicted": [
+        3,
+        5,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "order044",
+      "group": "seat",
+      "original": [
+        4,
+        4,
+        3
+      ],
+      "predicted": null,
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Empty clause, duplicate angle or detached sign."
+    },
+    {
+      "id": "order047",
+      "group": "seat",
+      "original": [
+        3,
+        4,
+        5
+      ],
+      "predicted": [
+        3,
+        4,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "order0011",
+      "group": "relative-plus",
+      "original": [
+        3,
+        3
+      ],
+      "predicted": [
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "challenge0009",
+      "group": "challenge",
+      "original": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "predicted": [
+        6,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "challenge0015",
+      "group": "challenge",
+      "original": [
+        3,
+        3,
+        5,
+        4
+      ],
+      "predicted": [
+        6,
+        5,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "advanced0000",
+      "group": "advanced",
+      "original": [
+        3,
+        5,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        5,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "advanced0003",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        5,
+        5,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "advanced0007",
+      "group": "advanced",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0009",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        5,
+        4
+      ],
+      "predicted": [
+        3,
+        3,
+        6,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0010",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        6
+      ],
+      "predicted": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0014",
+      "group": "advanced",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0015",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "predicted": [
+        3,
+        4,
+        5,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0018",
+      "group": "advanced",
+      "original": [
+        3,
+        5,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        5,
+        3,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0022",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        6
+      ],
+      "predicted": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0035",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        6
+      ],
+      "predicted": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "advanced0038",
+      "group": "advanced",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0039",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        6,
+        5
+      ],
+      "predicted": [
+        3,
+        4,
+        3,
+        3,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. Link needs the same field on the preceding feature."
+    },
+    {
+      "id": "advanced0043",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        6
+      ],
+      "predicted": [
+        3,
+        4,
+        3,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "advanced0046",
+      "group": "advanced",
+      "original": [
+        3,
+        4,
+        6
+      ],
+      "predicted": [
+        3,
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "advanced0047",
+      "group": "advanced",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "fresh0000",
+      "group": "fresh",
+      "original": [
+        3,
+        4,
+        5
+      ],
+      "predicted": [
+        3,
+        4,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "fresh0001",
+      "group": "fresh",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "fresh0003",
+      "group": "fresh",
+      "original": [
+        3,
+        5,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "fresh0007",
+      "group": "fresh",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "fresh0008",
+      "group": "fresh",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "fresh0011",
+      "group": "fresh",
+      "original": [
+        3,
+        4,
+        5
+      ],
+      "predicted": [
+        3,
+        4,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. overlapping inner profiles"
+    },
+    {
+      "id": "fresh0012",
+      "group": "fresh",
+      "original": [
+        3,
+        5,
+        6
+      ],
+      "predicted": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "fresh0013",
+      "group": "fresh",
+      "original": [
+        3,
+        4,
+        5
+      ],
+      "predicted": [
+        3,
+        6,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "fresh0014",
+      "group": "fresh",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        5,
+        5,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "blind0000",
+      "group": "blind",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "blind0001",
+      "group": "blind",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "blind0006",
+      "group": "blind",
+      "original": [
+        3,
+        5,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "blind0007",
+      "group": "blind",
+      "original": [
+        3,
+        6,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "blind0010",
+      "group": "blind",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "blind0011",
+      "group": "blind",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        5,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "blind0015",
+      "group": "blind",
+      "original": [
+        3,
+        5,
+        4
+      ],
+      "predicted": [
+        3,
+        5,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. overlapping inner profiles"
+    },
+    {
+      "id": "blind0018",
+      "group": "blind",
+      "original": [
+        3,
+        4,
+        6
+      ],
+      "predicted": [
+        3,
+        6,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "blind0019",
+      "group": "blind",
+      "original": [
+        3,
+        4,
+        6
+      ],
+      "predicted": [
+        3,
+        6,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "frames0003",
+      "group": "frames",
+      "original": [
+        3,
+        4,
+        5,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        3,
+        6,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "frames0005",
+      "group": "frames",
+      "original": [
+        3,
+        5,
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        4,
+        5,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "frames0033",
+      "group": "frames",
+      "original": [
+        3,
+        5,
+        4,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        5,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "independent0001",
+      "group": "independent",
+      "original": [
+        3,
+        5
+      ],
+      "predicted": [
+        5,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "independent0004",
+      "group": "independent",
+      "original": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. inner profile must stay inside outer profile"
+    },
+    {
+      "id": "independent0008",
+      "group": "independent",
+      "original": [
+        3,
+        5,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        5,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "independent0009",
+      "group": "independent",
+      "original": [
+        3,
+        4,
+        5,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        5,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Child cuts inherit the parent's reflections."
+    },
+    {
+      "id": "independent0011",
+      "group": "independent",
+      "original": [
+        3,
+        5,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        5,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "independent0012",
+      "group": "independent",
+      "original": [
+        3,
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        4,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "independent0014",
+      "group": "independent",
+      "original": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "reflections0004",
+      "group": "reflections",
+      "original": [
+        3,
+        4
+      ],
+      "predicted": [
+        3,
+        4
+      ],
+      "hybrid_pass": false,
+      "pipeline": null,
+      "error": "Clarify unsupported or negated operations before proposing a part."
+    },
+    {
+      "id": "reflections0015",
+      "group": "reflections",
+      "original": [
+        3,
+        5
+      ],
+      "predicted": [
+        3,
+        5
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": null
+    },
+    {
+      "id": "axis_probe0003",
+      "group": "axis_probe",
+      "original": [
+        3,
+        5
+      ],
+      "predicted": [
+        5,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "axis_probe0004",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "axis_probe0005",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        5,
+        6
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Specify three stock dimensions."
+    },
+    {
+      "id": "axis_probe0007",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "axis_probe0009",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "axis_probe0010",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "axis_probe0011",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "Child cuts inherit the parent's reflections."
+    },
+    {
+      "id": "axis_probe0012",
+      "group": "axis_probe",
+      "original": [
+        3,
+        5,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        5,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "axis_probe0013",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        5,
+        4
+      ],
+      "predicted": [
+        3,
+        6,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No operation matches the written dimensions, angles and parent."
+    },
+    {
+      "id": "axis_probe0014",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "predicted": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    },
+    {
+      "id": "axis_probe0015",
+      "group": "axis_probe",
+      "original": [
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "predicted": [
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "hybrid_pass": true,
+      "pipeline": "gen2",
+      "error": "No valid generated program. child parent must be an earlier plain boss"
+    }
+  ]
+}

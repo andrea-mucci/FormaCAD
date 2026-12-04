@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind in ("gen3", "gen3-strict"):
+        from . import gen3
+
+        return gen3.load(strict=kind == "gen3-strict").inspect(prompt)
     if kind in ("gen2", "gen2-strict"):
         from . import gen2
 
@@ -151,6 +155,8 @@ def review(proposal, folder):
             "gen",
             "gen2",
             "gen2-strict",
+            "gen3",
+            "gen3-strict",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -211,6 +217,8 @@ def main():
             "gen",
             "gen2",
             "gen2-strict",
+            "gen3",
+            "gen3-strict",
             "frame",
             "frame-cnn",
             "frame-checked",

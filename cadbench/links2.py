@@ -105,13 +105,15 @@ def datasets():
     return result
 
 
-def train():
+def train(
+    *, dataset=datasets, seed=819, initial=m.WEIGHTS, weights=WEIGHTS, output=OUT / "links.json"
+):
     torch.set_num_threads(2)
-    torch.manual_seed(819)
-    random.seed(819)
+    torch.manual_seed(seed)
+    random.seed(seed)
     start = time.monotonic()
-    sets = datasets()
-    base = m.load()
+    sets = dataset()
+    base = m.load(initial)
     vocab = base.vocab.copy()
     for r in sets["train"]:
         for w in m.tokenize(r["text"], r["kind"])[0]:
@@ -125,9 +127,9 @@ def train():
     data = {k: m.tensors(v, vocab, base.outputs) for k, v in sets.items() if k != "test"}
     opt = torch.optim.AdamW(net.parameters(), lr=0.0002)
     report = dict(
-        seed=819,
+        seed=seed,
         parameters=sum(p.numel() for p in net.parameters()),
-        base=m.digest(m.WEIGHTS),
+        base=m.digest(initial),
         data={
             k: dict(
                 n=len(v), sha256=hashlib.sha256(json.dumps(v, sort_keys=True).encode()).hexdigest()
@@ -151,10 +153,10 @@ def train():
             best = row["validation"]["loss"]
             report["selected"] = i + 1
             torch.save(
-                dict(version=1, vocab=vocab, outputs=base.outputs, state=net.state_dict()), WEIGHTS
+                dict(version=1, vocab=vocab, outputs=base.outputs, state=net.state_dict()), weights
             )
-    report.update(seconds=time.monotonic() - start, sha256=m.digest(WEIGHTS))
-    parser = m.load(WEIGHTS)
+    report.update(seconds=time.monotonic() - start, sha256=m.digest(weights))
+    parser = m.load(weights)
     correct = rejected = 0
     for r in sets["test"]:
         try:
@@ -162,7 +164,8 @@ def train():
         except ValueError:
             rejected += 1
     report["test"] = dict(correct=correct, rejected=rejected, n=len(sets["test"]))
-    (OUT / "links.json").write_text(json.dumps(report, indent=2) + "\n")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

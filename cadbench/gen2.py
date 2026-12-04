@@ -17,6 +17,16 @@ class Parser:
         self.previous = gen.load()
         self.links = gen_model.load(links2.WEIGHTS)
 
+    def linear(self, text, proposal):
+        link = constraints2.parse(text)
+        if link is not None:
+            link["method"] = "linear grammar"
+            constraints2.apply(proposal, link)
+        return link
+
+    def translators(self):
+        return [("links2", self.links), ("gen1", self.previous.translator)]
+
     def finish(self, base, prompt, normalized, selectors, commands, route):
         a = deepcopy(base)
         generated = deepcopy(selectors)
@@ -25,15 +35,12 @@ class Parser:
         last = 0
         for text in commands:
             require(not gen.NEGATIVE.search(text), "Clarify the requested dimension relationship.")
-            link = constraints2.parse(text)
-            if link is not None:
-                link["method"] = "linear grammar"
-                constraints2.apply(a, link)
-            else:
+            link = self.linear(text, a)
+            if link is None:
                 # Use a fresh graph for each attempt. A rejected formula may
                 # already have merged parameters before a geometry guard fails.
                 errors = []
-                for method, model in [("links2", self.links), ("gen1", self.previous.translator)]:
+                for method, model in self.translators():
                     try:
                         link = dict(
                             model.translate(text, "link"), text=text, kind="link", method=method
@@ -64,6 +71,9 @@ class Parser:
 
     def inspect(self, prompt):
         normalized, commands, selectors, relative = self.previous.prepare(prompt)
+        return self.prepared(prompt, normalized, commands, selectors, relative)
+
+    def prepared(self, prompt, normalized, commands, selectors, relative):
         expanded = wording2.normalize(normalized)
         routes = [("generated", self.operations)]
         if not self.strict:
