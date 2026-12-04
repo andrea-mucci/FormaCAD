@@ -1,0 +1,1305 @@
+{
+  "route": "model9",
+  "trace": {
+    "operations": [
+      "plate",
+      "hole",
+      "rectangle",
+      "boss"
+    ],
+    "arguments": [
+      {
+        "owner": 0,
+        "field": "width",
+        "link": "copy",
+        "value": [
+          "146",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "depth",
+        "link": "copy",
+        "value": [
+          "78",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "thickness",
+        "link": "copy",
+        "value": [
+          "10",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "diameter",
+        "link": "copy",
+        "value": [
+          "12",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "-36",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "y",
+        "link": "copy",
+        "value": [
+          "7",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "0",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "length",
+        "link": "copy",
+        "value": [
+          "18",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "width",
+        "link": "copy",
+        "value": [
+          "12",
+          "mm"
+        ]
+      },
+      {
+        "owner": 3,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "36",
+          "mm"
+        ]
+      },
+      {
+        "owner": 3,
+        "field": "height",
+        "link": "copy",
+        "value": [
+          "5",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "y",
+        "link": "same1",
+        "value": null
+      },
+      {
+        "owner": 3,
+        "field": "y",
+        "link": "opposite1",
+        "value": null
+      },
+      {
+        "owner": 3,
+        "field": "diameter",
+        "link": "same1",
+        "value": null
+      }
+    ],
+    "evidence": {
+      "plate": [
+        0,
+        5
+      ],
+      "f1": [
+        44,
+        48
+      ],
+      "f2": [
+        68,
+        74
+      ],
+      "f3": [
+        107,
+        111
+      ],
+      "width": {
+        "value": [
+          6,
+          9
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "depth": {
+        "value": [
+          12,
+          14
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "thickness": {
+        "value": [
+          17,
+          19
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f1_diameter": {
+        "value": [
+          30,
+          32
+        ],
+        "unit": [
+          33,
+          35
+        ]
+      },
+      "f1_x": {
+        "value": [
+          53,
+          56
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f1_y": {
+        "value": [
+          58,
+          59
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f2_x": {
+        "value": [
+          77,
+          78
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f2_length": {
+        "value": [
+          86,
+          88
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f2_width": {
+        "value": [
+          95,
+          97
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f3_x": {
+        "value": [
+          114,
+          116
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f3_height": {
+        "value": [
+          124,
+          125
+        ],
+        "unit": [
+          20,
+          22
+        ]
+      },
+      "f2_y": {
+        "link": [
+          145,
+          163
+        ]
+      },
+      "f3_y": {
+        "link": [
+          180,
+          200
+        ]
+      },
+      "f3_diameter": {
+        "link": [
+          202,
+          236
+        ]
+      }
+    },
+    "interpreted_text": "Plate 146 x 78 x 10 mm. Put a 12 mm through hole at (-36, 7). Add a window X 0 length 18 width 12. Raise a boss X 36 height 5. For the window, Y linked to the hole. Set the boss Y opposite of the hole. Link the boss diameter to the hole.",
+    "pointers": {
+      "depth": {
+        "owner": 0,
+        "source": null,
+        "owners": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99983,
+        "sign_score": 0.99987
+      },
+      "f1_diameter": {
+        "owner": 1,
+        "source": null,
+        "owners": [
+          0.0,
+          0.99996,
+          0.0,
+          4e-05
+        ],
+        "sources": null,
+        "role_score": 0.99982,
+        "sign_score": 0.9999
+      },
+      "f3_diameter": {
+        "owner": 3,
+        "source": 1,
+        "owners": [
+          0.0,
+          0.0,
+          0.01627,
+          0.98373
+        ],
+        "sources": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "role_score": 0.99074,
+        "sign_score": 0.99956
+      },
+      "f3_height": {
+        "owner": 3,
+        "source": null,
+        "owners": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sources": null,
+        "role_score": 0.99906,
+        "sign_score": 0.99999
+      },
+      "f2_length": {
+        "owner": 2,
+        "source": null,
+        "owners": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99822,
+        "sign_score": 0.99988
+      },
+      "thickness": {
+        "owner": 0,
+        "source": null,
+        "owners": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.9997,
+        "sign_score": 0.99989
+      },
+      "width": {
+        "owner": 0,
+        "source": null,
+        "owners": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99983,
+        "sign_score": 0.99997
+      },
+      "f2_width": {
+        "owner": 2,
+        "source": null,
+        "owners": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99992,
+        "sign_score": 0.99941
+      },
+      "f1_x": {
+        "owner": 1,
+        "source": null,
+        "owners": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.99994,
+        "sign_score": 0.99998
+      },
+      "f2_x": {
+        "owner": 2,
+        "source": null,
+        "owners": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.97754,
+        "sign_score": 0.99996
+      },
+      "f3_x": {
+        "owner": 3,
+        "source": null,
+        "owners": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "sources": null,
+        "role_score": 0.95448,
+        "sign_score": 0.99999
+      },
+      "f1_y": {
+        "owner": 1,
+        "source": null,
+        "owners": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "sources": null,
+        "role_score": 0.9993,
+        "sign_score": 1.0
+      },
+      "f2_y": {
+        "owner": 2,
+        "source": 1,
+        "owners": [
+          0.0,
+          0.0,
+          0.99009,
+          0.00991
+        ],
+        "sources": [
+          0.0,
+          0.99999,
+          1e-05,
+          0.0
+        ],
+        "role_score": 0.99861,
+        "sign_score": 0.99859
+      },
+      "f3_y": {
+        "owner": 3,
+        "source": 1,
+        "owners": [
+          0.0,
+          0.0,
+          0.17641,
+          0.82359
+        ],
+        "sources": [
+          0.0,
+          0.99989,
+          0.0001,
+          0.0
+        ],
+        "role_score": 0.99627,
+        "sign_score": 0.99983
+      }
+    }
+  },
+  "request": {
+    "parameters": {
+      "width": 146.0,
+      "depth": 78.0,
+      "thickness": 10.0,
+      "f1_diameter": 12.0,
+      "f1_x": -36.0,
+      "f1_y": 7.0,
+      "f2_x": 0.0,
+      "f2_length": 18.0,
+      "f2_width": 12.0,
+      "f3_x": 36.0,
+      "f3_height": 5.0
+    },
+    "features": [
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "length": "f2_length",
+        "width": "f2_width"
+      },
+      {
+        "kind": "boss",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "height": "f3_height"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      },
+      "f3_y": {
+        "source": "f1_y",
+        "scale": -1,
+        "offset": 0
+      },
+      "f3_diameter": {
+        "source": "f1_diameter",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "field": "width",
+      "source": "146 mm"
+    },
+    {
+      "parameter": "depth",
+      "field": "depth",
+      "source": "78 mm"
+    },
+    {
+      "parameter": "thickness",
+      "field": "thickness",
+      "source": "10 mm"
+    },
+    {
+      "parameter": "f1_diameter",
+      "field": "f1_diameter",
+      "source": "12 mm"
+    },
+    {
+      "parameter": "f1_x",
+      "field": "f1_x",
+      "source": "-36 mm"
+    },
+    {
+      "parameter": "f1_y",
+      "field": "f1_y",
+      "source": "7 mm"
+    },
+    {
+      "parameter": "f2_x",
+      "field": "f2_x",
+      "source": "0 mm"
+    },
+    {
+      "parameter": "f2_length",
+      "field": "f2_length",
+      "source": "18 mm"
+    },
+    {
+      "parameter": "f2_width",
+      "field": "f2_width",
+      "source": "12 mm"
+    },
+    {
+      "parameter": "f3_x",
+      "field": "f3_x",
+      "source": "36 mm"
+    },
+    {
+      "parameter": "f3_height",
+      "field": "f3_height",
+      "source": "5 mm"
+    }
+  ],
+  "questions": [],
+  "warnings": [
+    "Check which feature owns each dimension and which earlier field drives each link. The highlighted words describe the original prediction."
+  ],
+  "source": "cross-feature pointer transformer",
+  "reading": null,
+  "support": [
+    "cross-feature pointer transformer"
+  ],
+  "geometry": {
+    "volume_mm3": 111154.51332235383,
+    "bounds_mm": [
+      -73.0,
+      -39.0,
+      0.0,
+      73.0,
+      39.0,
+      15.0
+    ],
+    "faces": 13
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "prompt": "Plate 146 x 78 x 10 mm. Put a 12 mm through hole at (-36, 7). Add a window X 0 length 18 width 12. Raise a boss X 36 height 5. For the window, Y linked to the hole. Set the boss Y opposite of the hole. Link the boss diameter to the hole.",
+  "mode": "gen9",
+  "review_required": true,
+  "candidates": [
+    {
+      "route": "model9",
+      "trace": {
+        "operations": [
+          "plate",
+          "hole",
+          "rectangle",
+          "boss"
+        ],
+        "arguments": [
+          {
+            "owner": 0,
+            "field": "width",
+            "link": "copy",
+            "value": [
+              "146",
+              "mm"
+            ]
+          },
+          {
+            "owner": 0,
+            "field": "depth",
+            "link": "copy",
+            "value": [
+              "78",
+              "mm"
+            ]
+          },
+          {
+            "owner": 0,
+            "field": "thickness",
+            "link": "copy",
+            "value": [
+              "10",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "diameter",
+            "link": "copy",
+            "value": [
+              "12",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "-36",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "y",
+            "link": "copy",
+            "value": [
+              "7",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "0",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "length",
+            "link": "copy",
+            "value": [
+              "18",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "width",
+            "link": "copy",
+            "value": [
+              "12",
+              "mm"
+            ]
+          },
+          {
+            "owner": 3,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "36",
+              "mm"
+            ]
+          },
+          {
+            "owner": 3,
+            "field": "height",
+            "link": "copy",
+            "value": [
+              "5",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "y",
+            "link": "same1",
+            "value": null
+          },
+          {
+            "owner": 3,
+            "field": "y",
+            "link": "opposite1",
+            "value": null
+          },
+          {
+            "owner": 3,
+            "field": "diameter",
+            "link": "same1",
+            "value": null
+          }
+        ],
+        "evidence": {
+          "plate": [
+            0,
+            5
+          ],
+          "f1": [
+            44,
+            48
+          ],
+          "f2": [
+            68,
+            74
+          ],
+          "f3": [
+            107,
+            111
+          ],
+          "width": {
+            "value": [
+              6,
+              9
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "depth": {
+            "value": [
+              12,
+              14
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "thickness": {
+            "value": [
+              17,
+              19
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f1_diameter": {
+            "value": [
+              30,
+              32
+            ],
+            "unit": [
+              33,
+              35
+            ]
+          },
+          "f1_x": {
+            "value": [
+              53,
+              56
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f1_y": {
+            "value": [
+              58,
+              59
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f2_x": {
+            "value": [
+              77,
+              78
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f2_length": {
+            "value": [
+              86,
+              88
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f2_width": {
+            "value": [
+              95,
+              97
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f3_x": {
+            "value": [
+              114,
+              116
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f3_height": {
+            "value": [
+              124,
+              125
+            ],
+            "unit": [
+              20,
+              22
+            ]
+          },
+          "f2_y": {
+            "link": [
+              145,
+              163
+            ]
+          },
+          "f3_y": {
+            "link": [
+              180,
+              200
+            ]
+          },
+          "f3_diameter": {
+            "link": [
+              202,
+              236
+            ]
+          }
+        },
+        "interpreted_text": "Plate 146 x 78 x 10 mm. Put a 12 mm through hole at (-36, 7). Add a window X 0 length 18 width 12. Raise a boss X 36 height 5. For the window, Y linked to the hole. Set the boss Y opposite of the hole. Link the boss diameter to the hole.",
+        "pointers": {
+          "depth": {
+            "owner": 0,
+            "source": null,
+            "owners": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99983,
+            "sign_score": 0.99987
+          },
+          "f1_diameter": {
+            "owner": 1,
+            "source": null,
+            "owners": [
+              0.0,
+              0.99996,
+              0.0,
+              4e-05
+            ],
+            "sources": null,
+            "role_score": 0.99982,
+            "sign_score": 0.9999
+          },
+          "f3_diameter": {
+            "owner": 3,
+            "source": 1,
+            "owners": [
+              0.0,
+              0.0,
+              0.01627,
+              0.98373
+            ],
+            "sources": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "role_score": 0.99074,
+            "sign_score": 0.99956
+          },
+          "f3_height": {
+            "owner": 3,
+            "source": null,
+            "owners": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "sources": null,
+            "role_score": 0.99906,
+            "sign_score": 0.99999
+          },
+          "f2_length": {
+            "owner": 2,
+            "source": null,
+            "owners": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99822,
+            "sign_score": 0.99988
+          },
+          "thickness": {
+            "owner": 0,
+            "source": null,
+            "owners": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.9997,
+            "sign_score": 0.99989
+          },
+          "width": {
+            "owner": 0,
+            "source": null,
+            "owners": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99983,
+            "sign_score": 0.99997
+          },
+          "f2_width": {
+            "owner": 2,
+            "source": null,
+            "owners": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99992,
+            "sign_score": 0.99941
+          },
+          "f1_x": {
+            "owner": 1,
+            "source": null,
+            "owners": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.99994,
+            "sign_score": 0.99998
+          },
+          "f2_x": {
+            "owner": 2,
+            "source": null,
+            "owners": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.97754,
+            "sign_score": 0.99996
+          },
+          "f3_x": {
+            "owner": 3,
+            "source": null,
+            "owners": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "sources": null,
+            "role_score": 0.95448,
+            "sign_score": 0.99999
+          },
+          "f1_y": {
+            "owner": 1,
+            "source": null,
+            "owners": [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "sources": null,
+            "role_score": 0.9993,
+            "sign_score": 1.0
+          },
+          "f2_y": {
+            "owner": 2,
+            "source": 1,
+            "owners": [
+              0.0,
+              0.0,
+              0.99009,
+              0.00991
+            ],
+            "sources": [
+              0.0,
+              0.99999,
+              1e-05,
+              0.0
+            ],
+            "role_score": 0.99861,
+            "sign_score": 0.99859
+          },
+          "f3_y": {
+            "owner": 3,
+            "source": 1,
+            "owners": [
+              0.0,
+              0.0,
+              0.17641,
+              0.82359
+            ],
+            "sources": [
+              0.0,
+              0.99989,
+              0.0001,
+              0.0
+            ],
+            "role_score": 0.99627,
+            "sign_score": 0.99983
+          }
+        }
+      },
+      "request": {
+        "parameters": {
+          "width": 146.0,
+          "depth": 78.0,
+          "thickness": 10.0,
+          "f1_diameter": 12.0,
+          "f1_x": -36.0,
+          "f1_y": 7.0,
+          "f2_x": 0.0,
+          "f2_length": 18.0,
+          "f2_width": 12.0,
+          "f3_x": 36.0,
+          "f3_height": 5.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "length": "f2_length",
+            "width": "f2_width"
+          },
+          {
+            "kind": "boss",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f3_x",
+            "y": "f3_y",
+            "diameter": "f3_diameter",
+            "height": "f3_height"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          },
+          "f3_y": {
+            "source": "f1_y",
+            "scale": -1,
+            "offset": 0
+          },
+          "f3_diameter": {
+            "source": "f1_diameter",
+            "scale": 1,
+            "offset": 0
+          }
+        }
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "field": "width",
+          "source": "146 mm"
+        },
+        {
+          "parameter": "depth",
+          "field": "depth",
+          "source": "78 mm"
+        },
+        {
+          "parameter": "thickness",
+          "field": "thickness",
+          "source": "10 mm"
+        },
+        {
+          "parameter": "f1_diameter",
+          "field": "f1_diameter",
+          "source": "12 mm"
+        },
+        {
+          "parameter": "f1_x",
+          "field": "f1_x",
+          "source": "-36 mm"
+        },
+        {
+          "parameter": "f1_y",
+          "field": "f1_y",
+          "source": "7 mm"
+        },
+        {
+          "parameter": "f2_x",
+          "field": "f2_x",
+          "source": "0 mm"
+        },
+        {
+          "parameter": "f2_length",
+          "field": "f2_length",
+          "source": "18 mm"
+        },
+        {
+          "parameter": "f2_width",
+          "field": "f2_width",
+          "source": "12 mm"
+        },
+        {
+          "parameter": "f3_x",
+          "field": "f3_x",
+          "source": "36 mm"
+        },
+        {
+          "parameter": "f3_height",
+          "field": "f3_height",
+          "source": "5 mm"
+        }
+      ],
+      "questions": [],
+      "warnings": [
+        "Check which feature owns each dimension and which earlier field drives each link. The highlighted words describe the original prediction."
+      ],
+      "source": "cross-feature pointer transformer",
+      "reading": null,
+      "support": [
+        "cross-feature pointer transformer"
+      ],
+      "geometry": {
+        "volume_mm3": 111154.51332235383,
+        "bounds_mm": [
+          -73.0,
+          -39.0,
+          0.0,
+          73.0,
+          39.0,
+          15.0
+        ],
+        "faces": 13
+      },
+      "initial_rank": 1,
+      "id": 1,
+      "prompt": "Plate 146 x 78 x 10 mm. Put a 12 mm through hole at (-36, 7). Add a window X 0 length 18 width 12. Raise a boss X 36 height 5. For the window, Y linked to the hole. Set the boss Y opposite of the hole. Link the boss diameter to the hole.",
+      "mode": "gen9",
+      "review_required": true
+    }
+  ],
+  "clarification": null,
+  "selection": {
+    "attempted": 3,
+    "distinct": 1,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "cross-feature pointer transformer",
+    "rejected": [
+      {
+        "source": "multi-feature program",
+        "stage": "decode",
+        "error": "Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature."
+      },
+      {
+        "source": "whole program",
+        "stage": "decode",
+        "error": "Specify a plate, one centered through feature, optional pattern and optional exterior finish."
+      },
+      {
+        "source": "original/generated",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      },
+      {
+        "source": "original/legacy",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      },
+      {
+        "source": "segmentation",
+        "stage": "parse",
+        "error": "Specify a plate and fully dimensioned features."
+      },
+      {
+        "source": "partition 1/generated",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      },
+      {
+        "source": "partition 1/legacy",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      }
+    ]
+  },
+  "policy": {
+    "action": "pass",
+    "evidence": [],
+    "conflicts": {},
+    "removed": [],
+    "learned": {
+      "decision": "pass",
+      "reason": "no competing choices"
+    }
+  }
+}

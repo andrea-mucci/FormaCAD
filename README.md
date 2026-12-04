@@ -2,6 +2,26 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-9 results and reproduction](GEN9.md)** · [Cross-feature attention](MODEL9.md) · [Human training data](HUMAN9.md) · [Wording and reference tests](WORDING9.md)
+
+Gen-9 can assign a dimension to a feature mentioned several sentences earlier. In the [editable example](results/gen9/demo/part.FCStd), moving a hole moves a window with it and a boss in the opposite direction. The [offline editor](results/gen9/linked/review.html) highlights the field, its owner and its source. Download the page to try it.
+
+The combined pipeline verified **20/34 new descriptions**, up from 9/34 with Gen-8. Correct editable links rose from 14/46 to 31/46. It blocked all 20 new controls and retained 128/128 earlier synthetic designs. The new prompts were AI-written variations on ten layouts. Only half of the new conversational requests passed.
+
+After [local setup](#run-locally), use `gen9` for the combined pipeline or `gen9-whole` to isolate the new reader. Automatic mode is unchanged.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+prompt=$("$py" -c 'from cadbench.example9 import PART; print(PART)')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen9 --output runs/my-gen9
+"$py" scripts/gen9-report.py runs/gen9-results.html
+```
+
+Review each dimension and dependency before export. The released reader trained on synthetic pairs. Historical human writing was used in separate terminology experiments. The [private workflow](HUMAN9.md) supports original descriptions and evaluation on independent writers.
+
+## Gen-8
+
 **[Gen-8 results and reproduction](GEN8.md)** · [Conversational reader](MODEL8.md) · [Wording evaluation](WORDING8.md) · [Private annotations](HUMAN8.md)
 
 Gen-8 learns which words describe each operation, dimension and live link. In the [editable example](results/gen8/demo/part.FCStd), a window follows the Y coordinate of a through hole. The [offline review page](results/gen8/linked/review.html) highlights the words behind each assignment. Download the page to try an edit.

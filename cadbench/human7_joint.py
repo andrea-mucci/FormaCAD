@@ -78,10 +78,10 @@ class Classifier(nn.Module):
         return self.out(pooled)
 
 
-def fit(base, vocab, rows, seed, update, epochs=EPOCHS):
+def fit(base, vocab, rows, seed, update, epochs=EPOCHS, *, classifier=Classifier):
     require(rows and all(r["split"] == "train" for r in rows), "Training split only")
     torch.manual_seed(seed)
-    model = Classifier(base, update).train()
+    model = classifier(base, update).train()
     x = encode([r["text"] for r in rows], vocab)
     y = torch.tensor([h.LABELS.index(r["label"]) for r in rows])
     opt = torch.optim.AdamW(

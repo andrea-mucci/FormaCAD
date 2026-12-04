@@ -98,6 +98,10 @@ def check_spans(row):
 
 
 def validate(record, split):
+    return reviewed(record, split, model8, check_spans)
+
+
+def reviewed(record, split, reader, check):
     # Keep all original test descriptions, including ones the tokenizer cannot represent.
     require(isinstance(record, dict), "Expected a private contribution")
     if split == "test":
@@ -114,11 +118,11 @@ def validate(record, split):
     row = {k: source[k] for k in ("text", "request")}
     if split == "train":
         require(
-            not model8.BLOCK.search(row["text"]),
+            not reader.BLOCK.search(row["text"]),
             "The reader always blocks this wording. Keep it for error analysis outside training.",
         )
         row["spans"] = record["spans"]
-        check_spans(row)
+        check(row)
     return source, row
 
 
@@ -133,16 +137,16 @@ def words(row):
     return tuple(t.word for t in model8.scan(row["text"]))
 
 
-def check_inputs(synthetic, train, test):
+def check_inputs(synthetic, train, test, tokenize=words):
     """Check both fitted vocabularies. Different words may share an unknown embedding."""
     public_vocab = set().union(*synthetic)
-    private = [words(row) for row in train]
+    private = [tokenize(row) for row in train]
 
     def check(vocab, training):
         seen = set(training)
         for row in test:
             try:
-                tokens = words(row)
+                tokens = tokenize(row)
             except ValueError:
                 continue
             encoded = tuple(t if t in vocab else None for t in tokens)
@@ -153,6 +157,10 @@ def check_inputs(synthetic, train, test):
 
 
 def collect(train, test):
+    return partition(train, test, public_rows(), model8_train.public_rows(), validate, words)
+
+
+def partition(train, test, public_rows, synthetic_rows, validator, tokenize):
     seen = set()
     public = set()
 
@@ -161,12 +169,12 @@ def collect(train, test):
         if row.get("request"):
             public.add(old.graph_key(row["request"]))
 
-    for row in public_rows():
+    for row in public_rows:
         remember(row)
     synthetic = []
-    for row in model8_train.public_rows():
+    for row in synthetic_rows:
         remember(row)
-        synthetic.append(words(row))
+        synthetic.append(tokenize(row))
     owners = {}
     groups = {"train": [], "test": []}
     for split, paths in (("train", train), ("test", test)):
@@ -176,7 +184,7 @@ def collect(train, test):
                     if not line.strip():
                         continue
                     require(len(line) <= 64000, "Oversized contribution")
-                    source, row = validate(
+                    source, row = validator(
                         json.loads(line, object_pairs_hook=old.unique_object), split
                     )
                     key = old.wording(row["text"])
@@ -195,7 +203,7 @@ def collect(train, test):
                         )
                     groups[split].append(row)
     require(all(groups.values()), "Supply independent training and test records")
-    check_inputs(synthetic, groups["train"], groups["test"])
+    check_inputs(synthetic, groups["train"], groups["test"], tokenize)
     return groups["train"], groups["test"]
 
 

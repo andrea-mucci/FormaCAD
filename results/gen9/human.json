@@ -1,0 +1,4408 @@
+{
+  "added": 37,
+  "baseline_sha256": {
+    "gen5": "30132169d29f31ac668b32655971ce2f8e8d717817584403933e67b07a09d7c9",
+    "gen7": "242c75bc9f6b482f937c565e24e13b1f0db820895e64d27a9a76bad2d25d3574"
+  },
+  "cadquery_revision": "184a985066284c3895dc58499c0b6bcafaaaa15f",
+  "decisions": [
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "5b06aae7ec2be8e6990532bc3e4b9b23de044d5fa1604688c2d511ada92c91e1"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "9c53da7c1a9ea933dc4f3c5dcc27bb16f305f7d50ffc7a7bb0a300da7baa0721"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": false
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "41c91e1ddc54f8630f5dd6e209ac72ff73438a685effd4c908d786eaba34fdfd"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "7b9e99afd9b3593ef643b280a71da2cb11a7f3ac7e45e99664d8a19ab0766f42"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "37ceae88635dc92b9188954e60eda24b54940f32e96f534e3e873966ce00394a"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "hole",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "hole",
+          "offer": false
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "hole",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        }
+      },
+      "split": "test",
+      "text_sha256": "aa55deb2bab1d64353900c8e6b74a29e8a241f1073d52874ada3bda9818814fc"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen5": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": false
+        },
+        "gen7": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "0e7cba7dc8706879ddc58403468190f8dd97d6c4efc8dbbdf5006f5be8fb5ab2"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "shell",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "shell",
+          "offer": false
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "shell",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "shell",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "shell",
+          "offer": false
+        }
+      },
+      "split": "test",
+      "text_sha256": "f191b1bcabed9d0841c141732bd352fb075a65f739185c9551ea206c53d909de"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "shell",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "shell",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "8ec449eefa38d1d23207ed9e5fa9d6c0f9e48a3ce592d19a540c7ee28a2665e0"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "d7134cd0686482d1d77c9a4bfe0f73f7ecfc47f95fe2aa52e4faec622d067141"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "sweep",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "sweep",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "sweep",
+          "offer": false
+        }
+      },
+      "split": "test",
+      "text_sha256": "dbad7fed81ef297be3b871b7726fa5b7caf5c8c0ea517d2b53b64884a5ae5bac"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "mirror",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "mirror",
+          "offer": false
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "mirror",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "mirror",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "mirror",
+          "offer": false
+        }
+      },
+      "split": "test",
+      "text_sha256": "b688db7a026f1922b5657dbd5b81e422806aa0ab2d1c0d34158ae6d192edce16"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "3503c5340c455824047c12a011d8afa97f22f7530053938d93dca1635020e0be"
+    },
+    {
+      "expected": "hole",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "891fd459942dd024527d2d31f817da3c2bca0d0a6def481527a66e510bf82ea6"
+    },
+    {
+      "expected": "hole",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "extrusion",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "8ccbca48534b06c2a74d9cf74463e31ba74191aa9d8eb04f240041c61a428ff7"
+    },
+    {
+      "expected": "shell",
+      "models": {
+        "expanded": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen5": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "a0b1fa80bc25e57e6ce9f1cb62529dbd240a64cf08c68f34d5cdcc8230148d63"
+    },
+    {
+      "expected": "shell",
+      "models": {
+        "expanded": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "shell",
+          "masked": "revolve",
+          "offer": false
+        },
+        "gen5": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "shell",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "8b963667eee771c01285a80fee1e65a04be7b2d1020991c6cc2bdb5d71347e1c"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "loft",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "loft",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen7": {
+          "label": "loft",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "07f7b13c81eb0a7d03e48500e3a4e4a81d9f30cd03cc8a0c6b024c8d3ff15750"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "loft",
+          "masked": "hole",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen5": {
+          "label": "loft",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen7": {
+          "label": "loft",
+          "masked": "sweep",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "f28da84a6e93fbd176e4c56afeccbf8b4389c790da979bda5b296dae7d7caa20"
+    },
+    {
+      "expected": "hole",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "96038fc479a84f58d976bac5d9c9db64420c97c8a685befa473d65266bb41c80"
+    },
+    {
+      "expected": "hole",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "18b8cbcc131a2407ab8826f119b381efa0d12f68bc04755521a8d059ad72103a"
+    },
+    {
+      "expected": "hole",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "81f3c3df88155eb5f458e1a57eb72eeea4fd6aa0e39abe6a2805748da8a70930"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "6c97ffeb9bea058548e3b5cc3ae11f409af1b0f650ad09d0d2513180fdc42f85"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": true
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "154494c7ee6739745e62bfa892d7e4e1d7debf978619a6400f58b097e927d780"
+    },
+    {
+      "expected": "hole",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": false
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "mirror",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "mirror",
+          "offer": false
+        }
+      },
+      "split": "test",
+      "text_sha256": "b015334410de7239eed01ef37967f5a0648c47f404feda0b580d9eb762b4b9ef"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "6ec839d8cfc716dd889d5a2eb9e86bbe425e9ae4e7ec847a1d6d9b9ef0fb38eb"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "431212bcc07765db33e8023aa3db8d58b7054d4a0e247335ebe7cdb581a01899"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "test",
+      "text_sha256": "e25fffaf8e2336ba01f69a42841530bcc735c3c223e2c9a0a60a78ad3925a2bc"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "50207f89bfe08078fe2b61ab46862a290e8cc0ddb5ad9ec6ee9d9519e641e440"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "b8a2d0fd5ed2c7a0dd3bd560e769a509ae2825a8803c02b4de1347095b8105a0"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "ea56184ccc1a82d90110e6f4982fef1b0cd367a8455ac70980aca74238ceddcf"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "64b7d2c2d04e63831edc60b4132665c0e8152231ab1ac50177579df53fa5bab9"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "da6b1f4ee886d8fa61e1cf5c4437c6552796bbd650269fdf0e341976ab03847c"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "loft",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "loft",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "loft",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "loft",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "loft",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "63492a511186178502d10601c687e549b35042fe126404b73401290b9c9718f6"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "83f665a4bc6352cf11b5384f22f698c9fdc68ff7fccded9ec8db5b9fbbcb1108"
+    },
+    {
+      "expected": "shell",
+      "models": {
+        "expanded": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen5": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "cf7e78711a87dd1f35787b71169706bb847db810415b77ddb6987987ca39f1ce"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "7a0000d5d431bc01aff0c0b60bec6251a485bc4ceb4f83528e4555e198d465f4"
+    },
+    {
+      "expected": "hole",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "shell",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen7": {
+          "label": "hole",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "cc05dcb7eadd79bfb87bb344d32ee9a8190f02c78724f72ab6a77fb190d8c191"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "afb632046a974425728c935500107e94f79927ae07767ba9487898e7afd3a227"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": false
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "fd9e209f042a6d8d156267e959ad72191dd99261ab9c495ff2712b6c1f00f434"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "e798017cf395efa365b91187f102db826149e83f78db514f3b47153ce6832d90"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "3d38f7a8d3ca52b677269453e389a13d6f6fe17079c43e58cec701559c9f5c78"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "d231277eea2c87d94e823ef6456fdef899bf465ae278aa06b1a1e1c5c874f032"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "shell",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "shell",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "shell",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "ed4354fcc2c7a08fec785ad545c6e199191c814010c620f0f186ff57fb581da4"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "loft",
+          "masked": "loft",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "loft",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "loft",
+          "masked": "loft",
+          "offer": true
+        },
+        "gen7": {
+          "label": "loft",
+          "masked": "loft",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "loft",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "1f094c3e1f785f1352fc1c9f08a626fd18e6a6218a7506643a92772b9bdf8e90"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "loft",
+          "masked": "loft",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "loft",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen5": {
+          "label": "loft",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "loft",
+          "masked": "loft",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "loft",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "27f7f92580bac4872eedc67d579ce82c0e2e500eeda04a9a63cb54ff6e40858c"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "hole",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "shell",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "shell",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "shell",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "shell",
+          "offer": false
+        }
+      },
+      "split": "external",
+      "text_sha256": "8a3e1caa5cddc7340b54beb9f97103c876eaab9b921016f30c79b52850729008"
+    },
+    {
+      "expected": "shell",
+      "models": {
+        "expanded": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen5": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "c979b33d442a2481a0e2c3347d860b29ecd2bc27939596840a9d5776264e440f"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "shell",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "external",
+      "text_sha256": "7fecec2b159e27a6621d713bb350e4db345ea32008e3f5356f364f990959f709"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "0eab62de64ef96d276648447168319df4007aa1407c9773384b500bd24d20923"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "e991c9b59bb6996de08a0139bc51bfea7359db67caccc57126718afaa0229657"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "f406b8585c96e465faf0f7dda0a891ab403bdf43f76f68fcc6325b4a2092b062"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "e396be4a4ebf98ce5b5cd5176a1c9d20bcaf376614bf8a71875f157537d91493"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "e9ad307a20cc7f5ea666894e72f7f702652337926ccaf71fe85c34745bc54903"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "86a5fcdc3c963cf58c7f949dceefac95da4751d647a7680b1de86aae271259b2"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "shell",
+          "masked": "shell",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "6f8e7841dad943f41bdea6c719857f9046664665bae9d6ca10010052365ec265"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "fillet",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "fillet",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "fillet",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "6510b5139d90b990132f2ff6b6b868970fc9bf54f00327da1913b67984866b80"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "hole",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "78802e3b7a58e3d9b0611b6ff786f1ca561a501a0d38428e0ddfb9620737fd1f"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "extrusion",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "757a3f8478641dbd2586baa47c50672c7ad890cae0eaa0026586f29e33782e84"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "5d43d7c50ba4ed2b6808cefcf5c4729c8dbef9c10ead3cdf2778ed1cb1c826ca"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "c4c7cdb263aa63fd404853c5c6b7ae94bd2d64316d600eef5fabbe91a1208eb4"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "chamfer",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "5a6f9add0fe00b96006bdae3655befebfe28bafad5b32784da84773851372f2a"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "aa294dbcbf9fbc3df13785eb1dd8de006b450db269c6d74ac0f22de746684088"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "881250950f5f0af4f0ee0aae98b5869ac4a33f7c6c5d7d7fbdd78ef134544fdf"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "87a510ab4a129553282d52f4ed2753527ac06742bed31a82d972101aa33177a4"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "ee8b598b9ff846d102762ef1eb97d681dc86c26d7e762af679ea819ad90425b9"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "d3ce458c9cbcb23116feb58dbdb66171472e262c97ed4015f00dba695fb398a3"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "16d611c3d74d457e893c12296281f5b42d4776655d9cfe1f7a301165362a1173"
+    },
+    {
+      "expected": "sweep",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "revolve",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "revolve",
+          "offer": false
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "62d33600f4fd713332311b29a027be886d8ab5902d9cbfdded00494dd4fe57a4"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "9852d53894c1875757df14ecd4736fbaf21ce70eaca195bc950de2701a1c3321"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": false
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "fc4eabc800ea72234cd41a3d8a276f90a65232edc7cca7266eba1156979a2268"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        }
+      },
+      "split": "occt_test",
+      "text_sha256": "d8c8ad3b3c9718d52069f2908b34b70a48b3f670a239784eb11991b5dd833f5d"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "a91984c581e8db8092227777b0689dcb8729f4cbe5d6b7801e922ce60f46d929"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "17cd41978c477944403bed0c88be394eb9df00f1c0fa966f2b2a6c43dcdf52f6"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "221eedda91bc3488456a53e1cddf1f70606cb8fa41bb9e91f3af01989a9986a9"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "6b73067a7d9dfabb70c3c4e410beecdf3dbf462233c4f81d4b5bee1a5680f45b"
+    },
+    {
+      "expected": "extrusion",
+      "models": {
+        "expanded": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "9e357725f02adaa7f4c5c72dfe8c8a2a18675c71cc761f4cad9fa763d4ac4787"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "c6f2ed9f68389866b751b0f602315aa0c765f9ab32bdf539a877035e2bce651a"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "fillet",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "f478968095b4490bbff3e974d4cbe21d0f719c16c3815e97e573b73daa43d1e7"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": false
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "09b02ac3457977a51f07e34338d15c3c961bcd2515407629170284d82d77b6a2"
+    },
+    {
+      "expected": "revolve",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "revolve",
+          "masked": "shell",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "eee82c1bd4e2c209ffd61baef0b987e584c3fdca141586c8f169c7db488bac60"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "loft",
+          "masked": "loft",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen5": {
+          "label": "hole",
+          "masked": "hole",
+          "offer": false
+        },
+        "gen7": {
+          "label": "loft",
+          "masked": "loft",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "d2d8e37a89f3c803622cfc4031c4358cf6bd047ff51ac03d438cd0b8d3cff349"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "441be90a8e2e82f9d01968bcc702313f22898c4ef1fb18d745670c8fcb2b809a"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": true
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "be634c690e2bd9f89e46904611e624517f79bd274b285faee760980842c658a0"
+    },
+    {
+      "expected": "loft",
+      "models": {
+        "expanded": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": false
+        },
+        "gen5": {
+          "label": "shell",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen7": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "revolve",
+          "masked": "revolve",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "5da9e69a780c30c75171650327a7c8cb746e7c3db4aada5f5b1887d8c2720da1"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "loft",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "4214a1585bbc765c4a003d300b7b8986d5c2d04225401ed8c14e6d349a96879f"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "946cb2942ca6e6cb5d18c9c6794a79e2205e423aded5a7c118a0fbecde2fc097"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "a5999488c7a7d64fffbe6123b4081c4b1ec348f444e3fc99a380c3a01befabd8"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "extrusion",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "chamfer",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "ef6c85747823464adea443d6a2925b9e60b7da32d12566af46ef778e53bc7b4c"
+    },
+    {
+      "expected": "chamfer",
+      "models": {
+        "expanded": {
+          "label": "chamfer",
+          "masked": "sweep",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "chamfer",
+          "masked": "fillet",
+          "offer": true
+        },
+        "gen5": {
+          "label": "chamfer",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen7": {
+          "label": "chamfer",
+          "masked": "sweep",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "chamfer",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "72dc4f848ea92ace8d4772fe9b77599ac4e3a3af7abf66385895d04048711d5d"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": true
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "hole",
+          "offer": true
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "loft",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "8cb7d13d2b5040caedd63211988256ebd98f550d0e69bc34d5ffae69273c1196"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen5": {
+          "label": "extrusion",
+          "masked": "extrusion",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "619876bf2f628d4517831594dfa40479cc3e0210cc838498d787915401a39fbb"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "832f91b38b70c06249e08ec890872f17ecb12957511b34da32f2de7f7012ed32"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "revolve",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "revolve",
+          "offer": true
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "revolve",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "revolve",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "revolve",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "25912fe40e14c4316318d7af9f084eea051efbf5572d8add8f52239f411c7064"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen5": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "gen7": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "sweep",
+          "masked": "sweep",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "5e8793f2e3374280e82bb5709594705e00be6bbaab3a8a5c23f21f41b6ee55a7"
+    },
+    {
+      "expected": "fillet",
+      "models": {
+        "expanded": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "expanded_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen5": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "gen7": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        },
+        "old_masked": {
+          "label": "fillet",
+          "masked": "fillet",
+          "offer": false
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "55aa461cb994034125e621b8896f152f4dda8cfe844c2952e884f878ed78954e"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "d9fc85f72a88432bedc313e325add6ab948a9f6b9995794593ecfe9d15b608d4"
+    },
+    {
+      "expected": "mirror",
+      "models": {
+        "expanded": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "expanded_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen5": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "gen7": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        },
+        "old_masked": {
+          "label": "mirror",
+          "masked": "mirror",
+          "offer": true
+        }
+      },
+      "split": "new_occt",
+      "text_sha256": "042f765a80cd109e86140603c0345e26f7eee1468d797eb7ce941f013291dc6e"
+    }
+  ],
+  "occt_revision": "628c0211d53c7fe1036a85e7a7b2b067c9c50f7a",
+  "previous_manifest_sha256": "9aabbd857dd9f91e55f42f13a03c69722bee1bd90dff63d848ee9b4c67eac0bf",
+  "released": "expanded",
+  "seed": 1804,
+  "sources": [
+    {
+      "authors": [
+        {
+          "author": "Jeremy Mack Wright",
+          "commit": "b99ac29a4f8a5f21d5a532b29341a74ce54b134d"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        32,
+        32
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "ca884c509d7fa51e85f3659e664fee2f7c131b1b10a3b9d5bb3e4db711995ac2"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Mack Wright",
+          "commit": "b99ac29a4f8a5f21d5a532b29341a74ce54b134d"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        37,
+        38
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "95138821853aada47bb55ac17ed2c7a51e8fc1a58f159d9f8d93efde7314d861"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Mack Wright",
+          "commit": "b99ac29a4f8a5f21d5a532b29341a74ce54b134d"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        73,
+        73
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "3d034d5111bf80529c375c6e67069c4f916790290c6b055adf9e581b6f411387"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "8943b8dd10f148c86a91523e31a26768973333ef"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        115,
+        115
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "fde72b77ba71d16606840008c355469161e94eac0c74ad18d37357d6819de82c"
+    },
+    {
+      "authors": [
+        {
+          "author": "Artem Grunichev",
+          "commit": "30d6d0b9b342da7caf296dc2aa6321d531cd5d98"
+        },
+        {
+          "author": "Dave Cowden",
+          "commit": "8943b8dd10f148c86a91523e31a26768973333ef"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        124,
+        125
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "f815c9422c165938207af05d927882f3d90660cf36d691066b2298a47d715433"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "8943b8dd10f148c86a91523e31a26768973333ef"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        127,
+        127
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "31f446887be171e070344ac01ef8ae9c6bd099ba01ca2d03c261283fcd829a65"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "142a5c88d8aa6cdab1985427a263657be45e538c"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        159,
+        159
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "d077ed9a8fbb344d37460a434eba71a7b025ab8c5c710a359ccd410795d6f7c8"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "2154a7bfbd7c48ea0c34c52f3a25d4b8e6634d91"
+        },
+        {
+          "author": "Dave Cowden",
+          "commit": "a967e1f0b9de0dad5ad342623b92c538aab1992e"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        161,
+        162
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "978d6044231cb06823716a21fc78f31a68d68b3bfd82c7a23d6a703f11a36faf"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Mack Wright",
+          "commit": "00bbb34f17c84991ff9acd56394c94279a9c42f9"
+        },
+        {
+          "author": "Dave Cowden",
+          "commit": "a967e1f0b9de0dad5ad342623b92c538aab1992e"
+        },
+        {
+          "author": "Jeremy Mack Wright",
+          "commit": "b99ac29a4f8a5f21d5a532b29341a74ce54b134d"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        173,
+        175
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "eb6aba183bf3fdb1f3f6e239f0827b605ed5bddcdf13a50b4a048dd2183d43eb"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "142a5c88d8aa6cdab1985427a263657be45e538c"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        177,
+        177
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "ae92914e77a7731ad60ef6ed0e0e05d9e1c953c83a4b40ded17b0fa301f46023"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "a967e1f0b9de0dad5ad342623b92c538aab1992e"
+        },
+        {
+          "author": "Jeremy Mack Wright",
+          "commit": "b99ac29a4f8a5f21d5a532b29341a74ce54b134d"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "hole",
+      "lines": [
+        181,
+        184
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "b4616559fa530ad827f2acdb95cabedf99a4aae0b7299f5ed6030da0f5315e8b"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "a967e1f0b9de0dad5ad342623b92c538aab1992e"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "fillet",
+      "lines": [
+        190,
+        191
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "3632080488308302710de5795d22100c748cd3777030d5b1f7cfad324bba403f"
+    },
+    {
+      "authors": [
+        {
+          "author": "adam-urbanczyk",
+          "commit": "c82e908e611f89da32d234ebe6b3e3ce1c32e59d"
+        }
+      ],
+      "file_sha256": "14c4222d083f50f1e651a4ed88e9831016786984542ca49e265642619b558847",
+      "label": "fillet",
+      "lines": [
+        216,
+        216
+      ],
+      "path": "doc/quickstart.rst",
+      "split": "train",
+      "text_sha256": "01c170b2d4964842f3a6e9db923c01d2293e2f1c46775a64faf2a0ae4ce53723"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "a967e1f0b9de0dad5ad342623b92c538aab1992e"
+        }
+      ],
+      "file_sha256": "aaaebb2c5e14a062fb1acccdc305a755dab8c714a094998a95991e34670f2851",
+      "label": "hole",
+      "lines": [
+        34,
+        34
+      ],
+      "path": "doc/designprinciples.rst",
+      "split": "train",
+      "text_sha256": "d45609877e4f6e7b0533bc763ee322a30e32f6c7eb48a4bbff363e9b6cfc3c2d"
+    },
+    {
+      "authors": [
+        {
+          "author": "Artem Grunichev",
+          "commit": "30d6d0b9b342da7caf296dc2aa6321d531cd5d98"
+        },
+        {
+          "author": "Dave Cowden",
+          "commit": "a967e1f0b9de0dad5ad342623b92c538aab1992e"
+        }
+      ],
+      "file_sha256": "aaaebb2c5e14a062fb1acccdc305a755dab8c714a094998a95991e34670f2851",
+      "label": "hole",
+      "lines": [
+        38,
+        39
+      ],
+      "path": "doc/designprinciples.rst",
+      "split": "train",
+      "text_sha256": "1c30a207bd7daf4e93e2c87bcd37235809b9bb3339b6e798f20863fcff7151a6"
+    },
+    {
+      "authors": [
+        {
+          "author": "Wes Turner",
+          "commit": "d3ebdfd0a3c8332d326d701715fd9003fe2b6bba"
+        }
+      ],
+      "file_sha256": "f787261d135eebf7c0df4fa0392f192e29981dc74800a7926a8e468efbacbc8a",
+      "label": "hole",
+      "lines": [
+        97,
+        97
+      ],
+      "path": "doc/primer.rst",
+      "split": "train",
+      "text_sha256": "6c18beb686b5db022007f467bc39c18a75f39a3d36715ba08bf8eb18d0efd1a3"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "shell",
+      "lines": [
+        1109,
+        1109
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "b5c4fbde75e194da72f78e7b1d28a5d7031207f3dcdc66e348e69f87bf2f1550"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "hole",
+      "lines": [
+        1428,
+        1430
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "aab9c1c4f0ddb3c70dabe650eb4a996e278a955f5a3195207c4f9652fffa0322"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "hole",
+      "lines": [
+        2234,
+        2235
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "19dadc4b73868971f1ee48c9d2d123a6a0189ba7fe099296e9d1ba0893930722"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "hole",
+      "lines": [
+        2509,
+        2509
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "e689d3f7e06140d8ea0c6439917904d2c914e572ec4b3944300d4046a5ea5bdd"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "hole",
+      "lines": [
+        2526,
+        2526
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "73ef54c9e92b7903f299df31f1e882e957cacae5ea4718c0d7a8f5ff9a5714b2"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "hole",
+      "lines": [
+        2581,
+        2581
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "07bde9a0b337540787059de5465aeaedcae56351ceecdd77ee2c639477081597"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "hole",
+      "lines": [
+        2629,
+        2629
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "70b1a89bc0dbd86fccaf62eebfd06eb6a34ecc850e35e6da0df763d4c7a77c52"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "mirror",
+      "lines": [
+        1965,
+        1965
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "4e1e2261b58cb681a5cdfc9930de2bb4a330f06f9227adab11a9d1617fd5810e"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "5531d695fa234b5c025737602ef2d9d065058c0d"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "extrusion",
+      "lines": [
+        2284,
+        2284
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "216da5ebade55962071948fb782ab9832f44a467e63475da511265331f1c1509"
+    },
+    {
+      "authors": [
+        {
+          "author": "adam-urbanczyk",
+          "commit": "2adf22cb65435ed78cfa7386cf8b826abfd3b7da"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "extrusion",
+      "lines": [
+        2678,
+        2681
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "8549c6306fa9e5300dab008b278c0ef8d9d3f4444f0f006f259c4521bee40957"
+    },
+    {
+      "authors": [
+        {
+          "author": "Adam Urba\u0144czyk",
+          "commit": "28d60895273ea83023aeace86a5d6358526b5ecd"
+        }
+      ],
+      "file_sha256": "d429c6aaafa6fa1829179bad9d689b7a9203fc28cefa9a581ef589a656bbddbe",
+      "label": "sweep",
+      "lines": [
+        2831,
+        2831
+      ],
+      "path": "cadquery/cq.py",
+      "split": "train",
+      "text_sha256": "55111460a6f5be4b8633b32e21cfffabd491063bfffb9d67e8ee3113f11a7963"
+    },
+    {
+      "authors": [
+        {
+          "author": "Marcus Boyd",
+          "commit": "3914bc34450eb4485ac47d977b3b2c3eafa1381c"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "label": "mirror",
+      "lines": [
+        515,
+        515
+      ],
+      "path": "cadquery/occ_impl/shapes.py",
+      "split": "train",
+      "text_sha256": "696af98ced2926a92ca5ea38092bb5bc6eec6ce4cd4b3cca7360481a1d14353f"
+    },
+    {
+      "authors": [
+        {
+          "author": "adam-urbanczyk",
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "label": "fillet",
+      "lines": [
+        1922,
+        1922
+      ],
+      "path": "cadquery/occ_impl/shapes.py",
+      "split": "train",
+      "text_sha256": "503323f4994d9fa8f4248993a082a4989063b698af65589e32f80d850e59f557"
+    },
+    {
+      "authors": [
+        {
+          "author": "adam-urbanczyk",
+          "commit": "4874ecad4fa1ed052693ad930c67f345931b7708"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "label": "chamfer",
+      "lines": [
+        1941,
+        1941
+      ],
+      "path": "cadquery/occ_impl/shapes.py",
+      "split": "train",
+      "text_sha256": "444ae6cc8e49e5bd7359945ae4b63471543135fe9b2618c77e6463ea5823b564"
+    },
+    {
+      "authors": [
+        {
+          "author": "Adam Urba\u0144czyk",
+          "commit": "28d60895273ea83023aeace86a5d6358526b5ecd"
+        }
+      ],
+      "file_sha256": "a11045e1927cd1549da36b55b686b5fbd7e301915676a16fbf21d6d9f047403d",
+      "label": "sweep",
+      "lines": [
+        2558,
+        2558
+      ],
+      "path": "cadquery/occ_impl/shapes.py",
+      "split": "train",
+      "text_sha256": "cd28d154012dcbf32437298b59f6abc5b0b05ef6848b43ee2290ec4f7036876f"
+    },
+    {
+      "authors": [
+        {
+          "author": "Adam Urbanczyk",
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "label": "loft",
+      "lines": [
+        370,
+        370
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "train",
+      "text_sha256": "6ffc39c2b63c888bf64e71576f11d32587e1396f6be470cc068efa4a7c1cad60"
+    },
+    {
+      "authors": [
+        {
+          "author": "Dave Cowden",
+          "commit": "e6c25473293401ebaaeddcc7f2104b4760abc1a5"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "label": "hole",
+      "lines": [
+        1254,
+        1254
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "train",
+      "text_sha256": "bc063cf63c6fc6ed6ceb1828896f2ebe285e221237a90993ece852fbc3948af4"
+    },
+    {
+      "authors": [
+        {
+          "author": "Adam Urbanczyk",
+          "commit": "1e05a45f9cf451b1a923d43b3ec39c63b954cbbd"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "label": "hole",
+      "lines": [
+        1449,
+        1449
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "train",
+      "text_sha256": "f61239dce4e57a55816b0975b8296d6144f2eba51c944aec8408e2f7f6ac16ff"
+    },
+    {
+      "authors": [
+        {
+          "author": "Jeremy Wright",
+          "commit": "f8989928a8247d27cc2a8261f1ead2e628ff0e30"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "label": "hole",
+      "lines": [
+        1847,
+        1847
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "train",
+      "text_sha256": "c9ef29e425bc0236c74a77108efdeb3bd0c08649f9caf8efc780621c18cdf794"
+    },
+    {
+      "authors": [
+        {
+          "author": "adam-urbanczyk",
+          "commit": "c292a9f2dbb2dd5ced40cd73c38cf68e32dd14bd"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "label": "hole",
+      "lines": [
+        2757,
+        2757
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "train",
+      "text_sha256": "c3304d6b101a5065fa6c919e019c01f57c3d1beba15ec7bc188cf1e2961e5cba"
+    },
+    {
+      "authors": [
+        {
+          "author": "adam-urbanczyk",
+          "commit": "768b33cef6283de84e3a280bf24df3f927e3369c"
+        }
+      ],
+      "file_sha256": "6585ea14e46af5ca517bfed78e239348f362c81cfff0401c921ed089f105109c",
+      "label": "mirror",
+      "lines": [
+        1727,
+        1727
+      ],
+      "path": "tests/test_cadquery.py",
+      "split": "train",
+      "text_sha256": "5a4b7e7d92b6eeceb687755fe007eedb16b9d0934cfc593d9e57591b06332e70"
+    },
+    {
+      "file_notice": [
+        "Created on: 1996-09-03",
+        "Created by: Olga PILLOT",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "3ac01d5a78f5438decf12f5de4141e940e11f4c019353deb993caaf246d950b7",
+      "label": "extrusion",
+      "lines": [
+        40,
+        41
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeDPrism.hxx",
+      "split": "new_occt",
+      "text_sha256": "a91984c581e8db8092227777b0689dcb8729f4cbe5d6b7801e922ce60f46d929"
+    },
+    {
+      "file_notice": [
+        "Created on: 1996-09-03",
+        "Created by: Olga PILLOT",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "3ac01d5a78f5438decf12f5de4141e940e11f4c019353deb993caaf246d950b7",
+      "label": "extrusion",
+      "lines": [
+        42,
+        46
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeDPrism.hxx",
+      "split": "new_occt",
+      "text_sha256": "17cd41978c477944403bed0c88be394eb9df00f1c0fa966f2b2a6c43dcdf52f6"
+    },
+    {
+      "file_notice": [
+        "Created on: 1996-09-03",
+        "Created by: Olga PILLOT",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "3ac01d5a78f5438decf12f5de4141e940e11f4c019353deb993caaf246d950b7",
+      "label": "extrusion",
+      "lines": [
+        47,
+        48
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeDPrism.hxx",
+      "split": "new_occt",
+      "text_sha256": "221eedda91bc3488456a53e1cddf1f70606cb8fa41bb9e91f3af01989a9986a9"
+    },
+    {
+      "file_notice": [
+        "Created on: 1996-09-03",
+        "Created by: Olga PILLOT",
+        "Copyright (c) 1996-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "3ac01d5a78f5438decf12f5de4141e940e11f4c019353deb993caaf246d950b7",
+      "label": "extrusion",
+      "lines": [
+        53,
+        55
+      ],
+      "path": "src/BRepFeat/BRepFeat_MakeDPrism.hxx",
+      "split": "new_occt",
+      "text_sha256": "6b73067a7d9dfabb70c3c4e410beecdf3dbf462233c4f81d4b5bee1a5680f45b"
+    },
+    {
+      "file_notice": [
+        "Created on: 1993-06-22",
+        "Created by: Laurent BOURESCHE",
+        "Copyright (c) 1993-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a204bb94b40a89334009d3f6d6d1284e6fb8c4b9a971edbf045ff34cd506cbb1",
+      "label": "extrusion",
+      "lines": [
+        78,
+        79
+      ],
+      "path": "src/BRepSweep/BRepSweep_Prism.hxx",
+      "split": "new_occt",
+      "text_sha256": "9e357725f02adaa7f4c5c72dfe8c8a2a18675c71cc761f4cad9fa763d4ac4787"
+    },
+    {
+      "file_notice": [
+        "Created on: 1992-11-05",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "d8373c8bf4072e5e7f7415a5552db00ec310c9689b393435942c847fa6646b40",
+      "label": "revolve",
+      "lines": [
+        34,
+        35
+      ],
+      "path": "src/BRepPrim/BRepPrim_Revolution.hxx",
+      "split": "new_occt",
+      "text_sha256": "c6f2ed9f68389866b751b0f602315aa0c765f9ab32bdf539a877035e2bce651a"
+    },
+    {
+      "file_notice": [
+        "Created on: 1992-11-05",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "d8373c8bf4072e5e7f7415a5552db00ec310c9689b393435942c847fa6646b40",
+      "label": "revolve",
+      "lines": [
+        43,
+        45
+      ],
+      "path": "src/BRepPrim/BRepPrim_Revolution.hxx",
+      "split": "new_occt",
+      "text_sha256": "f478968095b4490bbff3e974d4cbe21d0f719c16c3815e97e573b73daa43d1e7"
+    },
+    {
+      "file_notice": [
+        "Created on: 1992-11-05",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "d8373c8bf4072e5e7f7415a5552db00ec310c9689b393435942c847fa6646b40",
+      "label": "revolve",
+      "lines": [
+        52,
+        54
+      ],
+      "path": "src/BRepPrim/BRepPrim_Revolution.hxx",
+      "split": "new_occt",
+      "text_sha256": "09b02ac3457977a51f07e34338d15c3c961bcd2515407629170284d82d77b6a2"
+    },
+    {
+      "file_notice": [
+        "Created on: 1992-11-05",
+        "Created by: Remi LEQUETTE",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "d8373c8bf4072e5e7f7415a5552db00ec310c9689b393435942c847fa6646b40",
+      "label": "revolve",
+      "lines": [
+        72,
+        73
+      ],
+      "path": "src/BRepPrim/BRepPrim_Revolution.hxx",
+      "split": "new_occt",
+      "text_sha256": "eee82c1bd4e2c209ffd61baef0b987e584c3fdca141586c8f169c7db488bac60"
+    },
+    {
+      "file_notice": [
+        "Created on: 1998-07-02",
+        "Created by: Joelle CHAUVET",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a5d6631c679bb8addf380942d15140e002c8d1310ef5a2de563982f7afd22cd5",
+      "label": "loft",
+      "lines": [
+        34,
+        36
+      ],
+      "path": "src/BRepFill/BRepFill_CompatibleWires.hxx",
+      "split": "new_occt",
+      "text_sha256": "d2d8e37a89f3c803622cfc4031c4358cf6bd047ff51ac03d438cd0b8d3cff349"
+    },
+    {
+      "file_notice": [
+        "Created on: 1998-07-02",
+        "Created by: Joelle CHAUVET",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a5d6631c679bb8addf380942d15140e002c8d1310ef5a2de563982f7afd22cd5",
+      "label": "loft",
+      "lines": [
+        82,
+        84
+      ],
+      "path": "src/BRepFill/BRepFill_CompatibleWires.hxx",
+      "split": "new_occt",
+      "text_sha256": "441be90a8e2e82f9d01968bcc702313f22898c4ef1fb18d745670c8fcb2b809a"
+    },
+    {
+      "file_notice": [
+        "Created on: 1998-07-02",
+        "Created by: Joelle CHAUVET",
+        "Copyright (c) 1998-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "a5d6631c679bb8addf380942d15140e002c8d1310ef5a2de563982f7afd22cd5",
+      "label": "loft",
+      "lines": [
+        98,
+        100
+      ],
+      "path": "src/BRepFill/BRepFill_CompatibleWires.hxx",
+      "split": "new_occt",
+      "text_sha256": "be634c690e2bd9f89e46904611e624517f79bd274b285faee760980842c658a0"
+    },
+    {
+      "file_notice": [
+        "Created on: 1994-03-07",
+        "Created by: Joelle CHAUVET",
+        "Copyright (c) 1994-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "b4a4d170ab7e74ca0a834657a5991e0a024687536f8e5fd3c80d9b9e7236c889",
+      "label": "loft",
+      "lines": [
+        33,
+        36
+      ],
+      "path": "src/BRepFill/BRepFill_Generator.hxx",
+      "split": "new_occt",
+      "text_sha256": "5da9e69a780c30c75171650327a7c8cb746e7c3db4aada5f5b1887d8c2720da1"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-26",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "d2b30beb6a605dd9b7d89ea1922fcd4bfe2689f69429e3f695de29ac549a6af1",
+      "label": "chamfer",
+      "lines": [
+        51,
+        51
+      ],
+      "path": "src/ChFi3d/ChFi3d_ChBuilder.hxx",
+      "split": "new_occt",
+      "text_sha256": "4214a1585bbc765c4a003d300b7b8986d5c2d04225401ed8c14e6d349a96879f"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-26",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "d2b30beb6a605dd9b7d89ea1922fcd4bfe2689f69429e3f695de29ac549a6af1",
+      "label": "chamfer",
+      "lines": [
+        65,
+        66
+      ],
+      "path": "src/ChFi3d/ChFi3d_ChBuilder.hxx",
+      "split": "new_occt",
+      "text_sha256": "946cb2942ca6e6cb5d18c9c6794a79e2205e423aded5a7c118a0fbecde2fc097"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-26",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "d2b30beb6a605dd9b7d89ea1922fcd4bfe2689f69429e3f695de29ac549a6af1",
+      "label": "chamfer",
+      "lines": [
+        394,
+        395
+      ],
+      "path": "src/ChFi3d/ChFi3d_ChBuilder.hxx",
+      "split": "new_occt",
+      "text_sha256": "a5999488c7a7d64fffbe6123b4081c4b1ec348f444e3fc99a380c3a01befabd8"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-24",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "956e3acbea577578e6ed1c6e8e9225c57d700b6c6bd82c0689d0f270e4ddc51d",
+      "label": "chamfer",
+      "lines": [
+        33,
+        34
+      ],
+      "path": "src/ChFiDS/ChFiDS_ChamfSpine.hxx",
+      "split": "new_occt",
+      "text_sha256": "ef6c85747823464adea443d6a2925b9e60b7da32d12566af46ef778e53bc7b4c"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-24",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "956e3acbea577578e6ed1c6e8e9225c57d700b6c6bd82c0689d0f270e4ddc51d",
+      "label": "chamfer",
+      "lines": [
+        59,
+        59
+      ],
+      "path": "src/ChFiDS/ChFiDS_ChamfSpine.hxx",
+      "split": "new_occt",
+      "text_sha256": "72dc4f848ea92ace8d4772fe9b77599ac4e3a3af7abf66385895d04048711d5d"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-25",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "5fc2777893dae54f6a131bd367a435659a9af871c3a23b521ca099955896aa45",
+      "label": "fillet",
+      "lines": [
+        51,
+        51
+      ],
+      "path": "src/ChFi3d/ChFi3d_FilBuilder.hxx",
+      "split": "new_occt",
+      "text_sha256": "8cb7d13d2b5040caedd63211988256ebd98f550d0e69bc34d5ffae69273c1196"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-25",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "5fc2777893dae54f6a131bd367a435659a9af871c3a23b521ca099955896aa45",
+      "label": "fillet",
+      "lines": [
+        67,
+        69
+      ],
+      "path": "src/ChFi3d/ChFi3d_FilBuilder.hxx",
+      "split": "new_occt",
+      "text_sha256": "619876bf2f628d4517831594dfa40479cc3e0210cc838498d787915401a39fbb"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-25",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "5fc2777893dae54f6a131bd367a435659a9af871c3a23b521ca099955896aa45",
+      "label": "fillet",
+      "lines": [
+        75,
+        75
+      ],
+      "path": "src/ChFi3d/ChFi3d_FilBuilder.hxx",
+      "split": "new_occt",
+      "text_sha256": "832f91b38b70c06249e08ec890872f17ecb12957511b34da32f2de7f7012ed32"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-24",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "2228903ae858f841bcc59a57187085cf94f3bf7094166b8f2558d9e6be752171",
+      "label": "fillet",
+      "lines": [
+        40,
+        41
+      ],
+      "path": "src/ChFiDS/ChFiDS_FilSpine.hxx",
+      "split": "new_occt",
+      "text_sha256": "25912fe40e14c4316318d7af9f084eea051efbf5572d8add8f52239f411c7064"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-24",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "2228903ae858f841bcc59a57187085cf94f3bf7094166b8f2558d9e6be752171",
+      "label": "fillet",
+      "lines": [
+        75,
+        76
+      ],
+      "path": "src/ChFiDS/ChFiDS_FilSpine.hxx",
+      "split": "new_occt",
+      "text_sha256": "5e8793f2e3374280e82bb5709594705e00be6bbaab3a8a5c23f21f41b6ee55a7"
+    },
+    {
+      "file_notice": [
+        "Created on: 1995-04-24",
+        "Created by: Modelistation",
+        "Copyright (c) 1995-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "2228903ae858f841bcc59a57187085cf94f3bf7094166b8f2558d9e6be752171",
+      "label": "fillet",
+      "lines": [
+        87,
+        88
+      ],
+      "path": "src/ChFiDS/ChFiDS_FilSpine.hxx",
+      "split": "new_occt",
+      "text_sha256": "55aa461cb994034125e621b8896f152f4dda8cfe844c2952e884f878ed78954e"
+    },
+    {
+      "file_notice": [
+        "Created on: 1992-09-01",
+        "Created by: Remi GILET",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1f3a023f0a1280bc9ddbffa27e67fd87384ffc8d24c1e9b00cc92cd2a8d9c86e",
+      "label": "mirror",
+      "lines": [
+        54,
+        55
+      ],
+      "path": "src/gce/gce_MakeMirror.hxx",
+      "split": "new_occt",
+      "text_sha256": "d9fc85f72a88432bedc313e325add6ab948a9f6b9995794593ecfe9d15b608d4"
+    },
+    {
+      "file_notice": [
+        "Created on: 1992-09-01",
+        "Created by: Remi GILET",
+        "Copyright (c) 1992-1999 Matra Datavision",
+        "Copyright (c) 1999-2014 OPEN CASCADE SAS"
+      ],
+      "file_sha256": "1f3a023f0a1280bc9ddbffa27e67fd87384ffc8d24c1e9b00cc92cd2a8d9c86e",
+      "label": "mirror",
+      "lines": [
+        58,
+        58
+      ],
+      "path": "src/gce/gce_MakeMirror.hxx",
+      "split": "new_occt",
+      "text_sha256": "042f765a80cd109e86140603c0345e26f7eee1468d797eb7ce941f013291dc6e"
+    }
+  ],
+  "totals": {
+    "external": {
+      "models": {
+        "expanded": {
+          "correct": 19,
+          "masked_correct": 8,
+          "offered_correct": 12,
+          "offered_wrong": 0
+        },
+        "expanded_masked": {
+          "correct": 18,
+          "masked_correct": 6,
+          "offered_correct": 12,
+          "offered_wrong": 0
+        },
+        "gen5": {
+          "correct": 18,
+          "masked_correct": 6,
+          "offered_correct": 15,
+          "offered_wrong": 0
+        },
+        "gen7": {
+          "correct": 19,
+          "masked_correct": 8,
+          "offered_correct": 12,
+          "offered_wrong": 0
+        },
+        "old_masked": {
+          "correct": 17,
+          "masked_correct": 6,
+          "offered_correct": 11,
+          "offered_wrong": 0
+        }
+      },
+      "n": 21
+    },
+    "new_occt": {
+      "models": {
+        "expanded": {
+          "correct": 21,
+          "masked_correct": 17,
+          "offered_correct": 18,
+          "offered_wrong": 1
+        },
+        "expanded_masked": {
+          "correct": 20,
+          "masked_correct": 16,
+          "offered_correct": 17,
+          "offered_wrong": 1
+        },
+        "gen5": {
+          "correct": 19,
+          "masked_correct": 10,
+          "offered_correct": 14,
+          "offered_wrong": 2
+        },
+        "gen7": {
+          "correct": 21,
+          "masked_correct": 16,
+          "offered_correct": 16,
+          "offered_wrong": 1
+        },
+        "old_masked": {
+          "correct": 19,
+          "masked_correct": 15,
+          "offered_correct": 15,
+          "offered_wrong": 1
+        }
+      },
+      "n": 26
+    },
+    "occt_test": {
+      "models": {
+        "expanded": {
+          "correct": 20,
+          "masked_correct": 15,
+          "offered_correct": 15,
+          "offered_wrong": 2
+        },
+        "expanded_masked": {
+          "correct": 21,
+          "masked_correct": 16,
+          "offered_correct": 15,
+          "offered_wrong": 1
+        },
+        "gen5": {
+          "correct": 21,
+          "masked_correct": 11,
+          "offered_correct": 15,
+          "offered_wrong": 0
+        },
+        "gen7": {
+          "correct": 21,
+          "masked_correct": 15,
+          "offered_correct": 15,
+          "offered_wrong": 1
+        },
+        "old_masked": {
+          "correct": 21,
+          "masked_correct": 16,
+          "offered_correct": 14,
+          "offered_wrong": 0
+        }
+      },
+      "n": 23
+    },
+    "test": {
+      "models": {
+        "expanded": {
+          "correct": 24,
+          "masked_correct": 13,
+          "offered_correct": 17,
+          "offered_wrong": 4
+        },
+        "expanded_masked": {
+          "correct": 21,
+          "masked_correct": 9,
+          "offered_correct": 15,
+          "offered_wrong": 5
+        },
+        "gen5": {
+          "correct": 23,
+          "masked_correct": 13,
+          "offered_correct": 18,
+          "offered_wrong": 3
+        },
+        "gen7": {
+          "correct": 24,
+          "masked_correct": 11,
+          "offered_correct": 18,
+          "offered_wrong": 4
+        },
+        "old_masked": {
+          "correct": 21,
+          "masked_correct": 11,
+          "offered_correct": 16,
+          "offered_wrong": 7
+        }
+      },
+      "n": 28
+    }
+  },
+  "train": 233,
+  "train_counts": {
+    "chamfer": 25,
+    "extrusion": 34,
+    "fillet": 23,
+    "hole": 50,
+    "loft": 9,
+    "mirror": 21,
+    "revolve": 25,
+    "shell": 17,
+    "sweep": 29
+  },
+  "training_examples": {
+    "expanded": 233,
+    "expanded_masked": 438,
+    "old_masked": 367
+  },
+  "training_sha256": "95a70b35e73c538dad8e45beef85b2477fbadbdf18cb23a1f6df5bed437bff58",
+  "weights_sha256": "2459f7b9e090f66f194151626d7ba2ce15a77d205610c2b8e23d8b9027cbdc8a"
+}

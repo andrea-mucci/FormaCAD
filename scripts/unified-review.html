@@ -14,6 +14,7 @@ label,.row{display:flex;gap:9px;align-items:center;justify-content:space-between
 .row select{width:38%}input[type=number]{width:7em}button{cursor:pointer;background:white;color:#00584f;max-width:100%}
 #save{background:#00685e;color:white;padding:.65em 1em}button:disabled{opacity:.5;cursor:default}
 #errors,#warnings{color:#973517}summary{cursor:pointer}p,li{overflow-wrap:anywhere}#prompt{white-space:pre-wrap}
+#assignment{overflow:auto;background:#f0f6f5;padding:1em;border-radius:8px}#assignment table{border-collapse:collapse;font-variant-numeric:tabular-nums}#assignment td,#assignment th{text-align:left;padding:.35em .85em;border-bottom:1px solid #bfd2d1}
 #centers{font-variant-numeric:tabular-nums}#centers p{margin:.35em 0}label.check{justify-content:start}
 @media(max-width:810px){main{display:flex;flex-direction:column}aside{position:static;max-height:none}main>*{width:100%}body{padding:14px}section,aside{padding:12px}}
 </style>
@@ -24,7 +25,8 @@ label,.row{display:flex;gap:9px;align-items:center;justify-content:space-between
 <ul id="warnings"></ul>
 <details id="evidence" hidden><summary>Check how the model read your words</summary>
 <p>Select a field to highlight the words used in the interpreted request. A shared unit may appear elsewhere in the sentence. These assignments describe the original prediction and stay fixed when you edit the part.</p>
-<p id="reading" style="white-space:pre-wrap" aria-live="polite"></p><div id="anchors"></div></details>
+<p id="reading" style="white-space:pre-wrap" aria-live="polite"></p>
+<div id="assignment" hidden aria-live="polite"></div><div id="anchors"></div></details>
 <section id="stress" hidden><h2>What happens if a dimension changes?</h2><p id="trial"></p><p>This check used the original design. The trial was not applied. Rebuild after editing.</p></section>
 <details><summary>Original prediction and measurement assignments</summary><div id="sources"></div></details>
 <main>
@@ -82,7 +84,7 @@ function add(parent,tag,text=''){
   const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;
 }
 $('prompt').textContent=q.prompt;
-if(q.route==='model8' && q.trace?.evidence){
+if(['model8','model9'].includes(q.route) && q.trace?.evidence){
   $('evidence').hidden=false;
   const chars=Array.from(q.trace.interpreted_text), reading=$('reading');
   reading.textContent=chars.join('');
@@ -93,14 +95,38 @@ if(q.route==='model8' && q.trace?.evidence){
     const row=add($('anchors'),'p'), button=add(row,'button',key+' → '+meaning);
     add(row,'span','  '+spans.map(([a,b])=>'“'+chars.slice(a,b).join('')+'”').join('  '));
     button.onclick=()=>{
-      reading.replaceChildren();
-      let start=0;
-      for(const [a,b] of spans){
-        add(reading,'span',chars.slice(start,a).join(''));
-        add(reading,'mark',chars.slice(a,b).join(''));
-        start=b;
+      const scores=q.trace.pointers?.[key], panel=$('assignment');
+      panel.replaceChildren();panel.hidden=!scores;
+      if(scores){
+        add(panel,'h2','How the reader assigned '+key);
+        add(panel,'p','The owner uses this dimension. A source supplies its value through a live link. Scores show the model’s preferences before the compiler checks which assignments are possible. They are not calibrated confidence estimates.');
+        const table=add(panel,'table'), head=add(table,'tr');
+        for(const label of ['Operation','Owner score',...(scores.sources?['Source score']:[])])add(head,'th',label);
+        q.trace.operations.forEach((name,i)=>{
+          const tr=add(table,'tr');add(tr,'td',i?i+' · '+name:name);
+          for(const [values,selected] of [[scores.owners,scores.owner],[scores.sources,scores.source]]){
+            if(!values)continue;
+            const td=add(tr,'td',values[i].toFixed(3)+(i===selected?' ✓':''));
+            if(i===selected)td.setAttribute('style','font-weight:700;color:#00685e');
+          }
+        });
+        add(panel,'p','A check mark identifies the selected assignment. The request highlights the field in yellow, its owner in green'+(scores.sources?' and its source in blue':'')+'.');
       }
-      add(reading,'span',chars.slice(start).join(''));
+      reading.replaceChildren();
+      const ranges=spans.map(([a,b])=>[a,b,'Field','#ffe28b']);
+      if(scores){
+        for(const [i,label,color] of [[scores.owner,'Owner','#a6e7c6'],[scores.source,'Source','#b4ddff']]){
+          if(i===null)continue;
+          ranges.push([...q.trace.evidence[i?'f'+i:'plate'],label,color]);
+        }
+      }
+      const cuts=[...new Set([0,chars.length,...ranges.flatMap(([a,b])=>[a,b])])].sort((a,b)=>a-b);
+      for(let i=1;i<cuts.length;i++){
+        const a=cuts[i-1],b=cuts[i],hit=ranges.find(([lo,hi])=>lo<=a&&hi>=b);
+        const el=add(reading,hit?'mark':'span',chars.slice(a,b).join(''));
+        if(hit){el.title=hit[2];el.setAttribute('style','background:'+hit[3]);}
+      }
+      reading.scrollIntoView?.({block:'nearest'});
     };
   }
 }
@@ -117,7 +143,7 @@ if(q.feedback?.tested){
 }
 if(q.route)add($('sources'),'p','Operation source · '+q.route);
 if(q.pipeline)add($('sources'),'p','Selected pipeline · '+q.pipeline);
-for(const [label,info] of [['Whole program',['whole6','whole7','explicit7','model8'].includes(q.route)?q.trace:null],['Language normalization',q.normalization],['Repair search and original program',q.repair_report],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole","gen7","gen7-whole","gen8","gen8-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
+for(const [label,info] of [['Whole program',['whole6','whole7','explicit7','model8','model9'].includes(q.route)?q.trace:null],['Language normalization',q.normalization],['Repair search and original program',q.repair_report],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole","gen7","gen7-whole","gen8","gen8-whole","gen9","gen9-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
   if(!info||!Object.keys(info).length)continue;
   add($('sources'),'h3',label);
   const pre=add($('sources'),'pre',JSON.stringify(info,null,2));pre.setAttribute('style','white-space:pre-wrap;overflow-wrap:anywhere');

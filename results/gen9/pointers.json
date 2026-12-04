@@ -1,0 +1,53 @@
+{
+  "inputs_sha256": "005c0b1ac763f7190391cdbc3b014ac0bdb1acdfdfa9691325f5954f0add5a0c",
+  "n": 512,
+  "scores": {
+    "full": {
+      "late_owner": 868,
+      "late_owner_correct": 866,
+      "multiple_sources": 224,
+      "multiple_sources_correct": 220,
+      "owner": 5157,
+      "owner_correct": 5109,
+      "signed_link": 768,
+      "signed_link_correct": 755,
+      "source": 768,
+      "source_correct": 764
+    },
+    "nearest": {
+      "late_owner": 868,
+      "late_owner_correct": 207,
+      "multiple_sources": 224,
+      "multiple_sources_correct": 100,
+      "owner": 5157,
+      "owner_correct": 4033,
+      "source": 768,
+      "source_correct": 644
+    },
+    "without_content": {
+      "late_owner": 868,
+      "late_owner_correct": 214,
+      "multiple_sources": 224,
+      "multiple_sources_correct": 197,
+      "owner": 5157,
+      "owner_correct": 4020,
+      "signed_link": 768,
+      "signed_link_correct": 600,
+      "source": 768,
+      "source_correct": 670
+    },
+    "without_proximity": {
+      "late_owner": 868,
+      "late_owner_correct": 863,
+      "multiple_sources": 224,
+      "multiple_sources_correct": 192,
+      "owner": 5157,
+      "owner_correct": 4392,
+      "signed_link": 768,
+      "signed_link_correct": 674,
+      "source": 768,
+      "source_correct": 725
+    }
+  },
+  "weights_sha256": "5c6e0fa200136621f4e12763fee213a72806aa3f8dd4b88a9ef81e6eee933a76"
+}

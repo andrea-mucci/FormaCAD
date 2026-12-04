@@ -59,8 +59,12 @@ def summary(rows):
 
 
 def run(args):
-    require(base.b.digest(BASELINE) == PIN, "Changed Gen-7 comparison")
-    tasks = list(zip(bench7.tasks(args.sources), base.b.read(BASELINE), strict=True))
+    run_comparison(args, BASELINE, PIN, weights, evaluate, summary)
+
+
+def run_comparison(args, baseline, pin, weights, evaluate, summary):
+    require(base.b.digest(baseline) == pin, "Changed comparison baseline")
+    tasks = list(zip(bench7.tasks(args.sources), base.b.read(baseline), strict=True))
     initial = weights()
     rows = [None] * len(tasks)
     order = sorted(range(len(tasks)), key=lambda i: tasks[i][1]["suite"] != "transfer")

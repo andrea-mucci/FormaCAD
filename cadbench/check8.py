@@ -22,7 +22,7 @@ BLOCK = [
 ]
 
 
-def run():
+def run(parser=None):
     from .wording7 import reference
 
     target = reference([("hole", -32, 6, 10), ("rectangle", 26, "f1_y", 18, 12)])
@@ -32,7 +32,8 @@ def run():
     for old, new in BLOCK:
         assert example8.PART.count(old) == 1
         cases.append((example8.PART.replace(old, new), None))
-    parser = gen8.load()
+    if parser is None:
+        parser = gen8.load()
     rows = []
     for text, req in cases:
         edit = wording8.edits(req) if req else None

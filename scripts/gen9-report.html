@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-9 language benchmarks</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:3vw;background:#eff4f3;color:#123448;font:16px/1.5 system-ui}
+header,section{border-radius:14px;padding:clamp(16px,3vw,36px);margin-bottom:18px}
+header{background:#113649;color:white}small,a{color:#8ee5ca}small{letter-spacing:.15em}h1{font-size:clamp(28px,5vw,48px);line-height:1.12;margin:.3em 0}
+section{background:white;overflow:auto;border:1px solid #ccdada}h2{margin:0}p{max-width:85ch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.5em;border-bottom:1px solid #dae5e5;text-align:right}th{color:#006653}th:first-child,td:first-child{text-align:left}
+input,select,button{padding:.45em;font:inherit;max-width:100%}label{display:inline-block;margin:.4em}summary,button{cursor:pointer}details{padding:.8em 0;border-top:1px solid #dae5e5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:1em}
+progress{width:7em;height:.8em;accent-color:#007863;vertical-align:middle;margin-right:.6em}td{white-space:nowrap}caption{text-align:left}mark{background:#ffe0ae} </style>
+<header><small>FORMACAD &nbsp; / &nbsp; GENERATION 9</small>
+<h1>Which feature should change?</h1>
+A hole and a boss can have equal diameters today. The real test is whether changing one should change the other.
+<a href="#cases">Explore individual predictions</a></header>
+<section><h2>New descriptions and reference changes</h2>
+<p>Ten layouts have three AI-written descriptions each. Four additional requests change which earlier field drives a dimension. The nominal solid stays the same. Verification requires the expected graph and matching original and edited solids. Controls pass when blocked.</p>
+<table id="fresh"></table><p id="pairs"></p>
+<h3>Did each link use the correct source and sign?</h3>
+<p>Counts cover all valid requests in each group. Missing proposals earn no correct links. A link can match even if another part of the design is wrong.</p><table id="links"></table></section>
+<section><h2>How the pointer chooses a feature</h2>
+<p id="diagnostic"></p><table id="pointers"></table>
+<p>“Later” means a field assigned after another operation was introduced. “Multiple sources” means at least two earlier features provide that field. The proximity baseline uses the nearest compatible owner and the latest compatible predecessor of the true owner. Neural scores use unrestricted pointer maxima.</p>
+<h3>What happens if we remove one signal?</h3>
+<p>Each row uses the same standalone reader and decoding checks. Counts are exact graphs before solid validation on the new valid descriptions. Removing a signal at inference can also lower confidence and cause refusals.</p><table id="ablation"></table></section>
+<section><h2>What did human CAD writing contribute?</h2>
+<p id="training"></p><table id="transfer"></table>
+<p>Each paired run trains an operation classifier on historical prose. Only the updated run changes the shared transformer. The last column counts exact standalone graphs across all valid wording cases before solid checks. These temporary copies are used for measurement only.</p>
+<h3>Separate clarification adviser</h3><p>This model can suggest a question after decoding fails. The table pools held-out historical source files. Wrong hints count suggestions actually offered.</p><table id="adviser"></table></section>
+<section><h2>Earlier language benchmarks</h2><table id="dev"></table></section>
+<section><h2>Historical regression</h2><p id="note"></p><table id="history"></table></section>
+<section id="cases"><h2>Inspect a prediction</h2>
+<label>Suite <select id="suite"><option value="">All suites</option></select></label>
+<label>Outcome <select id="filter"><option value="">All outcomes</option><option>Gained</option><option>Lost</option><option>Missed</option><option>Wrong direct</option></select></label>
+<label>Text <input type="search" id="query"></label><p id="count" aria-live="polite"></p><div id="list"></div><button id="more">Show more</button></section>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id);
+function add(p,k,t=''){const e=document.createElement(k);e.textContent=t;p.append(e);return e}
+function row(id,values,tag='td'){const tr=add($(id),'tr');for(const v of values)add(tr,tag,v)}
+const language=data.wording9;
+const ratio=(a,b)=>b?a+' / '+b:'—';
+function bar(id,values,index,n){
+ row(id,values);
+ const tr=$(id).children[$(id).children.length-1],cell=tr.children[index],v=values[index];
+ cell.textContent='';
+ const p=add(cell,'progress');p.max=n;p.value=v;p.setAttribute('aria-label',values[0]+' passes');
+ add(cell,'span',ratio(v,n));
+}
+for(const id of ['fresh','dev'])row(id,['Suite','Gen-8','Reader alone','Gen-9','Wrong direct','Asked','Refused'],'th');
+row('links',['Suite','Expected','Gen-8 correct','Gen-9 predicted','Gen-9 correct'],'th');
+for(const [k,v] of Object.entries(language.totals)){
+ const fresh=k.startsWith('new_'),label=k.replace(/^new_/,'').replaceAll('_',' ');
+ bar(fresh?'fresh':'dev',[label,ratio(v.gen8.passed,v.n),ratio(v.isolated.passed,v.n),v.gen9.passed,v.gen9.wrong_direct,v.gen9.asked,v.gen9.refused],3,v.n);
+ const l=v.gen9.links;
+ if(fresh&&l.expected)row('links',[label,l.expected,v.gen8.links.correct,l.predicted,l.correct]);
+}
+const pairs=language.paired_controls,swaps=language.paired_swaps;
+$('pairs').textContent='Gen-9 verified both versions of '+ratio(swaps.gen9.both_passed,swaps.n)+' reference pairs. Gen-8 verified '+swaps.gen8.both_passed+'. Gen-9 both solved the original and blocked the altered control in '+ratio(pairs.gen9.both_passed,pairs.n)+' pairs. Gen-8 did so in '+pairs.gen8.both_passed+'.';
+$('diagnostic').textContent='This diagnostic supplies the correct operation anchors for '+data.pointers.n+' new synthetic requests from the training generator. It isolates field assignment from parsing and geometry. Counts are correct predictions over eligible fields.';
+row('pointers',['Signal','Owner','Later owner','Source','Multiple sources','Owner, source and sign'],'th');
+for(const [name,s] of Object.entries(data.pointers.scores))row('pointers',[name.replaceAll('_',' '),...['owner','late_owner','source','multiple_sources','signed_link'].map(k=>ratio(s[k+'_correct'],s[k]))]);
+const study=data.study;
+const sum=(items,key)=>items.reduce((n,v)=>n+(v[key]||0),0);
+row('ablation',['Signal','Exact','Wrong graph','Refused','Correct links'],'th');
+for(const [name,r] of [['Both',study.original],['Proximity removed',study.removed.proximity],['Content removed',study.removed.content]]){
+ const groups=Object.entries(r.groups).filter(([k])=>k.startsWith('new_')&&k!=='new_control').map(([,v])=>v);
+ row('ablation',[name,ratio(sum(groups,'exact'),sum(groups,'n')),sum(groups,'wrong'),sum(groups,'missed'),ratio(sum(groups,'correct_links'),sum(groups,'links'))]);
+}
+$('training').textContent='The released reader trained on '+data.corpus.n+' synthetic requests. '+data.corpus.passed+' passed the annotation and nominal solid audit. No volunteer descriptions were available. A separate experiment used '+study.train+' historical training excerpts and '+study.test+' held-out excerpts with operation labels.';
+row('transfer',['Seed','Encoder','Correct terminology','Exact graphs'],'th');
+for(const r of study.transfer)row('transfer',[r.seed,r.update?'Updated':'Frozen',ratio(sum(Object.values(r.language),'correct'),study.test),ratio(sum(Object.values(r.after.groups),'exact'),language.rows.filter(x=>x.request).length)]);
+row('adviser',['Adviser','Correct labels','Correct hints','Wrong hints'],'th');
+const groups=Object.values(data.human.totals);
+for(const k of Object.keys(groups[0].models)){
+ const scores=groups.map(g=>g.models[k]);
+ row('adviser',[k.replaceAll('_',' '),ratio(sum(scores,'correct'),sum(groups,'n')),sum(scores,'offered_correct'),sum(scores,'offered_wrong')]);
+}
+const s=data.summary;
+$('note').textContent=s.n+' prompts, '+s.gains+' gains and '+s.losses+' losses. Each suite retains its original scoring criteria. Some allow a correct provisional choice. Direct matches require no blocking question. The separate Gen-8 demo checks passed '+ratio(data.check.passed,data.check.n)+'.';
+row('history',['Suite','Cases','Gen-8 pass','Gen-9 pass','Direct','Wrong direct'],'th');
+for(const [k,v] of Object.entries(s.suites))row('history',[k,v.n,v.gen8.passed,v.gen9.passed,v.gen9.direct,v.gen9.silent_wrong]);
+const rows=[...language.rows.filter(r=>r.suite.startsWith('new_')),...language.rows.filter(r=>!r.suite.startsWith('new_')),...data.earlier];
+const suite=r=>r.text?r.suite:'Earlier / '+r.suite+' / '+r.task;
+const pass=v=>v.ok??v.passed;
+const wrong=v=>v.outcome==='wrong_direct'||(!pass(v)&&v.returned&&!v.asked);
+const status=v=>v.outcome??(pass(v)?'pass':v.asked?'asked':v.returned?'mismatch':'refused');
+for(const k of new Set(rows.map(suite)))add($('suite'),'option',k).value=k;
+function detail(e,r){
+ if(r.text){
+   const table=add(e,'table'),head=add(table,'tr');
+   for(const title of ['Reading','Operations','Editable links'])add(head,'th',title);
+   for(const [label,req] of [['Expected',r.request],['Gen-8',r.gen8.request],['Gen-9',r.gen9.request],['Reader alone',r.isolated.request]]){
+     const tr=add(table,'tr');add(tr,'td',label);
+     add(tr,'td',req?req.features.map(f=>f.kind).join(' → '):'—');
+     add(tr,'td',Object.entries(req?.relations||{}).map(([k,v])=>k+' = '+(v.scale<0?'−':'')+v.source).join(', ')||'—');
+   }
+ }
+ const raw=add(e,'details');add(raw,'summary','Full benchmark record');add(raw,'pre',JSON.stringify(r,null,2));
+}
+let limit=30;
+function show(){
+ const found=rows.filter(r=>{
+   if($('suite').value&&suite(r)!==$('suite').value)return false;
+   if(!(r.text||r.prompt).toLowerCase().includes($('query').value.toLowerCase()))return false;
+   switch($('filter').value){
+     case 'Gained':return !pass(r.gen8)&&pass(r.gen9);
+     case 'Lost':return pass(r.gen8)&&!pass(r.gen9);
+     case 'Missed':return !pass(r.gen9);
+     case 'Wrong direct':return wrong(r.gen9);
+     default:return true;
+   }
+ });
+ $('count').textContent=found.length+' matching requests. Outcomes show Gen-8 → Gen-9.';$('list').replaceChildren();
+ for(const r of found.slice(0,limit)){
+   const e=add($('list'),'details');
+   add(e,'summary',suite(r)+' · '+status(r.gen8)+' → '+status(r.gen9)+' · '+(r.text||r.prompt));
+   e.ontoggle=()=>{if(e.open&&e.children.length===1)detail(e,r)};
+ }
+ $('more').hidden=found.length<=limit;
+}
+for(const id of ['suite','filter','query'])$(id).oninput=()=>{limit=30;show()};
+$('more').onclick=()=>{limit+=30;show()};show();
+</script></html>

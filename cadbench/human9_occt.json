@@ -1,0 +1,176 @@
+{
+  "src/BRepFeat/BRepFeat_MakeDPrism.hxx": {
+    "sha256": "3ac01d5a78f5438decf12f5de4141e940e11f4c019353deb993caaf246d950b7",
+    "labels": {
+      "extrusion": [
+        [
+          40,
+          41
+        ],
+        [
+          42,
+          46
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          53,
+          55
+        ]
+      ]
+    }
+  },
+  "src/BRepSweep/BRepSweep_Prism.hxx": {
+    "sha256": "a204bb94b40a89334009d3f6d6d1284e6fb8c4b9a971edbf045ff34cd506cbb1",
+    "labels": {
+      "extrusion": [
+        [
+          78,
+          79
+        ]
+      ]
+    }
+  },
+  "src/BRepPrim/BRepPrim_Revolution.hxx": {
+    "sha256": "d8373c8bf4072e5e7f7415a5552db00ec310c9689b393435942c847fa6646b40",
+    "labels": {
+      "revolve": [
+        [
+          34,
+          35
+        ],
+        [
+          43,
+          45
+        ],
+        [
+          52,
+          54
+        ],
+        [
+          72,
+          73
+        ]
+      ]
+    }
+  },
+  "src/BRepFill/BRepFill_CompatibleWires.hxx": {
+    "sha256": "a5d6631c679bb8addf380942d15140e002c8d1310ef5a2de563982f7afd22cd5",
+    "labels": {
+      "loft": [
+        [
+          34,
+          36
+        ],
+        [
+          82,
+          84
+        ],
+        [
+          98,
+          100
+        ]
+      ]
+    }
+  },
+  "src/BRepFill/BRepFill_Generator.hxx": {
+    "sha256": "b4a4d170ab7e74ca0a834657a5991e0a024687536f8e5fd3c80d9b9e7236c889",
+    "labels": {
+      "loft": [
+        [
+          33,
+          36
+        ]
+      ]
+    }
+  },
+  "src/ChFi3d/ChFi3d_ChBuilder.hxx": {
+    "sha256": "d2b30beb6a605dd9b7d89ea1922fcd4bfe2689f69429e3f695de29ac549a6af1",
+    "labels": {
+      "chamfer": [
+        [
+          51,
+          51
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          394,
+          395
+        ]
+      ]
+    }
+  },
+  "src/ChFiDS/ChFiDS_ChamfSpine.hxx": {
+    "sha256": "956e3acbea577578e6ed1c6e8e9225c57d700b6c6bd82c0689d0f270e4ddc51d",
+    "labels": {
+      "chamfer": [
+        [
+          33,
+          34
+        ],
+        [
+          59,
+          59
+        ]
+      ]
+    }
+  },
+  "src/ChFi3d/ChFi3d_FilBuilder.hxx": {
+    "sha256": "5fc2777893dae54f6a131bd367a435659a9af871c3a23b521ca099955896aa45",
+    "labels": {
+      "fillet": [
+        [
+          51,
+          51
+        ],
+        [
+          67,
+          69
+        ],
+        [
+          75,
+          75
+        ]
+      ]
+    }
+  },
+  "src/ChFiDS/ChFiDS_FilSpine.hxx": {
+    "sha256": "2228903ae858f841bcc59a57187085cf94f3bf7094166b8f2558d9e6be752171",
+    "labels": {
+      "fillet": [
+        [
+          40,
+          41
+        ],
+        [
+          75,
+          76
+        ],
+        [
+          87,
+          88
+        ]
+      ]
+    }
+  },
+  "src/gce/gce_MakeMirror.hxx": {
+    "sha256": "1f3a023f0a1280bc9ddbffa27e67fd87384ffc8d24c1e9b00cc92cd2a8d9c86e",
+    "labels": {
+      "mirror": [
+        [
+          54,
+          55
+        ],
+        [
+          58,
+          58
+        ]
+      ]
+    }
+  }
+}
