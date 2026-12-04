@@ -51,3 +51,9 @@ partdesign-pilot:
 .PHONY: feature-pilot
 feature-pilot:
 	$(PY) -m cadbench.feature_pilot --output "$(OUT)" --jobs "$(JOBS)"
+
+.PHONY: sketch-benchmark
+sketch-benchmark:
+	$(PY) -m cadbench.compare_coverage --freecad "$(FC)" --cadquery "$(CQ)" --output "$(OUT)" --jobs "$(JOBS)"
+	$(PY) -m cadbench.roundtrip "$(OUT)" --output "$(OUT)/roundtrip.json" --jobs "$(JOBS)"
+	$(PY) -m cadbench.qualify_sketches "$(OUT)"

@@ -91,10 +91,21 @@ def geometry_groups(root, records):
 
 
 def benchmark(roots, root, jobs):
-    from . import cq_references, fc_references, curve_references, turning_references
+    from . import (
+        cq_references,
+        fc_references,
+        curve_references,
+        solver_references,
+        turning_references,
+    )
 
     root.mkdir(parents=True, exist_ok=False)
-    baseline = json.loads((ROOT / "results/phase1-expanded/coverage.json").read_text())
+    previous = ROOT / "results/phase1-curves"
+    baseline = json.loads((previous / "coverage.json").read_text())
+    old_grades = {
+        (r["source"], r["path"]): r["grade"]
+        for r in json.loads((previous / "comparison.json").read_text())["records"]
+    }
     current = coverage_survey.survey(ROOT / "results/sources/inventory.jsonl", roots)
     write_json(root / "coverage.json", current)
     groups = paired(baseline, current)
@@ -116,16 +127,24 @@ def benchmark(roots, root, jobs):
             patches = (
                 sketch_edits(source, root)
                 or fc_references.edits(source, root)
-                or turning_references.edits(source, root)
+                or (
+                    turning_references.edits(source, root)
+                    if r.get("history_scope") == "profile_snapshot"
+                    else solver_references.edits(source, root)
+                )
             )
             spec = dict(
                 source=str(source),
                 edits=patches,
                 partdesign=source.name in ("test_holes00.fcstd", "drill_test1.FCStd"),
             )
+            if r.get("history_scope") == "original_constraints":
+                proof = root / f"solver-{r['sha256'][:16]}.json"
+                cases = json.loads(proof.read_text())["cases"]
+                spec.update(reference=cases[0]["reference"], solver_evidence=proof.name)
         specs.append(spec)
     write_rows(root / "manifest.jsonl", specs)
-    run(specs, root, root / "converted", jobs)
+    run(specs, root, root / "converted", jobs, timeout=300)
     evidence = []
     for i, r in enumerate(translated):
         out = root / "converted" / f"{i:05d}"
@@ -137,6 +156,12 @@ def benchmark(roots, root, jobs):
             k: row[k]
             for k in (
                 "grade",
+                "drivers",
+                "tested_drivers",
+                "sketches",
+                "constraint_audit",
+                "solver_evidence_sha256",
+                "solver_fallback",
                 "history_scope",
                 "independent_edits",
                 "stage",
@@ -155,6 +180,7 @@ def benchmark(roots, root, jobs):
             dict(
                 source=r["source"],
                 path=r["path"],
+                previous_grade=old_grades.get((r["source"], r["path"])),
                 sha256=r["sha256"],
                 **info,
                 checks=len(checks),
@@ -172,6 +198,15 @@ def benchmark(roots, root, jobs):
     for kind, group in groups.items():
         rows = [r for r in evidence if kind == "all" or r["source"] == kind]
         group["grades"] = dict(Counter(r["grade"] for r in rows))
+        group["previous_grades"] = dict(Counter(r["previous_grade"] for r in rows))
+        group["upgraded"] = [
+            r["path"] for r in rows if r["grade"] == "A" and r["previous_grade"] == "B"
+        ]
+        group["regressed"] = [
+            r["path"]
+            for r in rows
+            if r["previous_grade"] in ("A", "B") and r["grade"] > r["previous_grade"]
+        ]
         group["matched"] = sum(r["grade"] in ("A", "B") for r in rows)
         group["verified_edits"] = sum(len(r["tested_patches"]) for r in rows if r["grade"] == "A")
         group["snapshot_edits"] = sum(
@@ -183,16 +218,20 @@ def benchmark(roots, root, jobs):
             r.get("history_scope") == "profile_snapshot" and r["grade"] == "B" for r in rows
         )
     report = dict(
-        baseline_commit="58e0c18",
+        baseline_commit="68db5a9",
         inventory_sha256=current["inventory_sha256"],
         groups=groups,
         matching_nominal_geometry=geometry_groups(root, evidence),
-        scope="Pinned files, including related variants. FreeCAD originals use stored BREP. CadQuery targets are manually specified. Profile snapshots freeze the original solver. Their reconstructed controls are checked against manual shapes or transformed stored solids and capped at B. No source execution or training clearance.",
+        scope="Pinned related examples. The benchmark recomputes hash-verified copies of eligible previous FreeCAD snapshots in the original solver. It checks recovered relations, dimensions and edited solids. Other references follow the prior benchmark. Grade A covers tested edits only. No training approval.",
         records=evidence,
     )
     write_json(root / "comparison.json", report)
     print(json.dumps(groups, indent=2))
-    return int(bool(groups["all"]["lost"] or groups["all"]["grades"].get("D")))
+    return int(
+        bool(
+            groups["all"]["regressed"] or groups["all"]["lost"] or groups["all"]["grades"].get("D")
+        )
+    )
 
 
 def main():

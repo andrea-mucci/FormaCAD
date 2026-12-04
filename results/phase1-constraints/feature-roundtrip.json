@@ -1,0 +1,91 @@
+{
+  "comparisons_passed": 28,
+  "files": 12,
+  "files_passed": 12,
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "93dd28b752d91267b8fd62cff8e1cd393290402fc3879254aa991a44c0afe677",
+      "source": "ring.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2ef58b31549f6b7d22fa355edc326c0713245c584e16e6c2a02ada94400c9a50",
+      "source": "ring.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cd85b37539cca95c5013e0fb4207b2ae0e1d6fbb98e4951b81e669f456ede4e9",
+      "source": "pattern.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "156e23dd8ca4a312717d90a107a1864b49ba06d2bd48e26a09b8ccd9e5aab89a",
+      "source": "pattern.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "4ada2e51a6e3a0ceb721301cadc79c1a0d6929b88d88c6cfe08cda40e5722c9e",
+      "source": "LinearPattern.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "d4c2fcc48f57aeaf51d8e2434ef10e7e8e6276696f6db254602903b027bc1eba",
+      "source": "LinearPattern.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "5385f6de947e76475cdfa3664248322e2a10e619cd2640a03ace32a6934706f6",
+      "source": "PolarPattern.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b9ebb91e51678a9bb0b1ecfebc128ab9ff1fcc624c851c5665ed54f6f16d56d5",
+      "source": "PolarPattern.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "bb199664416f1b33060f2771541d9f0578e391d9f081b5e122cdd9f172005f5d",
+      "source": "Fillet.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "5dea25550c5cbf3a3aee17cdd42bf6e467d11f0e279d195518ed8d04d9c66865",
+      "source": "Fillet.FCStd"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 2,
+      "sha256": "88a5900a70d7a25ad8aab75d2c62d907e570c3585b4d7580122d1ef1cf2c08c4",
+      "source": "Chamfer.FCStd"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 2,
+      "sha256": "b5cf7a7cb1bd3b42ed0cf10902edf397153671ec7499b694fd2b412d152719b4",
+      "source": "Chamfer.FCStd"
+    }
+  ]
+}

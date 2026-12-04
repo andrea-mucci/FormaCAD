@@ -148,6 +148,15 @@ def resolve(graph, edit=None):
             method = "makeBox" if op == "box" else "makeCylinder"
             line = f"cq.Solid.{method}({args}, ({pos}))"
             dependencies[key] = set()
+        elif "solver" in n:
+            from .solver_schema import validate
+
+            if len(graph["nodes"]) != 1 or op not in advanced.PROFILE:
+                raise ValueError("expected one solved profile")
+            validate(n, params)
+            out = dict(n, resolved_parameters=params)
+            line = "solved_solid(CAD_GRAPH['nodes'][0], p)"
+            dependencies[key] = set()
         elif op in advanced.OPS:
             out, line = advanced.compile_node(n, params, seen)
             dependencies[key] = (

@@ -1,5 +1,7 @@
 # Phase 1 · Curves, revolutions, finishes and patterns
 
+Historical baseline at `68db5a9`. See [constraint recovery](CONSTRAINTS.md) for current results and benchmark commands.
+
 4 December 2026 · Local CPU runs · $0 in cloud charges
 
 ## Coverage on the same 73 files

@@ -50,6 +50,10 @@ def survey(inventory, roots):
                 reason = " ".join(str(exc).split())
                 record.update(status="rejected", stage=stage, reason=reason[:200])
             else:
+                if "history_scope" in graph["metadata"]:
+                    record["history_scope"] = graph["metadata"]["history_scope"]
+                if "solver_fallback" in graph["metadata"]:
+                    record["solver_fallback"] = graph["metadata"]["solver_fallback"]
                 record.update(
                     status="translated",
                     features=len(graph["nodes"]),

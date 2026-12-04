@@ -41,7 +41,17 @@ def fingerprint(path):
 
 def convert(spec, base, out, record):
 
-    if set(spec) - {"source", "reference", "edits", "license", "revision", "family", "partdesign"}:
+    if set(spec) - {
+        "source",
+        "reference",
+        "edits",
+        "license",
+        "revision",
+        "family",
+        "partdesign",
+        "snapshot",
+        "solver_evidence",
+    }:
         raise ValueError("unknown manifest fields")
     if type(spec.get("partdesign", False)) is not bool:
         raise ValueError("partdesign must be boolean")
@@ -77,7 +87,11 @@ def convert(spec, base, out, record):
         from . import import_fc
 
         stored = out / "stored.brep"
-        graph = import_fc.extract(source, stored)
+        if type(spec.get("snapshot", False)) is not bool:
+            raise ValueError("snapshot must be boolean")
+        graph = import_fc.extract(source, stored, snapshot=spec.get("snapshot", False))
+        if "solver_fallback" in graph["metadata"]:
+            record["solver_fallback"] = graph["metadata"]["solver_fallback"]
         refs.append(("stored terminal", read_shape(stored)))
     elif source.suffix.lower() == ".py":
         record["format"] = "cadquery"
@@ -91,6 +105,10 @@ def convert(spec, base, out, record):
     graph.update(
         schema="cadbench.solid/1", units="mm", frame="source XYZ", source_sha256=record["sha256"]
     )
+    if any("solver" in n for n in graph["nodes"]):
+        graph.update(
+            schema="cadbench.solid/2", angle_units="degrees", solver_runtime="FreeCAD Sketcher"
+        )
     record["history_scope"] = graph.get("metadata", {}).get("history_scope", "translated")
     resolve(graph)
     write_json(out / "design.json", graph)
@@ -148,10 +166,28 @@ def convert(spec, base, out, record):
     )
     native = out / "native"
     check("reopened FreeCAD", baseline, read_shape(native / "part.step"))
+    changes = [True] * len(edits)
+    if spec.get("solver_evidence"):
+        from .solver_evidence import audit
+
+        if record["history_scope"] != "original_constraints":
+            raise ValueError("source solver evidence requires a recovered sketch")
+        record["stage"] = "constraint audit"
+        evidence = external(spec["solver_evidence"])
+        record["solver_evidence_sha256"] = fingerprint(evidence)
+        report = json.loads(evidence.read_text())
+        record["constraint_audit"] = audit(
+            report,
+            json.loads((native / "native.json").read_text()),
+            record["sha256"],
+            record.get("references", []),
+            record["tested_patches"],
+        )
+        changes = [c["solid_changed"] for c in report["cases"][1:]]
     record["stage"] = "edits"
     for i, e in enumerate(edits):
         modified, _ = build(graph, e["set"])
-        check(f"edit {i} propagation", baseline, modified, True)
+        check(f"edit {i} propagation", baseline, modified, changes[i])
         check(f"edit {i} FreeCAD", modified, read_shape(native / f"edit-{i}.step"))
         if e.get("reference"):
             check(f"edit {i} independent", edit_refs[i], modified)
@@ -159,6 +195,22 @@ def convert(spec, base, out, record):
     grade = ("A" if verified else "B") if refs else "C"
     if grade == "A" and record["history_scope"] == "profile_snapshot":
         grade = "B"
+    if record["history_scope"] == "original_constraints":
+        from .solver_schema import collapsed_profile
+
+        sketches = json.loads((native / "native.json").read_text())["sketches"]
+        record["sketches"] = sketches
+        record["drivers"] = sorted(graph["parameters"])
+        record["tested_drivers"] = sorted({k for e in edits for k in e["set"]})
+        if grade == "A" and (
+            collapsed_profile(graph["nodes"][0]["solver"])
+            or "constraint_audit" not in record
+            or len(sketches) != 1
+            or not sketches[0]["fully_constrained"]
+            or len(record["tested_drivers"]) < 2
+            or record["tested_drivers"] != record["drivers"]
+        ):
+            grade = "B"
     record.update(
         stage="finished",
         outcome="rebuilt",
@@ -275,6 +327,11 @@ def main():
         action="store_true",
         help="emit constrained sketches, pads and pockets for linear feature chains",
     )
+    p.add_argument(
+        "--snapshot",
+        action="store_true",
+        help="use saved curved profiles and freeze their original constraints (grade B ceiling)",
+    )
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--timeout", type=int, default=120)
     p.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
@@ -292,6 +349,9 @@ def main():
     else:
         specs = [dict(source=str(a.source), reference=a.reference, edits=a.edit)]
         base = Path.cwd()
+    if a.snapshot:
+        for spec in specs:
+            spec["snapshot"] = True
     if a.partdesign:
         for spec in specs:
             spec["partdesign"] = True

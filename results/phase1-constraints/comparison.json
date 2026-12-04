@@ -1,0 +1,2892 @@
+{
+  "baseline_commit": "68db5a9",
+  "groups": {
+    "all": {
+      "after": 45,
+      "before": 45,
+      "gained": [],
+      "grades": {
+        "A": 44,
+        "B": 1
+      },
+      "lost": [],
+      "matched": 45,
+      "previous_grades": {
+        "A": 28,
+        "B": 17
+      },
+      "regressed": [],
+      "snapshot_edits": 2,
+      "snapshots": 1,
+      "total": 73,
+      "upgraded": [
+        "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+        "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+        "Mod/CAM/CAMTests/test_profile.fcstd",
+        "Mod/CAM/Tools/Shape/ballend.fcstd",
+        "Mod/CAM/Tools/Shape/bullnose.fcstd",
+        "Mod/CAM/Tools/Shape/chamfer.fcstd",
+        "Mod/CAM/Tools/Shape/drill.fcstd",
+        "Mod/CAM/Tools/Shape/endmill.fcstd",
+        "Mod/CAM/Tools/Shape/probe.fcstd",
+        "Mod/CAM/Tools/Shape/radius.fcstd",
+        "Mod/CAM/Tools/Shape/reamer.fcstd",
+        "Mod/CAM/Tools/Shape/slittingsaw.fcstd",
+        "Mod/CAM/Tools/Shape/tap.fcstd",
+        "Mod/CAM/Tools/Shape/taperedballnose.fcstd",
+        "Mod/CAM/Tools/Shape/thread-mill.fcstd",
+        "Mod/CAM/Tools/Shape/v-bit.fcstd"
+      ],
+      "verified_edits": 146
+    },
+    "cadquery": {
+      "after": 18,
+      "before": 18,
+      "gained": [],
+      "grades": {
+        "A": 18
+      },
+      "lost": [],
+      "matched": 18,
+      "previous_grades": {
+        "A": 18
+      },
+      "regressed": [],
+      "snapshot_edits": 0,
+      "snapshots": 0,
+      "total": 28,
+      "upgraded": [],
+      "verified_edits": 36
+    },
+    "freecad": {
+      "after": 27,
+      "before": 27,
+      "gained": [],
+      "grades": {
+        "A": 26,
+        "B": 1
+      },
+      "lost": [],
+      "matched": 27,
+      "previous_grades": {
+        "A": 10,
+        "B": 17
+      },
+      "regressed": [],
+      "snapshot_edits": 2,
+      "snapshots": 1,
+      "total": 45,
+      "upgraded": [
+        "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+        "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+        "Mod/CAM/CAMTests/test_profile.fcstd",
+        "Mod/CAM/Tools/Shape/ballend.fcstd",
+        "Mod/CAM/Tools/Shape/bullnose.fcstd",
+        "Mod/CAM/Tools/Shape/chamfer.fcstd",
+        "Mod/CAM/Tools/Shape/drill.fcstd",
+        "Mod/CAM/Tools/Shape/endmill.fcstd",
+        "Mod/CAM/Tools/Shape/probe.fcstd",
+        "Mod/CAM/Tools/Shape/radius.fcstd",
+        "Mod/CAM/Tools/Shape/reamer.fcstd",
+        "Mod/CAM/Tools/Shape/slittingsaw.fcstd",
+        "Mod/CAM/Tools/Shape/tap.fcstd",
+        "Mod/CAM/Tools/Shape/taperedballnose.fcstd",
+        "Mod/CAM/Tools/Shape/thread-mill.fcstd",
+        "Mod/CAM/Tools/Shape/v-bit.fcstd"
+      ],
+      "verified_edits": 110
+    }
+  },
+  "inventory_sha256": "7a91b4fbe711c66780578250d6944c0b22c6840dfadbade955510a46ef8d309a",
+  "matching_nominal_geometry": [
+    [
+      "Mod/CAM/CAMTests/Fixtures/OpHelix_v0-21.FCStd"
+    ],
+    [
+      "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+      "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+      "Mod/CAM/Tools/Shape/endmill.fcstd",
+      "Mod/CAM/Tools/Shape/reamer.fcstd"
+    ],
+    [
+      "Mod/CAM/CAMTests/boxtest.fcstd",
+      "Mod/CAM/CAMTests/dressuptest.FCStd",
+      "Mod/Fem/femtest/data/calculix/box.FCStd",
+      "Mod/Fem/femtest/data/calculix/box_frequency.FCStd",
+      "Mod/Fem/femtest/data/calculix/box_static.FCStd"
+    ],
+    [
+      "Mod/CAM/CAMTests/boxtest1.fcstd"
+    ],
+    [
+      "Mod/CAM/CAMTests/drill_test1.FCStd"
+    ],
+    [
+      "Mod/CAM/CAMTests/test_adaptive.fcstd"
+    ],
+    [
+      "Mod/CAM/CAMTests/test_holes00.fcstd"
+    ],
+    [
+      "Mod/CAM/CAMTests/test_profile.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/ballend.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/bullnose.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/chamfer.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/dovetail.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/drill.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/probe.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/radius.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/slittingsaw.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/tap.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/taperedballnose.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/thread-mill.fcstd"
+    ],
+    [
+      "Mod/CAM/Tools/Shape/v-bit.fcstd"
+    ],
+    [
+      "Ex001_Simple_Block.py"
+    ],
+    [
+      "Ex002_Block_With_Bored_Center_Hole.py"
+    ],
+    [
+      "Ex003_Pillow_Block_With_Counterbored_Holes.py"
+    ],
+    [
+      "Ex004_Extruded_Cylindrical_Plate.py"
+    ],
+    [
+      "Ex005_Extruded_Lines_and_Arcs.py"
+    ],
+    [
+      "Ex006_Moving_the_Current_Working_Point.py"
+    ],
+    [
+      "Ex007_Using_Point_Lists.py"
+    ],
+    [
+      "Ex008_Polygon_Creation.py"
+    ],
+    [
+      "Ex009_Polylines.py"
+    ],
+    [
+      "Ex011_Mirroring_Symmetric_Geometry.py"
+    ],
+    [
+      "Ex012_Creating_Workplanes_on_Faces.py"
+    ],
+    [
+      "Ex013_Locating_a_Workplane_on_a_Vertex.py"
+    ],
+    [
+      "Ex016_Using_Construction_Geometry.py"
+    ],
+    [
+      "Ex017_Shelling_to_Create_Thin_Features.py"
+    ],
+    [
+      "Ex019_Counter_Sunk_Holes.py"
+    ],
+    [
+      "Ex020_Rounding_Corners_with_Fillets.py"
+    ],
+    [
+      "Ex021_Splitting_an_Object.py"
+    ],
+    [
+      "Ex022_Revolution.py"
+    ]
+  ],
+  "records": [
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/Fixtures/OpHelix_v0-21.FCStd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-85d9b34419fa92b1-edit-0.brep",
+          "sha256": "7116c17d14f9eeef3864c1ac3fd8a1dc1adafcfd300662fd0ecadab26299cb0f"
+        },
+        {
+          "path": "fc-85d9b34419fa92b1-edit-1.brep",
+          "sha256": "2f8458c6af2411ebafc84f85ac43f6ca2f565d70e9fa6b3448736c065f59f244"
+        }
+      ],
+      "sha256": "85d9b34419fa92b1de954dff2cd8dfe1e0b964e7859b6841e991329d7de931a3",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Cylinder_Radius": 2
+        },
+        {
+          "Box_Height": 12
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 18,
+      "constraint_audit": {
+        "dimensions": 30,
+        "max_abs_error": 0.0,
+        "relations": 126,
+        "states": 6
+      },
+      "drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 18,
+      "path": "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-bee8a4890a615f62-0.brep",
+          "sha256": "e8d61b315409afcfd4a0c2c681b097d0b1e5691f9c0fe35542946e7e279e9b77"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-1.brep",
+          "sha256": "fc4064f18e9747b65d29115445982c5b63e1b28927875ff4fbca5ec1e5c28b1f"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-2.brep",
+          "sha256": "02add87b2cfe3bcb55bd8ce6c445cd457d8123408853ab293b4ec817ea7585f5"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-3.brep",
+          "sha256": "d551ae8da2179b3af6ea564e0990a400fadbcaf09bd8fa43dd1564db6847c269"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-4.brep",
+          "sha256": "2f94b5e40dfeabf1f7b59c25b3625c8e27c8111cdf576d6d1087b91218afe430"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-5.brep",
+          "sha256": "762417130406e0fad49fc81cbbf0450639f834742716021578b130821b1d3b18"
+        }
+      ],
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2",
+      "sketches": [
+        {
+          "constraints": 21,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "44f959a844c6e41b6c88652aa257c8572aff9678b4210d534c90a646f7973347",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 5.4
+        },
+        {
+          "ShankDiameter": 3.2
+        },
+        {
+          "CuttingEdgeHeight": 29
+        },
+        {
+          "Sketch_C20": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/boxtest.fcstd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-8356cbdcb11cb7ee-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-8356cbdcb11cb7ee-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "8356cbdcb11cb7ee0f0c83fc31b1821c10636d176808a2eef1fb433212d044ec",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/boxtest1.fcstd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-98bcd14bd2e52e4e-edit-0.brep",
+          "sha256": "4c823040b74d55ab261dda846a992ee67751c93c58d5b6249d3d8a846102ab8e"
+        },
+        {
+          "path": "fc-98bcd14bd2e52e4e-edit-1.brep",
+          "sha256": "878c2cc45edeb99032ac52da8a1c7c3f5a98d11da0ac99dda28f90cf9ebe660e"
+        }
+      ],
+      "sha256": "98bcd14bd2e52e4ec4fd991fdacf23d0d9dd388a22e7d84a8b1e43f4a72da446",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 5
+        },
+        {
+          "Box_Height": 6
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/dressuptest.FCStd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-b53113f12a679edc-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-b53113f12a679edc-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "b53113f12a679edcb1bce48be1a1f6319bd3721cf0203be9e1c52cfdd04ee4f9",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "PartDesign",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 3,
+        "cylinder": 3
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/drill_test1.FCStd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "drill_test1-edited-0.brep",
+          "sha256": "39fe648cb79adbded61a21753565cba851d47e41d0a93c377e4e29ece8017d68"
+        },
+        {
+          "path": "drill_test1-edited-1.brep",
+          "sha256": "22159795c856685260328e30170e8bfe67bc08c0cfddfd9cb56eceb641ebcf43"
+        }
+      ],
+      "sha256": "2d71a9e69df097bbd756c23cb130c1fe2cd2f1c0839b74437589d83112e3c7e0",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Pad_Length": 7
+        },
+        {
+          "Sketch_C11": 1.2
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 18,
+      "constraint_audit": {
+        "dimensions": 30,
+        "max_abs_error": 0.0,
+        "relations": 126,
+        "states": 6
+      },
+      "drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 18,
+      "path": "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-bee8a4890a615f62-0.brep",
+          "sha256": "e8d61b315409afcfd4a0c2c681b097d0b1e5691f9c0fe35542946e7e279e9b77"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-1.brep",
+          "sha256": "fc4064f18e9747b65d29115445982c5b63e1b28927875ff4fbca5ec1e5c28b1f"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-2.brep",
+          "sha256": "02add87b2cfe3bcb55bd8ce6c445cd457d8123408853ab293b4ec817ea7585f5"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-3.brep",
+          "sha256": "d551ae8da2179b3af6ea564e0990a400fadbcaf09bd8fa43dd1564db6847c269"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-4.brep",
+          "sha256": "2f94b5e40dfeabf1f7b59c25b3625c8e27c8111cdf576d6d1087b91218afe430"
+        },
+        {
+          "path": "solver-bee8a4890a615f62-5.brep",
+          "sha256": "762417130406e0fad49fc81cbbf0450639f834742716021578b130821b1d3b18"
+        }
+      ],
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2",
+      "sketches": [
+        {
+          "constraints": 21,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "44f959a844c6e41b6c88652aa257c8572aff9678b4210d534c90a646f7973347",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 5.4
+        },
+        {
+          "ShankDiameter": 3.2
+        },
+        {
+          "CuttingEdgeHeight": 29
+        },
+        {
+          "Sketch_C20": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 3,
+        "cut": 1,
+        "union": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/test_adaptive.fcstd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-34207b128f433c53-edit-0.brep",
+          "sha256": "cdb88a430fe79ca6a1977d4aba9e32a6fb7ffc54ec0aa082181e20a23bbc74a4"
+        },
+        {
+          "path": "fc-34207b128f433c53-edit-1.brep",
+          "sha256": "8b4dbc61283b16e41433bc14d81dc0a8c66065513afdc01675cbe1b4889734ee"
+        }
+      ],
+      "sha256": "34207b128f433c53b68f09e58a14412eac6eff36bb6f25c7baaff659bf5d7375",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Height": 12
+        },
+        {
+          "Box002_Width": 7
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "PartDesign",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 9,
+        "cylinder": 9
+      },
+      "passed": 8,
+      "path": "Mod/CAM/CAMTests/test_holes00.fcstd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "test_holes00-edited-0.brep",
+          "sha256": "3f580819dabc91510e5d4b6adc650c0763cf6f874b6fda7089f45e44cbac775c"
+        },
+        {
+          "path": "test_holes00-edited-1.brep",
+          "sha256": "100ce3a56e86d1f1b622c9c0a48c90fa1795c7f695fe33c4ff135f5a45ba9561"
+        }
+      ],
+      "sha256": "781032119db8d718e0a9e2cbf90691e1e496f8f1d292abf40cee25fa6ed9b7bb",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Pad_Length": 12
+        },
+        {
+          "Sketch_C8": 2.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 18,
+      "constraint_audit": {
+        "dimensions": 24,
+        "max_abs_error": 0.0,
+        "relations": 276,
+        "states": 6
+      },
+      "drivers": [
+        "Pad_Length",
+        "Sketch_C19",
+        "Sketch_C20",
+        "Sketch_C43",
+        "Sketch_C44"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "extrude": 1
+      },
+      "passed": 18,
+      "path": "Mod/CAM/CAMTests/test_profile.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-8691fdf4dd355ec1-0.brep",
+          "sha256": "abfd7010bbf33af4058d7d4075c94a77ecf8fef1a7a08a3af30c01404fca0b3f"
+        },
+        {
+          "path": "solver-8691fdf4dd355ec1-1.brep",
+          "sha256": "7dcb129f53a24cd9f08aac0e54ebdcc0a1d37bfd0d2d7bac6ea6b60d6725ba75"
+        },
+        {
+          "path": "solver-8691fdf4dd355ec1-2.brep",
+          "sha256": "26c11219bc05e6342e757a039321de511b5445375a347483b36f844b2b7fb0aa"
+        },
+        {
+          "path": "solver-8691fdf4dd355ec1-3.brep",
+          "sha256": "cd1ed9e679db595d14b1c0f781cd8fab41f7cb23ad041361637f474f91c507d5"
+        },
+        {
+          "path": "solver-8691fdf4dd355ec1-4.brep",
+          "sha256": "a72eb06f6012a0a13ab6f717cadb9ed0029374c7afc6673a5dbe9d495df49e95"
+        },
+        {
+          "path": "solver-8691fdf4dd355ec1-5.brep",
+          "sha256": "09bf00ccb0a141e67daaa1d4d848066dea9dc609b433cbda05a02eea01405a36"
+        }
+      ],
+      "sha256": "8691fdf4dd355ec117b415f06e7151ee6e55800ef92e6c08fb6d7e73d3331d1a",
+      "sketches": [
+        {
+          "constraints": 46,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "07f0855e730da55b545129af6979a055f178d5ff122bf6c4e8995f2776059ce3",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "Pad_Length",
+        "Sketch_C19",
+        "Sketch_C20",
+        "Sketch_C43",
+        "Sketch_C44"
+      ],
+      "tested_patches": [
+        {
+          "Sketch_C19": 52
+        },
+        {
+          "Sketch_C20": 12
+        },
+        {
+          "Sketch_C43": 5
+        },
+        {
+          "Sketch_C44": 39
+        },
+        {
+          "Pad_Length": 14
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 18,
+      "constraint_audit": {
+        "dimensions": 30,
+        "max_abs_error": 0.0,
+        "relations": 126,
+        "states": 6
+      },
+      "drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 18,
+      "path": "Mod/CAM/Tools/Shape/ballend.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-23b2127b2aade7a9-0.brep",
+          "sha256": "2a51515d4cdcacd5830778749e4cf962f19fd7fa5ed3c3a2d2ab64b67ef12247"
+        },
+        {
+          "path": "solver-23b2127b2aade7a9-1.brep",
+          "sha256": "a0f8bd3d3dc942fcd3a73d0998799404cac4d104267f99afd8a32cf0db49a2ef"
+        },
+        {
+          "path": "solver-23b2127b2aade7a9-2.brep",
+          "sha256": "870647c4045f10fbd5dcce49256934a093243c8659d9e49a54da5f5169cc4692"
+        },
+        {
+          "path": "solver-23b2127b2aade7a9-3.brep",
+          "sha256": "e5860848837b08e787b4d312ee2e221ee5d15bf832a4040ea3edc28e19aedc4a"
+        },
+        {
+          "path": "solver-23b2127b2aade7a9-4.brep",
+          "sha256": "7c38fda18b2a1b39d1bda57cfed67c8b0c065a9f676ee8f743576d87c5f1123b"
+        },
+        {
+          "path": "solver-23b2127b2aade7a9-5.brep",
+          "sha256": "ff630c0349104dbd2f61426232e676e8b72cca267405d8e70b9ea13d04800421"
+        }
+      ],
+      "sha256": "23b2127b2aade7a9155c09efdcd12692311631d8a991e53d017689012090794f",
+      "sketches": [
+        {
+          "constraints": 21,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "6eddb48fc8bc155259e450b8093588f2b702296fa5e2028647515b051d17e468",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 5.4
+        },
+        {
+          "ShankDiameter": 3.2
+        },
+        {
+          "CuttingEdgeHeight": 29
+        },
+        {
+          "Sketch_C20": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 21,
+      "constraint_audit": {
+        "dimensions": 42,
+        "max_abs_error": 0.0,
+        "relations": 168,
+        "states": 7
+      },
+      "drivers": [
+        "CornerRadius",
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C22"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 21,
+      "path": "Mod/CAM/Tools/Shape/bullnose.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-36c396a81301cd18-0.brep",
+          "sha256": "5bace03ed449cfa8952c2085df858703b1424ea3e33b0fc5da61dfd8977b6565"
+        },
+        {
+          "path": "solver-36c396a81301cd18-1.brep",
+          "sha256": "b7477c4759798c9fcc1c2cc4ca9e22f4d86ec9cc7426a5747bd6e1affd7268a9"
+        },
+        {
+          "path": "solver-36c396a81301cd18-2.brep",
+          "sha256": "3030225431a722e6ecd858f32a0776b1070f8f35ddc3bdb98765882432837494"
+        },
+        {
+          "path": "solver-36c396a81301cd18-3.brep",
+          "sha256": "3817edee9a32ff1a792336e84e9de77256468ee2a6188426ac12189717feee44"
+        },
+        {
+          "path": "solver-36c396a81301cd18-4.brep",
+          "sha256": "9fe6577f0bb22db14899007cf80df3333da2c2257b6fcc4fa8674e4164aa8567"
+        },
+        {
+          "path": "solver-36c396a81301cd18-5.brep",
+          "sha256": "3cbe5e572ffed7e11272556fa3ba4f5b514cbabe54c7f256eb24ac30c467a093"
+        },
+        {
+          "path": "solver-36c396a81301cd18-6.brep",
+          "sha256": "f03590842d0db364fac0a7b9cb67e7c53a74a3732c86b5f9ef4459e933245a54"
+        }
+      ],
+      "sha256": "36c396a81301cd18090784533582d12efbe76ae4ed35ace51ded3cd8872f938f",
+      "sketches": [
+        {
+          "constraints": 24,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "d66795451aa5e83a8020769ac67460e16fd0b3add69adab53c9a319baa6020fc",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CornerRadius",
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C22"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 5.4
+        },
+        {
+          "ShankDiameter": 3.2
+        },
+        {
+          "CuttingEdgeHeight": 29
+        },
+        {
+          "CornerRadius": 1.25
+        },
+        {
+          "Sketch_C22": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 21,
+      "constraint_audit": {
+        "dimensions": 42,
+        "max_abs_error": 0.0,
+        "relations": 119,
+        "states": 7
+      },
+      "drivers": [
+        "CuttingEdgeAngle",
+        "CuttingEdgeHeight",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C15",
+        "TipDiameter"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 21,
+      "path": "Mod/CAM/Tools/Shape/chamfer.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-ed27560a05c8de0f-0.brep",
+          "sha256": "56ff28269d2284bba8733541f2475794831ccc27750d3587d010b046afcb5c98"
+        },
+        {
+          "path": "solver-ed27560a05c8de0f-1.brep",
+          "sha256": "521a274517f1b8baf14a0ad0e4b18093d682f01f43f418f4e4cba8a7bd1468e6"
+        },
+        {
+          "path": "solver-ed27560a05c8de0f-2.brep",
+          "sha256": "93b788a0bae64ea937a3dc13127f8d8def3eec698cfb93deb6adf468c47a05e2"
+        },
+        {
+          "path": "solver-ed27560a05c8de0f-3.brep",
+          "sha256": "6a5ddaa3298025c996339ae730a97edd4006ec61a15e58a29eedaf30a0884230"
+        },
+        {
+          "path": "solver-ed27560a05c8de0f-4.brep",
+          "sha256": "c8921cd595a67f00dd9ff61c2756b3fa110821b80be066edebbb086c096af5ae"
+        },
+        {
+          "path": "solver-ed27560a05c8de0f-5.brep",
+          "sha256": "8c9c7350da19046dd905b0e0a6a443e556696f893c43912f0b051506fb5a5dd8"
+        },
+        {
+          "path": "solver-ed27560a05c8de0f-6.brep",
+          "sha256": "3072e363bbf7daf5d08c6c68c5fa3d07e8116f200065fd3460579fb2912df612"
+        }
+      ],
+      "sha256": "ed27560a05c8de0fb6cf62399855015307783e57ce07106a592d3ef52222ccda",
+      "sketches": [
+        {
+          "constraints": 17,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "8b19a206fe9fc29cca905b6e410ca06e71fd59ff9db1b0bc98dac33e0203cc1d",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeAngle",
+        "CuttingEdgeHeight",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C15",
+        "TipDiameter"
+      ],
+      "tested_patches": [
+        {
+          "Length": 33
+        },
+        {
+          "CuttingEdgeHeight": 6
+        },
+        {
+          "ShankDiameter": 6
+        },
+        {
+          "TipDiameter": 5.2
+        },
+        {
+          "CuttingEdgeAngle": 64
+        },
+        {
+          "Sketch_C15": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 8,
+      "path": "Mod/CAM/Tools/Shape/dovetail.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "turn-1e897fac7c1f262a-0.brep",
+          "sha256": "8eef9f2759e137356d046e1d32b6917c99b849254c7bcd8064947aef5d5fb6a3"
+        },
+        {
+          "path": "turn-1e897fac7c1f262a-1.brep",
+          "sha256": "5a6b07385de5c272d9b41d052e424444357aef6ed94301ad75edf0accab3dc5a"
+        }
+      ],
+      "sha256": "1e897fac7c1f262a5915f4854c32a206acb55466c7ac5e9d44bea5876432ae2e",
+      "solver_fallback": "collapsed boundary segment gives unreliable repeated solves",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "ProfileScale": 1.25
+        },
+        {
+          "SweepDegrees": 180
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 12,
+      "constraint_audit": {
+        "dimensions": 12,
+        "max_abs_error": 0.0,
+        "relations": 68,
+        "states": 4
+      },
+      "drivers": [
+        "Diameter",
+        "Length",
+        "TipAngle"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 12,
+      "path": "Mod/CAM/Tools/Shape/drill.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-03c41c6387e4a389-0.brep",
+          "sha256": "728653cca4b1c9ac14bd52a2803cf9030ea4500b64f33b1eb4271e3f350a720d"
+        },
+        {
+          "path": "solver-03c41c6387e4a389-1.brep",
+          "sha256": "a7a2695c878c8f72436d2f2637800775b6b55e1a9be9b6cb98bbdc8565f7dfb6"
+        },
+        {
+          "path": "solver-03c41c6387e4a389-2.brep",
+          "sha256": "52a8e0e46475d36809c468c7ff653d25f22f53024b1eea1b4b666ff97577b4b5"
+        },
+        {
+          "path": "solver-03c41c6387e4a389-3.brep",
+          "sha256": "bc01d1a9bbdb9fabdf012fc0a97e12fedfc32e79df3ccdd90164f96e1f127358"
+        }
+      ],
+      "sha256": "03c41c6387e4a3895b52c17298670215ce832a6e9d2c67ff5fe7eed586ad0a0a",
+      "sketches": [
+        {
+          "constraints": 17,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "e4255f6fcbab48fecc545f079ea83e376622cc0484e6b0b63af330c34abbbcb6",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "Diameter",
+        "Length",
+        "TipAngle"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 3.2
+        },
+        {
+          "TipAngle": 115
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 18,
+      "constraint_audit": {
+        "dimensions": 30,
+        "max_abs_error": 0.0,
+        "relations": 126,
+        "states": 6
+      },
+      "drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 18,
+      "path": "Mod/CAM/Tools/Shape/endmill.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-6e872808e90c6319-0.brep",
+          "sha256": "e8d61b315409afcfd4a0c2c681b097d0b1e5691f9c0fe35542946e7e279e9b77"
+        },
+        {
+          "path": "solver-6e872808e90c6319-1.brep",
+          "sha256": "fc4064f18e9747b65d29115445982c5b63e1b28927875ff4fbca5ec1e5c28b1f"
+        },
+        {
+          "path": "solver-6e872808e90c6319-2.brep",
+          "sha256": "02add87b2cfe3bcb55bd8ce6c445cd457d8123408853ab293b4ec817ea7585f5"
+        },
+        {
+          "path": "solver-6e872808e90c6319-3.brep",
+          "sha256": "d551ae8da2179b3af6ea564e0990a400fadbcaf09bd8fa43dd1564db6847c269"
+        },
+        {
+          "path": "solver-6e872808e90c6319-4.brep",
+          "sha256": "2f94b5e40dfeabf1f7b59c25b3625c8e27c8111cdf576d6d1087b91218afe430"
+        },
+        {
+          "path": "solver-6e872808e90c6319-5.brep",
+          "sha256": "762417130406e0fad49fc81cbbf0450639f834742716021578b130821b1d3b18"
+        }
+      ],
+      "sha256": "6e872808e90c631964180dad44483800c02bb077e9c8ac05fa4f2f2e6d4a8513",
+      "sketches": [
+        {
+          "constraints": 21,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "88dc0e6d0e99616e81c4691db3057fa55f0e9ef86dae2bb98deeb57cf6c1bfc0",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 5.4
+        },
+        {
+          "ShankDiameter": 3.2
+        },
+        {
+          "CuttingEdgeHeight": 29
+        },
+        {
+          "Sketch_C20": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 12,
+      "constraint_audit": {
+        "dimensions": 12,
+        "max_abs_error": 0.0,
+        "relations": 64,
+        "states": 4
+      },
+      "drivers": [
+        "Diameter",
+        "Length",
+        "ShaftDiameter"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 12,
+      "path": "Mod/CAM/Tools/Shape/probe.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-c99fd35a2bf90c93-0.brep",
+          "sha256": "1868b80ee77452d6af7002623f78af98ba5879f293aa8c8eea1e299c16f9445d"
+        },
+        {
+          "path": "solver-c99fd35a2bf90c93-1.brep",
+          "sha256": "31767f914c7b3e21ae8a9c3936ec339586fb5074fe636641ed81980bf1ec5ee9"
+        },
+        {
+          "path": "solver-c99fd35a2bf90c93-2.brep",
+          "sha256": "d9e3df4cd61add34985d95f4e69fffc3252a473c78b0402f7cd836e882c1603d"
+        },
+        {
+          "path": "solver-c99fd35a2bf90c93-3.brep",
+          "sha256": "5868ff83cc720d2a722fc2de98477e111aa18d996e242be5186fb64951137d5c"
+        }
+      ],
+      "sha256": "c99fd35a2bf90c93ab2b08f883d11f590000889b70460c18a510f33d75c828df",
+      "sketches": [
+        {
+          "constraints": 16,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "b1019033c35601ea1a47ca4635df162f61f73a9994e71055abd4a295302544d6",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "Diameter",
+        "Length",
+        "ShaftDiameter"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 6.3
+        },
+        {
+          "ShaftDiameter": 4.2
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 24,
+      "constraint_audit": {
+        "dimensions": 56,
+        "max_abs_error": 0.0,
+        "relations": 184,
+        "states": 8
+      },
+      "drivers": [
+        "CuttingEdgeHeight",
+        "CuttingRadius",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C12",
+        "TipDiameter"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 24,
+      "path": "Mod/CAM/Tools/Shape/radius.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-f6108f814c90ff37-0.brep",
+          "sha256": "143dcbbad1002c02a8f281a4182534f76e1d4b18cc6ace025bcedf7fc956adfd"
+        },
+        {
+          "path": "solver-f6108f814c90ff37-1.brep",
+          "sha256": "63bde3a209fe28a4fee101b918547a99625392ffb393e4377960a2452e87eaf6"
+        },
+        {
+          "path": "solver-f6108f814c90ff37-2.brep",
+          "sha256": "f5b3f39a8211d58deb8841808e2d7bb7581c7482cb4e1c8122715a1c76ca89a0"
+        },
+        {
+          "path": "solver-f6108f814c90ff37-3.brep",
+          "sha256": "610408845b04687f739e79e94dc1645bf5014905d59f0342e5c6fdbe6623eb5a"
+        },
+        {
+          "path": "solver-f6108f814c90ff37-4.brep",
+          "sha256": "d7cf9080f851383ab455a96cbf98ca122140c5dd16b3c15530c4e68332c06c82"
+        },
+        {
+          "path": "solver-f6108f814c90ff37-5.brep",
+          "sha256": "74ee2bd617a9026a4bf30872816e155591e2a3937161d55dfbf02dac55675f9a"
+        },
+        {
+          "path": "solver-f6108f814c90ff37-6.brep",
+          "sha256": "83a9f79bd4c72d622281c22aa1c35c6632bebd379c39410dc53b2468881beb59"
+        },
+        {
+          "path": "solver-f6108f814c90ff37-7.brep",
+          "sha256": "fa575a2b2b37b6c12cae41d42c7c2f6ff4447ac9da833117b54474f2ac728353"
+        }
+      ],
+      "sha256": "f6108f814c90ff37ef87b1b447ccef179a90a504ccb9eee7c3aef5c8512d5dce",
+      "sketches": [
+        {
+          "constraints": 23,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "e7b7c73613c8e686e81a8ec1afbb0cc7f673a335652a5c78820838a06c75e399",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeHeight",
+        "CuttingRadius",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C12",
+        "TipDiameter"
+      ],
+      "tested_patches": [
+        {
+          "Length": 63
+        },
+        {
+          "Diameter": 15.3
+        },
+        {
+          "CuttingEdgeHeight": 14.3
+        },
+        {
+          "ShankDiameter": 8.2
+        },
+        {
+          "TipDiameter": 5.1
+        },
+        {
+          "CuttingRadius": 10.2
+        },
+        {
+          "Sketch_C12": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 18,
+      "constraint_audit": {
+        "dimensions": 30,
+        "max_abs_error": 0.0,
+        "relations": 126,
+        "states": 6
+      },
+      "drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 18,
+      "path": "Mod/CAM/Tools/Shape/reamer.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-53a8aa68327c66ab-0.brep",
+          "sha256": "e8d61b315409afcfd4a0c2c681b097d0b1e5691f9c0fe35542946e7e279e9b77"
+        },
+        {
+          "path": "solver-53a8aa68327c66ab-1.brep",
+          "sha256": "fc4064f18e9747b65d29115445982c5b63e1b28927875ff4fbca5ec1e5c28b1f"
+        },
+        {
+          "path": "solver-53a8aa68327c66ab-2.brep",
+          "sha256": "02add87b2cfe3bcb55bd8ce6c445cd457d8123408853ab293b4ec817ea7585f5"
+        },
+        {
+          "path": "solver-53a8aa68327c66ab-3.brep",
+          "sha256": "d551ae8da2179b3af6ea564e0990a400fadbcaf09bd8fa43dd1564db6847c269"
+        },
+        {
+          "path": "solver-53a8aa68327c66ab-4.brep",
+          "sha256": "2f94b5e40dfeabf1f7b59c25b3625c8e27c8111cdf576d6d1087b91218afe430"
+        },
+        {
+          "path": "solver-53a8aa68327c66ab-5.brep",
+          "sha256": "762417130406e0fad49fc81cbbf0450639f834742716021578b130821b1d3b18"
+        }
+      ],
+      "sha256": "53a8aa68327c66ab423fc6096e1ce230f06e76b54bd980b9a99f780595722942",
+      "sketches": [
+        {
+          "constraints": 21,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "722af66d3c5978407451efa77a6e17e722ae5e9e62b080223714ca02f5b32e42",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C20"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 5.4
+        },
+        {
+          "ShankDiameter": 3.2
+        },
+        {
+          "CuttingEdgeHeight": 29
+        },
+        {
+          "Sketch_C20": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 21,
+      "constraint_audit": {
+        "dimensions": 42,
+        "max_abs_error": 0.0,
+        "relations": 210,
+        "states": 7
+      },
+      "drivers": [
+        "BladeThickness",
+        "CapDiameter",
+        "CapHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 21,
+      "path": "Mod/CAM/Tools/Shape/slittingsaw.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-b71ee68243ea1187-0.brep",
+          "sha256": "007295db241acc0551e268a31f2fb0b7819d81ccde2c1ab6d78569c81619aaf7"
+        },
+        {
+          "path": "solver-b71ee68243ea1187-1.brep",
+          "sha256": "70016ede432a934f93ab52fd200aa92506009102ab732865cd49e0c90dd6ab46"
+        },
+        {
+          "path": "solver-b71ee68243ea1187-2.brep",
+          "sha256": "95a4c3db9a5001c1e69e108b9cb42108a51454e08cc8cef07a3e59a3bae65877"
+        },
+        {
+          "path": "solver-b71ee68243ea1187-3.brep",
+          "sha256": "fe77ff4b597faf8525f344e64f08286dba68b4dfe7348a24cf6ee48e356d1b58"
+        },
+        {
+          "path": "solver-b71ee68243ea1187-4.brep",
+          "sha256": "b97de1f101295436cebb43f14aeed48ae697bf530ad8836e0b4b00b3907d7295"
+        },
+        {
+          "path": "solver-b71ee68243ea1187-5.brep",
+          "sha256": "db6c0da8a6e3ff09bd99a4cb645a06a168dea8d5b376db968533916afa1f6c90"
+        },
+        {
+          "path": "solver-b71ee68243ea1187-6.brep",
+          "sha256": "1274e2e5f270013b4d0b423f2ccd6de72e95fd8898d02f87082214ba298a078e"
+        }
+      ],
+      "sha256": "b71ee68243ea11877964693a45bff031f66a07204e7b0659067c008e4dc7a79a",
+      "sketches": [
+        {
+          "constraints": 30,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "2b166253dc64f75dd2b5aacaded03ec39d437e5e6d74fd778639751a6b7e96e1",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "BladeThickness",
+        "CapDiameter",
+        "CapHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 102
+        },
+        {
+          "BladeThickness": 3.1
+        },
+        {
+          "CapDiameter": 8.2
+        },
+        {
+          "CapHeight": 3.2
+        },
+        {
+          "ShankDiameter": 15.2
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 18,
+      "constraint_audit": {
+        "dimensions": 30,
+        "max_abs_error": 0.0,
+        "relations": 138,
+        "states": 6
+      },
+      "drivers": [
+        "CuttingEdgeLength",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "TipAngle"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 18,
+      "path": "Mod/CAM/Tools/Shape/tap.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-b367cd38322d63e9-0.brep",
+          "sha256": "179e5b595bb79326e01d281298334caef466ae23460e6fdb1efa7da16a3e1201"
+        },
+        {
+          "path": "solver-b367cd38322d63e9-1.brep",
+          "sha256": "5f7e9dd69c30a2f93bc0dd73f13c19f56918b505693cf3dc3723799128e20ce6"
+        },
+        {
+          "path": "solver-b367cd38322d63e9-2.brep",
+          "sha256": "92d6f4ec611e0e1b47a41b4a615fb7052c32ef80b09c6ac05bd74b783e9a124c"
+        },
+        {
+          "path": "solver-b367cd38322d63e9-3.brep",
+          "sha256": "172f8c08bcb716594254240be3c67a6a62e37080ca6f4c73b42b2a023f26f520"
+        },
+        {
+          "path": "solver-b367cd38322d63e9-4.brep",
+          "sha256": "f6fb5ef4fa1088974aa2f4219b567ac8038aeeabeef65bfdbb9779917d4d8830"
+        },
+        {
+          "path": "solver-b367cd38322d63e9-5.brep",
+          "sha256": "779095889a3b104f84941a08bc8a3f5542073a9a1ce523264839be9f266ace47"
+        }
+      ],
+      "sha256": "b367cd38322d63e9d4340b40e570a5b5f733a44648348aa543db4e70167719c1",
+      "sketches": [
+        {
+          "constraints": 23,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "0130cf5a17c4e2fcad349af18a212909a61dc69d0c4812efb38027518635c338",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeLength",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "TipAngle"
+      ],
+      "tested_patches": [
+        {
+          "Length": 63
+        },
+        {
+          "Diameter": 8.2
+        },
+        {
+          "CuttingEdgeLength": 26
+        },
+        {
+          "ShankDiameter": 6.2
+        },
+        {
+          "TipAngle": 92
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 30,
+      "constraint_audit": {
+        "dimensions": 70,
+        "max_abs_error": 0.0,
+        "relations": 210,
+        "states": 10
+      },
+      "drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C13",
+        "TaperAngle",
+        "TaperDiameter"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 30,
+      "path": "Mod/CAM/Tools/Shape/taperedballnose.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-1fdbe0166cd1d2de-0.brep",
+          "sha256": "82852ad89debb17f624578cc522924ce071d72ad8fe6c69eacdc4221750b8f10"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-1.brep",
+          "sha256": "9f0ba9845faa41d950f640142dcd284f5198e5a8c888864ead205229e5f8cbbb"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-2.brep",
+          "sha256": "0db4d860c8cc42aacdb1c95c395c6cdb4cca5c27b2310fd1f2750ab1c9a510a1"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-3.brep",
+          "sha256": "f524cb327aad06db21ab383940de314ec06638294910061bcc6593fdb0d13567"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-4.brep",
+          "sha256": "869b451bba47391edddc1172fc6f6dbfd1d615b1125df1102f4221ab18cc2e4d"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-5.brep",
+          "sha256": "6bed49d2ddac1aa89d6b30f53944cb0e68dbb27387e34e842b5f33186d45e1a8"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-6.brep",
+          "sha256": "05b8b6e3875aaf966e9ea2682f5be74a2d52b6f9e9b17d84b1afdbe27984507a"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-7.brep",
+          "sha256": "426ceb465d44bea2ac2c16d7e9a77a201c3873d3715793690d0af690c7db17f2"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-8.brep",
+          "sha256": "ddd257e86904eff9ae09dd8fe02ecb17a2eb82d5081a4c756c055adba748db62"
+        },
+        {
+          "path": "solver-1fdbe0166cd1d2de-9.brep",
+          "sha256": "74fbcb29d0e12d5118be5fec6940125d5b872643d2a8cc47823122376ac1dd92"
+        }
+      ],
+      "sha256": "1fdbe0166cd1d2dee964e5e677db9c99a6bf2dfb51b87dfa5b717756e967e9d0",
+      "sketches": [
+        {
+          "constraints": 21,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "28910720f61a1da82a2785ece07bf211c2cf5d773eea0a52a1be89fb1fe53ec8",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C13",
+        "TaperAngle",
+        "TaperDiameter"
+      ],
+      "tested_patches": [
+        {
+          "Length": 65
+        },
+        {
+          "Diameter": 1.6
+        },
+        {
+          "CuttingEdgeHeight": 19.2
+        },
+        {
+          "ShankDiameter": 6.4
+        },
+        {
+          "TaperDiameter": 6.3
+        },
+        {
+          "TaperAngle": 11.2
+        },
+        {
+          "Sketch_C13": 0.025
+        },
+        {
+          "CuttingEdgeHeight": 19.2,
+          "ShankDiameter": 6.4
+        },
+        {
+          "ShankDiameter": 6.4,
+          "Sketch_C13": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 27,
+      "constraint_audit": {
+        "dimensions": 81,
+        "max_abs_error": 0.0,
+        "relations": 288,
+        "states": 9
+      },
+      "drivers": [
+        "Crest",
+        "Diameter",
+        "Length",
+        "NeckDiameter",
+        "NeckLength",
+        "ShankDiameter",
+        "Sketch_C31",
+        "cuttingAngle"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 27,
+      "path": "Mod/CAM/Tools/Shape/thread-mill.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-f5ecc88b36ccaede-0.brep",
+          "sha256": "7a81eb85b4aba2fb85359e62ca59bba578a3a68bff8413588735247b2a0af94c"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-1.brep",
+          "sha256": "ccb2ed98094d313a1bb06d70ceb9e18902bb5a6e5a04d0b2514e0b5bebea32eb"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-2.brep",
+          "sha256": "733b127526b42d10939b964a2ced9489136405c10e87467fce8ace0f822ecf24"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-3.brep",
+          "sha256": "6f567d521d14fca020a6bdb3cf08973b36e88ff68a91a3a89853b040b52c38d9"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-4.brep",
+          "sha256": "ec000d3227a3634d1f3333105690bb605b28905cd89f1b919975be20f9e79789"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-5.brep",
+          "sha256": "91dc30f83df0407f1679ade350321ad1d27f0113ff2bbcfb996622c846293aaf"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-6.brep",
+          "sha256": "3801126c6abae9b26ed3282b37e145d644fbddb8c9862a2f863af0d17023d5d4"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-7.brep",
+          "sha256": "287d93814fea42c9c45a85084bced28f357ee91c16cb3584e629757aef2554ac"
+        },
+        {
+          "path": "solver-f5ecc88b36ccaede-8.brep",
+          "sha256": "0664a7b496c06d637e44c12f5fb45082653289fe40d31477828ad7365da467b8"
+        }
+      ],
+      "sha256": "f5ecc88b36ccaede2e57327d29fc93fbfac19199492c872862b9f5eaba00499c",
+      "sketches": [
+        {
+          "constraints": 32,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "621444f5eb426546dab2367b0c2f66edcc2c095fef2976e0435bbcac3959b55a",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "Crest",
+        "Diameter",
+        "Length",
+        "NeckDiameter",
+        "NeckLength",
+        "ShankDiameter",
+        "Sketch_C31",
+        "cuttingAngle"
+      ],
+      "tested_patches": [
+        {
+          "Length": 53
+        },
+        {
+          "Diameter": 5.1
+        },
+        {
+          "ShankDiameter": 5.1
+        },
+        {
+          "NeckDiameter": 3.1
+        },
+        {
+          "NeckLength": 21
+        },
+        {
+          "Crest": 0.12
+        },
+        {
+          "cuttingAngle": 62
+        },
+        {
+          "Sketch_C31": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 24,
+      "constraint_audit": {
+        "dimensions": 56,
+        "max_abs_error": 0.0,
+        "relations": 240,
+        "states": 8
+      },
+      "drivers": [
+        "CuttingEdgeAngle",
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C29",
+        "TipDiameter"
+      ],
+      "grade": "A",
+      "history_scope": "original_constraints",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 24,
+      "path": "Mod/CAM/Tools/Shape/v-bit.fcstd",
+      "previous_grade": "B",
+      "references": [
+        {
+          "path": "solver-042f1126085e6304-0.brep",
+          "sha256": "6540ace45e2b00c68e49b9d94f9cf24dbdd5ae9be32e352146121b9069894c7a"
+        },
+        {
+          "path": "solver-042f1126085e6304-1.brep",
+          "sha256": "1ecb3df6e7d7853193f0056e7710cf4d0a52288a51fb60963766771d1003a262"
+        },
+        {
+          "path": "solver-042f1126085e6304-2.brep",
+          "sha256": "36a9e25812b29aed6e8932cd2959c87e24e57985bea309d901447706d59789a2"
+        },
+        {
+          "path": "solver-042f1126085e6304-3.brep",
+          "sha256": "327d6b64b4572ec83d399bdcb9f5336a699b29caf9f3bfa697e60e2054e87f20"
+        },
+        {
+          "path": "solver-042f1126085e6304-4.brep",
+          "sha256": "66612296f355d4686a22d708ccac99d0e94687e5921717c3cc54d58c5e7fb5a0"
+        },
+        {
+          "path": "solver-042f1126085e6304-5.brep",
+          "sha256": "047a6d668af0d3e8d82b42ef7b7617effa2c3183ebadb5c21615a2b245c258d2"
+        },
+        {
+          "path": "solver-042f1126085e6304-6.brep",
+          "sha256": "a9db7f6cd1e5d8c338617f60c49a7f6e14b1eb10896f39ad5a13ebe2fd45bd1f"
+        },
+        {
+          "path": "solver-042f1126085e6304-7.brep",
+          "sha256": "385b97f1204223532aeb85f3016ae191cc5109e8a8de4f6e249a072348bf7ff2"
+        }
+      ],
+      "sha256": "042f1126085e6304e85a7e1a1960407a46f61eaa5699b489e688109e3aac888b",
+      "sketches": [
+        {
+          "constraints": 30,
+          "fully_constrained": true,
+          "name": "Profile"
+        }
+      ],
+      "solver_evidence_sha256": "fa3e6e5ec0f2f376ee496f3907ea995e2a8f3a02cf5ec478a325557d520f7a26",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_drivers": [
+        "CuttingEdgeAngle",
+        "CuttingEdgeHeight",
+        "Diameter",
+        "Length",
+        "ShankDiameter",
+        "Sketch_C29",
+        "TipDiameter"
+      ],
+      "tested_patches": [
+        {
+          "Length": 21
+        },
+        {
+          "Diameter": 10.2
+        },
+        {
+          "ShankDiameter": 5.2
+        },
+        {
+          "TipDiameter": 1.1
+        },
+        {
+          "CuttingEdgeHeight": 1.1
+        },
+        {
+          "CuttingEdgeAngle": 92
+        },
+        {
+          "Sketch_C29": 0.025
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/Fem/femtest/data/calculix/box.FCStd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-7b3af35a37e9048f-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-7b3af35a37e9048f-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "7b3af35a37e9048f9e70e9143ba1c60abb568d92494a209d4c3fca5113c93b9b",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/Fem/femtest/data/calculix/box_frequency.FCStd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-5ddd8687c9a9f0c7-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-5ddd8687c9a9f0c7-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "5ddd8687c9a9f0c73f2863dec1c550c046c79985efd45a83c3b89cc0de2b64dd",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Mod/Fem/femtest/data/calculix/box_static.FCStd",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "fc-2f963ff6722a4556-edit-0.brep",
+          "sha256": "02e934068a640944df6912c29b7be8eeb1edef8e2834b4a6ef7a2ef6ea578b18"
+        },
+        {
+          "path": "fc-2f963ff6722a4556-edit-1.brep",
+          "sha256": "5c5d73696ee76499be557ac2681d1484eb4782dc0dad7603b8377fa56c401c8e"
+        }
+      ],
+      "sha256": "2f963ff6722a4556c07bbe19ba1da4c461cb1629d4183585dad024b79b0045e9",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "Box_Length": 12
+        },
+        {
+          "Box_Height": 13
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1
+      },
+      "passed": 8,
+      "path": "Ex001_Simple_Block.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex001_Simple_Block.brep",
+          "sha256": "b788fd5c140c24e4c06853ddeb1031e3796aa18efd6cd8fc8a394ed1a7afe629"
+        },
+        {
+          "path": "Ex001_Simple_Block-edit-0.brep",
+          "sha256": "a0e67a0f2761c17d23a113ce71cd0bb6872e4b57f5eb5bf220b66d56a2f2c82c"
+        },
+        {
+          "path": "Ex001_Simple_Block-edit-1.brep",
+          "sha256": "55b38656baabaa96f9c38238ece03d7b97c08084f1f6f046da78d45d3200cb83"
+        }
+      ],
+      "sha256": "6631d2a286d88a948c01391c14237b5707b92b5f81587a0dc71a8e81474a464e",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex002_Block_With_Bored_Center_Hole.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole.brep",
+          "sha256": "c46d86d836d1f2e6a50fff4f58ea79ef29e9e3a9d31b92a933141c72cdb92164"
+        },
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole-edit-0.brep",
+          "sha256": "afbca2415f846cd66ff7926fb39fab5a01eb1458276a1d31c125530336393a32"
+        },
+        {
+          "path": "Ex002_Block_With_Bored_Center_Hole-edit-1.brep",
+          "sha256": "f87288715c4795fa081d5a10af41e50bab1cd3372139ecdabb7b370aaece763c"
+        }
+      ],
+      "sha256": "e48ff0acee3428758479a0ec912763219cdc591db95c01ef43796b1db86b0c8f",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 2,
+        "cut": 9,
+        "cylinder": 13,
+        "union": 5
+      },
+      "passed": 8,
+      "path": "Ex003_Pillow_Block_With_Counterbored_Holes.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex003_Pillow_Block_With_Counterbored_Holes.brep",
+          "sha256": "de0558fb74e6ced2d9f8d4a58b2a48ee72a92c9cb2989f2b773d9bdb3e0b5a89"
+        },
+        {
+          "path": "Ex003_Pillow_Block_With_Counterbored_Holes-edit-0.brep",
+          "sha256": "f784707357d6430747a08681579e94e577016c456559c778772d1f66f28889a8"
+        },
+        {
+          "path": "Ex003_Pillow_Block_With_Counterbored_Holes-edit-1.brep",
+          "sha256": "3e822900ab8ae1bfbe05bfea701266f4f2db9c87eeb234c5bb858929c9abc671"
+        }
+      ],
+      "sha256": "72403fa9c43a7792c2d645cd9101979ca0db839f4e5dc0075f0516e4d71311d7",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "length": 100.0
+        },
+        {
+          "length": 120.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex004_Extruded_Cylindrical_Plate.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex004_Extruded_Cylindrical_Plate.brep",
+          "sha256": "5ab69ff15f3dbf7ad3bc25df85dddfdba8dcbcf20e625e6a636a239c10851b13"
+        },
+        {
+          "path": "Ex004_Extruded_Cylindrical_Plate-edit-0.brep",
+          "sha256": "5d8f240bd2cf1c7893ebc45bcdd9e685d52e6dc68438b14b1fdb144a7e128cb6"
+        },
+        {
+          "path": "Ex004_Extruded_Cylindrical_Plate-edit-1.brep",
+          "sha256": "646a29bac02b361f62b5ad79b14924ada7026ada0ad87bf431c5dac38b6591f9"
+        }
+      ],
+      "sha256": "fdf41954c86c52b8f69b811c2d3ced09a41be27a51e73d0cf84a4840619e52cf",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "rectangle_width": 16.25
+        },
+        {
+          "rectangle_width": 19.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "extrude": 1
+      },
+      "passed": 8,
+      "path": "Ex005_Extruded_Lines_and_Arcs.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex005_Extruded_Lines_and_Arcs.brep",
+          "sha256": "a3af93a572678c486cf9c13063e177a0d7f996f266f15c60ebf1f20de203d1cc"
+        },
+        {
+          "path": "Ex005_Extruded_Lines_and_Arcs-edit-0.brep",
+          "sha256": "9e186be9b7cc9bd6f11a2bc6835a6e8dd24ce572506da44e297663369fd82714"
+        },
+        {
+          "path": "Ex005_Extruded_Lines_and_Arcs-edit-1.brep",
+          "sha256": "f81b1acea8867e2aea4e2480108adc4b77d23006dc0429bd8e69ed99ddab85b1"
+        }
+      ],
+      "sha256": "c71bb9fa62945e3bbaf8a673c095a388b1aa97bdddf51182ea8215fc1751c43d",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "width": 2.3
+        },
+        {
+          "thickness": 0.4
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 2,
+        "cylinder": 2
+      },
+      "passed": 8,
+      "path": "Ex006_Moving_the_Current_Working_Point.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex006_Moving_the_Current_Working_Point.brep",
+          "sha256": "d8974fa6f24ce4af0322e59744774f6c37238344fa7a39fd4613a1a4c04b1cb6"
+        },
+        {
+          "path": "Ex006_Moving_the_Current_Working_Point-edit-0.brep",
+          "sha256": "0280e27ee3bed4dfef6e61c84820eddea4899dcf2d9f34a2515014b97680ab19"
+        },
+        {
+          "path": "Ex006_Moving_the_Current_Working_Point-edit-1.brep",
+          "sha256": "ff13c38b1a5cbc564e1f7a7e79be07eab1cd941038ec307d663b7ffe65e341ef"
+        }
+      ],
+      "sha256": "31caf6c761c674c0768a82f7637e361a919dc0c20727db1e22eea63c1ad9dbf1",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "circle_radius": 3.75
+        },
+        {
+          "circle_radius": 4.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "cut": 4,
+        "cylinder": 5
+      },
+      "passed": 8,
+      "path": "Ex007_Using_Point_Lists.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex007_Using_Point_Lists.brep",
+          "sha256": "849bfcc484c5036409286912fb60138b6db0322442066d1fc5b8a72103074390"
+        },
+        {
+          "path": "Ex007_Using_Point_Lists-edit-0.brep",
+          "sha256": "f00c338919ad35bf673c92e13e7d72d1b61ec6b0b963055cb5e076b11d4faa70"
+        },
+        {
+          "path": "Ex007_Using_Point_Lists-edit-1.brep",
+          "sha256": "30a7c02430c8a535f6563d958feddb9b0ec6fbdf0e1722717976d60939533af2"
+        }
+      ],
+      "sha256": "cb0f6fe75fdf81a7697b7d8964a9e3b9576a8f32acb2a00b5b0207665d517dde",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "plate_radius": 2.5
+        },
+        {
+          "plate_radius": 3.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 2,
+        "extrude": 2
+      },
+      "passed": 8,
+      "path": "Ex008_Polygon_Creation.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex008_Polygon_Creation.brep",
+          "sha256": "e75b2790b4722587dae9bb0c3211c4864a83cd5ad15ff134d69655bba1bfbd5b"
+        },
+        {
+          "path": "Ex008_Polygon_Creation-edit-0.brep",
+          "sha256": "6ce14a79998696c90ae6e6e49f54e9be632da543065c64f416e59f4063095b06"
+        },
+        {
+          "path": "Ex008_Polygon_Creation-edit-1.brep",
+          "sha256": "4303e21e6148faaf0ef0a8ed89b8b9e4d2a70b33b644b2a2985d94a83f6a751b"
+        }
+      ],
+      "sha256": "0dc035ff393dc157fd5eedd281a4ea6aff2ad19e048df0bf0e1d9caa74ba6059",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "width": 4
+        },
+        {
+          "polygon_dia": 0.85
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 3,
+        "union": 2
+      },
+      "passed": 8,
+      "path": "Ex009_Polylines.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex009_Polylines.brep",
+          "sha256": "49138cda001a79630b5daae32c2c5ef2607b047914612d9c47a75be998921355"
+        },
+        {
+          "path": "Ex009_Polylines-edit-0.brep",
+          "sha256": "9e1aad422287f2948e46ba742a92f3604829163dfae3cd9281cb1299acc975da"
+        },
+        {
+          "path": "Ex009_Polylines-edit-1.brep",
+          "sha256": "b4a64eef849965621d62a3c8e99874c5ad5983f401fa5476245b50fd8b518ee1"
+        }
+      ],
+      "sha256": "c8a2915ddd9e2cbea16ea28e599ffc2b7798eac6a236d3a3c44e068b64d126c5",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "t": 1.25
+        },
+        {
+          "t": 1.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 3,
+        "union": 2
+      },
+      "passed": 8,
+      "path": "Ex011_Mirroring_Symmetric_Geometry.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex011_Mirroring_Symmetric_Geometry.brep",
+          "sha256": "310c2e23ab6f847d77c9262068582afdc57ca28f1cac76ba6ff18426942c8acd"
+        },
+        {
+          "path": "Ex011_Mirroring_Symmetric_Geometry-edit-0.brep",
+          "sha256": "574a009c9e43744bab1ba9414fa3acaf7e9b0c79821c6200b6e685d677af9f44"
+        },
+        {
+          "path": "Ex011_Mirroring_Symmetric_Geometry-edit-1.brep",
+          "sha256": "c41bb45d6d639ec85aaf859e413f6d60796cecd157b1c053b7596352b067261b"
+        }
+      ],
+      "sha256": "fa5eb53926c83b94520864c25531e544d0c5d84beb4af428abe8be553ec50bcc",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 0.3125
+        },
+        {
+          "size1": 0.375
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex012_Creating_Workplanes_on_Faces.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces.brep",
+          "sha256": "7bbeed894151c63c17f572e81b09cd16a78d96e6f211ca370b199a885b185510"
+        },
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces-edit-0.brep",
+          "sha256": "1009f4a21b7d38d3b54bd0f6c982a734d5508c77ce260ed736c254e304cf8e4f"
+        },
+        {
+          "path": "Ex012_Creating_Workplanes_on_Faces-edit-1.brep",
+          "sha256": "f6d7782172787833c20679a9b944019c6c867598b2e72cc846370ff03c2f50dd"
+        }
+      ],
+      "sha256": "457cfe3fdffa1552f72de3140e8789787232d6181f25ace435cba9e4cdf7407a",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 2.5
+        },
+        {
+          "size1": 3.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 1,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex013_Locating_a_Workplane_on_a_Vertex.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex013_Locating_a_Workplane_on_a_Vertex.brep",
+          "sha256": "8ef28ade177ee830abd86227e1fff7583da8bb55ce9020c3575297b8617e2db0"
+        },
+        {
+          "path": "Ex013_Locating_a_Workplane_on_a_Vertex-edit-0.brep",
+          "sha256": "835fbbfe55eed0197faf92298f0e0916a0f8d87319c26f1c0c810ef6a12d54ff"
+        },
+        {
+          "path": "Ex013_Locating_a_Workplane_on_a_Vertex-edit-1.brep",
+          "sha256": "8b868f0521fc34f29428a36f403bee0144778e4e6c48828d2003b2fe06bb2190"
+        }
+      ],
+      "sha256": "35e61093b8b61cdbca62c552744b4415e40c4454751edaac6391c263ba7a13e6",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 3.75
+        },
+        {
+          "size1": 4.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 4,
+        "cylinder": 4
+      },
+      "passed": 8,
+      "path": "Ex016_Using_Construction_Geometry.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex016_Using_Construction_Geometry.brep",
+          "sha256": "8155b00c4caa65168dcda46649fb3ecd557a46e1c99c598da6837819266996d3"
+        },
+        {
+          "path": "Ex016_Using_Construction_Geometry-edit-0.brep",
+          "sha256": "54dfb1f3f69a5adfda907ca8b24d16a58951c02017aa71ce7843a60153365619"
+        },
+        {
+          "path": "Ex016_Using_Construction_Geometry-edit-1.brep",
+          "sha256": "4e855256140db5b3142d23822dcd163298b5c2d8cd3f669956db2e5f92afe708"
+        }
+      ],
+      "sha256": "b336b1ed5036bf0ae9fc3ec79bf3f99b7231b83fea200037f500afd2e84e390d",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 2.5
+        },
+        {
+          "size1": 3.0
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 2,
+        "cut": 1,
+        "fillet": 2
+      },
+      "passed": 8,
+      "path": "Ex017_Shelling_to_Create_Thin_Features.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex017_Shelling_to_Create_Thin_Features.brep",
+          "sha256": "bd6db216884eda3f4739ce02b3dc9f2189ec8df85919db8f6e853fe2d79d0ea7"
+        },
+        {
+          "path": "Ex017_Shelling_to_Create_Thin_Features-edit-0.brep",
+          "sha256": "5604333728fc46356ab4ad477e095fa6db0a101bdb96f9a7deb829f458e16646"
+        },
+        {
+          "path": "Ex017_Shelling_to_Create_Thin_Features-edit-1.brep",
+          "sha256": "1d0b83c8f2b2c258475a80437c79107dbe5ffa565b2122c7921b17cdeeea2a4c"
+        }
+      ],
+      "sha256": "c476c5a9f5fdc807d3a01495ce10f27fd40f2886584eab18b5c3b8e92deb2ae0",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 2.4
+        },
+        {
+          "size4": 0.075
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 1,
+        "cut": 4,
+        "revolve": 4
+      },
+      "passed": 8,
+      "path": "Ex019_Counter_Sunk_Holes.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex019_Counter_Sunk_Holes.brep",
+          "sha256": "4e7087fe227acc6700f0bda0a31cfa7df033a524821d46181a7f8b5df80fd43f"
+        },
+        {
+          "path": "Ex019_Counter_Sunk_Holes-edit-0.brep",
+          "sha256": "669a1830b7511fb11c14ab6630745cb730046359f9a7f8cb8f04869c92d03cd7"
+        },
+        {
+          "path": "Ex019_Counter_Sunk_Holes-edit-1.brep",
+          "sha256": "86a9b422312fe05c102666736778c6846db1bd9d9822b9b71185f80b91b06b6d"
+        }
+      ],
+      "sha256": "2e90e31f66111552230764a3f05138b0eadfc7e75bc4b3f3cc4bccdbe40b261f",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size7": 0.3
+        },
+        {
+          "size3": 0.7
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 2,
+        "cylinder": 4,
+        "union": 5
+      },
+      "passed": 8,
+      "path": "Ex020_Rounding_Corners_with_Fillets.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex020_Rounding_Corners_with_Fillets.brep",
+          "sha256": "2b4a021a8c028f85ac444ad15aba97678c12521b1be4f9de7cdcbfe200a50031"
+        },
+        {
+          "path": "Ex020_Rounding_Corners_with_Fillets-edit-0.brep",
+          "sha256": "953b29ad62ee0f9959853393b81dfd3ff072311f239ee87c8511cdf6c528024e"
+        },
+        {
+          "path": "Ex020_Rounding_Corners_with_Fillets-edit-1.brep",
+          "sha256": "d162d85047ab38efd67eeab13d41861630f9d1f65a0fde7d328542e99bb45d83"
+        }
+      ],
+      "sha256": "5e81c34b35302ecd29d9edefd614a50fa864552afdbf35552c4ae88adbdd7f38",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size3": 0.625
+        },
+        {
+          "size3": 0.75
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "box": 2,
+        "cut": 2,
+        "cylinder": 1
+      },
+      "passed": 8,
+      "path": "Ex021_Splitting_an_Object.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex021_Splitting_an_Object.brep",
+          "sha256": "6b41c1d6b8ea08149df23cf3987a46da8791473e33a0100960240c85a2108c0d"
+        },
+        {
+          "path": "Ex021_Splitting_an_Object-edit-0.brep",
+          "sha256": "acaba4d9904b9fd1958669a4ffc6abf65ac5b0448dbc24db7629a27280d01539"
+        },
+        {
+          "path": "Ex021_Splitting_an_Object-edit-1.brep",
+          "sha256": "299d1ac8ff38e8e375ddddbc3cb075ee38c9acc906d368ddeaac5731536f5739"
+        }
+      ],
+      "sha256": "66d7e5d1410ea7db8f1d889594e6dcde263f33432c8db72cd899e752774e7f51",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "size1": 1.25
+        },
+        {
+          "size1": 1.5
+        }
+      ],
+      "training_approved": false
+    },
+    {
+      "backend": "Part",
+      "checks": 8,
+      "grade": "A",
+      "history_scope": "translated",
+      "independent_edits": true,
+      "max_equal_relative_difference": 0.0,
+      "operations": {
+        "revolve": 1
+      },
+      "passed": 8,
+      "path": "Ex022_Revolution.py",
+      "previous_grade": "A",
+      "references": [
+        {
+          "path": "Ex022_Revolution.brep",
+          "sha256": "b7159468f1a153f5afbc86db3524063c0977f6b2f22c07790add788e82458007"
+        },
+        {
+          "path": "Ex022_Revolution-edit-0.brep",
+          "sha256": "5f3f0e24c095fa2b95cd47bc8d64993683eeaacdcf6f8001f2d2972e025a2ceb"
+        },
+        {
+          "path": "Ex022_Revolution-edit-1.brep",
+          "sha256": "69898f45cdf877477975f79fc415c7019772489afd96c699953b389fdb85b15c"
+        }
+      ],
+      "sha256": "aa444da5b898ce99a45244c41f34ea51eaf9afdad1b5065081d9abfde7fb693e",
+      "source": "cadquery",
+      "stage": "finished",
+      "tested_patches": [
+        {
+          "rectangle_width": 12
+        },
+        {
+          "rectangle_length": 15
+        }
+      ],
+      "training_approved": false
+    }
+  ],
+  "scope": "Pinned related examples. The benchmark recomputes hash-verified copies of eligible previous FreeCAD snapshots in the original solver. It checks recovered relations, dimensions and edited solids. Other references follow the prior benchmark. Grade A covers tested edits only. No training approval."
+}

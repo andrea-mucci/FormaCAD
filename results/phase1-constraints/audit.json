@@ -1,0 +1,1208 @@
+{
+  "scope": "Counts include repeated inventory entries. Relation and dimensional comparisons include the nominal state and every edit. Angles in datum comparisons are radians. Unchanged means a changed sketch datum with matching occupied solid.",
+  "totals": {
+    "constraints": 384,
+    "expressions": 73,
+    "drivers": 88,
+    "edits": 90,
+    "unchanged": 2,
+    "states": 106,
+    "relations": 2595,
+    "dimensions": 617,
+    "retries": 0,
+    "geometry_checks": 318
+  },
+  "records": [
+    {
+      "path": "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2",
+      "grade": "A",
+      "constraints": 21,
+      "expressions": 4,
+      "drivers": 5,
+      "edits": 5,
+      "unchanged": 0,
+      "states": 6,
+      "relations": 126,
+      "dimensions": 30,
+      "retries": 0,
+      "geometry_checks": 18,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            10
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 5.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            9
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            16
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 29
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "Sketch_C20": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-4.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+      "sha256": "bee8a4890a615f625506fd0f13a2bd41bbedb1da9878ad0e3fdca5429c78d5d2",
+      "grade": "A",
+      "constraints": 21,
+      "expressions": 4,
+      "drivers": 5,
+      "edits": 5,
+      "unchanged": 0,
+      "states": 6,
+      "relations": 126,
+      "dimensions": 30,
+      "retries": 0,
+      "geometry_checks": 18,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            10
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 5.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            9
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            16
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 29
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "Sketch_C20": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-4.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/CAMTests/test_profile.fcstd",
+      "sha256": "8691fdf4dd355ec117b415f06e7151ee6e55800ef92e6c08fb6d7e73d3331d1a",
+      "grade": "A",
+      "constraints": 46,
+      "expressions": 0,
+      "drivers": 5,
+      "edits": 5,
+      "unchanged": 0,
+      "states": 6,
+      "relations": 276,
+      "dimensions": 24,
+      "retries": 0,
+      "geometry_checks": 18,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Sketch_C19": 52
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            19
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Sketch_C20": 12
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "Sketch_C43": 5
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            43
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "Sketch_C44": 39
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            44
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "Pad_Length": 14
+          },
+          "solid_changed": true,
+          "changed_constraints": [],
+          "output": "edit-4.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/ballend.fcstd",
+      "sha256": "23b2127b2aade7a9155c09efdcd12692311631d8a991e53d017689012090794f",
+      "grade": "A",
+      "constraints": 21,
+      "expressions": 4,
+      "drivers": 5,
+      "edits": 5,
+      "unchanged": 0,
+      "states": 6,
+      "relations": 126,
+      "dimensions": 30,
+      "retries": 0,
+      "geometry_checks": 18,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            4
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 5.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            3
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            10
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 29
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            17
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "Sketch_C20": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-4.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/bullnose.fcstd",
+      "sha256": "36c396a81301cd18090784533582d12efbe76ae4ed35ace51ded3cd8872f938f",
+      "grade": "A",
+      "constraints": 24,
+      "expressions": 5,
+      "drivers": 6,
+      "edits": 6,
+      "unchanged": 0,
+      "states": 7,
+      "relations": 168,
+      "dimensions": 42,
+      "retries": 0,
+      "geometry_checks": 21,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            6
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 5.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            5
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            12
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 29
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            19
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "CornerRadius": 1.25
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            23
+          ],
+          "output": "edit-4.step"
+        },
+        {
+          "set": {
+            "Sketch_C22": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            22
+          ],
+          "output": "edit-5.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/chamfer.fcstd",
+      "sha256": "ed27560a05c8de0fb6cf62399855015307783e57ce07106a592d3ef52222ccda",
+      "grade": "A",
+      "constraints": 17,
+      "expressions": 5,
+      "drivers": 6,
+      "edits": 6,
+      "unchanged": 0,
+      "states": 7,
+      "relations": 119,
+      "dimensions": 42,
+      "retries": 0,
+      "geometry_checks": 21,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 33
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            5
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 6
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            10
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 6
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            13
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "TipDiameter": 5.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            14
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeAngle": 64
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            16
+          ],
+          "output": "edit-4.step"
+        },
+        {
+          "set": {
+            "Sketch_C15": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            15
+          ],
+          "output": "edit-5.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/drill.fcstd",
+      "sha256": "03c41c6387e4a3895b52c17298670215ce832a6e9d2c67ff5fe7eed586ad0a0a",
+      "grade": "A",
+      "constraints": 17,
+      "expressions": 3,
+      "drivers": 3,
+      "edits": 3,
+      "unchanged": 0,
+      "states": 4,
+      "relations": 68,
+      "dimensions": 12,
+      "retries": 0,
+      "geometry_checks": 12,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            15
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            14
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "TipAngle": 115
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            13
+          ],
+          "output": "edit-2.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/endmill.fcstd",
+      "sha256": "6e872808e90c631964180dad44483800c02bb077e9c8ac05fa4f2f2e6d4a8513",
+      "grade": "A",
+      "constraints": 21,
+      "expressions": 4,
+      "drivers": 5,
+      "edits": 5,
+      "unchanged": 0,
+      "states": 6,
+      "relations": 126,
+      "dimensions": 30,
+      "retries": 0,
+      "geometry_checks": 18,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            10
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 5.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            9
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            16
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 29
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "Sketch_C20": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-4.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/probe.fcstd",
+      "sha256": "c99fd35a2bf90c93ab2b08f883d11f590000889b70460c18a510f33d75c828df",
+      "grade": "A",
+      "constraints": 16,
+      "expressions": 3,
+      "drivers": 3,
+      "edits": 3,
+      "unchanged": 0,
+      "states": 4,
+      "relations": 64,
+      "dimensions": 12,
+      "retries": 0,
+      "geometry_checks": 12,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            15
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 6.3
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            11
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShaftDiameter": 4.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            8
+          ],
+          "output": "edit-2.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/radius.fcstd",
+      "sha256": "f6108f814c90ff37ef87b1b447ccef179a90a504ccb9eee7c3aef5c8512d5dce",
+      "grade": "A",
+      "constraints": 23,
+      "expressions": 6,
+      "drivers": 7,
+      "edits": 7,
+      "unchanged": 0,
+      "states": 8,
+      "relations": 184,
+      "dimensions": 56,
+      "retries": 0,
+      "geometry_checks": 24,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 63
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            4
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 15.3
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 14.3
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 8.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            10
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "TipDiameter": 5.1
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            11
+          ],
+          "output": "edit-4.step"
+        },
+        {
+          "set": {
+            "CuttingRadius": 10.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            19
+          ],
+          "output": "edit-5.step"
+        },
+        {
+          "set": {
+            "Sketch_C12": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            12
+          ],
+          "output": "edit-6.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/reamer.fcstd",
+      "sha256": "53a8aa68327c66ab423fc6096e1ce230f06e76b54bd980b9a99f780595722942",
+      "grade": "A",
+      "constraints": 21,
+      "expressions": 4,
+      "drivers": 5,
+      "edits": 5,
+      "unchanged": 0,
+      "states": 6,
+      "relations": 126,
+      "dimensions": 30,
+      "retries": 0,
+      "geometry_checks": 18,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            10
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 5.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            9
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            16
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 29
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "Sketch_C20": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-4.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/slittingsaw.fcstd",
+      "sha256": "b71ee68243ea11877964693a45bff031f66a07204e7b0659067c008e4dc7a79a",
+      "grade": "A",
+      "constraints": 30,
+      "expressions": 6,
+      "drivers": 6,
+      "edits": 6,
+      "unchanged": 0,
+      "states": 7,
+      "relations": 210,
+      "dimensions": 42,
+      "retries": 0,
+      "geometry_checks": 21,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            2
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 102
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            22
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "BladeThickness": 3.1
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            21
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "CapDiameter": 8.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "CapHeight": 3.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-4.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 15.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            8
+          ],
+          "output": "edit-5.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/tap.fcstd",
+      "sha256": "b367cd38322d63e9d4340b40e570a5b5f733a44648348aa543db4e70167719c1",
+      "grade": "A",
+      "constraints": 23,
+      "expressions": 5,
+      "drivers": 5,
+      "edits": 5,
+      "unchanged": 0,
+      "states": 6,
+      "relations": 138,
+      "dimensions": 30,
+      "retries": 0,
+      "geometry_checks": 18,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 63
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            19
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 8.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            17
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeLength": 26
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            14
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 6.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "TipAngle": 92
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            21
+          ],
+          "output": "edit-4.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/taperedballnose.fcstd",
+      "sha256": "1fdbe0166cd1d2dee964e5e677db9c99a6bf2dfb51b87dfa5b717756e967e9d0",
+      "grade": "A",
+      "constraints": 21,
+      "expressions": 6,
+      "drivers": 7,
+      "edits": 9,
+      "unchanged": 2,
+      "states": 10,
+      "relations": 210,
+      "dimensions": 70,
+      "retries": 0,
+      "geometry_checks": 30,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 65
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 1.6
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            19
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 19.2
+          },
+          "solid_changed": false,
+          "changed_constraints": [
+            17
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 6.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            7
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "TaperDiameter": 6.3
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            14
+          ],
+          "output": "edit-4.step"
+        },
+        {
+          "set": {
+            "TaperAngle": 11.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            20
+          ],
+          "output": "edit-5.step"
+        },
+        {
+          "set": {
+            "Sketch_C13": 0.025
+          },
+          "solid_changed": false,
+          "changed_constraints": [
+            13
+          ],
+          "output": "edit-6.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 19.2,
+            "ShankDiameter": 6.4
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            7,
+            17
+          ],
+          "output": "edit-7.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 6.4,
+            "Sketch_C13": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            7,
+            13
+          ],
+          "output": "edit-8.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/thread-mill.fcstd",
+      "sha256": "f5ecc88b36ccaede2e57327d29fc93fbfac19199492c872862b9f5eaba00499c",
+      "grade": "A",
+      "constraints": 32,
+      "expressions": 8,
+      "drivers": 8,
+      "edits": 8,
+      "unchanged": 0,
+      "states": 9,
+      "relations": 288,
+      "dimensions": 81,
+      "retries": 0,
+      "geometry_checks": 27,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 53
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            5
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 5.1
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 5.1
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            8
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "NeckDiameter": 3.1
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            30
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "NeckLength": 21
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            27
+          ],
+          "output": "edit-4.step"
+        },
+        {
+          "set": {
+            "Crest": 0.12
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            21
+          ],
+          "output": "edit-5.step"
+        },
+        {
+          "set": {
+            "cuttingAngle": 62
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            15,
+            19
+          ],
+          "output": "edit-6.step"
+        },
+        {
+          "set": {
+            "Sketch_C31": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            31
+          ],
+          "output": "edit-7.step"
+        }
+      ]
+    },
+    {
+      "path": "Mod/CAM/Tools/Shape/v-bit.fcstd",
+      "sha256": "042f1126085e6304e85a7e1a1960407a46f61eaa5699b489e688109e3aac888b",
+      "grade": "A",
+      "constraints": 30,
+      "expressions": 6,
+      "drivers": 7,
+      "edits": 7,
+      "unchanged": 0,
+      "states": 8,
+      "relations": 240,
+      "dimensions": 56,
+      "retries": 0,
+      "geometry_checks": 24,
+      "max_abs_datum_error": 0.0,
+      "tested": [
+        {
+          "set": {
+            "Length": 21
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            19
+          ],
+          "output": "edit-0.step"
+        },
+        {
+          "set": {
+            "Diameter": 10.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            17
+          ],
+          "output": "edit-1.step"
+        },
+        {
+          "set": {
+            "ShankDiameter": 5.2
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            22
+          ],
+          "output": "edit-2.step"
+        },
+        {
+          "set": {
+            "TipDiameter": 1.1
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            28
+          ],
+          "output": "edit-3.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeHeight": 1.1
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            26
+          ],
+          "output": "edit-4.step"
+        },
+        {
+          "set": {
+            "CuttingEdgeAngle": 92
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            18
+          ],
+          "output": "edit-5.step"
+        },
+        {
+          "set": {
+            "Sketch_C29": 0.025
+          },
+          "solid_changed": true,
+          "changed_constraints": [
+            29
+          ],
+          "output": "edit-6.step"
+        }
+      ]
+    }
+  ]
+}

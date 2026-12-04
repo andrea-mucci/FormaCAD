@@ -1,0 +1,130 @@
+[
+  {
+    "path": "Mod/CAM/CAMTests/Tools/Shape/test-path-tool-bit-shape-00.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/CAMTests/test-path-tool-bit-shape-00.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/CAMTests/test_profile.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Sketch_C19": 52
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/ballend.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/bullnose.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/chamfer.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 33
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/drill.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/endmill.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/probe.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/radius.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 63
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/reamer.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/slittingsaw.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/tap.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 63
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/taperedballnose.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 65
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/thread-mill.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 53
+    }
+  },
+  {
+    "path": "Mod/CAM/Tools/Shape/v-bit.fcstd",
+    "nominal": true,
+    "edited": true,
+    "patch": {
+      "Length": 21
+    }
+  }
+]

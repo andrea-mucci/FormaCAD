@@ -140,6 +140,12 @@ def compile_node(n, params, seen):
 
 
 def construct(n, shapes):
+    if "solver" in n:
+        from .solver_bridge import solved_solid
+
+        node = dict(n)
+        params = node.pop("resolved_parameters")
+        return solved_solid(node, params)
     if n["op"] in FINISH:
         return finish_solid(shapes[n["a"]], n["op"], n["size"], n["selector"])
     return profile_solid(
@@ -158,6 +164,12 @@ def header(graph):
         data["history_scope"] = "profile_snapshot"
     operations = {n["op"] for n in graph["nodes"]}
     lines = ["CAD_GRAPH = " + pformat(data, width=96, sort_dicts=False), ""]
+    if any("solver" in n for n in graph["nodes"]):
+        return lines + [
+            "# Requires this cadbench checkout and its FreeCAD runtime.",
+            "from cadbench.solver_bridge import solved_solid",
+            "",
+        ]
     for kinds, fn in ((PROFILE, profile_solid), (FINISH, finish_solid)):
         if operations & kinds:
             lines.append(inspect.getsource(fn))
@@ -201,6 +213,8 @@ def read_emitted(tree):
         parameters=params,
         metadata=dict(source_executed=False, canonical_graph=True, history_scope=scope),
     )
+    if any(isinstance(n, dict) and "solver" in n for n in graph["nodes"]):
+        graph["metadata"]["history_scope"] = "original_constraints"
     _, code = resolve(graph)
     expected = ast.parse(code)
     # Allow a user to type an integer instead of its equivalent float in p.

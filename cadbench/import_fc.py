@@ -275,7 +275,7 @@ def _graph(root):
     return dict(parameters=parameters, nodes=ordered, final=final, metadata=info)
 
 
-def extract(path: Path, reference: Path) -> dict:
+def extract(path: Path, reference: Path, *, snapshot=False) -> dict:
     """Translate supported native Part histories and copy their exact saved reference."""
     if Path(path).stat().st_size > 128 * MIB:
         raise ValueError("oversized FCStd input")
@@ -314,6 +314,13 @@ def extract(path: Path, reference: Path) -> dict:
                     from .turning import translate
 
                     graph = translate(root)
+                    if not snapshot:
+                        from .solver_schema import recover
+
+                        try:
+                            graph = recover(graph, root)
+                        except ValueError as exc:
+                            graph["metadata"]["solver_fallback"] = str(exc)
                 elif "PartDesign::Pad" in types:
                     from .partdesign import translate
 

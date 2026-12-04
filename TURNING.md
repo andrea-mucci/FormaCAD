@@ -1,5 +1,7 @@
 # FreeCAD analytic profile snapshots
 
+The importer now attempts [original constraint recovery](CONSTRAINTS.md) first. Use `--snapshot` to request the earlier controls explicitly.
+
 Some FreeCAD designs contain an exact sketch boundary but depend on nonlinear constraints or external property relationships outside the supported solver. For a narrow subset, the importer can reconstruct an editable solid while keeping that limitation explicit. These records carry `metadata.history_scope = "profile_snapshot"` and receive at most grade B. Keep them separate when evaluating recovery of original design intent.
 
 ## Supported geometry

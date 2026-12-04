@@ -133,13 +133,19 @@ def recover(root):
                 n.id = "Param_" + n.id
         return ast.unparse(expr.body)
 
-    nodes = [
-        {
-            k: v if k in ("id", "op", "a", "b", "plane", "selector") else rename(v)
-            for k, v in n.items()
-        }
-        for n in recipe["nodes"]
-    ]
+    solved = any("solver" in n for n in recipe["nodes"])
+    if solved:
+        # Solver bindings already target Param_* properties. Keep the original driver keys.
+        params = {k: params["Param_" + k] for k in recipe["parameters"]}
+        nodes = recipe["nodes"]
+    else:
+        nodes = [
+            {
+                k: v if k in ("id", "op", "a", "b", "plane", "selector") else rename(v)
+                for k, v in n.items()
+            }
+            for n in recipe["nodes"]
+        ]
     final = recipe["final"]
     terminal = shape_of(data[recipe["names"][final]])
     graph = dict(
@@ -152,6 +158,8 @@ def recover(root):
             recovery="embedded graph with checked native dependency signature",
         ),
     )
+    if solved:
+        graph["metadata"]["history_scope"] = "original_constraints"
     if recipe.get("history_scope") == "profile_snapshot":
         graph["metadata"]["history_scope"] = "profile_snapshot"
     resolve(graph)

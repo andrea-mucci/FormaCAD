@@ -11,6 +11,7 @@ import math
 import operator
 from pathlib import Path
 import re
+import sys
 
 import FreeCAD as App
 import Part
@@ -88,10 +89,23 @@ def compile_doc(doc, job):
     for key, value in params.items():
         name = property_name(key)
         description = key + " (degrees)" if key in angles else key
+        if "solver" in job["nodes"][0]:
+            description = key + " (" + job["nodes"][0]["solver"]["units"][key] + ")"
         if key == "ProfileScale":
             description += " (unitless multiplier)"
         variables.addProperty("App::PropertyFloat", name, "Design parameters", description)
         setattr(variables, name, number(value))
+
+    if any("solver" in n for n in job["nodes"]):
+        if len(job["nodes"]) != 1 or job.get("partdesign"):
+            raise ValueError("use the default backend for a single solved profile")
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from cadbench import solver_schema, solver_writer
+
+        node = job["nodes"][0]
+        solver_schema.validate(node, params)
+        obj = solver_writer.create(doc, node, params)
+        return {node["id"]: obj.Name}
 
     if job.get("partdesign"):
         import partdesign_writer
@@ -134,6 +148,15 @@ def checked_shape(doc, job, names, values):
         partdesign_writer.verify(doc, job, names, values, scalar)
     # Check actual property values to catch clipped lengths and lost expressions.
     for node in [] if job.get("partdesign") else job["nodes"]:
+        if "solver" in node:
+            from cadbench.solver_writer import verify
+
+            verify(doc, node)
+            sketch = doc.Profile
+            doc.recompute()
+            if not sketch.isValid() or not doc.getObject(names[node["id"]]).isValid():
+                raise ValueError("invalid solved feature")
+            continue
         if node["op"] in native_graph.ADVANCED:
             import curve_writer
 
@@ -199,7 +222,19 @@ def run(job, out):
             shape.exportStep(str(step.resolve()))
             if not step.stat().st_size:
                 raise ValueError("empty STEP export")
-            probes.append(dict(step=step.name, edit=patch, volume_mm3=shape.Volume))
+            probe = dict(step=step.name, edit=patch, volume_mm3=shape.Volume)
+            if "solver" in job["nodes"][0]:
+                sk = doc.Profile
+                probe.update(
+                    fully_constrained=bool(sk.FullyConstrained),
+                    dof=sk.DoF,
+                    relations=[
+                        [c.Type, c.First, c.FirstPos, c.Second, c.SecondPos, c.Third, c.ThirdPos]
+                        for c in sk.Constraints
+                    ],
+                    datums=[c.Value for c in sk.Constraints],
+                )
+            probes.append(probe)
         finally:
             App.closeDocument(doc.Name)
 
