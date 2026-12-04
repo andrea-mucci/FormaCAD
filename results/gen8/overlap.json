@@ -1,0 +1,98 @@
+{
+  "distinct_training": {
+    "graph": 4800,
+    "model_input": 4800,
+    "order": 80,
+    "text": 4800,
+    "topology": 1648
+  },
+  "evaluation_matches": {
+    "compact": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 4,
+      "order": 4,
+      "text": 0,
+      "topology": 2,
+      "unencodable": 0
+    },
+    "conversational": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 4,
+      "order": 4,
+      "text": 0,
+      "topology": 2,
+      "unencodable": 0
+    },
+    "fresh_compact": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 8,
+      "order": 8,
+      "text": 0,
+      "topology": 7,
+      "unencodable": 0
+    },
+    "fresh_control": {
+      "model_input": 0,
+      "n": 16,
+      "text": 0,
+      "unencodable": 2
+    },
+    "fresh_mixed": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 8,
+      "order": 8,
+      "text": 0,
+      "topology": 7,
+      "unencodable": 0
+    },
+    "fresh_prose": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 8,
+      "order": 8,
+      "text": 0,
+      "topology": 7,
+      "unencodable": 0
+    },
+    "labelled": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 4,
+      "order": 4,
+      "text": 0,
+      "topology": 2,
+      "unencodable": 0
+    },
+    "orders": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 64,
+      "order": 64,
+      "text": 0,
+      "topology": 32,
+      "unencodable": 0
+    },
+    "refuse": {
+      "model_input": 0,
+      "n": 6,
+      "text": 0,
+      "unencodable": 1
+    },
+    "wording": {
+      "graph": 0,
+      "model_input": 0,
+      "n": 64,
+      "order": 64,
+      "text": 0,
+      "topology": 35,
+      "unencodable": 0
+    }
+  },
+  "training": 4800,
+  "training_sha256": "548da33d945e928ec2a5026b231bb499142e664bea2a4efb6cf6794b7021f800",
+  "weights_sha256": "8a24d14bcb199396153463c1ba5cd95825da810566ea660c1fd5ff0a794dca53"
+}

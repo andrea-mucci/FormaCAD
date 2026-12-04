@@ -1,0 +1,31 @@
+--- a/cadbench/model8.py
++++ b/cadbench/model8.py
+@@ -70,4 +70,15 @@
+ TOKEN = re.compile(r"[+−-]?(?:\d*\.\d+|\d+)|[^\W\d_]+|[^\s]", re.UNICODE)
++# Unsupported intent must survive token masking. These examples cover common
++# contradictions, profiles, finishing operations and non-unit affine scales.
+ BLOCK = re.compile(
+-    r"\b(?:avoid|exclude|delete|minus|subtract|extra|additional|rotate|mirror|threads?|grooves?|ribs?|slots?|bosses|holes|windows|pockets|no|not|never|without|except|instead|omit|skip|remove|ignore|cancel|unspecified|unknown|maybe|either|or|unless|radius|radii|fillet|chamfer|edge|offset|degrees|taper|threaded|blind|slot|counterbore|countersink|pattern|third)\b|n['’]t\b|[/±%*°]",
++    r"\b(?:avoid|exclude|delete|extra|additional|rotate|mirror|threads?|grooves?|ribs?|"
++    r"slots?|bosses|holes|windows|pockets|no|not|never|without|except|instead|omit|skip|"
++    r"remove|ignore|cancel|unspecified|unknown|maybe|either|or|unless|radius|radii|"
++    r"fillets?|chamfers?|edges?|corners?|bevels?|rounded|rounding|polish|deburr|"
++    r"offsets?|degrees|taper(?:ed)?|threaded|blind|counterbore|countersink|pattern|third|"
++    r"square|oval|elliptic(?:al)?|ellipse|hex(?:agon(?:al)?)?|triang(?:le|ular)|polygon(?:al)?|"
++    r"independent(?:ly)?|unlinked|unrelated|unlink|detach|twice|half|double|triple|"
++    r"times|plus|minus|subtract|multiply|divide|scaled?|ratio|sum|difference)\b"
++    r"|\brectangular\s+(?:through\s+)?(?:hole|boss|pocket)\b"
++    r"|n['’]t\b|[/±%*°]|[+−-](?![.\d])(?=\s)",
+     re.I,
+@@ -210,4 +221,4 @@
+         i = by_start[span[0]]
+-        if tokens[i].word in ("same", "align", "opposite"):
+-            require((tokens[i].word == "opposite") == link.startswith("opposite"), ASK)
++        # The network cannot introduce a sign inversion without an explicit cue.
++        require((tokens[i].word == "opposite") == link.startswith("opposite"), ASK)
+         # Inspect the link anchor and following context up to the next predicted field.
+@@ -236,2 +247,4 @@
+     for i, t in enumerate(tokens):
++        if t.word == "opposite":
++            require(labels[i] in w.ROLES, ASK)
+         if t.word in nouns:

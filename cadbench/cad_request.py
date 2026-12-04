@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind in ("gen8", "gen8-whole"):
+        from . import gen8
+
+        return gen8.load(strict=kind == "gen8-whole").inspect(prompt)
     if kind in ("gen7", "gen7-whole"):
         from . import gen7
 
@@ -224,6 +228,8 @@ def review(proposal, folder):
             "gen6-whole",
             "gen7",
             "gen7-whole",
+            "gen8",
+            "gen8-whole",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -300,6 +306,8 @@ def main():
             "gen6-whole",
             "gen7",
             "gen7-whole",
+            "gen8",
+            "gen8-whole",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -315,12 +323,13 @@ def main():
     )
     q.add_argument("--output", type=Path, required=True)
     q.add_argument(
-        "--segment-weights", type=Path, help="Local Gen-4 through Gen-7 boundary checkpoint"
+        "--segment-weights", type=Path, help="Local Gen-4 through Gen-8 boundary checkpoint"
     )
     q.add_argument(
-        "--intent-weights", type=Path, help="Local Gen-4 through Gen-7 clarification checkpoint"
+        "--intent-weights", type=Path, help="Local Gen-4 through Gen-8 clarification checkpoint"
     )
     q.add_argument("--whole-weights", type=Path, help="Local Gen-7 multi-feature checkpoint")
+    q.add_argument("--language-weights", type=Path, help="Local Gen-8 conversational checkpoint")
     repair = sub.add_parser("repair", help="Review bounded changes to a Gen-7 multi-feature prompt")
     repair.add_argument("prompt")
     repair.add_argument(
@@ -339,18 +348,31 @@ def main():
     a = p.parse_args()
     try:
         if a.action == "propose":
-            if a.segment_weights or a.intent_weights or a.whole_weights:
+            if a.segment_weights or a.intent_weights or a.whole_weights or a.language_weights:
                 from . import gen4, gen5, gen6, gen7
 
                 options = dict(segment_weights=a.segment_weights, intent_weights=a.intent_weights)
-                if a.mode in ("gen7", "gen7-whole"):
+                if a.mode in ("gen8", "gen8-whole"):
+                    from . import gen8
+
+                    parser = gen8
+                    options.update(strict=a.mode == "gen8-whole")
+                    if a.language_weights:
+                        options.update(language_weights=a.language_weights)
+                    if a.whole_weights:
+                        if options["strict"]:
+                            raise ValueError("gen8-whole uses --language-weights.")
+                        options.update(whole_weights=a.whole_weights)
+                elif a.language_weights:
+                    raise ValueError("Use gen8 or gen8-whole for --language-weights.")
+                elif a.mode in ("gen7", "gen7-whole"):
                     parser = gen7
                     options.update(strict=a.mode == "gen7-whole")
                     if a.whole_weights:
                         options.update(whole_weights=a.whole_weights)
                 elif a.whole_weights or a.mode not in ("gen4", "gen5", "gen6"):
                     raise ValueError(
-                        "Use gen4 through gen7 for local models and gen7 or gen7-whole for --whole-weights."
+                        "Use gen4 through gen8 for local models and gen7, gen7-whole or gen8 for --whole-weights."
                     )
                 else:
                     parser = {"gen4": gen4, "gen5": gen5, "gen6": gen6}[a.mode]

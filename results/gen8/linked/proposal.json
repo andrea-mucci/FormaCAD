@@ -1,0 +1,706 @@
+{
+  "route": "model8",
+  "trace": {
+    "operations": [
+      "plate",
+      "hole",
+      "rectangle"
+    ],
+    "arguments": [
+      {
+        "owner": 0,
+        "field": "width",
+        "link": "copy",
+        "value": [
+          "124",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "depth",
+        "link": "copy",
+        "value": [
+          "72",
+          "mm"
+        ]
+      },
+      {
+        "owner": 0,
+        "field": "thickness",
+        "link": "copy",
+        "value": [
+          "9",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "diameter",
+        "link": "copy",
+        "value": [
+          "10",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "-32",
+          "mm"
+        ]
+      },
+      {
+        "owner": 1,
+        "field": "y",
+        "link": "copy",
+        "value": [
+          "6",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "x",
+        "link": "copy",
+        "value": [
+          "26",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "y",
+        "link": "same1",
+        "value": null
+      },
+      {
+        "owner": 2,
+        "field": "length",
+        "link": "copy",
+        "value": [
+          "18",
+          "mm"
+        ]
+      },
+      {
+        "owner": 2,
+        "field": "width",
+        "link": "copy",
+        "value": [
+          "12",
+          "mm"
+        ]
+      }
+    ],
+    "evidence": {
+      "plate": [
+        0,
+        5
+      ],
+      "width": {
+        "value": [
+          6,
+          9
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      },
+      "depth": {
+        "value": [
+          12,
+          14
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      },
+      "thickness": {
+        "value": [
+          17,
+          18
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      },
+      "f1_diameter": {
+        "value": [
+          29,
+          31
+        ],
+        "unit": [
+          32,
+          34
+        ]
+      },
+      "f1": [
+        43,
+        47
+      ],
+      "f1_x": {
+        "value": [
+          52,
+          55
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      },
+      "f1_y": {
+        "value": [
+          57,
+          58
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      },
+      "f2": [
+        73,
+        79
+      ],
+      "f2_x": {
+        "value": [
+          85,
+          87
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      },
+      "f2_y": {
+        "link": [
+          91,
+          108
+        ]
+      },
+      "f2_length": {
+        "value": [
+          117,
+          119
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      },
+      "f2_width": {
+        "value": [
+          127,
+          129
+        ],
+        "unit": [
+          19,
+          21
+        ]
+      }
+    },
+    "minimum_score": 0.99768,
+    "interpreted_text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12."
+  },
+  "request": {
+    "parameters": {
+      "width": 124.0,
+      "depth": 72.0,
+      "thickness": 9.0,
+      "f1_diameter": 10.0,
+      "f1_x": -32.0,
+      "f1_y": 6.0,
+      "f2_x": 26.0,
+      "f2_length": 18.0,
+      "f2_width": 12.0
+    },
+    "features": [
+      {
+        "kind": "hole",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter"
+      },
+      {
+        "kind": "rectangle",
+        "mirror": "none",
+        "x_from": "center",
+        "y_from": "center",
+        "x": "f2_x",
+        "y": "f2_y",
+        "length": "f2_length",
+        "width": "f2_width"
+      }
+    ],
+    "edits": [],
+    "relations": {
+      "f2_y": {
+        "source": "f1_y",
+        "scale": 1,
+        "offset": 0
+      }
+    }
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "field": "width",
+      "source": "124 mm"
+    },
+    {
+      "parameter": "depth",
+      "field": "depth",
+      "source": "72 mm"
+    },
+    {
+      "parameter": "thickness",
+      "field": "thickness",
+      "source": "9 mm"
+    },
+    {
+      "parameter": "f1_diameter",
+      "field": "f1_diameter",
+      "source": "10 mm"
+    },
+    {
+      "parameter": "f1_x",
+      "field": "f1_x",
+      "source": "-32 mm"
+    },
+    {
+      "parameter": "f1_y",
+      "field": "f1_y",
+      "source": "6 mm"
+    },
+    {
+      "parameter": "f2_x",
+      "field": "f2_x",
+      "source": "26 mm"
+    },
+    {
+      "parameter": "f2_length",
+      "field": "f2_length",
+      "source": "18 mm"
+    },
+    {
+      "parameter": "f2_width",
+      "field": "f2_width",
+      "source": "12 mm"
+    }
+  ],
+  "questions": [],
+  "warnings": [
+    "Check each inferred dimension, unit and link against your wording. A valid solid can still represent a different request."
+  ],
+  "source": "conversational transformer",
+  "reading": null,
+  "support": [
+    "conversational transformer"
+  ],
+  "geometry": {
+    "volume_mm3": 77701.1416529423,
+    "bounds_mm": [
+      -62.0,
+      -36.0,
+      0.0,
+      62.0,
+      36.0,
+      9.0
+    ],
+    "faces": 11
+  },
+  "initial_rank": 1,
+  "id": 1,
+  "prompt": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12.",
+  "mode": "gen8",
+  "review_required": true,
+  "candidates": [
+    {
+      "route": "model8",
+      "trace": {
+        "operations": [
+          "plate",
+          "hole",
+          "rectangle"
+        ],
+        "arguments": [
+          {
+            "owner": 0,
+            "field": "width",
+            "link": "copy",
+            "value": [
+              "124",
+              "mm"
+            ]
+          },
+          {
+            "owner": 0,
+            "field": "depth",
+            "link": "copy",
+            "value": [
+              "72",
+              "mm"
+            ]
+          },
+          {
+            "owner": 0,
+            "field": "thickness",
+            "link": "copy",
+            "value": [
+              "9",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "diameter",
+            "link": "copy",
+            "value": [
+              "10",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "-32",
+              "mm"
+            ]
+          },
+          {
+            "owner": 1,
+            "field": "y",
+            "link": "copy",
+            "value": [
+              "6",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "x",
+            "link": "copy",
+            "value": [
+              "26",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "y",
+            "link": "same1",
+            "value": null
+          },
+          {
+            "owner": 2,
+            "field": "length",
+            "link": "copy",
+            "value": [
+              "18",
+              "mm"
+            ]
+          },
+          {
+            "owner": 2,
+            "field": "width",
+            "link": "copy",
+            "value": [
+              "12",
+              "mm"
+            ]
+          }
+        ],
+        "evidence": {
+          "plate": [
+            0,
+            5
+          ],
+          "width": {
+            "value": [
+              6,
+              9
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          },
+          "depth": {
+            "value": [
+              12,
+              14
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          },
+          "thickness": {
+            "value": [
+              17,
+              18
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          },
+          "f1_diameter": {
+            "value": [
+              29,
+              31
+            ],
+            "unit": [
+              32,
+              34
+            ]
+          },
+          "f1": [
+            43,
+            47
+          ],
+          "f1_x": {
+            "value": [
+              52,
+              55
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          },
+          "f1_y": {
+            "value": [
+              57,
+              58
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          },
+          "f2": [
+            73,
+            79
+          ],
+          "f2_x": {
+            "value": [
+              85,
+              87
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          },
+          "f2_y": {
+            "link": [
+              91,
+              108
+            ]
+          },
+          "f2_length": {
+            "value": [
+              117,
+              119
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          },
+          "f2_width": {
+            "value": [
+              127,
+              129
+            ],
+            "unit": [
+              19,
+              21
+            ]
+          }
+        },
+        "minimum_score": 0.99768,
+        "interpreted_text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12."
+      },
+      "request": {
+        "parameters": {
+          "width": 124.0,
+          "depth": 72.0,
+          "thickness": 9.0,
+          "f1_diameter": 10.0,
+          "f1_x": -32.0,
+          "f1_y": 6.0,
+          "f2_x": 26.0,
+          "f2_length": 18.0,
+          "f2_width": 12.0
+        },
+        "features": [
+          {
+            "kind": "hole",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f1_x",
+            "y": "f1_y",
+            "diameter": "f1_diameter"
+          },
+          {
+            "kind": "rectangle",
+            "mirror": "none",
+            "x_from": "center",
+            "y_from": "center",
+            "x": "f2_x",
+            "y": "f2_y",
+            "length": "f2_length",
+            "width": "f2_width"
+          }
+        ],
+        "edits": [],
+        "relations": {
+          "f2_y": {
+            "source": "f1_y",
+            "scale": 1,
+            "offset": 0
+          }
+        }
+      },
+      "bindings": [
+        {
+          "parameter": "width",
+          "field": "width",
+          "source": "124 mm"
+        },
+        {
+          "parameter": "depth",
+          "field": "depth",
+          "source": "72 mm"
+        },
+        {
+          "parameter": "thickness",
+          "field": "thickness",
+          "source": "9 mm"
+        },
+        {
+          "parameter": "f1_diameter",
+          "field": "f1_diameter",
+          "source": "10 mm"
+        },
+        {
+          "parameter": "f1_x",
+          "field": "f1_x",
+          "source": "-32 mm"
+        },
+        {
+          "parameter": "f1_y",
+          "field": "f1_y",
+          "source": "6 mm"
+        },
+        {
+          "parameter": "f2_x",
+          "field": "f2_x",
+          "source": "26 mm"
+        },
+        {
+          "parameter": "f2_length",
+          "field": "f2_length",
+          "source": "18 mm"
+        },
+        {
+          "parameter": "f2_width",
+          "field": "f2_width",
+          "source": "12 mm"
+        }
+      ],
+      "questions": [],
+      "warnings": [
+        "Check each inferred dimension, unit and link against your wording. A valid solid can still represent a different request."
+      ],
+      "source": "conversational transformer",
+      "reading": null,
+      "support": [
+        "conversational transformer"
+      ],
+      "geometry": {
+        "volume_mm3": 77701.1416529423,
+        "bounds_mm": [
+          -62.0,
+          -36.0,
+          0.0,
+          62.0,
+          36.0,
+          9.0
+        ],
+        "faces": 11
+      },
+      "initial_rank": 1,
+      "id": 1,
+      "prompt": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12.",
+      "mode": "gen8",
+      "review_required": true
+    }
+  ],
+  "clarification": null,
+  "selection": {
+    "attempted": 3,
+    "distinct": 1,
+    "invalid": 0,
+    "edit_failures": 0,
+    "geometry_changed": false,
+    "selected": 1,
+    "source": "conversational transformer",
+    "rejected": [
+      {
+        "source": "whole program",
+        "stage": "decode",
+        "error": "Specify a plate, one centered through feature, optional pattern and optional exterior finish."
+      },
+      {
+        "source": "original/generated",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      },
+      {
+        "source": "original/legacy",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      },
+      {
+        "source": "segmentation",
+        "stage": "parse",
+        "error": "Specify a plate and fully dimensioned features."
+      },
+      {
+        "source": "partition 1/generated",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      },
+      {
+        "source": "partition 1/legacy",
+        "stage": "parse",
+        "error": "Use signed decimal lengths with units and explicit angles in degrees."
+      }
+    ]
+  },
+  "policy": {
+    "action": "pass",
+    "evidence": [],
+    "conflicts": {},
+    "removed": [],
+    "learned": {
+      "decision": "pass",
+      "reason": "no competing choices"
+    }
+  }
+}

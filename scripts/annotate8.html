@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>FormaCAD · Review a training description</title>
+<style>
+*{box-sizing:border-box}body{max-width:800px;margin:auto;padding:clamp(14px,4vw,32px);background:#eef4f4;color:#143447;font:16px/1.5 system-ui}
+main{background:white;padding:clamp(14px,4vw,32px);border-radius:14px}small{color:#006356;letter-spacing:.14em;font-weight:bold}
+h1{line-height:1.14}textarea,select,button{padding:.55em;border-radius:6px;border:1px solid #617885;font:inherit;max-width:100%}
+textarea,select{width:100%;background:#f8fafb}button{background:#006356;color:white;cursor:pointer;margin:.5em 0}
+button:disabled{opacity:.5;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}
+td,th{text-align:left;border-bottom:1px solid #ccdada;padding:.4em;overflow-wrap:anywhere}
+</style>
+<main><small>FORMACAD / PRIVATE REVIEW</small>
+<h1>Mark the words behind each feature</h1>
+<p>Load one original training submission from the contributor form. This page runs offline. Keep the source, annotations and resulting weights private. Evaluation submissions go straight to the importer.</p>
+<label>Training file <input type="file" id="source" accept=".jsonl,.json"></label>
+<p id="status" role="status"></p>
+<section id="panel" hidden>
+<details><summary>Inspect the intended design</summary><pre id="graph"></pre></details>
+<p>Select a single operation word, a signed number, its unit or a phrase expressing a link in the original below. For links, start at the word the model should label. Select the matching field and press Mark. Repeat to replace a label. A shared unit can serve several numbers.</p>
+<label>Original description<textarea id="text" rows="7" readonly></textarea></label>
+<label>Field<select id="field"></select></label>
+<button id="mark">Mark selection</button> <button id="units">Use selection for all empty units</button>
+<p id="count" role="status"></p>
+<table><thead><tr><th>Field and intended value</th><th>Selected words</th></tr></thead><tbody id="labels"></tbody></table>
+<p><label><input id="review" type="checkbox"> I checked the original consent, measurements, units, editable links and design against this description.</label></p>
+<button id="save" disabled>Download private annotations</button>
+<p>Run the Python importer to validate the file and build the solid locally.</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+let submission, fields=[], generation=0;
+function node(tag,text){const x=document.createElement(tag);x.textContent=text;return x}
+function load(row){
+ if(row.schema!=='formacad.private.program.v1'||row.split!=='train'||!['human_authored','rights_confirmed','consent_local_use'].every(k=>row[k]===true)||typeof row.text!=='string'||row.text.includes('\r'))throw Error('Use one consented original training file with LF line breaks.');
+ const r=row.request;
+ fields=[{key:'plate',name:'plate'},...r.features.map((f,i)=>({key:'f'+(i+1),name:'f'+(i+1)+' · '+f.kind}))];
+ for(const [key,v] of Object.entries(r.parameters)){
+   for(const kind of ['value','unit'])fields.push({key,kind,name:key+' · '+kind+' ('+v+' mm)'});
+ }
+ for(const [key,v] of Object.entries(r.relations||{}))fields.push({key,kind:'link',name:key+' · '+(v.scale<0?'opposite of ':'same as ')+v.source});
+ submission=row;$('text').value=row.text;$('graph').textContent=JSON.stringify(r,null,2);
+ $('field').replaceChildren();
+ fields.forEach((f,i)=>{const opt=node('option',f.name);opt.value=i;$('field').append(opt)});
+ $('field').value='0';$('review').checked=false;$('panel').hidden=false;$('status').textContent='';render();
+}
+$('source').onchange=async()=>{
+ const id=++generation;$('panel').hidden=true;submission=null;$('status').textContent='';
+ const file=$('source').files[0];if(!file)return;
+ try{const raw=await file.text();if(id===generation)load(JSON.parse(raw))}
+ catch(e){if(id===generation)$('status').textContent=e.message}
+};
+function render(){
+ $('labels').replaceChildren();
+ for(const f of fields){
+   const tr=document.createElement('tr');tr.append(node('td',f.name));
+   tr.append(node('td',f.span?Array.from(submission.text).slice(...f.span).join(''):'—'));$('labels').append(tr);
+ }
+ const n=fields.filter(f=>f.span).length;
+ $('count').textContent=n+' of '+fields.length+' marked.';$('save').disabled=n!==fields.length||!$('review').checked;
+}
+function mark(shared){
+ const t=$('text'),s=t.value.slice(t.selectionStart,t.selectionEnd);
+ if(!s.trim()){$('count').textContent='Select words in the description first.';return}
+ // DOM offsets count UTF-16 units. Python slices count Unicode code points.
+ const a=Array.from(t.value.slice(0,t.selectionStart)+s.slice(0,s.length-s.trimStart().length)).length;
+ const span=[a,a+Array.from(s.trim()).length];
+ if(shared){for(const f of fields)if(f.kind==='unit'&&!f.span)f.span=span}
+ else fields[Number($('field').value)].span=span;
+ const next=fields.findIndex(f=>!f.span);if(next>=0)$('field').value=String(next);
+ $('review').checked=false;render();
+}
+$('mark').onclick=()=>mark(false);$('units').onclick=()=>mark(true);$('review').onchange=render;
+$('save').onclick=()=>{
+ if(!submission||$('save').disabled)return;
+ const spans=Object.create(null);
+ for(const {key,kind,span} of fields){if(kind)(spans[key]??={})[kind]=span;else spans[key]=span}
+ const row={schema:'formacad.private.spans.v1',submission,spans,reviewed:true};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(row)+'\n'],{type:'application/x-ndjson'}));
+ const a=document.createElement('a');a.href=url;a.download='reviewed-training.jsonl';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script></html>

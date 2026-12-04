@@ -1,0 +1,304 @@
+{
+  "n": 14,
+  "passed": 14,
+  "rows": [
+    {
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 72,
+          "f1_diameter": 10,
+          "f1_x": -32,
+          "f1_y": 6,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 26,
+          "thickness": 9,
+          "width": 124
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "result": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 72.0,
+            "f1_diameter": 10.0,
+            "f1_x": -32.0,
+            "f1_y": 6.0,
+            "f2_length": 18.0,
+            "f2_width": 12.0,
+            "f2_x": 26.0,
+            "thickness": 9.0,
+            "width": 124.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": 1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model8"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12."
+    },
+    {
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 72,
+          "f1_diameter": 10,
+          "f1_x": -32,
+          "f1_y": 6,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": 26,
+          "thickness": 9,
+          "width": 124
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f1_y"
+          }
+        }
+      },
+      "result": {
+        "edited": true,
+        "exact": true,
+        "nominal": true,
+        "ok": true,
+        "outcome": "verified",
+        "request": {
+          "edits": [],
+          "features": [
+            {
+              "diameter": "f1_diameter",
+              "kind": "hole",
+              "mirror": "none",
+              "x": "f1_x",
+              "x_from": "center",
+              "y": "f1_y",
+              "y_from": "center"
+            },
+            {
+              "kind": "rectangle",
+              "length": "f2_length",
+              "mirror": "none",
+              "width": "f2_width",
+              "x": "f2_x",
+              "x_from": "center",
+              "y": "f2_y",
+              "y_from": "center"
+            }
+          ],
+          "parameters": {
+            "depth": 72.0,
+            "f1_diameter": 10.0,
+            "f1_x": -32.0,
+            "f1_y": 6.0,
+            "f2_length": 18.0,
+            "f2_width": 12.0,
+            "f2_x": 26.0,
+            "thickness": 9.0,
+            "width": 124.0
+          },
+          "relations": {
+            "f2_y": {
+              "offset": 0,
+              "scale": -1,
+              "source": "f1_y"
+            }
+          }
+        },
+        "route": "model8"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y opposite of the first, length 18, width 12."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 \u00b1 1 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mil through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm radius through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm square through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y independent of the first, length 18, width 12."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y twice the first, length 18, width 12."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Is this a hollow body? Which faces stay open and what is the wall thickness?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12. Add a groove."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12. Also add a hole."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Specify one rectangular through cut, a pattern with total counts and signed pitch, or one outside edge finish per sentence. For the opening, what are its diameter, centre coordinates and depth, or should it go through?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12. Round all corners."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12. Leave out the window."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12. Make it a triangle."
+    },
+    {
+      "request": null,
+      "result": {
+        "error": "No valid solid. Specify the plate, units, and two or three features in order, with sizes, center positions and any links to earlier features. Earlier multi-feature reader: Specify a plate and two or three separate holes, rectangular windows, cylindrical pockets or bosses. Label center X, Y and sizes with units, or reference an earlier feature. Specify a plate, one centered through feature, optional pattern and optional exterior finish. Use signed decimal lengths with units and explicit angles in degrees. Specify a plate and fully dimensioned features. Which operation, reference edges and signed dimensions should define each feature?",
+        "ok": true,
+        "outcome": "refused"
+      },
+      "text": "Plate 124 x 72 x 9 mm. Put a 10 mm through hole at (-32, 6). Then make a window at X 26, Y same as the first, length 18, width 12. Mirror the window."
+    }
+  ]
+}

@@ -19,7 +19,7 @@ def wording(text):
     return tuple(re.findall(r"[a-z]+|[+-]?(?:\d+(?:\.\d+)?|\.\d+)", text.lower()))
 
 
-def validate(row, split):
+def validate(row, split, *, explicit_train=True):
     require(
         isinstance(row, dict) and set(row) == FIELDS and row["schema"] == SCHEMA,
         "Use the Gen-7 private form",
@@ -52,11 +52,10 @@ def validate(row, split):
         "Expected a reviewed two- or three-feature request",
     )
     # Test text is allowed to fall outside the grammar. Keep refusals in its denominator.
-    if split == "train":
+    if split == "train" and explicit_train:
         data.supervise(text, req)
-    search4.solid(req)
-    if split == "test":
-        # A canonical reference must be expressible by this decoder regardless of phrasing.
+    else:
+        # Both decoders share this graph format regardless of the wording.
         ops = ["plate", *order(req)]
         args = []
         for i, op in enumerate(ops):
@@ -74,8 +73,9 @@ def validate(row, split):
                 args.append(dict(owner=i, field=field, link=link, value=value))
         require(
             w.lower(dict(operations=ops, arguments=args))["request"] == req,
-            "Noncanonical test graph",
+            "Noncanonical graph",
         )
+    search4.solid(req)
     return row
 
 

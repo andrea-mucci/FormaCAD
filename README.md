@@ -2,6 +2,26 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-8 results and reproduction](GEN8.md)** · [Conversational reader](MODEL8.md) · [Wording evaluation](WORDING8.md) · [Private annotations](HUMAN8.md)
+
+Gen-8 learns which words describe each operation, dimension and live link. In the [editable example](results/gen8/demo/part.FCStd), a window follows the Y coordinate of a through hole. The [offline review page](results/gen8/linked/review.html) highlights the words behind each assignment. Download the page to try an edit.
+
+The full pipeline verified **16/24 new descriptions**, up from 8/24 with Gen-7. It handled 6/8 compact descriptions and only 2/8 conversational ones. It blocked all 16 controls and retained 128/128 earlier synthetic designs. These new prompts were AI-written variations on eight layouts. Review proposals before relying on them.
+
+After [local setup](#run-locally), use `gen8` for the full pipeline or `gen8-whole` to isolate the conversational reader. The automatic default is unchanged.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+prompt=$("$py" -c 'from cadbench.example8 import PART; print(PART)')
+"$py" -m cadbench.cad_request propose "$prompt" --mode gen8 --output runs/my-gen8
+"$py" scripts/gen8-report.py runs/gen8-results.html
+```
+
+Open the review page and inspect the dimensions and dependencies before exporting. The [contribution form](scripts/human7.html) and [annotation editor](scripts/annotate8.html) support private collection and training. No volunteer requests entered the released checkpoint.
+
+## Gen-7
+
 **[Gen-7 results and reproduction](GEN7.md)** · [Multi-feature transformer](WHOLE7.md) · [Human training data](HUMAN7.md) · [Geometry repair](REPAIR7.md)
 
 Gen-7 generates two or three features on a plate and keeps their dimensions linked across edits. The [editable example](results/gen7/demo/part.FCStd) puts a hole opposite a boss with a separate rectangular window. Change the boss diameter or location to see the hole follow. The repair command can search dimensions you explicitly allow to change and present a verified alternative for review.

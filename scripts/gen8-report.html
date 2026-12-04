@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-8 language benchmarks</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:3vw;background:#eff4f3;color:#123448;font:16px/1.5 system-ui}
+header,section{border-radius:14px;padding:clamp(16px,3vw,36px);margin-bottom:18px}
+header{background:#113649;color:white}small,a{color:#8ee5ca}small{letter-spacing:.15em}h1{font-size:clamp(28px,5vw,48px);line-height:1.12;margin:.3em 0}
+section{background:white;overflow:auto;border:1px solid #ccdada}h2{margin:0}p{max-width:85ch}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:.5em;border-bottom:1px solid #dae5e5;text-align:right}th{color:#006653}th:first-child,td:first-child{text-align:left}
+input,select,button{padding:.45em;font:inherit;max-width:100%}label{display:inline-block;margin:.4em}summary,button{cursor:pointer}details{padding:.8em 0;border-top:1px solid #dae5e5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:1em}
+</style>
+<header><small>FORMACAD &nbsp; / &nbsp; GENERATION 8</small><h1>How well does wording transfer?</h1>
+Compare the complete pipeline with the conversational reader alone. <a href="#cases">Inspect a prediction</a></header>
+<section><h2>New wording across eight layouts</h2>
+<p>Each layout has three AI-written descriptions. They share a design, so the 24 prompts are correlated. A valid request passes only if the editable graph, original solid and edited solid match. A control passes when the system refuses or asks a blocking question. These are not volunteer results.</p>
+<table id="fresh"></table><p id="pairs"></p></section>
+<section><h2>What did the reader learn from?</h2><p id="training"></p>
+<p>All eight new layouts use familiar operation orders. Seven share the same operations and link structure as a training design. None repeats a complete training graph or encoded prompt. Two invalid controls could not be tokenized.</p></section>
+<section><h2>Earlier multi-feature requests</h2><p>The 128 synthetic cases test a restricted grammar. The other descriptions and controls were available during development. Wrong direct counts include incorrect designs returned without a blocking question.</p><table id="dev"></table>
+<details><summary id="guard"></summary><p>These separate development checks cover the demo, an opposite link and twelve unsupported variations. After inspecting errors we required explicit evidence for sign reversal and blocked more unsupported wording. The weights stayed fixed.</p><pre id="mutations"></pre></details></section>
+<section><h2>Earlier regression suites</h2><p id="note"></p><table id="history"></table></section>
+<section id="cases"><h2>Inspect a prediction</h2>
+<label>Suite <select id="suite"><option value="">All suites</option></select></label>
+<label>Outcome <select id="filter"><option value="">All outcomes</option><option>Gained</option><option>Lost</option><option>Missed</option><option>Wrong direct</option></select></label>
+<label>Text <input type="search" id="query"></label><p id="count" aria-live="polite"></p><div id="list"></div><button id="more">Show more</button></section>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id);
+function add(p,k,t=''){const e=document.createElement(k);e.textContent=t;p.append(e);return e}
+function row(id,values,tag='td'){const tr=add($(id),'tr');for(const v of values)add(tr,tag,v)}
+for(const id of ['fresh','dev'])row(id,['Suite','Cases','Gen-7 pass','Reader pass','Gen-8 pass','Gen-8 wrong direct','Asked','Refused'],'th');
+for(const [k,v] of Object.entries(data.language.totals))row(k.startsWith('fresh_')?'fresh':'dev',[k.replace('fresh_',''),v.n,v.gen7.passed,v.isolated.passed,v.gen8.passed,v.gen8.wrong_direct,v.gen8.asked,v.gen8.refused]);
+const pairs=data.language.paired_controls;
+$('pairs').textContent='For '+pairs.gen8.both_passed+' of '+pairs.n+' controls, Gen-8 both blocked the altered request and verified the corresponding valid one. Gen-7 did so for '+pairs.gen7.both_passed+'.';
+$('training').textContent='The reader trained on '+data.corpus.n.toLocaleString('en')+' synthetic descriptions. The annotation and nominal solid audit passed '+data.corpus.passed.toLocaleString('en')+'. No volunteer submissions entered training.';
+$('guard').textContent='Additional development checks improved from '+data.initial.passed+' to '+data.final.passed+' passes out of '+data.final.n;
+$('mutations').textContent=data.final.rows.map((r,i)=>data.initial.rows[i].result.outcome+' → '+r.result.outcome+'   '+r.text).join('\n\n');
+const s=data.summary;
+$('note').textContent=s.n+' prompts, '+s.gains+' gains and '+s.losses+' losses. Each suite retains its original scoring criteria. Some allow a correct provisional choice. Direct matches require no blocking question.';
+row('history',['Suite','Cases','Gen-7 pass','Gen-8 pass','Direct','Wrong direct'],'th');
+for(const [k,v] of Object.entries(s.suites))row('history',[k,v.n,v.gen7.passed,v.gen8.passed,v.gen8.direct,v.gen8.silent_wrong]);
+const rows=[...data.language.rows.filter(r=>r.suite.startsWith('fresh_')),...data.language.rows.filter(r=>!r.suite.startsWith('fresh_')),...data.earlier];
+const suite=r=>r.text?r.suite:'Earlier / '+r.suite+' / '+r.task;
+const pass=v=>v.ok??v.passed;
+const wrong=v=>v.outcome==='wrong_direct'||(!pass(v)&&v.returned&&!v.asked);
+const status=v=>v.outcome??(pass(v)?'pass':v.asked?'asked':v.returned?'mismatch':'refused');
+for(const k of new Set(rows.map(suite)))add($('suite'),'option',k).value=k;
+let limit=30;
+function show(){
+ const found=rows.filter(r=>{
+   if($('suite').value&&suite(r)!==$('suite').value)return false;
+   if(!(r.text||r.prompt).toLowerCase().includes($('query').value.toLowerCase()))return false;
+   switch($('filter').value){
+     case 'Gained':return !pass(r.gen7)&&pass(r.gen8);
+     case 'Lost':return pass(r.gen7)&&!pass(r.gen8);
+     case 'Missed':return !pass(r.gen8);
+     case 'Wrong direct':return wrong(r.gen8);
+     default:return true;
+   }
+ });
+ $('count').textContent=found.length+' matching requests. Outcomes show Gen-7 → Gen-8.';$('list').replaceChildren();
+ for(const r of found.slice(0,limit)){
+   const e=add($('list'),'details');
+   add(e,'summary',suite(r)+' · '+status(r.gen7)+' → '+status(r.gen8)+' · '+(r.text||r.prompt));
+   e.ontoggle=()=>{if(e.open&&e.children.length===1)add(e,'pre',JSON.stringify(r,null,2))};
+ }
+ $('more').hidden=found.length<=limit;
+}
+for(const id of ['suite','filter','query'])$(id).oninput=()=>{limit=30;show()};
+$('more').onclick=()=>{limit+=30;show()};show();
+</script></html>

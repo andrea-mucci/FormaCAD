@@ -1,0 +1,55 @@
+{
+  "edits": [
+    {
+      "f1_y": -11
+    },
+    {
+      "f1_diameter": 14,
+      "f2_length": 22
+    },
+    {
+      "f1_y": 15,
+      "f2_width": 9,
+      "width": 136
+    }
+  ],
+  "features": [
+    {
+      "diameter": "f1_diameter",
+      "kind": "hole",
+      "mirror": "none",
+      "x": "f1_x",
+      "x_from": "center",
+      "y": "f1_y",
+      "y_from": "center"
+    },
+    {
+      "kind": "rectangle",
+      "length": "f2_length",
+      "mirror": "none",
+      "width": "f2_width",
+      "x": "f2_x",
+      "x_from": "center",
+      "y": "f2_y",
+      "y_from": "center"
+    }
+  ],
+  "parameters": {
+    "depth": 72.0,
+    "f1_diameter": 10.0,
+    "f1_x": -32.0,
+    "f1_y": 6.0,
+    "f2_length": 18.0,
+    "f2_width": 12.0,
+    "f2_x": 26.0,
+    "thickness": 9.0,
+    "width": 124.0
+  },
+  "relations": {
+    "f2_y": {
+      "offset": 0,
+      "scale": 1,
+      "source": "f1_y"
+    }
+  }
+}

@@ -46,10 +46,14 @@ def tasks(sources):
 
 
 def evaluate(task):
+    return score_task(task, model(), "gen7", gen7.ROUTES)
+
+
+def score_task(task, parser, version, routes, *, reuse_scores=True):
     group, r, prior, before, sources = task
     prompt = r["prompt"]
     if group == "wording6":
-        result = blind6.evaluate(model(), r, prior["references"])
+        result = blind6.evaluate(parser, r, prior["references"])
 
         def decision(v):
             return dict(
@@ -62,12 +66,12 @@ def evaluate(task):
             prompt=prompt,
             task="design" if r["task"] == "explicit" else r["task"],
             gen6=decision(prior["gen6"]),
-            gen7=decision(result),
+            **{version: decision(result)},
             prediction=result,
             route=result.get("route"),
         )
     try:
-        a = model().inspect(prompt)
+        a = parser.inspect(prompt)
     except ValueError as exc:
         a = dict(error=str(exc))
     changed = base.prev.frame_eval.signature(a) != base.prev.frame_eval.signature(before)
@@ -75,7 +79,8 @@ def evaluate(task):
     if group == "main":
         case = r | dict(suite="probes") if r["suite"] == "followup" else r
         reuse = (
-            not changed
+            reuse_scores
+            and not changed
             and "request" in a
             and prior["task"] == "design"
             and case["suite"] not in ("transfer", "probes")
@@ -102,13 +107,13 @@ def evaluate(task):
         prompt=prompt,
         task=prior["task"],
         gen6={k: prior["gen6"][k] for k in keys},
-        gen7=base.prev.decision(a, ok),
+        **{version: base.prev.decision(a, ok)},
         changed=changed,
         reused=reuse,
         score=score,
         route=a.get("route"),
         prediction_sha256=base.b.fingerprint(pred),
-        **({"prediction": pred} if changed or a.get("route") in gen7.ROUTES else {}),
+        **({"prediction": pred} if changed or a.get("route") in routes else {}),
     )
 
 
