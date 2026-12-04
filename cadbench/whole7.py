@@ -124,19 +124,23 @@ def name(owner, field):
     return f"f{owner}_{field}" if owner else field
 
 
-def lower(trace):
+def lower(trace, *, max_features=3):
     ops = trace["operations"]
     require(
-        3 <= len(ops) <= 4
+        3 <= len(ops) <= max_features + 1
         and ops[0] == "plate"
         and all(k in FIELDS and k != "plate" for k in ops[1:]),
         ASK,
     )
+    links = {
+        "copy",
+        *(f"{prefix}{i}" for prefix in ("same", "opposite") for i in range(1, max_features)),
+    }
     parameters, relations, bindings = {}, {}, []
     required = {(i, k) for i, op in enumerate(ops) for k in FIELDS[op]}
     for arg in trace["arguments"]:
         i, k, link, value = (arg[t] for t in ("owner", "field", "link", "value"))
-        require((i, k) in required and link in LINKS, ASK)
+        require((i, k) in required and link in links, ASK)
         required.remove((i, k))
         key = name(i, k)
         if link == "copy":

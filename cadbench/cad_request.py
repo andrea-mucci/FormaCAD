@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind in ("gen11", "gen11-whole"):
+        from . import gen11
+
+        return gen11.load(strict=kind == "gen11-whole").inspect(prompt)
     if kind in ("gen10", "gen10-whole"):
         from . import gen10
 
@@ -242,6 +246,8 @@ def review(proposal, folder):
             "gen9-whole",
             "gen10",
             "gen10-whole",
+            "gen11",
+            "gen11-whole",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -324,6 +330,8 @@ def main():
             "gen9-whole",
             "gen10",
             "gen10-whole",
+            "gen11",
+            "gen11-whole",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -339,15 +347,16 @@ def main():
     )
     q.add_argument("--output", type=Path, required=True)
     q.add_argument(
-        "--segment-weights", type=Path, help="Local Gen-4 through Gen-10 boundary checkpoint"
+        "--segment-weights", type=Path, help="Local Gen-4 through Gen-11 boundary checkpoint"
     )
     q.add_argument(
-        "--intent-weights", type=Path, help="Local Gen-4 through Gen-10 clarification checkpoint"
+        "--intent-weights", type=Path, help="Local Gen-4 through Gen-11 clarification checkpoint"
     )
     q.add_argument("--whole-weights", type=Path, help="Local Gen-7 multi-feature checkpoint")
     q.add_argument("--language-weights", type=Path, help="Local Gen-8 conversational checkpoint")
     q.add_argument("--reference-weights", type=Path, help="Local Gen-9 cross-feature checkpoint")
     q.add_argument("--dimension-weights", type=Path, help="Local Gen-10 dimension checkpoint")
+    q.add_argument("--long-weights", type=Path, help="Local Gen-11 long program checkpoint")
     repair = sub.add_parser("repair", help="Review bounded changes to a Gen-7 multi-feature prompt")
     repair.add_argument("prompt")
     repair.add_argument(
@@ -371,13 +380,32 @@ def main():
                 or a.intent_weights
                 or a.whole_weights
                 or a.language_weights
+                or a.long_weights
                 or a.dimension_weights
                 or a.reference_weights
             ):
                 from . import gen4, gen5, gen6, gen7
 
                 options = dict(segment_weights=a.segment_weights, intent_weights=a.intent_weights)
-                if a.mode in ("gen10", "gen10-whole"):
+                if a.mode in ("gen11", "gen11-whole"):
+                    from . import gen11
+
+                    parser = gen11
+                    options.update(strict=a.mode == "gen11-whole")
+                    earlier = (
+                        "whole_weights",
+                        "language_weights",
+                        "reference_weights",
+                        "dimension_weights",
+                    )
+                    if options["strict"] and any(getattr(a, k) for k in earlier):
+                        raise ValueError("gen11-whole uses --long-weights.")
+                    for key in (*earlier, "long_weights"):
+                        if getattr(a, key):
+                            options[key] = getattr(a, key)
+                elif a.long_weights:
+                    raise ValueError("Use gen11 or gen11-whole for --long-weights.")
+                elif a.mode in ("gen10", "gen10-whole"):
                     from . import gen10
 
                     parser = gen10
@@ -395,7 +423,7 @@ def main():
                         if getattr(a, key):
                             options[key] = getattr(a, key)
                 elif a.dimension_weights:
-                    raise ValueError("Use gen10 or gen10-whole for --dimension-weights.")
+                    raise ValueError("Use gen10, gen10-whole or gen11 for --dimension-weights.")
                 elif a.mode in ("gen9", "gen9-whole"):
                     from . import gen9
 
@@ -407,7 +435,9 @@ def main():
                         if getattr(a, key):
                             options[key] = getattr(a, key)
                 elif a.reference_weights:
-                    raise ValueError("Use gen9, gen9-whole or gen10 for --reference-weights.")
+                    raise ValueError(
+                        "Use gen9, gen9-whole, gen10 or gen11 for --reference-weights."
+                    )
                 elif a.mode in ("gen8", "gen8-whole"):
                     from . import gen8
 
@@ -420,7 +450,9 @@ def main():
                             raise ValueError("gen8-whole uses --language-weights.")
                         options.update(whole_weights=a.whole_weights)
                 elif a.language_weights:
-                    raise ValueError("Use gen8, gen8-whole, gen9 or gen10 for --language-weights.")
+                    raise ValueError(
+                        "Use gen8, gen8-whole, gen9, gen10 or gen11 for --language-weights."
+                    )
                 elif a.mode in ("gen7", "gen7-whole"):
                     parser = gen7
                     options.update(strict=a.mode == "gen7-whole")
@@ -428,7 +460,7 @@ def main():
                         options.update(whole_weights=a.whole_weights)
                 elif a.whole_weights or a.mode not in ("gen4", "gen5", "gen6"):
                     raise ValueError(
-                        "Use gen4 through gen10 for local models and gen7, gen7-whole, gen8, gen9 or gen10 for --whole-weights."
+                        "Use gen4 through gen11 for local models and gen7, gen7-whole, gen8, gen9, gen10 or gen11 for --whole-weights."
                     )
                 else:
                     parser = {"gen4": gen4, "gen5": gen5, "gen6": gen6}[a.mode]

@@ -47,7 +47,7 @@ ALIASES = dict(
 )
 
 
-def scan(text):
+def scan(text, *, max_features=3, limit=old.LIMIT):
     require(isinstance(text, str) and 0 < len(text) <= 6000, ASK)
     ts = []
     for m in old.TOKEN.finditer(text):
@@ -56,21 +56,23 @@ def scan(text):
             continue
         if word[-1].isdigit():
             if ts and ts[-1].word == "feature":
-                require(word in ("1", "2", "3"), ASK)
+                require(word in {str(i) for i in range(1, max_features + 1)}, ASK)
                 word = "ref" + word
             else:
                 word = "<n>"
         elif word == "in" and (not ts or ts[-1].word != "<n>"):
             word = "inside"
         else:
+            if max_features > 3 and word in ("fourth", "fifth", "sixth"):
+                word = "ref" + str(4 + ("fourth", "fifth", "sixth").index(word))
             word = ALIASES.get(word, old.ALIASES.get(word, word))
         ts.append(old.Token(*m.span(), word))
-    require(0 < len(ts) <= old.LIMIT, ASK)
+    require(0 < len(ts) <= limit, ASK)
     return ts
 
 
-def encode_row(row):
-    ts = scan(row["text"])
+def encode_row(row, *, scanner=scan):
+    ts = scanner(row["text"])
     index = {(t.start, t.end): i for i, t in enumerate(ts)}
     labels = [[0, -100, -100, -100] for _ in ts]
     req = row["request"]
@@ -96,18 +98,18 @@ def encode_row(row):
     return [t.word for t in ts], labels
 
 
-def anchors(tags):
-    # Plate + up to three operations. Missing anchors are masked from both pointers.
+def anchors(tags, count=4):
+    # Plate and a bounded number of operations. Missing anchors are masked from both pointers.
     op = (tags >= 1) & (tags <= len(OPS))
     pos = torch.arange(tags.size(1), device=tags.device)
-    idx = torch.where(op, pos, tags.size(1)).topk(4, largest=False).values
+    idx = torch.where(op, pos, tags.size(1)).topk(count, largest=False).values
     valid = idx.lt(tags.size(1))
     idx = idx.clamp_max(tags.size(1) - 1)
     return idx, valid, (tags.gather(1, idx) - 1).clamp(0, len(OPS) - 1)
 
 
 class Reader(nn.Module):
-    def __init__(self, vocab, *, width=64, layers=1):
+    def __init__(self, vocab, *, width=64, layers=1, max_features=3):
         super().__init__()
         d = width
         self.embed = nn.Embedding(len(vocab) + 2, d, padding_idx=0)
@@ -121,12 +123,15 @@ class Reader(nn.Module):
         )
         self.tag = nn.Linear(d, len(TAGS))
         self.sign = nn.Linear(d, 3)
-        self.order = nn.Embedding(4, d)
+        self.order = nn.Embedding(max_features + 1, d)
         self.kind = nn.Embedding(len(OPS), d)
         self.query = nn.Linear(d, 64)
         self.key = nn.Linear(d, 64)
         self.bias = nn.Sequential(nn.Linear(10, 24), nn.GELU(), nn.Linear(24, 2))
-        for name, words in [("noun", NOUN), ("ordinal", ["", "ref1", "ref2", "ref3"])]:
+        for name, words in [
+            ("noun", NOUN),
+            ("ordinal", ["", *(f"ref{i}" for i in range(1, max_features + 1))]),
+        ]:
             self.register_buffer(name, torch.tensor([vocab.get(t, -1) for t in words]))
 
     def forward(self, x, tags=None):
@@ -135,15 +140,16 @@ class Reader(nn.Module):
             h + self.local(h.transpose(1, 2)).transpose(1, 2), src_key_padding_mask=x.eq(0)
         )
         logits = self.tag(h)
-        idx, valid, kind = anchors(logits.argmax(-1) if tags is None else tags)
-        order = torch.arange(4, device=x.device)
+        count = self.order.num_embeddings
+        idx, valid, kind = anchors(logits.argmax(-1) if tags is None else tags, count)
+        order = torch.arange(count, device=x.device)
         k = (
             h.gather(1, idx[:, :, None].expand(-1, -1, h.size(2)))
             + self.order(order)
             + self.kind(kind)
         )
         q = self.query(h).view(*x.shape, 2, 32)
-        k = self.key(k).view(x.size(0), 4, 2, 32)
+        k = self.key(k).view(x.size(0), count, 2, 32)
         scores = torch.einsum("btjd,bajd->btaj", q, k) / 32**0.5
         # Signed distance to each operation plus proximity of preceding and
         # following mentions of its name or ordinal. Repeated nouns match both.
@@ -175,9 +181,12 @@ def replay(candidate):
     return w.lower(candidate["trace"])["request"]
 
 
+REFS = tuple(f"ref{i}" for i in range(1, 7))
+
+
 def _resolve(words, ops):
     """Resolve explicit ordinals and unique noun mentions. Repeated names need an ordinal."""
-    refs = {int(t[-1]) for t in words if t in ("ref1", "ref2", "ref3")}
+    refs = {int(t[-1]) for t in words if t in REFS}
     names = {OPS[NOUN.index(t)] for t in words if t in NOUN}
     require(len(refs) <= 1 and len(names) <= 1, ASK)
     if refs:
@@ -191,14 +200,14 @@ def _resolve(words, ops):
     return None
 
 
-def _compile(text, ts, labels, *, unit_map=None):
+def _compile(text, ts, labels, *, unit_map=None, max_features=3):
     """Check explicit evidence against both predictions before compiling a graph."""
     words = [t.word for t in ts]
     unit = units(ts) if unit_map is None else unit_map
     tags = [TAGS[r[0]] for r in labels]
     anchors = [i for i, t in enumerate(tags) if t.startswith("op:")]
     ops = [tags[i][3:] for i in anchors]
-    require(3 <= len(ops) <= 4 and ops[0] == "plate" and "plate" not in ops[1:], ASK)
+    require(3 <= len(ops) <= max_features + 1 and ops[0] == "plate" and "plate" not in ops[1:], ASK)
     evidence = {"plate" if not j else f"f{j}": list(ts[i][:2]) for j, i in enumerate(anchors)}
     mentions = set(anchors)
     args = []
@@ -238,7 +247,7 @@ def _compile(text, ts, labels, *, unit_map=None):
             if split is not None and words[i] in ("link", "keep", "match", "align"):
                 before.extend(range(i, split))
                 segment = list(range(split, bound))
-            names = [j for j in segment if words[j] in NOUN or words[j] in ("ref1", "ref2", "ref3")]
+            names = [j for j in segment if words[j] in NOUN or words[j] in REFS]
             if names:
                 last = names[-1]
                 require(_resolve(words[names[0] : last + 1], ops[:owner]) == src, ASK)
@@ -265,17 +274,20 @@ def _compile(text, ts, labels, *, unit_map=None):
             evidence[key] = dict(link=[t.start, ts[last].end])
             link = SIGNS[sign] + str(src)
             value = None
-        explicit = [j for j in before if words[j] in NOUN or words[j] in ("ref1", "ref2", "ref3")]
+        explicit = [j for j in before if words[j] in NOUN or words[j] in REFS]
         if explicit:
             require(_resolve([words[j] for j in explicit], ops) == owner, ASK)
             mentions.update(explicit)
         args.append(dict(owner=owner, field=tag, link=link, value=value))
     for i, word in enumerate(words):
-        if word in NOUN or word in ("ref1", "ref2", "ref3"):
+        if word in NOUN or word in REFS:
             require(i in mentions, ASK)
         if word in ("<n>", "opposite"):
             require(tags[i] in w.ROLES, ASK)
-    return w.lower(dict(operations=ops, arguments=args, evidence=evidence, interpreted_text=text))
+    return w.lower(
+        dict(operations=ops, arguments=args, evidence=evidence, interpreted_text=text),
+        max_features=max_features,
+    )
 
 
 def validate_labels(row):
@@ -286,14 +298,14 @@ def validate_labels(row):
     return result["trace"]["evidence"]
 
 
-def _assign(ts, heads):
+def _assign(ts, heads, *, max_features=3):
     """Find the most likely bijection between predicted field mentions and eligible operations."""
     from itertools import permutations
 
     tag, owner, sign, source = [v[0].softmax(-1) for v in heads]
     labels = [[i, -100, -100, -100] for i in tag.argmax(-1).tolist()]
     ops = [TAGS[t][3:] for t, *_ in labels if TAGS[t].startswith("op:")]
-    require(3 <= len(ops) <= 4 and ops[0] == "plate", ASK)
+    require(3 <= len(ops) <= max_features + 1 and ops[0] == "plate", ASK)
     trace = {}
     for field in w.ROLES:
         positions = [i for i, (t, *_) in enumerate(labels) if TAGS[t] == field]

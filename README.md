@@ -2,6 +2,27 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-11 results and setup](GEN11.md)** · [Longer designs](MODEL11.md) · [Neural editing](DIALOG11.md) · [Historical training data](HUMAN11.md)
+
+Gen-11 adds four to six linked features, a contextual numeric edit model and a geometry search for rejected dimensions. The [worked example](GEN11.md#try-the-complete-example) returns to an earlier dimension, builds a midpoint relationship and finds a feasible pocket depth. Download the [editable FreeCAD part](results/gen11/demo/native/part.FCStd) or [offline review](results/gen11/demo/review.html).
+
+The combined reader verified **27/27 templated longer descriptions** across nine AI-generated layouts and blocked all 18 controls. With freer wording for the same designs it verified **1/9** and declined eight. The contextual editor completed **18/19 requested changes** on a separate development set. Both model sizes remain available for comparison.
+
+After [local setup](#run-locally), generate the offline results explorer and start a conversation in a fresh folder.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+py=.venv/bin/python
+mkdir -p runs
+"$py" scripts/gen11-report.py runs/gen11-results.html
+prompt=$("$py" -c 'from cadbench.example11 import PART; print(PART)')
+"$py" -m cadbench.chat11 --prompt "$prompt" --output runs/my-chat11
+```
+
+For a single proposal use `--mode gen11`. Automatic mode is unchanged. Inspect the graph and test an edit before relying on it. The generation and conversation models use synthetic training data. The optional field ranker learns from historical documentation. Independent human conversation accuracy remains unmeasured.
+
+## Gen-10
+
 **[Gen-10 results and setup](GEN10.md)** · [Dimension extraction and scaling](MODEL10.md) · [Multi-turn editing](DIALOG10.md) · [Human training data](HUMAN10.md)
 
 Gen-10 compares two transformer sizes and earlier CAD readers, then lets you edit the reviewed design in a local conversation. Try linking a window to the midpoint between two features or setting a boss diameter to twice the hole diameter plus a clearance. Follow-up commands use a limited grammar. Each accepted edit rebuilds the solid and saves a resumable session.

@@ -22,7 +22,7 @@ def digest(value):
     return hashlib.sha256(data).hexdigest()
 
 
-def environment(sources):
+def environment(sources, bench=bench):
     root = Path(__file__).resolve().parent
     files = [*root.glob("*.py"), *sources.rglob("*")]
     return digest(
@@ -34,14 +34,14 @@ def environment(sources):
     )
 
 
-def cached(pair, *, folder):
+def cached(pair, *, folder, evaluate=None):
     key = digest(pair)
     path = folder / (key + ".json")
     if path.exists():
         saved = json.loads(path.read_text())
         require(saved["digest"] == digest([key, saved["row"]]), "Damaged checkpoint " + str(path))
         return saved["row"]
-    row = bench.evaluate(pair)
+    row = (evaluate or bench.evaluate)(pair)
     record = dict(row=row, digest=digest([key, row]))
     with NamedTemporaryFile("w", dir=folder, delete=False) as temp:
         json.dump(record, temp, allow_nan=False)
@@ -49,8 +49,8 @@ def cached(pair, *, folder):
     return row
 
 
-def run(args):
-    token = environment(args.sources)
+def run(args, bench=bench):
+    token = environment(args.sources, bench)
     folder = args.cache / token
     folder.mkdir(parents=True, exist_ok=True)
     print("Local case directory", folder, flush=True)
@@ -63,14 +63,14 @@ def run(args):
             bench.BASELINE,
             bench.PIN,
             bench.weights,
-            partial(cached, folder=folder),
+            partial(cached, folder=folder, evaluate=bench.evaluate),
             bench.summary,
         )
         checks = bench.check8.run(bench.model())
         (Path(tmp) / "check.json").write_text(
             json.dumps(checks, indent=2, sort_keys=True, allow_nan=False) + "\n"
         )
-        require(token == environment(args.sources), "Inputs changed during the run")
+        require(token == environment(args.sources, bench), "Inputs changed during the run")
         if not args.verify:
             args.output.mkdir(parents=True, exist_ok=True)
         for src in Path(tmp).iterdir():

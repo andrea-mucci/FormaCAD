@@ -7,7 +7,14 @@ from pathlib import Path
 from . import affine, cad_request, dialog10
 
 
-def snapshot(root, state):
+def snapshot(
+    root,
+    state,
+    *,
+    mode="gen10",
+    route="Reviewed design with rule-based edits",
+    review=dialog10.reviewed,
+):
     folder = root / f"turn-{len(state['history']):03d}"
     folder.mkdir()
     (folder / "session.json").write_text(json.dumps(state, indent=2, allow_nan=False) + "\n")
@@ -18,12 +25,14 @@ def snapshot(root, state):
     )
     cad_request.review(
         dict(
-            mode="gen10",
-            route="Reviewed design with rule-based edits",
+            mode=mode,
+            route=route,
             prompt=transcript or "Starting design",
-            request=dialog10.reviewed(state),
+            request=review(state),
             warnings=[
                 "This is a snapshot. Browser edits apply to the downloaded design only. Start another chat from that file to continue with those changes. Browser downloads clear saved edit trials. Use dialog10 save to preserve them."
+                if mode == "gen10"
+                else "This is a snapshot. Browser downloads start a separate design and clear saved edit trials. Use /save in the terminal to preserve them."
             ],
         ),
         folder / "preview",

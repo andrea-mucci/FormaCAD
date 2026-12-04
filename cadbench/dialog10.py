@@ -73,6 +73,16 @@ def clean(text):
     return " ".join(text.lower().replace("−", "-").replace("’", "'").split()).removesuffix(".")
 
 
+def clean11(text):
+    # Qualify pocket depth to keep it distinct from plate depth.
+    text = re.sub(r"\b(pocket(?:'s)?) depth\b", r"\1 recess", clean(text))
+    return re.sub(
+        r"\bdepth of the ((?:(?:first|second|third|fourth|fifth|sixth) )?pocket)\b",
+        r"recess of the \1",
+        text,
+    )
+
+
 def options(request, text, focus):
     text = text.removeprefix("the ")
     if text in ("it", "that", "that dimension"):
@@ -138,7 +148,8 @@ def expression(text, resolve):
     return (terms[0] if len(terms) == 1 else dict(terms=terms)) | dict(offset=offset)
 
 
-def edit(original, command, resolve):
+def draft(original, command, resolve):
+    """Construct a tentative graph. Call validate before accepting any change."""
     request = deepcopy(original)
     params = request["parameters"]
     links = request.setdefault("relations", {})
@@ -172,6 +183,11 @@ def edit(original, command, resolve):
         raise ValueError("Use set … to …, increase/decrease … by …, link … to …, unlink … or undo.")
     if not links:
         del request["relations"]
+    return request, key
+
+
+def edit(original, command, resolve):
+    request, key = draft(original, command, resolve)
     validate(request)
     return request, key
 
@@ -192,7 +208,7 @@ def start(request):
 
 
 def _apply(state, text):
-    command = clean(text)
+    command = clean11(text) if state.get("version") == 11 else clean(text)
     require(command and len(text) <= 512, "Use one instruction up to 512 characters.")
     current, focus = state["request"], state["focus"]
     pending = state["pending"]

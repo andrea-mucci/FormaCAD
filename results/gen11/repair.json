@@ -1,0 +1,1434 @@
+{
+  "n": 8,
+  "passed": 8,
+  "rows": [
+    {
+      "expected": [
+        -71
+      ],
+      "name": "left edge",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -74.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -72.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -75.0
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 110603.053199
+              }
+            ],
+            "ok": true,
+            "value_mm": -71.0
+          }
+        ],
+        "choices": [
+          {
+            "changed_mm": {
+              "f1_x": [
+                -55,
+                -71.0
+              ]
+            },
+            "command": "set parameter f1_x to -71.0 mm",
+            "delta_mm": 2.0,
+            "value_mm": -71.0
+          }
+        ],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "inner profile must stay inside outer profile",
+          "stage": "constraints"
+        },
+        "field": "f1_x",
+        "requested_mm": -73.0,
+        "state_sha256": "fc1d381ba732c5e326fd351396abbcbe92f11fc690a116625183902878b3c231",
+        "step_mm": 1.0,
+        "tolerance_mm": 4.0
+      },
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 74,
+          "f1_diameter": 10,
+          "f1_x": -55,
+          "f1_y": 8,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": -20,
+          "f3_diameter": 16,
+          "f3_recess": 4,
+          "f3_x": 20,
+          "f4_height": 5,
+          "f4_x": 55,
+          "thickness": 10,
+          "width": 154
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          },
+          "f4_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "text": "Set hole X to -73 mm"
+    },
+    {
+      "expected": [],
+      "name": "outside tolerance",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -74.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -72.0
+          }
+        ],
+        "choices": [],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "inner profile must stay inside outer profile",
+          "stage": "constraints"
+        },
+        "field": "f1_x",
+        "requested_mm": -73.0,
+        "state_sha256": "fc1d381ba732c5e326fd351396abbcbe92f11fc690a116625183902878b3c231",
+        "step_mm": 1.0,
+        "tolerance_mm": 1.0
+      },
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 74,
+          "f1_diameter": 10,
+          "f1_x": -55,
+          "f1_y": 8,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": -20,
+          "f3_diameter": 16,
+          "f3_recess": 4,
+          "f3_x": 20,
+          "f4_height": 5,
+          "f4_x": 55,
+          "thickness": 10,
+          "width": 154
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          },
+          "f4_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "text": "Set hole X to -73 mm"
+    },
+    {
+      "expected": [
+        28
+      ],
+      "name": "linked positions",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": 31.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": 33.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": 30.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": 34.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": 29.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": 35.0
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 110603.053199
+              }
+            ],
+            "ok": true,
+            "value_mm": 28.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": 36.0
+          }
+        ],
+        "choices": [
+          {
+            "changed_mm": {
+              "f1_y": [
+                8,
+                28.0
+              ],
+              "f2_y": [
+                8,
+                28.0
+              ],
+              "f3_y": [
+                -8,
+                -28.0
+              ],
+              "f4_y": [
+                -8,
+                -28.0
+              ]
+            },
+            "command": "set parameter f1_y to 28.0 mm",
+            "delta_mm": -4.0,
+            "value_mm": 28.0
+          }
+        ],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "inner profile must stay inside outer profile",
+          "stage": "constraints"
+        },
+        "field": "f1_y",
+        "requested_mm": 32.0,
+        "state_sha256": "1621843b5bafcb060dad6dd68edd60d8f892681fd1bdb0be5e423d41d4c546ca",
+        "step_mm": 1.0,
+        "tolerance_mm": 6.0
+      },
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 74,
+          "f1_diameter": 10,
+          "f1_x": -55,
+          "f1_y": 8,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": -20,
+          "f3_diameter": 16,
+          "f3_recess": 4,
+          "f3_x": 20,
+          "f4_height": 5,
+          "f4_x": 55,
+          "thickness": 10,
+          "width": 154
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          },
+          "f4_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "text": "Set hole Y to 32 mm"
+    },
+    {
+      "expected": [
+        9.5
+      ],
+      "name": "blind floor",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 109497.212585
+              }
+            ],
+            "ok": true,
+            "value_mm": 9.5
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "recess must leave material below its floor",
+            "stage": "constraints",
+            "value_mm": 10.5
+          }
+        ],
+        "choices": [
+          {
+            "changed_mm": {
+              "f3_recess": [
+                4,
+                9.5
+              ]
+            },
+            "command": "set parameter f3_recess to 9.5 mm",
+            "delta_mm": -0.5,
+            "value_mm": 9.5
+          }
+        ],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "recess must leave material below its floor",
+          "stage": "constraints"
+        },
+        "field": "f3_recess",
+        "requested_mm": 10.0,
+        "state_sha256": "d4e11d5ce708519a812062f02e0f646fa58a8643ba03255060f6d87fa5141fb5",
+        "step_mm": 0.5,
+        "tolerance_mm": 2.0
+      },
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 74,
+          "f1_diameter": 10,
+          "f1_x": -55,
+          "f1_y": 8,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": -20,
+          "f3_diameter": 16,
+          "f3_recess": 4,
+          "f3_x": 20,
+          "f4_height": 5,
+          "f4_x": 55,
+          "thickness": 10,
+          "width": 154
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          },
+          "f4_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "text": "Set pocket depth to 10 mm"
+    },
+    {
+      "expected": [
+        1
+      ],
+      "name": "zero height",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "length must exceed 0.01 mm",
+            "stage": "constraints",
+            "value_mm": -1.0
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 110288.893934
+              }
+            ],
+            "ok": true,
+            "value_mm": 1.0
+          }
+        ],
+        "choices": [
+          {
+            "changed_mm": {
+              "f4_height": [
+                5,
+                1.0
+              ]
+            },
+            "command": "set parameter f4_height to 1.0 mm",
+            "delta_mm": 1.0,
+            "value_mm": 1.0
+          }
+        ],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "length must exceed 0.01 mm",
+          "stage": "constraints"
+        },
+        "field": "f4_height",
+        "requested_mm": 0.0,
+        "state_sha256": "7066e895437d112179a7063ca326557bd287f847de4fc07c08efc5777fa2756f",
+        "step_mm": 1.0,
+        "tolerance_mm": 2.0
+      },
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 74,
+          "f1_diameter": 10,
+          "f1_x": -55,
+          "f1_y": 8,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": -20,
+          "f3_diameter": 16,
+          "f3_recess": 4,
+          "f3_x": 20,
+          "f4_height": 5,
+          "f4_x": 55,
+          "thickness": 10,
+          "width": 154
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          },
+          "f4_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "text": "Decrease boss height by 5 mm"
+    },
+    {
+      "expected": [
+        -64
+      ],
+      "name": "saved narrower plate",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -69.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -67.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -70.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -66.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -71.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -65.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "inner profile must stay inside outer profile",
+            "stage": "constraints",
+            "value_mm": -72.0
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 110603.053199
+              },
+              {
+                "edit": {
+                  "width": 140
+                },
+                "relative_difference": 0.0,
+                "volume_mm3": 100243.053199
+              }
+            ],
+            "ok": true,
+            "value_mm": -64.0
+          }
+        ],
+        "choices": [
+          {
+            "changed_mm": {
+              "f1_x": [
+                -55,
+                -64.0
+              ]
+            },
+            "command": "set parameter f1_x to -64.0 mm",
+            "delta_mm": 4.0,
+            "value_mm": -64.0
+          }
+        ],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "inner profile must stay inside outer profile",
+          "stage": "constraints"
+        },
+        "field": "f1_x",
+        "requested_mm": -68.0,
+        "state_sha256": "b63aa484c8df8f080dc2f57de02f2b3517bd9ea94cd79da0c1c99d11819acfce",
+        "step_mm": 1.0,
+        "tolerance_mm": 5.0
+      },
+      "request": {
+        "edits": [
+          {
+            "width": 140
+          }
+        ],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "kind": "rectangle",
+            "length": "f2_length",
+            "mirror": "none",
+            "width": "f2_width",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f3_diameter",
+            "kind": "pocket",
+            "mirror": "none",
+            "recess": "f3_recess",
+            "x": "f3_x",
+            "x_from": "center",
+            "y": "f3_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f4_diameter",
+            "height": "f4_height",
+            "kind": "boss",
+            "mirror": "none",
+            "x": "f4_x",
+            "x_from": "center",
+            "y": "f4_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 74,
+          "f1_diameter": 10,
+          "f1_x": -55,
+          "f1_y": 8,
+          "f2_length": 18,
+          "f2_width": 12,
+          "f2_x": -20,
+          "f3_diameter": 16,
+          "f3_recess": 4,
+          "f3_x": 20,
+          "f4_height": 5,
+          "f4_x": 55,
+          "thickness": 10,
+          "width": 154
+        },
+        "relations": {
+          "f2_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_y"
+          },
+          "f3_y": {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          },
+          "f4_diameter": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f1_diameter"
+          },
+          "f4_y": {
+            "offset": 0,
+            "scale": 1,
+            "source": "f3_y"
+          }
+        }
+      },
+      "text": "Set hole X to -68 mm"
+    },
+    {
+      "expected": [
+        -11,
+        11
+      ],
+      "name": "two equal choices",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -1.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 1.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -2.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 2.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -3.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 3.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -4.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 4.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -5.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 5.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -6.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 6.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -7.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 7.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -8.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 8.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -9.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 9.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -10.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 10.0
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 70802.283306
+              }
+            ],
+            "ok": true,
+            "value_mm": -11.0
+          },
+          {
+            "checked": [
+              {
+                "edit": {},
+                "relative_difference": 0.0,
+                "volume_mm3": 70802.283306
+              }
+            ],
+            "ok": true,
+            "value_mm": 11.0
+          }
+        ],
+        "choices": [
+          {
+            "changed_mm": {
+              "f1_x": [
+                -30,
+                -11.0
+              ]
+            },
+            "command": "set parameter f1_x to -11.0 mm",
+            "delta_mm": -11.0,
+            "value_mm": -11.0
+          },
+          {
+            "changed_mm": {
+              "f1_x": [
+                -30,
+                11.0
+              ]
+            },
+            "command": "set parameter f1_x to 11.0 mm",
+            "delta_mm": 11.0,
+            "value_mm": 11.0
+          }
+        ],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "overlapping inner profiles",
+          "stage": "constraints"
+        },
+        "field": "f1_x",
+        "requested_mm": 0.0,
+        "state_sha256": "22046415d569a8385097f4d9fad12504a33b1d6ac97561e5fc30418187c2f7a9",
+        "step_mm": 1.0,
+        "tolerance_mm": 12.0
+      },
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 10,
+          "f1_x": -30,
+          "f1_y": 0,
+          "f2_diameter": 10,
+          "f2_x": 0,
+          "f2_y": 0,
+          "thickness": 9,
+          "width": 118
+        }
+      },
+      "text": "Set first hole X to 0 mm"
+    },
+    {
+      "expected": [],
+      "name": "blocked collision",
+      "ok": true,
+      "report": {
+        "attempts": [
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -1.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 1.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -2.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 2.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -3.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 3.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -4.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 4.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -5.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 5.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -6.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 6.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -7.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 7.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -8.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 8.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -9.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 9.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": -10.0
+          },
+          {
+            "checked": [],
+            "edit": null,
+            "ok": false,
+            "reason": "overlapping inner profiles",
+            "stage": "constraints",
+            "value_mm": 10.0
+          }
+        ],
+        "choices": [],
+        "failure": {
+          "checked": [],
+          "edit": null,
+          "ok": false,
+          "reason": "overlapping inner profiles",
+          "stage": "constraints"
+        },
+        "field": "f1_x",
+        "requested_mm": 0.0,
+        "state_sha256": "22046415d569a8385097f4d9fad12504a33b1d6ac97561e5fc30418187c2f7a9",
+        "step_mm": 1.0,
+        "tolerance_mm": 10.0
+      },
+      "request": {
+        "edits": [],
+        "features": [
+          {
+            "diameter": "f1_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f1_x",
+            "x_from": "center",
+            "y": "f1_y",
+            "y_from": "center"
+          },
+          {
+            "diameter": "f2_diameter",
+            "kind": "hole",
+            "mirror": "none",
+            "x": "f2_x",
+            "x_from": "center",
+            "y": "f2_y",
+            "y_from": "center"
+          }
+        ],
+        "parameters": {
+          "depth": 68,
+          "f1_diameter": 10,
+          "f1_x": -30,
+          "f1_y": 0,
+          "f2_diameter": 10,
+          "f2_x": 0,
+          "f2_y": 0,
+          "thickness": 9,
+          "width": 118
+        }
+      },
+      "text": "Set first hole X to 0 mm"
+    }
+  ]
+}

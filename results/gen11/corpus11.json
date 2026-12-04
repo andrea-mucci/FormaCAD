@@ -1,0 +1,12 @@
+{
+  "failures": [],
+  "lengths": {
+    "4": 897,
+    "5": 848,
+    "6": 815
+  },
+  "linked": 2554,
+  "n": 2560,
+  "passed": 2560,
+  "training_sha256": "918b6f759831b1953cee4b3da23bb84c98193d97fa4aa1f0ff636bcc28c95bd7"
+}

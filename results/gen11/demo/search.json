@@ -1,0 +1,48 @@
+{
+  "state_sha256": "efe95aff122010eac54fc179decd89d7994dfb60111680d7af09e89b6d36d19a",
+  "field": "f3_recess",
+  "requested_mm": 10.0,
+  "tolerance_mm": 2.0,
+  "step_mm": 0.5,
+  "failure": {
+    "ok": false,
+    "stage": "constraints",
+    "edit": null,
+    "reason": "recess must leave material below its floor",
+    "checked": []
+  },
+  "attempts": [
+    {
+      "value_mm": 9.5,
+      "ok": true,
+      "checked": [
+        {
+          "edit": {},
+          "volume_mm3": 111182.677044,
+          "relative_difference": 0.0
+        }
+      ]
+    },
+    {
+      "value_mm": 10.5,
+      "ok": false,
+      "stage": "constraints",
+      "edit": null,
+      "reason": "recess must leave material below its floor",
+      "checked": []
+    }
+  ],
+  "choices": [
+    {
+      "value_mm": 9.5,
+      "delta_mm": -0.5,
+      "changed_mm": {
+        "f3_recess": [
+          4.0,
+          9.5
+        ]
+      },
+      "command": "set parameter f3_recess to 9.5 mm"
+    }
+  ]
+}

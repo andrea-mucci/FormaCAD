@@ -254,6 +254,10 @@ def train(path, extra=(), epochs=8, *, architecture=None):
     rows = [m.encode_row(row) for row in public_rows()]
     count = len(rows)
     rows.extend(m.encode_row(row) for row in extra)
+    fit(path, rows, count, epochs, architecture)
+
+
+def fit(path, rows, count, epochs, architecture, *, lr=0.003):
     vocab = {t: i + 2 for i, t in enumerate(sorted({t for words, _ in rows for t in words}))}
     x = torch.zeros((len(rows), max(len(words) for words, _ in rows)), dtype=torch.long)
     y = torch.full((*x.shape, 4), -100, dtype=torch.long)
@@ -262,7 +266,7 @@ def train(path, extra=(), epochs=8, *, architecture=None):
         y[i, : len(words)] = torch.tensor(labels)
     net = m.Reader(vocab, **(architecture or {}))
     print(sum(p.numel() for p in net.parameters()), len(rows), flush=True)
-    opt = torch.optim.AdamW(net.parameters(), lr=0.003)
+    opt = torch.optim.AdamW(net.parameters(), lr=lr)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs, eta_min=0.0003)
     history = []
     for epoch in range(epochs):

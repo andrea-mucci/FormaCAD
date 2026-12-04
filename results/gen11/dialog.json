@@ -1,0 +1,3406 @@
+{
+  "branches": {
+    "gen10": {
+      "correct": 12,
+      "edits": 0,
+      "outcomes": {
+        "refused": 32
+      },
+      "routes": {
+        "grammar": 32
+      },
+      "wrong_applied": 0
+    },
+    "gen11": {
+      "correct": 31,
+      "edits": 18,
+      "outcomes": {
+        "applied": 18,
+        "ask": 1,
+        "refused": 13
+      },
+      "routes": {
+        "grammar": 10,
+        "neural": 22
+      },
+      "wrong_applied": 0
+    },
+    "n": 32,
+    "overlap": {
+      "new_phrase": 27,
+      "not_tokenized": 5
+    },
+    "rows": [
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Could you add another millimetre to it?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f3_height": 7.0
+          },
+          "command": "increase parameter f3_height by 1 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cincrease parameter f3_height by 1 mm\u201d. f3_height = 7 mm (independent). Review the resulting design.",
+          "request_sha256": "9d57e24b86ae8d644d39272ea5434598fdd630e032a5fb4bd3ddf80b6600df9e",
+          "route": "neural",
+          "status": "applied",
+          "text": "Could you add another millimetre to it?",
+          "trace": {
+            "action": "increase",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "height",
+            "length": "1 mm",
+            "memory": [
+              "f3_height",
+              "f1_y"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 0.996,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f3_height",
+          7
+        ],
+        "text": "Could you add another millimetre to it?"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Go back to the earlier dimension and use minus eleven instead.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -11.0,
+            "f2_y": -11.0,
+            "f3_y": 11.0
+          },
+          "command": "set parameter f1_y to -11 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f1_y to -11 mm\u201d. f1_y = -11 mm (independent). Review the resulting design.",
+          "request_sha256": "baae6b6512f0cd8a41f9d72b223bf6b2437767091bb26c1b68b04f6a26d9c96d",
+          "route": "neural",
+          "status": "applied",
+          "text": "Go back to the earlier dimension and use minus eleven instead.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "-11 mm",
+            "memory": [
+              "f3_height",
+              "f1_y"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "earlier"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -11
+        ],
+        "text": "Go back to the earlier dimension and use minus eleven instead."
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "I'd like the previous one 2 mm higher.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -6.0,
+            "f2_y": -6.0,
+            "f3_y": 6.0
+          },
+          "command": "increase parameter f1_y by 2 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cincrease parameter f1_y by 2 mm\u201d. f1_y = -6 mm (independent). Review the resulting design.",
+          "request_sha256": "285e280942900f7ffb04527f817692f26727adb3545e138226080e683588ccbb",
+          "route": "neural",
+          "status": "applied",
+          "text": "I'd like the previous one 2 mm higher.",
+          "trace": {
+            "action": "increase",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "2 mm",
+            "memory": [
+              "f3_height",
+              "f1_y"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "earlier"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -6
+        ],
+        "text": "I'd like the previous one 2 mm higher."
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "On that same feature, could its diameter be 14?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "set parameter f3_diameter to 14 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f3_diameter to 14 mm\u201d. f3_diameter follows a link. Edit its source or unlink it first.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "route": "neural",
+          "status": "refused",
+          "text": "On that same feature, could its diameter be 14?",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "diameter",
+            "length": "14 mm",
+            "memory": [
+              "f3_height",
+              "f1_y"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "refused",
+        "text": "On that same feature, could its diameter be 14?"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Actually I'd prefer 0.8 cm for that.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f3_height": 8.0
+          },
+          "command": "set parameter f3_height to 0.8 cm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f3_height to 0.8 cm\u201d. f3_height = 8 mm (independent). Review the resulting design.",
+          "request_sha256": "94bec0cd4d897f627d4dc45aee24b694a25acf5eec4a3bbed7144003c52170e9",
+          "route": "neural",
+          "status": "applied",
+          "text": "Actually I'd prefer 0.8 cm for that.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "height",
+            "length": "0.8 cm",
+            "memory": [
+              "f3_height",
+              "f1_y"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 0.999,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f3_height",
+          8
+        ],
+        "text": "Actually I'd prefer 0.8 cm for that."
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Could you shrink that by half a millimetre?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f3_height": 5.5
+          },
+          "command": "decrease parameter f3_height by 0.5 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cdecrease parameter f3_height by 0.5 mm\u201d. f3_height = 5.5 mm (independent). Review the resulting design.",
+          "request_sha256": "471a8209cfb143b88ddc99b838fdc5813e828bea1a58d601c9a0ef0b4e260c3c",
+          "route": "neural",
+          "status": "applied",
+          "text": "Could you shrink that by half a millimetre?",
+          "trace": {
+            "action": "decrease",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "height",
+            "length": "0.5 mm",
+            "memory": [
+              "f3_height",
+              "f1_y"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 0.997,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f3_height",
+          5.5
+        ],
+        "text": "Could you shrink that by half a millimetre?"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Could you put it at 6 or 8 mm?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Could you put it at 6 or 8 mm?",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Give exactly one length for a conversational edit.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Could you put it at 6 or 8 mm?",
+          "trace": {
+            "declined": "Give exactly one length for a conversational edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": "refused",
+        "text": "Could you put it at 6 or 8 mm?"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm",
+          "Set the boss height to 6 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Please don't increase the earlier one by 2.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Please don't increase the earlier one by 2.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Use one simple measurement.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Please don't increase the earlier one by 2.",
+          "trace": {
+            "declined": "Use one simple measurement."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": "refused",
+        "text": "Please don't increase the earlier one by 2."
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Could you add another millimetre to it?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -7.0,
+            "f2_y": -7.0,
+            "f3_y": 7.0
+          },
+          "command": "increase parameter f1_y by 1 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cincrease parameter f1_y by 1 mm\u201d. f1_y = -7 mm (independent). Review the resulting design.",
+          "request_sha256": "646412d8b4aa90fd9977b0dc5b10c2fddc336d9cc019b0c660aae8b9185515bb",
+          "route": "neural",
+          "status": "applied",
+          "text": "Could you add another millimetre to it?",
+          "trace": {
+            "action": "increase",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "1 mm",
+            "memory": [
+              "f1_y",
+              "f3_height"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -7
+        ],
+        "text": "Could you add another millimetre to it?"
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Go back to the earlier dimension and use minus eleven instead.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "set parameter f3_height to -11 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f3_height to -11 mm\u201d. length must exceed 0.01 mm",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "route": "neural",
+          "status": "refused",
+          "text": "Go back to the earlier dimension and use minus eleven instead.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "height",
+            "length": "-11 mm",
+            "memory": [
+              "f1_y",
+              "f3_height"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 0.999,
+              "slot": 1.0
+            },
+            "slot": "earlier"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "refused",
+        "text": "Go back to the earlier dimension and use minus eleven instead."
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "I'd like the previous one 2 mm higher.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f3_height": 8.0
+          },
+          "command": "increase parameter f3_height by 2 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cincrease parameter f3_height by 2 mm\u201d. f3_height = 8 mm (independent). Review the resulting design.",
+          "request_sha256": "94bec0cd4d897f627d4dc45aee24b694a25acf5eec4a3bbed7144003c52170e9",
+          "route": "neural",
+          "status": "applied",
+          "text": "I'd like the previous one 2 mm higher.",
+          "trace": {
+            "action": "increase",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "height",
+            "length": "2 mm",
+            "memory": [
+              "f1_y",
+              "f3_height"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "earlier"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f3_height",
+          8
+        ],
+        "text": "I'd like the previous one 2 mm higher."
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "On that same feature, could its diameter be 14?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_diameter": 14.0,
+            "f3_diameter": 14.0
+          },
+          "command": "set parameter f1_diameter to 14 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f1_diameter to 14 mm\u201d. f1_diameter = 14 mm (independent). Review the resulting design.",
+          "request_sha256": "2235c41e9ebdb00b650b192198602d805a029ef0d894f74047b5ec15361eead9",
+          "route": "neural",
+          "status": "applied",
+          "text": "On that same feature, could its diameter be 14?",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "diameter",
+            "length": "14 mm",
+            "memory": [
+              "f1_y",
+              "f3_height"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 0.999,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_diameter",
+          14
+        ],
+        "text": "On that same feature, could its diameter be 14?"
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Actually I'd prefer 0.8 cm for that.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": 8.0,
+            "f2_y": 8.0,
+            "f3_y": -8.0
+          },
+          "command": "set parameter f1_y to 0.8 cm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f1_y to 0.8 cm\u201d. f1_y = 8 mm (independent). Review the resulting design.",
+          "request_sha256": "79d8be636c203a69389fd04d2372509d03bcdaeb65e7c805add8741de6bbb881",
+          "route": "neural",
+          "status": "applied",
+          "text": "Actually I'd prefer 0.8 cm for that.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "0.8 cm",
+            "memory": [
+              "f1_y",
+              "f3_height"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          8
+        ],
+        "text": "Actually I'd prefer 0.8 cm for that."
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Shift it down by three millimetres, please.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -11.0,
+            "f2_y": -11.0,
+            "f3_y": 11.0
+          },
+          "command": "decrease parameter f1_y by 3 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cdecrease parameter f1_y by 3 mm\u201d. f1_y = -11 mm (independent). Review the resulting design.",
+          "request_sha256": "baae6b6512f0cd8a41f9d72b223bf6b2437767091bb26c1b68b04f6a26d9c96d",
+          "route": "neural",
+          "status": "applied",
+          "text": "Shift it down by three millimetres, please.",
+          "trace": {
+            "action": "decrease",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "3 mm",
+            "memory": [
+              "f1_y",
+              "f3_height"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -11
+        ],
+        "text": "Shift it down by three millimetres, please."
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Use 3 inches for the last one.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "set parameter f1_y to 3 in",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f1_y to 3 in\u201d. inner profile must stay inside outer profile",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "route": "neural",
+          "status": "refused",
+          "text": "Use 3 inches for the last one.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "3 in",
+            "memory": [
+              "f1_y",
+              "f3_height"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "refused",
+        "text": "Use 3 inches for the last one."
+      },
+      {
+        "context": [
+          "Set the boss height to 6 mm",
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "status": "refused",
+          "text": "Make it twice the previous one plus a little.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Make it twice the previous one plus a little.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Give exactly one length for a conversational edit.",
+          "request_sha256": "9e7e3602ddff486be2be4ff95d3d5809e3b5843747f017d23a4899fc82bcad16",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Make it twice the previous one plus a little.",
+          "trace": {
+            "declined": "Give exactly one length for a conversational edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": "refused",
+        "text": "Make it twice the previous one plus a little."
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "Could that be 2.3 cm long?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f2_length": 23.0
+          },
+          "command": "set parameter f2_length to 2.3 cm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f2_length to 2.3 cm\u201d. f2_length = 23 mm (independent). Review the resulting design.",
+          "request_sha256": "d83d8c5f5ca366e58ac7e08db42ad575bf5d5949f1874caa3650d1742caf2005",
+          "route": "neural",
+          "status": "applied",
+          "text": "Could that be 2.3 cm long?",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "length",
+            "length": "2.3 cm",
+            "memory": [
+              "f2_length",
+              null
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 0.999,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f2_length",
+          23
+        ],
+        "text": "Could that be 2.3 cm long?"
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "Shave two millimetres off it.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f2_length": 18.0
+          },
+          "command": "decrease parameter f2_length by 2 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cdecrease parameter f2_length by 2 mm\u201d. f2_length = 18 mm (independent). Review the resulting design.",
+          "request_sha256": "a5875b7d5915c6720d398e6e07c5ca802847260fc6e3405f134498a97c20e1f1",
+          "route": "neural",
+          "status": "applied",
+          "text": "Shave two millimetres off it.",
+          "trace": {
+            "action": "decrease",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "length",
+            "length": "2 mm",
+            "memory": [
+              "f2_length",
+              null
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 0.999,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f2_length",
+          18
+        ],
+        "text": "Shave two millimetres off it."
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "Give that same window a width of sixteen.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f2_width": 16.0
+          },
+          "command": "set parameter f2_width to 16 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f2_width to 16 mm\u201d. f2_width = 16 mm (independent). Review the resulting design.",
+          "request_sha256": "bf5df773c81d56c759bef28fe58adb2eae796fca6eb09e73f5b5780361215b2b",
+          "route": "neural",
+          "status": "applied",
+          "text": "Give that same window a width of sixteen.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "width",
+            "length": "16 mm",
+            "memory": [
+              "f2_length",
+              null
+            ],
+            "owner": "window",
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "named"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f2_width",
+          16
+        ],
+        "text": "Give that same window a width of sixteen."
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "I want the hole over at X minus forty.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "I want the hole over at X minus forty.",
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Unsupported words in the proposed edit.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "route": "grammar",
+          "status": "refused",
+          "text": "I want the hole over at X minus forty.",
+          "trace": {
+            "declined": "Unsupported words in the proposed edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_x",
+          -40
+        ],
+        "text": "I want the hole over at X minus forty."
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "Move the window 0.25 inch right.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f2_x": 6.35
+          },
+          "command": "increase parameter f2_x by 0.25 in",
+          "exact": true,
+          "reply": "Interpreted as \u201cincrease parameter f2_x by 0.25 in\u201d. f2_x = 6.35 mm (independent). Review the resulting design.",
+          "request_sha256": "86a0772b48a21275e150105c5da44c4fc5afb30f1a3fe0b2c153d026112b09a9",
+          "route": "neural",
+          "status": "applied",
+          "text": "Move the window 0.25 inch right.",
+          "trace": {
+            "action": "increase",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "x",
+            "length": "0.25 in",
+            "memory": [
+              "f2_length",
+              null
+            ],
+            "owner": "window",
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "named"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f2_x",
+          6.35
+        ],
+        "text": "Move the window 0.25 inch right."
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "Make the one before that 10 mm.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Make the one before that 10 mm.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. No matching earlier edit. Name the feature.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Make the one before that 10 mm.",
+          "trace": {
+            "declined": "No matching earlier edit. Name the feature."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "refused",
+        "text": "Make the one before that 10 mm."
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "A little narrower, please.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "A little narrower, please.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Give exactly one length for a conversational edit.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "route": "grammar",
+          "status": "refused",
+          "text": "A little narrower, please.",
+          "trace": {
+            "declined": "Give exactly one length for a conversational edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": "refused",
+        "text": "A little narrower, please."
+      },
+      {
+        "context": [
+          "Set the window length to 20 mm",
+          "Set the hole diameter to 11 mm",
+          "Undo"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "status": "refused",
+          "text": "Take 1 mm off the hole radius.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Take 1 mm off the hole radius.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Unsupported words in the proposed edit.",
+          "request_sha256": "4530b8efb941ae8fab772118484c0ed97350fb5d8fd081109379aa15aae3e42e",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Take 1 mm off the hole radius.",
+          "trace": {
+            "declined": "Unsupported words in the proposed edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "refused",
+        "text": "Take 1 mm off the hole radius."
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "For the previous feature, I'd like Y at minus nine.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -9.0,
+            "f2_y": -9.0,
+            "f3_y": 9.0
+          },
+          "command": "set parameter f1_y to -9 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f1_y to -9 mm\u201d. f1_y = -9 mm (independent). Review the resulting design.",
+          "request_sha256": "f07883baebb9ab5662b3c39863ee70c113220bdeb3b92c93f5f1ac46c059fa75",
+          "route": "neural",
+          "status": "applied",
+          "text": "For the previous feature, I'd like Y at minus nine.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "-9 mm",
+            "memory": [
+              "f2_width",
+              "f1_diameter"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "earlier"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -9
+        ],
+        "text": "For the previous feature, I'd like Y at minus nine."
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "The previous dimension needs another 2 mm.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_diameter": 13.0,
+            "f3_diameter": 13.0
+          },
+          "command": "increase parameter f1_diameter by 2 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cincrease parameter f1_diameter by 2 mm\u201d. f1_diameter = 13 mm (independent). Review the resulting design.",
+          "request_sha256": "7eaba4fe22b072debc9a07d3bd9e1c0e025776a3cf491f1e0c7f51df0d073547",
+          "route": "neural",
+          "status": "applied",
+          "text": "The previous dimension needs another 2 mm.",
+          "trace": {
+            "action": "increase",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "diameter",
+            "length": "2 mm",
+            "memory": [
+              "f2_width",
+              "f1_diameter"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "earlier"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_diameter",
+          13
+        ],
+        "text": "The previous dimension needs another 2 mm."
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "Can the width of this one come down to 1.1 cm?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f2_width": 11.0
+          },
+          "command": "set parameter f2_width to 1.1 cm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f2_width to 1.1 cm\u201d. f2_width = 11 mm (independent). Review the resulting design.",
+          "request_sha256": "7302b57a36c736df57e29925fb9a30826576442cd99c4ad0276f583bc92be535",
+          "route": "neural",
+          "status": "applied",
+          "text": "Can the width of this one come down to 1.1 cm?",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "width",
+            "length": "1.1 cm",
+            "memory": [
+              "f2_width",
+              "f1_diameter"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f2_width",
+          11
+        ],
+        "text": "Can the width of this one come down to 1.1 cm?"
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "Could we go up by a quarter inch on that?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f2_width": 19.35
+          },
+          "command": "increase parameter f2_width by 0.25 in",
+          "exact": true,
+          "reply": "Interpreted as \u201cincrease parameter f2_width by 0.25 in\u201d. f2_width = 19.35 mm (independent). Review the resulting design.",
+          "request_sha256": "0b6b8fe53822000579d72edb9331261f8d427c08981f54ec838c37c3db58ad0a",
+          "route": "neural",
+          "status": "applied",
+          "text": "Could we go up by a quarter inch on that?",
+          "trace": {
+            "action": "increase",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "width",
+            "length": "0.25 in",
+            "memory": [
+              "f2_width",
+              "f1_diameter"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f2_width",
+          19.35
+        ],
+        "text": "Could we go up by a quarter inch on that?"
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "Make that 9.5 across.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Make that 9.5 across.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Predicted field conflicts with the named dimension.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Make that 9.5 across.",
+          "trace": {
+            "declined": "Predicted field conflicts with the named dimension."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "refused",
+        "text": "Make that 9.5 across."
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "Please make the diameter 9 mm.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "set diameter to 9 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset diameter to 9 mm\u201d. Which 'diameter'? Choose f1_diameter, f3_diameter or cancel.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "route": "neural",
+          "status": "ask",
+          "text": "Please make the diameter 9 mm.",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "diameter",
+            "length": "9 mm",
+            "memory": [
+              "f2_width",
+              "f1_diameter"
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "global"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "ask",
+        "text": "Please make the diameter 9 mm."
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "I might want the hole diameter to be 14 later.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "I might want the hole diameter to be 14 later.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Unsupported words in the proposed edit.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "route": "grammar",
+          "status": "refused",
+          "text": "I might want the hole diameter to be 14 later.",
+          "trace": {
+            "declined": "Unsupported words in the proposed edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": "refused",
+        "text": "I might want the hole diameter to be 14 later."
+      },
+      {
+        "context": [
+          "Set the hole diameter to 11 mm",
+          "Set the window width to 13 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "status": "refused",
+          "text": "Move the hole left and the boss right by three.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Move the hole left and the boss right by three.",
+          "exact": true,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Name a single feature.",
+          "request_sha256": "3e2261915f194e90419811ef443fe3d407420f1f0f81f2030de2eb692114a805",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Move the hole left and the boss right by three.",
+          "trace": {
+            "declined": "Name a single feature."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": "refused",
+        "text": "Move the hole left and the boss right by three."
+      }
+    ],
+    "valid": 19
+  },
+  "cases_sha256": "ca74860593831d5bbf31f072b2edd76bc2640b0075c9f7d6e4e03a69b4167df1",
+  "legacy": {
+    "gen10": {
+      "correct": 40,
+      "solids": 17
+    },
+    "gen11": {
+      "correct": 40,
+      "solids": 17
+    },
+    "rows": [
+      {
+        "checks": [
+          {
+            "edit": {},
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f1_y": 8
+            },
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f1_x": -42,
+              "f3_x": 44
+            },
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f1_diameter": 14
+            },
+            "gen10": true,
+            "gen11": true
+          }
+        ],
+        "name": "chained",
+        "turns": [
+          {
+            "expected": [
+              "f3_diameter",
+              {
+                "offset": 1,
+                "scale": 2,
+                "source": "f1_diameter"
+              }
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f3_diameter": 25.0
+              },
+              "correct": true,
+              "reply": "f3_diameter = 25 mm ({\"offset\": 1.0, \"scale\": 2, \"source\": \"f1_diameter\"}). Review the resulting design.",
+              "request_sha256": "ff2e078f75600332be9aaa4684959551eb3c506a31b6e9478c7201331c8b5db7",
+              "status": "applied",
+              "text": "Set the boss diameter to twice the hole diameter plus 1 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f3_diameter": 25.0
+              },
+              "command": "Set the boss diameter to twice the hole diameter plus 1 mm",
+              "correct": true,
+              "reply": "f3_diameter = 25 mm ({\"offset\": 1.0, \"scale\": 2, \"source\": \"f1_diameter\"}). Review the resulting design.",
+              "request_sha256": "ff2e078f75600332be9aaa4684959551eb3c506a31b6e9478c7201331c8b5db7",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Set the boss diameter to twice the hole diameter plus 1 mm",
+              "trace": {}
+            },
+            "text": "Set the boss diameter to twice the hole diameter plus 1 mm"
+          },
+          {
+            "expected": [
+              "f2_x",
+              {
+                "offset": 2,
+                "terms": [
+                  {
+                    "scale": 0.5,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 0.5,
+                    "source": "f3_x"
+                  }
+                ]
+              }
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f2_x": 2.0
+              },
+              "correct": true,
+              "reply": "f2_x = 2 mm ({\"offset\": 2.0, \"terms\": [{\"scale\": 0.5, \"source\": \"f1_x\"}, {\"scale\": 0.5, \"source\": \"f3_x\"}]}). Review the resulting design.",
+              "request_sha256": "980f5c283f2c545f0a7c1e9263067ea016330b4b123fd244fd3fb5c30775d7a4",
+              "status": "applied",
+              "text": "Link the window x to halfway between the hole x and the boss x plus 2 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_x": 2.0
+              },
+              "command": "Link the window x to halfway between the hole x and the boss x plus 2 mm",
+              "correct": true,
+              "reply": "f2_x = 2 mm ({\"offset\": 2.0, \"terms\": [{\"scale\": 0.5, \"source\": \"f1_x\"}, {\"scale\": 0.5, \"source\": \"f3_x\"}]}). Review the resulting design.",
+              "request_sha256": "980f5c283f2c545f0a7c1e9263067ea016330b4b123fd244fd3fb5c30775d7a4",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Link the window x to halfway between the hole x and the boss x plus 2 mm",
+              "trace": {}
+            },
+            "text": "Link the window x to halfway between the hole x and the boss x plus 2 mm"
+          },
+          {
+            "expected": [
+              "f3_y",
+              {
+                "offset": 2,
+                "scale": -1,
+                "source": "f2_y"
+              }
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f3_y": -5.0
+              },
+              "correct": true,
+              "reply": "f3_y = -5 mm ({\"offset\": 2.0, \"scale\": -1, \"source\": \"f2_y\"}). Review the resulting design.",
+              "request_sha256": "3747a6e9b482d026bd93f1140883d8300d1e578f967b3f9ee433db31b882e4c8",
+              "status": "applied",
+              "text": "Link the boss y to opposite of the window y plus 2 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f3_y": -5.0
+              },
+              "command": "Link the boss y to opposite of the window y plus 2 mm",
+              "correct": true,
+              "reply": "f3_y = -5 mm ({\"offset\": 2.0, \"scale\": -1, \"source\": \"f2_y\"}). Review the resulting design.",
+              "request_sha256": "3747a6e9b482d026bd93f1140883d8300d1e578f967b3f9ee433db31b882e4c8",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Link the boss y to opposite of the window y plus 2 mm",
+              "trace": {}
+            },
+            "text": "Link the boss y to opposite of the window y plus 2 mm"
+          },
+          {
+            "expected": [
+              "f1_y",
+              -12.7
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f1_y": -12.7,
+                "f2_y": -12.7,
+                "f3_y": 14.7
+              },
+              "correct": true,
+              "reply": "f1_y = -12.7 mm (independent). Review the resulting design.",
+              "request_sha256": "2a350cae31eac2646bd429bf4fb685a2aaea6fe4f4f0dcbe535204b4b685d3b8",
+              "status": "applied",
+              "text": "Set the hole y to -1/2 inch"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f1_y": -12.7,
+                "f2_y": -12.7,
+                "f3_y": 14.7
+              },
+              "command": "Set the hole y to -1/2 inch",
+              "correct": true,
+              "reply": "f1_y = -12.7 mm (independent). Review the resulting design.",
+              "request_sha256": "2a350cae31eac2646bd429bf4fb685a2aaea6fe4f4f0dcbe535204b4b685d3b8",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Set the hole y to -1/2 inch",
+              "trace": {}
+            },
+            "text": "Set the hole y to -1/2 inch"
+          },
+          {
+            "expected": [
+              "f1_y",
+              -11.7
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f1_y": -11.7,
+                "f2_y": -11.7,
+                "f3_y": 13.7
+              },
+              "correct": true,
+              "reply": "f1_y = -11.7 mm (independent). Review the resulting design.",
+              "request_sha256": "da9e60a84c8d50fcff8ed435b708df50331a4b69bfd04422deee8386340a20d8",
+              "status": "applied",
+              "text": "Increase it by 1 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f1_y": -11.7,
+                "f2_y": -11.7,
+                "f3_y": 13.7
+              },
+              "command": "Increase it by 1 mm",
+              "correct": true,
+              "reply": "f1_y = -11.7 mm (independent). Review the resulting design.",
+              "request_sha256": "da9e60a84c8d50fcff8ed435b708df50331a4b69bfd04422deee8386340a20d8",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Increase it by 1 mm",
+              "trace": {}
+            },
+            "text": "Increase it by 1 mm"
+          },
+          {
+            "expected": [
+              "f1_diameter",
+              10
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f1_diameter": 10.0,
+                "f3_diameter": 21.0
+              },
+              "correct": true,
+              "reply": "f1_diameter = 10 mm (independent). Review the resulting design.",
+              "request_sha256": "d45a72abdfb522d9754633687d16e7b4d1e7ddbeb4d046a0aa1f1fda624d457e",
+              "status": "applied",
+              "text": "Set its diameter to 1 cm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f1_diameter": 10.0,
+                "f3_diameter": 21.0
+              },
+              "command": "Set its diameter to 1 cm",
+              "correct": true,
+              "reply": "f1_diameter = 10 mm (independent). Review the resulting design.",
+              "request_sha256": "d45a72abdfb522d9754633687d16e7b4d1e7ddbeb4d046a0aa1f1fda624d457e",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Set its diameter to 1 cm",
+              "trace": {}
+            },
+            "text": "Set its diameter to 1 cm"
+          }
+        ]
+      },
+      {
+        "checks": [
+          {
+            "edit": {},
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f1_diameter": 16
+            },
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f2_width": 15
+            },
+            "gen10": true,
+            "gen11": true
+          }
+        ],
+        "name": "same_nominal_new_driver",
+        "turns": [
+          {
+            "expected": [
+              "f2_width",
+              {
+                "offset": 0,
+                "scale": 1,
+                "source": "f1_diameter"
+              }
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "f2_width = 12 mm ({\"offset\": 0.0, \"scale\": 1, \"source\": \"f1_diameter\"}). Review the resulting design.",
+              "request_sha256": "6664ed14f41528caf2f1383c26a62ed9a0f19ff1f69b713d81fa74099b08b991",
+              "status": "applied",
+              "text": "Tie the window width to the hole diameter"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Tie the window width to the hole diameter",
+              "correct": true,
+              "reply": "f2_width = 12 mm ({\"offset\": 0.0, \"scale\": 1, \"source\": \"f1_diameter\"}). Review the resulting design.",
+              "request_sha256": "6664ed14f41528caf2f1383c26a62ed9a0f19ff1f69b713d81fa74099b08b991",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Tie the window width to the hole diameter",
+              "trace": {}
+            },
+            "text": "Tie the window width to the hole diameter"
+          },
+          {
+            "expected": [
+              "f3_diameter",
+              {
+                "offset": 0,
+                "scale": 1,
+                "source": "f2_width"
+              }
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "f3_diameter = 12 mm ({\"offset\": 0.0, \"scale\": 1, \"source\": \"f2_width\"}). Review the resulting design.",
+              "request_sha256": "dcb3c69f53a13f5a399e44fbca9b870eb5179a42da89064512988332fab410f4",
+              "status": "applied",
+              "text": "Tie the boss diameter to the window width"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Tie the boss diameter to the window width",
+              "correct": true,
+              "reply": "f3_diameter = 12 mm ({\"offset\": 0.0, \"scale\": 1, \"source\": \"f2_width\"}). Review the resulting design.",
+              "request_sha256": "dcb3c69f53a13f5a399e44fbca9b870eb5179a42da89064512988332fab410f4",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Tie the boss diameter to the window width",
+              "trace": {}
+            },
+            "text": "Tie the boss diameter to the window width"
+          },
+          {
+            "expected": [
+              "f2_width",
+              12
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "f2_width = 12 mm (independent). Review the resulting design.",
+              "request_sha256": "6be435b6e714abe6ce1a27036ecdcb0dcf6b04c2caa7e612a83383cccb96b4e8",
+              "status": "applied",
+              "text": "Unlink the window width"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Unlink the window width",
+              "correct": true,
+              "reply": "f2_width = 12 mm (independent). Review the resulting design.",
+              "request_sha256": "6be435b6e714abe6ce1a27036ecdcb0dcf6b04c2caa7e612a83383cccb96b4e8",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Unlink the window width",
+              "trace": {}
+            },
+            "text": "Unlink the window width"
+          },
+          {
+            "expected": [
+              "f2_width",
+              14
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f2_width": 14.0,
+                "f3_diameter": 14.0
+              },
+              "correct": true,
+              "reply": "f2_width = 14 mm (independent). Review the resulting design.",
+              "request_sha256": "33fdbb3188b47a5b5202598252336b537112ad989d4a8cc4c9d7d1f0dd4cb550",
+              "status": "applied",
+              "text": "Increase it by 2 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_width": 14.0,
+                "f3_diameter": 14.0
+              },
+              "command": "Increase it by 2 mm",
+              "correct": true,
+              "reply": "f2_width = 14 mm (independent). Review the resulting design.",
+              "request_sha256": "33fdbb3188b47a5b5202598252336b537112ad989d4a8cc4c9d7d1f0dd4cb550",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Increase it by 2 mm",
+              "trace": {}
+            },
+            "text": "Increase it by 2 mm"
+          },
+          {
+            "expected": "undone",
+            "gen10": {
+              "changed_mm": {
+                "f2_width": 12.0,
+                "f3_diameter": 12.0
+              },
+              "correct": true,
+              "reply": "Restored the previous design and conversation focus.",
+              "request_sha256": "6be435b6e714abe6ce1a27036ecdcb0dcf6b04c2caa7e612a83383cccb96b4e8",
+              "status": "undone",
+              "text": "Undo"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_width": 12.0,
+                "f3_diameter": 12.0
+              },
+              "command": "Undo",
+              "correct": true,
+              "reply": "Restored the previous design and conversation focus.",
+              "request_sha256": "6be435b6e714abe6ce1a27036ecdcb0dcf6b04c2caa7e612a83383cccb96b4e8",
+              "route": "grammar",
+              "status": "undone",
+              "text": "Undo",
+              "trace": {}
+            },
+            "text": "Undo"
+          }
+        ]
+      },
+      {
+        "checks": [
+          {
+            "edit": {},
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f3_diameter": 20
+            },
+            "gen10": true,
+            "gen11": true
+          }
+        ],
+        "name": "two_questions",
+        "turns": [
+          {
+            "expected": [
+              "f1_diameter",
+              "f2_diameter"
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Which 'the hole diameter'? Choose f1_diameter, f2_diameter or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "status": "ask",
+              "text": "Link the hole diameter to half the diameter plus 1 mm"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Link the hole diameter to half the diameter plus 1 mm",
+              "correct": true,
+              "reply": "Which 'the hole diameter'? Choose f1_diameter, f2_diameter or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "route": "grammar",
+              "status": "ask",
+              "text": "Link the hole diameter to half the diameter plus 1 mm",
+              "trace": {}
+            },
+            "text": "Link the hole diameter to half the diameter plus 1 mm"
+          },
+          {
+            "expected": [
+              "f1_diameter",
+              "f2_diameter",
+              "f3_diameter"
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Which 'the diameter'? Choose f1_diameter, f2_diameter, f3_diameter or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "status": "ask",
+              "text": "The second hole"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "The second hole",
+              "correct": true,
+              "reply": "Which 'the diameter'? Choose f1_diameter, f2_diameter, f3_diameter or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "route": "grammar",
+              "status": "ask",
+              "text": "The second hole",
+              "trace": {}
+            },
+            "text": "The second hole"
+          },
+          {
+            "expected": [
+              "f2_diameter",
+              {
+                "offset": 1,
+                "scale": 0.5,
+                "source": "f3_diameter"
+              }
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f2_diameter": 7.0
+              },
+              "correct": true,
+              "reply": "f2_diameter = 7 mm ({\"offset\": 1.0, \"scale\": 0.5, \"source\": \"f3_diameter\"}). Review the resulting design.",
+              "request_sha256": "8c008d072651360e01930b4e2c0a1922c6bdf52318d48b74d518b3f8f8f08f91",
+              "status": "applied",
+              "text": "The boss"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_diameter": 7.0
+              },
+              "command": "The boss",
+              "correct": true,
+              "reply": "f2_diameter = 7 mm ({\"offset\": 1.0, \"scale\": 0.5, \"source\": \"f3_diameter\"}). Review the resulting design.",
+              "request_sha256": "8c008d072651360e01930b4e2c0a1922c6bdf52318d48b74d518b3f8f8f08f91",
+              "route": "grammar",
+              "status": "applied",
+              "text": "The boss",
+              "trace": {}
+            },
+            "text": "The boss"
+          },
+          {
+            "expected": [
+              "f3_diameter",
+              16
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f2_diameter": 9.0,
+                "f3_diameter": 16.0
+              },
+              "correct": true,
+              "reply": "f3_diameter = 16 mm (independent). Review the resulting design.",
+              "request_sha256": "219c56fe9dbb6e0db114cb95f18719ecf28e38d980554ec3da9f28acf50ad665",
+              "status": "applied",
+              "text": "Change the boss diameter to 16"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_diameter": 9.0,
+                "f3_diameter": 16.0
+              },
+              "command": "Change the boss diameter to 16",
+              "correct": true,
+              "reply": "f3_diameter = 16 mm (independent). Review the resulting design.",
+              "request_sha256": "219c56fe9dbb6e0db114cb95f18719ecf28e38d980554ec3da9f28acf50ad665",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Change the boss diameter to 16",
+              "trace": {}
+            },
+            "text": "Change the boss diameter to 16"
+          },
+          {
+            "expected": [
+              "f3_height",
+              7
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f3_height": 7.0
+              },
+              "correct": true,
+              "reply": "f3_height = 7 mm (independent). Review the resulting design.",
+              "request_sha256": "e5b254242a04d1e7d1b31f46d9f07fffdc5d8d64615e5f0cafa0252d020b13a4",
+              "status": "applied",
+              "text": "Increase its height by 0.1 cm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f3_height": 7.0
+              },
+              "command": "Increase its height by 0.1 cm",
+              "correct": true,
+              "reply": "f3_height = 7 mm (independent). Review the resulting design.",
+              "request_sha256": "e5b254242a04d1e7d1b31f46d9f07fffdc5d8d64615e5f0cafa0252d020b13a4",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Increase its height by 0.1 cm",
+              "trace": {}
+            },
+            "text": "Increase its height by 0.1 cm"
+          }
+        ]
+      },
+      {
+        "checks": [
+          {
+            "edit": {},
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f2_x": 30
+            },
+            "gen10": true,
+            "gen11": true
+          }
+        ],
+        "name": "cancel_and_recover",
+        "turns": [
+          {
+            "expected": [
+              "f1_x",
+              "f2_x"
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Which 'the hole x'? Choose f1_x, f2_x or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "status": "ask",
+              "text": "Set the hole X to 34"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Set the hole X to 34",
+              "correct": true,
+              "reply": "Which 'the hole x'? Choose f1_x, f2_x or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "route": "grammar",
+              "status": "ask",
+              "text": "Set the hole X to 34",
+              "trace": {}
+            },
+            "text": "Set the hole X to 34"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Choose one of f1_x, f2_x or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "status": "refused",
+              "text": "yes"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "yes",
+              "correct": true,
+              "reply": "Choose one of f1_x, f2_x or cancel.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "route": "grammar",
+              "status": "refused",
+              "text": "yes",
+              "trace": {}
+            },
+            "text": "yes"
+          },
+          {
+            "expected": "cancelled",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Cancelled the pending instruction.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "status": "cancelled",
+              "text": "cancel"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "cancel",
+              "correct": true,
+              "reply": "Cancelled the pending instruction.",
+              "request_sha256": "73d51eb5607727505ff04bd614b448838082d2650b6d4bae8a4ae9b17cc40b86",
+              "route": "grammar",
+              "status": "cancelled",
+              "text": "cancel",
+              "trace": {}
+            },
+            "text": "cancel"
+          },
+          {
+            "expected": [
+              "f2_x",
+              34
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f2_x": 34.0
+              },
+              "correct": true,
+              "reply": "f2_x = 34 mm (independent). Review the resulting design.",
+              "request_sha256": "2176d2d742b268b2e5dcba537636a001958c01a55ad2881b5b1a93ddd3ed1bc0",
+              "status": "applied",
+              "text": "change the second hole x to 34 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_x": 34.0
+              },
+              "command": "change the second hole x to 34 mm",
+              "correct": true,
+              "reply": "f2_x = 34 mm (independent). Review the resulting design.",
+              "request_sha256": "2176d2d742b268b2e5dcba537636a001958c01a55ad2881b5b1a93ddd3ed1bc0",
+              "route": "grammar",
+              "status": "applied",
+              "text": "change the second hole x to 34 mm",
+              "trace": {}
+            },
+            "text": "change the second hole x to 34 mm"
+          },
+          {
+            "expected": [
+              "f2_x",
+              24
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f2_x": 24.0
+              },
+              "correct": true,
+              "reply": "f2_x = 24 mm (independent). Review the resulting design.",
+              "request_sha256": "d782af03084ea8be89b06c7684df2d5bc01ed89c99e3d31d055428f24150a376",
+              "status": "applied",
+              "text": "decrease that by 1 cm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_x": 24.0
+              },
+              "command": "decrease that by 1 cm",
+              "correct": true,
+              "reply": "f2_x = 24 mm (independent). Review the resulting design.",
+              "request_sha256": "d782af03084ea8be89b06c7684df2d5bc01ed89c99e3d31d055428f24150a376",
+              "route": "grammar",
+              "status": "applied",
+              "text": "decrease that by 1 cm",
+              "trace": {}
+            },
+            "text": "decrease that by 1 cm"
+          },
+          {
+            "expected": "undone",
+            "gen10": {
+              "changed_mm": {
+                "f2_x": 34.0
+              },
+              "correct": true,
+              "reply": "Restored the previous design and conversation focus.",
+              "request_sha256": "2176d2d742b268b2e5dcba537636a001958c01a55ad2881b5b1a93ddd3ed1bc0",
+              "status": "undone",
+              "text": "undo"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_x": 34.0
+              },
+              "command": "undo",
+              "correct": true,
+              "reply": "Restored the previous design and conversation focus.",
+              "request_sha256": "2176d2d742b268b2e5dcba537636a001958c01a55ad2881b5b1a93ddd3ed1bc0",
+              "route": "grammar",
+              "status": "undone",
+              "text": "undo",
+              "trace": {}
+            },
+            "text": "undo"
+          },
+          {
+            "expected": [
+              "f2_x",
+              36
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f2_x": 36.0
+              },
+              "correct": true,
+              "reply": "f2_x = 36 mm (independent). Review the resulting design.",
+              "request_sha256": "dd64adc705723f92b8f8215e94b1f1931817de59282c229b6286d9f68831144a",
+              "status": "applied",
+              "text": "raise it by 2 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f2_x": 36.0
+              },
+              "command": "raise it by 2 mm",
+              "correct": true,
+              "reply": "f2_x = 36 mm (independent). Review the resulting design.",
+              "request_sha256": "dd64adc705723f92b8f8215e94b1f1931817de59282c229b6286d9f68831144a",
+              "route": "grammar",
+              "status": "applied",
+              "text": "raise it by 2 mm",
+              "trace": {}
+            },
+            "text": "raise it by 2 mm"
+          }
+        ]
+      },
+      {
+        "checks": [
+          {
+            "edit": {},
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f1_diameter": 10
+            },
+            "gen10": true,
+            "gen11": true
+          }
+        ],
+        "name": "reject_invalid",
+        "turns": [
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "inner profile must stay inside outer profile",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "status": "refused",
+              "text": "Set the window length to 70 cm"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Set the window length to 70 cm",
+              "correct": true,
+              "reply": "inner profile must stay inside outer profile",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Set the window length to 70 cm",
+              "trace": {}
+            },
+            "text": "Set the window length to 70 cm"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Cyclic dimension relations.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "status": "refused",
+              "text": "Link hole y to boss y"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Link hole y to boss y",
+              "correct": true,
+              "reply": "Cyclic dimension relations.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Link hole y to boss y",
+              "trace": {}
+            },
+            "text": "Link hole y to boss y"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "f3_diameter follows a link. Edit its source or unlink it first.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "status": "refused",
+              "text": "Set boss diameter to 14 mm"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Set boss diameter to 14 mm",
+              "correct": true,
+              "reply": "f3_diameter follows a link. Edit its source or unlink it first.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Set boss diameter to 14 mm",
+              "trace": {}
+            },
+            "text": "Set boss diameter to 14 mm"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Derived names must be separate from stock and independent parameters.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "status": "refused",
+              "text": "Link plate width to window width"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Link plate width to window width",
+              "correct": true,
+              "reply": "Derived names must be separate from stock and independent parameters.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Link plate width to window width",
+              "trace": {}
+            },
+            "text": "Link plate width to window width"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "An affine relation needs a nonzero scale.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "status": "refused",
+              "text": "Link window x to 0 times hole x"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Link window x to 0 times hole x",
+              "correct": true,
+              "reply": "An affine relation needs a nonzero scale.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Link window x to 0 times hole x",
+              "trace": {}
+            },
+            "text": "Link window x to 0 times hole x"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Unknown or fixed field '8 and boss height to 5'. Use a parameter name.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "status": "refused",
+              "text": "Set hole diameter to 8 and boss height to 5"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Set hole diameter to 8 and boss height to 5",
+              "correct": true,
+              "reply": "Unknown or fixed field '8 and boss height to 5'. Use a parameter name. Give exactly one length for a conversational edit.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Set hole diameter to 8 and boss height to 5",
+              "trace": {
+                "declined": "Give exactly one length for a conversational edit."
+              }
+            },
+            "text": "Set hole diameter to 8 and boss height to 5"
+          },
+          {
+            "expected": [
+              "f1_diameter",
+              "f3_diameter"
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "Which 'the diameter'? Choose f1_diameter, f3_diameter or cancel.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "status": "ask",
+              "text": "Set the diameter to 12 mm"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Set the diameter to 12 mm",
+              "correct": true,
+              "reply": "Which 'the diameter'? Choose f1_diameter, f3_diameter or cancel.",
+              "request_sha256": "98ee272b4f0f5a0f3332ad4b3fb4834d06bf393b62f388d7e017faa582cc740a",
+              "route": "grammar",
+              "status": "ask",
+              "text": "Set the diameter to 12 mm",
+              "trace": {}
+            },
+            "text": "Set the diameter to 12 mm"
+          },
+          {
+            "expected": [
+              "f1_diameter",
+              12
+            ],
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "f1_diameter = 12 mm (independent). Review the resulting design.",
+              "request_sha256": "b8bd37ff1b296ba3429447bdf5e7abe0eb0c75f5b9e9becd7c7f8b4a4efe7691",
+              "status": "applied",
+              "text": "hole diameter"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "hole diameter",
+              "correct": true,
+              "reply": "f1_diameter = 12 mm (independent). Review the resulting design.",
+              "request_sha256": "b8bd37ff1b296ba3429447bdf5e7abe0eb0c75f5b9e9becd7c7f8b4a4efe7691",
+              "route": "grammar",
+              "status": "applied",
+              "text": "hole diameter",
+              "trace": {}
+            },
+            "text": "hole diameter"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "nonpositive profile dimension",
+              "request_sha256": "b8bd37ff1b296ba3429447bdf5e7abe0eb0c75f5b9e9becd7c7f8b4a4efe7691",
+              "status": "refused",
+              "text": "Set it to -5"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Set it to -5",
+              "correct": true,
+              "reply": "nonpositive profile dimension",
+              "request_sha256": "b8bd37ff1b296ba3429447bdf5e7abe0eb0c75f5b9e9becd7c7f8b4a4efe7691",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Set it to -5",
+              "trace": {}
+            },
+            "text": "Set it to -5"
+          },
+          {
+            "expected": [
+              "f1_diameter",
+              14
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f1_diameter": 14.0,
+                "f3_diameter": 14.0
+              },
+              "correct": true,
+              "reply": "f1_diameter = 14 mm (independent). Review the resulting design.",
+              "request_sha256": "fced170106430579eb47507d92a0c7e71c90da0dd4a7a236a9fae9ebf1c32980",
+              "status": "applied",
+              "text": "Increase it by 2"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f1_diameter": 14.0,
+                "f3_diameter": 14.0
+              },
+              "command": "Increase it by 2",
+              "correct": true,
+              "reply": "f1_diameter = 14 mm (independent). Review the resulting design.",
+              "request_sha256": "fced170106430579eb47507d92a0c7e71c90da0dd4a7a236a9fae9ebf1c32980",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Increase it by 2",
+              "trace": {}
+            },
+            "text": "Increase it by 2"
+          }
+        ]
+      },
+      {
+        "checks": [
+          {
+            "edit": {},
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f1_x": -35,
+              "f2_y": 6,
+              "thickness": 12
+            },
+            "gen10": true,
+            "gen11": true
+          }
+        ],
+        "name": "weighted",
+        "turns": [
+          {
+            "expected": [
+              "f3_x",
+              {
+                "offset": -5,
+                "terms": [
+                  {
+                    "scale": 0.25,
+                    "source": "f1_x"
+                  },
+                  {
+                    "scale": 0.75,
+                    "source": "f2_x"
+                  }
+                ]
+              }
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f3_x": 10.0
+              },
+              "correct": true,
+              "reply": "f3_x = 10 mm ({\"offset\": -5.0, \"terms\": [{\"scale\": 0.25, \"source\": \"f1_x\"}, {\"scale\": 0.75, \"source\": \"f2_x\"}]}). Review the resulting design.",
+              "request_sha256": "81c06f84987495cd6a9a430d27669da40e176abca6c5d3e37c20f6efecbe54a7",
+              "status": "applied",
+              "text": "Set the boss x to 1/4 times first hole x plus 0.75 * second hole x minus 0.5 cm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f3_x": 10.0
+              },
+              "command": "Set the boss x to 1/4 times first hole x plus 0.75 * second hole x minus 0.5 cm",
+              "correct": true,
+              "reply": "f3_x = 10 mm ({\"offset\": -5.0, \"terms\": [{\"scale\": 0.25, \"source\": \"f1_x\"}, {\"scale\": 0.75, \"source\": \"f2_x\"}]}). Review the resulting design.",
+              "request_sha256": "81c06f84987495cd6a9a430d27669da40e176abca6c5d3e37c20f6efecbe54a7",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Set the boss x to 1/4 times first hole x plus 0.75 * second hole x minus 0.5 cm",
+              "trace": {}
+            },
+            "text": "Set the boss x to 1/4 times first hole x plus 0.75 * second hole x minus 0.5 cm"
+          },
+          {
+            "expected": [
+              "f3_y",
+              {
+                "offset": 0,
+                "terms": [
+                  {
+                    "scale": 0.5,
+                    "source": "f1_y"
+                  },
+                  {
+                    "scale": -0.5,
+                    "source": "f2_y"
+                  }
+                ]
+              }
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f3_y": 3.5
+              },
+              "correct": true,
+              "reply": "f3_y = 3.5 mm ({\"offset\": 0.0, \"terms\": [{\"scale\": 0.5, \"source\": \"f1_y\"}, {\"scale\": -0.5, \"source\": \"f2_y\"}]}). Review the resulting design.",
+              "request_sha256": "4095bd4744d017c6d55534dafb51a368c72fe6b1aa311404e6cadd1f04f6e709",
+              "status": "applied",
+              "text": "Set boss y to half of first hole y minus half of second hole y"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f3_y": 3.5
+              },
+              "command": "Set boss y to half of first hole y minus half of second hole y",
+              "correct": true,
+              "reply": "f3_y = 3.5 mm ({\"offset\": 0.0, \"terms\": [{\"scale\": 0.5, \"source\": \"f1_y\"}, {\"scale\": -0.5, \"source\": \"f2_y\"}]}). Review the resulting design.",
+              "request_sha256": "4095bd4744d017c6d55534dafb51a368c72fe6b1aa311404e6cadd1f04f6e709",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Set boss y to half of first hole y minus half of second hole y",
+              "trace": {}
+            },
+            "text": "Set boss y to half of first hole y minus half of second hole y"
+          },
+          {
+            "expected": [
+              "f3_height",
+              {
+                "offset": 0,
+                "scale": 0.5,
+                "source": "thickness"
+              }
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f3_height": 4.5
+              },
+              "correct": true,
+              "reply": "f3_height = 4.5 mm ({\"offset\": 0.0, \"scale\": 0.5, \"source\": \"thickness\"}). Review the resulting design.",
+              "request_sha256": "1b907ce17b97528ba24f16c4df6a03c8bd300434a120d226d610a1b3412a8d8d",
+              "status": "applied",
+              "text": "Make the boss height = half the plate thickness"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f3_height": 4.5
+              },
+              "command": "Make the boss height = half the plate thickness",
+              "correct": true,
+              "reply": "f3_height = 4.5 mm ({\"offset\": 0.0, \"scale\": 0.5, \"source\": \"thickness\"}). Review the resulting design.",
+              "request_sha256": "1b907ce17b97528ba24f16c4df6a03c8bd300434a120d226d610a1b3412a8d8d",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Make the boss height = half the plate thickness",
+              "trace": {}
+            },
+            "text": "Make the boss height = half the plate thickness"
+          },
+          {
+            "expected": [
+              "thickness",
+              12.7
+            ],
+            "gen10": {
+              "changed_mm": {
+                "f3_height": 6.35,
+                "thickness": 12.7
+              },
+              "correct": true,
+              "reply": "thickness = 12.7 mm (independent). Review the resulting design.",
+              "request_sha256": "fd78033407b7c2487e036d9cf3656be2ff426171c12bb0fabbfbbe0e29594472",
+              "status": "applied",
+              "text": "Set plate thickness to 1/2 in"
+            },
+            "gen11": {
+              "changed_mm": {
+                "f3_height": 6.35,
+                "thickness": 12.7
+              },
+              "command": "Set plate thickness to 1/2 in",
+              "correct": true,
+              "reply": "thickness = 12.7 mm (independent). Review the resulting design.",
+              "request_sha256": "fd78033407b7c2487e036d9cf3656be2ff426171c12bb0fabbfbbe0e29594472",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Set plate thickness to 1/2 in",
+              "trace": {}
+            },
+            "text": "Set plate thickness to 1/2 in"
+          }
+        ]
+      },
+      {
+        "checks": [
+          {
+            "edit": {},
+            "gen10": true,
+            "gen11": true
+          },
+          {
+            "edit": {
+              "f1_y": 25
+            },
+            "gen10": true,
+            "gen11": true
+          }
+        ],
+        "name": "preserve_variants",
+        "turns": [
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "inner profile must stay inside outer profile",
+              "request_sha256": "1895c8e4ce5e74d4ca14da87d6d67585d25365eaedbd8a89b1a7d79e452571ce",
+              "status": "refused",
+              "text": "Set plate depth to 52 mm"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Set plate depth to 52 mm",
+              "correct": true,
+              "reply": "inner profile must stay inside outer profile",
+              "request_sha256": "1895c8e4ce5e74d4ca14da87d6d67585d25365eaedbd8a89b1a7d79e452571ce",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Set plate depth to 52 mm",
+              "trace": {}
+            },
+            "text": "Set plate depth to 52 mm"
+          },
+          {
+            "expected": "refused",
+            "gen10": {
+              "changed_mm": {},
+              "correct": true,
+              "reply": "inner profile must stay inside outer profile",
+              "request_sha256": "1895c8e4ce5e74d4ca14da87d6d67585d25365eaedbd8a89b1a7d79e452571ce",
+              "status": "refused",
+              "text": "Link hole y to plate depth"
+            },
+            "gen11": {
+              "changed_mm": {},
+              "command": "Link hole y to plate depth",
+              "correct": true,
+              "reply": "inner profile must stay inside outer profile",
+              "request_sha256": "1895c8e4ce5e74d4ca14da87d6d67585d25365eaedbd8a89b1a7d79e452571ce",
+              "route": "grammar",
+              "status": "refused",
+              "text": "Link hole y to plate depth",
+              "trace": {}
+            },
+            "text": "Link hole y to plate depth"
+          },
+          {
+            "expected": [
+              "depth",
+              82
+            ],
+            "gen10": {
+              "changed_mm": {
+                "depth": 82.0
+              },
+              "correct": true,
+              "reply": "depth = 82 mm (independent). Review the resulting design.",
+              "request_sha256": "5e1b34a1e361254773484c61d207a581acc8f8d87b0c9b615cf3a7c77f2b1779",
+              "status": "applied",
+              "text": "Set plate depth to 82 mm"
+            },
+            "gen11": {
+              "changed_mm": {
+                "depth": 82.0
+              },
+              "command": "Set plate depth to 82 mm",
+              "correct": true,
+              "reply": "depth = 82 mm (independent). Review the resulting design.",
+              "request_sha256": "5e1b34a1e361254773484c61d207a581acc8f8d87b0c9b615cf3a7c77f2b1779",
+              "route": "grammar",
+              "status": "applied",
+              "text": "Set plate depth to 82 mm",
+              "trace": {}
+            },
+            "text": "Set plate depth to 82 mm"
+          }
+        ]
+      }
+    ],
+    "solids": 17,
+    "turns": 40
+  },
+  "memory": {
+    "full": {
+      "action": 512,
+      "all_heads": 512,
+      "field": 512,
+      "implicit_count": 83,
+      "implicit_field": 83,
+      "reference": 512
+    },
+    "inputs_sha256": "a35d55514438525782c0e4a1f4cdbe0ddee3b68c9446d8c788fda48cab4fc97a",
+    "masked": {
+      "action": 512,
+      "all_heads": 390,
+      "field": 392,
+      "implicit_count": 83,
+      "implicit_field": 8,
+      "reference": 508
+    },
+    "n": 512
+  },
+  "paraphrases": {
+    "gen10": {
+      "correct": 6,
+      "edits": 6,
+      "outcomes": {
+        "applied": 6,
+        "refused": 6
+      },
+      "routes": {
+        "grammar": 12
+      },
+      "wrong_applied": 0
+    },
+    "gen11": {
+      "correct": 9,
+      "edits": 9,
+      "outcomes": {
+        "applied": 9,
+        "ask": 1,
+        "refused": 2
+      },
+      "routes": {
+        "grammar": 8,
+        "neural": 4
+      },
+      "wrong_applied": 0
+    },
+    "n": 12,
+    "overlap": {
+      "new_phrase": 7,
+      "not_tokenized": 4,
+      "same_input": 1
+    },
+    "rows": [
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {
+            "f1_y": -10.0,
+            "f2_y": -10.0,
+            "f3_y": 10.0
+          },
+          "exact": true,
+          "reply": "f1_y = -10 mm (independent). Review the resulting design.",
+          "request_sha256": "d75352cee195288bc8a9c6585b336b61a776dd6023c372150a79464ff68eeb02",
+          "status": "applied",
+          "text": "Actually, make it -1 cm.",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -10.0,
+            "f2_y": -10.0,
+            "f3_y": 10.0
+          },
+          "command": "Actually, make it -1 cm.",
+          "exact": true,
+          "reply": "f1_y = -10 mm (independent). Review the resulting design.",
+          "request_sha256": "d75352cee195288bc8a9c6585b336b61a776dd6023c372150a79464ff68eeb02",
+          "route": "grammar",
+          "status": "applied",
+          "text": "Actually, make it -1 cm.",
+          "trace": {},
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "Actually, make it -1 cm."
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {
+            "f1_y": -10.0,
+            "f2_y": -10.0,
+            "f3_y": 10.0
+          },
+          "exact": true,
+          "reply": "f1_y = -10 mm (independent). Review the resulting design.",
+          "request_sha256": "d75352cee195288bc8a9c6585b336b61a776dd6023c372150a79464ff68eeb02",
+          "status": "applied",
+          "text": "Decrease that by 2 mm",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -10.0,
+            "f2_y": -10.0,
+            "f3_y": 10.0
+          },
+          "command": "Decrease that by 2 mm",
+          "exact": true,
+          "reply": "f1_y = -10 mm (independent). Review the resulting design.",
+          "request_sha256": "d75352cee195288bc8a9c6585b336b61a776dd6023c372150a79464ff68eeb02",
+          "route": "grammar",
+          "status": "applied",
+          "text": "Decrease that by 2 mm",
+          "trace": {},
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "Decrease that by 2 mm"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "status": "refused",
+          "text": "Move it down two millimetres",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_y": -10.0,
+            "f2_y": -10.0,
+            "f3_y": 10.0
+          },
+          "command": "decrease parameter f1_y by 2 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cdecrease parameter f1_y by 2 mm\u201d. f1_y = -10 mm (independent). Review the resulting design.",
+          "request_sha256": "d75352cee195288bc8a9c6585b336b61a776dd6023c372150a79464ff68eeb02",
+          "route": "neural",
+          "status": "applied",
+          "text": "Move it down two millimetres",
+          "trace": {
+            "action": "decrease",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "2 mm",
+            "memory": [
+              "f1_y",
+              null
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "same_input",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "Move it down two millimetres"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "status": "refused",
+          "text": "I meant minus ten on Y",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "set y to -10 mm",
+          "exact": false,
+          "reply": "Interpreted as \u201cset y to -10 mm\u201d. Which 'y'? Choose f1_y, f2_y, f3_y or cancel.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "route": "neural",
+          "status": "ask",
+          "text": "I meant minus ten on Y",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "y",
+            "length": "-10 mm",
+            "memory": [
+              "f1_y",
+              null
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "global"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_y",
+          -10
+        ],
+        "text": "I meant minus ten on Y"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {
+            "f1_diameter": 10.0,
+            "f3_diameter": 10.0
+          },
+          "exact": true,
+          "reply": "f1_diameter = 10 mm (independent). Review the resulting design.",
+          "request_sha256": "424454a546622e309593ac02744548f151d44bd3258fc30f9cb27707511dc86f",
+          "status": "applied",
+          "text": "Set its diameter to 10 mm",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_diameter": 10.0,
+            "f3_diameter": 10.0
+          },
+          "command": "Set its diameter to 10 mm",
+          "exact": true,
+          "reply": "f1_diameter = 10 mm (independent). Review the resulting design.",
+          "request_sha256": "424454a546622e309593ac02744548f151d44bd3258fc30f9cb27707511dc86f",
+          "route": "grammar",
+          "status": "applied",
+          "text": "Set its diameter to 10 mm",
+          "trace": {},
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Set its diameter to 10 mm"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {
+            "f1_diameter": 10.0,
+            "f3_diameter": 10.0
+          },
+          "exact": true,
+          "reply": "f1_diameter = 10 mm (independent). Review the resulting design.",
+          "request_sha256": "424454a546622e309593ac02744548f151d44bd3258fc30f9cb27707511dc86f",
+          "status": "applied",
+          "text": "Change the diameter of the hole to 1 cm",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_diameter": 10.0,
+            "f3_diameter": 10.0
+          },
+          "command": "Change the diameter of the hole to 1 cm",
+          "exact": true,
+          "reply": "f1_diameter = 10 mm (independent). Review the resulting design.",
+          "request_sha256": "424454a546622e309593ac02744548f151d44bd3258fc30f9cb27707511dc86f",
+          "route": "grammar",
+          "status": "applied",
+          "text": "Change the diameter of the hole to 1 cm",
+          "trace": {},
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Change the diameter of the hole to 1 cm"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "status": "refused",
+          "text": "Make the hole 10 mm across",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_diameter": 10.0,
+            "f3_diameter": 10.0
+          },
+          "command": "set parameter f1_diameter to 10 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f1_diameter to 10 mm\u201d. f1_diameter = 10 mm (independent). Review the resulting design.",
+          "request_sha256": "424454a546622e309593ac02744548f151d44bd3258fc30f9cb27707511dc86f",
+          "route": "neural",
+          "status": "applied",
+          "text": "Make the hole 10 mm across",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "diameter",
+            "length": "10 mm",
+            "memory": [
+              "f1_y",
+              null
+            ],
+            "owner": "hole",
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "named"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Make the hole 10 mm across"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "status": "refused",
+          "text": "Can we bring its diameter down to ten?",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {
+            "f1_diameter": 10.0,
+            "f3_diameter": 10.0
+          },
+          "command": "set parameter f1_diameter to 10 mm",
+          "exact": true,
+          "reply": "Interpreted as \u201cset parameter f1_diameter to 10 mm\u201d. f1_diameter = 10 mm (independent). Review the resulting design.",
+          "request_sha256": "424454a546622e309593ac02744548f151d44bd3258fc30f9cb27707511dc86f",
+          "route": "neural",
+          "status": "applied",
+          "text": "Can we bring its diameter down to ten?",
+          "trace": {
+            "action": "set",
+            "checkpoint_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db",
+            "field": "diameter",
+            "length": "10 mm",
+            "memory": [
+              "f1_y",
+              null
+            ],
+            "owner": null,
+            "scores": {
+              "action": 1.0,
+              "field": 1.0,
+              "slot": 1.0
+            },
+            "slot": "last"
+          },
+          "wrong_applied": false
+        },
+        "overlap": "new_phrase",
+        "target": [
+          "f1_diameter",
+          10
+        ],
+        "text": "Can we bring its diameter down to ten?"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "f3_y = 8 mm ({\"offset\": 0.0, \"scale\": -1, \"source\": \"f2_y\"}). Review the resulting design.",
+          "request_sha256": "3680eacfd1c4ae0f188711b78461b679b39dc2e5f83abf86b2c3ca7f03d82782",
+          "status": "applied",
+          "text": "Tie the boss Y to opposite of the window Y",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Tie the boss Y to opposite of the window Y",
+          "exact": true,
+          "reply": "f3_y = 8 mm ({\"offset\": 0.0, \"scale\": -1, \"source\": \"f2_y\"}). Review the resulting design.",
+          "request_sha256": "3680eacfd1c4ae0f188711b78461b679b39dc2e5f83abf86b2c3ca7f03d82782",
+          "route": "grammar",
+          "status": "applied",
+          "text": "Tie the boss Y to opposite of the window Y",
+          "trace": {},
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "Tie the boss Y to opposite of the window Y"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": true,
+          "reply": "f3_y = 8 mm ({\"offset\": 0.0, \"scale\": -1.0, \"source\": \"f2_y\"}). Review the resulting design.",
+          "request_sha256": "854056dbcbc58828716f018456ace029a193eb80eeaf4267f8c10f0ee3883056",
+          "status": "applied",
+          "text": "Set f3_y to -1 * f2_y",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Set f3_y to -1 * f2_y",
+          "exact": true,
+          "reply": "f3_y = 8 mm ({\"offset\": 0.0, \"scale\": -1.0, \"source\": \"f2_y\"}). Review the resulting design.",
+          "request_sha256": "854056dbcbc58828716f018456ace029a193eb80eeaf4267f8c10f0ee3883056",
+          "route": "grammar",
+          "status": "applied",
+          "text": "Set f3_y to -1 * f2_y",
+          "trace": {},
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "Set f3_y to -1 * f2_y"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "status": "refused",
+          "text": "Keep the boss as far from the centerline as the window, on the other side",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "Keep the boss as far from the centerline as the window, on the other side",
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Give exactly one length for a conversational edit.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "route": "grammar",
+          "status": "refused",
+          "text": "Keep the boss as far from the centerline as the window, on the other side",
+          "trace": {
+            "declined": "Give exactly one length for a conversational edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "Keep the boss as far from the centerline as the window, on the other side"
+      },
+      {
+        "context": [
+          "Set the hole Y to -8 mm"
+        ],
+        "gen10": {
+          "changed_mm": {},
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "status": "refused",
+          "text": "From now on mirror the window's Y for the boss",
+          "wrong_applied": false
+        },
+        "gen11": {
+          "changed_mm": {},
+          "command": "From now on mirror the window's Y for the boss",
+          "exact": false,
+          "reply": "Use set \u2026 to \u2026, increase/decrease \u2026 by \u2026, link \u2026 to \u2026, unlink \u2026 or undo. Give exactly one length for a conversational edit.",
+          "request_sha256": "22de1f6090af29c5f33bb2b2d01783dedeabc5370391961c43128d9b01c559ef",
+          "route": "grammar",
+          "status": "refused",
+          "text": "From now on mirror the window's Y for the boss",
+          "trace": {
+            "declined": "Give exactly one length for a conversational edit."
+          },
+          "wrong_applied": false
+        },
+        "overlap": "not_tokenized",
+        "target": [
+          "f3_y",
+          {
+            "offset": 0,
+            "scale": -1,
+            "source": "f2_y"
+          }
+        ],
+        "text": "From now on mirror the window's Y for the boss"
+      }
+    ],
+    "valid": 12
+  },
+  "scope": "AI-written development cases on reviewed graphs. Synthetic training and raw memory probes.",
+  "training": {
+    "losses": [
+      2.53848,
+      0.451104,
+      0.103474,
+      0.053546,
+      0.032332,
+      0.034522,
+      0.015248,
+      0.019446,
+      0.032762
+    ],
+    "n": 12000,
+    "parameters": 54541,
+    "seed": 11041,
+    "training_sha256": "711d179fb3325236918d02b360bcdedcc7609dc4dd3a39f298bf0e39153299ce",
+    "weights_sha256": "3289c67756d46d217342a752378c2f95f5567f7feb83c8049491c51cca4c99db"
+  }
+}
