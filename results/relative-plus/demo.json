@@ -1,0 +1,58 @@
+{
+  "bindings": [
+    {
+      "mention": 1,
+      "mm": 120.0,
+      "parameter": "width",
+      "source": "120 mm"
+    },
+    {
+      "mention": 2,
+      "mm": 80.0,
+      "parameter": "depth",
+      "source": "80 mm"
+    },
+    {
+      "mention": 3,
+      "mm": 8.0,
+      "parameter": "thickness",
+      "source": "8 mm"
+    },
+    {
+      "mention": 4,
+      "mm": 7.0,
+      "parameter": "diameter",
+      "source": "7 mm"
+    },
+    {
+      "mention": 5,
+      "mm": 15.0,
+      "parameter": "x",
+      "source": "15 mm"
+    },
+    {
+      "mention": 6,
+      "mm": 12.0,
+      "parameter": "y",
+      "source": "12 mm"
+    }
+  ],
+  "request": {
+    "edits": [],
+    "parameters": {
+      "depth": 80.0,
+      "diameter": 7.0,
+      "thickness": 8.0,
+      "width": 120.0,
+      "x": 15.0,
+      "y": 12.0
+    },
+    "pattern": {
+      "mirror": "both",
+      "x_from": "left",
+      "y_from": "bottom"
+    }
+  },
+  "score": 0.9965471625328064,
+  "warnings": []
+}

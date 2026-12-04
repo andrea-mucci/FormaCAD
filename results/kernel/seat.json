@@ -1,0 +1,9 @@
+{
+  "maximum_relative_difference": 0.0,
+  "records_sha256": "59177e09bc86a5dd5d1bd4ccff42516b6984d825f30baf0938e79efb87e5d1b1",
+  "requests": 96,
+  "sources": {
+    "seat": 96
+  },
+  "states": 192
+}

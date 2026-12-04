@@ -1,0 +1,42 @@
+{
+  "edits": [
+    {
+      "h1_diameter": 8
+    },
+    {
+      "h1_mouth": 15
+    },
+    {
+      "h1_recess": 6
+    }
+  ],
+  "holes": [
+    {
+      "diameter": "h1_diameter",
+      "kind": "counterbore",
+      "mouth": "h1_mouth",
+      "recess": "h1_recess",
+      "x": "h1_x",
+      "y": "h1_y"
+    },
+    {
+      "diameter": "h1_diameter",
+      "kind": "countersink",
+      "mouth": "h1_mouth",
+      "x": "h2_x",
+      "y": "h2_y"
+    }
+  ],
+  "parameters": {
+    "depth": 80.0,
+    "h1_diameter": 6.0,
+    "h1_mouth": 13.0,
+    "h1_recess": 4.0,
+    "h1_x": -28.0,
+    "h1_y": 12.0,
+    "h2_x": 25.0,
+    "h2_y": -10.0,
+    "thickness": 14.0,
+    "width": 120.0
+  }
+}

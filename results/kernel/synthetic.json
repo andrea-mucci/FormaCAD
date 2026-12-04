@@ -1,0 +1,9 @@
+{
+  "maximum_relative_difference": 0.0,
+  "records_sha256": "6a4ec2ffd8d8e72e13fe8a03d49936c757c01e7c988a967eed04b26640ce8c18",
+  "requests": 192,
+  "sources": {
+    "synthetic": 192
+  },
+  "states": 384
+}

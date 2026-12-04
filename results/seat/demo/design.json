@@ -1,0 +1,208 @@
+{
+  "final": "cut1",
+  "metadata": {
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "circle",
+            "h1_x",
+            "h1_y",
+            "h1_mouth/2+0.005",
+            "h1_mouth/2+0.005"
+          ],
+          [
+            "circle",
+            "h2_x",
+            "h2_y",
+            "h1_mouth/2+0.005",
+            "h1_mouth/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "h1_mouth/2-h1_diameter/2-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "h1_recess-0.01",
+        "reason": "recess too shallow",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-h1_recess-0.01",
+        "reason": "recess leaves insufficient through-hole wall",
+        "type": "positive"
+      },
+      {
+        "expression": "h1_mouth/2-h1_diameter/2-0.01",
+        "reason": "mouth must exceed bore radius by more than 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "(h1_mouth/2-h1_diameter/2)-0.01",
+        "reason": "recess too shallow",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-(h1_mouth/2-h1_diameter/2)-0.01",
+        "reason": "recess leaves insufficient through-hole wall",
+        "type": "positive"
+      },
+      {
+        "expression": "depth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "h1_diameter-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "h1_mouth-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "h1_recess-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      },
+      {
+        "expression": "width-0.01",
+        "reason": "length must exceed 0.01 mm",
+        "type": "positive"
+      }
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "d": "depth",
+      "h": "thickness",
+      "id": "plate",
+      "op": "box",
+      "w": "width",
+      "x": "-width/2",
+      "y": "-depth/2",
+      "z": 0
+    },
+    {
+      "angle": 360,
+      "id": "profile0",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "h1_diameter/2",
+            -1
+          ],
+          [
+            "h1_diameter/2",
+            "thickness-h1_recess"
+          ],
+          [
+            "h1_mouth/2",
+            "thickness-h1_recess"
+          ],
+          [
+            "h1_mouth/2",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "h1_x",
+      "y": "h1_y",
+      "z": 0
+    },
+    {
+      "a": "plate",
+      "b": "profile0",
+      "id": "cut0",
+      "op": "cut"
+    },
+    {
+      "angle": 360,
+      "id": "profile1",
+      "loops": [
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            "h1_diameter/2",
+            -1
+          ],
+          [
+            "h1_diameter/2",
+            "thickness-(h1_mouth/2-h1_diameter/2)"
+          ],
+          [
+            "h1_mouth/2+(h1_mouth/2-h1_diameter/2)/(h1_mouth/2-h1_diameter/2)",
+            "thickness+1"
+          ],
+          [
+            0,
+            "thickness+1"
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "op": "revolve",
+      "plane": "XZ",
+      "x": "h2_x",
+      "y": "h2_y",
+      "z": 0
+    },
+    {
+      "a": "cut0",
+      "b": "profile1",
+      "id": "cut1",
+      "op": "cut"
+    }
+  ],
+  "parameters": {
+    "depth": 80.0,
+    "h1_diameter": 6.0,
+    "h1_mouth": 13.0,
+    "h1_recess": 4.0,
+    "h1_x": -28.0,
+    "h1_y": 12.0,
+    "h2_x": 25.0,
+    "h2_y": -10.0,
+    "thickness": 14.0,
+    "width": 120.0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "groups": {
+    "order": {
+      "both": 36,
+      "compiled": 36,
+      "correct_no_warning": 24,
+      "edited": 36,
+      "exact": 36,
+      "no_warning": 24,
+      "nominal": 36,
+      "total": 36
+    },
+    "wording": {
+      "both": 0,
+      "compiled": 1,
+      "correct_no_warning": 0,
+      "edited": 0,
+      "exact": 0,
+      "no_warning": 0,
+      "nominal": 0,
+      "total": 36
+    }
+  },
+  "scores_sha256": "fdab5a3855a12c659b108fa67ba2ac9d3c5c469f7628cd45b0c43c4b65b41439",
+  "source_states": 144
+}

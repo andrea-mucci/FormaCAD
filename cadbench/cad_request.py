@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-from . import binding, placement, position
+from . import binding, placement, position, position_plus, relative, relative_plus, machining, seat
 from .hybrid import describe, export_request
 from .language import ROOT, load_policy
 
@@ -22,7 +22,49 @@ def route(prompt):
         "counterbored",
         "countersunk",
     }:
-        raise ValueError("Use the structured machining compiler for stepped and conical seats.")
+        return "seat"
+    if (
+        "quarter" not in words
+        and not words
+        & {
+            "slot",
+            "slots",
+            "elongated",
+            "post",
+            "posts",
+            "peg",
+            "pegs",
+            "boss",
+            "studs",
+            "pocket",
+            "disk",
+            "disc",
+        }
+        and (
+            words
+            & {
+                "edge",
+                "edges",
+                "inset",
+                "insets",
+                "inward",
+                "mirror",
+                "mirrored",
+                "reflect",
+                "reflected",
+                "symmetric",
+                "symmetrical",
+                "reversing",
+                "symmetry",
+                "offset",
+                "offsets",
+            }
+            or ("from" in words and bool(words & {"left", "right", "top", "bottom"}))
+            or {"leave", "between"} <= words
+            or {"center", "based"} <= words
+        )
+    ):
+        return "relative"
     if words & {"coordinate", "coordinates"} and "quarter" not in words:
         return "position"
     if words & {"slot", "slots", "elongated"} or re.search(r"[+-]\s*\d", prompt):
@@ -34,10 +76,15 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
-    if kind == "position":
-        return dict(
-            mode=kind, prompt=prompt, review_required=True, **position.load().inspect(prompt)
-        )
+    if kind in ("position", "position-original", "relative", "relative-original", "seat"):
+        parser = {
+            "position": position_plus,
+            "position-original": position,
+            "relative": relative_plus,
+            "relative-original": relative,
+            "seat": seat,
+        }[kind]
+        return dict(mode=kind, prompt=prompt, review_required=True, **parser.load().inspect(prompt))
     old, _ = load_policy(ROOT / "weights/language.pt", binding.PREVIOUS / "policy.json")
     r = binding.predict(binding.load(), old, prompt)
     issues = []
@@ -55,8 +102,13 @@ def review(proposal, folder):
     source = folder / "proposal.json"
     source.write_text(json.dumps(proposal, indent=2) + "\n")
     page = folder / "review.html"
-    if proposal["mode"] == "position":
-        template = (ROOT / "scripts/position-review.html").read_text()
+    if proposal["mode"] != "binding":
+        page_name = (
+            "feature-review.html"
+            if proposal["mode"] in ("seat", "relative", "relative-original")
+            else "position-review.html"
+        )
+        template = (ROOT / "scripts" / page_name).read_text()
         data = json.dumps(proposal, allow_nan=False).replace("<", "\\u003c")
         page.write_text(template.replace("/*PROPOSAL*/", data))
     else:
@@ -68,14 +120,15 @@ def review(proposal, folder):
 
 
 def export_reviewed(r, out, edits):
-    if "openings" in r:
+    if any(key in r for key in ("openings", "holes", "pattern")):
+        compiler = relative if "pattern" in r else machining if "holes" in r else placement
         request = dict(r, edits=list(r.get("edits", [])))
         for command in edits:
             key, value = command.split("=", 1)
             if key not in r["parameters"]:
                 raise ValueError("Unknown placement parameter.")
             request["edits"].append({key: float(value)})
-        return placement.export(request, out)
+        return compiler.export(request, out)
     tokens, values = r["tokens"], r["values"]
     return export_request(
         dict(
@@ -94,7 +147,19 @@ def main():
     sub = p.add_subparsers(dest="action", required=True)
     q = sub.add_parser("propose")
     q.add_argument("prompt")
-    q.add_argument("--mode", choices=["auto", "binding", "position"], default="auto")
+    q.add_argument(
+        "--mode",
+        choices=[
+            "auto",
+            "binding",
+            "position",
+            "position-original",
+            "relative",
+            "relative-original",
+            "seat",
+        ],
+        default="auto",
+    )
     q.add_argument("--output", type=Path, required=True)
     e = sub.add_parser("export")
     e.add_argument("reviewed", type=Path)

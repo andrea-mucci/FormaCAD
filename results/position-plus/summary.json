@@ -1,0 +1,48 @@
+{
+  "fresh_sha256": "f3efc8823f807da1008afcf0c71debc4eb14f3727b585a2ea9c2cc3474ebf973",
+  "groups": {
+    "fresh": {
+      "both": 20,
+      "compiled": 21,
+      "exact": 20,
+      "gains": 6,
+      "losses": 1,
+      "no_warning": 3,
+      "nominal": 20,
+      "original": 15,
+      "total": 24,
+      "wrong_without_warning": 0
+    },
+    "order": {
+      "both": 60,
+      "compiled": 60,
+      "exact": 60,
+      "gains": 0,
+      "losses": 0,
+      "no_warning": 20,
+      "nominal": 60,
+      "original": 60,
+      "total": 60,
+      "wrong_without_warning": 0
+    },
+    "wording": {
+      "both": 60,
+      "compiled": 60,
+      "exact": 60,
+      "gains": 48,
+      "losses": 0,
+      "no_warning": 60,
+      "nominal": 60,
+      "original": 12,
+      "total": 60,
+      "wrong_without_warning": 0
+    }
+  },
+  "overlapping_normalized_clauses": {
+    "fresh": 0,
+    "order": 0,
+    "wording": 0
+  },
+  "scores": "8654ffe16c255950380807e7d0f31a6b22d5266d1884df6bed78c97e7ee694ca",
+  "weights": "b371b10c1392c473f067bdc8f70f51b97ebd49bc7b53cbe290ea458209d98f1e"
+}

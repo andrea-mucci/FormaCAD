@@ -63,5 +63,5 @@ class BindingTests(unittest.TestCase):
     def test_routing(self):
         self.assertEqual(route(DEMO), "position")
         self.assertEqual(route("Four holes at quarter spans on X and Y"), "binding")
-        with self.assertRaises(ValueError):
-            route("Plate with countersunk holes")
+        self.assertEqual(route("Plate with countersunk holes"), "seat")
+        self.assertEqual(route("Mirror holes from the left edge"), "relative")

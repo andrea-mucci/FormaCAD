@@ -1,0 +1,66 @@
+{
+  "groups": {
+    "order": {
+      "both": 44,
+      "compiled": 45,
+      "correct_no_warning": 20,
+      "edited": 44,
+      "exact": 44,
+      "no_warning": 20,
+      "nominal": 44,
+      "total": 48
+    },
+    "order_independent": {
+      "both": 22,
+      "compiled": 22,
+      "correct_no_warning": 12,
+      "edited": 22,
+      "exact": 22,
+      "no_warning": 12,
+      "nominal": 22,
+      "total": 24
+    },
+    "order_shared": {
+      "both": 22,
+      "compiled": 23,
+      "correct_no_warning": 8,
+      "edited": 22,
+      "exact": 22,
+      "no_warning": 8,
+      "nominal": 22,
+      "total": 24
+    },
+    "wording": {
+      "both": 22,
+      "compiled": 22,
+      "correct_no_warning": 0,
+      "edited": 22,
+      "exact": 21,
+      "no_warning": 0,
+      "nominal": 22,
+      "total": 48
+    },
+    "wording_independent": {
+      "both": 10,
+      "compiled": 10,
+      "correct_no_warning": 0,
+      "edited": 10,
+      "exact": 10,
+      "no_warning": 0,
+      "nominal": 10,
+      "total": 24
+    },
+    "wording_shared": {
+      "both": 12,
+      "compiled": 12,
+      "correct_no_warning": 0,
+      "edited": 12,
+      "exact": 11,
+      "no_warning": 0,
+      "nominal": 12,
+      "total": 24
+    }
+  },
+  "scores_sha256": "c3e7d19a03beff7c1db144ced5f01b539df736948852b93f44bec3a22667f32b",
+  "states": 192
+}

@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review editable CAD geometry</title>
+<style>
+*{box-sizing:border-box}body{max-width:1190px;margin:auto;padding:4vw;background:#f1f5f5;color:#182f40;font:16px/1.5 system-ui}h1{font-size:clamp(29px,4vw,48px);line-height:1.08;letter-spacing:-.04em;margin:.3em 0}h2{font-size:18px}small{font-weight:700;color:#007160;letter-spacing:.12em}section{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}aside,article{background:white;padding:22px;border-radius:14px;border:1px solid #cedadb}aside{align-self:start;position:sticky;top:10px}svg{background:#132f43;border-radius:9px;width:100%}label{display:flex;justify-content:space-between;align-items:center;margin:.55em 0;gap:8px}select,input,button{font:inherit;padding:.35em;border:1px solid #92a8b2;border-radius:6px;max-width:58%}input[type=number]{width:8em}button{max-width:100%;padding:.7em 1em;color:white;background:#006c60;cursor:pointer}button:disabled{opacity:.5}#warnings,#errors{color:#953414}#prompt{max-width:86ch}hr{border:0;border-top:1px solid #d5dfe0;margin:20px 0}summary{cursor:pointer}code{font-size:14px}@media(max-width:780px){section{display:flex;flex-direction:column}aside{position:static}body{padding:15px}}
+</style>
+<small>CAD DESIGN REVIEW &nbsp; / &nbsp; MILLIMETRES</small><h1 id="title"></h1><p id="prompt"></p><p id="warnings"></p>
+<section><aside><svg id="plan" viewBox="0 0 500 330" role="img" aria-label="Top view of the plate"></svg>
+<p>Top view, with positive X to the right and positive Y up. Centers are measured from the plate center.</p><div id="centers"></div>
+<p id="errors" role="status"></p><label><input type="checkbox" id="confirm">I checked the dimensions, placement and links.</label><button id="save" disabled>Download reviewed design</button>
+<p>The preview checks basic dimensions. Run the project export command to rebuild and verify the solid.</p></aside>
+<article><div id="fields"></div><hr><details><summary>Original model assignments</summary><div id="sources"></div></details></article></section>
+<script>
+const q=/*PROPOSAL*/,r=structuredClone(q.request),p=r.parameters,k=r.pattern,$=id=>document.getElementById(id);
+const add=(parent,tag,text='')=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+const fixed=n=>Number(n.toFixed(4)),fields=$('fields'),used=()=>new Set(['width','depth','thickness',...r.holes.flatMap(h=>Object.values(h))]);
+$('title').textContent=k?'Review offsets and symmetry':'Review hole profiles and shared sizes';
+$('prompt').textContent=q.prompt;$('warnings').textContent=q.warnings.join(' ');
+for(const b of q.bindings)add($('sources'),'p',b.source+' → '+b.parameter+' ('+b.mm+' mm)');
+function change(){ $('confirm').checked=false;draw() }
+function number(key,name){const e=add(add(fields,'label',name),'input');e.type='number';e.step='any';e.value=p[key];e.oninput=()=>{p[key]=e.valueAsNumber;change()}}
+function select(name,obj,key,opts,refresh=false){const s=add(add(fields,'label',name),'select');for(const [v,t] of Object.entries(opts)){const o=add(s,'option',t);o.value=v}s.value=obj[key];s.onchange=()=>{obj[key]=s.value;if(refresh)form();change()}}
+function form(){
+ fields.replaceChildren();add(fields,'h2','Plate');for(const a of ['width','depth','thickness'])number(a,a);
+ if(k){
+  add(fields,'hr');add(fields,'h2','Hole pattern');
+  number('diameter','Through diameter');
+  select('X origin',k,'x_from',{left:'Left edge',right:'Right edge',center:'Center'});
+  number('x','X distance');select('Y origin',k,'y_from',{bottom:'Bottom edge',top:'Top edge',center:'Center'});number('y','Y distance');
+  select('Repeat',k,'mirror',{none:'Single hole',x:'Left and right',y:'Top and bottom',both:'All four positions'});
+  add(fields,'p','Edge distances run inward. Center offsets are signed. Change plate width or depth to see which distances stay fixed.');
+ }else{
+  add(fields,'p','A shared parameter controls every field assigned to it. Select a separate name to break a link.');
+  r.holes.forEach((h,i)=>{
+   add(fields,'hr');add(fields,'h2','Opening '+(i+1));
+   const profile={type:h.kind==='counterbore'?'flat':h.recess?'depth':'angle'};
+   const s=add(add(fields,'label','Profile'),'select');
+   for(const [v,t] of Object.entries({flat:'Counterbore',depth:'Depth-driven countersink',angle:'90° countersink'})){const o=add(s,'option',t);o.value=v}
+   s.value=profile.type;s.onchange=()=>{h.kind=s.value==='flat'?'counterbore':'countersink';if(s.value==='angle')delete h.recess;else if(!h.recess){h.recess='h'+(i+1)+'_recess';p[h.recess]??=(p[h.mouth]-p[h.diameter])/2}form();change()};
+   number(h.x,'Center X');number(h.y,'Center Y');
+   for(const [key,title] of [['diameter','Through diameter'],['mouth','Mouth diameter'],['recess','Recess depth']]){
+    if(!(key in h))continue;
+    const own='h'+(i+1)+'_'+key;
+    const opts=Object.fromEntries([...new Set([own,h[key],...r.holes.slice(0,i).map(z=>z[key]).filter(Boolean)])].map(v=>[v,v]));
+    const control=add(add(fields,'label',title+' uses'),'select');
+    for(const [v,t] of Object.entries(opts)){const o=add(control,'option',t);o.value=v}
+    control.value=h[key];control.onchange=()=>{p[control.value]??=p[h[key]];h[key]=control.value;form();change()};
+   }
+  });
+  add(fields,'hr');add(fields,'h2','Profile dimensions');
+  for(const a of Object.keys(p))if(used().has(a)&&/_(diameter|mouth|recess)$/.test(a))number(a,a);
+ }
+}
+function holes(){
+ if(!k)return r.holes.map(h=>({x:p[h.x],y:p[h.y],d:p[h.diameter],m:p[h.mouth],z:h.recess?p[h.recess]:(p[h.mouth]-p[h.diameter])/2,flat:h.kind==='counterbore'}));
+ const x=k.x_from==='center'?p.x:(k.x_from==='left'?1:-1)*(p.x-p.width/2);
+ const y=k.y_from==='center'?p.y:(k.y_from==='bottom'?1:-1)*(p.y-p.depth/2);
+ return (['x','both'].includes(k.mirror)?[x,-x]:[x]).flatMap(a=>(['y','both'].includes(k.mirror)?[y,-y]:[y]).map(b=>({x:a,y:b,d:p.diameter,m:p.diameter})));
+}
+function request(){return {...r,parameters:Object.fromEntries(Object.entries(p).filter(([a])=>k||used().has(a)))}}
+function draw(){
+ const list=holes(),w=p.width,d=p.depth,t=p.thickness;
+ let ok=Object.values(request().parameters).every(n=>Number.isFinite(n)&&Math.abs(n)<=1000)&&Math.min(w,d,t)>.01;
+ if(k)ok=ok&&(k.x_from==='center'||p.x>0)&&(k.y_from==='center'||p.y>0);
+ const s=ok?Math.min(440/w,270/d):1;
+ let svg=ok?'<rect x="'+(250-w*s/2)+'" y="'+(165-d*s/2)+'" width="'+w*s+'" height="'+d*s+'" fill="#b9e3df"/><path d="M15 165H485M250 15V315" stroke="#64858d" stroke-dasharray="4 5"/>':'';
+ $('centers').replaceChildren();
+ list.forEach((h,i)=>{
+  ok=ok&&h.d>.01&&Math.abs(h.x)+h.m/2+.01<w/2&&Math.abs(h.y)+h.m/2+.01<d/2&&list.slice(0,i).every(b=>Math.hypot(h.x-b.x,h.y-b.y)>(h.m+b.m)/2+.01);
+  if(!k)ok=ok&&h.m>h.d+.02&&h.z>.01&&h.z<t-.01;
+  const x=250+s*h.x,y=165-s*h.y;
+  if(Number.isFinite(x+y+h.m+h.d)&&h.m>0&&h.d>0)svg+='<circle cx="'+x+'" cy="'+y+'" r="'+s*h.m/2+'" fill="#db9c4a"/><circle cx="'+x+'" cy="'+y+'" r="'+s*h.d/2+'" fill="#132f43"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="white" stroke="#132f43" stroke-width="3" paint-order="stroke">'+(i+1)+'</text>';
+  const profile=k?'':(h.flat?' · Flat shoulder':' · '+fixed(360/Math.PI*Math.atan2(h.m-h.d,2*h.z))+'° included angle')+' · depth '+fixed(h.z);
+  add($('centers'),'div',(i+1)+' · ('+fixed(h.x)+', '+fixed(h.y)+') · through Ø'+fixed(h.d)+(k?'':' · mouth Ø'+fixed(h.m))+profile);
+ });
+ $('plan').innerHTML=svg;$('errors').textContent=ok?'':'Check positive dimensions, edge distances, hole separation and recess depth.';
+ $('save').disabled=!ok||!$('confirm').checked;
+}
+$('confirm').onchange=draw;
+$('save').onclick=()=>{if($('save').disabled)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(request(),null,2)],{type:'application/json'}));a.download='reviewed.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+form();draw();
+</script></html>

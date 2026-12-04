@@ -133,6 +133,17 @@ def main():
                 "position",
                 "position_data",
                 "position_eval",
+                "kernel_data",
+                "position_plus",
+                "position_plus_eval",
+                "relative",
+                "relative_data",
+                "relative_eval",
+                "relative_plus",
+                "relative_plus_eval",
+                "seat",
+                "seat_data",
+                "seat_eval",
             )
         }
         require(actual - later == set(files), "implementation file set changed")

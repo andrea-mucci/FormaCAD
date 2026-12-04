@@ -1,5 +1,7 @@
 # Editable counterbores and countersinks
 
+See the [newer release](FEATURES.md) for neural machining, edge-relative placement and the current default models. This page describes the earlier implementation.
+
 Open the [FreeCAD plate](results/machining/part.FCStd), select **Dimensions**, change **Param_bore** from 6 to 8 mm and recompute. All five through holes widen. The two lower outer seats keep their 90° included angle, so their recesses become 1 mm shallower. The central seat keeps its depth and changes angle. The upper pair retains flat shoulders. Compare with [the edited STEP](results/machining/edit-1.step).
 
 The [compiler](cadbench/machining.py) uses structured input. These operations are separate from the neural language benchmark. The [example](results/machining/request.json) produces a centered rectangular plate with five independently placed cut tools. Each tool is a full revolution of an expression-driven XZ section. The example has five fully constrained sketches and 108 constraints in total.

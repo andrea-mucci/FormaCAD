@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Describe eight editable parts</title><style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#123449;background:#eff5f5;margin:auto;max-width:1040px;padding:4vw}h1{font-size:clamp(30px,5vw,52px);line-height:1.1}h2{margin:0}article,footer{background:white;border:1px solid #d7e1e3;padding:20px;border-radius:14px;margin:20px 0}article{display:grid;grid-template-columns:36% 1fr;gap:25px}svg{width:100%;background:#123449;border-radius:10px}textarea,input,button{font:inherit;padding:.5em}textarea{display:block;width:100%;min-height:120px}button{background:#07695c;color:white;border:none;border-radius:7px}button:disabled{opacity:.5}label{display:block;margin:12px 0}small{color:#07695c;font-weight:bold;letter-spacing:.09em}@media(max-width:680px){article{display:block}svg{max-height:240px}}
+</style><small>VOLUNTARY CAD LANGUAGE STUDY</small><h1>How would you describe these parts?</h1>
+<p>Write original English requests in your own words, without AI, model suggestions or another writer. Describe any subset. Use each independent measurement once with its unit. Explain links in words. Spell out counts. For machined parts use one sentence per plate or hole. Avoid personal or confidential information.</p>
+<p>These top views show X increasing right and Y increasing up. Coordinates start at the plate center unless an edge distance is specified. Holes go through. Gold rings mark wider top recesses. Describe how the holes should move or resize together.</p>
+<p>Nothing is sent automatically. Drafts disappear on reload or close. Download and inspect your file before choosing whether to share it privately with the project owner.</p>
+<!--CARDS-->
+<footer><h2>Download your replies</h2><label>Study alias (3–32 letters, digits, underscores or hyphens) <input id="alias" maxlength="32" autocomplete="off"></label>
+<label><input type="checkbox" id="human"> I wrote these descriptions myself without AI assistance.</label>
+<label><input type="checkbox" id="consent"> I voluntarily allow private local evaluation and aggregate reporting only. No model training or publication of my descriptions.</label>
+<button id="save" disabled>Download JSONL</button> <output aria-live="polite"></output></footer>
+<script>
+const el=id=>document.getElementById(id),fields=[...document.querySelectorAll('textarea')];
+function rows(){return fields.filter(f=>f.value.trim()).map(f=>({id:f.dataset.id,author_id:el('alias').value.trim(),prompt:f.value.trim(),human_authored:el('human').checked,consent_local_evaluation:el('consent').checked}))}
+function refresh(){const a=rows();el('save').disabled=!(a.length&&/^[A-Za-z0-9_-]{3,32}$/.test(a[0].author_id)&&a[0].human_authored&&a[0].consent_local_evaluation);document.querySelector('output').textContent=a.length+' of eight answered'}
+document.addEventListener('input',e=>{if(fields.includes(e.target)||e.target===el('alias')){el('human').checked=false;el('consent').checked=false}refresh()});
+el('save').onclick=()=>{refresh();if(el('save').disabled)return;const a=document.createElement('a');a.download='features-'+rows()[0].author_id+'.jsonl';a.href=URL.createObjectURL(new Blob([rows().map(r=>JSON.stringify(r)).join('\n')+'\n'],{type:'application/x-ndjson'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};refresh()
+</script></html>

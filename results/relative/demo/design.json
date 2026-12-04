@@ -1,0 +1,190 @@
+{
+  "final": "plate",
+  "metadata": {
+    "guards": [
+      {
+        "profiles": [
+          [
+            "rect",
+            0,
+            0,
+            "width/2-0.005",
+            "depth/2-0.005"
+          ],
+          [
+            "circle",
+            "(x-width/2)",
+            "(y-depth/2)",
+            "diameter/2+0.005",
+            "diameter/2+0.005"
+          ],
+          [
+            "circle",
+            "(x-width/2)",
+            "-(y-depth/2)",
+            "diameter/2+0.005",
+            "diameter/2+0.005"
+          ],
+          [
+            "circle",
+            "-(x-width/2)",
+            "(y-depth/2)",
+            "diameter/2+0.005",
+            "diameter/2+0.005"
+          ],
+          [
+            "circle",
+            "-(x-width/2)",
+            "-(y-depth/2)",
+            "diameter/2+0.005",
+            "diameter/2+0.005"
+          ]
+        ],
+        "type": "nested"
+      },
+      {
+        "expression": "width-0.01",
+        "reason": "expected a positive length or edge distance",
+        "type": "positive"
+      },
+      {
+        "expression": "depth-0.01",
+        "reason": "expected a positive length or edge distance",
+        "type": "positive"
+      },
+      {
+        "expression": "thickness-0.01",
+        "reason": "expected a positive length or edge distance",
+        "type": "positive"
+      },
+      {
+        "expression": "diameter-0.01",
+        "reason": "expected a positive length or edge distance",
+        "type": "positive"
+      },
+      {
+        "expression": "x-0.01",
+        "reason": "expected a positive length or edge distance",
+        "type": "positive"
+      },
+      {
+        "expression": "y-0.01",
+        "reason": "expected a positive length or edge distance",
+        "type": "positive"
+      }
+    ],
+    "units": "mm"
+  },
+  "nodes": [
+    {
+      "h": "thickness",
+      "id": "plate",
+      "loops": [
+        [
+          [
+            "-width/2",
+            "-depth/2"
+          ],
+          [
+            "width/2",
+            "-depth/2"
+          ],
+          [
+            "width/2",
+            "depth/2"
+          ],
+          [
+            "-width/2",
+            "depth/2"
+          ],
+          [
+            "-width/2",
+            "-depth/2"
+          ]
+        ],
+        [
+          [
+            "(x-width/2)+diameter/2",
+            "(y-depth/2)"
+          ],
+          [
+            "(x-width/2)",
+            "(y-depth/2)+diameter/2",
+            "(x-width/2)-diameter/2",
+            "(y-depth/2)"
+          ],
+          [
+            "(x-width/2)",
+            "(y-depth/2)-diameter/2",
+            "(x-width/2)+diameter/2",
+            "(y-depth/2)"
+          ]
+        ],
+        [
+          [
+            "(x-width/2)+diameter/2",
+            "-(y-depth/2)"
+          ],
+          [
+            "(x-width/2)",
+            "-(y-depth/2)+diameter/2",
+            "(x-width/2)-diameter/2",
+            "-(y-depth/2)"
+          ],
+          [
+            "(x-width/2)",
+            "-(y-depth/2)-diameter/2",
+            "(x-width/2)+diameter/2",
+            "-(y-depth/2)"
+          ]
+        ],
+        [
+          [
+            "-(x-width/2)+diameter/2",
+            "(y-depth/2)"
+          ],
+          [
+            "-(x-width/2)",
+            "(y-depth/2)+diameter/2",
+            "-(x-width/2)-diameter/2",
+            "(y-depth/2)"
+          ],
+          [
+            "-(x-width/2)",
+            "(y-depth/2)-diameter/2",
+            "-(x-width/2)+diameter/2",
+            "(y-depth/2)"
+          ]
+        ],
+        [
+          [
+            "-(x-width/2)+diameter/2",
+            "-(y-depth/2)"
+          ],
+          [
+            "-(x-width/2)",
+            "-(y-depth/2)+diameter/2",
+            "-(x-width/2)-diameter/2",
+            "-(y-depth/2)"
+          ],
+          [
+            "-(x-width/2)",
+            "-(y-depth/2)-diameter/2",
+            "-(x-width/2)+diameter/2",
+            "-(y-depth/2)"
+          ]
+        ]
+      ],
+      "op": "extrude",
+      "z": 0
+    }
+  ],
+  "parameters": {
+    "depth": 80.0,
+    "diameter": 7.0,
+    "thickness": 8.0,
+    "width": 120.0,
+    "x": 15.0,
+    "y": 12.0
+  }
+}

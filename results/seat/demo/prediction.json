@@ -1,0 +1,149 @@
+{
+  "bindings": [
+    {
+      "clause": 1,
+      "field": "width",
+      "mention": 1,
+      "mm": 120.0,
+      "parameter": "width",
+      "shared": false,
+      "source": "120 mm"
+    },
+    {
+      "clause": 1,
+      "field": "depth",
+      "mention": 2,
+      "mm": 80.0,
+      "parameter": "depth",
+      "shared": false,
+      "source": "80 mm"
+    },
+    {
+      "clause": 1,
+      "field": "thickness",
+      "mention": 3,
+      "mm": 14.0,
+      "parameter": "thickness",
+      "shared": false,
+      "source": "14 mm"
+    },
+    {
+      "clause": 2,
+      "field": "x",
+      "mention": 1,
+      "mm": -28.0,
+      "parameter": "h1_x",
+      "shared": false,
+      "source": "-28 mm"
+    },
+    {
+      "clause": 2,
+      "field": "y",
+      "mention": 2,
+      "mm": 12.0,
+      "parameter": "h1_y",
+      "shared": false,
+      "source": "12 mm"
+    },
+    {
+      "clause": 2,
+      "field": "diameter",
+      "mention": 3,
+      "mm": 6.0,
+      "parameter": "h1_diameter",
+      "shared": false,
+      "source": "6 mm"
+    },
+    {
+      "clause": 2,
+      "field": "mouth",
+      "mention": 4,
+      "mm": 13.0,
+      "parameter": "h1_mouth",
+      "shared": false,
+      "source": "13 mm"
+    },
+    {
+      "clause": 2,
+      "field": "recess",
+      "mention": 5,
+      "mm": 4.0,
+      "parameter": "h1_recess",
+      "shared": false,
+      "source": "4 mm"
+    },
+    {
+      "clause": 3,
+      "field": "x",
+      "mention": 1,
+      "mm": 25.0,
+      "parameter": "h2_x",
+      "shared": false,
+      "source": "25 mm"
+    },
+    {
+      "clause": 3,
+      "field": "y",
+      "mention": 2,
+      "mm": -10.0,
+      "parameter": "h2_y",
+      "shared": false,
+      "source": "-10 mm"
+    },
+    {
+      "clause": 3,
+      "field": "diameter",
+      "mention": 3,
+      "mm": 6.0,
+      "parameter": "h1_diameter",
+      "shared": true,
+      "source": "same"
+    },
+    {
+      "clause": 3,
+      "field": "mouth",
+      "mention": 4,
+      "mm": 13.0,
+      "parameter": "h1_mouth",
+      "shared": true,
+      "source": "same"
+    }
+  ],
+  "prompt": "Plate width 120 mm, depth 80 mm, thickness 14 mm. Counterbore X -28 mm, Y 12 mm, bore diameter 6 mm, mouth diameter 13 mm, recess depth 4 mm. Countersink 90 degrees X 25 mm, Y -10 mm, same bore as previous, same mouth as previous.",
+  "request": {
+    "edits": [],
+    "holes": [
+      {
+        "diameter": "h1_diameter",
+        "kind": "counterbore",
+        "mouth": "h1_mouth",
+        "recess": "h1_recess",
+        "x": "h1_x",
+        "y": "h1_y"
+      },
+      {
+        "diameter": "h1_diameter",
+        "kind": "countersink",
+        "mouth": "h1_mouth",
+        "x": "h2_x",
+        "y": "h2_y"
+      }
+    ],
+    "parameters": {
+      "depth": 80.0,
+      "h1_diameter": 6.0,
+      "h1_mouth": 13.0,
+      "h1_recess": 4.0,
+      "h1_x": -28.0,
+      "h1_y": 12.0,
+      "h2_x": 25.0,
+      "h2_y": -10.0,
+      "thickness": 14.0,
+      "width": 120.0
+    }
+  },
+  "score": 0.5782730579376221,
+  "warnings": [
+    "A feature or dimension assignment has a low score."
+  ]
+}

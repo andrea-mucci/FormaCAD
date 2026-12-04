@@ -1,5 +1,7 @@
 # From text to an editable part with explicit placement
 
+See the [newer release](FEATURES.md) for neural machining, edge-relative placement and the current default models. This page describes the earlier implementation.
+
 4 December 2026
 
 The project now reads **signed X and Y positions from a written request**. It can place round holes and horizontal or vertical round-ended slots on a rectangular plate. The user supplies the desired coordinates. Automatic selection of optimal locations, relative offsets and mechanical suitability remain outside this model.

@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "edit": {},
+      "max_bound_error_mm": 0.0,
+      "oracle_relative_difference": 0.0,
+      "relative_difference": 0.0,
+      "sha256": "1665fed88f9d3b7f99ae6c1b2d7c0ef43549b5fc6a64265b191e611a5f94569e",
+      "step": "part.step",
+      "volume_mm3": 133030.13470334094
+    },
+    {
+      "edit": {
+        "h1_diameter": 8
+      },
+      "max_bound_error_mm": 0.0,
+      "oracle_relative_difference": 0.0,
+      "relative_difference": 0.0,
+      "sha256": "37ebdfba7530165cf77d51ee24017bb9ee18073431775815800e70005cf06a2f",
+      "step": "edit-0.step",
+      "volume_mm3": 132567.79698448765
+    },
+    {
+      "edit": {
+        "h1_mouth": 15
+      },
+      "max_bound_error_mm": 0.0,
+      "oracle_relative_difference": 0.0,
+      "relative_difference": 0.0,
+      "sha256": "137635753571bb4909837927e4a1adccab56efc7ccdb947111a1289eb2ee4d85",
+      "step": "edit-1.step",
+      "volume_mm3": 132728.28000920857
+    },
+    {
+      "edit": {
+        "h1_recess": 6
+      },
+      "max_bound_error_mm": 0.0,
+      "oracle_relative_difference": 0.0,
+      "relative_difference": 0.0,
+      "sha256": "89412476101dcd391c5845ae14a2bd2b4d2e4127df248682d96f3bb7517004e3",
+      "step": "edit-2.step",
+      "volume_mm3": 132821.21879187724
+    }
+  ],
+  "freecad": "1.1.4",
+  "graph_sha256": "ddd9e835e08cae57f78b4f3373f6a06c3eed6fbe304b33062f1c237d023e176b",
+  "native_sha256": "4a3c52e3f2912e877dd27ca46ab6017a8e8a41b83c6542412dffc72d12c01052",
+  "occt": "7.8.0",
+  "ok": true,
+  "program_sha256": "eda42fca433938fb4c3cadee39d3c5a7ba17e185b82a4f300a0691c55ccae13b"
+}

@@ -1,5 +1,7 @@
 # Learning explicit X and Y placement
 
+See the [newer release](FEATURES.md) for neural machining, edge-relative placement and the current default models. This page describes the earlier implementation.
+
 Open the [predicted FreeCAD plate](results/position/demo/part.FCStd). The circular through hole is at (−28, 12) mm. The horizontal through slot is at (25, −10) mm. In **Dimensions**, change **Param_f1_x** to −20 mm and recompute. Compare against [the shifted hole](results/position/demo/edit-0.step). Starting again from nominal, change **Param_f2_y** to −18 mm and compare against [the shifted slot](results/position/demo/edit-1.step). Each move preserves volume, so agreement requires a spatial check.
 
 ## Scope and use

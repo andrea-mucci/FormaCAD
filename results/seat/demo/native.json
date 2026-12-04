@@ -1,0 +1,65 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 24,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile001",
+      "constraints": 20,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "h1_diameter": "Dimensions.Param_h1_diameter",
+    "h1_mouth": "Dimensions.Param_h1_mouth",
+    "h1_recess": "Dimensions.Param_h1_recess",
+    "h1_x": "Dimensions.Param_h1_x",
+    "h1_y": "Dimensions.Param_h1_y",
+    "h2_x": "Dimensions.Param_h2_x",
+    "h2_y": "Dimensions.Param_h2_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "profile0": "Revolution",
+    "cut0": "Feature001",
+    "profile1": "Revolution001",
+    "cut1": "Feature002"
+  },
+  "final": "Feature002",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 133030.13470334094
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "h1_diameter": 8
+      },
+      "volume_mm3": 132567.79698448765
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "h1_mouth": 15
+      },
+      "volume_mm3": 132728.28000920857
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "h1_recess": 6
+      },
+      "volume_mm3": 132821.21879187724
+    }
+  ]
+}
