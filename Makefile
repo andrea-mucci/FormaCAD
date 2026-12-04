@@ -63,3 +63,12 @@ milestone-benchmark:
 	$(MAKE) sketch-benchmark OUT="$(OUT)/single" FC="$(FC)" CQ="$(CQ)" JOBS="$(JOBS)" PY="$(PY)"
 	$(PY) -m cadbench.scene_benchmark --freecad "$(FC)" --cadquery "$(CQ)" --output "$(OUT)/scenes"
 	$(PY) -m cadbench.milestones --single "$(OUT)/single" --scenes "$(OUT)/scenes" --output "$(OUT)/combined.json"
+
+.PHONY: pilot-synthetic pilot-train pilot-report
+pilot-synthetic:
+	$(PY) -m cadbench.synthetic_parts --output "$(OUT)" --jobs "$(JOBS)"
+	$(PY) scripts/check-synthetic.py "$(OUT)"
+pilot-train:
+	$(PY) -m cadbench.tiny_cad train results/phase1-pilot/synthetic-pairs.jsonl "$(OUT)"
+pilot-report:
+	$(PY) scripts/pilot-report.py --dashboard "$(OUT).html"

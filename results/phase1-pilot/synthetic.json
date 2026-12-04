@@ -1,0 +1,25 @@
+{
+  "analytical_checks": 360,
+  "cadquery_execution_checks": 360,
+  "designs": 120,
+  "pairs": 360,
+  "per_family": 12,
+  "reconstruction_checks": 960,
+  "reimport_checks": 720,
+  "seed": 73,
+  "sha256": "8761e09d3666fa5dc49b22564689ee41e9caba309c8df9645785757434228f8d",
+  "split_by_family": {
+    "arch": "train",
+    "bridge": "train",
+    "flange": "train",
+    "frame": "train",
+    "pedestal": "validation",
+    "rail": "test",
+    "recess": "validation",
+    "rounded": "train",
+    "sector": "train",
+    "tray": "test"
+  },
+  "target_checks": 360,
+  "training_approved": false
+}

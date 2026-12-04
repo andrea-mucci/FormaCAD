@@ -26,12 +26,14 @@ def package(root, out):
         raise ValueError("incomplete pilot")
     out.mkdir(parents=True, exist_ok=False)
     splits = defaultdict(list)
+    examples = {}
     for i in range(summary["designs"]):
         src = root / "converted" / f"{i:05d}"
         group = lines[i * 3 : i * 3 + 3]
         family = json.loads(group[0])["family"]
         dest = out / "examples" / f"{family}-{i:03d}"
         dest.mkdir(parents=True)
+        examples.setdefault(family, dest.relative_to(out))
         source = f"{i}.py"
         for j, line in enumerate(group):
             row = json.loads(line)
@@ -53,15 +55,25 @@ def package(root, out):
         (out / f"{split}.jsonl").write_text("\n".join(group) + "\n")
     for name in ("pairs.jsonl", "summary.json", "roundtrip.json"):
         shutil.copyfile(root / name, out / name)
-    (out / "README.md").write_text("""# Synthetic CAD pilot
+    index = "\n".join(
+        f"| {family} | {summary['split_by_family'][family]} | [{family} example]({folder}/part.FCStd) | [CadQuery]({folder}/source.py) | [STEP]({folder}/part.step) |"
+        for family, folder in examples.items()
+    )
+    (out / "README.md").write_text(f"""# Synthetic CAD pilot
+
+The collection contains {summary["designs"]} editable designs and {summary["pairs"]} prompt and program pairs across {len(examples)} families.
+
+| Family | Proposed split | FreeCAD | Source | Geometry |
+|---|---|---|---|---|
+{index}
 
 Open [the first frame](examples/frame-000/part.FCStd) in FreeCAD, select Dimensions, change a parameter and recompute. The native.json file maps controls and records the two edits. Dimensions use millimeters.
 
 Each example includes the original CadQuery program in source.py, a reconstructed program in part.py, and the nominal STEP solid. Each edit starts from the nominal design. The two edit programs and matching STEP files use indices 0 and 1.
 
-The last number in a pair ID is 0 for the original, 1 for edit-0 and 2 for edit-1. The middle number identifies the example directory. Each JSON line contains a prompt and a complete target program. The three split files partition pairs.jsonl by whole family. Use these for pipeline experiments. They remain pending review for training.
+The last number in a pair ID is 0 for the original, 1 for edit-0 and 2 for edit-1. The middle number identifies the example directory. Each JSON line contains a prompt and a complete target program. The three split files partition pairs.jsonl by whole family. All raw rows carry training_approved=false. Check the scope of any separate local review before using a split for training.
 
-The targets passed geometric comparisons against separate OCCT constructions and analytical volume checks. Both reconstructed formats passed reimport checks. Shared kernels and five repeated templates limit the independence and diversity of this evidence. No physical prints were tested.
+The targets passed geometric comparisons against separate OCCT constructions and analytical volume checks. Both reconstructed formats passed reimport checks. Shared kernels and repeated templates limit the independence and diversity of this evidence. No physical prints were tested.
 """)
     (out / "SHA256SUMS").write_text(
         "".join(

@@ -17,6 +17,8 @@ CQ_REV = "60e7f79b410166c44b06373b1a42e135be370ef6"
 HOLDOUT_REPO = "SnakeOilXY/SnakeOil-XY"
 HOLDOUT_REV = "a98641cf6d199b7557ccc511e57664eac0d34243"
 ROOT = Path(__file__).resolve().parents[1]
+TK_REPO = "normandc/Lulzbot-TK-0"
+TK_REV = "1f3f0d3aaa96b30c45b7262d65a94575db21eac0"
 FAMILIES = (
     "Architectural Parts/Doors",
     "Architectural Parts/Windows",
@@ -112,7 +114,11 @@ def select_cq(tree):
 
 def select_holdout(tree, limit=50):
     """Freeze by path before inspecting any conversion outcomes."""
-    if tree.get("truncated") or tree.get("sha") != HOLDOUT_REV:
+    return printer_sample(tree, HOLDOUT_REPO, HOLDOUT_REV, "GPL-3.0 repository label", limit)
+
+
+def printer_sample(tree, repo, rev, license_label, limit=None):
+    if tree.get("truncated") or tree.get("sha") != rev:
         raise ValueError("wrong or incomplete holdout tree")
     eligible = [
         r
@@ -129,9 +135,9 @@ def select_holdout(tree, limit=50):
             path=r["path"],
             git_blob=r["sha"],
             bytes=r["size"],
-            revision=HOLDOUT_REV,
-            repository=HOLDOUT_REPO,
-            repository_license="GPL-3.0 repository label",
+            revision=rev,
+            repository=repo,
+            repository_license=license_label,
             training_approved=False,
         )
         for r in sorted(eligible, key=lambda r: digest(r["path"].encode()))[:limit]
@@ -151,7 +157,7 @@ def fetch(cache, entries, offline=False):
         if (
             not re.fullmatch("[0-9a-f]{40}", r["git_blob"])
             or (r["repository"], r["revision"])
-            not in {(REPO, REV), (CQ_REPO, CQ_REV), (HOLDOUT_REPO, HOLDOUT_REV)}
+            not in {(REPO, REV), (CQ_REPO, CQ_REV), (HOLDOUT_REPO, HOLDOUT_REV), (TK_REPO, TK_REV)}
             or ".." in Path(r["path"]).parts
             or not 0 < r["bytes"] <= 2_000_000
         ):
@@ -279,7 +285,8 @@ def code_digest():
     )
 
 
-def summarize(root):
+def summarize(root, jobs=1):
+    from concurrent.futures import ProcessPoolExecutor
     from .compare_coverage import geometry_groups
     from .roundtrip import verify_pair
     from .fixtures import write_json
@@ -345,14 +352,26 @@ def summarize(root):
                     for c in checks
                 ]
             )
-            replay = verify_pair((root, i, specs[i]))
-            row["exports"] = [{k: v for k, v in item.items() if k != "source"} for item in replay]
-            row["both_exports_verified"] = len(replay) == 2 and all(
-                x["ok"] and x["passed"] == 1 + len(edits) for x in replay
-            )
         rows.append(row)
     if len(specs) != len(rows):
         raise ValueError("manifest length mismatch")
+
+    tasks = [(root, i, specs[i]) for i, r in enumerate(rows) if r["grade"] in ("A", "B")]
+
+    def record(results):
+        for (_, i, spec), replay in zip(tasks, results, strict=True):
+            rows[i]["exports"] = [
+                {k: v for k, v in item.items() if k != "source"} for item in replay
+            ]
+            rows[i]["both_exports_verified"] = len(replay) == 2 and all(
+                x["ok"] and x["passed"] == 1 + len(spec.get("edits", [])) for x in replay
+            )
+
+    if jobs == 1:
+        record(map(verify_pair, tasks))
+    else:
+        with ProcessPoolExecutor(jobs) as pool:
+            record(pool.map(verify_pair, tasks))
 
     def group(field):
         return {
@@ -505,7 +524,10 @@ def main():
         "--companions", action="store_true", help="also compare pinned upstream STEP companions"
     )
     parser.add_argument("--jobs", type=int, choices=range(1, 9), default=2)
+    parser.add_argument("--timeout", type=int, default=420, help="seconds per conversion worker")
     a = parser.parse_args()
+    if a.timeout < 1:
+        parser.error("positive timeout required")
     from .phase1 import run
 
     if a.resample:
@@ -526,8 +548,8 @@ def main():
     root = a.output.resolve()
     specs = prepare(a.cache, root, a.reviewed_edits)
     version = code_digest()
-    run(specs, root, root / "converted", jobs=a.jobs, timeout=420)
-    summarize(root)
+    run(specs, root, root / "converted", jobs=a.jobs, timeout=a.timeout)
+    summarize(root, a.jobs)
     if a.scenes:
         scene_survey(root)
     if a.companions:

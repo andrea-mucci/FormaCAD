@@ -1,0 +1,48 @@
+{
+  "sketches": [
+    {
+      "name": "Profile",
+      "constraints": 4,
+      "fully_constrained": true
+    },
+    {
+      "name": "Profile001",
+      "constraints": 1,
+      "fully_constrained": true
+    }
+  ],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "Hole_NormalShift": "Dimensions.Param_Hole_NormalShift",
+    "Pad_Length": "Dimensions.Param_Pad_Length",
+    "Plate_NormalShift": "Dimensions.Param_Plate_NormalShift",
+    "Pocket_Length": "Dimensions.Param_Pocket_Length"
+  },
+  "objects": {
+    "body": "Finish001"
+  },
+  "final": "Finish001",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 1968.808196977728
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "Pad_Length": 7.6
+      },
+      "volume_mm3": 1868.0081969778062
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "Pad_Length": 8.4
+      },
+      "volume_mm3": 2069.6081969776496
+    }
+  ]
+}

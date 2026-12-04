@@ -1,0 +1,1133 @@
+{
+  "by_family": {
+    "printer project": {
+      "both_exports_verified": 7,
+      "evaluated": 39,
+      "failed": 32,
+      "reference_matches": 7,
+      "stages": {
+        "extract": 32,
+        "finished": 7
+      },
+      "translated": 7,
+      "unreferenced_rebuilds": 0
+    }
+  },
+  "by_source": {
+    "freecad": {
+      "both_exports_verified": 7,
+      "evaluated": 39,
+      "failed": 32,
+      "reference_matches": 7,
+      "stages": {
+        "extract": 32,
+        "finished": 7
+      },
+      "translated": 7,
+      "unreferenced_rebuilds": 0
+    }
+  },
+  "coincident_nominal_groups": [
+    [
+      "FCStd/NEMA-17_StepperMotor.fcstd"
+    ],
+    [
+      "FCStd/FrameConnectors.fcstd"
+    ],
+    [
+      "FCStd/CableHolder.fcstd"
+    ],
+    [
+      "FCStd/threaded_rod_0375-12_365mm.fcstd"
+    ],
+    [
+      "FCStd/rocker_switch.fcstd"
+    ],
+    [
+      "FCStd/glass_finger.fcstd"
+    ],
+    [
+      "FCStd/smooth_rod_10x500mm.fcstd"
+    ]
+  ],
+  "excluded": [],
+  "implementation_sha256": "f8209163e749e6b9f44aa151c18616ec4a701494ea8b8d2d9a5389104d45ff11",
+  "inventory_sha256": "18c97cffdbd255da52465271e79d12692c934c40c80f5ccb5667da2902e14a07",
+  "prior_inventory_sha256": "7a91b4fbe711c66780578250d6944c0b22c6840dfadbade955510a46ef8d309a",
+  "records": [
+    {
+      "declared_license": "",
+      "document_sha256": "2e2f145f05ad4fac190e0f9da703496f7d8f7a2951f6a78aa378cc81ed4a3fd2",
+      "error": "ValueError: unsupported FreeCAD object types: ['Part::Feature']",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "App::DocumentObjectGroup": 4,
+        "Part::Feature": 86
+      },
+      "outcome": "rejected",
+      "path": "FCStd/TK0_Assembly.fcstd",
+      "sha256": "d304a885d6572931d5197b21df541ea029f580fdd5c5373b34fbe8e40e85be41",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "61de90b03631aaa23b65a1ae5d5321b808bd0c2e53d1cce8c8b6b8d8702f2d0c",
+      "error": "ValueError: expected one Body, one sketch and one terminal extrusion or revolution",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::Revolution": 1,
+        "Sketcher::SketchObject": 1
+      },
+      "outcome": "rejected",
+      "path": "FCStd/LM10UU_LinearBearing.fcstd",
+      "sha256": "12f42cc116684e20c87e994d5aa06dcd40e7088ab2019d1c28b934e32a14a385",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "3956b4ddb2daa6764286b88e9beb91787974c76c2f97753c3c02f5e181601901",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Fillet": 2,
+        "PartDesign::LinearPattern": 4,
+        "PartDesign::Mirrored": 5,
+        "PartDesign::MultiTransform": 2,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 17,
+        "Sketcher::SketchObject": 20
+      },
+      "outcome": "rejected",
+      "path": "FCStd/X_SingleExtruderMount.fcstd",
+      "sha256": "f3d24cd996113abc5707a7a8eb1657ac531f99f466dadbf0ed506cf08bb0f190",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "e4b768afd3ec45eb5b9128a67de71c5c51319ce42a8d2b31b45c123fe9acbf44",
+      "error": "ValueError: unsupported PartDesign objects: ['PartDesign::Mirrored']",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::Mirrored": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 3
+      },
+      "outcome": "rejected",
+      "path": "FCStd/BeltClamp.fcstd",
+      "sha256": "0b07bc78f3a62f858ff2b578e14ae28d7675e11f4873d35a2f2caea809866515",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "5d17f00b9fecc9327e4903a0dd8cd5cdd1fe79be7b00f0e6f8cebf45063dbe59",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::Fillet": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 1,
+        "PartDesign::PolarPattern": 1,
+        "Sketcher::SketchObject": 2
+      },
+      "outcome": "rejected",
+      "path": "FCStd/HFS5-2020-500.fcstd",
+      "sha256": "7052bac970ec968c6c2ea75fe5dfd8e8aa99cd9dec06d1c40a947a844dc81b25",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "both_exports_verified": true,
+      "checks": [
+        {
+          "label": "stored terminal",
+          "relative_difference": 0.0,
+          "status": "pass"
+        },
+        {
+          "label": "reopened FreeCAD",
+          "relative_difference": 0.0,
+          "status": "pass"
+        }
+      ],
+      "declared_license": "",
+      "document_sha256": "34bf273a5e00f95115eaefbb43c2c2117b2e7f187ff035996410101fc442d4c5",
+      "exports": [
+        {
+          "format": "cadquery",
+          "ok": true,
+          "passed": 1,
+          "sha256": "2635e75f149cb501a49de06145b26b2d5fae3cd4334b8571de6e03a1ed91c72c"
+        },
+        {
+          "format": "freecad",
+          "ok": true,
+          "passed": 1,
+          "sha256": "efddc992bce5899143d94dae69d6da36cb9332ce98fb5eeaac0bd27f3fc54cdb"
+        }
+      ],
+      "family": "printer project",
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "object_types": {
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 5
+      },
+      "operations": {
+        "fc_planes": 1
+      },
+      "outcome": "rebuilt",
+      "path": "FCStd/NEMA-17_StepperMotor.fcstd",
+      "reference_sha256": [],
+      "sha256": "3faf216df50336c8dd2ac9e6d51d1d87969258b57c74492e04bfb84f52c10122",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [],
+      "training_approved": false,
+      "translated": true
+    },
+    {
+      "both_exports_verified": true,
+      "checks": [
+        {
+          "label": "stored terminal",
+          "relative_difference": 0.0,
+          "status": "pass"
+        },
+        {
+          "label": "reopened FreeCAD",
+          "relative_difference": 0.0,
+          "status": "pass"
+        }
+      ],
+      "declared_license": "",
+      "document_sha256": "afb031232596d18f2abaa85b8fbe24c159ba2d4718aedf36a40019ecd0810d64",
+      "exports": [
+        {
+          "format": "cadquery",
+          "ok": true,
+          "passed": 1,
+          "sha256": "7fbdf95ad80155d7e2861016b1ca5308c4b1886693cf22fe6602b952d96920cd"
+        },
+        {
+          "format": "freecad",
+          "ok": true,
+          "passed": 1,
+          "sha256": "9ca897972586d750645d4ade5ef0a2d00e485179934bf6711508d13cbb11a203"
+        }
+      ],
+      "family": "printer project",
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "object_types": {
+        "PartDesign::Fillet": 2,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 3
+      },
+      "operations": {
+        "fc_planes": 1
+      },
+      "outcome": "rebuilt",
+      "path": "FCStd/FrameConnectors.fcstd",
+      "reference_sha256": [],
+      "sha256": "110b0bf12128f26817d96b41b3685e5456bf9d80d7cea330a0ee37139b2636e9",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [],
+      "training_approved": false,
+      "translated": true
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "da7e8c8b1ebc1ef1eab0e8a43212e5887fa36b8ce9a6cc254110c0c3cec0b47d",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Chamfer": 1,
+        "PartDesign::Mirrored": 1,
+        "PartDesign::Pad": 2,
+        "PartDesign::Pocket": 5,
+        "Sketcher::SketchObject": 7
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Y_BeltMount.fcstd",
+      "sha256": "d23c5f21d43669b2a772175de5f2a61c48783e6e038f4adf1684ff296f7db5d6",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "both_exports_verified": true,
+      "checks": [
+        {
+          "label": "stored terminal",
+          "relative_difference": 0.0,
+          "status": "pass"
+        },
+        {
+          "label": "reopened FreeCAD",
+          "relative_difference": 0.0,
+          "status": "pass"
+        }
+      ],
+      "declared_license": "",
+      "document_sha256": "5dc8084483733e5150cebd0f051e617ab6a71d5fe937dabe92d545abff6d677a",
+      "exports": [
+        {
+          "format": "cadquery",
+          "ok": true,
+          "passed": 1,
+          "sha256": "26d6d76974eb4d9a349f527e742c7a9e23bae8f575b704746aefe77dc7c04a7c"
+        },
+        {
+          "format": "freecad",
+          "ok": true,
+          "passed": 1,
+          "sha256": "ad9dca0069dc67014e52809435bd3b46a92e967bd62e5a5d1118da00e99d04ad"
+        }
+      ],
+      "family": "printer project",
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "object_types": {
+        "PartDesign::Fillet": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 1,
+        "Sketcher::SketchObject": 2
+      },
+      "operations": {
+        "fc_planes": 1
+      },
+      "outcome": "rebuilt",
+      "path": "FCStd/CableHolder.fcstd",
+      "reference_sha256": [],
+      "sha256": "b914c146fb1cedaf440c32a8f63439a5015b3127ccdcabc494c32828a0de47fa",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [],
+      "training_approved": false,
+      "translated": true
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "c3741c7f879f0c860e62f195036973e28dd8073437f577fe9e0b4953838bb10e",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Mirrored": 3,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 10,
+        "Sketcher::SketchObject": 11
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Z_Top.fcstd",
+      "sha256": "24f464239cec84a3b153f98f2c5c05f01d694479ab53c734342f59d38d257395",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "4bfab9a728d82bed6d30dc078118a335c42e22243928dd825d789d2009fd52cf",
+      "error": "ValueError: unsupported PartDesign objects: ['Part::Feature', 'PartDesign::Mirrored', 'PartDesign::MultiTransform']",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::LinearPattern": 1,
+        "PartDesign::Mirrored": 2,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 2,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 4
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosureStrainReliefSide.fcstd",
+      "sha256": "a2add9dea3f13307b0f7b151d195c5774fdbb31689ada6c6c171f7847060c4b5",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "1a4a3f411f3825df0578eafd9b89786b12f75433b9b78174ed2a6565e3f24577",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::LinearPattern": 2,
+        "PartDesign::Mirrored": 1,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 3
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosureStrainRelief.fcstd",
+      "sha256": "66f3cacf147fd1d5952d28f880c2555095dff3235d277372687de5afebfd53ab",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "8c2488b763313be97b793387de2b4b7a8da5b095314eb848e839efc05d67fd0c",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::LinearPattern": 2,
+        "PartDesign::Mirrored": 10,
+        "PartDesign::MultiTransform": 6,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 8,
+        "PartDesign::PolarPattern": 1,
+        "Sketcher::SketchObject": 9
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosureTopBlank.fcstd",
+      "sha256": "fe77ed075883e8afa6e3cd719c68fce7c1a8f2778f803819496e81065fcd9d7f",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "dee9c170930469d95cd13d2372821935214d2bcf8842d952d32a746192a87afe",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::Fillet": 1,
+        "PartDesign::LinearPattern": 3,
+        "PartDesign::Mirrored": 6,
+        "PartDesign::MultiTransform": 2,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 11,
+        "Sketcher::SketchObject": 12
+      },
+      "outcome": "rejected",
+      "path": "FCStd/X_BearingForSpring.fcstd",
+      "sha256": "8ef662ec2bf0e3be2710c02902e1a6510e934be32deaaea2908dc4ec32c75234",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "b2e85dd002ad521f210574e8127abb94b1bec13c254c68281aac11eee74c59d3",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Fillet": 2,
+        "PartDesign::LinearPattern": 4,
+        "PartDesign::Mirrored": 8,
+        "PartDesign::MultiTransform": 3,
+        "PartDesign::Pad": 4,
+        "PartDesign::Pocket": 16,
+        "Sketcher::SketchObject": 20
+      },
+      "outcome": "rejected",
+      "path": "FCStd/X_MotorForSpring.fcstd",
+      "sha256": "543bc2d6ec746ab5d0ad0cd2f5b9e5783543c1d745c6019c2f9e7f784e17e45b",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "45465ff8dbb3b2d592989e550fe60d861e765b61c859e7909f69d53d339da1a8",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Fillet": 2,
+        "PartDesign::LinearPattern": 4,
+        "PartDesign::Mirrored": 4,
+        "PartDesign::MultiTransform": 2,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 16,
+        "Sketcher::SketchObject": 19
+      },
+      "outcome": "rejected",
+      "path": "FCStd/X_SingleExtruderMountOffset.fcstd",
+      "sha256": "7fd1a4bbbaa2639e14b249245eb9d1d1fc6b3bb31a8fc0da7ce4de5dc4aa49a4",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "c0bd529394ac59cdd1653a6ff44ba66bd411493d5048e639c829ac5eb475f40e",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::Chamfer": 1,
+        "PartDesign::LinearPattern": 3,
+        "PartDesign::Mirrored": 3,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 6,
+        "PartDesign::PolarPattern": 2,
+        "Sketcher::SketchObject": 8
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Y_Bed.fcstd",
+      "sha256": "053bae4d633ecc5ad8dbc37e19f5b949405ddc150b321f3297212afe57616fe6",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "both_exports_verified": true,
+      "checks": [
+        {
+          "label": "stored terminal",
+          "relative_difference": 0.0,
+          "status": "pass"
+        },
+        {
+          "label": "reopened FreeCAD",
+          "relative_difference": 0.0,
+          "status": "pass"
+        }
+      ],
+      "declared_license": "",
+      "document_sha256": "ac53ccb5a46c039065c521c9af368cb743e3c38b852a70a612de959b17c08ea2",
+      "exports": [
+        {
+          "format": "cadquery",
+          "ok": true,
+          "passed": 1,
+          "sha256": "c3ca1b55782a3b91b7d1cc68bbddd143f440e8e1d6ed17fc51000cf05f738b3f"
+        },
+        {
+          "format": "freecad",
+          "ok": true,
+          "passed": 1,
+          "sha256": "c2fe92860987172a1d67bea9ea266b6a95bb297a1b584153ff38a405d2a3696e"
+        }
+      ],
+      "family": "printer project",
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "object_types": {
+        "PartDesign::Chamfer": 1,
+        "PartDesign::Pad": 1,
+        "Sketcher::SketchObject": 1
+      },
+      "operations": {
+        "fc_planes": 1
+      },
+      "outcome": "rebuilt",
+      "path": "FCStd/threaded_rod_0375-12_365mm.fcstd",
+      "reference_sha256": [],
+      "sha256": "4e326206369a8eeeb7f2d30c7e5f72f37d8d3063867f751dcffe9d2df685b2a3",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [],
+      "training_approved": false,
+      "translated": true
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "803269435706dff4f83bafb71d8ea77677988c97315b3c19c8a2a408e988ade3",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::LinearPattern": 1,
+        "PartDesign::Mirrored": 1,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 5,
+        "Sketcher::SketchObject": 6
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Bearing_Holder.fcstd",
+      "sha256": "da9da2c8e1cfe2430cd4d6f3916cf2e6665efb41cfa9cc7200704c75ed272600",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "both_exports_verified": true,
+      "checks": [
+        {
+          "label": "stored terminal",
+          "relative_difference": 0.0,
+          "status": "pass"
+        },
+        {
+          "label": "reopened FreeCAD",
+          "relative_difference": 0.0,
+          "status": "pass"
+        }
+      ],
+      "declared_license": "",
+      "document_sha256": "965dbecd1410c1f209504c4359c637eb09ebb4db0fee0f1eda2e4e67ce48af17",
+      "exports": [
+        {
+          "format": "cadquery",
+          "ok": true,
+          "passed": 1,
+          "sha256": "b3f6186ec95efbfe28bbb1fba55a999e96fe97e0d3344cbc56b7a28b491f321f"
+        },
+        {
+          "format": "freecad",
+          "ok": true,
+          "passed": 1,
+          "sha256": "7560ca260c64d2062b5587dbe100422f946a6c8fee5cb725e1e46e04c9aed336"
+        }
+      ],
+      "family": "printer project",
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "object_types": {
+        "PartDesign::Fillet": 4,
+        "PartDesign::Pad": 4,
+        "PartDesign::Pocket": 1,
+        "Sketcher::SketchObject": 5
+      },
+      "operations": {
+        "fc_planes": 1
+      },
+      "outcome": "rebuilt",
+      "path": "FCStd/rocker_switch.fcstd",
+      "reference_sha256": [],
+      "sha256": "6915b69984aa62ee8e7e5cf52969ea7a3fe1784328b94f1f2cfc9ccabdae94e3",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [],
+      "training_approved": false,
+      "translated": true
+    },
+    {
+      "both_exports_verified": true,
+      "checks": [
+        {
+          "label": "stored terminal",
+          "relative_difference": 0.0,
+          "status": "pass"
+        },
+        {
+          "label": "reopened FreeCAD",
+          "relative_difference": 0.0,
+          "status": "pass"
+        }
+      ],
+      "declared_license": "",
+      "document_sha256": "1e1472a58221ba8811910e2a7b2d9d6860f266f65b1d03f05552357db9713f15",
+      "exports": [
+        {
+          "format": "cadquery",
+          "ok": true,
+          "passed": 1,
+          "sha256": "9a338d7a8642b45b2f7a5cab8686e48055333aa95873992f50f930b801c54e28"
+        },
+        {
+          "format": "freecad",
+          "ok": true,
+          "passed": 1,
+          "sha256": "77228a3bb6de25ef0b436d0646efbf589fab083092b499d91786aea4e26e8538"
+        }
+      ],
+      "family": "printer project",
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "object_types": {
+        "PartDesign::Fillet": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 3
+      },
+      "operations": {
+        "fc_planes": 1
+      },
+      "outcome": "rebuilt",
+      "path": "FCStd/glass_finger.fcstd",
+      "reference_sha256": [],
+      "sha256": "5e9786d9fad5a062fe3cdfd8af980440b7a77368610cefe1aa96410ef861db7c",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [],
+      "training_approved": false,
+      "translated": true
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "a4dd77218b18bb7e39caf071245060899007508f22f5dea4e38377af191abcc5",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Pad": 2,
+        "PartDesign::Pocket": 3,
+        "Sketcher::SketchObject": 5
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Y_FrameConnectorA.fcstd",
+      "sha256": "e3e095fd298cba0c3ce8d379068512086dadb1936c73556e5da080bc4457b906",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "49ce8cd0bb6eee74c2f1e323d072c58524067fef2f60d6361bc6ff332e9b03e0",
+      "error": "ValueError: unsupported PartDesign objects: ['Part::Extrusion', 'Part::Feature', 'Part::MultiFuse', 'PartDesign::Mirrored']",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Extrusion": 3,
+        "Part::Feature": 4,
+        "Part::MultiFuse": 2,
+        "PartDesign::Fillet": 1,
+        "PartDesign::Mirrored": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 1,
+        "Sketcher::SketchObject": 3
+      },
+      "outcome": "rejected",
+      "path": "FCStd/NamePlate.fcstd",
+      "sha256": "115f96bf64ae59edc6f3a09342bd564b91854b652d4dfab65d9b77ac6feb39d9",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "cb243e189da7509057024a76e7a88f4453d836920e06afbd01dff13e64718f0f",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Fillet": 2,
+        "PartDesign::Mirrored": 2,
+        "PartDesign::Pad": 4,
+        "PartDesign::Pocket": 11,
+        "Sketcher::SketchObject": 15
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Z_MotorMount.fcstd",
+      "sha256": "fa5ead01e600b6eef694efbd502d73e7a3a5941b56d1fd71c24e99c14d2b8391",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "1cee6d3c84263e5eb09b71509f7e4c33e6ff5c822377c4c168f4140eb73d0048",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Groove": 1,
+        "PartDesign::Mirrored": 2,
+        "PartDesign::Pad": 2,
+        "PartDesign::Pocket": 5,
+        "Sketcher::SketchObject": 8
+      },
+      "outcome": "rejected",
+      "path": "FCStd/FilamentGuide.fcstd",
+      "sha256": "9fbdcde26e9634f050d30cb05dae1c27c8d2780c04fb876e6157f776161f5b5f",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "40182099bb30c4f2795c7f3c81921a96fc830d520cacacadac9f02d00755e304",
+      "error": "ValueError: unsupported PartDesign objects: ['Part::Feature', 'PartDesign::Mirrored', 'PartDesign::MultiTransform']",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Mirrored": 2,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 5
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosureSwitchSide.fcstd",
+      "sha256": "0bcfca77fc6477df712763fa509ad2ad3cde6dab507ff046ea55e3823e93f3c1",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "636b33752ac7c9bfecc9023424f17c4eeb6e88976ace568436febd2747c858f6",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::LinearPattern": 5,
+        "PartDesign::Mirrored": 11,
+        "PartDesign::MultiTransform": 4,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 12,
+        "Sketcher::SketchObject": 15
+      },
+      "outcome": "rejected",
+      "path": "FCStd/X_Carriage.fcstd",
+      "sha256": "593c6f0c810059517fad1cdcb2147abddcb20b3ef2008f3692b8bd4c685d9304",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "1ada551b5f0f875296fab7cb3294a9c35a8427fe8884c4563eb15bcd7c9673a9",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::Mirrored": 3,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 2,
+        "PartDesign::Pocket": 7,
+        "Sketcher::SketchObject": 9
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosurePowerCordSide.fcstd",
+      "sha256": "2497c02f8bfa405ba097c6ec81e25fd359cfc0a44aeebd51d7a2ec580f7ba9a5",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "bf0904297a0bc9c8dda1d8a0cf5b3eddd5ed5bb0941310070b55860962208dc5",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "PartDesign::Mirrored": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 2,
+        "Sketcher::SketchObject": 3
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Y_FrameConnectorB.fcstd",
+      "sha256": "dec9bf43a899f6b9191a8356642726053eb960b43984d015dd52b91ae03d142b",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "0f6c27da4a9fe06b48745f486758f2b431faec4bae71a8ab13239e02413d388b",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Cut": 1,
+        "PartDesign::Fillet": 1,
+        "PartDesign::Mirrored": 1,
+        "PartDesign::Pad": 2,
+        "PartDesign::Pocket": 4,
+        "Sketcher::SketchObject": 6
+      },
+      "outcome": "rejected",
+      "path": "FCStd/glass_corner.fcstd",
+      "sha256": "17b84730e5aae96da71591b202f3bb347c925ac1a23b96418e6c5fcd5ef0b740",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "c22f60a47f441586b889c02c3b6c9dd152fe0614c786bc61655febd2c1d3d84c",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Fillet": 1,
+        "PartDesign::LinearPattern": 1,
+        "PartDesign::Mirrored": 7,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 19,
+        "Sketcher::SketchObject": 22
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Y_Motor.fcstd",
+      "sha256": "2a7258d3ae5f88a73fb840019ba1755152eae7b8635cefdc660442eb7bda8bcb",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "ae505e0f2812494ca37c55f5216761459315890d63071ce9514cf12099d2cca0",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Mirrored": 3,
+        "PartDesign::MultiTransform": 1,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 6,
+        "Sketcher::SketchObject": 9
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosureSDSlotSide.fcstd",
+      "sha256": "80678ecc2392ba2d40fe136b202bd1ddb4fdfe96f217d4c784dbc662fcd46085",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "baefa2134ebc83343f5568c63ad9fbb73bb6d9850c14ab34d8cc1eeb6a603946",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Cut": 1,
+        "Part::Mirroring": 1,
+        "Part::MultiFuse": 1,
+        "Part::Sweep": 1,
+        "PartDesign::LinearPattern": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 1,
+        "Sketcher::SketchObject": 3
+      },
+      "outcome": "rejected",
+      "path": "FCStd/X_Carriage_QuickGuide.fcstd",
+      "sha256": "f5f681d1468a23bbd269ec51cdcd684109f0c0105261e0b6fd3c20e84481766f",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "9ba5522098f21c1815b346a92ac9d3d429c3e8039c1fd7071cd36f638e029e6d",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Chamfer": 2,
+        "PartDesign::Mirrored": 7,
+        "PartDesign::Pad": 2,
+        "PartDesign::Pocket": 16,
+        "Sketcher::SketchObject": 18
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Y_Bearing-4mmoffset.fcstd",
+      "sha256": "191d18ee615fb1357f88cb94a1896ddf5aac9e9ff6a807dcc3f5813bd3b2d315",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "0efd602947f1681060fa25c0020f7506684d75708bf9d082126b00647d2c7fa4",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Thickness": 1,
+        "PartDesign::Chamfer": 2,
+        "PartDesign::Mirrored": 1,
+        "PartDesign::Pad": 1,
+        "PartDesign::Pocket": 4,
+        "Sketcher::SketchObject": 5
+      },
+      "outcome": "rejected",
+      "path": "FCStd/X_SingleExtruderShield.fcstd",
+      "sha256": "5435f751be510c58b69a3a9b5d166b796c0892b84c97d3aa265f0176a0d7e7b5",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "1550bdcdbc88f03daa2b302ee2c0d71720cd53bda5ffe242c320f209e70b9d24",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::LinearPattern": 9,
+        "PartDesign::Mirrored": 5,
+        "PartDesign::MultiTransform": 6,
+        "PartDesign::Pad": 8,
+        "PartDesign::Pocket": 9,
+        "Sketcher::SketchObject": 17
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosureBottom.fcstd",
+      "sha256": "ab3f359a654a14a720e5876bb3afde2b36b17b932de12ff9f660bcf0fb6c33ee",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "baca6c970fd986d75b7d8190c9738caf50a9b61de2b4c11cb94158ea572d814c",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "Part::MultiFuse": 1,
+        "PartDesign::LinearPattern": 2,
+        "PartDesign::Mirrored": 8,
+        "PartDesign::MultiTransform": 5,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 13,
+        "PartDesign::PolarPattern": 6,
+        "Sketcher::SketchObject": 16
+      },
+      "outcome": "rejected",
+      "path": "FCStd/ElectronicEnclosureTop.fcstd",
+      "sha256": "690282d16a03e4d660e855cb6e4c928283456a637a278101b85e58a78e00af74",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    },
+    {
+      "both_exports_verified": true,
+      "checks": [
+        {
+          "label": "stored terminal",
+          "relative_difference": 0.0,
+          "status": "pass"
+        },
+        {
+          "label": "reopened FreeCAD",
+          "relative_difference": 0.0,
+          "status": "pass"
+        }
+      ],
+      "declared_license": "",
+      "document_sha256": "d1554d3154d2f9f9df93a57c443ae3b29719fd034eafbee9e97f9ade663e4c63",
+      "exports": [
+        {
+          "format": "cadquery",
+          "ok": true,
+          "passed": 1,
+          "sha256": "e5a3c3e1b9d2faf468544a32ed4a5e7fc7e8435680a1215327ea0eebbb9f8c13"
+        },
+        {
+          "format": "freecad",
+          "ok": true,
+          "passed": 1,
+          "sha256": "6ef00aa0d2e16590efcf7b558388a56fbe87488b2a903a152132756e38f4c900"
+        }
+      ],
+      "family": "printer project",
+      "grade": "B",
+      "history_scope": "profile_snapshot",
+      "object_types": {
+        "PartDesign::Chamfer": 1,
+        "PartDesign::Pad": 1,
+        "Sketcher::SketchObject": 1
+      },
+      "operations": {
+        "fc_planes": 1
+      },
+      "outcome": "rebuilt",
+      "path": "FCStd/smooth_rod_10x500mm.fcstd",
+      "reference_sha256": [],
+      "sha256": "5845f68d23720446daf1ba11e97e97bc915e43c9d292dd9d6120b375c40228fb",
+      "source": "freecad",
+      "stage": "finished",
+      "tested_patches": [],
+      "training_approved": false,
+      "translated": true
+    },
+    {
+      "declared_license": "",
+      "document_sha256": "08e27da78208f73cd05fbe78517825bdc8587422c5fb89c4609f419bfe7f5e64",
+      "error": "ValueError: unsupported attached Body history",
+      "family": "printer project",
+      "grade": "D",
+      "object_types": {
+        "Part::Feature": 1,
+        "PartDesign::Chamfer": 1,
+        "PartDesign::Groove": 1,
+        "PartDesign::Mirrored": 2,
+        "PartDesign::Pad": 3,
+        "PartDesign::Pocket": 6,
+        "Sketcher::SketchObject": 10
+      },
+      "outcome": "rejected",
+      "path": "FCStd/Z_NutSpring.fcstd",
+      "sha256": "ffa20e8f05a660ce698d5520375e37866467ee8dd2a948b89be79c3270bed5b3",
+      "source": "freecad",
+      "stage": "extract",
+      "training_approved": false,
+      "translated": false
+    }
+  ],
+  "repeated_document_xml": [],
+  "scope": "Single solids only. Count A/B matches with both exports verified. A requires reference-backed edits. Reviewed CadQuery references are separately authored. No training approval."
+}

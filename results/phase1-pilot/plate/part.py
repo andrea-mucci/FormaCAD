@@ -1,0 +1,81 @@
+CAD_GRAPH = {'nodes': [{'id': 'body',
+            'op': 'fc_planes',
+            'steps': [{'kind': 'add',
+                       'sketch': 'Plate',
+                       'curves': [['loop',
+                                   [-9.0, 7.0],
+                                   [-9.0, -7.0],
+                                   [9.0, -7.0],
+                                   [9.0, 7.0],
+                                   [-9.0, 7.0]]],
+                       'origin': [0.0, 0.0, 0.0],
+                       'q': [0.0, 0.0, 0.0, 1.0],
+                       'shift': 'Plate_NormalShift',
+                       'length': 'Pad_Length',
+                       'mid': False,
+                       'sign': 1},
+                      {'kind': 'cut',
+                       'sketch': 'Hole',
+                       'curves': [['circle', 0.0, 0.0, 2.0]],
+                       'origin': [0.0, 0.0, 8.0],
+                       'q': [0.0, 0.0, 0.0, 1.0],
+                       'shift': '(Hole_NormalShift)+((1)*Plate_NormalShift+(Pad_Length-8.0))',
+                       'length': 'Pocket_Length',
+                       'mid': False,
+                       'sign': -1},
+                      {'kind': 'bevel',
+                       'size': 0.4,
+                       'edges': [[0.0, 0.0, 1.0, 1.0, 0.0, 1.0],
+                                 [0.0, 0.0, 1.0, 0.0, 1.0, 1.0],
+                                 [1.0, 0.0, 1.0, 1.0, 1.0, 1.0],
+                                 [0.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+                                 [0.3888888888888889,
+                                  0.35714285714285715,
+                                  1.0,
+                                  0.6111111111111112,
+                                  0.6428571428571429,
+                                  1.0]],
+                       'source_selection': ['Face5']},
+                      {'kind': 'round',
+                       'size': 0.5,
+                       'edges': [[1.973729821555833e-16,
+                                  1.2688263138573214e-16,
+                                  0.0,
+                                  0.9999999999999998,
+                                  1.2688263138573214e-16,
+                                  0.0],
+                                 [0.9999999999999998,
+                                  1.2688263138573214e-16,
+                                  0.0,
+                                  0.9999999999999998,
+                                  0.9999999999999999,
+                                  0.0],
+                                 [1.973729821555833e-16,
+                                  0.9999999999999999,
+                                  0.0,
+                                  0.9999999999999998,
+                                  0.9999999999999999,
+                                  0.0],
+                                 [1.973729821555833e-16,
+                                  1.2688263138573214e-16,
+                                  0.0,
+                                  1.973729821555833e-16,
+                                  0.9999999999999999,
+                                  0.0]],
+                       'source_selection': ['Face4']}]}],
+ 'final': 'body',
+ 'history_scope': 'profile_snapshot'}
+
+# Requires this cadbench checkout on the Python import path.
+from cadbench.spatial import build as spatial_build
+
+import cadquery as cq
+
+# Edit p and rerun. Lengths use mm and sweep angles use degrees.
+p = {'Plate_NormalShift': 0.0, 'Pad_Length': 8.0, 'Hole_NormalShift': 0.0, 'Pocket_Length': 3.0}
+
+s0 = spatial_build(CAD_GRAPH['nodes'][0], p)
+
+result = cq.Workplane('XY').newObject([s0])
+if 'show_object' in globals():
+    show_object(result)

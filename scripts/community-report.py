@@ -153,13 +153,20 @@ def counts(rows):
     )
 
 
-def dashboard(path, rows):
+def dashboard(path, rows, *, pilot=False):
     title = "Community CAD evaluation"
     overview = []
-    for cohort, label in [
+    samples = [
         ("community", "Community development sample"),
         ("printer", "Printer holdout"),
-    ]:
+    ]
+    note = "Community files guided development. The printer sample came from a separate repository and was held back from tuning."
+    if pilot:
+        samples[1] = ("printer", "SnakeOilXY development sample")
+        samples.append(("tk", "LulzBot TK-0 holdout"))
+        note = "The community and SnakeOilXY samples guided development. LulzBot TK-0 was held back from tuning. Arrows compare with the preceding release."
+    options = "".join(f"<option>{key}</option>" for key, _ in samples)
+    for cohort, label in samples:
         c = counts([r for r in rows if r["cohort"] == cohort])
         overview.append(f"""<article><strong>{label} · {c["total"]} files</strong>
         <h2>{c["previous"]} → {c["matched"]} graded reconstructions</h2>
@@ -172,7 +179,7 @@ def dashboard(path, rows):
             r["source"],
             r["path"],
             r["result"],
-            r.get("probe_result", "—"),
+            r.get("probe_display", r.get("probe_result", "—")),
             r["placed_solids"] or "—",
             r["declared_license"] or "Review",
             " · ".join(
@@ -199,9 +206,13 @@ body{font:16px/1.5 system-ui;color:#182f3e;margin:3vw;background:#f6fafb}h1{lett
         + """</h1><div class="overview">"""
         + "".join(overview)
         + """</div><p>Each row counts one source. Grade A includes independently checked edits. Grade B matches saved geometry and both reimports. A snapshot preserves placed solids without recovering their construction history. The B edits column shows how many of two generated changes agreed across formats. A nominal match can fail these edits. The solids column counts verified snapshot instances, including overlap with graded files.</p>
-<p>Community files guided development. The printer sample came from a separate repository and was held back from tuning. All records are for evaluation only. License labels are unverified document metadata.</p>
+<p>"""
+        + note
+        + """ All records are for evaluation only. License labels are unverified document metadata.</p>
 <label>Find <input id="query" type="search" placeholder="Path, license or failure reason"></label>
-<label>Sample <select id="sample"><option value="">Both</option><option>community</option><option>printer</option></select></label>
+<label>Sample <select id="sample"><option value="">All</option>"""
+        + options
+        + """</select></label>
 <label>Result <select id="result"><option value="">All</option><option>A</option><option>B</option><option>snapshot</option><option>unmatched</option></select></label><output id="totals" aria-live="polite"></output>
 <section><table><thead><tr><th>Sample</th><th>Format</th><th>Source path</th><th>Result</th><th>B edits</th><th>Solids</th><th>File license</th><th>Evidence and blockers</th></tr></thead><tbody>"""
         + "".join(body)

@@ -1,5 +1,7 @@
 # Classic Pad and Pocket recovery
 
+This guide describes the original community pass. See [finish reliability and planar attachment tracking](FINISH.md) for the later changes and edit results.
+
 The community sample showed why counting every document that contains an old Pad overstates the number of simple conversion candidates. Many also contain disconnected objects, patterns, mirrored shapes or other operations. The importer requires one complete, unbranched solid history. It never credits an isolated intermediate Pad as a whole-file match.
 
 ## What changed

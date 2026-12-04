@@ -29,6 +29,49 @@ def curves(raw):
             yield Part.Ellipse(c + u * v[2], c + V(-u.y, u.x, 0) * v[3], c)
 
 
+def bounds(shape):
+    b = shape.optimalBoundingBox(False)
+    return [b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax]
+
+
+def finish_indices(shape, signatures):
+    from .legacy import match_edges
+
+    return match_edges(signatures, bounds(shape), map(bounds, shape.Edges))
+
+
+def settle_finishes(doc, finishes):
+    """Persist native links only after their mapped names stop changing.
+
+    FreeCAD can keep transient names from the first build until successive
+    upstream recomputes replace them. An immediate edit after reopening can
+    then invalidate EdgeLinks. Keep checking the actual geometric selection.
+    """
+    previous = None
+    consecutive = 0
+    for _ in range(16):
+        for obj in doc.Objects:
+            obj.touch()
+        doc.recompute()
+        names = []
+        for obj, step in finishes:
+            if not obj.isValid() or not obj.Base.isValid():
+                raise ValueError("invalid native finish during recompute")
+            shape = obj.Base.Shape
+            expected = finish_indices(shape, step["edges"])
+            if sorted(i - 1 for i, _, _ in obj.Edges) != sorted(expected):
+                raise ValueError("native finish selection changed during recompute")
+            mapped = [shape.getElementMappedName(f"Edge{i + 1}") for i in expected]
+            if not all(mapped) or len(set(mapped)) != len(mapped):
+                raise ValueError("missing or duplicate mapped finish name")
+            names.append(mapped)
+        consecutive = consecutive + 1 if names == previous else 0
+        if consecutive >= 2:
+            return
+        previous = names
+    raise ValueError("native finish names did not stabilize")
+
+
 def create(doc, node, params, scalar):
     if node.get("live"):
         from .live_fc import create as live_create
@@ -56,22 +99,18 @@ def create(doc, node, params, scalar):
     }
     bound = "(" + repr(fixed) + " mm" + "".join(f" + 4 * abs({v})" for v in sorted(terms)) + ")"
     result = None
+    finishes = []
     for s in node["steps"]:
         if s["kind"] in ("round", "bevel"):
-            from .legacy import match_edges
-
-            def bounds(shape):
-                b = shape.optimalBoundingBox(False)
-                return [b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax]
-
             doc.recompute()
-            indices = match_edges(s["edges"], bounds(result.Shape), map(bounds, result.Shape.Edges))
+            indices = finish_indices(result.Shape, s["edges"])
             feature = doc.addObject(
                 "Part::Fillet" if s["kind"] == "round" else "Part::Chamfer", "Finish"
             )
             feature.Base = result
             feature.Edges = [(i + 1, s["size"], s["size"]) for i in indices]
             result.Visibility = False
+            finishes.append((feature, s))
             result = feature
             continue
         if s["kind"] == "sphere":
@@ -111,4 +150,6 @@ def create(doc, node, params, scalar):
             result.Visibility = False
             tool.Visibility = False
             result = combined
+    if finishes:
+        settle_finishes(doc, finishes)
     return result

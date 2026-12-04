@@ -1,0 +1,156 @@
+{
+  "attempts": 14,
+  "both_passed": 4,
+  "cap_checks": 0,
+  "passed": 9,
+  "records": [
+    {
+      "path": "FCStd/NEMA-17_StepperMotor.fcstd",
+      "sha256": "3faf216df50336c8dd2ac9e6d51d1d87969258b57c74492e04bfb84f52c10122",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited solid",
+          "set": {
+            "Pad001_Length": 1.9
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad001_Length": 2.1
+          }
+        }
+      ]
+    },
+    {
+      "path": "FCStd/FrameConnectors.fcstd",
+      "sha256": "110b0bf12128f26817d96b41b3685e5456bf9d80d7cea330a0ee37139b2636e9",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 3.8
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 4.2
+          }
+        }
+      ]
+    },
+    {
+      "path": "FCStd/CableHolder.fcstd",
+      "sha256": "b914c146fb1cedaf440c32a8f63439a5015b3127ccdcabc494c32828a0de47fa",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 9.5
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ambiguous or missing finish edge",
+          "set": {
+            "Pad_Length": 10.5
+          }
+        }
+      ]
+    },
+    {
+      "path": "FCStd/threaded_rod_0375-12_365mm.fcstd",
+      "sha256": "4e326206369a8eeeb7f2d30c7e5f72f37d8d3063867f751dcffe9d2df685b2a3",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 346.75
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 383.25
+          }
+        }
+      ]
+    },
+    {
+      "path": "FCStd/rocker_switch.fcstd",
+      "sha256": "6915b69984aa62ee8e7e5cf52969ea7a3fe1784328b94f1f2cfc9ccabdae94e3",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad001_Length": 15.390000724792047
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad001_Length": 17.010000801085948
+          }
+        }
+      ]
+    },
+    {
+      "path": "FCStd/glass_finger.fcstd",
+      "sha256": "5e9786d9fad5a062fe3cdfd8af980440b7a77368610cefe1aa96410ef861db7c",
+      "training_approved": false,
+      "trials": [
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 6.6499999999999995
+          }
+        },
+        {
+          "passed": false,
+          "reason": "ValueError: invalid edited objects: Finish",
+          "set": {
+            "Pad_Length": 7.3500000000000005
+          }
+        }
+      ]
+    },
+    {
+      "path": "FCStd/smooth_rod_10x500mm.fcstd",
+      "sha256": "5845f68d23720446daf1ba11e97e97bc915e43c9d292dd9d6120b375c40228fb",
+      "training_approved": false,
+      "trials": [
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 475.0
+          }
+        },
+        {
+          "native_vs_program": 0.0,
+          "passed": true,
+          "set": {
+            "Pad_Length": 525.0
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic edits to generated Grade B models, starting each trial from nominal. Compare reopened native changes with the reimported generated program. Saved cap checks are additional geometric references. No original solver edit or upgrade."
+}

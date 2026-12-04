@@ -1,0 +1,1687 @@
+{
+  "comparisons_passed": 720,
+  "files": 240,
+  "files_passed": 240,
+  "records": [
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2a8bc9177e5ba3c85f397863ea0f123dcc7b9afd7101a699add90ff2c4bb9708",
+      "source": "0.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "af5c4071d4ed07dac5d89703029688a6eb2a0e8a49d55f8e6c69c52ea1601853",
+      "source": "0.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3fc455458ad5ea44892cb74e3873212ba9fa23e5c45232e9b6f69f52dd4ea029",
+      "source": "1.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bb2d604fe373ffc59a5e6858fc99ba4114992ca3526cf10a991897ab75bae43e",
+      "source": "1.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f7062ab0447291db8aa5ce7a19ad72dbff325c4cd2d0cc1c5f306bd22069d21f",
+      "source": "2.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d79a28609f2fccdd3f7693e902e31af527f224c29479dd7ace0ab525acdd2269",
+      "source": "2.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "29c5b0b09e27fd24dbe8cdbb2f3e0b30c0455d71ba7a42aee751e6950e7683cf",
+      "source": "3.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2081e438975d83f331c2fdf6e4992481b24db9adc73960d56fb163445c8920fc",
+      "source": "3.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "998376740a9d1afe4cf577af6e56a8555444ecad1eb6bfdf376ff1845a837283",
+      "source": "4.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bc156fef3c0ad1c904e9b9770d753f07b3d9cb31493d4a7cb04a8beb1dab4c5c",
+      "source": "4.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6ada87c69101438c9804a5474f858928b661980c8b2d6a53cb1789679516beaf",
+      "source": "5.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d0362ff4c25ad1351e365c83e8600a00e764d2b37f155b24ed29a876755cd2d9",
+      "source": "5.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "046b0e46d82f3efd15f947eefe11949de65e4f37e80974b8e60b17efcd4779bf",
+      "source": "6.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "30108f346f61f9504769b6c4f7e48da824bd1c6c2acee3dd0dddc9edcf566fb6",
+      "source": "6.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "379750fb41cbcfba4bf8bf307922321842b793df7ac5bda4c5eee69c03a24d64",
+      "source": "7.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "110789ddb667525c992290e777710cf4b73e16a55656c5016f5392317498356c",
+      "source": "7.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4e1b4df7b11faea3ff337f730e01e3ae5affeb7d5b47c6c880383ab1de33e98f",
+      "source": "8.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d3b1db8297abf39e3249f5fa5d337a0a5c2cb16c417d2d3dcaad95c6274be8ee",
+      "source": "8.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2160a501107a04ca0172fadc4661fbcca563b944d1a95bce5863e260f32a6948",
+      "source": "9.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a4f7622b57757e71e7091c6a7d8db8d4cfcec07410e5c04faf78e00493e10eba",
+      "source": "9.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0aabde2f400a681c2a4e90e41764a2b8a102c75251df724fbfcfea27dc9aff0a",
+      "source": "10.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "07964303e7bb5d1845009cd164536b261cc5db9f932bcae9afd420c0dc14cb7f",
+      "source": "10.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "89b01a2f9689f6672b711ccd1f241b740ac7c40a5efbede426b78b5d939f73b1",
+      "source": "11.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3bb517dd2397180fe0b3f5ecd5bbd1f9d64599407e08d516298f647250136756",
+      "source": "11.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "64221eb971ebca72925d26856d86a67b3f382cfb4deadce4ca80a710402ad1af",
+      "source": "12.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3d4b10654fe97844118d479bf8e312de3212c37281ceb3b7e10cd7af9701958a",
+      "source": "12.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "21e8ba4a65419089386209d15a75eccc7747610f991366f749960209867c56ad",
+      "source": "13.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ec6cab69f0e993433ae1fad18272a1f25ca74eb4c1d735a3e8923ee0a9760eb7",
+      "source": "13.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a87d3b1491dcdda66ad3a15932f3916d5b6a30c28a3448d1688ffb58a91c68f7",
+      "source": "14.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "85382ee83c51f51c870eef948e7b9fdc7a183c0019c99c09ea892cf0037af709",
+      "source": "14.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "da3b48452277311b56faea99d7b52223cdd02304113816fa1759004783a96e53",
+      "source": "15.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0b6b4dbbfdcdaae1e8907358847a81c3a8d56b69b8e00133fc25ffd9b8c26c68",
+      "source": "15.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "b24043f759723f0b274291c40f2b493f80d87bf6dc980a369a1f07d82df96a9a",
+      "source": "16.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1e50f76d205472a1476b1826a1d24b7ff2ae1a1f2012778429be536e7388c0d3",
+      "source": "16.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4d3beb3ae09366195b49e8766de014d90b582c0e0b34488ae34033e17c0ca779",
+      "source": "17.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2f8923dcd6bad4aee033eb750abc503a5726ff79751a2825c3ee5407fb188778",
+      "source": "17.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a0515ff958ba5047d3f1bd63c4ff3190995b936d865b774bbf4e18ed9ab81406",
+      "source": "18.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "eef9aaccb63a26d8e2b47fc413af4d738ca8799d2be6985c5f071b53a3ca29cd",
+      "source": "18.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "76ad17fbe5100a00269fc8a4a0daa56b1a356f8eb56b0b5f95717db26b11a9de",
+      "source": "19.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0a8fc3593368c58bdcc3d0dce840ac919f0521aaeddb2b40f9ee16513986e671",
+      "source": "19.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ca52f862358459ccafd5c070dfd166a79e41eac78cc2f7617e768b52109b5185",
+      "source": "20.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3378c5f28962cf71fd8aa8623c3663bcd1404a22d5d5edc24945d55b98b3527d",
+      "source": "20.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "795ffea72ee4b6a98d08da6ac7aaf84d5f4ec1a2d4035f75b3e89d754d9ea61e",
+      "source": "21.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8b343c4273d66b39993e76d71a1e5a38733c1f13d329c34a065be46b440709b3",
+      "source": "21.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bbd6d751b480a6c7543cd80eaf357b6c68d29a57d512f91ebd0ba5502f874488",
+      "source": "22.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2ac4f9680db25830915bae1c84f7fc07a1b0a2f70102650a8eca25c76203c3fb",
+      "source": "22.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "89f153067adbe2243f5cab7a914bb9d338c9dd0cb4709132b266021d0e97b249",
+      "source": "23.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ba333ae00daa8aad6bb09ffb4a7a46aba5fb40eef0eebb9bd18f42644574dcd6",
+      "source": "23.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "29a2adc3366cd83d5e93e6667cab537ab5ee1193878b2dffabcb1c1a12a4590f",
+      "source": "24.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "28bd207f76794dbcc46529a093a75b094bfc2ce09a2759d7b0e5d85edecb46f1",
+      "source": "24.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0c4391053bb043857e514157e2da5559da18e9cc10665d8515c991158a1ad153",
+      "source": "25.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ad0ae24508fff660ab1e6ef80a93ab3fb21732d51999bc95997395cfec6659b3",
+      "source": "25.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6e47a2e9efec348a2643cdb88069e45cf992d8f802a57bec099de9522afe8a67",
+      "source": "26.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0f275ac6a73f77a2329835aec36f7a69ba316608aa7c5eefb5a3562418172059",
+      "source": "26.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "176755ec7f1757331b15a8065445808063673c3d6467c1fc515955e5a9958be7",
+      "source": "27.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a5d6c1ea555b5c5f85522f3fdd96863b6a1b51267906443cedaa6f3c042487df",
+      "source": "27.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "38e59f6f252638a92868e4a929b8cb73ae3e9f89c2f75f1ebaa52673c1fa5067",
+      "source": "28.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7584392195d453f9bcb006ba1f54acbf8fe6a68b5c43ab9b77bb0c12fd1ff512",
+      "source": "28.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4db8dbf222ee95b167a4470a3fa32591ee1a5ad5b07239e9efd8bdc7ce39cc5a",
+      "source": "29.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e64e38cab3304b976f3fe81eff66ddd096e1b2beff5a04268138aa48a43a9887",
+      "source": "29.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "adf0d249f30e2ae4005f6c1ee18bdf9d8cc300890742651eabbe46ffb90c6e86",
+      "source": "30.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ae8cc6447fa97f53ec85cf88baa41d3ebdf81ca2269565c4da16f46fb9a51c06",
+      "source": "30.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "81152ed489ad162f07149303a150340626eb6ef9f671c45517e5a93e4c9ab069",
+      "source": "31.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e6beb8749b1675b4a82c05a5e3314ce6107b4e4781cfd58f67c7f3a7c44bca3f",
+      "source": "31.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e3dd059294017556737cd02a6bfcb64efc9471492b01cad452d3e5ed358b9f17",
+      "source": "32.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7712011d94171a9f09b23961e7675109df9fe159f9cc9aa0c135940f48b39df3",
+      "source": "32.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a1e932f2ee6bafc5c0a1b0c27dd833d6ef745fed45ebde9de157de677534fa24",
+      "source": "33.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cf139acf9b8c1e1abb2e87cbd493e817ef4140e88b1c2ad2e51c1ff1afd6e450",
+      "source": "33.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "30943edbb2cfdf64fbcdce1d53863b7c7bb1c18739e807328016d207eecd0b11",
+      "source": "34.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "18b6cae6410edad02f2dc1de8a8e50e1886e16b0d669133c7bccdb354ab7a68c",
+      "source": "34.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d60a7b71f5bbb812dd433154efee479099c2266fa69d9c4b20de67c363e5d452",
+      "source": "35.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "80c479f71b663fc8ed253686ea199a6f72361b844c6cde708beabaea89634c58",
+      "source": "35.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "03870e1011d832f8bdb9a49f0616494b99c986c1071771fbcb3c66eed4fc9846",
+      "source": "36.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "14cd53f784cab3be47b04601f46bb12d580586c277930b673908fdb510d27678",
+      "source": "36.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "731c61c8808c3b08c00ad2969e54d4bf57e1d1122668d9c334fe69ded375a2c2",
+      "source": "37.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "80d16a926591b66bc7c1728ba839d1a66d5bd8621898a949c06538466c174fae",
+      "source": "37.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "56657ae2f23f2ca5d4ebbfdf10272d571bdd578395ddcf99497d5b493528ecbb",
+      "source": "38.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2b1fad933aaf3a51058974639d30423537a46a3435e07b2ed32b9acad2ba5bc1",
+      "source": "38.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "9b00e79c9f7582b1792484777325da83e1618c81262d83a13b096262e36abf05",
+      "source": "39.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3dbf28f0608b9fdec5bb4bed9387ab4f3e0461f503d924523cb05e429a554def",
+      "source": "39.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1aad4b8e908a1299fcf8ec668173c96b1ce6600bd5e7680e549131462464b12d",
+      "source": "40.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1d900ca095a304412d725c7e334e4f68b5532956bf13210017bf481e268645a7",
+      "source": "40.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6b6b86dd5396ada38ced11edf7c7ced0521adefd482cb2066641914460dd4e96",
+      "source": "41.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c742d45aeb13083419774097bc126b183cf264e9153c610a2e332004533fdf06",
+      "source": "41.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "374c35c9496cdb813085c809d9d3955c39851bf1b56317a0f2fc63d74aa7da6e",
+      "source": "42.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "52190d13b6266b97fb22f3783ed80f3670f091915224738bd79a78551ec63414",
+      "source": "42.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2e242fb801bfee57248fac2d61675297df6fc5388f2ed69e401d670514bac1d3",
+      "source": "43.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e1ad41c4ca19fc494a685dc43ef5f1fe79d6395af6f87f85ecc52e070147f5a2",
+      "source": "43.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "09ce609f66202bb4a1d1feb468ba44d49a8025414adc7b93c3edf425478ec9fe",
+      "source": "44.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e7943a02c6aa112333971d3228ea2327a56ec30045f7d283d71eaceb8a28a466",
+      "source": "44.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "baf3da5944aa3ded427d2141c81405c3830108bed7ef52c7daafc3fcfd523ac4",
+      "source": "45.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d7b726fa96e64f099c50780b29c8eeb6b76501763ee867cc30b0300f9ce967cc",
+      "source": "45.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "970d6c14013497db4f290fa3bcb48830147de9560f44ac242a66abcc54f4d4ec",
+      "source": "46.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d4038e1b2c3b294b02a400ecea7cd04d1530d825092664c439ba0048d94a39f8",
+      "source": "46.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "004b1c000afca03d81d7b441358bca71ad2eed11bd1d3b7c88e8ab90f597ba67",
+      "source": "47.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c505e843e05e0872181f93e0f2f0db587d4503f34dee99d8747be358495b92f1",
+      "source": "47.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "68f24e15ed44dbe63f7c4911466883e0d2278367fc30e10e1b6e95c12a22681c",
+      "source": "48.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c546f34e9b1844fcf3cb63a21b099a401e47333d28a09c428ffabc1901bfffa6",
+      "source": "48.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8f78ebcc30e5364b8cade00afa5658cba83e2de72171d6b3fef90904b5bbf030",
+      "source": "49.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a4b1bb0f34b5aad228c43a82b10fb2c45a9bb63af54be29f155bb505879a9be9",
+      "source": "49.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "53ac48f3e9fa4421773ce620b7e741b1a37aab5498fa3cf03c0b74fa69db9a59",
+      "source": "50.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "773ad225908a870065892e8b691c4de74d7d2e7597b2efed155a8c25bb6417e5",
+      "source": "50.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0b2f43b3b72599ee9f63bf8c09badf189e89b30d3e8004e271153e00970d5448",
+      "source": "51.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4f87391abdb4cf36d32d9b6d572f944dfd5472fc9f2f4b1388914e0d1aaf5fea",
+      "source": "51.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "950b536de84600b8bed01c7c2b3794c55b8f8a837082f5c80526241137ac7a79",
+      "source": "52.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "647b21f1cb69081f1f9af04ac984c9451cad94ccbb96d13594f1f9442f1c438b",
+      "source": "52.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c7d8ad3d97557c1d0d735a5f37b351953627bbb60f45bc22e6990326cf386fcf",
+      "source": "53.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4c57133dc0017a88ef2511055f63d159a6978e496e28351e37e50243440d0c37",
+      "source": "53.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0a5d43e1f25b319d0dbb87276be029f77a0a108823a7c07d2cd54c3ada7b4f8c",
+      "source": "54.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cbc41a1d69b438d288ea0c2bc577b5b83b11d2b4db4c64b3a9e5c0605cedfc63",
+      "source": "54.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ecf5cbf56a631f480697294af804a36032b313b788a961ccdbcab109d34a4e0c",
+      "source": "55.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "455c34bb5366f34e678f8370c847cbbf0e0498adbf3e6398c6b164e037b5fee0",
+      "source": "55.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5a381f48451953eb4b8175e3e8bbde2e026589eda2a7357a043d0955c1231189",
+      "source": "56.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "501486028435093da8d71c2adf9ff9adaeccd57282f4c12482de70cd8b39a587",
+      "source": "56.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c081a58f64553981bdc163601fca5962013def214fc14c14351ee8127741e770",
+      "source": "57.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e8677f79b8cb73c05322741141d1f963ecd1088fb5d8de3978b88e038f38bd43",
+      "source": "57.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a1d0c11f3802873279de7adde066cc6c9d2f4e041934019ad57e19caa95ab8c2",
+      "source": "58.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "fbb631052ad6d1389354323217374e01a0b94541ef84e324df155c64b48a03a6",
+      "source": "58.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0ae1c0f21c8cdac6d89b21b388e30004ec81df11e5d2ab984416b5d2b8ff95fb",
+      "source": "59.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "190276132c88adcb81255feb359d20d3933b7943d5d81d6a58d570a0b4510064",
+      "source": "59.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "9dcdd37cfdedbe69a320bf0e0af8b3628538cc6fa0efa071f040d2eaf6383e45",
+      "source": "60.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c05850c8c1cd44241fd67ae64b02b08f6cb2f7a175f75507218655d60aec5597",
+      "source": "60.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "835463f257bfa3a8f1a627c0ab9aaf1de566dbc524a489f112df76819649f3b8",
+      "source": "61.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f3882af0901aa463d5f48953078df0673b4ee6d5e4fb6884dcacf806d18557da",
+      "source": "61.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "42938a3dad3e2b47f35cbe97d2a0cf187beae21d4f27ac5fa521f4c556b185ff",
+      "source": "62.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a8b2ae3e8b036156bf9c292f5e4331079773c61b912f90dfe415f51523e0c230",
+      "source": "62.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "64cf92328e1508d6252812f854cee297d0d162e7ad22797a434c324b31a6f448",
+      "source": "63.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8e9a18cbbc1604a3db70c4f5e3b66fd0093052a2b79670577bbd6d9fed6ea556",
+      "source": "63.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5577c60ccffebf21d43eea397e2bdedddf853d5a5b10e544fe685d91623bf27b",
+      "source": "64.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "b918e3a3ef76527648097248d4331b013e160863289676bec60775ba836ce045",
+      "source": "64.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8dd3a288bea7106b531a1710285d077af3da0ee48c1062d8606c2517bfb53323",
+      "source": "65.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "fd6b3a83988dee2e08bf4242ec9fb528c1585f586933db25b099b4c55de4b561",
+      "source": "65.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "917c016dd8da7c1fe6070a67e6b981100eb8e738452c239675f9307ca2a6b96a",
+      "source": "66.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "82c3458912e7039f9498051a2a3af542a16d6632a5f005b510dc6acec75b72fc",
+      "source": "66.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "dbe3e0351f0a660fab3465a11466aa0cb48f47ad8f7dcf9efb4dc7accd57f97f",
+      "source": "67.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f15f73bbdab8c1c7e72b0f62d3f450bbbd983f526a0acb68ce27bbd3c0cf317f",
+      "source": "67.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8737c162c0270f1647766d1e24f48a984351c0707e214431b16e8b9346f8243b",
+      "source": "68.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ff295293591ea518cf44bb8cedb57e4676593f8bb5706fe2d4418a3b16102787",
+      "source": "68.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6475f58ac23963d9ea44fa195e605ca44bc04437874204ff3712945c96b13037",
+      "source": "69.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "84f17a62fecfa4fd4055e99f4e6b69d6b2d9c5f2ebc2aedecadb20fc77d299bc",
+      "source": "69.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d707829ecd8f675d8144a6707f23a9df069d0892546b79737113118aa87ade04",
+      "source": "70.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1c617b1cdab3e68aa3164e5a53f7293b10cc20a293e311d446aa1b3d9b3573c2",
+      "source": "70.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f52424dd0c37b325f3c1c0a276ae5b745187ace25e3e2402743d440d62490f52",
+      "source": "71.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e5f5607f34375649209dca4d5e11978fd884325904e2a6f9786e096d8e370fe1",
+      "source": "71.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cea324e618f479e336692b62d417ba904e628fd8ba37cf357b9af315459fcf1a",
+      "source": "72.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6e71cda87a1f58162654dc3850ad35f58b30baa0fa8f33fdf673ebed991985c6",
+      "source": "72.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "85cc9d6fde1bb5ad548f6b9eadc3e00d85b6b119065813673b95a39c254895ff",
+      "source": "73.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "9ec9219b0875d1951a3aedfaa91f3d14bfa0f169c46bb0df010f125c1b9ab0be",
+      "source": "73.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0fcb73f1bb9cb55916b7fa42ccfcf889368daec2198e554a8e78db84fdec8ff8",
+      "source": "74.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "9c0c67aaf1d2eb6bcdf405f4b34a7c21e1d258711b6415fec2f288408c317e97",
+      "source": "74.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1b3ad04733d366dd3afc038ee74e8925473262f2be842a663915364e27082642",
+      "source": "75.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a89059e6313127e2e25d7ca5361c9a49b2fe251a1b5229afdb0e9ebd0f172795",
+      "source": "75.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "267822a8b611437104cc91408c187defe750bc6807eb3660fdc829ec11a9ccd8",
+      "source": "76.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2c85625c3daedbab3e5a3a8f37ba40f92390a68d20e46cc60b2e8ce6655749fd",
+      "source": "76.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "24fdd7bdc840947c4fdcc6759cd4e7ce992660b943812e7231f714bba8403850",
+      "source": "77.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7cec42777d6ee4e51d5387ac512af238d5ac6f181f30d04b033f613e07b05404",
+      "source": "77.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bb33462a59203dfc09720dc6f8c1986a4fdba2111a083bd0b4bd0a6e0ec4262d",
+      "source": "78.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2dcc97a9f21a4ef34cea6e19c54ebb9f01ff836722089bbbb1480732b5c0c25e",
+      "source": "78.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a66294fbc18a35847615ba884bec49015ece7572fa414f5d1d5667f70ed51cf9",
+      "source": "79.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "33de2ba4a085d76bfd503fda2396d152cb67bb93988484063c1991509028498a",
+      "source": "79.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5026299ea65df38dddaf62955d9b5343047d15c431b36342f08f971932353192",
+      "source": "80.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "061ff1d511d2c030e9e1b40f96c251462ecd4ab25a994dc414920c410a7d62e3",
+      "source": "80.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "185978c30f00b69691a162f43b209715115de6776c577ce9063b78c836328ce4",
+      "source": "81.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "276773a2c9af9438736719533a328b9042c5e119164bf3ac6ca2b5b257a69106",
+      "source": "81.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "b07307ba021bab1b43401c256b888b45aa727298f913ecbed5e8b158318676e9",
+      "source": "82.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a899bda77127994cd19d8ba4ef7f8092a64f90de3da1d375b144cb95831230e5",
+      "source": "82.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7c937413ddb484e16643011e8f544dc57304862d7ec74fd3fe6558af14ced124",
+      "source": "83.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "d493f148dba89db9250b14d89b8ed724aa41bd3a5933218f781b2b5444f12d3b",
+      "source": "83.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ac142700ed79e704d8ab735222db751b18a1001726efac9c21580cde03ca355f",
+      "source": "84.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7545b7529c1c6f967cb14a27e9034fe4f23f10d21af7777a14ab895abf579069",
+      "source": "84.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1a2f0f7754cdee69471ef30c2c2969b53bb533357816f4d936bfd364552ec07b",
+      "source": "85.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5c5023e95db920e5c823aab6995118cea78ef0af318a50b5226e2e5672fcfb67",
+      "source": "85.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "11e2abf14927555608fecdf612d0b90ec11486ce0b2837d45e4a129f21d3cd41",
+      "source": "86.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6f12ea9385e0bd1cb216044e20caedde98fcfb81e661792e3d7a91d7e63ca3d1",
+      "source": "86.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cdd192fe6cdd6ae78caed7fdbaa7fb4311707f2dfc488df8b1bd6ef3b3b850df",
+      "source": "87.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5e7da65f84901a505278cbb59ba635bb795f8d777305d194afab35947c520000",
+      "source": "87.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "742db7ea6deedf89fa47ba9775e43f570b5bad0437cabd6cd305f72a1c66cd9f",
+      "source": "88.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "875c7b1be7130774eee253af4f7edb630db8ede5b03c029522990d6119dd80c5",
+      "source": "88.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "86cb40d798e6e281cf6ed8b906d383ed6007532456b5477ec7d3c386ff190be0",
+      "source": "89.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4c5c532576d1eb428b7c718bfcc6b2049ebb7bc208377ac916e70ba68ec8548e",
+      "source": "89.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c330846724157ea99ba406b43907f5a03178f1f76df274a73d3885585655f935",
+      "source": "90.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "cc7db1c26bd7b4a05a28c2b13d0a5d565a73b9313ef1209ae31b1debcd8cc4db",
+      "source": "90.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ec1957771d469dd9463b979eeca1ae73ecca5d6fa4a4055ebeec690688572edc",
+      "source": "91.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c54ae0281591c3b9f5997ff789de85a774a1732f88d861980e19a20a937f90eb",
+      "source": "91.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "de858423961c57f1e0b1e6696658bddf4eb71553dc404f078a2d8b51118dd0e2",
+      "source": "92.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "86d771c7c7270488bde9bf56b5d7d52d4ec20e519b81bb8123ddc5d7a40c1301",
+      "source": "92.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "950cb9a6a1a15a0531ec12bbf2c9b17afe24f6be33f8b799797a577f32562476",
+      "source": "93.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0636b60ec08916f31383fdb973d9653b0bfcead33608c571dcad7ed172df3874",
+      "source": "93.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "395fdff4287370cc01b9c6c95080ca5da6c75904aa794137159b46f75d0c7c04",
+      "source": "94.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e605e1cbd858538f79501560fbfd15d3a80df2d220fd839a483883c1b8de5f7c",
+      "source": "94.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "39eb41be2994ee29456930308c0e615e734c5b0067c9abce012bb26931f83d96",
+      "source": "95.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "40897c112d711e3d0e472ef76701a4e9cc30d0139bec2f55938caa61cb20b74e",
+      "source": "95.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a5b9c1f189172dc6e662919e6c33bd873a272566e20cf84c39555642c38a65d3",
+      "source": "96.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "9bcc9da7a2b7855f0d019961f79e89f94cb7f171f500667c4e0ed6fe6b30e55b",
+      "source": "96.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c71d24a56579c6b6f092d6142e6cb8b0fb613c09ea4c6a4b5b9fcd0d36f29760",
+      "source": "97.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4845e902b98024ac87bb8988fca3067f2b63391cf258c4377b7dec39f385683a",
+      "source": "97.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4c9cf5c5834ca7c8763f10003e61d4f8b4e35fb4609cd107804efb2977fc672e",
+      "source": "98.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "9ed9561dc94927ccedc7d94e6928a906c1080d04d31125fcaeffe4f363432e5e",
+      "source": "98.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1df39a4519362f446e284384e57091818762882633c78d9d63318b69b2116deb",
+      "source": "99.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7c9e44bf10fbf1fe11b3bf169a8cc0dbf0071ac5720c83c71bd28ef7ff0491f7",
+      "source": "99.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "092c41febcdd89de4995c332cf4c6a9312326b9d20747024d3d3730a9ca5187d",
+      "source": "100.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7df2d7eba73b3695ab5b8256cfb1f5f12619e91844fad148c5fd3fc6bf44e42e",
+      "source": "100.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f831f6611cbb2aa9c819f617ac75c70795c77fa349c84885ca9b7c0102007ec3",
+      "source": "101.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "5ea68d10e5ebeece8bae2a815aa6393fb6f2a96be7ce0e0f2d5a42729e70fef2",
+      "source": "101.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1f5a177e78c1bd86ed5a3256bc14eebbc7b0fd02de641ebed7d66d8b444f3bf2",
+      "source": "102.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "fbe3f01fb5ed5bbbd0943132c8c584ba3e540330c069d15f27341d49509aafc4",
+      "source": "102.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "58e80dfdf841dd6acd35e06aa2f613a68a3fedf8ebf08680983e48d50f317ddf",
+      "source": "103.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "53f1eeb8c62c3725900484b414d0848d940451b08dec9ab4f52cf2ca2974a2e5",
+      "source": "103.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "60358e42e8d2fc42242948f91bfa86a0bbca5041658ed4ff5e36b9ec3cf2c610",
+      "source": "104.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "0a0b07a171036fd1e493fb7f04a2a14e4fb2cbf8f1cecad1b1d7d322337e157d",
+      "source": "104.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "1b3624e78338e1a16f6fbffa8b1b5b470bd4530bb283b026b049d1947e0570ac",
+      "source": "105.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e38e9c3f09b87938b33fd21294f500c0790e47bc2adbbe91cd4b8f58e51b94e5",
+      "source": "105.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "dc64dff50a6c434b0f44571b09415fb5b97ff4027547022d18c872901ec8ac33",
+      "source": "106.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "57b21d9d74ad44bec9f073a7a315d356adeb62c8369392fcfd4939784321cc5f",
+      "source": "106.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "36459f00d6c24cd3815f3a98aab7b0dd01f0d1f945b5bcd83fe8807578f69d6a",
+      "source": "107.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "23c41889e5730402a1c92ddd513213d20b12852407db3af084131b83239dc53d",
+      "source": "107.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e3d5254947893ac9510fc81ffca1649e50d29423f3dac2408ca2680c5a162dcf",
+      "source": "108.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e41f1f81e4efdd94dc1ee5fea26838c8d8bb06cf584b01252da5f14fbc04a149",
+      "source": "108.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "2aa350fc68bfbefab5164c43fd19a50e41b57c364f3959668b1c68a3abeb23c4",
+      "source": "109.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "e73ab6b1acdfc75c8376df04571c547ee676a2d20074ca8e77f86dc2c5d14cbf",
+      "source": "109.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4380b27d5fd13c7a9a3c2af15b9df308d5813180bd908cdfe3696bd1db6540bc",
+      "source": "110.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bdaf50988cb9f81b2b2b429e4e2981d6d168f8a09fb1ac224baaf07659270700",
+      "source": "110.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "eba81de01e71f6683da0451cdce356a27e1f0edf8f67583a0d182d95f80eade8",
+      "source": "111.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "3e2174559c94b58a2d25aca4ff4d425db62add852bd1fdb75101e3a1da90c0d6",
+      "source": "111.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "a29e3f557042fd55890d5e3fdac0528753ffb59874b465871b9da44742611d69",
+      "source": "112.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "8c1f967c9414c4ac743c490da0e8215072675d8d853ae882a45490d66fef384b",
+      "source": "112.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "828cb3b230ec41e68c7b25f1c8f16225b1ddd54671dc7b58db40474021e46618",
+      "source": "113.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "f9506d92c59a6b498c064d7bf9db49a45ff88b04b1d2fd40cda1d5784d009b4b",
+      "source": "113.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "7a4189827f5bfd6995c962e322475c663e243897497fa090801a4a92fb6972ca",
+      "source": "114.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "90f1b3c81b5a975e30f9817d306fd64f9384968862631b9b59822fa61a25d4f0",
+      "source": "114.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "adebe439f3f9b7f313d25c2090ad5dc517fb5527730ddde4a69e33d53d6f6b1c",
+      "source": "115.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "b9cd8b7cde7043761e259927cebaff1d8ce16f9f8c02373184a820ea549cd555",
+      "source": "115.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "6aa3b25f80a8bb250dca4537c91c3d073de7b0bb709b58f36b521ab6e35d5167",
+      "source": "116.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "c1e191d0074caaa353f5c1b373c153cdce4185d42f2e393bc10f95693aa29107",
+      "source": "116.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "ea7514ca9a6d79d8b2dc28fc81ed508f7d37de14336044249e23013a332a1787",
+      "source": "117.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "bae4db1f9315de4f144ff605613554e227f64be97913ffedc21d22d087cba196",
+      "source": "117.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "4e7a4b0d2ea30e146bd5987e94e9e7e69de04fbdde57828c34dd9274bb528cc4",
+      "source": "118.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "95ae9703d6b76e1b435b4e60719cfe24c2b455b2885cbcd9e8de3ba1ff1dd18f",
+      "source": "118.py"
+    },
+    {
+      "format": "cadquery",
+      "ok": true,
+      "passed": 3,
+      "sha256": "078fe72fc78ee12757c16b5ff4e362aff0d24e6324f19cb37396141484d35553",
+      "source": "119.py"
+    },
+    {
+      "format": "freecad",
+      "ok": true,
+      "passed": 3,
+      "sha256": "65b23250fa0b4ddef113c09071de2ad0e243fc2bcac0b755f0837bcdb72893ce",
+      "source": "119.py"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 4 December 2026
 
+This report describes the previous release. See [the follow-up pilot](PILOT.md) for current results.
+
 The importer now reconstructs **52 of 276 community files (18.8%)**, up from **5 (1.8%)**. All five earlier matches survived. The strongest evidence for the next engineering priority comes from the separate printer sample. Only one file reconstructed, and both edits broke its finishing feature. Improve edit reliability before scaling training.
 
 | Sample | Previous graded | Grade A | Grade B | Additional snapshots | Any verified geometry | Unmatched |
@@ -76,7 +78,7 @@ $py scripts/community-edits.py runs/community --output runs/edits
 $py scripts/community-edits.py runs/printer --output runs/printer-edits
 $py -m cadbench.recovery --cache runs/community-cache --output runs/saved-community --jobs 5 --timeout 150
 $py -m cadbench.recovery --cache runs/printer-cache --inventory "$hold" --output runs/saved-printer --jobs 3 --timeout 150
-$py -m cadbench.synthetic_parts --output runs/synthetic --jobs 3
+$py -m cadbench.synthetic_parts --original --output runs/synthetic --jobs 3
 $py scripts/package-synthetic.py runs/synthetic runs/examples
 make test
 ```

@@ -1,7 +1,7 @@
 """Static, single-body FreeCAD Part and PartDesign importer.
 
-Only Document.xml and the terminal stored BREP are read. No source document is
-loaded by FreeCAD. The caller must validate the stored BREP against a rebuild.
+Read saved XML, selected geometry and feature records as data. No source document
+is loaded by FreeCAD. Validate the stored terminal BREP against a rebuild.
 """
 
 import ast
@@ -312,9 +312,11 @@ def extract(path: Path, reference: Path, *, snapshot=False) -> dict:
 
                 from .legacy import candidate, FINISH, translate as classic
 
-                from . import classic_part
+                from . import classic_part, mixed
 
-                if types in classic_part.TYPES:
+                if mixed.candidate(types):
+                    graph = mixed.translate(root, archive)
+                elif types in classic_part.TYPES:
                     graph = classic_part.translate(root)
                 elif candidate(types) and "PartDesign::Body" not in types:
                     graph = classic(root, archive)

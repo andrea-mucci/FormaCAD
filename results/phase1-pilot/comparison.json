@@ -1,0 +1,76 @@
+{
+  "community": {
+    "additional_snapshots": 156,
+    "attempts": 128,
+    "b_both_edits": 63,
+    "either": 223,
+    "grade_a": 3,
+    "grade_b": 64,
+    "identical_probe_pairs": 49,
+    "lost": [],
+    "matched": 67,
+    "no_longer_both_pass": 0,
+    "now_both_pass": 10,
+    "passed": 126,
+    "previous": 52,
+    "previous_b_both": 39,
+    "rights_review": {
+      "attribution": 118,
+      "manual review": 27,
+      "noncommercial": 8,
+      "reserved": 106,
+      "share alike": 17
+    },
+    "snapshot_overlap": 64,
+    "total": 276,
+    "unmatched": 53,
+    "unpaired": []
+  },
+  "printer": {
+    "additional_snapshots": 30,
+    "attempts": 2,
+    "b_both_edits": 1,
+    "either": 31,
+    "grade_a": 0,
+    "grade_b": 1,
+    "identical_probe_pairs": 1,
+    "lost": [],
+    "matched": 1,
+    "no_longer_both_pass": 0,
+    "now_both_pass": 1,
+    "passed": 2,
+    "previous": 1,
+    "previous_b_both": 0,
+    "rights_review": {
+      "manual review": 43,
+      "reserved": 7
+    },
+    "snapshot_overlap": 1,
+    "total": 50,
+    "unmatched": 19,
+    "unpaired": []
+  },
+  "tk": {
+    "additional_snapshots": 26,
+    "attempts": 14,
+    "b_both_edits": 5,
+    "either": 33,
+    "grade_a": 0,
+    "grade_b": 7,
+    "identical_probe_pairs": 7,
+    "lost": [],
+    "matched": 7,
+    "no_longer_both_pass": 0,
+    "now_both_pass": 1,
+    "passed": 11,
+    "previous": 7,
+    "previous_b_both": 4,
+    "rights_review": {
+      "manual review": 39
+    },
+    "snapshot_overlap": 7,
+    "total": 39,
+    "unmatched": 6,
+    "unpaired": []
+  }
+}

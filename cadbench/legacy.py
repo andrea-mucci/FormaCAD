@@ -114,6 +114,80 @@ def finish(archive, base, p, t):
     )
 
 
+def cap_motion(archive, predecessor, sketch, links, previous, steps, params):
+    """Track a planar end of one fixed-direction Pad through intervening cuts.
+
+    Only accept the actual linked face, with outward orientation and zero
+    attachment offset. A coincident saved sketch by itself is insufficient.
+    """
+    if (
+        not steps
+        or any(s["kind"] != "cut" for s in steps[1:])
+        or integer(sketch, "MapMode") != 5
+        or flag(sketch, "MapReversed")
+        or len(links) != 1
+        or links[0].get("obj") != previous
+    ):
+        return None
+    m = re.fullmatch(r"Face([1-9][0-9]{0,5})", links[0].get("sub", ""))
+    pad = steps[0]
+    if not m or pad["mid"] or pad["length"] not in params or pad["shift"] not in params:
+        return None
+    if "AttachmentOffset" in sketch:
+        off, rot = pose({"Placement": sketch["AttachmentOffset"]})
+        if math.hypot(*off) > 1e-8 or math.hypot(*rot[:3]) > 1e-9:
+            return None
+    if any(
+        e.get("path", "").startswith(("Placement", "AttachmentOffset"))
+        for e in (
+            sketch["ExpressionEngine"].iter("Expression") if "ExpressionEngine" in sketch else []
+        )
+    ):
+        return None
+    origin, q = pose(sketch)
+    axis = [pad["sign"] * x for x in normal(pad["q"])]
+    n = normal(q)
+    direction = 1 if math.dist(n, axis) < 1e-8 else -1
+    if math.dist(n, [direction * x for x in axis]) > 1e-8:
+        return None
+    height = params[pad["length"]]
+    level = height if direction == 1 else 0.0
+
+    def at_level(point):
+        return abs(sum((a - b) * v for a, b, v in zip(point, pad["origin"], axis)) - level) < 1e-6
+
+    if not at_level(origin):
+        return None
+
+    import cadquery as cq
+    from OCP.TopExp import TopExp
+    from OCP.TopAbs import TopAbs_FACE
+    from OCP.TopTools import TopTools_IndexedMapOfShape
+
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "support.brep"
+        path.write_bytes(_read(archive, predecessor["Shape"].find("Part").attrib["file"], 32 * MIB))
+        shape = cq.Shape.importBrep(str(path))
+    if not shape.isValid() or len(shape.Solids()) != 1:
+        return None
+    faces = TopTools_IndexedMapOfShape()
+    TopExp.MapShapes_s(shape.wrapped, TopAbs_FACE, faces)
+    index = int(m.group(1))
+    if index > faces.Extent():
+        return None
+    face = cq.Shape.cast(faces.FindKey(index))
+    if (
+        face.geomType() != "PLANE"
+        or not at_level(face.Center().toTuple())
+        or math.dist(n, face.normalAt().toTuple()) > 1e-8
+    ):
+        return None
+    motion = f"({direction * pad['sign']})*{pad['shift']}"
+    if direction == 1:
+        motion += f"+({pad['length']}-{height!r})"
+    return motion
+
+
 def translate(root, archive):
     types = {k: v.attrib["type"] for k, v in _indexed(root.findall("Objects/Object")).items()}
     ps = {
@@ -255,6 +329,11 @@ def translate(root, archive):
             require(params[back] > 0 and params[length] > 0, "invalid two-sided depths")
             offset = f"{shift}-({sign})*{back}"
             length = f"{length}+{back}"
+        motion = None
+        if modern and t == POCKET:
+            motion = cap_motion(archive, ps[parent[n]], sp, supports[sk], parent[n], steps, params)
+            if motion:
+                offset = f"({offset})+({motion})"
         curves = outline(sp)
         steps.append(
             dict(
@@ -271,6 +350,7 @@ def translate(root, archive):
         )
         frames[sk] = dict(
             support=supports[sk],
+            tracked_cap_motion=motion,
             constraints=[dict(c.attrib) for c in sp["Constraints"].findall(".//Constrain")]
             if "Constraints" in sp
             else [],
@@ -290,7 +370,7 @@ def translate(root, archive):
             for n, p in ps.items()
             if "ExpressionEngine" in p
         },
-        scope="Saved sketch frames and outlines. Depth and normal shift are editable. Original constraints, support tracking, spreadsheet expressions and finish sizes are frozen.",
+        scope="Saved sketch frames and outlines. Depth and normal shift are editable. Only recorded planar cap motions track the first Pad. Other attachments, original constraints, spreadsheet expressions and finish sizes are frozen.",
     )
     return dict(
         parameters=params,

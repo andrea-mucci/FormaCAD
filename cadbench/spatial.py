@@ -2,10 +2,14 @@
 
 import ast
 
-OPS = {"helix", "sections", "sweeps", "inclined", "fc_planes"}
+OPS = {"helix", "sections", "sweeps", "inclined", "fc_planes", "mixed"}
 
 
 def module(op):
+    if op == "mixed":
+        from . import mixed
+
+        return mixed
     if op == "helix":
         from . import helix
 
@@ -30,6 +34,10 @@ def module(op):
 
 
 def native(op):
+    if op == "mixed":
+        from . import mixed_fc
+
+        return mixed_fc
     if op == "helix":
         from . import helix_fc
 

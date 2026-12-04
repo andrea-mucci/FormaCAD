@@ -1,0 +1,849 @@
+{
+  "groups": {
+    "interpolation_design": {
+      "exact": 10,
+      "geometry": 10,
+      "rebound": 12,
+      "recognized": 12,
+      "template_exact": 12,
+      "total": 12
+    },
+    "interpolation_edit": {
+      "exact": 24,
+      "geometry": 24,
+      "rebound": 24,
+      "recognized": 24,
+      "template_exact": 24,
+      "total": 24
+    },
+    "test_design": {
+      "exact": 0,
+      "geometry": 0,
+      "rebound": 0,
+      "recognized": 0,
+      "template_exact": 0,
+      "total": 24
+    },
+    "test_edit": {
+      "exact": 0,
+      "geometry": 0,
+      "rebound": 0,
+      "recognized": 0,
+      "template_exact": 0,
+      "total": 48
+    },
+    "train_design": {
+      "exact": 6,
+      "geometry": 6,
+      "rebound": 6,
+      "recognized": 6,
+      "template_exact": 6,
+      "total": 6
+    },
+    "train_edit": {
+      "exact": 12,
+      "geometry": 12,
+      "rebound": 12,
+      "recognized": 12,
+      "template_exact": 12,
+      "total": 12
+    }
+  },
+  "recognized_rows": [
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-0-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "68",
+        "h": "15",
+        "m": "6",
+        "w": "72"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-0-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "68",
+        "h": "15",
+        "m": "6",
+        "w": "75"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-0-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "68",
+        "h": "15",
+        "m": "6.5",
+        "w": "72"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-12-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "33",
+        "m": "3",
+        "w": "48"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-12-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "33",
+        "m": "3",
+        "w": "51"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-12-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "33",
+        "m": "3.5",
+        "w": "48"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-24-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "38",
+        "h": "27",
+        "m": "3",
+        "w": "48"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-24-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "38",
+        "h": "27",
+        "m": "3",
+        "w": "51"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-24-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "38",
+        "h": "27",
+        "m": "3.5",
+        "w": "48"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-60-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "39",
+        "h": "29",
+        "m": "3",
+        "w": "62"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-60-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "39",
+        "h": "29",
+        "m": "3",
+        "w": "65"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-60-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "39",
+        "h": "29",
+        "m": "3.5",
+        "w": "62"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-72-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "12",
+        "m": "5",
+        "w": "76"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-72-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "12",
+        "m": "5",
+        "w": "79"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-72-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "12",
+        "m": "5.5",
+        "w": "76"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "arch-84-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "47",
+        "h": "29",
+        "m": "5",
+        "w": "70"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "arch-84-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "47",
+        "h": "29",
+        "m": "5",
+        "w": "73"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "arch-84-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "47",
+        "h": "29",
+        "m": "5.5",
+        "w": "70"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-10-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "47",
+        "h": "20",
+        "m": "3",
+        "w": "72"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-10-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "47",
+        "h": "20",
+        "m": "3",
+        "w": "75"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-10-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "47",
+        "h": "20",
+        "m": "3.5",
+        "w": "72"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-11-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "37",
+        "h": "17",
+        "m": "6",
+        "w": "102"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-11-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "37",
+        "h": "17",
+        "m": "6",
+        "w": "105"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "frame-11-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "37",
+        "h": "17",
+        "m": "6.5",
+        "w": "102"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-22-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "21",
+        "m": "6",
+        "w": "108"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-22-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "21",
+        "m": "6",
+        "w": "111"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-22-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "21",
+        "m": "6.5",
+        "w": "108"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-23-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "20",
+        "m": "6",
+        "w": "90"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-23-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "20",
+        "m": "6",
+        "w": "93"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "flange-23-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "20",
+        "m": "6.5",
+        "w": "90"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-34-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "54",
+        "h": "21",
+        "m": "6",
+        "w": "62"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-34-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "54",
+        "h": "21",
+        "m": "6",
+        "w": "65"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-34-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "54",
+        "h": "21",
+        "m": "6.5",
+        "w": "62"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-35-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "62",
+        "h": "26",
+        "m": "6",
+        "w": "54"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-35-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "62",
+        "h": "26",
+        "m": "6",
+        "w": "57"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "bridge-35-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "62",
+        "h": "26",
+        "m": "6.5",
+        "w": "54"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-70-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "38",
+        "h": "29",
+        "m": "3",
+        "w": "66"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-70-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "38",
+        "h": "29",
+        "m": "3",
+        "w": "69"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-70-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "38",
+        "h": "29",
+        "m": "3.5",
+        "w": "66"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-71-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "48",
+        "h": "22",
+        "m": "4",
+        "w": "44"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-71-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "48",
+        "h": "22",
+        "m": "4",
+        "w": "47"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "rounded-71-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "48",
+        "h": "22",
+        "m": "4.5",
+        "w": "44"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-82-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "28",
+        "m": "5",
+        "w": "118"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-82-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "28",
+        "m": "5",
+        "w": "121"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-82-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "28",
+        "m": "5.5",
+        "w": "118"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-83-0",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "13",
+        "m": "4",
+        "w": "70"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-83-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "13",
+        "m": "4",
+        "w": "73"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "sector-83-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "h": "13",
+        "m": "4.5",
+        "w": "70"
+      }
+    },
+    {
+      "ended": true,
+      "error": "ValueError: line 7: unknown workplane profile",
+      "exact": false,
+      "geometry": false,
+      "id": "arch-94-0",
+      "solid": false,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "40",
+        "h": "22",
+        "m": "5",
+        "w": "104"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "arch-94-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "40",
+        "h": "22",
+        "m": "5",
+        "w": "107"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "arch-94-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "40",
+        "h": "22",
+        "m": "5.5",
+        "w": "104"
+      }
+    },
+    {
+      "ended": true,
+      "error": "ValueError: line 7: unknown workplane profile",
+      "exact": false,
+      "geometry": false,
+      "id": "arch-95-0",
+      "solid": false,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "56",
+        "h": "28",
+        "m": "5",
+        "w": "100"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "arch-95-1",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "56",
+        "h": "28",
+        "m": "5",
+        "w": "103"
+      }
+    },
+    {
+      "ended": true,
+      "exact": true,
+      "geometry": true,
+      "id": "arch-95-2",
+      "solid": true,
+      "syntax": true,
+      "template_exact": true,
+      "values": {
+        "d": "56",
+        "h": "28",
+        "m": "5.5",
+        "w": "100"
+      }
+    }
+  ],
+  "scope": "Exploratory analysis after inspecting failures. Match exact fitting wording, bind numeric slots to final-epoch declarations, preserve the predicted operations. Template baseline uses the first fitting program of the matched family. Unrecognized prompts count as failures."
+}

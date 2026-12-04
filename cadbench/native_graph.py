@@ -11,7 +11,7 @@ import re
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-SPATIAL = {"helix", "sections", "sweeps", "inclined", "fc_planes"}
+SPATIAL = {"helix", "sections", "sweeps", "inclined", "fc_planes", "mixed"}
 ADVANCED = {
     "frustum",
     "extrude",
@@ -63,13 +63,41 @@ def signature(root, recipe):
     spatial = any(n["op"] in SPATIAL for n in recipe["nodes"])
     live = any(n.get("live") and n["op"] == "fc_planes" for n in recipe["nodes"])
     shell = any(n["op"] == "shell_top" for n in recipe["nodes"])
+    mixed = any(n["op"] == "mixed" for n in recipe["nodes"])
     deps = {}
     for name, obj in data.items():
         props = indexed(obj.findall("Properties/Property"))
+        # Compare expressions rather than their last evaluated numeric cache.
+        driven = (
+            {
+                e.get("path", "").lstrip(".")
+                for e in obj.findall("Properties/Property/ExpressionEngine/Expression")
+            }
+            if mixed
+            else set()
+        )
         deps[name] = {
             k: tree(p, live)
             for k, p in props.items()
             if "Link" in p.get("type", "")
+            or (
+                mixed
+                and k not in driven
+                and k
+                in {
+                    "Normal",
+                    "MirrorPlane",
+                    "Base",
+                    "Angle",
+                    "Radius",
+                    "Length",
+                    "Width",
+                    "Height",
+                    "DirMode",
+                    "LengthFwd",
+                    "LengthRev",
+                }
+            )
             or (live and k in {"MapMode", "AttachmentOffset", "MapReversed", "Type", "SideType"})
             or (
                 spatial

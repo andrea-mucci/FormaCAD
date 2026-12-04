@@ -116,52 +116,66 @@ def check(folder, out, key, value, index, graph, nominal):
     return detail
 
 
-def run(root, out):
+def probe(task):
+    root, out, i, row = task
     sys.path.insert(0, str(ROOT))
     from cadbench import import_cq
     from cadbench.phase1 import fingerprint, read_shape
+
+    folder = root / "converted" / f"{i:05d}"
+    for e, name in zip(row["exports"], ["part.py", "native/part.FCStd"], strict=True):
+        if fingerprint(folder / name) != e["sha256"]:
+            raise ValueError("changed export")
+    dest = out / f"{i:05d}"
+    dest.mkdir()
+    r = dict(path=row["path"], sha256=row["sha256"], trials=[], training_approved=False)
+    graph = import_cq.extract(folder / "part.py")
+    nominal = read_shape(folder / "stored.brep")
+    try:
+        key = driver(graph["parameters"])
+    except ValueError:
+        r["reason"] = "no positive candidate"
+        return r
+    for j, factor in enumerate((0.95, 1.05)):
+        value = graph["parameters"][key] * factor
+        trial = dict(set={key: value}, passed=False)
+        r["trials"].append(trial)
+        try:
+            trial.update(check(folder, dest, key, value, j, graph, nominal), passed=True)
+        except (
+            ValueError,
+            RuntimeError,
+            subprocess.SubprocessError,
+            KeyError,
+            IndexError,
+            TypeError,
+        ) as exc:
+            trial["reason"] = (
+                type(exc).__name__
+                if isinstance(exc, subprocess.SubprocessError)
+                else str(exc)[:160]
+            )
+    print(i, [t["passed"] for t in r["trials"]], flush=True)
+    return r
+
+
+def run(root, out, jobs=1):
+    from concurrent.futures import ProcessPoolExecutor
+
+    sys.path.insert(0, str(ROOT))
     from cadbench.fixtures import write_json
 
     out.mkdir(parents=True, exist_ok=False)
-    rows = []
-    for i, row in enumerate(read(root / "report.json")["records"]):
-        if row["grade"] != "B" or not row.get("both_exports_verified"):
-            continue
-        folder = root / "converted" / f"{i:05d}"
-        for e, name in zip(row["exports"], ["part.py", "native/part.FCStd"], strict=True):
-            if fingerprint(folder / name) != e["sha256"]:
-                raise ValueError("changed export")
-        dest = out / f"{i:05d}"
-        dest.mkdir()
-        r = dict(path=row["path"], sha256=row["sha256"], trials=[], training_approved=False)
-        rows.append(r)
-        graph = import_cq.extract(folder / "part.py")
-        nominal = read_shape(folder / "stored.brep")
-        try:
-            key = driver(graph["parameters"])
-        except ValueError:
-            r["reason"] = "no positive candidate"
-            continue
-        for j, factor in enumerate((0.95, 1.05)):
-            value = graph["parameters"][key] * factor
-            trial = dict(set={key: value}, passed=False)
-            r["trials"].append(trial)
-            try:
-                trial.update(check(folder, dest, key, value, j, graph, nominal), passed=True)
-            except (
-                ValueError,
-                RuntimeError,
-                subprocess.SubprocessError,
-                KeyError,
-                IndexError,
-                TypeError,
-            ) as exc:
-                trial["reason"] = (
-                    type(exc).__name__
-                    if isinstance(exc, subprocess.SubprocessError)
-                    else str(exc)[:160]
-                )
-        print(i, [t["passed"] for t in r["trials"]], flush=True)
+    tasks = [
+        (root, out, i, row)
+        for i, row in enumerate(read(root / "report.json")["records"])
+        if row["grade"] == "B" and row.get("both_exports_verified")
+    ]
+    if jobs == 1:
+        rows = list(map(probe, tasks))
+    else:
+        with ProcessPoolExecutor(jobs) as pool:
+            rows = list(pool.map(probe, tasks))
     trials = [t for r in rows for t in r["trials"]]
     write_json(
         out / "report.json",
@@ -185,5 +199,6 @@ if __name__ == "__main__":
         p = argparse.ArgumentParser(description=__doc__)
         p.add_argument("run", type=Path)
         p.add_argument("--output", type=Path, required=True)
+        p.add_argument("--jobs", type=int, choices=range(1, 9), default=1)
         a = p.parse_args()
-        run(a.run.resolve(), a.output.resolve())
+        run(a.run.resolve(), a.output.resolve(), a.jobs)

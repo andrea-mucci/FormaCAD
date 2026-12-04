@@ -1,0 +1,14 @@
+{
+  "distinct_placed_reference_solids": 360,
+  "pairs_sha256": "8761e09d3666fa5dc49b22564689ee41e9caba309c8df9645785757434228f8d",
+  "pairs_with_matching_bounds": 120,
+  "rows_by_split": {
+    "test": 72,
+    "train": 216,
+    "validation": 72
+  },
+  "scope": "All nominal and edited reference solids in their original coordinates. Pairs with matching bounds use the project shape comparison. This does not detect rotated, translated, scaled or structurally related variants.",
+  "training_approved": false,
+  "unchanged_original_rows": 180,
+  "unique_programs": 360
+}
