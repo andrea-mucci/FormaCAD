@@ -22,8 +22,9 @@ def mapped(row, a):
     ]
 
 
-def assess(task):
-    row, proposal = task
+def references(row):
+    from .geometry import REL_VOLUME
+
     r = row["request"]
     g = compile_graph(r)
     refs = []
@@ -33,11 +34,23 @@ def assess(task):
             compare_shapes(target, build(g, patch or None)[0])["ok"], "Bad reference " + row["id"]
         )
         if refs:
+            # A volume gap proves two valid solids differ even if subtracting
+            # nearly coincident inclined surfaces is numerically inconclusive.
+            va, vb = target.Volume(), refs[0].Volume()
             require(
-                compare_shapes(target, refs[0])["status"] == "fail",
+                abs(va - vb) > REL_VOLUME * max(va, vb)
+                or compare_shapes(target, refs[0])["status"] == "fail",
                 "Ineffective reference edit " + row["id"],
             )
         refs.append(target)
+    return refs
+
+
+def assess(task, refs=None, include_raw=True):
+    row, proposal = task
+    r = row["request"]
+    if refs is None:
+        refs = references(row)
 
     def score(a):
         result = dict(exact=False, nominal=False, all_states=False)
@@ -65,7 +78,7 @@ def assess(task):
 
     accepted = proposal if "request" in proposal else None
     final = score(accepted)
-    raw = score(proposal.get("original")) if proposal.get("repairs") else final
+    raw = score(proposal.get("original")) if include_raw and proposal.get("repairs") else final
     return dict(
         id=row["id"], split=row["split"], states=len(refs), raw=raw, final=final, proposal=proposal
     )

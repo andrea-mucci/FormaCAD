@@ -76,6 +76,16 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind in ("frame-checked", "frame-cnn-checked"):
+        from . import frame, axis_check
+
+        return axis_check.Checked(
+            frame.CONTROL if kind == "frame-cnn-checked" else frame.WEIGHTS
+        ).inspect(prompt)
+    if kind in ("frame", "frame-cnn"):
+        from . import frame
+
+        return frame.load(frame.CONTROL if kind == "frame-cnn" else frame.WEIGHTS).inspect(prompt)
     if kind == "general":
         from . import general
 
@@ -116,7 +126,13 @@ def review(proposal, folder):
             if proposal["mode"] in ("seat", "relative", "relative-original")
             else "position-review.html"
         )
-        if proposal["mode"] in ("unified", "general"):
+        if proposal["mode"] in (
+            "unified",
+            "general",
+            "frame",
+            "frame-checked",
+            "frame-cnn-checked",
+        ):
             page_name = "unified-review.html"
         template = (ROOT / "scripts" / page_name).read_text()
         data = json.dumps(proposal, allow_nan=False).replace("<", "\\u003c")
@@ -167,6 +183,10 @@ def main():
             "auto",
             "unified",
             "general",
+            "frame",
+            "frame-cnn",
+            "frame-checked",
+            "frame-cnn-checked",
             "binding",
             "position",
             "position-original",

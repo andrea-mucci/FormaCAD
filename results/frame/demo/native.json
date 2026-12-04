@@ -1,0 +1,94 @@
+{
+  "sketches": [],
+  "backend": "Part",
+  "freecad": "1.1.4",
+  "occt": "7.8.0",
+  "parameters": {
+    "depth": "Dimensions.Param_depth",
+    "f1_diameter": "Dimensions.Param_f1_diameter",
+    "f1_height": "Dimensions.Param_f1_height",
+    "f1_x": "Dimensions.Param_f1_x",
+    "f1_y": "Dimensions.Param_f1_y",
+    "f2_angle": "Dimensions.Param_f2_angle",
+    "f2_diameter": "Dimensions.Param_f2_diameter",
+    "f2_tilt": "Dimensions.Param_f2_tilt",
+    "f2_x": "Dimensions.Param_f2_x",
+    "f2_y": "Dimensions.Param_f2_y",
+    "f3_diameter": "Dimensions.Param_f3_diameter",
+    "f3_recess": "Dimensions.Param_f3_recess",
+    "f3_x": "Dimensions.Param_f3_x",
+    "f3_y": "Dimensions.Param_f3_y",
+    "f4_diameter": "Dimensions.Param_f4_diameter",
+    "f4_x": "Dimensions.Param_f4_x",
+    "f4_y": "Dimensions.Param_f4_y",
+    "thickness": "Dimensions.Param_thickness",
+    "width": "Dimensions.Param_width"
+  },
+  "objects": {
+    "plate": "Feature",
+    "tool1": "TiltedTool",
+    "result2": "Feature001",
+    "tool3": "Feature002",
+    "result4": "Feature003",
+    "tool5": "Feature004",
+    "result6": "Feature005",
+    "tool7": "Feature006",
+    "result8": "Feature007",
+    "tool9": "Feature008",
+    "result10": "Feature009",
+    "tool11": "Feature010",
+    "result12": "Feature011",
+    "tool13": "Feature012",
+    "result14": "Feature013"
+  },
+  "final": "Feature013",
+  "probes": [
+    {
+      "step": "part.step",
+      "edit": {},
+      "volume_mm3": 357165.5857481184
+    },
+    {
+      "step": "edit-0.step",
+      "edit": {
+        "width": 224.0
+      },
+      "volume_mm3": 397485.5857481183
+    },
+    {
+      "step": "edit-1.step",
+      "edit": {
+        "f1_height": 6.0
+      },
+      "volume_mm3": 345290.365517549
+    },
+    {
+      "step": "edit-2.step",
+      "edit": {
+        "f2_angle": -25.0
+      },
+      "volume_mm3": 357137.0268266088
+    },
+    {
+      "step": "edit-3.step",
+      "edit": {
+        "f2_tilt": 22.0
+      },
+      "volume_mm3": 357133.190287768
+    },
+    {
+      "step": "edit-4.step",
+      "edit": {
+        "f3_x": 9.0
+      },
+      "volume_mm3": 357165.5857481184
+    },
+    {
+      "step": "edit-5.step",
+      "edit": {
+        "thickness": 19.0
+      },
+      "volume_mm3": 476605.95050052716
+    }
+  ]
+}

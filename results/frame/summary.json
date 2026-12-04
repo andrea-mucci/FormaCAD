@@ -1,0 +1,391 @@
+{
+  "trials_sha256": "5189e7aa9074b9fe980ca33653686ec407d7fa301e93ef1d8baf1657809f63d0",
+  "weights": {
+    "previous": "db8788b7b989d0806e3f4f65897b5368bb26eca83681ae716449317ce29849df",
+    "cnn": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "transformer": "28e1ea16fb6d6a8e57492d180cd2b477ec5d5346e1cb86339cdc8ec819a6e195"
+  },
+  "scores_sha256": "df4898535fa6c5f65377a18288ada4887b85ae1d0a571702475b4cf66d5c78d7",
+  "prediction_seconds": {
+    "previous": 3.8565090599877294,
+    "cnn": 3.9100519130006433,
+    "transformer": 4.319122654997045
+  },
+  "overall": {
+    "n": 616,
+    "states": 1718,
+    "previous": {
+      "pass": 549,
+      "nominal": 549,
+      "rejected": 32,
+      "questions": 78,
+      "wrong_without_question": 7
+    },
+    "cnn": {
+      "pass": 589,
+      "nominal": 589,
+      "rejected": 6,
+      "questions": 170,
+      "wrong_without_question": 3,
+      "parent_labels": 51,
+      "parent_head_agreement": 51
+    },
+    "transformer": {
+      "pass": 575,
+      "nominal": 575,
+      "rejected": 6,
+      "questions": 144,
+      "wrong_without_question": 6,
+      "parent_labels": 51,
+      "parent_head_agreement": 50
+    },
+    "transformer_only_vs_cnn": 9,
+    "cnn_only_vs_transformer": 23
+  },
+  "groups": {
+    "position-plus": {
+      "n": 144,
+      "states": 288,
+      "previous": {
+        "pass": 143,
+        "nominal": 143,
+        "rejected": 0,
+        "questions": 19,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 144,
+        "nominal": 144,
+        "rejected": 0,
+        "questions": 4,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 142,
+        "nominal": 142,
+        "rejected": 0,
+        "questions": 3,
+        "wrong_without_question": 1
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 2
+    },
+    "seat": {
+      "n": 96,
+      "states": 192,
+      "previous": {
+        "pass": 96,
+        "nominal": 96,
+        "rejected": 0,
+        "questions": 2,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 96,
+        "nominal": 96,
+        "rejected": 0,
+        "questions": 14,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 96,
+        "nominal": 96,
+        "rejected": 0,
+        "questions": 8,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 0
+    },
+    "relative-plus": {
+      "n": 88,
+      "states": 176,
+      "previous": {
+        "pass": 85,
+        "nominal": 85,
+        "rejected": 3,
+        "questions": 0,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 85,
+        "nominal": 85,
+        "rejected": 3,
+        "questions": 26,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 85,
+        "nominal": 85,
+        "rejected": 3,
+        "questions": 25,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 0
+    },
+    "test": {
+      "n": 60,
+      "states": 159,
+      "previous": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 0,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 24,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 24,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 0
+    },
+    "wording": {
+      "n": 60,
+      "states": 144,
+      "previous": {
+        "pass": 60,
+        "nominal": 60,
+        "rejected": 0,
+        "questions": 14,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 58,
+        "nominal": 58,
+        "rejected": 0,
+        "questions": 12,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 52,
+        "nominal": 52,
+        "rejected": 0,
+        "questions": 8,
+        "wrong_without_question": 3
+      },
+      "transformer_only_vs_cnn": 2,
+      "cnn_only_vs_transformer": 8
+    },
+    "challenge": {
+      "n": 16,
+      "states": 43,
+      "previous": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 7,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 14,
+        "nominal": 14,
+        "rejected": 0,
+        "questions": 6,
+        "wrong_without_question": 1
+      },
+      "transformer": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 3,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 1,
+      "cnn_only_vs_transformer": 0
+    },
+    "advanced": {
+      "n": 48,
+      "states": 240,
+      "previous": {
+        "pass": 48,
+        "nominal": 48,
+        "rejected": 0,
+        "questions": 1,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 48,
+        "nominal": 48,
+        "rejected": 0,
+        "questions": 21,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 48,
+        "nominal": 48,
+        "rejected": 0,
+        "questions": 21,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 0
+    },
+    "fresh": {
+      "n": 16,
+      "states": 57,
+      "previous": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 5,
+        "wrong_without_question": 1
+      },
+      "cnn": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 8,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 7,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 0
+    },
+    "blind": {
+      "n": 20,
+      "states": 60,
+      "previous": {
+        "pass": 17,
+        "nominal": 17,
+        "rejected": 0,
+        "questions": 4,
+        "wrong_without_question": 2
+      },
+      "cnn": {
+        "pass": 17,
+        "nominal": 17,
+        "rejected": 3,
+        "questions": 7,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 3,
+        "questions": 6,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 1
+    },
+    "frames": {
+      "n": 36,
+      "states": 234,
+      "previous": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 18,
+        "questions": 18,
+        "wrong_without_question": 0
+      },
+      "cnn": {
+        "pass": 22,
+        "nominal": 22,
+        "rejected": 0,
+        "questions": 34,
+        "wrong_without_question": 2,
+        "parent_labels": 36,
+        "parent_head_agreement": 36
+      },
+      "transformer": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 30,
+        "wrong_without_question": 2,
+        "parent_labels": 36,
+        "parent_head_agreement": 36
+      },
+      "transformer_only_vs_cnn": 5,
+      "cnn_only_vs_transformer": 12
+    },
+    "independent": {
+      "n": 16,
+      "states": 77,
+      "previous": {
+        "pass": 0,
+        "nominal": 0,
+        "rejected": 11,
+        "questions": 2,
+        "wrong_without_question": 3
+      },
+      "cnn": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 7,
+        "wrong_without_question": 0,
+        "parent_labels": 15,
+        "parent_head_agreement": 15
+      },
+      "transformer": {
+        "pass": 16,
+        "nominal": 16,
+        "rejected": 0,
+        "questions": 2,
+        "wrong_without_question": 0,
+        "parent_labels": 15,
+        "parent_head_agreement": 14
+      },
+      "transformer_only_vs_cnn": 0,
+      "cnn_only_vs_transformer": 0
+    },
+    "reflections": {
+      "n": 16,
+      "states": 48,
+      "previous": {
+        "pass": 10,
+        "nominal": 10,
+        "rejected": 0,
+        "questions": 6,
+        "wrong_without_question": 1
+      },
+      "cnn": {
+        "pass": 14,
+        "nominal": 14,
+        "rejected": 0,
+        "questions": 7,
+        "wrong_without_question": 0
+      },
+      "transformer": {
+        "pass": 15,
+        "nominal": 15,
+        "rejected": 0,
+        "questions": 7,
+        "wrong_without_question": 0
+      },
+      "transformer_only_vs_cnn": 1,
+      "cnn_only_vs_transformer": 0
+    }
+  },
+  "complete_pairs": {
+    "blind": {
+      "previous": 8,
+      "cnn": 8,
+      "transformer": 7
+    },
+    "reflections": {
+      "previous": 4,
+      "cnn": 7,
+      "transformer": 7
+    }
+  }
+}

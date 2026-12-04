@@ -66,6 +66,21 @@ def validate_edits(graph, edit=None):
 
     def profile(raw):
         kind, *fields = raw
+        if kind == "compound":
+            x, y, r, angle, tilt, t = map(val, fields)
+            require(max(abs(angle), abs(tilt)) <= 35, "compound rotation outside ±35 degrees")
+            require(r > 0 and t > 0, "nonpositive compound dimensions")
+            # Parallel horizontal sections are ellipses translated along the bore.
+            a, b = map(math.radians, (angle, tilt))
+            u, v = -math.tan(b), math.tan(a) / math.cos(b)
+            dx, dy = t * u / 2, t * v / 2
+            return (
+                "rect",
+                x + dx,
+                y + dy,
+                abs(dx) + r * math.hypot(1, u) + 0.005,
+                abs(dy) + r * math.hypot(1, v) + 0.005,
+            )
         if kind in ("tilted_x", "tilted_y"):
             x, y, r, angle, t = map(val, fields)
             require(abs(angle) <= 45, "tilt outside ±45 degrees")
@@ -160,23 +175,27 @@ def resolve(graph, edit=None):
             line = f"cq.Solid.{method}({args}, ({pos}))"
             dependencies[key] = set()
         elif op == "tilted_cylinder":
-            if set(n) != {"id", "op", "axis", "x", "y", "z", "r", "angle", "reach"} or n[
-                "axis"
-            ] not in ("x", "y"):
+            compound = n.get("axis") == "xy"
+            fields = ("x", "y", "z", "r", "angle", "reach") + (("tilt",) if compound else ())
+            if set(n) != {"id", "op", "axis", *fields} or n["axis"] not in ("x", "y", "xy"):
                 raise ValueError("invalid tilted cylinder")
             out["axis"] = n["axis"]
             expr = {}
-            for f in ("x", "y", "z", "r", "angle", "reach"):
+            for f in fields:
                 out[f], expr[f] = expression(n[f], params)
-            if min(out["r"], out["reach"]) <= 1e-6 or abs(out["angle"]) > 45:
+            limit = 35 if compound else 45
+            if (
+                min(out["r"], out["reach"]) <= 1e-6
+                or max(abs(out["angle"]), abs(out.get("tilt", 0))) > limit
+            ):
                 raise ValueError("invalid tilted radius, reach or angle")
-            axis = (1, 0, 0) if n["axis"] == "x" else (0, 1, 0)
             reach = expr["reach"]
             pos = ", ".join(expr[f] for f in "xyz")
-            line = (
-                f"cq.Solid.makeCylinder({expr['r']},2*{reach},(0,0,-{reach}))"
-                f".rotate((0,0,0),{axis},{expr['angle']}).translate(({pos}))"
-            )
+            line = f"cq.Solid.makeCylinder({expr['r']},2*{reach},(0,0,-{reach}))"
+            for axis, field in zip(n["axis"], ("angle", "tilt")):
+                vector = (1, 0, 0) if axis == "x" else (0, 1, 0)
+                line += f".rotate((0,0,0),{vector},{expr[field]})"
+            line += f".translate(({pos}))"
             dependencies[key] = set()
         elif op in spatial.OPS:
             if len(graph["nodes"]) != 1:
@@ -223,7 +242,9 @@ def resolve(graph, edit=None):
             "",
         ]
     )
-    if any(n["op"] in advanced.OPS | spatial.OPS | {"tilted_cylinder"} for n in resolved):
+    if "frame_features" in graph.get("metadata", {}) or any(
+        n["op"] in advanced.OPS | spatial.OPS | {"tilted_cylinder"} for n in resolved
+    ):
         code = advanced.header(graph) + code
     return resolved, "\n".join(code)
 
@@ -257,12 +278,11 @@ def build(graph, edit=None):
             s = fn(*(n[f] for f in FIELDS[op][3:]), pos)
         elif op == "tilted_cylinder":
             reach = n["reach"]
-            axis = (1, 0, 0) if n["axis"] == "x" else (0, 1, 0)
-            s = (
-                cq.Solid.makeCylinder(n["r"], 2 * reach, (0, 0, -reach))
-                .rotate((0, 0, 0), axis, n["angle"])
-                .translate(tuple(n[k] for k in "xyz"))
-            )
+            s = cq.Solid.makeCylinder(n["r"], 2 * reach, (0, 0, -reach))
+            for axis, field in zip(n["axis"], ("angle", "tilt")):
+                vector = (1, 0, 0) if axis == "x" else (0, 1, 0)
+                s = s.rotate((0, 0, 0), vector, n[field])
+            s = s.translate(tuple(n[k] for k in "xyz"))
         elif op in spatial.OPS:
             s = spatial.module(op).build(n["resolved"])
         elif op in advanced.OPS:

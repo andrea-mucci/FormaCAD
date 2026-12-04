@@ -1,6 +1,8 @@
 # CAD model development, Phases 0 and 1
 
-Start with the [advanced shared CAD model](GENERAL.md) for inclined holes, reflected placements and dependent cuts. Try the [interactive example](results/general/example/review.html).
+For mixed designs, select `--mode frame-cnn-checked` explicitly. Automatic routing is unchanged. Start with the [transformer and parent-linked geometry comparison](FRAME.md). Open the [interactive example](results/frame/example/review.html) to edit the compound rotation and attached cuts.
+
+The [earlier shared CAD model](GENERAL.md) covers inclined holes, reflected placements and dependent cuts. Try the [interactive example](results/general/example/review.html).
 
 The preceding [unified neural CAD model](UNIFIED.md) combines placements, linked dimensions and different operations in one editable part. Try the [offline review example](results/unified/example/review.html).
 

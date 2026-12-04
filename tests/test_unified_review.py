@@ -8,6 +8,7 @@ import unittest
 
 from cadbench.unified_geometry import compile_graph, _instances
 from cadbench.general_data import data
+from cadbench.frame_data import data as frames
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "scripts/unified-review.html"
 
@@ -88,7 +89,7 @@ class UnifiedReviewTests(unittest.TestCase):
         choose(1,'Feature 2 y parameter','0');
         choose(1,'Repeat','y');assert(!verify());choose(1,'Repeat','none');
         choose(0,'X origin','left');assert.equal(instances()[0].x,-50);
-        for(const k of Object.keys(kinds)){
+        for(const k of Object.keys(kinds).filter(k=>!child(k))){
           choose(1,'Operation',k);assert(verify(),k);
         }
         choose(1,'Operation','recessed_boss');
@@ -136,6 +137,9 @@ class UnifiedReviewTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node required for offline interaction checks")
     def test_advanced_views_and_edits(self):
         rows = [row for row in data() if row["split"] == "advanced"]
+        rows.extend(row for row in frames() if row["split"] == "frames")
+        independent = TEMPLATE.parents[1] / "results/frame/independent.jsonl"
+        rows.extend(map(json.loads, independent.read_text().splitlines()))
         self.assertTrue(rows)
         template = TEMPLATE.read_text().split("<script>")[1].split("</script>")[0]
         js = template.replace("/*PROPOSAL*/", "proposal")
@@ -143,7 +147,7 @@ class UnifiedReviewTests(unittest.TestCase):
         $('confirm').checked=true;draw();
         assert(!$('save').disabled,JSON.stringify($('errors').children));
         assert.deepEqual(request(),{...proposal.request,edits:[]});
-        assert.deepEqual(instances().map(a=>[a.kind,a.x,a.y,a.angle??null]),proposal.expected);
+        assert.deepEqual(instances().map(a=>[a.kind,a.x,a.y,a.angle??null,a.tilt??null]),proposal.expected);
         """
         cases = []
         for row in rows:
@@ -154,7 +158,7 @@ class UnifiedReviewTests(unittest.TestCase):
                     dict(
                         request=dict(request, parameters=params),
                         expected=[
-                            [kind, x, y, sizes.get("angle")]
+                            [kind, x, y, sizes.get("angle"), sizes.get("tilt")]
                             for kind, x, y, sizes in _instances(request, params)
                         ],
                     )
@@ -162,3 +166,102 @@ class UnifiedReviewTests(unittest.TestCase):
         program = STUB + "for(const proposal of " + json.dumps(cases) + "){" + js + check + "}"
         proc = subprocess.run(["node"], input=program, text=True, capture_output=True, timeout=30)
         self.assertEqual(proc.returncode, 0, proc.stderr[-1600:])
+
+    @unittest.skipUnless(shutil.which("node"), "Node required for offline interaction checks")
+    def test_compound_and_parent_controls(self):
+        base = dict(x_from="center", y_from="center", mirror="none")
+        request = dict(
+            parameters=dict(
+                width=200,
+                depth=150,
+                thickness=15,
+                inset=28,
+                row=36,
+                boss=34,
+                rise=10,
+                dx=5,
+                dy=3,
+                dia=6,
+                drop=19,
+                ax=20,
+                ay=-25,
+                x=32,
+            ),
+            features=[
+                dict(
+                    base,
+                    kind="compound",
+                    x="x",
+                    y="row",
+                    mirror="both",
+                    diameter="dia",
+                    angle="ax",
+                    tilt="ay",
+                ),
+                dict(
+                    base,
+                    kind="boss",
+                    x="inset",
+                    y=0,
+                    x_from="left",
+                    mirror="x",
+                    diameter="boss",
+                    height="rise",
+                ),
+                dict(base, kind="boss", x=0, y=0, diameter="boss", height="rise"),
+                dict(
+                    base,
+                    kind="boss_pocket",
+                    parent=2,
+                    x="dx",
+                    y="dy",
+                    diameter="dia",
+                    recess="drop",
+                ),
+                dict(base, kind="boss_hole", parent=2, x="-dx", y="dy", diameter="dia"),
+            ],
+            edits=[],
+        )
+        compile_graph(request)
+        template = TEMPLATE.read_text().split("<script>")[1].split("</script>")[0]
+        js = template.replace("/*PROPOSAL*/", json.dumps(dict(request=request)))
+        test = r"""
+        const verify=()=>{$('confirm').checked=true;draw();return !$('save').disabled};
+        const edit=(key,n)=>{const e=inputs.get(key)[0];e.valueAsNumber=n;e.oninput()};
+        const descendants=e=>[e,...e.children.flatMap(descendants)];
+        const menuAt=(i,label)=>descendants($('fields').children[i]).find(e=>e['aria-label']===label);
+        const choose=(i,label,v)=>{const e=menuAt(i,label);assert(e.children.some(o=>o.value===v));e.value=v;e.onchange()};
+        const remove=i=>$('fields').children[i].children.at(-1).onclick();
+        assert(verify());
+        let holes=instances().slice(0,4);
+        assert.deepEqual(holes.map(a=>[a.angle,a.tilt]),[[20,-25],[-20,-25],[20,25],[-20,25]]);
+        assert(Math.abs(holes[0].dx-15*Math.tan(25*Math.PI/180))<1e-10);
+        assert(Math.abs(holes[0].dy-15*Math.tan(20*Math.PI/180)/Math.cos(25*Math.PI/180))<1e-10);
+        assert.equal(holes[0].dy,-holes[1].dy);assert.equal(holes[0].dx,-holes[2].dx);
+        assert.match($('plan').innerHTML,/<ellipse[^>]*rotate\(/);
+        assert(!menuAt(0,'Feature 1 tilt parameter').children.some(o=>o.value==='dia'));
+        assert(!menuAt(3,'Feature 4 x parameter').children.some(o=>o.value==='ay'));
+        for(const key of ['ax','ay']){const orig=p[key];edit(key,-36);assert(!verify());edit(key,orig)}
+        assert.deepEqual(instances().slice(-4).map(a=>[a.x,a.y]),[[-67,3],[67,3],[-77,3],[77,3]]);
+        edit('inset',32);assert(!$('confirm').checked);assert.equal(instances().at(-1).x,73);
+        edit('rise',4);assert(!verify());edit('rise',10);
+        edit('dx',14);assert(!verify()); // insufficient wall
+        edit('dx',3);assert(!verify()); // sibling cuts touch
+        edit('dx',5);assert(verify());
+        choose(3,'Parent boss','3');assert(verify());
+        assert.equal(instances().filter(a=>a.i===3).length,1);
+        assert.equal(instances().find(a=>a.i===3).x,5);
+        remove(0);assert(verify());assert.deepEqual(r.features.slice(-2).map(f=>f.parent),[2,1]);
+        remove(1);assert(!verify());assert.equal(r.features[1].parent,0);
+        choose(1,'Parent boss','1');assert(verify());
+        choose(0,'Operation','hole');assert(!verify());
+        choose(0,'Operation','boss');assert(!verify());
+        choose(1,'Parent boss','1');choose(2,'Parent boss','1');assert(verify());
+        choose(1,'Operation','boss_hole');assert.equal(r.features[1].parent,1);
+        assert(verify());$('save').onclick();file.text().then(console.log);
+        """
+        proc = subprocess.run(
+            ["node"], input=STUB + js + test, text=True, capture_output=True, timeout=20
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr[-1600:])
+        compile_graph(json.loads(proc.stdout))

@@ -1,0 +1,342 @@
+{
+  "baseline_sha256": "df4898535fa6c5f65377a18288ada4887b85ae1d0a571702475b4cf66d5c78d7",
+  "probe_sha256": "f23e346eac28bee4d82240d8d2db1f7053be4569f8058c30a84a7543e58e2ce5",
+  "original_suite": {
+    "n": 616,
+    "previous": {
+      "before": 549,
+      "after": 549,
+      "gain": 0,
+      "loss": 0,
+      "changed": 0
+    },
+    "cnn": {
+      "before": 589,
+      "after": 604,
+      "gain": 15,
+      "loss": 0,
+      "changed": 15
+    },
+    "transformer": {
+      "before": 575,
+      "after": 604,
+      "gain": 29,
+      "loss": 0,
+      "changed": 29
+    }
+  },
+  "groups": {
+    "position-plus": {
+      "n": 144,
+      "previous": {
+        "before": 143,
+        "after": 143,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 144,
+        "after": 144,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 142,
+        "after": 142,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "seat": {
+      "n": 96,
+      "previous": {
+        "before": 96,
+        "after": 96,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 96,
+        "after": 96,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 96,
+        "after": 96,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "relative-plus": {
+      "n": 88,
+      "previous": {
+        "before": 85,
+        "after": 85,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 85,
+        "after": 85,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 85,
+        "after": 85,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "test": {
+      "n": 60,
+      "previous": {
+        "before": 60,
+        "after": 60,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 60,
+        "after": 60,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 60,
+        "after": 60,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "wording": {
+      "n": 60,
+      "previous": {
+        "before": 60,
+        "after": 60,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 58,
+        "after": 60,
+        "gain": 2,
+        "loss": 0,
+        "changed": 2
+      },
+      "transformer": {
+        "before": 52,
+        "after": 60,
+        "gain": 8,
+        "loss": 0,
+        "changed": 8
+      }
+    },
+    "challenge": {
+      "n": 16,
+      "previous": {
+        "before": 15,
+        "after": 15,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 14,
+        "after": 14,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 15,
+        "after": 15,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "advanced": {
+      "n": 48,
+      "previous": {
+        "before": 48,
+        "after": 48,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 48,
+        "after": 48,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 48,
+        "after": 48,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "fresh": {
+      "n": 16,
+      "previous": {
+        "before": 15,
+        "after": 15,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 15,
+        "after": 15,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 15,
+        "after": 15,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "blind": {
+      "n": 20,
+      "previous": {
+        "before": 17,
+        "after": 17,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 17,
+        "after": 17,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 16,
+        "after": 16,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "frames": {
+      "n": 36,
+      "previous": {
+        "before": 0,
+        "after": 0,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 22,
+        "after": 35,
+        "gain": 13,
+        "loss": 0,
+        "changed": 13
+      },
+      "transformer": {
+        "before": 15,
+        "after": 36,
+        "gain": 21,
+        "loss": 0,
+        "changed": 21
+      }
+    },
+    "independent": {
+      "n": 16,
+      "previous": {
+        "before": 0,
+        "after": 0,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 16,
+        "after": 16,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 16,
+        "after": 16,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "reflections": {
+      "n": 16,
+      "previous": {
+        "before": 10,
+        "after": 10,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 14,
+        "after": 14,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 15,
+        "after": 15,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    },
+    "axis_probe": {
+      "n": 16,
+      "previous": {
+        "before": 0,
+        "after": 0,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "cnn": {
+        "before": 16,
+        "after": 16,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      },
+      "transformer": {
+        "before": 15,
+        "after": 15,
+        "gain": 0,
+        "loss": 0,
+        "changed": 0
+      }
+    }
+  }
+}

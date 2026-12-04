@@ -154,6 +154,8 @@ def attach(doc, job, names, path):
     recipe = dict(
         nodes=job["nodes"], final=job["final"], names=names, parameters=sorted(job["parameters"])
     )
+    if "frame_features" in job.get("metadata", {}):
+        recipe["frame_features"] = job["metadata"]["frame_features"]
     if job.get("history_scope") == "profile_snapshot":
         recipe["history_scope"] = "profile_snapshot"
     doc.Dimensions.addProperty("App::PropertyString", "CadbenchGraph", "Provenance")
@@ -208,7 +210,7 @@ def recover(root):
         return ast.unparse(expr.body)
 
     solved = any("solver" in n for n in recipe["nodes"])
-    if solved or any(n["op"] in SPATIAL for n in recipe["nodes"]):
+    if "frame_features" in recipe or solved or any(n["op"] in SPATIAL for n in recipe["nodes"]):
         # Solver bindings already target Param_* properties. Keep the original driver keys.
         params = {k: params["Param_" + k] for k in recipe["parameters"]}
         nodes = recipe["nodes"]
@@ -232,6 +234,11 @@ def recover(root):
             recovery="embedded graph with checked native dependency signature",
         ),
     )
+    if "frame_features" in recipe:
+        from .unified_geometry import restore_frames
+
+        restore_frames(graph, recipe["frame_features"])
+        graph["metadata"]["original_parameter_keys"] = True
     if any(n["op"] in SPATIAL for n in nodes):
         graph["metadata"]["original_parameter_keys"] = True
     if solved or any(n["op"] == "fc_planes" and n.get("live") for n in nodes):

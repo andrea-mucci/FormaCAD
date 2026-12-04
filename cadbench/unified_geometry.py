@@ -26,7 +26,12 @@ SIZES = {
     "tilted_y": ("diameter", "angle"),
     "bored_boss": ("diameter", "height", "bore"),
     "recessed_boss": ("diameter", "height", "bore", "recess"),
+    "compound": ("diameter", "angle", "tilt"),
+    "boss_pocket": ("diameter", "recess"),
+    "boss_hole": ("diameter",),
 }
+CHILDREN = ("boss_hole", "boss_pocket")
+INCLINED = ("tilted_x", "tilted_y", "compound")
 ANCHORS = {"x": ("left", "right", "center"), "y": ("bottom", "top", "center")}
 
 
@@ -86,7 +91,28 @@ def _tool(f, x, y, guards, profiles):
 
 def _tools(f, x, y, sx, sy, guards, profiles):
     kind = f["kind"]
-    if kind in ("tilted_x", "tilted_y"):
+    if kind == "compound":
+        a = ("-" if sy < 0 else "") + f["angle"]
+        b = ("-" if sx < 0 else "") + f["tilt"]
+        radius = f["diameter"] + "/2"
+        profiles.append([kind, x, y, radius, a, b, "thickness"])
+        # At the 35 degree limits, the axial projection onto Z is at least
+        # cos(35)^2. The long cutter clears both faces across the entire disk.
+        yield (
+            "cut",
+            dict(
+                op="tilted_cylinder",
+                axis="xy",
+                x=x,
+                y=y,
+                z="thickness",
+                angle=a,
+                tilt=b,
+                r=radius,
+                reach=f"2*(thickness+{radius})+1",
+            ),
+        )
+    elif kind in ("tilted_x", "tilted_y"):
         axis = kind[-1]
         sign = sy if axis == "x" else sx
         angle = ("-" if sign < 0 else "") + f["angle"]
@@ -125,7 +151,8 @@ def _tools(f, x, y, sx, sy, guards, profiles):
 
 def _instances(request, p):
     """Resolve positions numerically, independently of graph expression generation."""
-    for f in request["features"]:
+    bosses = {}
+    for i, f in enumerate(request["features"], 1):
 
         def offset(axis):
             name = f[axis]
@@ -143,9 +170,19 @@ def _instances(request, p):
         elif f["y_from"] == "top":
             y = p["depth"] / 2 - y
         sizes = {k: p[v] for k, v in f.items() if k in (*SIZES[f["kind"]], "recess")}
-        for sx, sy in _signs(f["mirror"]):
+        mirror = f["mirror"]
+        if f["kind"] == "boss":
+            bosses[i] = (x, y, mirror, sizes["height"])
+        if f["kind"] in CHILDREN:
+            px, py, mirror, sizes["height"] = bosses[f["parent"]]
+            x += px
+            y += py
+        for sx, sy in _signs(mirror):
             actual = sizes.copy()
-            if "angle" in actual:
+            if f["kind"] == "compound":
+                actual["angle"] *= sy
+                actual["tilt"] *= sx
+            elif "angle" in actual:
                 actual["angle"] *= sy if f["kind"] == "tilted_x" else sx
             yield f["kind"], sx * x, sy * y, actual
 
@@ -193,7 +230,10 @@ def compile_graph(request):
     # Cut inclined holes before adding bosses. Their long construction cylinders
     # extend into free space above the plate, where they must not cut another boss.
     require(all(isinstance(f, dict) for f in features), "unknown feature")
-    for f in sorted(features, key=lambda f: f.get("kind") not in ("tilted_x", "tilted_y")):
+    groups = {}
+    for index, f in sorted(
+        enumerate(features, 1), key=lambda item: item[1].get("kind") not in INCLINED
+    ):
         require(
             isinstance(f, dict) and isinstance(f.get("kind"), str) and f["kind"] in SIZES,
             "unknown feature",
@@ -201,8 +241,12 @@ def compile_graph(request):
         sizes = set(SIZES[f["kind"]])
         if f["kind"] == "countersink" and "recess" in f:
             sizes.add("recess")
+        child = f["kind"] in CHILDREN
         require(
-            set(f) == sizes | {"kind", "x", "y", "x_from", "y_from", "mirror"},
+            set(f)
+            == sizes
+            | {"kind", "x", "y", "x_from", "y_from", "mirror"}
+            | ({"parent"} if child else set()),
             "wrong feature fields",
         )
         require(f["mirror"] in ("none", "x", "y", "both"), "invalid reflection")
@@ -220,12 +264,49 @@ def compile_graph(request):
             coordinates.add(coord)
         for key in sizes:
             require(isinstance(f[key], str) and f[key] in p, "expected named dimension")
-            (angles if key == "angle" else lengths).add(f[key])
+            (angles if key in ("angle", "tilt") else lengths).add(f[key])
             used.add(f[key])
-        for sx, sy in _signs(f["mirror"]):
-            for op, tool in _tools(
-                f, _coordinate(f, "x", sx), _coordinate(f, "y", sy), sx, sy, guards, profiles
-            ):
+        mirror = f["mirror"]
+        if child:
+            parent = f["parent"]
+            require(
+                type(parent) is int
+                and 1 <= parent < index
+                and features[parent - 1]["kind"] == "boss",
+                "child parent must be an earlier plain boss",
+            )
+            require(
+                f["x_from"] == f["y_from"] == "center" and mirror == "none",
+                "child uses local center offsets and inherits parent reflection",
+            )
+            base = features[parent - 1]
+            mirror = base["mirror"]
+            if parent not in groups:
+                r = base["diameter"] + "/2-0.005"
+                groups[parent] = [["circle", 0, 0, r, r]]
+                guards.append(dict(type="nested", profiles=groups[parent]))
+            radius = f["diameter"] + "/2"
+            clearance = radius + "+0.005"
+            groups[parent].append(["circle", f["x"], f["y"], clearance, clearance])
+            top = "thickness+" + base["height"]
+            floor = -1
+            if f["kind"] == "boss_pocket":
+                floor = top + "-" + f["recess"]
+                _positive(guards, floor, "child pocket must leave a floor")
+        for sx, sy in _signs(mirror):
+            x, y = _coordinate(f, "x", sx), _coordinate(f, "y", sy)
+            if child:
+                x = _coordinate(base, "x", sx) + "+" + x
+                y = _coordinate(base, "y", sy) + "+" + y
+                tools = [
+                    (
+                        "cut",
+                        dict(op="cylinder", x=x, y=y, z=floor, r=radius, h=f"{top}-({floor})+1"),
+                    )
+                ]
+            else:
+                tools = _tools(f, x, y, sx, sy, guards, profiles)
+            for op, tool in tools:
                 name = f"tool{len(nodes)}"
                 nodes.append(dict(id=name, **tool))
                 nodes.append(dict(id=f"result{len(nodes)}", op=op, a=final, b=name))
@@ -237,6 +318,8 @@ def compile_graph(request):
     graph = dict(
         parameters=p.copy(), nodes=nodes, final=final, metadata=dict(units="mm", guards=guards)
     )
+    if any(f["kind"] in (*CHILDREN, "compound") for f in features):
+        graph["metadata"]["frame_features"] = [f.copy() for f in features]
     if angles:
         graph["metadata"]["degrees"] = sorted(angles)
     resolve(graph)
@@ -252,6 +335,17 @@ def compile_graph(request):
     return graph
 
 
+def restore_frames(graph, features):
+    """Recover the explicit parent references and all edit guards from the stored intent."""
+    rebuilt = compile_graph(dict(parameters=graph["parameters"], features=features))
+    require(
+        "frame_features" in rebuilt["metadata"]
+        and all(graph[k] == rebuilt[k] for k in ("nodes", "final")),
+        "stored frame dependencies differ from the solid graph",
+    )
+    graph["metadata"].update(rebuilt["metadata"])
+
+
 def oracle(request, edit):
     """Reference a validated request with CadQuery workplanes and analytic volume."""
     import cadquery as cq
@@ -260,9 +354,7 @@ def oracle(request, edit):
     w, d, t = (p[k] for k in ("width", "depth", "thickness"))
     part = cq.Workplane("XY").box(w, d, t, centered=(True, True, False))
     volume = w * d * t
-    for kind, x, y, s in sorted(
-        _instances(request, p), key=lambda item: not item[0].startswith("tilted_")
-    ):
+    for kind, x, y, s in sorted(_instances(request, p), key=lambda item: item[0] not in INCLINED):
         top = cq.Workplane("XY", origin=(x, y, t)).newObject([part.val()]).pushPoints([(0, 0)])
         if kind.startswith("slot_"):
             length, width = s["length"], s["width"]
@@ -286,11 +378,24 @@ def oracle(request, edit):
                     )
                     part = face.hole(s["bore"], depth=s.get("recess", z + 1))
                     volume -= math.pi * s["bore"] ** 2 / 4 * s.get("recess", z)
-            elif kind.startswith("tilted_"):
+            elif kind in CHILDREN:
+                z = t + s["height"]
+                face = (
+                    cq.Workplane("XY", origin=(x, y, z))
+                    .newObject([part.val()])
+                    .pushPoints([(0, 0)])
+                )
+                part = face.hole(diameter, depth=s.get("recess", z + 1))
+                volume -= area * s.get("recess", z)
+            elif kind in INCLINED:
                 a = math.radians(s["angle"])
                 sin = math.sin(a)
                 cos = math.cos(a)
                 normal = (0, -sin, cos) if kind == "tilted_x" else (sin, 0, cos)
+                if kind == "compound":
+                    b = math.radians(s["tilt"])
+                    normal = (cos * math.sin(b), -sin, cos * math.cos(b))
+                    cos = normal[2]
                 plane = cq.Plane((x, y, t), normal=normal)
                 cutter = (
                     cq.Workplane(plane).circle(diameter / 2).extrude(3 * (t + diameter), both=True)

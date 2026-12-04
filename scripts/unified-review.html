@@ -30,7 +30,7 @@ label,.row{display:flex;gap:9px;align-items:center;justify-content:space-between
 <p>Black openings go through the plate. Gold marks a recess and green marks a raised boss. For a tilted hole, the arrow leads from the top entry to the dashed exit on the underside. Coordinates start at the plate center, with X right and Y up.</p>
 <div id="centers"></div>
 <div id="errors" role="status"></div>
-<label class="check"><input type="checkbox" id="confirm">I checked the operations, dimensions, links, positions and any questions above.</label>
+<p id="counts"></p><label class="check"><input type="checkbox" id="confirm">I checked the number of copies, reflection directions, parent features, dimensions, positions and any questions above.</label>
 <button id="save" disabled>Download reviewed.json</button>
 <p>This preview checks basic dimensions and clearances, including rectangular clearance around slots. Run the project export command to rebuild and verify the solid. The download contains the current design with an empty edits list.</p>
 </aside>
@@ -50,10 +50,16 @@ const kinds={
   pocket:['Round pocket','diameter','recess'], boss:['Round boss','diameter','height'],
   tilted_x:['Through hole tilted about X','diameter','angle'],
   tilted_y:['Through hole tilted about Y','diameter','angle'],
+  compound:['Through hole rotated about X then Y','diameter','angle','tilt'],
+  boss_hole:['Through hole on an earlier boss','diameter'],
+  boss_pocket:['Blind pocket on an earlier boss','diameter','recess'],
   bored_boss:['Boss with through bore','diameter','height','bore'],
   recessed_boss:['Boss with blind recess','diameter','height','bore','recess'],
   counterbore:['Counterbore','diameter','mouth','recess'], countersink:['Countersink','diameter','mouth']
 };
+const child=k=>k==='boss_hole'||k==='boss_pocket';
+const angular=k=>k==='angle'||k==='tilt';
+const parents=i=>r.features.slice(0,i).flatMap((f,j)=>f.kind==='boss'?[j+1]:[]);
 const sizes=f=>[...kinds[f.kind].slice(1),...(f.kind==='countersink' && 'recess' in f?['recess']:[])];
 const dimensions=f=>['x','y',...sizes(f)];
 const nameOf=v=>String(v).replace(/^-/,'');
@@ -83,11 +89,14 @@ function independent(i,k,v){
 function convert(i,kind,depth=false){
   const old=r.features[i], {x,y,x_from,y_from,mirror}=old;
   const f={kind,x,y,x_from,y_from,mirror};
+  if(child(kind))Object.assign(f,{parent:old.parent??parents(i).at(-1)??0,x_from:'center',y_from:'center',mirror:'none'});
   if(kind==='countersink'&&depth)f.recess=old.recess??independent(i,'recess',(value(old.mouth)-value(old.diameter))/2);
   const d=value(old.diameter??old.side??old.width??6);
-  const defaults={diameter:d,side:d,width:d,length:2*d,mouth:d+4,recess:p.thickness/3,height:5,bore:d/2,angle:20};
+  const defaults={diameter:d,side:d,width:d,length:2*d,mouth:d+4,recess:p.thickness/3,height:5,bore:d/2,angle:20,tilt:15};
   for(const k of sizes(f))f[k]=old[k]??f[k]??independent(i,k,defaults[k]);
   r.features[i]=f;
+  // An invalidated attachment must never silently move to another boss.
+  if(old.kind==='boss'&&kind!=='boss')for(const other of r.features)if(other.parent===i+1)other.parent=0;
 }
 function change(rebuild=false){
   $('confirm').checked=false;
@@ -117,26 +126,34 @@ function number(parent,label,key){
 function form(){
   inputs.clear();$('stock').replaceChildren();$('fields').replaceChildren();
   for(const k of stock)number($('stock'),k,k);
-  const angles=new Set(r.features.map(f=>f.angle).filter(Boolean));
+  const angles=new Set(r.features.flatMap(f=>[f.angle,f.tilt]).filter(Boolean));
   const keys=Object.keys(request().parameters);
   r.features.forEach((f,i)=>{
     const box=add($('fields'),'section');
     add(box,'h2','Feature '+(i+1));
     menu(box,'Operation',Object.fromEntries(Object.entries(kinds).map(([k,[name]])=>[k,name])),f.kind,k=>convert(i,k));
     if(f.kind.startsWith('tilted_'))add(box,'p','X and Y locate the top entry. Rotate the downward drill axis by up to 45°. A positive angle about X moves the exit toward +Y. A positive angle about Y moves it toward −X. Reflection moves the entry and exit together.');
+    if(f.kind==='compound')add(box,'p','The hole starts at X and Y on the top face. Rotate the downward direction about global X, then global Y. Each signed angle can reach 35°. Reflections also reverse the corresponding lean.');
     if(f.bore)add(box,'p','The bore follows the center of the raised boss. '+(f.recess?'Measure the blind depth from the boss top. It can extend into the plate.':'The bore passes through the boss and plate.'));
     if(f.kind==='countersink')menu(box,'Profile',{angle:'90° included angle',depth:'Specified depth'},'recess' in f?'depth':'angle',k=>convert(i,f.kind,k==='depth'));
+    if(child(f.kind)){
+      const options=parents(i).map(n=>[String(n),'Feature '+n+' · Round boss']);
+      if(!parents(i).includes(f.parent))options.unshift(['0','Select an earlier round boss']);
+      select(add(box,'label','Parent boss'),'Parent boss',options,String(f.parent),v=>f.parent=Number(v));
+      add(box,'p','Local offsets start at the parent boss center. The cut follows its parent and all reflected copies. '+(f.kind==='boss_pocket'?'Depth is measured from the boss top.':'The hole continues through the plate.'));
+    }else{
     menu(box,'X origin',{left:'Left edge',center:'Center',right:'Right edge'},f.x_from,v=>f.x_from=v);
     menu(box,'Y origin',{bottom:'Bottom edge',center:'Center',top:'Top edge'},f.y_from,v=>f.y_from=v);
     menu(box,'Repeat',{none:'Single',x:'Left and right',y:'Top and bottom',both:'Four positions'},f.mirror,v=>f.mirror=v);
+    }
     for(const k of dimensions(f)){
       const row=add(box,'div');row.className='row';
-      if(typeof f[k]==='number')add(row,'span',k+' = '+f[k]);
+      if(typeof f[k]==='number')add(row,'span',(child(f.kind)?'Local ':'')+k+' = '+f[k]);
       else {
-        const title=({angle:'Tilt (°)',bore:'Bore diameter',recess:'Recess depth',diameter:f.bore?'Boss diameter':'Diameter'})[k]??k;
+        const title=({x:child(f.kind)?'Local X':'X',y:child(f.kind)?'Local Y':'Y',angle:f.kind==='compound'?'First · X (°)':'Tilt (°)',tilt:'Then · Y (°)',bore:'Bore diameter',recess:'Recess depth',diameter:f.bore?'Boss diameter':'Diameter'})[k]??k;
         number(row,title+(f[k].startsWith('-')?' (negated)':''),nameOf(f[k]));
       }
-      const names=keys.filter(v=>angles.has(v)===(k==='angle')).map(k=>[k,k]);
+      const names=keys.filter(v=>angles.has(v)===angular(k)).map(k=>[k,k]);
       const opts=[...names,['@','Independent']];
       if(k==='x'||k==='y'){
         opts.unshift(['0','Fixed zero']);
@@ -146,7 +163,14 @@ function form(){
         f[k]=v==='0'?0:v==='@'?independent(i,k,value(f[k])):v;
       });
     }
-    add(box,'button','Remove feature').onclick=()=>{r.features.splice(i,1);change(true)};
+    add(box,'button','Remove feature').onclick=()=>{
+      r.features.splice(i,1);
+      for(const other of r.features)if(child(other.kind)){
+        if(other.parent===i+1)other.parent=0;
+        else if(other.parent>i+1)other.parent--;
+      }
+      change(true);
+    };
   });
 }
 $('add').onclick=()=>{
@@ -165,18 +189,27 @@ function instances(){
     const w=f.kind==='slot_x'?a.length:d,h=f.kind==='slot_y'?a.length:d;
     const radius=f.kind==='square'?0:d/2;
     if(f.kind==='countersink')a.recess??=(a.mouth-a.diameter)/2;
+    if(child(f.kind)){
+      if(!parents(i).includes(f.parent))continue;
+      for(const parent of result.filter(b=>b.i===f.parent-1)){
+        result.push({...a,i,kind:f.kind,parent,x:parent.x+parent.sx*x,y:parent.y+parent.sy*y,w,h,radius});
+      }
+      continue;
+    }
     for(const sx of ['x','both'].includes(f.mirror)?[1,-1]:[1])
       for(const sy of ['y','both'].includes(f.mirror)?[1,-1]:[1]){
-        const instance={...a,i,kind:f.kind,x:sx*x,y:sy*y,w,h,radius};
+        const instance={...a,i,kind:f.kind,x:sx*x,y:sy*y,sx,sy,w,h,radius};
         if('angle' in a){
-          const aboutX=f.kind==='tilted_x';
-          instance.angle=a.angle*(aboutX?sy:sx);
-          const radians=instance.angle*Math.PI/180, shift=p.thickness*Math.tan(radians);
-          instance.dx=aboutX?0:-shift;
-          instance.dy=aboutX?shift:0;
-          const stretch=1/Math.abs(Math.cos(radians));
-          instance.w=d*(aboutX?1:stretch);
-          instance.h=d*(aboutX?stretch:1);
+          const compound=f.kind==='compound',aboutY=f.kind==='tilted_y';
+          instance.angle=a.angle*(aboutY?sx:sy);
+          if(compound)instance.tilt=a.tilt*sx;
+          const rad=Math.PI/180;
+          const ax=aboutY?0:instance.angle*rad,ay=(aboutY?instance.angle:instance.tilt??0)*rad;
+          // Ry(ay) Rx(ax) applied to the downward normal. Slopes divide by downward Z.
+          const ux=-Math.tan(ay),uy=Math.tan(ax)/Math.cos(ay);
+          instance.dx=p.thickness*ux;instance.dy=p.thickness*uy;
+          instance.w=d*Math.hypot(1,ux);instance.h=d*Math.hypot(1,uy);
+          instance.major=d*Math.hypot(1,ux,uy)/2;
         }
         result.push(instance);
       }
@@ -198,6 +231,10 @@ function apart(a,b){
 function draw(){
   const errors=new Set(),list=instances(),{width:w,depth:h,thickness:t}=p;
   const values=Object.values(request().parameters);
+  for(const [i,f] of r.features.entries())if(child(f.kind)){
+    if(!parents(i).includes(f.parent))errors.add('Feature '+(i+1)+' needs an earlier round boss. Add or select one, or change the operation.');
+    if(f.x_from!=='center'||f.y_from!=='center'||f.mirror!=='none')errors.add('Feature '+(i+1)+' must inherit placement from its parent.');
+  }
   if(!list.length||r.features.length>16)errors.add('Use 1 to 16 feature groups.');
   if(values.length>64||!values.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))errors.add('Use up to 64 finite parameters within ±1000. Angles have tighter limits.');
   if(!(Math.min(w,h,t)>.01))errors.add('Check the plate dimensions.');
@@ -206,37 +243,43 @@ function draw(){
   $('centers').replaceChildren();
   list.forEach((a,j)=>{
     const n=a.i+1,f=r.features[a.i],prefix='Feature '+n+' · ';
-    if('angle' in a && !(Math.abs(a.angle)<=45))
+    if(a.kind==='compound'&&!(Math.max(Math.abs(a.angle),Math.abs(a.tilt))<=35))
+      errors.add(prefix+'Keep both angles within ±35°.');
+    if(a.kind!=='compound'&&'angle' in a && !(Math.abs(a.angle)<=45))
       errors.add(prefix+'Use a signed tilt up to 45°.');
-    if(!sizes(f).every(k=>k==='angle'||a[k]>.01)||('length' in a&&!(a.length>a.width+.01))||
+    if(!sizes(f).every(k=>angular(k)||a[k]>.01)||('length' in a&&!(a.length>a.width+.01))||
        ('bore' in a&&!(a.diameter>a.bore+.02))||
-       ('mouth' in a&&!(a.mouth>a.diameter+.02))||('recess' in a&&!(a.recess>.01&&a.recess<t+(a.height??0)-.01)))
+       ('mouth' in a&&!(a.mouth>a.diameter+.02))||('recess' in a&&!(a.recess>.01&&a.recess<t+(a.height??a.parent?.height??0)-.01)))
       errors.add(prefix+'Check profile dimensions and depth.');
     const box=envelope(a);
     if(!(Math.abs(box.x)+box.w/2+.01<w/2&&Math.abs(box.y)+box.h/2+.01<h/2))
       errors.add(prefix+'Keep the entire profile inside the plate.');
-    for(const b of list.slice(0,j))if(!apart(box,envelope(b)))
+    if(a.parent&&!(Math.hypot(a.x-a.parent.x,a.y-a.parent.y)+a.radius+.01<a.parent.radius))
+      errors.add(prefix+'Keep the cut fully inside its parent boss.');
+    for(const b of list.slice(0,j))if(b!==a.parent&&!apart(box,envelope(b)))
       errors.add(prefix+(b.i===a.i?'Mirrored copies overlap or touch.':'Too close to feature '+(b.i+1)+'.'));
     const desc=a.height!==undefined?' · raised '+fmt(a.height):a.recess!==undefined?' · recess '+fmt(a.recess):' · through';
     const angle=a.kind==='countersink'?' · '+fmt(360/Math.PI*Math.atan2(a.mouth-a.diameter,2*a.recess))+'°':'';
-    const exit='angle' in a?' · '+fmt(a.angle)+'° · exit ('+fmt(a.x+a.dx)+', '+fmt(a.y+a.dy)+')':'';
+    const exit='angle' in a?' · '+fmt(a.angle)+'°'+('tilt' in a?' X then '+fmt(a.tilt)+'° Y':'')+' · exit ('+fmt(a.x+a.dx)+', '+fmt(a.y+a.dy)+')':'';
     const bore='bore' in a?' · bore Ø'+fmt(a.bore)+(a.recess!==undefined?' · depth '+fmt(a.recess)+' · floor '+fmt(t+a.height-a.recess):' · through'):'';
-    add($('centers'),'p',n+' · '+kinds[a.kind][0]+' ('+fmt(a.x)+', '+fmt(a.y)+')'+desc+angle+exit+bore);
+    const attached=a.parent?' · on '+f.parent+(a.recess!==undefined?' · floor '+fmt(t+a.parent.height-a.recess):''):'';
+    add($('centers'),'p',n+' · '+kinds[a.kind][0]+' ('+fmt(a.x)+', '+fmt(a.y)+')'+desc+angle+exit+bore+attached);
     const x=250+s*a.x,y=160-s*a.y;
     if(!Number.isFinite(x+y+a.w+a.h)||Math.min(a.w,a.h)<=0)return;
     const color='height' in a?'#00866f':a.recess!==undefined?'#e6a449':'#102330';
     if('angle' in a){
       const u=x+s*a.dx,v=y-s*a.dy;
-      const ellipse=`rx="${s*a.w/2}" ry="${s*a.h/2}"`;
-      svg+=`<ellipse cx="${x}" cy="${y}" ${ellipse} fill="#102330"/><ellipse cx="${u}" cy="${v}" ${ellipse} fill="none" stroke="#a2361d" stroke-width="2" stroke-dasharray="3 2"/>`;
       const dir=Math.atan2(v-y,u-x)*180/Math.PI;
-      if(a.angle!==0)svg+=`<path d="M${x} ${y}L${u} ${v}" stroke="#ff7149" stroke-width="2"/><path d="M0 0L-6 -3V3Z" fill="#ff7149" transform="translate(${u} ${v}) rotate(${dir})"/>`;
+      const ellipse=(cx,cy)=>`cx="${cx}" cy="${cy}" rx="${s*a.major}" ry="${s*a.radius}" transform="rotate(${dir} ${cx} ${cy})"`;
+      svg+=`<ellipse ${ellipse(x,y)} fill="#102330"/><ellipse ${ellipse(u,v)} fill="none" stroke="#a2361d" stroke-width="2" stroke-dasharray="3 2"/>`;
+      if(u!==x||v!==y)svg+=`<path d="M${x} ${y}L${u} ${v}" stroke="#ff7149" stroke-width="2"/><path d="M0 0L-6 -3V3Z" fill="#ff7149" transform="translate(${u} ${v}) rotate(${dir})"/>`;
     }else svg+=`<rect x="${x-s*a.w/2}" y="${y-s*a.h/2}" width="${s*a.w}" height="${s*a.h}" rx="${s*a.radius}" fill="${color}" stroke="#112b39"/>`;
     if(a.bore>0)svg+=`<circle cx="${x}" cy="${y}" r="${s*a.bore/2}" fill="${'recess' in a?'#e6a449':'#102330'}"/>`;
     if(a.mouth&&a.diameter>0)svg+=`<circle cx="${x}" cy="${y}" r="${s*a.diameter/2}" fill="#102330"/>`;
     svg+=`<text x="${x}" y="${y-5-s*a.h/2}" text-anchor="middle" fill="white" stroke="#132f43" stroke-width="3" paint-order="stroke">${n}</text>`;
   });
   $('plan').innerHTML=svg;
+  $('counts').textContent=r.features.map((f,i)=>'Feature '+(i+1)+' × '+list.filter(a=>a.i===i).length+(child(f.kind)?' on feature '+f.parent:'')).join(' · ');
   $('errors').replaceChildren();
   for(const message of errors)add($('errors'),'p',message);
   $('save').disabled=errors.size>0||!$('confirm').checked;

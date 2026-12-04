@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editable CAD · Transformer comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e3c;background:#f2f5f6;font:16px/1.5 system-ui}main{max-width:1120px;margin:auto;padding:36px 18px}h1{font-size:clamp(30px,5vw,49px);line-height:1.1;margin:.3em 0}h2{margin-top:2em}p{max-width:80ch}small{font-weight:700;letter-spacing:.12em;color:#17675c}section,details,.card{background:white;border:1px solid #cbd7dc;border-radius:10px;padding:16px;margin:10px 0}section{overflow:auto}nav,.grid{display:flex;flex-wrap:wrap;gap:12px}.grid>div{flex:1 1 220px;min-width:0}.card b{font-size:30px;display:block}.card:last-child{border-top:4px solid #087e74}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px;border-bottom:1px solid #d9e1e5}td:first-child,th:first-child{text-align:left}td:nth-child(4){font-weight:bold;color:#09675d}label{font-size:14px;font-weight:600}select,input,button{display:block;padding:9px;background:white;border:1px solid #93a9b2;border-radius:5px;font:inherit;color:inherit}button,summary{cursor:pointer}summary{font-weight:600}pre{background:#edf3f4;overflow:auto;padding:12px;font-size:13px;max-height:450px}.bad{color:#973e22}.good{color:#07675e}@media(max-width:640px){td,th{font-size:13px;padding:6px}}
+</style><main><small>PARAMETRIC CAD &nbsp; / &nbsp; MODEL COMPARISON</small><h1>Which designs survive an edit?</h1>
+<p>Each pass requires the intended shape at its original dimensions and after every tested edit. Rejections count as misses. The two new encoders share training examples, measurement copying, explicit reference rules and geometry checks.</p>
+<div id="cards" class="grid"></div>
+<section><table><thead><tr><th>Prompt set</th><th>Previous</th><th>New CNN</th><th>Transformer</th><th>Size</th></tr></thead><tbody id="table"></tbody></table></section>
+<p id="paired"></p><p>The first nine sets were used in earlier development. The last three are new. All descriptions are synthetic or AI-authored. The previous model could not express parent attachments or compound rotations. The transformer uses convolutions for local word order and attention within each clause.</p>
+<h2>Follow-up coordinate check</h2><p>After seeing X and Y swaps, we added a rule that checks explicit coordinate labels. The original scores above remain frozen. The final row below uses 16 additional AI-authored prompts. Arrows show passes before and after this check.</p><section><table><thead><tr><th>Prompt set</th><th>New CNN</th><th>Transformer</th><th>Size</th></tr></thead><tbody id="axis"></tbody></table></section><h2>Inspect predictions</h2><p>Case labels and filters refer to the original predictions. Expand a changed case to see the revised request.</p><nav><label>Prompt set<select id="group"><option value="">All sets</option></select></label><label>Show<select id="filter"><option value="all">All cases</option><option value="changed">Coordinate check changed either model</option><option value="miss">Transformer misses</option><option value="win">Transformer beats new CNN</option><option value="loss">New CNN beats transformer</option><option value="regress">Lost since previous model</option><option value="quiet">Wrong proposal without a question</option><option value="ask">Transformer asked a question</option></select></label><label>Search<input id="query" type="search"></label></nav>
+<p id="count" aria-live="polite"></p><div id="list"></div><button id="more">Show more</button></main>
+<script>
+const {report,rows}=/*RESULTS*/;
+const names={axis_probe:'Additional coordinates','position-plus':'Absolute placement',seat:'Recessed holes','relative-plus':'Relative placement',test:'Unseen combinations',wording:'Earlier wording',challenge:'Earlier AI descriptions',advanced:'Inclined holes and bosses',fresh:'Advanced AI descriptions',blind:'Earlier contrast pairs',frames:'Compound rotations and attachments',independent:'New AI descriptions',reflections:'New reflection pairs'};
+const models={previous:'Previous',cnn:'New CNN',transformer:'Transformer'},$=id=>document.getElementById(id),add=(e,t,s)=>{const n=document.createElement(t);if(s!==undefined)n.textContent=s;e.append(n);return n};
+const o=report.overall;
+for(const [k,r] of Object.entries({...report.axis.groups,total:report.axis.original_suite})){
+ const t=add($('axis'),'tr');add(t,'td',names[k]||'Original suite only');for(const m of ['cnn','transformer'])add(t,'td',r[m].before+' → '+r[m].after);add(t,'td',r.n)
+}
+for(const [k,name] of Object.entries(models)){
+ const d=add($('cards'),'div',name);d.className='card';add(d,'b',o[k].pass+' / '+o.n);add(d,'span',o[k].rejected+' rejected · '+o[k].questions+' with questions');
+}
+for(const [k,r] of Object.entries(report.groups)){
+ add($('group'),'option',names[k]).value=k;const t=add($('table'),'tr');add(t,'td',names[k]);for(const m in models)add(t,'td',r[m].pass+' ('+(100*r[m].pass/r.n).toFixed(1)+'%)');add(t,'td',r.n)
+}
+add($('group'),'option',names.axis_probe).value='axis_probe';
+$('paired').textContent='The transformer solved '+o.transformer_only_vs_cnn+' cases missed by the new CNN. The new CNN solved '+o.cnn_only_vs_transformer+' cases missed by the transformer. Each model was trained once.';
+let limit=24;
+function show(){
+ const g=$('group').value,q=$('query').value.toLowerCase(),filter=$('filter').value;
+ const matches=rows.filter(r=>{const a=r.scores.transformer.all_states,b=r.scores.cnn.all_states,p=r.predictions.transformer;return (!g||g===r.group)&&(r.id+' '+r.prompt).toLowerCase().includes(q)&&({all:true,changed:Object.keys(r.changes).length>0,miss:!a,win:a&&!b,loss:b&&!a,regress:!a&&r.scores.previous.all_states,quiet:!a&&p.request&&!p.questions?.length,ask:p.questions?.length})[filter]});
+ $('count').textContent=matches.length+' matching designs';$('more').hidden=matches.length<=limit;$('list').replaceChildren();
+ for(const r of matches.slice(0,limit)){
+ const d=add($('list'),'details'),ok=r.scores.transformer.all_states;add(d,'summary',(ok?'Passed':'Missed')+' · '+names[r.group]+' · '+r.id+' · '+r.states+' states').className=ok?'good':'bad';add(d,'p',r.prompt);
+ const grid=add(d,'div');grid.className='grid';
+ for(const [k,name] of Object.entries({target:'Target and edits',...models})){
+ const col=add(grid,'div'),p=r.predictions[k];add(col,'strong',name+(p?(r.scores[k].all_states?' · passed':' · missed'):''));
+ if(p)for(const s of [p.error,...(p.questions||[]),...(p.repairs||[])])if(s)add(col,'p',s);
+ add(col,'pre',JSON.stringify(p?p.request||null:r.target,null,2));
+ if(r.changes[k]){const c=r.changes[k];add(col,'strong',r.after[k].all_states?'Passed after coordinate check':'Missed after coordinate check');add(col,'p',c.error||c.axis_changes.join(' '));add(col,'pre',JSON.stringify(c.request||null,null,2))}
+ if(p?.trace){const t=add(col,'details');add(t,'summary','Neural labels and explicit references');add(t,'pre',JSON.stringify(p.trace,null,2))}
+ }
+ }}
+for(const k of ['query','filter','group'])$(k).oninput=()=>{limit=24;show()};$('more').onclick=()=>{limit+=24;show()};show()
+</script></html>

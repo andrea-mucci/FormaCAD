@@ -263,8 +263,14 @@ def ranked(words, role_scores, tag_scores, stock, limit, units=None, role_maps=N
         mapping = (role_maps or {}).get(kind, {})
         for roles in itertools.permutations(signature):
             if units is not None and any(
-                unit != "link" and (role == "angle") != (unit == "angle")
+                unit != "link" and (role in ("angle", "tilt")) != (unit == "angle")
                 for role, unit in zip(roles, units, strict=True)
+            ):
+                continue
+            if kind == "compound" and (
+                units is None
+                or units.count("angle") != 2
+                or roles.index("angle") > roles.index("tilt")
             ):
                 continue
             candidates.append(

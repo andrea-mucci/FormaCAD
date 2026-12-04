@@ -83,20 +83,26 @@ def dimensions(node, params):
 
 
 def tilted(doc, node, params):
-    if node["axis"] not in ("x", "y"):
+    if node["axis"] not in ("x", "y", "xy"):
         raise ValueError("unknown rotation axis")
     obj = doc.addObject("Part::Cylinder", "TiltedTool")
     dims = {k: scalar(node[k], params)[0] for k in ("x", "y", "z", "r", "angle", "reach")}
     angle = f"(({dims['angle']}) / 1 mm * 1 deg)"
     c, s = f"cos({angle})", f"sin({angle})"
-    axis, normal = ("1;0;0", ("0", f"(-{s})", c)) if node["axis"] == "x" else ("0;1;0", (s, "0", c))
+    axis = "0;1;0" if node["axis"] == "y" else "1;0;0"
+    normal = (s, "0", c) if node["axis"] == "y" else ("0", f"(-{s})", c)
+    rotation = f"rotation(vector({axis}); {angle})"
+    if node["axis"] == "xy":
+        tilt = f"(({scalar(node['tilt'], params)[0]}) / 1 mm * 1 deg)"
+        normal = (f"({c} * sin({tilt}))", f"(-{s})", f"({c} * cos({tilt}))")
+        rotation = f"rotation(vector(0;1;0); {tilt}) * {rotation}"
     base = ";".join(
         f"(({dims[k]}) - ({dims['reach']}) * {d}) / 1 mm"
         for k, d in zip("xyz", normal, strict=True)
     )
     obj.setExpression("Radius", dims["r"])
     obj.setExpression("Height", f"2 * ({dims['reach']})")
-    obj.setExpression("Placement", f"placement(vector({base}); rotation(vector({axis}); {angle}))")
+    obj.setExpression("Placement", f"placement(vector({base}); {rotation})")
     return obj
 
 
@@ -105,6 +111,9 @@ def verify_tilt(obj, node, values):
     a = math.radians(v["angle"])
     s, c = math.sin(a), math.cos(a)
     normal = (0, -s, c) if node["axis"] == "x" else (s, 0, c)
+    if node["axis"] == "xy":
+        b = math.radians(scalar(node["tilt"], values)[1])
+        normal = (c * math.sin(b), -s, c * math.cos(b))
     base = [v[k] - v["reach"] * d for k, d in zip("xyz", normal, strict=True)]
     actual = obj.Placement.Rotation.multVec(App.Vector(0, 0, 1))
     if any(
@@ -264,7 +273,7 @@ def run(job, out):
             for obj in doc.Objects
             if obj.TypeId == "Sketcher::SketchObject"
         ]
-        if any(
+        if "frame_features" in job.get("metadata", {}) or any(
             n["op"] in native_graph.ADVANCED or n["op"] == "tilted_cylinder" for n in job["nodes"]
         ):
             native_graph.attach(doc, job, names, native)

@@ -1,0 +1,97 @@
+{
+  "frames": {
+    "seen_before_normalization": 0,
+    "cnn": {
+      "roles_exact": 109,
+      "clauses": 156,
+      "kind": 156,
+      "kind_correct": 125,
+      "all_heads_and_roles": 87,
+      "x_from": 120,
+      "x_from_correct": 98,
+      "y_from": 120,
+      "y_from_correct": 120,
+      "mirror": 120,
+      "mirror_correct": 120,
+      "parent": 36,
+      "parent_correct": 36
+    },
+    "transformer": {
+      "roles_exact": 104,
+      "clauses": 156,
+      "kind": 156,
+      "kind_correct": 139,
+      "all_heads_and_roles": 101,
+      "x_from": 120,
+      "x_from_correct": 114,
+      "y_from": 120,
+      "y_from_correct": 120,
+      "mirror": 120,
+      "mirror_correct": 120,
+      "parent": 36,
+      "parent_correct": 36
+    }
+  },
+  "independent": {
+    "seen_before_normalization": 0,
+    "cnn": {
+      "roles_exact": 55,
+      "clauses": 62,
+      "kind": 62,
+      "kind_correct": 54,
+      "all_heads_and_roles": 50,
+      "x_from": 46,
+      "x_from_correct": 46,
+      "y_from": 46,
+      "y_from_correct": 45,
+      "mirror": 46,
+      "mirror_correct": 45,
+      "parent": 15,
+      "parent_correct": 15
+    },
+    "transformer": {
+      "roles_exact": 61,
+      "clauses": 62,
+      "kind": 62,
+      "kind_correct": 60,
+      "all_heads_and_roles": 60,
+      "x_from": 46,
+      "x_from_correct": 46,
+      "y_from": 46,
+      "y_from_correct": 46,
+      "mirror": 46,
+      "mirror_correct": 46,
+      "parent": 15,
+      "parent_correct": 14
+    }
+  },
+  "reflections": {
+    "seen_before_normalization": 0,
+    "cnn": {
+      "roles_exact": 32,
+      "clauses": 32,
+      "kind": 32,
+      "kind_correct": 32,
+      "all_heads_and_roles": 28,
+      "x_from": 16,
+      "x_from_correct": 16,
+      "y_from": 16,
+      "y_from_correct": 16,
+      "mirror": 16,
+      "mirror_correct": 12
+    },
+    "transformer": {
+      "roles_exact": 32,
+      "clauses": 32,
+      "kind": 32,
+      "kind_correct": 32,
+      "all_heads_and_roles": 29,
+      "x_from": 16,
+      "x_from_correct": 16,
+      "y_from": 16,
+      "y_from_correct": 16,
+      "mirror": 16,
+      "mirror_correct": 13
+    }
+  }
+}

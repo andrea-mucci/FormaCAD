@@ -1,0 +1,238 @@
+{
+  "prompt": "Plate width 200 mm, depth 120 mm, thickness 14 mm. Round boss, mirror left and right, left inset 38 mm, center Y 12 mm, diameter 36 mm, height 12 mm. Compound hole, single, center X 0 mm, center Y -22 mm, diameter 8 mm, rotate about X by 20 degrees then about Y by -15 degrees. Blind pocket on the first feature, local X 6 mm, local Y 0 mm, diameter 9 mm, recess depth 8 mm. Boss through hole on the first feature, local X -7 mm, local Y 0 mm, diameter 6 mm.",
+  "mode": "frame",
+  "review_required": true,
+  "questions": [],
+  "warnings": [
+    "Verify the proposed operations, units and links before export. The score is uncalibrated."
+  ],
+  "request": {
+    "parameters": {
+      "width": 200.0,
+      "depth": 120.0,
+      "thickness": 14.0,
+      "f1_x": 38.0,
+      "f1_y": 12.0,
+      "f1_diameter": 36.0,
+      "f1_height": 12.0,
+      "f2_x": 0.0,
+      "f2_y": -22.0,
+      "f2_diameter": 8.0,
+      "f2_angle": 20.0,
+      "f2_tilt": -15.0,
+      "f3_x": 6.0,
+      "f3_y": 0.0,
+      "f3_diameter": 9.0,
+      "f3_recess": 8.0,
+      "f4_x": -7.0,
+      "f4_y": 0.0,
+      "f4_diameter": 6.0
+    },
+    "features": [
+      {
+        "kind": "boss",
+        "x_from": "left",
+        "y_from": "center",
+        "mirror": "x",
+        "x": "f1_x",
+        "y": "f1_y",
+        "diameter": "f1_diameter",
+        "height": "f1_height"
+      },
+      {
+        "kind": "compound",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "x": "f2_x",
+        "y": "f2_y",
+        "diameter": "f2_diameter",
+        "angle": "f2_angle",
+        "tilt": "f2_tilt"
+      },
+      {
+        "kind": "boss_pocket",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": 1,
+        "x": "f3_x",
+        "y": "f3_y",
+        "diameter": "f3_diameter",
+        "recess": "f3_recess"
+      },
+      {
+        "kind": "boss_hole",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": 1,
+        "x": "f4_x",
+        "y": "f4_y",
+        "diameter": "f4_diameter"
+      }
+    ],
+    "edits": []
+  },
+  "bindings": [
+    {
+      "parameter": "width",
+      "source": "200 mm",
+      "field": "width"
+    },
+    {
+      "parameter": "depth",
+      "source": "120 mm",
+      "field": "depth"
+    },
+    {
+      "parameter": "thickness",
+      "source": "14 mm",
+      "field": "thickness"
+    },
+    {
+      "parameter": "f1_x",
+      "source": "38 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f1_y",
+      "source": "12 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f1_diameter",
+      "source": "36 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f1_height",
+      "source": "12 mm",
+      "field": "height"
+    },
+    {
+      "parameter": "f2_x",
+      "source": "0 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f2_y",
+      "source": "-22 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f2_diameter",
+      "source": "8 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f2_angle",
+      "source": "20 degrees",
+      "field": "angle"
+    },
+    {
+      "parameter": "f2_tilt",
+      "source": "-15 degrees",
+      "field": "tilt"
+    },
+    {
+      "parameter": "f3_x",
+      "source": "6 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f3_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f3_diameter",
+      "source": "9 mm",
+      "field": "diameter"
+    },
+    {
+      "parameter": "f3_recess",
+      "source": "8 mm",
+      "field": "recess"
+    },
+    {
+      "parameter": "f4_x",
+      "source": "-7 mm",
+      "field": "x"
+    },
+    {
+      "parameter": "f4_y",
+      "source": "0 mm",
+      "field": "y"
+    },
+    {
+      "parameter": "f4_diameter",
+      "source": "6 mm",
+      "field": "diameter"
+    }
+  ],
+  "score": 0.9999761624119906,
+  "rank": 1,
+  "repairs": [],
+  "original": null,
+  "rejected": [],
+  "trace": [
+    {
+      "neural": {
+        "kind": "plate",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "first"
+      },
+      "explicit_mirror": null,
+      "reference": null
+    },
+    {
+      "neural": {
+        "kind": "boss",
+        "x_from": "left",
+        "y_from": "center",
+        "mirror": "x",
+        "parent": "previous"
+      },
+      "explicit_mirror": "x",
+      "reference": null
+    },
+    {
+      "neural": {
+        "kind": "compound",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "second"
+      },
+      "explicit_mirror": "none",
+      "reference": null
+    },
+    {
+      "neural": {
+        "kind": "boss_pocket",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "first"
+      },
+      "explicit_mirror": null,
+      "reference": "first"
+    },
+    {
+      "neural": {
+        "kind": "boss_hole",
+        "x_from": "center",
+        "y_from": "center",
+        "mirror": "none",
+        "parent": "first"
+      },
+      "explicit_mirror": null,
+      "reference": "first"
+    }
+  ],
+  "encoder": "transformer",
+  "normalized_clauses": []
+}

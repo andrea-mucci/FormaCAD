@@ -1,0 +1,46 @@
+{
+  "train_validation_sha256": "a1327645bf2a5b15fa4150d01ff306d8e6f4e5d94206424d13063d1402e9d47b",
+  "compiled": {
+    "train": {
+      "rows": 3000,
+      "edits": 8000
+    },
+    "validation": {
+      "rows": 160,
+      "edits": 426
+    }
+  },
+  "rebuilt_train": {
+    "method": "First qualifying row per stratum, one for each combination of attachment type (no child, through hole, pocket or both siblings) and reflection mode of the parent boss or standalone compound hole. Compare each base and independent edit against the CadQuery workplane oracle and its analytic volume check.",
+    "rows": 16,
+    "edits": 42,
+    "ids": [
+      "frame_train0000",
+      "frame_train0060",
+      "frame_train0042",
+      "frame_train0012",
+      "frame_train0001",
+      "frame_train0020",
+      "frame_train0004",
+      "frame_train0007",
+      "frame_train0016",
+      "frame_train0019",
+      "frame_train0002",
+      "frame_train0015",
+      "frame_train0005",
+      "frame_train0065",
+      "frame_train0029",
+      "frame_train0017"
+    ],
+    "feature_groups_by_kind": {
+      "compound": 9,
+      "hole": 4,
+      "boss": 21,
+      "boss_hole": 8,
+      "boss_pocket": 8
+    },
+    "max_relative_difference": 0.0,
+    "max_bound_error_mm": 2.1316282072803006e-14
+  },
+  "ok": true
+}
