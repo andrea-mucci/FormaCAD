@@ -6,7 +6,7 @@ from . import axis_check, context, frame
 from .dimension_links import FIELDS
 from .gen_data import ORDINAL
 from .hybrid_native import require
-from .unified_geometry import compile_graph
+from .unified_geometry import compile_graph, expand_parameters
 
 # Segment the operation description from trailing relationship sentences.
 SENTENCE = re.compile(r"[;]|\.(?!\d)")
@@ -49,7 +49,7 @@ def apply_links(a, links):
     r = a["request"]
     fs = r["features"]
     p = r["parameters"]
-    nominal = p.copy()
+    nominal = expand_parameters(r)
     last = 0
     for link in links:
         i, field, source, key = (link[k] for k in ("target", "field", "source", "source_field"))
@@ -120,7 +120,7 @@ class Parser:
         self.local = axis_check.Checked(frame.CONTROL)
         self.design = context.load(symbolic=True)
 
-    def inspect(self, prompt):
+    def prepare(self, prompt):
         body, commands = split(prompt)
         generated = []
 
@@ -163,11 +163,19 @@ class Parser:
         relative = bool(generated) or bool(
             set(re.findall("[a-z]+", normalized.lower())) & set(context.REL)
         )
+        return normalized, commands, generated, relative
+
+    def inspect(self, prompt):
+        normalized, commands, generated, relative = self.prepare(prompt)
         a = (self.design if relative else self.local).inspect(normalized)
         for item in generated:
             a["questions"].append(f"Does ‘{item['text']}’ mean the {item['selector']} boss?")
         if commands:
-            links = [translate(s, "link") for s in commands]
+            links = []
+            for s in commands:
+                require(not NEGATIVE.search(s), "Clarify the requested comparison or relationship.")
+                links.append(dict(self.translator.translate(s, "link"), text=s, kind="link"))
+            generated.extend(links)
             apply_links(a, links)
         return a | dict(
             mode="gen",

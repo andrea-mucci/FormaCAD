@@ -64,11 +64,14 @@ const parents=i=>r.features.slice(0,i).flatMap((f,j)=>f.kind==='boss'?[j+1]:[]);
 const sizes=f=>[...kinds[f.kind].slice(1),...(f.kind==='countersink' && 'recess' in f?['recess']:[])];
 const dimensions=f=>['x','y',...sizes(f)];
 const nameOf=v=>String(v).replace(/^-/,'');
-function value(v){
+const terms=f=>f.terms||[f];
+function value(v,cache=new Map()){
   if(typeof v==='number')return v;
-  if(v.startsWith('-'))return -value(nameOf(v));
+  if(v.startsWith('-'))return -value(nameOf(v),cache);
   const f=relations[v];
-  return f?f.scale*value(f.source)+f.offset:p[v];
+  if(!f)return p[v];
+  if(!cache.has(v))cache.set(v,terms(f).reduce((sum,t)=>sum+t.scale*value(t.source,cache),0)+f.offset);
+  return cache.get(v);
 }
 const fmt=v=>String(Number(v.toFixed(4)));
 function add(parent,tag,text=''){
@@ -80,6 +83,12 @@ for(const question of q.questions||[]){
   add($('choices'),'li',question);
 }
 for(const w of [...(q.warnings||[]),...(q.repairs||[])])add($('warnings'),'li',w);
+if(q.route)add($('sources'),'p','Operation source · '+q.route);
+for(const [label,info] of [['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
+  if(!info||!Object.keys(info).length)continue;
+  add($('sources'),'h3',label);
+  const pre=add($('sources'),'pre',JSON.stringify(info,null,2));pre.setAttribute('style','white-space:pre-wrap;overflow-wrap:anywhere');
+}
 add($('sources'),'p','Model score '+(q.score??'unavailable'));
 for(const [i,t] of (q.trace||[]).entries()){
   if(!t.pointer)continue;
@@ -94,7 +103,7 @@ for(const b of q.bindings||[])add($('sources'),'p',b.field+' ← '+b.parameter+'
 function request(){
   const used=new Set([...stock,...r.features.flatMap(f=>dimensions(f).map(k=>nameOf(f[k])))]);
   const live={};
-  for(const k of used)if(relations[k]){live[k]=relations[k];used.add(relations[k].source)}
+  for(const k of used)if(relations[k]){live[k]=relations[k];for(const t of terms(relations[k]))used.add(t.source)}
   const out={parameters:Object.fromEntries(Object.entries(p).filter(([k])=>used.has(k))),features:r.features,edits:[]};
   if(Object.keys(live).length)out.relations=live;
   return out;
@@ -148,16 +157,19 @@ function form(){
   const angles=new Set(r.features.flatMap(f=>[f.angle,f.tilt]).filter(Boolean));
   const current=request(),live=current.relations||{};
   const keys=[...Object.keys(current.parameters),...Object.keys(live)];
-  for(const name of [...angles])if(live[name])angles.add(live[name].source);
+  for(const name of angles)if(live[name])for(const t of terms(live[name]))angles.add(t.source);
   if(Object.keys(live).length){
     const box=add($('stock'),'section');add(box,'h2','Dimension formulas');
     for(const [name,link] of Object.entries(live)){
-      add(box,'p',name+' = factor × '+link.source+' + offset');
-      for(const k of ['scale','offset']){
-        const el=add(add(box,'label',k==='scale'?'Factor':'Offset ('+(angles.has(name)?'degrees':'mm')+')'),'input');
-        el.type='number';el.step='any';el.value=link[k];el.setAttribute('aria-label',name+' '+k);
-        el.oninput=()=>{link[k]=el.valueAsNumber;change()};
-      }
+      const equation=add(box,'p');
+      derivedViews.set(equation,()=>name+' = '+terms(link).map(t=>fmt(t.scale)+' × '+t.source).join(' + ')+' + '+fmt(link.offset)+' = '+fmt(value(name)));
+      const coefficient=(owner,key,label,id)=>{
+        const el=add(add(box,'label',label),'input');
+        el.type='number';el.step='any';el.value=owner[key];el.setAttribute('aria-label',name+' '+id);
+        el.oninput=()=>{owner[key]=el.valueAsNumber;change()};
+      };
+      for(const t of terms(link))coefficient(t,'scale','Factor for '+t.source,link.terms?'scale '+t.source:'scale');
+      coefficient(link,'offset','Offset ('+(angles.has(name)?'degrees':'mm')+')','offset');
     }
   }
   r.features.forEach((f,i)=>{
@@ -268,8 +280,8 @@ function draw(){
   const errors=new Set(),list=instances(),{width:w,depth:h,thickness:t}=p;
   for(const [e,label] of derivedViews)e.textContent=label();
   const current=request(),live=current.relations||{};
-  const values=[...Object.values(current.parameters),...Object.keys(live).map(value)];
-  for(const [name,f] of Object.entries(live))if(!f.scale||![f.scale,f.offset].every(v=>Number.isFinite(v)&&Math.abs(v)<=1000))errors.add('Check the factor and offset for '+name+'.');
+  const values=[...Object.values(current.parameters),...Object.keys(live).map(k=>value(k))];
+  for(const [name,f] of Object.entries(live))if(!terms(f).every(t=>t.scale&&[t.scale,f.offset].every(v=>Number.isFinite(v)&&Math.abs(v)<=1000)))errors.add('Check the factor and offset for '+name+'.');
   for(const [i,f] of r.features.entries())if(child(f.kind)){
     if(!parents(i).includes(f.parent))errors.add('Feature '+(i+1)+' needs an earlier round boss. Add or select one, or change the operation.');
     if(f.x_from!=='center'||f.y_from!=='center'||f.mirror!=='none')errors.add('Feature '+(i+1)+' must inherit placement from its parent.');

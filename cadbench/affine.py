@@ -1,10 +1,16 @@
-"""Validate single-source affine dependencies and lower them to CAD arithmetic."""
+"""Validate affine dependencies and lower them to CAD arithmetic."""
 
 from copy import deepcopy
 import re
 
 from .hybrid_native import require
 from .placement import STOCK, dimensions
+
+
+def terms(link):
+    if "terms" in link:
+        return link["terms"]
+    return [dict(source=link["source"], scale=link["scale"])]
 
 
 def plan(request, edit=None):
@@ -30,19 +36,37 @@ def plan(request, edit=None):
     for link in relations.values():
         require(
             isinstance(link, dict)
-            and set(link) == {"source", "scale", "offset"}
-            and isinstance(link["source"], str),
-            "Expected source, scale and offset for each relation.",
+            and set(link) in ({"source", "scale", "offset"}, {"terms", "offset"}),
+            "Expected source, scale and offset or weighted terms and offset.",
         )
-        dimensions({k: link[k] for k in ("scale", "offset")})
-        require(link["scale"] != 0, "An affine relation needs a nonzero scale.")
-        require(link["source"] in p or link["source"] in relations, "Unknown relation source.")
+        dimensions({"offset": link["offset"]})
+        if "terms" in link:
+            require(
+                isinstance(link["terms"], list) and 2 <= len(link["terms"]) <= 8,
+                "Use two to eight source terms.",
+            )
+        seen = set()
+        for term in terms(link):
+            require(
+                isinstance(term, dict)
+                and set(term) == {"source", "scale"}
+                and isinstance(term["source"], str),
+                "Expected a named source and scale.",
+            )
+            source = term["source"]
+            dimensions({"scale": term["scale"]})
+            require(term["scale"] != 0, "An affine relation needs a nonzero scale.")
+            require(source in p or source in relations, "Unknown relation source.")
+            require(source not in seen, "Combine repeated sources into one term.")
+            seen.add(source)
     while pending:
-        ready = sorted(k for k in pending if relations[k]["source"] in values)
+        ready = sorted(
+            k for k in pending if all(t["source"] in values for t in terms(relations[k]))
+        )
         require(ready, "Cyclic dimension relations.")
         for k in ready:
-            link = ordered[k] = relations[k].copy()
-            values[k] = values[link["source"]] * link["scale"] + link["offset"]
+            link = ordered[k] = deepcopy(relations[k])
+            values[k] = sum(values[t["source"]] * t["scale"] for t in terms(link)) + link["offset"]
             dimensions({k: values[k]})
             pending.remove(k)
     return values, ordered
@@ -57,7 +81,7 @@ def drivers(used, ordered):
     names = set(used)
     for k in reversed(ordered):
         if k in names:
-            names.add(ordered[k]["source"])
+            names.update(t["source"] for t in terms(ordered[k]))
     return names
 
 
@@ -65,8 +89,13 @@ def lower(graph, ordered):
     """Inline typed arithmetic only in dimension fields. Preserve labels, IDs and operators."""
     expr = {}
     for k, d in ordered.items():
-        source = expr.get(d["source"], d["source"])
-        expr[k] = f"(({source})*({d['scale']!r})+({d['offset']!r}))"
+        parts = []
+        for t in terms(d):
+            source = expr.get(t["source"], t["source"])
+            parts.append(f"({source})*({t['scale']!r})")
+        expr[k] = "(" + "+".join(parts) + f"+({d['offset']!r}))"
+        # Bound expansion here, before another relation can duplicate the expression.
+        require(len(expr[k]) <= 4096, "Expanded dimension expression too long.")
 
     def sub(v):
         if isinstance(v, list):

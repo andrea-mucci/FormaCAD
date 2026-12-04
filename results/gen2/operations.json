@@ -1,0 +1,105 @@
+{
+  "split": "validation",
+  "selection": "first 40 per source",
+  "cases_sha256": "9c69353251ce3eb5bc5e0c8cf88f03d838c1b9c8631eb0139ae8d77c93118955",
+  "checkpoint_sha256": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+  "beam": 16,
+  "results": {
+    "combined": {
+      "mixed": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "general": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "frame": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "context": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "all": {
+        "total": 160,
+        "exact": 160,
+        "replayed": 160,
+        "rejected": 0
+      }
+    },
+    "local_scores": {
+      "mixed": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "general": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "frame": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "context": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "all": {
+        "total": 160,
+        "exact": 160,
+        "replayed": 160,
+        "rejected": 0
+      }
+    },
+    "decoder_scores": {
+      "mixed": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "general": {
+        "total": 40,
+        "exact": 34,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "frame": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "context": {
+        "total": 40,
+        "exact": 40,
+        "replayed": 40,
+        "rejected": 0
+      },
+      "all": {
+        "total": 160,
+        "exact": 154,
+        "replayed": 160,
+        "rejected": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "OpHelix_v0-21.FCStd": "85d9b34419fa92b1de954dff2cd8dfe1e0b964e7859b6841e991329d7de931a3",
+  "drill_test1.FCStd": "2d71a9e69df097bbd756c23cb130c1fe2cd2f1c0839b74437589d83112e3c7e0",
+  "test_holes00.fcstd": "781032119db8d718e0a9e2cbf90691e1e496f8f1d292abf40cee25fa6ed9b7bb",
+  "Ex002_Block_With_Bored_Center_Hole.py": "e48ff0acee3428758479a0ec912763219cdc591db95c01ef43796b1db86b0c8f",
+  "Ex003_Pillow_Block_With_Counterbored_Holes.py": "72403fa9c43a7792c2d645cd9101979ca0db839f4e5dc0075f0516e4d71311d7",
+  "Ex012_Creating_Workplanes_on_Faces.py": "457cfe3fdffa1552f72de3140e8789787232d6181f25ace435cba9e4cdf7407a",
+  "Ex016_Using_Construction_Geometry.py": "b336b1ed5036bf0ae9fc3ec79bf3f99b7231b83fea200037f500afd2e84e390d"
+}

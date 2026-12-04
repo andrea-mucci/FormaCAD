@@ -1,0 +1,115 @@
+{
+  "seed": 813,
+  "threads": 5,
+  "torch": "2.15.0+cpu",
+  "encoder_sha256": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+  "frozen": 49916,
+  "trainable": 5198122,
+  "data": {
+    "train": {
+      "designs": {
+        "mixed": 1500,
+        "general": 1500,
+        "frame": 1500,
+        "context": 1500
+      },
+      "operations": 26198,
+      "tokens": 254936,
+      "sha256": "b28eb3357758c7626960e5a76d66728b77470bb5a6233410e94378c7828c6f69"
+    },
+    "validation": {
+      "designs": {
+        "mixed": 300,
+        "general": 250,
+        "frame": 160,
+        "context": 200
+      },
+      "operations": 3862,
+      "tokens": 37586,
+      "sha256": "96a0311a1723a839c2207b98393e435f1ce902ba7c60610070944291f1e7cb27"
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 2.250399580410929,
+        "teacher_exact": 892,
+        "operations": 26198
+      },
+      "validation": {
+        "loss": 1.275480250188734,
+        "teacher_exact": 1023,
+        "operations": 3862
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 0.8117658514738135,
+        "teacher_exact": 9562,
+        "operations": 26198
+      },
+      "validation": {
+        "loss": 0.5537312327530945,
+        "teacher_exact": 1530,
+        "operations": 3862
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 0.37995733550260224,
+        "teacher_exact": 14349,
+        "operations": 26198
+      },
+      "validation": {
+        "loss": 0.28153831665838014,
+        "teacher_exact": 2468,
+        "operations": 3862
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 0.21698560561197683,
+        "teacher_exact": 18412,
+        "operations": 26198
+      },
+      "validation": {
+        "loss": 0.16951902526845725,
+        "teacher_exact": 2896,
+        "operations": 3862
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 0.15008257601563174,
+        "teacher_exact": 20320,
+        "operations": 26198
+      },
+      "validation": {
+        "loss": 0.14574481860791957,
+        "teacher_exact": 2963,
+        "operations": 3862
+      }
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "loss": 0.13046274452426143,
+        "teacher_exact": 21135,
+        "operations": 26198
+      },
+      "validation": {
+        "loss": 0.12463253623902724,
+        "teacher_exact": 3152,
+        "operations": 3862
+      }
+    }
+  ],
+  "selected": 6,
+  "seconds": 171.06564363098005,
+  "checkpoint_sha256": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0"
+}

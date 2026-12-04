@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD Gen-2 · Benchmark explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;background:#f2f5f5;color:#172f3b;font:16px/1.55 system-ui,sans-serif;padding:clamp(15px,4vw,44px)}header{background:#112f3e;color:white;border-radius:14px;padding:clamp(20px,4vw,40px)}small{letter-spacing:.12em;font-weight:700;color:#8ee1c9}h1,h2{line-height:1.16;letter-spacing:-.035em;margin:12px 0}h1{font-size:clamp(30px,5vw,48px)}p{max-width:83ch}section{background:white;border-radius:14px;border:1px solid #cfdbde;padding:clamp(15px,3vw,28px);margin-top:18px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;font-size:.9rem;gap:4px}input,select,button{font:inherit;color:inherit;background:white;border:1px solid #80949b;border-radius:6px;padding:7px;max-width:100%}button:enabled,summary,select{cursor:pointer}button:disabled{opacity:.4}button:enabled:hover{background:#edf8f4}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{white-space:nowrap;padding:10px;text-align:right;border-bottom:1px solid #dee6e9}td:first-child,th:first-child{text-align:left}td:last-child{background:#e0f3ed;font-weight:700}summary{padding:7px 0;font-weight:650}pre{background:#f3f6f7;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}.pass{color:#00694e}.miss{color:#a44023}#count{align-self:center}#cards{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}#cards div{flex:1;min-width:150px;border-top:1px solid #55737f;padding-top:12px}strong{display:block;font-size:30px;color:#99ead1}article{border-top:1px solid #ccd8d9;margin-top:18px;padding-top:12px}
+</style>
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f7;padding:12px}td,th{text-align:left}nav{margin:16px 0}summary{padding:6px}article{overflow-wrap:anywhere}</style>
+<header><small>FORMACAD &nbsp; / &nbsp; GEN 2</small><h1>Can the design survive an edit?</h1>
+<p>Compare the same instructions across three parsers. Strict requires a generated operation program. Hybrid can select the earlier operation parser. Both use learned and rule-based dimension instructions.</p></header>
+<section><h2>Correct designs by task</h2><p>Each cell counts complete passes. Rejections fail valid tasks and pass invalid ones. The suites reuse layouts and include development cases. Keep the rows separate when interpreting language generalization.</p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Gen-1</th><th>Strict</th><th>Hybrid</th><th>Hybrid used generated operations</th></tr></thead><tbody id="table"></tbody></table></div>
+<p id="audit"></p><p>Replay checks that a saved program reconstructs its proposal. A replayed proposal can still be wrong. Multi-source tasks use controlled wording and exact graph matching against independently edited references.</p></section>
+<section><h2>Inspect an instruction</h2>
+<nav><label>Task<select id="group"></select></label><label>Parser<select id="model"><option value="strict">Strict</option><option value="hybrid">Hybrid</option><option value="gen1">Gen-1</option><option value="unfused">Without direct CNN scores (operations)</option></select></label>
+<label>Outcome<select id="result"><option value="">All</option><option value="pass">Passed</option><option value="miss">Failed</option><option value="wrong">Returned and failed</option><option value="reject">Rejected</option></select></label>
+<label>Find words or ID<input id="search" type="search"></label></nav>
+<nav><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></nav><article id="detail"></article></section>
+<script>
+const {rows,proof}=/*DATA*/;
+const $=id=>document.getElementById(id),add=(p,k,t)=>{const e=document.createElement(k);if(t!=null)e.textContent=t;p.append(e);return e};
+const names={operations:'New operation descriptions',links:'New sharing instructions',linear:'Multi-source formulas',affine:'Single-source formulas',language:'Earlier language tests',negative:'Invalid instructions',historical:'Historical regression'};
+const pass=(r,m)=>r.scores[m]?.all_states;
+const sets=new Map();
+for(const [s,title] of Object.entries(names)){
+ const all=rows.filter(r=>r.suite===s);
+ sets.set(title,all);
+ const groups=new Set(all.map(r=>r.group));
+ if(groups.size>1)for(const g of groups)sets.set(title+' / '+g,all.filter(r=>r.group===g));
+}
+for(const [name,rs] of sets){
+ add($('group'),'option',name).value=name;
+ const tr=add($('table'),'tr');add(tr,'td',name);
+ for(const m of ['gen1','strict','hybrid'])add(tr,'td',rs.filter(r=>pass(r,m)).length+' / '+rs.length);
+ add(tr,'td',rs.filter(r=>r.predictions.hybrid.route==='generated').length+' / '+rs.length);
+}
+$('audit').textContent=proof.checked+' returned strict programs replayed exactly in the comparison suite.';
+let list=[],i=0;
+function show(){
+ const p=$('detail'),r=list[i],m=$('model').value;p.replaceChildren();
+ $('count').textContent=list.length?(i+1)+' of '+list.length:'No matching cases';
+ $('prev').disabled=i===0;$('next').disabled=i+1>=list.length;if(!r)return;
+ const a=r.predictions[m];
+ add(p,'h3',(pass(r,m)?'Passed':'Failed')+' · '+r.id);
+ add(p,'p',r.prompt);add(p,'b',a.error||a.route||'Gen-1 proposal');
+ for(const q of [...(a.questions||[]),...(a.warnings||[])])add(p,'p',q);
+ for(const [label,v] of [['Operation program',a.program],['Relationships and selectors',a.generated],['Checks',r.scores[m]],['Proposed design',a.request],['Reference with edits',r.target],['All parser decisions',r.predictions]]){
+ if(v==null)continue;const d=add(p,'details');add(d,'summary',label);add(d,'pre',JSON.stringify(v,null,2));d.open=label==='Operation program';
+ }
+}
+function select(){
+ const m=$('model').value,f=$('result').value,q=$('search').value.toLowerCase();
+ list=(sets.get($('group').value)||[]).filter(r=>{
+ const a=r.predictions[m];if(!a||!(r.id+' '+r.prompt).toLowerCase().includes(q))return false;
+ return !f||({pass:pass(r,m),miss:!pass(r,m),wrong:!!a.request&&!pass(r,m),reject:!a.request})[f];
+ });i=0;show();
+}
+for(const k of ['group','model','result','search'])$(k).oninput=select;
+$('prev').onclick=()=>{i--;show()};$('next').onclick=()=>{i++;show()};select();
+</script></html>

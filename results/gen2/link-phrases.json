@@ -1,0 +1,22 @@
+{
+ "diameter":[
+ "Use feature 2 as the master for feature 4 diameter, copying its diameter exactly",
+ "The diameter of feature 4 should always stay equal to the diameter specified on feature 2",
+ "I want feature 4 and feature 2 to share a diameter, driven by feature 2",
+ "Feature 2 sets the diameter and feature 4 takes its diameter from there",
+ "For the fourth feature take the same hole size in diameter as on the second feature",
+ "Control the diameter of feature 4 through the diameter of feature 2",
+ "Use the diameter already given for feature 2 when sizing the diameter of feature 4",
+ "Keep feature 4 diameter identical to feature 2 diameter even after resizing"
+ ],
+ "recess":[
+ "Drive feature 4 pocket depth directly from the height of the supporting boss",
+ "Keep the depth of feature 4 equal to however high its parent stands above the plate",
+ "On feature 4 use its parent height for the recess depth",
+ "The supporting boss height should determine feature 4 depth exactly",
+ "Size the fourth feature recess to follow its parent height",
+ "Give feature 4 a recess as deep as its supporting boss is tall",
+ "For feature 4 make the pocket depth track the full parent height",
+ "If the parent height changes adjust the depth on feature 4 to equal it"
+ ]
+}

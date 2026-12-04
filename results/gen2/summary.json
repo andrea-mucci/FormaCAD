@@ -1,0 +1,3111 @@
+{
+  "weights": {
+    "frame-cnn.pt": "9119a2b8647e8d1d396f62ecd1e616b4b4c71e261f040222c204a2a1c9dd9080",
+    "context.pt": "c04a4e00bbed77a102fc5b248e4bc053a845a126b9f7c3f5b2f3270bd1604f6a",
+    "gen.pt": "f65a8588e79def2b73c3157564287f6a6cde5cb4f6bdcb8e01ce4854abcdc09d",
+    "ops2.pt": "e65b2215c7926c854ee5f74a04a94b922f58a0a6dd2bbb07886cdf38d39997e0",
+    "links2.pt": "433c2ff84383d924770b687199421df7833d56a63a9c4a4ebc0a20dcc0cf537f"
+  },
+  "trials_sha256": "e18c6d702e8544c7ee53fc55975d71d6586e187aab960d8f8dbfd8879ffa71eb",
+  "scores_sha256": "612f1436acb654936184c72cf43ae5b9c1c19a4e567a1c689311e3940c987c2c",
+  "prediction_seconds": {
+    "gen1": 11.39030380701297,
+    "strict": 45.75507974100765,
+    "hybrid": 94.87683869697503,
+    "unfused": 4.508600012020906
+  },
+  "historical": {
+    "n": 696,
+    "states": 2236,
+    "gen1": {
+      "pass": 684,
+      "nominal": 684,
+      "exact": 359,
+      "rejected": 6,
+      "questions": 240,
+      "wrong_without_question": 1,
+      "gains": 0,
+      "losses": 0,
+      "reused": 690,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "local": 626,
+        "rejected": 6,
+        "ranked": 64
+      },
+      "route_passes": {
+        "local": 620,
+        "rejected": 0,
+        "ranked": 64
+      }
+    },
+    "strict": {
+      "pass": 685,
+      "nominal": 685,
+      "exact": 360,
+      "rejected": 5,
+      "questions": 532,
+      "wrong_without_question": 1,
+      "gains": 2,
+      "losses": 1,
+      "reused": 690,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "generated": 691,
+        "rejected": 5
+      },
+      "route_passes": {
+        "generated": 685,
+        "rejected": 0
+      }
+    },
+    "hybrid": {
+      "pass": 685,
+      "nominal": 685,
+      "exact": 360,
+      "rejected": 5,
+      "questions": 532,
+      "wrong_without_question": 1,
+      "gains": 1,
+      "losses": 0,
+      "reused": 690,
+      "edit_misses": 0,
+      "disagreements": 2,
+      "routes": {
+        "generated": 689,
+        "rejected": 5,
+        "legacy": 2
+      },
+      "route_passes": {
+        "generated": 684,
+        "rejected": 0,
+        "legacy": 1
+      }
+    }
+  },
+  "language": {
+    "original": {
+      "n": 16,
+      "states": 64,
+      "gen1": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 16
+        },
+        "route_passes": {
+          "ranked": 16
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      }
+    },
+    "stock_last": {
+      "n": 16,
+      "states": 64,
+      "gen1": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 16
+        },
+        "route_passes": {
+          "ranked": 16
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      }
+    },
+    "mixed_units": {
+      "n": 16,
+      "states": 64,
+      "gen1": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 16
+        },
+        "route_passes": {
+          "ranked": 16
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      }
+    },
+    "paraphrase": {
+      "n": 16,
+      "states": 64,
+      "gen1": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 16
+        },
+        "route_passes": {
+          "ranked": 16
+        }
+      },
+      "strict": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      },
+      "hybrid": {
+        "pass": 16,
+        "nominal": 16,
+        "exact": 16,
+        "rejected": 0,
+        "questions": 16,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 16
+        },
+        "route_passes": {
+          "generated": 16
+        }
+      }
+    },
+    "independent": {
+      "n": 32,
+      "states": 128,
+      "gen1": {
+        "pass": 32,
+        "nominal": 32,
+        "exact": 32,
+        "rejected": 0,
+        "questions": 32,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 32
+        },
+        "route_passes": {
+          "ranked": 32
+        }
+      },
+      "strict": {
+        "pass": 32,
+        "nominal": 32,
+        "exact": 32,
+        "rejected": 0,
+        "questions": 32,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 32
+        },
+        "route_passes": {
+          "generated": 32
+        }
+      },
+      "hybrid": {
+        "pass": 32,
+        "nominal": 32,
+        "exact": 32,
+        "rejected": 0,
+        "questions": 32,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 32
+        },
+        "route_passes": {
+          "generated": 32
+        }
+      }
+    },
+    "fresh_selector": {
+      "n": 48,
+      "states": 192,
+      "gen1": {
+        "pass": 46,
+        "nominal": 46,
+        "exact": 46,
+        "rejected": 2,
+        "questions": 46,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 46,
+          "rejected": 2
+        },
+        "route_passes": {
+          "ranked": 46,
+          "rejected": 0
+        }
+      },
+      "strict": {
+        "pass": 46,
+        "nominal": 46,
+        "exact": 46,
+        "rejected": 2,
+        "questions": 46,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 46,
+          "rejected": 2
+        },
+        "route_passes": {
+          "generated": 46,
+          "rejected": 0
+        }
+      },
+      "hybrid": {
+        "pass": 46,
+        "nominal": 46,
+        "exact": 46,
+        "rejected": 2,
+        "questions": 46,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 46,
+          "rejected": 2
+        },
+        "route_passes": {
+          "generated": 46,
+          "rejected": 0
+        }
+      }
+    },
+    "fresh_links": {
+      "n": 48,
+      "states": 192,
+      "gen1": {
+        "pass": 24,
+        "nominal": 24,
+        "exact": 24,
+        "rejected": 24,
+        "questions": 24,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 24,
+          "rejected": 24
+        },
+        "route_passes": {
+          "ranked": 24,
+          "rejected": 0
+        }
+      },
+      "strict": {
+        "pass": 36,
+        "nominal": 36,
+        "exact": 36,
+        "rejected": 12,
+        "questions": 36,
+        "wrong_without_question": 0,
+        "gains": 12,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 36,
+          "rejected": 12
+        },
+        "route_passes": {
+          "generated": 36,
+          "rejected": 0
+        }
+      },
+      "hybrid": {
+        "pass": 36,
+        "nominal": 36,
+        "exact": 36,
+        "rejected": 12,
+        "questions": 36,
+        "wrong_without_question": 0,
+        "gains": 12,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 36,
+          "rejected": 12
+        },
+        "route_passes": {
+          "generated": 36,
+          "rejected": 0
+        }
+      }
+    },
+    "fresh": {
+      "n": 48,
+      "states": 192,
+      "gen1": {
+        "pass": 24,
+        "nominal": 24,
+        "exact": 24,
+        "rejected": 24,
+        "questions": 24,
+        "wrong_without_question": 0,
+        "gains": 0,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "ranked": 24,
+          "rejected": 24
+        },
+        "route_passes": {
+          "ranked": 24,
+          "rejected": 0
+        }
+      },
+      "strict": {
+        "pass": 34,
+        "nominal": 34,
+        "exact": 34,
+        "rejected": 14,
+        "questions": 34,
+        "wrong_without_question": 0,
+        "gains": 10,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 34,
+          "rejected": 14
+        },
+        "route_passes": {
+          "generated": 34,
+          "rejected": 0
+        }
+      },
+      "hybrid": {
+        "pass": 34,
+        "nominal": 34,
+        "exact": 34,
+        "rejected": 14,
+        "questions": 34,
+        "wrong_without_question": 0,
+        "gains": 10,
+        "losses": 0,
+        "reused": 0,
+        "edit_misses": 0,
+        "disagreements": 0,
+        "routes": {
+          "generated": 34,
+          "rejected": 14
+        },
+        "route_passes": {
+          "generated": 34,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "negative": {
+    "n": 10,
+    "states": 0,
+    "gen1": {
+      "pass": 10,
+      "nominal": 0,
+      "exact": 0,
+      "rejected": 10,
+      "questions": 0,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "rejected": 10
+      },
+      "route_passes": {
+        "rejected": 10
+      }
+    },
+    "strict": {
+      "pass": 10,
+      "nominal": 0,
+      "exact": 0,
+      "rejected": 10,
+      "questions": 0,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "rejected": 10
+      },
+      "route_passes": {
+        "rejected": 10
+      }
+    },
+    "hybrid": {
+      "pass": 10,
+      "nominal": 0,
+      "exact": 0,
+      "rejected": 10,
+      "questions": 0,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "rejected": 10
+      },
+      "route_passes": {
+        "rejected": 10
+      }
+    }
+  },
+  "affine": {
+    "n": 32,
+    "states": 128,
+    "gen1": {
+      "pass": 32,
+      "nominal": 32,
+      "exact": 32,
+      "rejected": 0,
+      "questions": 32,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "ranked": 32
+      },
+      "route_passes": {
+        "ranked": 32
+      }
+    },
+    "strict": {
+      "pass": 32,
+      "nominal": 32,
+      "exact": 32,
+      "rejected": 0,
+      "questions": 32,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "generated": 32
+      },
+      "route_passes": {
+        "generated": 32
+      }
+    },
+    "hybrid": {
+      "pass": 32,
+      "nominal": 32,
+      "exact": 32,
+      "rejected": 0,
+      "questions": 32,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "generated": 32
+      },
+      "route_passes": {
+        "generated": 32
+      }
+    }
+  },
+  "operations": {
+    "n": 32,
+    "states": 184,
+    "gen1": {
+      "pass": 31,
+      "nominal": 31,
+      "exact": 31,
+      "rejected": 0,
+      "questions": 17,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "local": 32
+      },
+      "route_passes": {
+        "local": 31
+      }
+    },
+    "strict": {
+      "pass": 26,
+      "nominal": 26,
+      "exact": 26,
+      "rejected": 4,
+      "questions": 20,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 5,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "generated": 28,
+        "rejected": 4
+      },
+      "route_passes": {
+        "generated": 26,
+        "rejected": 0
+      }
+    },
+    "hybrid": {
+      "pass": 31,
+      "nominal": 31,
+      "exact": 31,
+      "rejected": 0,
+      "questions": 24,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 1,
+      "routes": {
+        "generated": 27,
+        "legacy": 5
+      },
+      "route_passes": {
+        "generated": 26,
+        "legacy": 5
+      }
+    },
+    "unfused": {
+      "pass": 21,
+      "nominal": 21,
+      "exact": 21,
+      "rejected": 4,
+      "questions": 27,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 10,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "generated": 28,
+        "rejected": 4
+      },
+      "route_passes": {
+        "generated": 21,
+        "rejected": 0
+      }
+    }
+  },
+  "links": {
+    "n": 32,
+    "states": 128,
+    "gen1": {
+      "pass": 12,
+      "nominal": 12,
+      "exact": 12,
+      "rejected": 20,
+      "questions": 12,
+      "wrong_without_question": 0,
+      "gains": 0,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "ranked": 12,
+        "rejected": 20
+      },
+      "route_passes": {
+        "ranked": 12,
+        "rejected": 0
+      }
+    },
+    "strict": {
+      "pass": 20,
+      "nominal": 20,
+      "exact": 20,
+      "rejected": 12,
+      "questions": 20,
+      "wrong_without_question": 0,
+      "gains": 8,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "generated": 20,
+        "rejected": 12
+      },
+      "route_passes": {
+        "generated": 20,
+        "rejected": 0
+      }
+    },
+    "hybrid": {
+      "pass": 20,
+      "nominal": 20,
+      "exact": 20,
+      "rejected": 12,
+      "questions": 20,
+      "wrong_without_question": 0,
+      "gains": 8,
+      "losses": 0,
+      "reused": 0,
+      "edit_misses": 0,
+      "disagreements": 0,
+      "routes": {
+        "generated": 20,
+        "rejected": 12
+      },
+      "route_passes": {
+        "generated": 20,
+        "rejected": 0
+      }
+    }
+  },
+  "groups": {
+    "historical": {
+      "position-plus": {
+        "n": 144,
+        "states": 288,
+        "gen1": {
+          "pass": 144,
+          "nominal": 144,
+          "exact": 0,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 144,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 144
+          },
+          "route_passes": {
+            "local": 144
+          }
+        },
+        "strict": {
+          "pass": 144,
+          "nominal": 144,
+          "exact": 0,
+          "rejected": 0,
+          "questions": 77,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 144,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 144
+          },
+          "route_passes": {
+            "generated": 144
+          }
+        },
+        "hybrid": {
+          "pass": 144,
+          "nominal": 144,
+          "exact": 0,
+          "rejected": 0,
+          "questions": 77,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 144,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 144
+          },
+          "route_passes": {
+            "generated": 144
+          }
+        }
+      },
+      "seat": {
+        "n": 96,
+        "states": 192,
+        "gen1": {
+          "pass": 96,
+          "nominal": 96,
+          "exact": 0,
+          "rejected": 0,
+          "questions": 14,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 96,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 96
+          },
+          "route_passes": {
+            "local": 96
+          }
+        },
+        "strict": {
+          "pass": 96,
+          "nominal": 96,
+          "exact": 0,
+          "rejected": 0,
+          "questions": 48,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 96,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 96
+          },
+          "route_passes": {
+            "generated": 96
+          }
+        },
+        "hybrid": {
+          "pass": 96,
+          "nominal": 96,
+          "exact": 0,
+          "rejected": 0,
+          "questions": 48,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 96,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 96
+          },
+          "route_passes": {
+            "generated": 96
+          }
+        }
+      },
+      "relative-plus": {
+        "n": 88,
+        "states": 176,
+        "gen1": {
+          "pass": 85,
+          "nominal": 85,
+          "exact": 0,
+          "rejected": 3,
+          "questions": 26,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 85,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 85,
+            "rejected": 3
+          },
+          "route_passes": {
+            "local": 85,
+            "rejected": 0
+          }
+        },
+        "strict": {
+          "pass": 85,
+          "nominal": 85,
+          "exact": 0,
+          "rejected": 3,
+          "questions": 64,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 85,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 85,
+            "rejected": 3
+          },
+          "route_passes": {
+            "generated": 85,
+            "rejected": 0
+          }
+        },
+        "hybrid": {
+          "pass": 85,
+          "nominal": 85,
+          "exact": 0,
+          "rejected": 3,
+          "questions": 64,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 85,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 85,
+            "rejected": 3
+          },
+          "route_passes": {
+            "generated": 85,
+            "rejected": 0
+          }
+        }
+      },
+      "test": {
+        "n": 60,
+        "states": 159,
+        "gen1": {
+          "pass": 60,
+          "nominal": 60,
+          "exact": 60,
+          "rejected": 0,
+          "questions": 24,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 60,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 60
+          },
+          "route_passes": {
+            "local": 60
+          }
+        },
+        "strict": {
+          "pass": 60,
+          "nominal": 60,
+          "exact": 60,
+          "rejected": 0,
+          "questions": 59,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 60,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 60
+          },
+          "route_passes": {
+            "generated": 60
+          }
+        },
+        "hybrid": {
+          "pass": 60,
+          "nominal": 60,
+          "exact": 60,
+          "rejected": 0,
+          "questions": 59,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 60,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 60
+          },
+          "route_passes": {
+            "generated": 60
+          }
+        }
+      },
+      "wording": {
+        "n": 60,
+        "states": 144,
+        "gen1": {
+          "pass": 60,
+          "nominal": 60,
+          "exact": 60,
+          "rejected": 0,
+          "questions": 12,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 60,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 60
+          },
+          "route_passes": {
+            "local": 60
+          }
+        },
+        "strict": {
+          "pass": 60,
+          "nominal": 60,
+          "exact": 60,
+          "rejected": 0,
+          "questions": 54,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 60,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 60
+          },
+          "route_passes": {
+            "generated": 60
+          }
+        },
+        "hybrid": {
+          "pass": 60,
+          "nominal": 60,
+          "exact": 60,
+          "rejected": 0,
+          "questions": 54,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 60,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 60
+          },
+          "route_passes": {
+            "generated": 60
+          }
+        }
+      },
+      "challenge": {
+        "n": 16,
+        "states": 43,
+        "gen1": {
+          "pass": 14,
+          "nominal": 14,
+          "exact": 14,
+          "rejected": 0,
+          "questions": 6,
+          "wrong_without_question": 1,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 16
+          },
+          "route_passes": {
+            "local": 14
+          }
+        },
+        "strict": {
+          "pass": 14,
+          "nominal": 14,
+          "exact": 14,
+          "rejected": 0,
+          "questions": 13,
+          "wrong_without_question": 1,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 14
+          }
+        },
+        "hybrid": {
+          "pass": 14,
+          "nominal": 14,
+          "exact": 14,
+          "rejected": 0,
+          "questions": 13,
+          "wrong_without_question": 1,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 14
+          }
+        }
+      },
+      "advanced": {
+        "n": 48,
+        "states": 240,
+        "gen1": {
+          "pass": 48,
+          "nominal": 48,
+          "exact": 48,
+          "rejected": 0,
+          "questions": 21,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 48,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 48
+          },
+          "route_passes": {
+            "local": 48
+          }
+        },
+        "strict": {
+          "pass": 48,
+          "nominal": 48,
+          "exact": 48,
+          "rejected": 0,
+          "questions": 48,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 48,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 48
+          },
+          "route_passes": {
+            "generated": 48
+          }
+        },
+        "hybrid": {
+          "pass": 48,
+          "nominal": 48,
+          "exact": 48,
+          "rejected": 0,
+          "questions": 48,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 48,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 48
+          },
+          "route_passes": {
+            "generated": 48
+          }
+        }
+      },
+      "fresh": {
+        "n": 16,
+        "states": 57,
+        "gen1": {
+          "pass": 15,
+          "nominal": 15,
+          "exact": 15,
+          "rejected": 0,
+          "questions": 8,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 16
+          },
+          "route_passes": {
+            "local": 15
+          }
+        },
+        "strict": {
+          "pass": 15,
+          "nominal": 15,
+          "exact": 15,
+          "rejected": 0,
+          "questions": 15,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 15
+          }
+        },
+        "hybrid": {
+          "pass": 15,
+          "nominal": 15,
+          "exact": 15,
+          "rejected": 0,
+          "questions": 15,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 15
+          }
+        }
+      },
+      "blind": {
+        "n": 20,
+        "states": 60,
+        "gen1": {
+          "pass": 17,
+          "nominal": 17,
+          "exact": 17,
+          "rejected": 3,
+          "questions": 7,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 17,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 17,
+            "rejected": 3
+          },
+          "route_passes": {
+            "local": 17,
+            "rejected": 0
+          }
+        },
+        "strict": {
+          "pass": 18,
+          "nominal": 18,
+          "exact": 18,
+          "rejected": 2,
+          "questions": 13,
+          "wrong_without_question": 0,
+          "gains": 1,
+          "losses": 0,
+          "reused": 17,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 18,
+            "rejected": 2
+          },
+          "route_passes": {
+            "generated": 18,
+            "rejected": 0
+          }
+        },
+        "hybrid": {
+          "pass": 18,
+          "nominal": 18,
+          "exact": 18,
+          "rejected": 2,
+          "questions": 13,
+          "wrong_without_question": 0,
+          "gains": 1,
+          "losses": 0,
+          "reused": 17,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 18,
+            "rejected": 2
+          },
+          "route_passes": {
+            "generated": 18,
+            "rejected": 0
+          }
+        }
+      },
+      "frames": {
+        "n": 36,
+        "states": 234,
+        "gen1": {
+          "pass": 35,
+          "nominal": 35,
+          "exact": 35,
+          "rejected": 0,
+          "questions": 36,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 36,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 36
+          },
+          "route_passes": {
+            "local": 35
+          }
+        },
+        "strict": {
+          "pass": 36,
+          "nominal": 36,
+          "exact": 36,
+          "rejected": 0,
+          "questions": 36,
+          "wrong_without_question": 0,
+          "gains": 1,
+          "losses": 0,
+          "reused": 36,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 36
+          },
+          "route_passes": {
+            "generated": 36
+          }
+        },
+        "hybrid": {
+          "pass": 35,
+          "nominal": 35,
+          "exact": 35,
+          "rejected": 0,
+          "questions": 36,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 36,
+          "edit_misses": 0,
+          "disagreements": 1,
+          "routes": {
+            "generated": 35,
+            "legacy": 1
+          },
+          "route_passes": {
+            "generated": 35,
+            "legacy": 0
+          }
+        }
+      },
+      "independent": {
+        "n": 16,
+        "states": 77,
+        "gen1": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 7,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 16
+          },
+          "route_passes": {
+            "local": 16
+          }
+        },
+        "strict": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 15,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "hybrid": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 15,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        }
+      },
+      "reflections": {
+        "n": 16,
+        "states": 48,
+        "gen1": {
+          "pass": 14,
+          "nominal": 14,
+          "exact": 14,
+          "rejected": 0,
+          "questions": 7,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 16
+          },
+          "route_passes": {
+            "local": 14
+          }
+        },
+        "strict": {
+          "pass": 13,
+          "nominal": 13,
+          "exact": 13,
+          "rejected": 0,
+          "questions": 12,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 1,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 13
+          }
+        },
+        "hybrid": {
+          "pass": 14,
+          "nominal": 14,
+          "exact": 14,
+          "rejected": 0,
+          "questions": 12,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 1,
+          "routes": {
+            "generated": 15,
+            "legacy": 1
+          },
+          "route_passes": {
+            "generated": 13,
+            "legacy": 1
+          }
+        }
+      },
+      "axis_probe": {
+        "n": 16,
+        "states": 118,
+        "gen1": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 16
+          },
+          "route_passes": {
+            "local": 16
+          }
+        },
+        "strict": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 14,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "hybrid": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 14,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 16,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        }
+      },
+      "context_wording": {
+        "n": 32,
+        "states": 202,
+        "gen1": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 32,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 32
+          },
+          "route_passes": {
+            "ranked": 32
+          }
+        },
+        "strict": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 32,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 32
+          },
+          "route_passes": {
+            "generated": 32
+          }
+        },
+        "hybrid": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 32,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 32
+          },
+          "route_passes": {
+            "generated": 32
+          }
+        }
+      },
+      "context_length": {
+        "n": 32,
+        "states": 198,
+        "gen1": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 32,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 32
+          },
+          "route_passes": {
+            "ranked": 32
+          }
+        },
+        "strict": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 32,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 32
+          },
+          "route_passes": {
+            "generated": 32
+          }
+        },
+        "hybrid": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 32,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 32
+          },
+          "route_passes": {
+            "generated": 32
+          }
+        }
+      }
+    },
+    "language": {
+      "original": {
+        "n": 16,
+        "states": 64,
+        "gen1": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 16
+          },
+          "route_passes": {
+            "ranked": 16
+          }
+        },
+        "strict": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "hybrid": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        }
+      },
+      "stock_last": {
+        "n": 16,
+        "states": 64,
+        "gen1": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 16
+          },
+          "route_passes": {
+            "ranked": 16
+          }
+        },
+        "strict": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "hybrid": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        }
+      },
+      "mixed_units": {
+        "n": 16,
+        "states": 64,
+        "gen1": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 16
+          },
+          "route_passes": {
+            "ranked": 16
+          }
+        },
+        "strict": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "hybrid": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        }
+      },
+      "paraphrase": {
+        "n": 16,
+        "states": 64,
+        "gen1": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 16
+          },
+          "route_passes": {
+            "ranked": 16
+          }
+        },
+        "strict": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "hybrid": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        }
+      },
+      "independent": {
+        "n": 32,
+        "states": 128,
+        "gen1": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 32
+          },
+          "route_passes": {
+            "ranked": 32
+          }
+        },
+        "strict": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 32
+          },
+          "route_passes": {
+            "generated": 32
+          }
+        },
+        "hybrid": {
+          "pass": 32,
+          "nominal": 32,
+          "exact": 32,
+          "rejected": 0,
+          "questions": 32,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 32
+          },
+          "route_passes": {
+            "generated": 32
+          }
+        }
+      },
+      "fresh_selector": {
+        "n": 48,
+        "states": 192,
+        "gen1": {
+          "pass": 46,
+          "nominal": 46,
+          "exact": 46,
+          "rejected": 2,
+          "questions": 46,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 46,
+            "rejected": 2
+          },
+          "route_passes": {
+            "ranked": 46,
+            "rejected": 0
+          }
+        },
+        "strict": {
+          "pass": 46,
+          "nominal": 46,
+          "exact": 46,
+          "rejected": 2,
+          "questions": 46,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 46,
+            "rejected": 2
+          },
+          "route_passes": {
+            "generated": 46,
+            "rejected": 0
+          }
+        },
+        "hybrid": {
+          "pass": 46,
+          "nominal": 46,
+          "exact": 46,
+          "rejected": 2,
+          "questions": 46,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 46,
+            "rejected": 2
+          },
+          "route_passes": {
+            "generated": 46,
+            "rejected": 0
+          }
+        }
+      },
+      "fresh_links": {
+        "n": 48,
+        "states": 192,
+        "gen1": {
+          "pass": 24,
+          "nominal": 24,
+          "exact": 24,
+          "rejected": 24,
+          "questions": 24,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 24,
+            "rejected": 24
+          },
+          "route_passes": {
+            "ranked": 24,
+            "rejected": 0
+          }
+        },
+        "strict": {
+          "pass": 36,
+          "nominal": 36,
+          "exact": 36,
+          "rejected": 12,
+          "questions": 36,
+          "wrong_without_question": 0,
+          "gains": 12,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 36,
+            "rejected": 12
+          },
+          "route_passes": {
+            "generated": 36,
+            "rejected": 0
+          }
+        },
+        "hybrid": {
+          "pass": 36,
+          "nominal": 36,
+          "exact": 36,
+          "rejected": 12,
+          "questions": 36,
+          "wrong_without_question": 0,
+          "gains": 12,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 36,
+            "rejected": 12
+          },
+          "route_passes": {
+            "generated": 36,
+            "rejected": 0
+          }
+        }
+      },
+      "fresh": {
+        "n": 48,
+        "states": 192,
+        "gen1": {
+          "pass": 24,
+          "nominal": 24,
+          "exact": 24,
+          "rejected": 24,
+          "questions": 24,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 24,
+            "rejected": 24
+          },
+          "route_passes": {
+            "ranked": 24,
+            "rejected": 0
+          }
+        },
+        "strict": {
+          "pass": 34,
+          "nominal": 34,
+          "exact": 34,
+          "rejected": 14,
+          "questions": 34,
+          "wrong_without_question": 0,
+          "gains": 10,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 34,
+            "rejected": 14
+          },
+          "route_passes": {
+            "generated": 34,
+            "rejected": 0
+          }
+        },
+        "hybrid": {
+          "pass": 34,
+          "nominal": 34,
+          "exact": 34,
+          "rejected": 14,
+          "questions": 34,
+          "wrong_without_question": 0,
+          "gains": 10,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 34,
+            "rejected": 14
+          },
+          "route_passes": {
+            "generated": 34,
+            "rejected": 0
+          }
+        }
+      }
+    },
+    "negative": {
+      "negative": {
+        "n": 10,
+        "states": 0,
+        "gen1": {
+          "pass": 10,
+          "nominal": 0,
+          "exact": 0,
+          "rejected": 10,
+          "questions": 0,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "rejected": 10
+          },
+          "route_passes": {
+            "rejected": 10
+          }
+        },
+        "strict": {
+          "pass": 10,
+          "nominal": 0,
+          "exact": 0,
+          "rejected": 10,
+          "questions": 0,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "rejected": 10
+          },
+          "route_passes": {
+            "rejected": 10
+          }
+        },
+        "hybrid": {
+          "pass": 10,
+          "nominal": 0,
+          "exact": 0,
+          "rejected": 10,
+          "questions": 0,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "rejected": 10
+          },
+          "route_passes": {
+            "rejected": 10
+          }
+        }
+      }
+    },
+    "affine": {
+      "half": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      },
+      "double": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      },
+      "clearance": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      },
+      "allowance": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      },
+      "combined": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      },
+      "chain": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      },
+      "minus_six": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      },
+      "plus_three": {
+        "n": 4,
+        "states": 16,
+        "gen1": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 4
+          },
+          "route_passes": {
+            "ranked": 4
+          }
+        },
+        "strict": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        },
+        "hybrid": {
+          "pass": 4,
+          "nominal": 4,
+          "exact": 4,
+          "rejected": 0,
+          "questions": 4,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 4
+          },
+          "route_passes": {
+            "generated": 4
+          }
+        }
+      }
+    },
+    "operations": {
+      "compact": {
+        "n": 16,
+        "states": 92,
+        "gen1": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 3,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 16
+          },
+          "route_passes": {
+            "local": 16
+          }
+        },
+        "strict": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 8,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "hybrid": {
+          "pass": 16,
+          "nominal": 16,
+          "exact": 16,
+          "rejected": 0,
+          "questions": 8,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 16
+          }
+        },
+        "unfused": {
+          "pass": 13,
+          "nominal": 13,
+          "exact": 13,
+          "rejected": 0,
+          "questions": 15,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 3,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 16
+          },
+          "route_passes": {
+            "generated": 13
+          }
+        }
+      },
+      "prose": {
+        "n": 16,
+        "states": 92,
+        "gen1": {
+          "pass": 15,
+          "nominal": 15,
+          "exact": 15,
+          "rejected": 0,
+          "questions": 14,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "local": 16
+          },
+          "route_passes": {
+            "local": 15
+          }
+        },
+        "strict": {
+          "pass": 10,
+          "nominal": 10,
+          "exact": 10,
+          "rejected": 4,
+          "questions": 12,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 5,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 12,
+            "rejected": 4
+          },
+          "route_passes": {
+            "generated": 10,
+            "rejected": 0
+          }
+        },
+        "hybrid": {
+          "pass": 15,
+          "nominal": 15,
+          "exact": 15,
+          "rejected": 0,
+          "questions": 16,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 1,
+          "routes": {
+            "generated": 11,
+            "legacy": 5
+          },
+          "route_passes": {
+            "generated": 10,
+            "legacy": 5
+          }
+        },
+        "unfused": {
+          "pass": 8,
+          "nominal": 8,
+          "exact": 8,
+          "rejected": 4,
+          "questions": 12,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 7,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 12,
+            "rejected": 4
+          },
+          "route_passes": {
+            "generated": 8,
+            "rejected": 0
+          }
+        }
+      }
+    },
+    "links": {
+      "independent": {
+        "n": 32,
+        "states": 128,
+        "gen1": {
+          "pass": 12,
+          "nominal": 12,
+          "exact": 12,
+          "rejected": 20,
+          "questions": 12,
+          "wrong_without_question": 0,
+          "gains": 0,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "ranked": 12,
+            "rejected": 20
+          },
+          "route_passes": {
+            "ranked": 12,
+            "rejected": 0
+          }
+        },
+        "strict": {
+          "pass": 20,
+          "nominal": 20,
+          "exact": 20,
+          "rejected": 12,
+          "questions": 20,
+          "wrong_without_question": 0,
+          "gains": 8,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 20,
+            "rejected": 12
+          },
+          "route_passes": {
+            "generated": 20,
+            "rejected": 0
+          }
+        },
+        "hybrid": {
+          "pass": 20,
+          "nominal": 20,
+          "exact": 20,
+          "rejected": 12,
+          "questions": 20,
+          "wrong_without_question": 0,
+          "gains": 8,
+          "losses": 0,
+          "reused": 0,
+          "edit_misses": 0,
+          "disagreements": 0,
+          "routes": {
+            "generated": 20,
+            "rejected": 12
+          },
+          "route_passes": {
+            "generated": 20,
+            "rejected": 0
+          }
+        }
+      }
+    }
+  },
+  "operation_pairs": {
+    "n": 16,
+    "gen1": 15,
+    "strict": 10,
+    "hybrid": 15,
+    "unfused": 8
+  }
+}
