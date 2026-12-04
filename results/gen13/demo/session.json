@@ -128,6 +128,7 @@
         "recess": "f9_recess"
       }
     ],
+    "edits": [],
     "relations": {
       "f2_x": {
         "terms": [
@@ -315,8 +316,7 @@
         "scale": 1,
         "offset": 0
       }
-    },
-    "edits": []
+    }
   },
   "request": {
     "parameters": {
@@ -446,6 +446,7 @@
         "recess": "f9_recess"
       }
     ],
+    "edits": [],
     "relations": {
       "f2_x": {
         "terms": [
@@ -633,8 +634,7 @@
         "scale": 1,
         "offset": 0
       }
-    },
-    "edits": []
+    }
   },
   "focus": "f1_recess",
   "pending": null,
@@ -768,6 +768,7 @@
             "recess": "f9_recess"
           }
         ],
+        "edits": [],
         "relations": {
           "f2_x": {
             "terms": [
@@ -955,8 +956,7 @@
             "scale": 1,
             "offset": 0
           }
-        },
-        "edits": []
+        }
       },
       "focus": null
     }
