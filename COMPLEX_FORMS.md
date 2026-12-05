@@ -1,6 +1,6 @@
 # Beyond plates: curved supports, assemblies and sculpted parts
 
-This is a proposed research track. Gen-15 reads sectioned plate requests. Existing [sweep and loft experiments](SPATIAL14.md) are a starting point for a wider shape vocabulary. No community model files are distributed here.
+Gen-16 implements [two tangent support profiles](CURVE16.md), [offline mesh preparation](ORGANIC16.md) and [3MF inspection](INVENTORY16.md). The broader research track below remains a proposal. Gen-15 reads sectioned plate requests. Existing [sweep and loft experiments](SPATIAL14.md) are a starting point for a wider shape vocabulary. No community model files are distributed here.
 
 ## What the model should produce
 

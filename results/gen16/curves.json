@@ -1,0 +1,65 @@
+{
+  "edits_passed": 60,
+  "freecad": "1.1.4",
+  "initial_passed": 8,
+  "occt": "7.8.0",
+  "rows": [
+    {
+      "edits_passed": 8,
+      "linked_fields": 0,
+      "maximum_relative_difference": 0.0,
+      "profile": "semicircle",
+      "prompt": "Arch support, flange extension 18 mm, rib width 15 mm, span 48 mm, wall 3 mm, foot thickness 5 mm, clear height 47 mm, hole diameter 6 mm"
+    },
+    {
+      "edits_passed": 9,
+      "linked_fields": 0,
+      "maximum_relative_difference": 0.0,
+      "profile": "bridge",
+      "prompt": "Curved support: base 5 mm, rib thickness 4 mm, clear height 48 mm, inside span 50 mm, width 16 mm, inside radius 13 mm, foot extension 19 mm, bore diameter 6 mm"
+    },
+    {
+      "edits_passed": 6,
+      "linked_fields": 2,
+      "maximum_relative_difference": 0.0,
+      "profile": "semicircle",
+      "prompt": "Build an arched bracket with mounting hole diameter 6 mm, clear height 49 mm, band width 17 mm, flange extension 20 mm, inside span 52 mm, wall thickness 5 mm, base thickness 5 mm"
+    },
+    {
+      "edits_passed": 7,
+      "linked_fields": 2,
+      "maximum_relative_difference": 0.0,
+      "profile": "bridge",
+      "prompt": "Arch support, clear height 50 mm, base 5 mm, opening width 54 mm, wall 3 mm, flange extension 21 mm, bore 6 mm, inside radius 15 mm, band width 18 mm"
+    },
+    {
+      "edits_passed": 8,
+      "linked_fields": 0,
+      "maximum_relative_difference": 0.0,
+      "profile": "semicircle",
+      "prompt": "Build an arched bracket with width 19 mm, rise 51 mm, bore diameter 6 mm, opening width 56 mm, flange extension 22 mm, base thickness 5 mm, wall 4 mm"
+    },
+    {
+      "edits_passed": 9,
+      "linked_fields": 0,
+      "maximum_relative_difference": 0.0,
+      "profile": "bridge",
+      "prompt": "Build an arched bracket with wall thickness 5 mm, foot 23 mm, base 5 mm, bore 6 mm, clear rise 52 mm, width 20 mm, span 58 mm, shoulder radius 17 mm"
+    },
+    {
+      "edits_passed": 6,
+      "linked_fields": 2,
+      "maximum_relative_difference": 0.0,
+      "profile": "semicircle",
+      "prompt": "Build an arched bracket with base thickness 5 mm, rib width 21 mm, clear rise 53 mm, clear span 60 mm, hole diameter 6 mm, wall 3 mm, flange extension 24 mm"
+    },
+    {
+      "edits_passed": 7,
+      "linked_fields": 2,
+      "maximum_relative_difference": 0.0,
+      "profile": "bridge",
+      "prompt": "Build an arched bracket with width 22 mm, foot extension 25 mm, span 62 mm, wall 4 mm, shoulder radius 19 mm, rise 54 mm, bore 6 mm, foot thickness 5 mm"
+    }
+  ],
+  "scope": "Synthetic development prompts. Links are supplied after parsing. Each state checks analytic dimensions, CadQuery, reopened FreeCAD and STEP."
+}

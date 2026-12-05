@@ -1,0 +1,1 @@
+Arch support, span 48 mm, rise 40 mm, wall 4 mm, width 16 mm, foot 18 mm, base 5 mm, bore 6 mm

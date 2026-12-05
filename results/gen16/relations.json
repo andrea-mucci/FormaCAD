@@ -1,0 +1,35 @@
+{
+  "seed": 1619,
+  "training_layouts": 3000,
+  "training_choices": 29984,
+  "epochs": 20,
+  "parameters": 1217,
+  "sha256": "f575ee8d62fc6ae13436e223396fd0f062a9ee28730fc0528027fc41a72c7726",
+  "scope": "Synthetic graph choices only. Disjoint grid pitch ranges, shared label generator. Hidden edit intent can differ at identical dimensions.",
+  "held": {
+    "layouts": 600,
+    "all_choices_correct": 157,
+    "first_option_all_correct": 106,
+    "grouped_only_all_correct": 106,
+    "by_evidence": {
+      "literal": {
+        "total": 7469,
+        "correct": 6537,
+        "first_option_correct": 6188
+      },
+      "group": {
+        "total": 147,
+        "correct": 111,
+        "first_option_correct": 36
+      },
+      "ambiguous": {
+        "total": 102,
+        "correct": 50,
+        "first_option_correct": 49
+      }
+    },
+    "true_links": 1494,
+    "suggested_links": 1647,
+    "matched_links": 1028
+  }
+}

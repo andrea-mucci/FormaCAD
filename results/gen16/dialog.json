@@ -1,0 +1,10 @@
+{
+  "scope": "Scripted development conversations with known answers, including ambiguity and invalid edits.",
+  "conversations": 8,
+  "turns": 68,
+  "applied": 40,
+  "ask": 4,
+  "refused": 8,
+  "undo": 8,
+  "redo": 8
+}

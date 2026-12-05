@@ -153,10 +153,11 @@ if(q.route==='sections15' && q.trace.choices.length){
     : 'All required fields are resolved. Optional fields let you specify how future edits should behave.';
   $('confirm').disabled=requiredAnswers;
   $('answerJSON').textContent='{}';
-  for(const c of q.trace.choices){
+  for(const c of q.suggestions || q.trace.choices){
     if(!c.required)$('optionalLinks').hidden=false;
     const label=add($(c.required?'answerFields':'optionalFields'),'label');
     add(label,'span',c.key+' · '+c.question+' ('+(c.required?'required':'optional')+')');
+    if(c.suggested && c.options.length>1 && !q.trace.answers[c.key])add(label,'small','Model suggestion · '+c.suggested+' (unconfirmed)');
     const menu=add(label,'select');
     const original=q.trace.answers[c.key];
     add(menu,'option',original?'Keep '+original:c.required?'Choose an answer':'Keep current interpretation').value='';

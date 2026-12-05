@@ -1,0 +1,23 @@
+{
+  "accepted": 3,
+  "depth_resolution": [
+    64,
+    64
+  ],
+  "formats": [
+    "triangular OBJ",
+    "binary STL",
+    "ASCII STL"
+  ],
+  "orthographic_views_per_asset": 3,
+  "paired_synthetic_captions": 3,
+  "points_per_asset": 2048,
+  "quarantine": {
+    "duplicateA": "connected assets cross splits",
+    "duplicateB": "connected assets cross splits",
+    "open": "open mesh",
+    "unreviewed": "permission withheld or unknown"
+  },
+  "reproducible_files": 3,
+  "scope": "Procedural closed lobed surfaces and negative controls. One synthetic creator. No remote assets."
+}

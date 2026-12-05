@@ -2,6 +2,12 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-16 setup and examples](GEN16.md)** · [Curved supports](CURVE16.md) · [Relationship suggestions](RELATIONS16.md) · [Offline mesh preparation](ORGANIC16.md) · [3MF inventory](INVENTORY16.md)
+
+Gen-16 adds editable arch supports, ranked relationship choices and replayable conversations with geometry checks, undo and redo. Try the [support example](examples/curve16.txt) with the Gen-16 chat commands. Public fixtures and weights are synthetic. Keep local contributions, third-party assets and private reports outside published artifacts.
+
+## Gen-15
+
 **[Gen-15 setup and example](GEN15.md)** · [Section transformer](MODEL15.md) · [Geometry benchmarks](BENCH15.md) · [Curved supports and sculpted forms](COMPLEX_FORMS.md)
 
 Gen-15 reads labelled plate specifications, expands paired features and ranks earlier sources for linked dimensions. The offline review highlights source measurements and asks about ambiguous edits. Try the [example](examples/gen15.txt) with `--mode gen15`. The public model uses synthetic training data. Local partial fitting and evaluation are separate commands.

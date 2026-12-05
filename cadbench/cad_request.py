@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "gen16":
+        from . import gen16
+
+        return gen16.load().inspect(prompt)
     if kind == "gen15":
         from . import gen15
 
@@ -233,6 +237,11 @@ def review(proposal, folder):
     source = folder / "proposal.json"
     source.write_text(json.dumps(proposal, indent=2) + "\n")
     page = folder / "review.html"
+    if proposal.get("route") == "curve16":
+        from . import curve16
+
+        page.write_text(curve16.review_html(proposal["request"]))
+        return page
     if proposal["mode"] != "binding":
         page_name = (
             "feature-review.html"
@@ -271,6 +280,7 @@ def review(proposal, folder):
             "gen14",
             "gen14-whole",
             "gen15",
+            "gen16",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -296,9 +306,11 @@ def review(proposal, folder):
 
 
 def export_reviewed(r, out, edits):
+    if r.get("simulation"):
+        raise ValueError("Review and confirm the original proposal before exporting suggestions.")
     if r.get("pending"):
         raise ValueError("Resolve the outstanding questions before export.")
-    if r.get("mode") == "gen15":
+    if r.get("mode") in ("gen15", "gen16"):
         raise ValueError("Review the proposal and export the downloaded reviewed.json.")
     if any(key in r for key in ("openings", "holes", "pattern", "features")):
         compiler = relative if "pattern" in r else machining if "holes" in r else placement
@@ -342,6 +354,12 @@ def show_review(proposal, output):
             print(choice["key"], f"({status})", " / ".join(choice["options"]))
         if trace["choices"]:
             print("Use clarify with", output / "proposal.json", "and --answers to update choices.")
+    if proposal.get("route") == "curve16":
+        print(
+            "Start an editable session with python -m cadbench.chat16 start --proposal",
+            output / "proposal.json",
+            "--output session.json",
+        )
     print("Check every feature and dimension in", page)
 
 
@@ -385,6 +403,7 @@ def main():
             "gen14",
             "gen14-whole",
             "gen15",
+            "gen16",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -445,10 +464,14 @@ def main():
     a = p.parse_args()
     try:
         if a.action == "propose":
-            if a.mode != "gen15" and (a.answers is not None or a.section_weights):
-                raise ValueError("Use --mode gen15 for named answers or a section checkpoint.")
-            if a.mode == "gen15":
-                from . import gen15
+            if a.mode not in ("gen15", "gen16") and (a.answers is not None or a.section_weights):
+                raise ValueError(
+                    "Use --mode gen15 or gen16 for named answers or a section checkpoint."
+                )
+            if a.mode in ("gen15", "gen16"):
+                from . import gen15, gen16
+
+                reader = gen16 if a.mode == "gen16" else gen15
 
                 options = {
                     key: value
@@ -458,7 +481,7 @@ def main():
                 answers = json.loads(a.answers) if a.answers is not None else None
                 if a.answers is not None and not isinstance(answers, dict):
                     raise ValueError("Supply a JSON object of answers.")
-                proposal = gen15.load(**options).inspect(a.prompt, answers=answers)
+                proposal = reader.load(**options).inspect(a.prompt, answers=answers)
             elif (
                 a.segment_weights
                 or a.intent_weights
@@ -566,11 +589,11 @@ def main():
                 proposal = propose(a.prompt, a.mode)
             show_review(proposal, a.output)
         elif a.action == "clarify":
-            from . import gen15
+            from . import gen15, gen16
 
-            proposal = gen15.answer(
-                json.loads(a.proposal.read_text()), json.loads(a.answers), weights=a.section_weights
-            )
+            saved = json.loads(a.proposal.read_text())
+            reader = gen16 if saved.get("mode") == "gen16" else gen15
+            proposal = reader.answer(saved, json.loads(a.answers), weights=a.section_weights)
             show_review(proposal, a.output)
         elif a.action == "repair":
             from . import gen7
