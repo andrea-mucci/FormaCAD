@@ -1,0 +1,35 @@
+{
+  "seed": 1511,
+  "epochs": 12,
+  "training_rows": 4096,
+  "held_rows": 512,
+  "split": "New random designs and wrapper templates, shared procedural noun vocabulary. Supplied candidate sets. No geometry or human data.",
+  "parameters": 56120,
+  "sha256": "6ac5b0926e3eb940f51833c4d8522148ac1bb916d8bd26353541dfe652d86004",
+  "scores": {
+    "operation": {
+      "correct": 2858,
+      "total": 2858
+    },
+    "count": {
+      "correct": 2858,
+      "total": 2858
+    },
+    "reference": {
+      "correct": 1527,
+      "total": 1536
+    },
+    "earlier_than_latest_eligible": {
+      "correct": 695,
+      "total": 702
+    },
+    "heading_operation": {
+      "correct": 2400,
+      "total": 2400
+    },
+    "heading_count": {
+      "correct": 2400,
+      "total": 2400
+    }
+  }
+}

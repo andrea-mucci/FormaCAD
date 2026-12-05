@@ -76,6 +76,10 @@ def route(prompt):
 
 def propose(prompt, mode="auto"):
     kind = route(prompt) if mode == "auto" else mode
+    if kind == "gen15":
+        from . import gen15
+
+        return gen15.load().inspect(prompt)
     if kind in ("gen14", "gen14-whole"):
         from . import gen14
 
@@ -266,6 +270,7 @@ def review(proposal, folder):
             "gen13-whole",
             "gen14",
             "gen14-whole",
+            "gen15",
             "frame",
             "frame-checked",
             "frame-cnn-checked",
@@ -291,6 +296,10 @@ def review(proposal, folder):
 
 
 def export_reviewed(r, out, edits):
+    if r.get("pending"):
+        raise ValueError("Resolve the outstanding questions before export.")
+    if r.get("mode") == "gen15":
+        raise ValueError("Review the proposal and export the downloaded reviewed.json.")
     if any(key in r for key in ("openings", "holes", "pattern", "features")):
         compiler = relative if "pattern" in r else machining if "holes" in r else placement
         if "features" in r:
@@ -315,6 +324,25 @@ def export_reviewed(r, out, edits):
         edits,
         out,
     )
+
+
+def show_review(proposal, output):
+    page = review(proposal, output)
+    print("Selected parser", proposal["mode"])
+    for question in proposal.get("questions", []):
+        print(question)
+    for option in (proposal.get("clarification") or {}).get("options", []):
+        print(option["id"], option["label"])
+    if proposal.get("route") == "sections15":
+        trace = proposal["trace"]
+        for choice in trace["choices"]:
+            status = "required" if choice["required"] else "optional"
+            if choice["key"] in trace["answers"]:
+                status = "answered " + trace["answers"][choice["key"]]
+            print(choice["key"], f"({status})", " / ".join(choice["options"]))
+        if trace["choices"]:
+            print("Use clarify with", output / "proposal.json", "and --answers to update choices.")
+    print("Check every feature and dimension in", page)
 
 
 def main():
@@ -356,6 +384,7 @@ def main():
             "gen13-whole",
             "gen14",
             "gen14-whole",
+            "gen15",
             "frame",
             "frame-cnn",
             "frame-checked",
@@ -385,6 +414,19 @@ def main():
         type=Path,
         help="Local long program checkpoint matching Gen-11 through Gen-14",
     )
+    q.add_argument("--section-weights", type=Path, help="Local Gen-15 section checkpoint")
+    q.add_argument("--answers", help="Gen-15 JSON object mapping field names to choices")
+    clarify = sub.add_parser("clarify", help="Answer named questions in a Gen-15 proposal")
+    clarify.add_argument("proposal", type=Path)
+    clarify.add_argument(
+        "--answers", required=True, help="JSON object mapping field names to choices"
+    )
+    clarify.add_argument(
+        "--section-weights",
+        type=Path,
+        help="Optionally verify that this checkpoint reproduces the saved predictions",
+    )
+    clarify.add_argument("--output", type=Path, required=True)
     repair = sub.add_parser("repair", help="Review bounded changes to a Gen-7 multi-feature prompt")
     repair.add_argument("prompt")
     repair.add_argument(
@@ -403,7 +445,21 @@ def main():
     a = p.parse_args()
     try:
         if a.action == "propose":
-            if (
+            if a.mode != "gen15" and (a.answers is not None or a.section_weights):
+                raise ValueError("Use --mode gen15 for named answers or a section checkpoint.")
+            if a.mode == "gen15":
+                from . import gen15
+
+                options = {
+                    key: value
+                    for key, value in vars(a).items()
+                    if key.endswith("_weights") and value is not None
+                }
+                answers = json.loads(a.answers) if a.answers is not None else None
+                if a.answers is not None and not isinstance(answers, dict):
+                    raise ValueError("Supply a JSON object of answers.")
+                proposal = gen15.load(**options).inspect(a.prompt, answers=answers)
+            elif (
                 a.segment_weights
                 or a.intent_weights
                 or a.whole_weights
@@ -508,13 +564,14 @@ def main():
                 proposal = parser.load(**options).inspect(a.prompt)
             else:
                 proposal = propose(a.prompt, a.mode)
-            page = review(proposal, a.output)
-            print("Selected parser", proposal["mode"])
-            for question in proposal.get("questions", []):
-                print(question)
-            for option in (proposal.get("clarification") or {}).get("options", []):
-                print(option["id"], option["label"])
-            print("Check every feature and dimension in", page)
+            show_review(proposal, a.output)
+        elif a.action == "clarify":
+            from . import gen15
+
+            proposal = gen15.answer(
+                json.loads(a.proposal.read_text()), json.loads(a.answers), weights=a.section_weights
+            )
+            show_review(proposal, a.output)
         elif a.action == "repair":
             from . import gen7
 

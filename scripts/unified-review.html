@@ -22,6 +22,15 @@ label,.row{display:flex;gap:9px;align-items:center;justify-content:space-between
 <h1>Review the proposed part</h1>
 <p id="prompt"></p>
 <section id="questions" hidden><h2>Check these choices before downloading</h2><ol id="choices"></ol></section>
+<section id="answers" hidden>
+<h2>Resolve feature relationships</h2>
+<p id="answerStatus" role="status"></p>
+<div id="answerFields"></div>
+<details hidden id="optionalLinks"><summary>Optional links between equal values</summary><p>Matching values stay independently editable unless you select a source. Choose only one direction for each link.</p><div id="optionalFields"></div></details>
+<p>Choose answers here, then rerun the reader to apply them. The preview below stays unchanged. Make any manual edits in the new review.</p>
+<p>From the project directory run <code>python -m cadbench.cad_request clarify PATH/TO/proposal.json --answers 'JSON' --output NEW_FOLDER</code>. Replace JSON with the object below. The saved proposal contains the original predictions, so you can answer without reloading the model.</p>
+<pre id="answerJSON" style="white-space:pre-wrap"></pre>
+</section>
 <ul id="warnings"></ul>
 <details id="evidence" hidden><summary>Check how the model read your words</summary>
 <p>Select a field to highlight the words used in the interpreted request. A shared unit may appear elsewhere in the sentence. These assignments describe the original prediction and stay fixed when you edit the part.</p>
@@ -84,12 +93,13 @@ function add(parent,tag,text=''){
   const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;
 }
 $('prompt').textContent=q.prompt;
-if(['model8','model9','model10','model11','model12','model13','model14','advanced14','linked14','draft13','explicit12','linked12'].includes(q.route) && q.trace?.evidence){
+if(['sections15','model8','model9','model10','model11','model12','model13','model14','advanced14','linked14','draft13','explicit12','linked12'].includes(q.route) && q.trace?.evidence){
   $('evidence').hidden=false;
-  const chars=Array.from(q.trace.interpreted_text), reading=$('reading');
+  const chars=Array.from(q.trace.interpreted_text ?? q.trace.prompt), reading=$('reading');
   reading.textContent=chars.join('');
   for(const [key,anchor] of Object.entries(q.trace.evidence)){
-    const spans=(Array.isArray(anchor)?[anchor]:Object.values(anchor)).sort((a,b)=>a[0]-b[0]);
+    const rangesForField=q.route==='sections15' ? [(anchor.shared?q.trace.evidence[anchor.shared]:anchor).span] : (Array.isArray(anchor)?[anchor]:Object.values(anchor));
+    const spans=rangesForField.sort((a,b)=>a[0]-b[0]);
     const rel=relations[key], op=key==='plate'?0:Number(key.slice(1));
     const meaning=Array.isArray(anchor)?q.trace.operations[op]:rel?(rel.scale<0?'−':'')+rel.source:fmt(p[key])+' mm';
     const row=add($('anchors'),'p'), button=add(row,'button',key+' → '+meaning);
@@ -134,6 +144,33 @@ for(const question of q.questions||[]){
   $('questions').hidden=false;
   add($('choices'),'li',question);
 }
+const requiredAnswers=Boolean(q.pending?.length);
+const revisedAnswers=new Map();
+if(q.route==='sections15' && q.trace.choices.length){
+  $('answers').hidden=false;
+  $('answerStatus').textContent=requiredAnswers
+    ? 'This is a provisional shape. Resolve the required fields before downloading.'
+    : 'All required fields are resolved. Optional fields let you specify how future edits should behave.';
+  $('confirm').disabled=requiredAnswers;
+  $('answerJSON').textContent='{}';
+  for(const c of q.trace.choices){
+    if(!c.required)$('optionalLinks').hidden=false;
+    const label=add($(c.required?'answerFields':'optionalFields'),'label');
+    add(label,'span',c.key+' · '+c.question+' ('+(c.required?'required':'optional')+')');
+    const menu=add(label,'select');
+    const original=q.trace.answers[c.key];
+    add(menu,'option',original?'Keep '+original:c.required?'Choose an answer':'Keep current interpretation').value='';
+    for(const option of c.options)add(menu,'option',option).value=option;
+    menu.onchange=()=>{
+      if(menu.value && menu.value!==original)revisedAnswers.set(c.key,menu.value);
+      else revisedAnswers.delete(c.key);
+      $('answerJSON').textContent=JSON.stringify(Object.fromEntries(revisedAnswers),null,2);
+      $('confirm').checked=false;
+      $('confirm').disabled=requiredAnswers||revisedAnswers.size>0;
+      draw();
+    };
+  }
+}
 for(const w of [...(q.warnings||[]),...(q.repairs||[])])add($('warnings'),'li',w);
 if(q.feedback?.tested){
   $('stress').hidden=false;
@@ -143,7 +180,7 @@ if(q.feedback?.tested){
 }
 if(q.route)add($('sources'),'p','Operation source · '+q.route);
 if(q.pipeline)add($('sources'),'p','Selected pipeline · '+q.pipeline);
-for(const [label,info] of [['Whole program',['whole6','whole7','explicit7','model8','model9','model10','model11','model12','model13','model14','advanced14','linked14','draft13','explicit12','linked12'].includes(q.route)?q.trace:null],['Language normalization',q.normalization],['Repair search and original program',q.repair_report],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole","gen7","gen7-whole","gen8","gen8-whole","gen9","gen9-whole","gen10","gen10-whole","gen11","gen11-whole","gen12","gen12-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
+for(const [label,info] of [['Whole program',['sections15','whole6','whole7','explicit7','model8','model9','model10','model11','model12','model13','model14','advanced14','linked14','draft13','explicit12','linked12'].includes(q.route)?q.trace:null],['Language normalization',q.normalization],['Repair search and original program',q.repair_report],['Geometry feedback',q.feedback],['Clarification decision',q.policy],['Advanced operation predictions',q.neural_operations],['Candidate selection',q.selection],['Original solid checks',q.geometry],['Predicted operation boundaries',q.segments],['Dimension instructions',q.pipeline||["gen4","gen5","gen6","gen6-whole","gen7","gen7-whole","gen8","gen8-whole","gen9","gen9-whole","gen10","gen10-whole","gen11","gen11-whole","gen12","gen12-whole"].includes(q.mode)?q.generated:null],['Pipeline comparison',q.comparison],['Generated operation sequence',q.program],['Alternative proposal',q.alternative],['Rejected routes',q.route_errors]]){
   if(!info||!Object.keys(info).length)continue;
   add($('sources'),'h3',label);
   const pre=add($('sources'),'pre',JSON.stringify(info,null,2));pre.setAttribute('style','white-space:pre-wrap;overflow-wrap:anywhere');
@@ -419,7 +456,7 @@ function draw(){
   $('counts').textContent=r.features.map((f,i)=>'Feature '+(i+1)+' × '+list.filter(a=>a.i===i).length+(child(f.kind)?' on feature '+f.parent:'')).join(' · ');
   $('errors').replaceChildren();
   for(const message of errors)add($('errors'),'p',message);
-  $('save').disabled=errors.size>0||!$('confirm').checked;
+  $('save').disabled=requiredAnswers||revisedAnswers.size>0||errors.size>0||!$('confirm').checked;
 }
 $('confirm').onchange=draw;
 $('save').onclick=()=>{

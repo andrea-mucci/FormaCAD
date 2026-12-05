@@ -1,0 +1,18 @@
+Build a base plate
+width = 15 cm
+depth = 96 mm
+thickness = 7 mm
+
+Place two round holes
+diameter = 6 mm
+x = -48 mm
+y = -16 mm
+Second hole
+x = 42 mm
+y = 24 mm
+
+Cut a rectangular window
+length = 31 mm
+width = 14 mm
+x = 4 mm
+y = follow the round hole
