@@ -1,0 +1,283 @@
+{
+  "scope": "Synthetic upright profiles. Distances are fractions of the training box diagonal. Only two examples exercise native export and its independent edits.",
+  "count": 54,
+  "better_than_cylinder": 54,
+  "median_envelope": 0.01266936357612382,
+  "median_cylinder": 0.04013393690276423,
+  "rows": [
+    {
+      "shape": "ball-squat-smooth",
+      "envelope": 0.006279683153369852,
+      "cylinder": 0.0337662446254294
+    },
+    {
+      "shape": "ball-squat-fluted",
+      "envelope": 0.016168850156731224,
+      "cylinder": 0.03337568746601952
+    },
+    {
+      "shape": "ball-squat-twisted",
+      "envelope": 0.012858380022763773,
+      "cylinder": 0.02900859403518726
+    },
+    {
+      "shape": "ball-balanced-smooth",
+      "envelope": 0.0074838438680468345,
+      "cylinder": 0.03003030322701647
+    },
+    {
+      "shape": "ball-balanced-fluted",
+      "envelope": 0.018067920870868125,
+      "cylinder": 0.029835270892790082
+    },
+    {
+      "shape": "ball-balanced-twisted",
+      "envelope": 0.013875161903455365,
+      "cylinder": 0.02775866806181353
+    },
+    {
+      "shape": "ball-tall-smooth",
+      "envelope": 0.006678726074176822,
+      "cylinder": 0.02540380375150053
+    },
+    {
+      "shape": "ball-tall-fluted",
+      "envelope": 0.01594247306574001,
+      "cylinder": 0.02565230169315998
+    },
+    {
+      "shape": "ball-tall-twisted",
+      "envelope": 0.012674499566884479,
+      "cylinder": 0.02362394813369352
+    },
+    {
+      "shape": "pear-squat-smooth",
+      "envelope": 0.007654123364462113,
+      "cylinder": 0.04288953649251483
+    },
+    {
+      "shape": "pear-squat-fluted",
+      "envelope": 0.013497624597223501,
+      "cylinder": 0.04402395997749611
+    },
+    {
+      "shape": "pear-squat-twisted",
+      "envelope": 0.01163580678507966,
+      "cylinder": 0.04098208501890648
+    },
+    {
+      "shape": "pear-balanced-smooth",
+      "envelope": 0.00889312401164239,
+      "cylinder": 0.042818877660342015
+    },
+    {
+      "shape": "pear-balanced-fluted",
+      "envelope": 0.018248292865872574,
+      "cylinder": 0.04105474822611104
+    },
+    {
+      "shape": "pear-balanced-twisted",
+      "envelope": 0.013823562051192725,
+      "cylinder": 0.040326455578286076
+    },
+    {
+      "shape": "pear-tall-smooth",
+      "envelope": 0.008604958582773652,
+      "cylinder": 0.035896503499916334,
+      "checks": 3,
+      "reverse_sample_gap_fraction": 0.014673781217503118
+    },
+    {
+      "shape": "pear-tall-fluted",
+      "envelope": 0.014315122129510699,
+      "cylinder": 0.034590663959683146
+    },
+    {
+      "shape": "pear-tall-twisted",
+      "envelope": 0.01266422758536316,
+      "cylinder": 0.033940033415735454
+    },
+    {
+      "shape": "acorn-squat-smooth",
+      "envelope": 0.007748133900934451,
+      "cylinder": 0.03392144824962021
+    },
+    {
+      "shape": "acorn-squat-fluted",
+      "envelope": 0.014532821006608732,
+      "cylinder": 0.03436508613810636
+    },
+    {
+      "shape": "acorn-squat-twisted",
+      "envelope": 0.011797762316316178,
+      "cylinder": 0.032412228433493076
+    },
+    {
+      "shape": "acorn-balanced-smooth",
+      "envelope": 0.009066884638514948,
+      "cylinder": 0.03139063425504814
+    },
+    {
+      "shape": "acorn-balanced-fluted",
+      "envelope": 0.016852723986234924,
+      "cylinder": 0.03311659633942378
+    },
+    {
+      "shape": "acorn-balanced-twisted",
+      "envelope": 0.01274486736184716,
+      "cylinder": 0.032507824789498284
+    },
+    {
+      "shape": "acorn-tall-smooth",
+      "envelope": 0.007999650588178723,
+      "cylinder": 0.026607036540694753
+    },
+    {
+      "shape": "acorn-tall-fluted",
+      "envelope": 0.013772822942851669,
+      "cylinder": 0.027211813435923684
+    },
+    {
+      "shape": "acorn-tall-twisted",
+      "envelope": 0.0120013077225497,
+      "cylinder": 0.02620756171153785
+    },
+    {
+      "shape": "hourglass-squat-smooth",
+      "envelope": 0.009276928239139644,
+      "cylinder": 0.0434066054601228
+    },
+    {
+      "shape": "hourglass-squat-fluted",
+      "envelope": 0.012611215855106172,
+      "cylinder": 0.04438260627185124
+    },
+    {
+      "shape": "hourglass-squat-twisted",
+      "envelope": 0.011777151194995884,
+      "cylinder": 0.0434684947407873
+    },
+    {
+      "shape": "hourglass-balanced-smooth",
+      "envelope": 0.011963469846783575,
+      "cylinder": 0.04150297612925043
+    },
+    {
+      "shape": "hourglass-balanced-fluted",
+      "envelope": 0.015584690809154058,
+      "cylinder": 0.04142827714622213,
+      "checks": 3,
+      "reverse_sample_gap_fraction": 0.021863261424065646
+    },
+    {
+      "shape": "hourglass-balanced-twisted",
+      "envelope": 0.014042053114026492,
+      "cylinder": 0.04182212392658189
+    },
+    {
+      "shape": "hourglass-tall-smooth",
+      "envelope": 0.011274752976382606,
+      "cylinder": 0.035254532705375013
+    },
+    {
+      "shape": "hourglass-tall-fluted",
+      "envelope": 0.015964396958493252,
+      "cylinder": 0.03416816915809749
+    },
+    {
+      "shape": "hourglass-tall-twisted",
+      "envelope": 0.014245716032806569,
+      "cylinder": 0.03227641280404315
+    },
+    {
+      "shape": "mushroom-squat-smooth",
+      "envelope": 0.008094860215331448,
+      "cylinder": 0.05297487012247748
+    },
+    {
+      "shape": "mushroom-squat-fluted",
+      "envelope": 0.012838899780068677,
+      "cylinder": 0.05306070978554768
+    },
+    {
+      "shape": "mushroom-squat-twisted",
+      "envelope": 0.012023366014557718,
+      "cylinder": 0.05374070582564376
+    },
+    {
+      "shape": "mushroom-balanced-smooth",
+      "envelope": 0.009545345206491179,
+      "cylinder": 0.055391977713465636
+    },
+    {
+      "shape": "mushroom-balanced-fluted",
+      "envelope": 0.014824164394432513,
+      "cylinder": 0.055671309113730444
+    },
+    {
+      "shape": "mushroom-balanced-twisted",
+      "envelope": 0.013521673898906503,
+      "cylinder": 0.053448554985389536
+    },
+    {
+      "shape": "mushroom-tall-smooth",
+      "envelope": 0.008983970942613995,
+      "cylinder": 0.04700581959839311
+    },
+    {
+      "shape": "mushroom-tall-fluted",
+      "envelope": 0.01431032022026922,
+      "cylinder": 0.045576093084259445
+    },
+    {
+      "shape": "mushroom-tall-twisted",
+      "envelope": 0.01210873419479459,
+      "cylinder": 0.04548664147869067
+    },
+    {
+      "shape": "spindle-squat-smooth",
+      "envelope": 0.00971721731213446,
+      "cylinder": 0.04832891878582953
+    },
+    {
+      "shape": "spindle-squat-fluted",
+      "envelope": 0.015224843071362619,
+      "cylinder": 0.049069586511484894
+    },
+    {
+      "shape": "spindle-squat-twisted",
+      "envelope": 0.011540956138654539,
+      "cylinder": 0.0463827387771943
+    },
+    {
+      "shape": "spindle-balanced-smooth",
+      "envelope": 0.011909525311590985,
+      "cylinder": 0.047641601003546315
+    },
+    {
+      "shape": "spindle-balanced-fluted",
+      "envelope": 0.01723770614146813,
+      "cylinder": 0.047125613549536774
+    },
+    {
+      "shape": "spindle-balanced-twisted",
+      "envelope": 0.013994672807213284,
+      "cylinder": 0.045046911145332734
+    },
+    {
+      "shape": "spindle-tall-smooth",
+      "envelope": 0.010992154826398468,
+      "cylinder": 0.0399414182272424
+    },
+    {
+      "shape": "spindle-tall-fluted",
+      "envelope": 0.014867575050089581,
+      "cylinder": 0.038752117814883705
+    },
+    {
+      "shape": "spindle-tall-twisted",
+      "envelope": 0.013057157618781953,
+      "cylinder": 0.037980407302206004
+    }
+  ]
+}

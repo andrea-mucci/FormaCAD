@@ -2,6 +2,12 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-18 setup and examples](GEN18.md)** · [Real geometry learning](LEARN18.md) · [Native FreeCAD recovery](NATIVE18.md)
+
+Gen-18 learns to match point clouds and depth views across orientations. It can fit an editable revolved profile, build a constrained FreeCAD sketch and inspect the feature history of supported native files. Public examples use synthetic shapes. Community datasets, evaluation results and fitted weights stay private.
+
+## Gen-17
+
 **[Gen-17 setup and examples](GEN17.md)** · [Multimodal learning](MULTI17.md) · [3MF assemblies](ASSEMBLY17.md) · [Private catalogs](CATALOG17.md) · [GrabCAD intake](GRABCAD17.md)
 
 Gen-17 compares descriptions with point clouds and depth views. Choose a suggested radial profile, set dimensions and regenerate a checked STEP solid and STL from an editable recipe. The offline gallery supports similarity search on reviewed local meshes. The public models train exclusively on synthetic shapes.

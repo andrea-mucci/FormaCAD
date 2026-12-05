@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FormaCAD · Shape explorer</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#f6f5ef;color:#142f3c;margin:auto;max-width:1450px;padding:3vw}
+small,a{color:#00665d}h1{font-size:clamp(2rem,5vw,4.6rem);letter-spacing:-.06em;line-height:1.05;margin:.3em 0}p{max-width:80ch}nav{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:grid;gap:4px;font-size:.9em}input,select,button{background:white;border:1px solid #99afad;color:inherit;font:inherit;padding:9px;border-radius:7px;max-width:100%}button{cursor:pointer;color:#00665d}button:hover{background:#d7ebe3}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px}article{background:white;border:1px solid #dfe4dc;border-radius:12px;padding:16px;overflow-wrap:anywhere}article p{font-size:.9em;margin:.5em 0}h2{font-size:1.1em;margin:.4em 0}canvas{width:100%;background:#123442;border-radius:8px;image-rendering:pixelated}details{margin:12px 0}summary{cursor:pointer;color:#00665d}#status{font-weight:bold}#more{margin:1em auto}article[data-selected=true]{outline:3px solid #088375}
+</style>
+<small>FORMACAD &nbsp; / &nbsp; GEN 18 &nbsp; / &nbsp; PRIVATE</small>
+<h1>Shape explorer</h1>
+<p>Choose a reference to compare its point cloud with depth views of other meshes, or reverse the search. Smaller distances indicate closer matches within the selected method. The three panels show X, Y and Z depth, with nearer surfaces lighter in each view.</p>
+<p>Open a profile to inspect a fitted solid of revolution and save its editable recipe. The fit assumes an upright Z axis and fills cavities. Check scale, licensing and missing features before reuse. This mixed collection includes training examples. Use the separate benchmark report for evaluation.</p>
+<nav><label>Name or creator<input id="filter" type="search"></label><label>Partition<select id="role"><option value="">All records</option><option>Training</option><option>Holdout</option><option>Other</option></select></label>
+<label>Compare<select id="method"><option value="pv">Points to depth</option><option value="vp">Depth to points</option><option value="pp">Points to points</option><option value="size">Relative dimensions</option></select></label>
+<button id="reset">Reset</button></nav><p id="status" aria-live="polite"></p><section id="grid"></section><button id="more">Show more</button>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),node=(tag,text='')=>{let n=document.createElement(tag);n.textContent=text;return n};
+let ref=null,limit=24;
+function link(label,url){let a=node('a',label);if(/^https:\/\//i.test(url)){a.href=url;a.target='_blank';a.rel='noopener noreferrer'}return a}
+function preview(row){
+ let c=node('canvas');c.width=192;c.height=64;c.setAttribute('role','img');c.setAttribute('aria-label','Three depth views');let g=c.getContext('2d');
+ row.pixels.forEach((v,i)=>{let b=atob(v),im=g.createImageData(64,64);for(let j=0;j<b.length;j++){let t=b.charCodeAt(j)/255;if(t)im.data.set([32+220*t,120+130*t,133+90*t,255],4*j)}g.putImageData(im,64*i,0)});return c
+}
+function profile(row){
+ let d=node('details');d.append(node('summary','Fitted profile and source details'),node('p',row.id),node('p',row.units),node('p',row.changes),link(row.license,row.license_url));
+ if(!row.recipe)return d;
+ let c=node('canvas');c.width=360;c.height=180;let g=c.getContext('2d'),r=row.recipe.radii_mm,h=row.recipe.height_mm,k=Math.min(155/Math.max(...r),154/h);
+ g.beginPath();for(let sign of [1,-1])for(let j=0;j<r.length;j++){let i=sign>0?j:r.length-1-j;g.lineTo(180+sign*r[i]*k,167-h*k*i/(r.length-1))}g.closePath();g.fillStyle='#89d8c7';g.fill();
+ let b=node('button','Save fitted recipe');b.onclick=()=>{let a=node('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(row.recipe,null,2)],{type:'application/json'}));a.download=row.id+'-recipe.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ d.append(c,node('p','Mean held-point distance '+row.fit.envelope.mean_mm.toFixed(2)+' mm. A cylinder gives '+row.fit.cylinder.mean_mm.toFixed(2)+' mm. These one-way distances can miss added material.'),b);return d
+}
+function distance(i){
+ if(!ref)return 0;
+ let m=el('method').value,norm=x=>x.map(v=>v/Math.max(...x)).sort((a,b)=>a-b);
+ let a=m==='size'?norm(ref.size):m==='vp'?ref.views:ref.points,b=m==='size'?norm(i.size):m==='pv'?i.views:i.points;
+ return Math.hypot(...a.map((v,j)=>v-b[j]))
+}
+function update(){
+ let q=el('filter').value.toLowerCase(),r=el('role').value;
+ let rows=data.filter(i=>(!r||i.role===r)&&[i.id,i.name,i.creator].join(' ').toLowerCase().includes(q)).map(i=>[i,distance(i)]).sort((a,b)=>a[1]-b[1]);
+ el('status').textContent=rows.length+' of '+data.length+' records'+(ref?' · Reference '+ref.id:'');el('more').hidden=limit>=rows.length;
+ let grid=el('grid');grid.replaceChildren();
+ for(let [i,s] of rows.slice(0,limit)){
+ let card=node('article'),b=node('button','Use as reference');card.dataset.selected=i===ref;
+ b.onclick=()=>{ref=i;limit=24;update();el('status').scrollIntoView()};
+ card.append(preview(i),node('small',i.role+' · '+i.license),node('h2',i.name),link(i.creator,i.url),node('p',i.size.map(x=>x.toFixed(1)).join(' × ')+' mm nominal'));
+ if(ref)card.append(node('p','Distance '+s.toFixed(4)+(i===ref?' · reference':'')));
+ card.append(b,profile(i));grid.append(card)
+ }}
+el('filter').oninput=el('role').onchange=el('method').onchange=()=>{limit=24;update()};
+el('more').onclick=()=>{limit+=24;update()};
+el('reset').onclick=()=>{ref=null;limit=24;el('filter').value=el('role').value='';el('method').value='pv';update()};update();
+</script></html>
