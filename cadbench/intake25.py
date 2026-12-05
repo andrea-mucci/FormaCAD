@@ -54,11 +54,11 @@ def triangles(raw):
     return np.ascontiguousarray(local @ rotation.T)
 
 
-def simplify(tri):
+def simplify(tri, *, limit=mesh.MAX_FACES):
     import vtk
     from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy
 
-    before = mesh.inspect(tri)[0]
+    before = mesh.inspect(tri, limit=limit)[0]
     vertices, idx = np.unique(tri.reshape(-1, 3), axis=0, return_inverse=True)
     pts = vtk.vtkPoints()
     pts.SetData(numpy_to_vtk(vertices, deep=True))

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>FormaCAD · Gen-26 reconstruction</title>
+<style>
+*{box-sizing:border-box}body{max-width:1390px;margin:auto;padding:2rem 4%;color:#172e38;background:#f7f6f1;font:16px/1.55 system-ui}
+header,nav,section,.controls,label{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}header{justify-content:space-between;font-size:.78rem;font-weight:700;letter-spacing:.13em;border-bottom:1px solid #bac5c3;padding-bottom:1rem}
+h1{font:clamp(2.1rem,5vw,4.25rem)/1.08 Georgia;margin:1.6rem 0 .3rem}p{max-width:85ch;margin:.6rem 0 1.2rem}
+button{border:1px solid #9aaead;border-radius:2rem;background:transparent;color:inherit;padding:.4rem 1rem;font:inherit;cursor:pointer}
+button:hover{border-color:#172e38}button[aria-pressed=true]{background:#172e38;color:white}input{accent-color:#0b776e;max-width:34vw}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+figure{margin:0;background:white;border:1px solid #d8dfdc;border-radius:1rem;overflow:hidden}
+figcaption,footer{padding:1rem 1.2rem}figcaption{padding-bottom:0}b{display:block;font-size:1.15rem}small,footer{font-size:.9rem;color:#4b6266}
+canvas{display:block;width:100%;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 85%,#ebefec,white 65%)}
+footer{border-top:1px solid #e0e7e5;font-variant-numeric:tabular-nums}strong{font-size:1.5rem;color:#142d38;display:block}
+section{justify-content:space-between;margin:1.15rem 0}.controls{margin:1rem 0}aside{border-top:1px solid #bac5c3;padding-top:1rem}
+[hidden]{display:none!important}
+@media(max-width:760px){main{grid-template-columns:1fr}canvas{max-height:35vh;object-fit:contain}body{padding-top:1rem}}
+</style>
+<header><span>FORMACAD &nbsp; / &nbsp; GEN 26</span><span>OFFLINE CAD STUDY</span></header>
+<h1>Where the contour changes</h1>
+<p>Both generations receive the same oriented points and depth views. Drag any solid to rotate all three views. Switch to a horizontal section to inspect openings and wall thickness at the same height.</p>
+<nav id="parts" aria-label="Example"></nav>
+<section>
+<div class="controls"><button id="solid">3D solids</button><button id="slice">Horizontal section</button></div>
+<label id="compare">Right panel <select id="mode"><option value="selected">Selected result</option><option value="polygon">Fixed polygons</option><option value="spline">Neural splines</option><option value="adaptive">Adaptive sections</option><option value="loft">Continuous loft</option></select></label>
+</section>
+<main>
+<figure><figcaption><b>Source</b><small id="label0"></small></figcaption><canvas id="c0" width="640" height="510" aria-label="Source"></canvas><footer><strong id="stat0"></strong><span id="detail0"></span></footer></figure>
+<figure><figcaption><b>Gen-25</b><small id="label1"></small></figcaption><canvas id="c1" width="640" height="510" aria-label="Earlier recovery"></canvas><footer><strong id="stat1"></strong><span id="detail1"></span></footer></figure>
+<figure><figcaption><b>Gen-26</b><small id="label2"></small></figcaption><canvas id="c2" width="640" height="510" aria-label="Current recovery"></canvas><footer><strong id="stat2"></strong><span id="detail2"></span></footer></figure>
+</main>
+<div class="controls" id="rotate"><label>Turn <input id="yaw" type="range" min="-180" max="180"></label><label>Tilt <input id="tilt" type="range" min="-90" max="90"></label><button id="front">Front</button><button id="top">Top</button><button id="reset">Reset</button></div>
+<div class="controls" id="cut"><label>Height <input id="height" type="range" min="1" max="99" value="50"></label><output id="level"></output></div>
+<p id="note"></p>
+<aside><small>Four constructed examples. Percentages show shared material divided by the union of the source and reopened STEP, measured on 96 × 96 scanlines. Overlap measures the complete solid even in section view. A matching tunnel count can hide misplaced openings or missing details. Review every result before printing.</small></aside>
+<script>
+const examples=/*DATA*/,$=id=>document.getElementById(id),pct=x=>(100*x).toFixed(2)+'%';
+/*CANVAS*/
+function refresh(){
+ const method=$('mode').value==='selected'?row.selected:$('mode').value;
+ parts=[row.source,row[row.previous],row[method]];
+ const tunnels=g=>g+' tunnel'+(g===1?'':'s');
+ const lo=[Infinity,Infinity,Infinity],hi=lo.map(()=>-Infinity);
+ parts.forEach((m,i)=>{
+   $('label'+i).textContent=m?m.label:'No valid candidate';
+   $('stat'+i).textContent=!m?'Unavailable':i?pct(m.iou)+' overlap':tunnels(m.genus);
+   $('detail'+i).textContent=!m?'No checked solid for this method':i?tunnels(m.genus)+(m.genus===row.source.genus?' · matches source count':' · differs from source count'):'Original triangle geometry';
+   if(m)for(const p of m.vertices)p.forEach((x,j)=>{lo[j]=Math.min(lo[j],x);hi[j]=Math.max(hi[j],x)});
+ });
+ center=lo.map((x,i)=>(x+hi[i])/2);
+ scale=465/Math.hypot(...lo.map((x,i)=>x-hi[i]));
+ low=Infinity;high=-Infinity;for(const p of row.source.vertices){low=Math.min(low,p[2]);high=Math.max(high,p[2])}
+ const chosen=row.selected && row[row.selected];
+ $('note').textContent=chosen?'Gen-26 selected '+chosen.label.toLowerCase()+' using the predicted material field.':'Gen-26 requested more observations for this example.';
+ if(parts[2] && parts[2].agreement!=null)$('note').textContent+=' The displayed candidate scored '+pct(parts[2].agreement)+' soft overlap with that field.';
+ if(row.disagreement)$('note').textContent+=' The candidates disagree on the tunnel count. Inspect the horizontal sections.';
+ draw();
+}
+function select(item){
+ row=item;
+ [...$('parts').children].forEach((b,i)=>b.setAttribute('aria-pressed',examples[i]===row));
+ $('height').value=50;refresh();reset();
+}
+for(const item of examples){const b=document.createElement('button');b.textContent=item.name;b.onclick=()=>select(item);$('parts').append(b)}
+for(let i=0;i<3;i++){
+ const c=$('c'+i);let start;
+ c.onpointerdown=e=>{if(!cut){c.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,+$('yaw').value,+$('tilt').value]}};
+ c.onpointermove=e=>{if(!cut&&c.hasPointerCapture(e.pointerId))view(start[2]-(e.clientX-start[0])*.55,start[3]+(e.clientY-start[1])*.55)};
+}
+$('mode').onchange=refresh;
+$('solid').onclick=()=>display(false);$('slice').onclick=()=>display(true);
+$('front').onclick=()=>view(0,0);$('top').onclick=()=>view(0,90);$('reset').onclick=reset;
+$('yaw').oninput=$('tilt').oninput=$('height').oninput=draw;
+select(examples[0]);display(false);
+</script></html>

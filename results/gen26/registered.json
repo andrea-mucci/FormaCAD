@@ -1,0 +1,49 @@
+{
+  "choices": {
+    "adaptive": 3,
+    "loft": 1,
+    "polygon": 0,
+    "spline": 0
+  },
+  "methods": {
+    "adaptive": {
+      "mean_all": 0.93790442177172,
+      "mean_valid": 0.93790442177172,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "loft": {
+      "mean_all": 0.6991112583169807,
+      "mean_valid": 0.9321483444226409,
+      "same_genus": 3,
+      "valid": 3
+    },
+    "polygon": {
+      "mean_all": 0.6729824400090479,
+      "mean_valid": 0.8973099200120639,
+      "same_genus": 3,
+      "valid": 3
+    },
+    "previous": {
+      "mean_all": 0.6723407235711472,
+      "mean_valid": 0.8964542980948629,
+      "same_genus": 3,
+      "valid": 3
+    },
+    "selected": {
+      "mean_all": 0.9434287769976164,
+      "mean_valid": 0.9434287769976164,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "spline": {
+      "mean_all": 0.6723407235711472,
+      "mean_valid": 0.8964542980948629,
+      "same_genus": 3,
+      "valid": 3
+    }
+  },
+  "paired": 3,
+  "paired_delta": 0.04228378007045963,
+  "projects": 4
+}

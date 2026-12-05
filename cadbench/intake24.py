@@ -189,13 +189,21 @@ def candidate(root, review):
     return row, raw, files
 
 
-def exclusions(roots):
+def exclusions(roots, *, metadata=None):
+    from .catalog26 import aliases
+
     check(roots, "need all previous training and evaluation indexes")
     blocked = set()
     signatures = []
     for item, raw in prior.transfer18.records(roots):
         row = item["provenance"]
-        blocked.update(prior.tags(row, item["mesh"]["normalized_sha256"]) | prior.identities(row))
+        if metadata is not None:
+            metadata.append(item["mesh"])
+        blocked.update(
+            prior.tags(row, item["mesh"]["normalized_sha256"])
+            | prior.identities(row)
+            | aliases(row)
+        )
         with np.load(io.BytesIO(raw), allow_pickle=False) as arrays:
             signatures.append(prior.describe(arrays["points_mm"]))
     check(signatures, "empty exclusion set")
@@ -232,7 +240,10 @@ def prepare_records(records, protected, output, credit):
     from . import topology23 as t, observations23
 
     check(not output.exists(), "choose fresh destination")
-    blocked, signatures = exclusions(protected)
+    from .catalog26 import aliases, conflicts
+
+    metadata = []
+    blocked, signatures = exclusions(protected, metadata=metadata)
     indexes = [o.digest((r / "index.jsonl").read_bytes()) for r in protected]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -260,13 +271,14 @@ def prepare_records(records, protected, output, credit):
             meta, arrays = mesh.targets(tri)
             sig = prior.describe(arrays["points_mm"])
             own = prior.tags(row, meta["normalized_sha256"])
-            identities = prior.identities(row)
+            identities = prior.identities(row) | aliases(row)
             for name in row["evidence"].get("catalog", {}).get("authors", {}):
                 identities.add(("credit", prior.credit(name)))
-            if (own | identities) & blocked or prior.near(sig, signatures):
+            if (own | identities) & blocked or conflicts(row, meta, sig, metadata, signatures):
                 excluded.append(key)
                 continue
             blocked.update(own)
+            metadata.append(meta)
             signatures.append(sig)
             rows[key] = row
             sources[key] = row["evidence"]
@@ -347,7 +359,11 @@ def load(batch, protected):
         key = row["asset_id"]
         prefix = "release/original/" + key + "/"
         ev = row["evidence"]
-        if key.startswith("si-"):
+        if key.startswith("web26-"):
+            from . import catalog26
+
+            catalog26.verify(batch, prefix, row, mesh_bytes)
+        elif key.startswith("si-"):
             from . import intake25
 
             intake25.verify(batch, prefix, row, mesh_bytes)

@@ -58,7 +58,12 @@ def render(root, output):
     manifest = json.loads((root / "manifest.json").read_text())
     check("index" in manifest and manifest["index"] is None, "requires synthetic benchmark")
     rows = [example(root, key) for key in demo23.NAMES]
-    template = (Path(__file__).resolve().parents[1] / "scripts/view25.html").read_text()
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    template = (
+        (scripts / "view25.html")
+        .read_text()
+        .replace("/*CANVAS*/\n", (scripts / "view-canvas.js").read_text())
+    )
     data = json.dumps(rows, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
     with output.open("x", encoding="utf-8") as stream:
         stream.write(template.replace("/*DATA*/", data))
