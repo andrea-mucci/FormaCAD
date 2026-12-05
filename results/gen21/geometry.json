@@ -1,0 +1,398 @@
+{
+  "benchmark": {
+    "count": 60,
+    "exports": [
+      {
+        "index": 0,
+        "native_states": 0,
+        "step_iou": 0.9849021119495873
+      },
+      {
+        "index": 3,
+        "native_states": 2,
+        "step_iou": 0.971223587169933
+      },
+      {
+        "index": 6,
+        "native_states": 2,
+        "step_iou": 0.8326999106963986
+      },
+      {
+        "index": 7,
+        "native_states": 0,
+        "step_iou": 0.9375102436601879
+      }
+    ],
+    "paired": {
+      "network": {
+        "designs": 60,
+        "failed": [
+          0,
+          0
+        ],
+        "mean": [
+          0.741015839882758,
+          0.7435316738855725
+        ],
+        "median": [
+          0.7965334021385366,
+          0.7886999331047371
+        ],
+        "order": [
+          "network",
+          "large_network"
+        ],
+        "paired_bootstrap_95": [
+          -0.005023577346260717,
+          0.011672426716639626
+        ],
+        "second_minus_first": 0.002515834002814198,
+        "ties": 0,
+        "wins": [
+          36,
+          24
+        ]
+      },
+      "refined": {
+        "designs": 60,
+        "failed": [
+          3,
+          3
+        ],
+        "mean": [
+          0.9030433961903681,
+          0.9028610347992961
+        ],
+        "median": [
+          0.9570832496974697,
+          0.9571288590433282
+        ],
+        "order": [
+          "joint",
+          "large_joint"
+        ],
+        "paired_bootstrap_95": [
+          -0.00055143585325806,
+          4.99675455704451e-06
+        ],
+        "second_minus_first": -0.00018236139107179102,
+        "ties": 3,
+        "wins": [
+          30,
+          27
+        ]
+      }
+    },
+    "parameters": {
+      "gen20": 71952,
+      "large": 1014307,
+      "small": 72531
+    },
+    "scope": "Project-generated odd angular harmonics held out from Gen-21 training. IoU on triangulated recipes using 64 by 64 scanlines per source/prediction pair. Failed proposals count as zero and incorrect. Oriented refinement uses point normals. Five small joint predictions selected in advance for STEP checks, two for native height checks.",
+    "scores": {
+      "gen20": {
+        "all": {
+          "correct": 35,
+          "mean_iou": 0.7513527122039414,
+          "median_iou": 0.8351729020175724,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 0,
+          "mean_iou": 0.829946355126714,
+          "median_iou": 0.8373706517715348,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 11,
+          "mean_iou": 0.3346361437995647,
+          "median_iou": 0.3332468723193177,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "joint": {
+        "all": {
+          "correct": 57,
+          "mean_iou": 0.903043396190368,
+          "median_iou": 0.9570832496974697,
+          "n": 60,
+          "scored": 57
+        },
+        "double": {
+          "correct": 21,
+          "mean_iou": 0.8285861102350102,
+          "median_iou": 0.9433585959229553,
+          "n": 24,
+          "scored": 21
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.915471839247061,
+          "median_iou": 0.940680699223816,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "large_joint": {
+        "all": {
+          "correct": 57,
+          "mean_iou": 0.9028610347992961,
+          "median_iou": 0.9571288590433282,
+          "n": 60,
+          "scored": 57
+        },
+        "double": {
+          "correct": 21,
+          "mean_iou": 0.8285805635752546,
+          "median_iou": 0.9433317703763974,
+          "n": 24,
+          "scored": 21
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9154830542729968,
+          "median_iou": 0.9406984044003661,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "large_network": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.7435316738855724,
+          "median_iou": 0.7886999331047371,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.7906098896337687,
+          "median_iou": 0.7841373638002048,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.42283428243222265,
+          "median_iou": 0.4701587816696041,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "network": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.7410158398827581,
+          "median_iou": 0.7965334021385366,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.801956129512943,
+          "median_iou": 0.7965334021385366,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.3930228450216054,
+          "median_iou": 0.4250984781138999,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "points": {
+        "all": {
+          "correct": 48,
+          "mean_iou": 0.8855311285221051,
+          "median_iou": 0.9542028863040266,
+          "n": 60,
+          "scored": 56
+        },
+        "double": {
+          "correct": 12,
+          "mean_iou": 0.7844993621771904,
+          "median_iou": 0.9395188776707228,
+          "n": 24,
+          "scored": 20
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9154327654409006,
+          "median_iou": 0.9406349073334372,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "views": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.7330700300533608,
+          "median_iou": 0.7921985596675808,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.7908033712654895,
+          "median_iou": 0.7902622948192345,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.38724177169083207,
+          "median_iou": 0.4326727056181332,
+          "n": 12,
+          "scored": 12
+        }
+      }
+    },
+    "skipped_exports": [
+      {
+        "failure": "predicted opening outside exterior",
+        "index": 4
+      }
+    ]
+  },
+  "legacy": {
+    "count": 60,
+    "exports": [],
+    "paired": {
+      "network": {
+        "designs": 60,
+        "failed": [
+          0,
+          0
+        ],
+        "mean": [
+          0.8558687275438515,
+          0.8516091846853258
+        ],
+        "median": [
+          0.8593204311526109,
+          0.8440113940994838
+        ],
+        "order": [
+          "network",
+          "large_network"
+        ],
+        "paired_bootstrap_95": [
+          -0.01171535742910754,
+          0.004508290044395498
+        ],
+        "second_minus_first": -0.00425954285852578,
+        "ties": 0,
+        "wins": [
+          44,
+          16
+        ]
+      },
+      "refined": {
+        "designs": 60,
+        "failed": [
+          0,
+          0
+        ],
+        "mean": [
+          0.9335752675171185,
+          0.933489778048084
+        ],
+        "median": [
+          0.9260053011911129,
+          0.9260008003659301
+        ],
+        "order": [
+          "joint",
+          "large_joint"
+        ],
+        "paired_bootstrap_95": [
+          -0.00025836865787854724,
+          3.268149629736769e-06
+        ],
+        "second_minus_first": -8.548946903415381e-05,
+        "ties": 0,
+        "wins": [
+          35,
+          25
+        ]
+      }
+    },
+    "parameters": {
+      "gen20": 71952,
+      "large": 1014307,
+      "small": 72531
+    },
+    "scope": "Replay on Gen-20 synthetic test shapes using that generator and its original triangulation for Gen-20. Same pairwise IoU and failure accounting. No native exports.",
+    "scores": {
+      "gen20": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.8912215137108676,
+          "median_iou": 0.8898164906541205,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "joint": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9335752675171183,
+          "median_iou": 0.9260053011911129,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "large_joint": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.933489778048084,
+          "median_iou": 0.9260008003659301,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "large_network": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.8516091846853256,
+          "median_iou": 0.8440113940994838,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "network": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.8558687275438513,
+          "median_iou": 0.8593204311526109,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "points": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9342013033465868,
+          "median_iou": 0.9256064474782705,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "views": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.8402057000132783,
+          "median_iou": 0.8439670946583266,
+          "n": 60,
+          "scored": 60
+        }
+      }
+    },
+    "skipped_exports": []
+  }
+}

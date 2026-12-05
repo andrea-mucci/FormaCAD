@@ -63,3 +63,13 @@ Each offline kit shows six before and after cross-sections without suggesting ph
 ## Next validation
 
 Gather independently phrased edits and shapes with off-center or multiple openings. Evaluate unfamiliar writers and families separately. Train a confidence check that can request a full mesh or decline a poor reconstruction. Compare against direct fitting and simple geometry rules before increasing model size.
+
+### Recovering responses from the original kit
+
+The first release accidentally showed unchanged geometry on cards 1–3 in both splits. The corrected kit derives the starting operation from each actual recipe and checks all six directed changes. Preserve original submissions for audit. Only reuse reviewed text when the full geometry pair ID is unchanged. The following example retains cards 4 and 5 after individual review. Change the numbers to suit the submission.
+
+```sh
+python -m cadbench.cards20 --kit train --previous runs/original.json --keep 4 5 --output runs/revised.html
+```
+
+Keep the personalized form private. Ask the original writer to complete the remaining cards and submit the corrected batch. The standard importer rejects old or mixed IDs. Keep superseded responses outside the collection input directory.

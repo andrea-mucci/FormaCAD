@@ -15,12 +15,25 @@ from .organic16_mesh import check
 SCHEMA = "formacad.private.edits20.v1"
 
 
-def cards(split):
+def operation(recipe):
+    if not recipe["openings"]:
+        return "solid"
+    return "cavity" if recipe["floor_index"] else "through"
+
+
+def _pairs(split, *, legacy=False):
     check(split in ("train", "test"), "unknown split")
     result = []
     for i in range(6):
         before, ratio, _ = data.design(10000 + i, split == "test")
-        target = g.KINDS[(i + 1 + i // 3) % 3]
+        source = operation(before)
+        # The original kit used the loop index, ignoring the design seed offset.
+        # Recreate those IDs only to recover reviewed responses from old forms.
+        if legacy:
+            target = g.KINDS[(i + 1 + i // 3) % 3]
+        else:
+            direction = -1 if i < 3 else 1
+            target = g.KINDS[(g.KINDS.index(source) + direction) % 3]
         after = edited(before, ratio, target)
         pair = dict(before=before, after=after)
         key = hashlib.sha256(json.dumps(pair, sort_keys=True).encode()).hexdigest()
@@ -28,7 +41,17 @@ def cards(split):
     return result
 
 
-def validate(batches):
+def cards(split):
+    pairs = _pairs(split)
+    changes = {(operation(r["before"]), operation(r["after"])) for r in pairs}
+    check(
+        changes == {(a, b) for a in g.KINDS for b in g.KINDS if a != b},
+        "kit must cover all six distinct opening edits",
+    )
+    return pairs
+
+
+def _validate(batches, *, legacy=False):
     seen = set()
     writers = {}
     paired = []
@@ -46,7 +69,8 @@ def validate(batches):
         )
         split = batch["split"]
         check(writers.setdefault(author, split) == split, "writer crosses splits")
-        refs = {r["id"]: r for r in cards(split)}
+        pairs = _pairs(split, legacy=True) if legacy else cards(split)
+        refs = {r["id"]: r for r in pairs}
         responses = batch["responses"]
         check(isinstance(responses, list) and len(responses) == len(refs), "incomplete set")
         for row in responses:
@@ -71,10 +95,29 @@ def validate(batches):
     return paired
 
 
-def render(split):
+def validate(batches):
+    return _validate(batches)
+
+
+def render(split, previous=None, keep=()):
     page = (Path(__file__).resolve().parents[1] / "scripts/cards20.html").read_text()
     items = [{k: v for k, v in c.items() if k != "target"} for c in cards(split)]
-    return page.replace("/*DATA*/", gallery17.inline(dict(schema=SCHEMA, split=split, items=items)))
+    author = ""
+    if previous is not None:
+        check(previous.get("split") == split, "cannot transfer between splits")
+        rows = _validate([previous], legacy=True)
+        author = previous["author"]
+        by_id = {row["id"]: row["text"] for row in rows}
+        for number in keep:
+            check(1 <= number <= len(items), "invalid card number")
+            item = items[number - 1]
+            check(item["id"] in by_id, "cannot reuse an answer for changed geometry")
+            item["saved"] = by_id[item["id"]]
+    else:
+        check(not keep, "supply the previous response file")
+    return page.replace(
+        "/*DATA*/", gallery17.inline(dict(schema=SCHEMA, split=split, items=items, author=author))
+    )
 
 
 if __name__ == "__main__":
@@ -82,12 +125,26 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--kit", choices=["train", "test"])
     group.add_argument("--collect", type=Path, nargs="+")
+    parser.add_argument(
+        "--previous", type=Path, help="Original six-card response file for a corrected private kit"
+    )
+    parser.add_argument(
+        "--keep",
+        type=int,
+        nargs="+",
+        default=[],
+        help="Reviewed card numbers to retain when both geometry IDs match",
+    )
     parser.add_argument("--output", type=Path, required=True)
     a = parser.parse_args()
     os.umask(0o077)
     if a.kit:
-        content = render(a.kit)
+        previous = (
+            json.loads(a.previous.read_text(), object_pairs_hook=unique) if a.previous else None
+        )
+        content = render(a.kit, previous, a.keep)
     else:
+        check(not a.previous and not a.keep, "use --previous and --keep only with --kit")
         rows = validate([json.loads(p.read_text(), object_pairs_hook=unique) for p in a.collect])
         content = "".join(json.dumps(r) + "\n" for r in rows)
     with a.output.open("x", encoding="utf-8") as f:

@@ -6,7 +6,7 @@ body{max-width:760px;margin:3em auto;padding:0 4%;font:17px/1.55 system-ui;color
 h1{font:2.4em Georgia}article{background:white;margin:2em 0;padding:1.2em;border-radius:14px}canvas{display:block;width:100%}
 textarea,input,button{font:inherit;padding:.5em}textarea{width:96%;height:5em}button{background:#126760;color:white;border:0;cursor:pointer}
 </style><b>FORMACAD / PRIVATE WRITING CARDS</b><h1>Describe the change</h1>
-<p>Each pair shows a vertical cut through the middle of a part. Green is material and white is empty space. The outside stays the same. In your own words, tell a CAD designer how to change the left part into the right one. Focus on the interior. You can describe the change without dimensions.</p>
+<p>Each pair shows a vertical cut through the middle of a part. Green is material and white is empty space. The outside stays the same. In your own words, tell a CAD designer how to change the left part into the right one. Focus on the interior. No scale is shown. Describe only visible changes without guessing measurements. Two green strips can be opposite sides of one continuous wall.</p>
 <p>Use your own writing, without AI assistance or identifying information. Nothing is uploaded. Save before closing this page. Entries are held only in this tab until you download them.</p>
 <form id="form"><label>Writer alias <input id="author" required pattern="[a-z0-9_\-]{3,32}" placeholder="lowercase alias"></label><main id="cards"></main>
 <label><input type="checkbox" id="consent" required> I wrote these descriptions, have permission to contribute them and agree to their private local use for FormaCAD training and evaluation.</label>
@@ -18,10 +18,12 @@ function draw(ctx,r,x){
  function ring(rows,offset){ctx.beginPath();for(const i of [0,6]){let indices=rows.map((_,j)=>j);if(i)indices.reverse();for(const j of indices)ctx.lineTo(x+scale*rows[j][i][0],340-scale*r.height_mm*r.levels[j+offset])}ctx.closePath();ctx.fill()}
  ctx.fillStyle='#126760';ring(r.outer,0);ctx.fillStyle='white';for(const h of r.openings)ring(h,r.floor_index)
 }
+$('author').value=d.author||'';
 d.items.forEach((r,i)=>{const a=document.createElement('article');a.innerHTML='<b>Card '+(i+1)+' of 6</b><canvas width="720" height="360"></canvas><label>Your instruction<textarea required minlength="5" maxlength="800"></textarea></label>';
+ if(r.saved){a.querySelector('textarea').value=r.saved;a.querySelector('b').textContent+=' · Previous answer retained';}
  $('cards').append(a);const c=a.querySelector('canvas').getContext('2d');c.font='23px system-ui';c.textAlign='center';c.fillText('Before',180,30);c.fillText('After',540,30);draw(c,r.before,180);draw(c,r.after,540)});
 $('form').onsubmit=e=>{e.preventDefault();const responses=Array.from(document.querySelectorAll('textarea'),(t,i)=>({id:d.items[i].id,text:t.value.trim()}));
  if(responses.some(r=>r.text.length<5)){ $('status').textContent='Please complete every instruction.';return}
  const batch={schema:d.schema,split:d.split,author:$('author').value,consent:$('consent').checked,responses};
- const a=document.createElement('a');a.download='formacad20-'+d.split+'-'+batch.author+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(batch)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('status').textContent='Check your Downloads folder and keep the file private.'}
+ const a=document.createElement('a');a.download='formacad20-revised-'+d.split+'-'+batch.author+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(batch)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('status').textContent='Check your Downloads folder and keep the file private.'}
 </script></html>
