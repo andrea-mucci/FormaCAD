@@ -1,0 +1,586 @@
+{
+  "legacy": {
+    "across_fits": {
+      "corrected": {
+        "mean": 0.9693538619717174,
+        "means": [
+          0.9693538847822177,
+          0.9693538202428287,
+          0.9693538808901058
+        ],
+        "sd": 3.6190637586532004e-08
+      },
+      "unified": {
+        "mean": 0.9334923001056697,
+        "means": [
+          0.9334925642087882,
+          0.9334929534115299,
+          0.933491382696691
+        ],
+        "sd": 8.17984791577373e-07
+      }
+    },
+    "count": 60,
+    "fallback_count": 0,
+    "paired": {
+      "corrected_minus_unified": {
+        "designs": 60,
+        "failed": [
+          0,
+          0
+        ],
+        "mean": [
+          0.9334925642087887,
+          0.9693538847822176
+        ],
+        "median": [
+          0.9259930177349809,
+          0.9719941263838545
+        ],
+        "order": [
+          "unified",
+          "corrected"
+        ],
+        "paired_bootstrap_95": [
+          0.030925298662187076,
+          0.04069902952044176
+        ],
+        "second_minus_first": 0.035861320573429535,
+        "ties": 0,
+        "wins": [
+          0,
+          60
+        ]
+      },
+      "refined_minus_baseline": {
+        "designs": 60,
+        "failed": [
+          0,
+          0
+        ],
+        "mean": [
+          0.9335752675171185,
+          0.9334925642087887
+        ],
+        "median": [
+          0.9260053011911129,
+          0.9259930177349809
+        ],
+        "order": [
+          "baseline",
+          "refined"
+        ],
+        "paired_bootstrap_95": [
+          -0.0002551500065199676,
+          4.93385966136392e-06
+        ],
+        "second_minus_first": -8.270330832985858e-05,
+        "ties": 0,
+        "wins": [
+          26,
+          34
+        ]
+      },
+      "unified_minus_refined": {
+        "designs": 60,
+        "failed": [
+          0,
+          0
+        ],
+        "mean": [
+          0.9334925642087887,
+          0.9334925642087887
+        ],
+        "median": [
+          0.9259930177349809,
+          0.9259930177349809
+        ],
+        "order": [
+          "refined",
+          "unified"
+        ],
+        "paired_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "second_minus_first": 0.0,
+        "ties": 60,
+        "wins": [
+          0,
+          0
+        ]
+      }
+    },
+    "scores": {
+      "baseline": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9335752675171183,
+          "median_iou": 0.9260053011911129,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "corrected": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9693538847822177,
+          "median_iou": 0.9719941263838545,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "corrected_2": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9693538202428287,
+          "median_iou": 0.9719942441782929,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "corrected_3": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9693538808901058,
+          "median_iou": 0.9719948332046062,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "points": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9338780047215376,
+          "median_iou": 0.9256140326704778,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "raw": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.838438660496027,
+          "median_iou": 0.8513272314763487,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "refined": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9334925642087882,
+          "median_iou": 0.9259930177349809,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "unified": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9334925642087882,
+          "median_iou": 0.9259930177349809,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "unified_2": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9334929534115299,
+          "median_iou": 0.9259878333418632,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "unified_3": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.933491382696691,
+          "median_iou": 0.926026099252153,
+          "n": 60,
+          "scored": 60
+        }
+      },
+      "views": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.824772532831447,
+          "median_iou": 0.8373665444897722,
+          "n": 60,
+          "scored": 60
+        }
+      }
+    },
+    "suite": "legacy"
+  },
+  "new": {
+    "across_fits": {
+      "corrected": {
+        "mean": 0.9597052145513021,
+        "means": [
+          0.9597065347027925,
+          0.9587070795469994,
+          0.9607020294041142
+        ],
+        "sd": 0.0009974755837616027
+      },
+      "unified": {
+        "mean": 0.9411602515886157,
+        "means": [
+          0.9412817653177447,
+          0.9395559375104267,
+          0.9426430519376758
+        ],
+        "sd": 0.001547140285012199
+      }
+    },
+    "count": 60,
+    "fallback_count": 3,
+    "paired": {
+      "corrected_minus_unified": {
+        "designs": 60,
+        "failed": [
+          0,
+          0
+        ],
+        "mean": [
+          0.9412817653177449,
+          0.9597065347027924
+        ],
+        "median": [
+          0.9485786619963663,
+          0.9758990765735003
+        ],
+        "order": [
+          "unified",
+          "corrected"
+        ],
+        "paired_bootstrap_95": [
+          0.012156427776781324,
+          0.025841647755719392
+        ],
+        "second_minus_first": 0.018424769385047727,
+        "ties": 8,
+        "wins": [
+          3,
+          49
+        ]
+      },
+      "refined_minus_baseline": {
+        "designs": 60,
+        "failed": [
+          3,
+          3
+        ],
+        "mean": [
+          0.9030433961903681,
+          0.9021306897115752
+        ],
+        "median": [
+          0.9570832496974697,
+          0.9485786619963663
+        ],
+        "order": [
+          "baseline",
+          "refined"
+        ],
+        "paired_bootstrap_95": [
+          -0.0022034658990455758,
+          -5.672623488187554e-06
+        ],
+        "second_minus_first": -0.0009127064787928204,
+        "ties": 3,
+        "wins": [
+          31,
+          26
+        ]
+      },
+      "unified_minus_refined": {
+        "designs": 60,
+        "failed": [
+          3,
+          0
+        ],
+        "mean": [
+          0.9021306897115752,
+          0.9412817653177449
+        ],
+        "median": [
+          0.9485786619963663,
+          0.9485786619963663
+        ],
+        "order": [
+          "refined",
+          "unified"
+        ],
+        "paired_bootstrap_95": [
+          0.0,
+          0.08860450734715238
+        ],
+        "second_minus_first": 0.039151075606169664,
+        "ties": 57,
+        "wins": [
+          0,
+          3
+        ]
+      }
+    },
+    "scores": {
+      "baseline": {
+        "all": {
+          "correct": 57,
+          "mean_iou": 0.903043396190368,
+          "median_iou": 0.9570832496974697,
+          "n": 60,
+          "scored": 57
+        },
+        "double": {
+          "correct": 21,
+          "mean_iou": 0.8285861102350102,
+          "median_iou": 0.9433585959229553,
+          "n": 24,
+          "scored": 21
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.915471839247061,
+          "median_iou": 0.940680699223816,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "corrected": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9597065347027925,
+          "median_iou": 0.9758990765735003,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.9480966878695383,
+          "median_iou": 0.9587354917161106,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9320097770274326,
+          "median_iou": 0.9424201849617574,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "corrected_2": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9587070795469994,
+          "median_iou": 0.9788296246886685,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.9488237252896377,
+          "median_iou": 0.9587271389829285,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9243827150195911,
+          "median_iou": 0.9424205417497784,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "corrected_3": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9607020294041142,
+          "median_iou": 0.9767715739924457,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.9493174751693209,
+          "median_iou": 0.9587212705486565,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9333702453316728,
+          "median_iou": 0.9424211683132353,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "points": {
+        "all": {
+          "correct": 51,
+          "mean_iou": 0.8866762539271397,
+          "median_iou": 0.9553029394823691,
+          "n": 60,
+          "scored": 56
+        },
+        "double": {
+          "correct": 15,
+          "mean_iou": 0.7907233105830599,
+          "median_iou": 0.945683765783682,
+          "n": 24,
+          "scored": 20
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9107912994806052,
+          "median_iou": 0.9391911957166869,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "raw": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.7453109810272927,
+          "median_iou": 0.7979429812489944,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.8037624303959418,
+          "median_iou": 0.802470695842713,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.401536417757171,
+          "median_iou": 0.3753888248483621,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "refined": {
+        "all": {
+          "correct": 57,
+          "mean_iou": 0.902130689711575,
+          "median_iou": 0.9485786619963663,
+          "n": 60,
+          "scored": 57
+        },
+        "double": {
+          "correct": 21,
+          "mean_iou": 0.8285850892072201,
+          "median_iou": 0.943365988228102,
+          "n": 24,
+          "scored": 21
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.912987951887052,
+          "median_iou": 0.9389135141904017,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "unified": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9412817653177447,
+          "median_iou": 0.9485786619963663,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.9264627782226443,
+          "median_iou": 0.943365988228102,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.912987951887052,
+          "median_iou": 0.9389135141904017,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "unified_2": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9395559375104267,
+          "median_iou": 0.9570954205385735,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.9261575064568257,
+          "median_iou": 0.9433630932847384,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9038057268097798,
+          "median_iou": 0.9406961798502282,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "unified_3": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.9426430519376758,
+          "median_iou": 0.9570877002414953,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.9280478651105691,
+          "median_iou": 0.9433449234026829,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.9154626840973973,
+          "median_iou": 0.94070121799124,
+          "n": 12,
+          "scored": 12
+        }
+      },
+      "views": {
+        "all": {
+          "correct": 60,
+          "mean_iou": 0.7306557010050273,
+          "median_iou": 0.7967399721525459,
+          "n": 60,
+          "scored": 60
+        },
+        "double": {
+          "correct": 24,
+          "mean_iou": 0.7933942979687778,
+          "median_iou": 0.7967399721525459,
+          "n": 24,
+          "scored": 24
+        },
+        "thin": {
+          "correct": 12,
+          "mean_iou": 0.36672541801200437,
+          "median_iou": 0.3496924129264613,
+          "n": 12,
+          "scored": 12
+        }
+      }
+    },
+    "suite": "gen21"
+  }
+}

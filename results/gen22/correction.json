@@ -1,0 +1,372 @@
+{
+  "development": false,
+  "groups": {
+    "all": {
+      "raw": {
+        "baseline": {
+          "designs": 60,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.741015839882758,
+            0.8991076750137388
+          ],
+          "median": [
+            0.7965334021385366,
+            0.9444066637792687
+          ],
+          "order": [
+            "raw",
+            "raw_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.11734659563734813,
+            0.20256895627319013
+          ],
+          "second_minus_first": 0.15809183513098027,
+          "ties": 0,
+          "wins": [
+            0,
+            60
+          ]
+        },
+        "uniform": {
+          "designs": 60,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.8505004148558046,
+            0.8991076750137388
+          ],
+          "median": [
+            0.901201638718814,
+            0.9444066637792687
+          ],
+          "order": [
+            "raw_uniform",
+            "raw_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.02484095234168588,
+            0.07825304231789339
+          ],
+          "second_minus_first": 0.04860726015793367,
+          "ties": 0,
+          "wins": [
+            1,
+            59
+          ]
+        }
+      },
+      "refined": {
+        "baseline": {
+          "designs": 60,
+          "failed": [
+            3,
+            3
+          ],
+          "mean": [
+            0.9030433961903681,
+            0.9168768262404943
+          ],
+          "median": [
+            0.9570832496974697,
+            0.9767713302256917
+          ],
+          "order": [
+            "refined",
+            "refined_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.009246622667074884,
+            0.018944590893131864
+          ],
+          "second_minus_first": 0.013833430050126348,
+          "ties": 11,
+          "wins": [
+            3,
+            46
+          ]
+        },
+        "uniform": {
+          "designs": 60,
+          "failed": [
+            3,
+            3
+          ],
+          "mean": [
+            0.8864771060023137,
+            0.9168768262404943
+          ],
+          "median": [
+            0.9528982997820556,
+            0.9767713302256917
+          ],
+          "order": [
+            "refined_uniform",
+            "refined_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.01723248422372239,
+            0.045984971370643286
+          ],
+          "second_minus_first": 0.030399720238180675,
+          "ties": 10,
+          "wins": [
+            3,
+            47
+          ]
+        }
+      }
+    },
+    "double": {
+      "raw": {
+        "baseline": {
+          "designs": 24,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.8019561295129433,
+            0.8586889749903389
+          ],
+          "median": [
+            0.7965334021385366,
+            0.8438672842052872
+          ],
+          "order": [
+            "raw",
+            "raw_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.046796657576600446,
+            0.06752228344275997
+          ],
+          "second_minus_first": 0.05673284547739597,
+          "ties": 0,
+          "wins": [
+            0,
+            24
+          ]
+        },
+        "uniform": {
+          "designs": 24,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.8539884998860067,
+            0.8586889749903389
+          ],
+          "median": [
+            0.8383241741001622,
+            0.8438672842052872
+          ],
+          "order": [
+            "raw_uniform",
+            "raw_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.003410432287989877,
+            0.005989027365745743
+          ],
+          "second_minus_first": 0.004700475104332437,
+          "ties": 0,
+          "wins": [
+            1,
+            23
+          ]
+        }
+      },
+      "refined": {
+        "baseline": {
+          "designs": 24,
+          "failed": [
+            3,
+            3
+          ],
+          "mean": [
+            0.8285861102350099,
+            0.8393072527202626
+          ],
+          "median": [
+            0.9433585959229553,
+            0.948578933762551
+          ],
+          "order": [
+            "refined",
+            "refined_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.005319173430809578,
+            0.01691128509816879
+          ],
+          "second_minus_first": 0.010721142485252305,
+          "ties": 11,
+          "wins": [
+            0,
+            13
+          ]
+        },
+        "uniform": {
+          "designs": 24,
+          "failed": [
+            3,
+            3
+          ],
+          "mean": [
+            0.8366330054203353,
+            0.8393072527202626
+          ],
+          "median": [
+            0.948198715408272,
+            0.948578933762551
+          ],
+          "order": [
+            "refined_uniform",
+            "refined_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.0005841717709739379,
+            0.004685133388008235
+          ],
+          "second_minus_first": 0.002674247299927037,
+          "ties": 10,
+          "wins": [
+            2,
+            12
+          ]
+        }
+      }
+    },
+    "thin": {
+      "raw": {
+        "baseline": {
+          "designs": 12,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.3930228450216054,
+            0.8281151668547625
+          ],
+          "median": [
+            0.4250984781138999,
+            0.8321601643568328
+          ],
+          "order": [
+            "raw",
+            "raw_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.36160685489141176,
+            0.5069205497025553
+          ],
+          "second_minus_first": 0.43509232183315727,
+          "ties": 0,
+          "wins": [
+            0,
+            12
+          ]
+        },
+        "uniform": {
+          "designs": 12,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.6215790673285061,
+            0.8281151668547625
+          ],
+          "median": [
+            0.6788552871582487,
+            0.8321601643568328
+          ],
+          "order": [
+            "raw_uniform",
+            "raw_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.1248480327537564,
+            0.301041585222156
+          ],
+          "second_minus_first": 0.20653609952625643,
+          "ties": 0,
+          "wins": [
+            0,
+            12
+          ]
+        }
+      },
+      "refined": {
+        "baseline": {
+          "designs": 12,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.915471839247061,
+            0.9333702962237121
+          ],
+          "median": [
+            0.940680699223816,
+            0.942420772177471
+          ],
+          "order": [
+            "refined",
+            "refined_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.003881909893705426,
+            0.03280524483929238
+          ],
+          "second_minus_first": 0.01789845697665109,
+          "ties": 0,
+          "wins": [
+            3,
+            9
+          ]
+        },
+        "uniform": {
+          "designs": 12,
+          "failed": [
+            0,
+            0
+          ],
+          "mean": [
+            0.8176133028027072,
+            0.9333702962237121
+          ],
+          "median": [
+            0.8290666957098747,
+            0.942420772177471
+          ],
+          "order": [
+            "refined_uniform",
+            "refined_learned"
+          ],
+          "paired_bootstrap_95": [
+            0.07444248417650783,
+            0.16279428542956276
+          ],
+          "second_minus_first": 0.11575699342100472,
+          "ties": 0,
+          "wins": [
+            0,
+            12
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Synthetic material IoU, 64 by 64 scanlines on triangulated recipes. Failures score zero. The second member of each pair uses learned correction."
+}

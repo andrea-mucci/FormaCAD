@@ -1,0 +1,229 @@
+{
+  "decisions": {
+    "consensus": {
+      "asked": 1014,
+      "asked_for_scale": 46,
+      "correct_scale_requests": 46,
+      "disagreements": 231,
+      "edits": 384,
+      "models": 3,
+      "proposed_correct": 186,
+      "proposed_wrong": 0,
+      "trials": 1200
+    },
+    "designs": 60,
+    "models": {
+      "model": {
+        "both": {
+          "action_correct": 1018,
+          "appropriate_abstentions": 769,
+          "ask_expected": 816,
+          "asked_for_scale": 55,
+          "correct_scale_requests": 55,
+          "edit_action_correct": 306,
+          "edits": 384,
+          "intent_correct": 882,
+          "proposed_correct": 215,
+          "proposed_wrong": 65,
+          "toggle_correct": 91,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "no_geometry": {
+          "action_correct": 660,
+          "ask_expected": 816,
+          "edit_action_correct": 204,
+          "edits": 384,
+          "intent_correct": 900,
+          "toggle_correct": 36,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "no_text": {
+          "action_correct": 816,
+          "ask_expected": 816,
+          "edit_action_correct": 96,
+          "edits": 384,
+          "intent_correct": 240,
+          "toggle_correct": 48,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "points": {
+          "action_correct": 1024,
+          "appropriate_abstentions": 780,
+          "ask_expected": 816,
+          "asked_for_scale": 60,
+          "correct_scale_requests": 60,
+          "edit_action_correct": 305,
+          "edits": 384,
+          "intent_correct": 892,
+          "proposed_correct": 216,
+          "proposed_wrong": 49,
+          "toggle_correct": 88,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "views": {
+          "action_correct": 1026,
+          "appropriate_abstentions": 772,
+          "ask_expected": 816,
+          "asked_for_scale": 51,
+          "correct_scale_requests": 51,
+          "edit_action_correct": 302,
+          "edits": 384,
+          "intent_correct": 886,
+          "proposed_correct": 215,
+          "proposed_wrong": 61,
+          "toggle_correct": 89,
+          "toggle_trials": 96,
+          "trials": 1200
+        }
+      },
+      "seed-2202": {
+        "both": {
+          "action_correct": 1056,
+          "appropriate_abstentions": 814,
+          "ask_expected": 816,
+          "asked_for_scale": 105,
+          "correct_scale_requests": 95,
+          "edit_action_correct": 363,
+          "edits": 384,
+          "intent_correct": 1076,
+          "proposed_correct": 256,
+          "proposed_wrong": 2,
+          "toggle_correct": 96,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "no_geometry": {
+          "action_correct": 720,
+          "ask_expected": 816,
+          "edit_action_correct": 72,
+          "edits": 384,
+          "intent_correct": 1140,
+          "toggle_correct": 0,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "no_text": {
+          "action_correct": 720,
+          "ask_expected": 816,
+          "edit_action_correct": 80,
+          "edits": 384,
+          "intent_correct": 240,
+          "toggle_correct": 16,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "points": {
+          "action_correct": 1062,
+          "appropriate_abstentions": 805,
+          "ask_expected": 816,
+          "asked_for_scale": 101,
+          "correct_scale_requests": 96,
+          "edit_action_correct": 371,
+          "edits": 384,
+          "intent_correct": 1083,
+          "proposed_correct": 256,
+          "proposed_wrong": 11,
+          "toggle_correct": 96,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "views": {
+          "action_correct": 1058,
+          "appropriate_abstentions": 812,
+          "ask_expected": 816,
+          "asked_for_scale": 104,
+          "correct_scale_requests": 94,
+          "edit_action_correct": 371,
+          "edits": 384,
+          "intent_correct": 1061,
+          "proposed_correct": 260,
+          "proposed_wrong": 5,
+          "toggle_correct": 96,
+          "toggle_trials": 96,
+          "trials": 1200
+        }
+      },
+      "seed-2203": {
+        "both": {
+          "action_correct": 1080,
+          "appropriate_abstentions": 791,
+          "ask_expected": 816,
+          "asked_for_scale": 72,
+          "correct_scale_requests": 60,
+          "edit_action_correct": 325,
+          "edits": 384,
+          "intent_correct": 965,
+          "proposed_correct": 254,
+          "proposed_wrong": 34,
+          "toggle_correct": 96,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "no_geometry": {
+          "action_correct": 756,
+          "ask_expected": 816,
+          "edit_action_correct": 0,
+          "edits": 384,
+          "intent_correct": 960,
+          "toggle_correct": 0,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "no_text": {
+          "action_correct": 680,
+          "ask_expected": 816,
+          "edit_action_correct": 172,
+          "edits": 384,
+          "intent_correct": 240,
+          "toggle_correct": 40,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "points": {
+          "action_correct": 1074,
+          "appropriate_abstentions": 794,
+          "ask_expected": 816,
+          "asked_for_scale": 72,
+          "correct_scale_requests": 60,
+          "edit_action_correct": 327,
+          "edits": 384,
+          "intent_correct": 971,
+          "proposed_correct": 253,
+          "proposed_wrong": 31,
+          "toggle_correct": 96,
+          "toggle_trials": 96,
+          "trials": 1200
+        },
+        "views": {
+          "action_correct": 1068,
+          "appropriate_abstentions": 793,
+          "ask_expected": 816,
+          "asked_for_scale": 72,
+          "correct_scale_requests": 60,
+          "edit_action_correct": 327,
+          "edits": 384,
+          "intent_correct": 961,
+          "proposed_correct": 256,
+          "proposed_wrong": 32,
+          "toggle_correct": 96,
+          "toggle_trials": 96,
+          "trials": 1200
+        }
+      }
+    },
+    "phrases": 20,
+    "scope": "Held-out synthetic instructions crossed with held-out generated designs. Action means target state or ask. Guarded proposals use known source recipes and no supplied scale. Decisions only, without CAD execution. Missing inputs measure raw neural outputs only."
+  },
+  "replay": {
+    "correct": 6,
+    "mean_iou": 0.9423108337431962,
+    "native_states": 2,
+    "scope": "Six fixed edits on three synthetic shapes. No source recipe supplied. One explicit opening scale. Reference applies the same edit semantics to the true recipe. Material overlap uses reopened STEP at resolution 96. Questions and failures score zero.",
+    "step_reopened": 6,
+    "trials": 6
+  }
+}
