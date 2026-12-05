@@ -31,7 +31,7 @@ def listing(url):
     return "grabcad-" + match[1]
 
 
-def payload(raw, review):
+def payload(raw, review, *, limit=o.LIMIT):
     name = o.text(review["member"])
     check(
         not re.search(r"[\\:\x00-\x1f]", name)
@@ -48,16 +48,16 @@ def payload(raw, review):
             info = matches[0]
             check(
                 info.compress_type in (0, 8)
-                and 0 < info.file_size <= o.LIMIT
+                and 0 < info.file_size <= limit
                 and not info.flag_bits & 1,
                 "unsupported member",
             )
             with z.open(info) as stream:
-                data = stream.read(o.LIMIT + 1)
+                data = stream.read(limit + 1)
             check(len(data) == info.file_size, "bad member size")
     else:
         check(
-            name == Path(review["file"]).name and len(raw) <= o.LIMIT, "unexpected filename or size"
+            name == Path(review["file"]).name and len(raw) <= limit, "unexpected filename or size"
         )
         data = raw
     check(o.digest(data) == review["member_sha256"], "changed member")
@@ -158,11 +158,6 @@ def record(review, raw):
     suffix = Path(review["member"]).suffix.lower()
     check(suffix in (".stl", ".obj", ".step", ".stp"), "unsupported format")
     derived = convert(data, suffix)
-    evidence = json.dumps(review, sort_keys=True).encode()
-    check(len(evidence) < 16384, "review too large")
-    project = listing(review["source"])
-    key = "web26-" + o.digest((project + review["member_sha256"]).encode())[:32]
-    train = review["role"] == "training"
     native = suffix in (".step", ".stp")
     changes = (
         ("Union of STEP solids and tessellation. " if native else "")
@@ -175,6 +170,18 @@ def record(review, raw):
         and int.from_bytes(data[80:84], "little") > mesh.MAX_FACES
     ):
         changes += " VTK simplification with Euler and volume checks."
+    return manifest_record(review, raw, derived, changes, "web26-")
+
+
+def manifest_record(review, raw, derived, changes, prefix):
+    """Share the private catalog metadata schema across conversion versions."""
+    suffix = Path(review["member"]).suffix.lower()
+    evidence = json.dumps(review, sort_keys=True).encode()
+    check(len(evidence) < 16384, "review too large")
+    project = listing(review["source"])
+    key = prefix + o.digest((project + review["member_sha256"]).encode())[:32]
+    train = review["role"] == "training"
+    native = suffix in (".step", ".stp")
     row = dict(
         schema=o.SCHEMA,
         asset_id=key,
@@ -260,14 +267,16 @@ def conflicts(row, meta, sig, metadata, signatures):
     """Fail closed on similar surface distributions unless individually reviewed.
 
     The descriptor can confuse a thin vessel with a filled cylinder. Require
-    substantial disagreement in a scale-independent area/volume measure as
-    well as a documented decision for each flagged normalized mesh digest.
+    a documented decision for each flagged normalized mesh digest plus
+    disagreement in compactness or, for Gen-27, closed-surface genus.
     Identity and byte collisions are checked separately and cannot be waived.
     """
     if not intake22.near(sig, signatures):
         return False
     decisions = (
-        row["evidence"].get("reviewed_distinct", {}) if row["asset_id"].startswith("web26-") else {}
+        row["evidence"].get("reviewed_distinct", {})
+        if row["asset_id"].startswith(("web26-", "web27-"))
+        else {}
     )
     if not decisions:
         return True
@@ -282,8 +291,15 @@ def conflicts(row, meta, sig, metadata, signatures):
         if not isinstance(reason, str) or not reason.strip():
             return True
         a, b = compactness(meta), compactness(old)
-        if not max(a, b) >= 1.5 * min(a, b):
-            return True
+        if max(a, b) >= 1.5 * min(a, b):
+            continue
+        if row["asset_id"].startswith("web27-"):
+            # Both indexes contain checked, closed, connected, orientable
+            # triangle meshes. Euler = V - F/2 and genus = 1 - Euler/2.
+            delta = (meta["vertices"] - old["vertices"]) - (meta["faces"] - old["faces"]) / 2
+            if abs(delta) >= 6:
+                continue
+        return True
     return False
 
 

@@ -241,6 +241,7 @@ def prepare_records(records, protected, output, credit):
 
     check(not output.exists(), "choose fresh destination")
     from .catalog26 import aliases, conflicts
+    from .catalog27 import component_group
 
     metadata = []
     blocked, signatures = exclusions(protected, metadata=metadata)
@@ -263,6 +264,7 @@ def prepare_records(records, protected, output, credit):
             "",
         ]
         seen = set()
+        groups = {}
         for row, raw, files in records:
             key = row["asset_id"]
             check(key not in seen, "duplicate candidate")
@@ -274,9 +276,19 @@ def prepare_records(records, protected, output, credit):
             identities = prior.identities(row) | aliases(row)
             for name in row["evidence"].get("catalog", {}).get("authors", {}):
                 identities.add(("credit", prior.credit(name)))
-            if (own | identities) & blocked or conflicts(row, meta, sig, metadata, signatures):
+            overlap = (own | identities) & blocked
+            group = component_group(row)
+            component = row["evidence"].get("reviewed_component")
+            if group in groups and component not in groups[group]:
+                # The first accepted sibling already passed the historical
+                # project/source screen. Never waive byte, shape or author hits.
+                overlap.discard(("project", row["project_id"]))
+                overlap.discard(("source", row["source"]))
+            if overlap or conflicts(row, meta, sig, metadata, signatures):
                 excluded.append(key)
                 continue
+            if group is not None:
+                groups.setdefault(group, set()).add(component)
             blocked.update(own)
             metadata.append(meta)
             signatures.append(sig)
@@ -359,7 +371,11 @@ def load(batch, protected):
         key = row["asset_id"]
         prefix = "release/original/" + key + "/"
         ev = row["evidence"]
-        if key.startswith("web26-"):
+        if key.startswith("web27-"):
+            from . import catalog27
+
+            catalog27.verify(batch, prefix, row, mesh_bytes)
+        elif key.startswith("web26-"):
             from . import catalog26
 
             catalog26.verify(batch, prefix, row, mesh_bytes)

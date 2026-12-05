@@ -1,0 +1,145 @@
+{
+  "mean": {
+    "all": {
+      "gen26_32": {
+        "boundary_error": 0.24753638191546382,
+        "components_exact": 0.7708333333333334,
+        "iou": 0.8277633060309272,
+        "section_hole_count_mae": 0.21744791666666666,
+        "section_holes_exact": 0.8382161458333334,
+        "section_pairs_exact": 0.6526692708333334
+      },
+      "gen26_64": {
+        "boundary_error": 0.13816784097943335,
+        "components_exact": 0.7083333333333334,
+        "iou": 0.8960453137728343,
+        "section_hole_count_mae": 0.3619791666666667,
+        "section_holes_exact": 0.8610026041666666,
+        "section_pairs_exact": 0.7005208333333334
+      },
+      "gen27_32": {
+        "boundary_error": 0.2431981418758704,
+        "components_exact": 0.5416666666666666,
+        "iou": 0.8320383766374354,
+        "section_hole_count_mae": 0.23502604166666666,
+        "section_holes_exact": 0.8336588541666666,
+        "section_pairs_exact": 0.5973307291666666
+      },
+      "gen27_64": {
+        "boundary_error": 0.11646803088121799,
+        "components_exact": 0.5208333333333334,
+        "iou": 0.9144107544649159,
+        "section_hole_count_mae": 0.3333333333333333,
+        "section_holes_exact": 0.83203125,
+        "section_pairs_exact": 0.6399739583333334
+      }
+    },
+    "bores": {
+      "gen26_32": {
+        "boundary_error": 0.23649781068739173,
+        "components_exact": 0.8125,
+        "iou": 0.9375963502890594,
+        "section_hole_count_mae": 0.1689453125,
+        "section_holes_exact": 0.9033203125,
+        "section_pairs_exact": 0.80859375
+      },
+      "gen26_64": {
+        "boundary_error": 0.1345413271221521,
+        "components_exact": 0.875,
+        "iou": 0.9638090822759657,
+        "section_hole_count_mae": 0.4931640625,
+        "section_holes_exact": 0.8994140625,
+        "section_pairs_exact": 0.7978515625
+      },
+      "gen27_32": {
+        "boundary_error": 0.23152454626342947,
+        "components_exact": 0.6875,
+        "iou": 0.9403897568609285,
+        "section_hole_count_mae": 0.1552734375,
+        "section_holes_exact": 0.9111328125,
+        "section_pairs_exact": 0.7607421875
+      },
+      "gen27_64": {
+        "boundary_error": 0.10235605652506949,
+        "components_exact": 0.375,
+        "iou": 0.9725778353779209,
+        "section_hole_count_mae": 0.28125,
+        "section_holes_exact": 0.90234375,
+        "section_pairs_exact": 0.7421875
+      }
+    },
+    "thin": {
+      "gen26_32": {
+        "boundary_error": 0.26333127466182865,
+        "components_exact": 0.5625,
+        "iou": 0.6769603172555044,
+        "section_hole_count_mae": 0.333984375,
+        "section_holes_exact": 0.7314453125,
+        "section_pairs_exact": 0.3623046875
+      },
+      "gen26_64": {
+        "boundary_error": 0.14934053430062022,
+        "components_exact": 0.375,
+        "iou": 0.7959597228231217,
+        "section_hole_count_mae": 0.404296875,
+        "section_holes_exact": 0.80859375,
+        "section_pairs_exact": 0.548828125
+      },
+      "gen27_32": {
+        "boundary_error": 0.2546329300775657,
+        "components_exact": 0.3125,
+        "iou": 0.6905922229677803,
+        "section_hole_count_mae": 0.357421875,
+        "section_holes_exact": 0.71875,
+        "section_pairs_exact": 0.3427734375
+      },
+      "gen27_64": {
+        "boundary_error": 0.1184148552225179,
+        "components_exact": 0.625,
+        "iou": 0.8451968000595033,
+        "section_hole_count_mae": 0.396484375,
+        "section_holes_exact": 0.7900390625,
+        "section_pairs_exact": 0.57421875
+      }
+    },
+    "vessels": {
+      "gen26_32": {
+        "boundary_error": 0.24278006039717098,
+        "components_exact": 0.9375,
+        "iou": 0.8687332505482178,
+        "section_hole_count_mae": 0.1494140625,
+        "section_holes_exact": 0.8798828125,
+        "section_pairs_exact": 0.787109375
+      },
+      "gen26_64": {
+        "boundary_error": 0.13062166151552773,
+        "components_exact": 0.875,
+        "iou": 0.928367136219415,
+        "section_hole_count_mae": 0.1884765625,
+        "section_holes_exact": 0.875,
+        "section_pairs_exact": 0.7548828125
+      },
+      "gen27_32": {
+        "boundary_error": 0.24343694928661608,
+        "components_exact": 0.625,
+        "iou": 0.8651331500835977,
+        "section_hole_count_mae": 0.1923828125,
+        "section_holes_exact": 0.87109375,
+        "section_pairs_exact": 0.6884765625
+      },
+      "gen27_64": {
+        "boundary_error": 0.12863318089606654,
+        "components_exact": 0.5625,
+        "iou": 0.9254576279573238,
+        "section_hole_count_mae": 0.322265625,
+        "section_holes_exact": 0.8037109375,
+        "section_pairs_exact": 0.603515625
+      }
+    }
+  },
+  "parameters": 6593,
+  "seed": 2701,
+  "steps": 1800,
+  "test": 48,
+  "train": 192
+}

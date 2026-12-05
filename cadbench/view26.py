@@ -63,13 +63,18 @@ def example(root, key):
 
 
 def render(root, output):
+    export(root, output, example, "view26.html")
+
+
+def export(root, output, build, page):
     manifest = json.loads((root / "manifest.json").read_text())
     check("index" in manifest and manifest["index"] is None, "requires synthetic benchmark")
-    rows = [example(root, key) for key in demo23.NAMES]
+    rows = [build(root, key) for key in demo23.NAMES]
     scripts = Path(__file__).resolve().parents[1] / "scripts"
     template = (
-        (scripts / "view26.html")
+        (scripts / page)
         .read_text()
+        .replace("/*CONTROLS*/\n", (scripts / "view-controls.js").read_text())
         .replace("/*CANVAS*/\n", (scripts / "view-canvas.js").read_text())
     )
     data = json.dumps(rows, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")

@@ -1,0 +1,39 @@
+{
+  "fine_selected": 4,
+  "methods": {
+    "fine": {
+      "exact_profiles": 2,
+      "matched_sections": 30,
+      "mean_all": 0.9554448800724575,
+      "mean_valid": 0.9554448800724575,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "overlap_only": {
+      "exact_profiles": 2,
+      "matched_sections": 30,
+      "mean_all": 0.9554448800724575,
+      "mean_valid": 0.9554448800724575,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "previous": {
+      "exact_profiles": 3,
+      "matched_sections": 31,
+      "mean_all": 0.9434287769976164,
+      "mean_valid": 0.9434287769976164,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "selected": {
+      "exact_profiles": 2,
+      "matched_sections": 30,
+      "mean_all": 0.9554448800724575,
+      "mean_valid": 0.9554448800724575,
+      "same_genus": 3,
+      "valid": 4
+    }
+  },
+  "projects": 4,
+  "warnings": 1
+}
