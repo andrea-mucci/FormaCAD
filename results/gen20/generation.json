@@ -1,0 +1,57 @@
+{
+  "median_material_iou": {
+    "edit": {
+      "generated": 0.898578746313742,
+      "reopened": 0.9019480224870903,
+      "rule": 0.8366563742064093
+    },
+    "preserve": {
+      "generated": 0.8899428888069874,
+      "reopened": 0.9155434065866279,
+      "rule": 0.759281725520452
+    }
+  },
+  "native_states": 6,
+  "operations_and_mean_errors": {
+    "points": {
+      "anchor_mae_mm": 1.1005599205547443,
+      "edit_correct": 60,
+      "familiar_edit_correct": 60,
+      "follows_wrong_words": 60,
+      "no_words_match_edit": 0,
+      "preserve_correct": 60,
+      "radial_mae_mm": 0.7668386357441773,
+      "rule_preserve_correct": 60,
+      "wrong_words_match_edit": 0
+    },
+    "points+views": {
+      "anchor_mae_mm": 1.2820734452782525,
+      "edit_correct": 60,
+      "familiar_edit_correct": 60,
+      "follows_wrong_words": 60,
+      "no_words_match_edit": 0,
+      "preserve_correct": 60,
+      "radial_mae_mm": 0.8206760255178664,
+      "rule_preserve_correct": 60,
+      "wrong_words_match_edit": 0
+    },
+    "views": {
+      "anchor_mae_mm": 1.6583809518145667,
+      "edit_correct": 60,
+      "familiar_edit_correct": 60,
+      "follows_wrong_words": 60,
+      "no_words_match_edit": 0,
+      "preserve_correct": 60,
+      "radial_mae_mm": 0.9019882048357154,
+      "rule_preserve_correct": 58,
+      "wrong_words_match_edit": 0
+    }
+  },
+  "reopened_steps": 12,
+  "scope": "Synthetic held-out harmonic families and phrase combinations. Every requested edit changes topology. Wrong words specify the third operation. Generated and rule IoU use triangulated recipes on 64 squared scanlines. Reopened STEP IoU covers the first six sources per task. Native states cover initial and taller edits of the first three changed outputs when enabled.",
+  "sources": 60,
+  "test_harmonics": [
+    3,
+    5
+  ]
+}

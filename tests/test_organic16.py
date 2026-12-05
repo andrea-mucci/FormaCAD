@@ -34,6 +34,34 @@ class Mesh(unittest.TestCase):
         self.assertTrue(np.allclose(np.max(abs(a["points_mm"] - 0.5), axis=1), 0.5))
         self.assertTrue(np.allclose(((a["points_mm"] - 0.5) * a["normals"]).sum(1), 0.5))
 
+    def test_depth_preserves_front_across_batches(self):
+        tri = demo.pod(3)
+        meta = mesh.inspect(tri)[0]
+        depth, mask, pitch = mesh.depth_views(tri, meta)
+        reverse = mesh.depth_views(tri[::-1], meta)
+        np.testing.assert_array_equal(reverse[0], depth)
+        np.testing.assert_array_equal(reverse[1], mask)
+        self.assertEqual(reverse[2], pitch)
+        # Compare the batched projection with independent per-face projections.
+        projected = np.roll(tri - np.asarray(meta["center_mm"]), -1, axis=2)
+        expected = np.full((mesh.SIDE, mesh.SIDE), -np.inf)
+        row, col = np.indices(expected.shape)
+        xx = (col - (mesh.SIDE - 1) / 2) * pitch
+        yy = (row - (mesh.SIDE - 1) / 2) * pitch
+        for first, second, third in projected:
+            a, b, c = second - first
+            d, e, f = third - first
+            det = a * e - b * d
+            if abs(det) < 1e-14 * pitch * pitch:
+                continue
+            x, y, z = first
+            u = ((xx - x) * e - (yy - y) * d) / det
+            v = ((yy - y) * a - (xx - x) * b) / det
+            inside = (u >= -1e-10) & (v >= -1e-10) & (u + v <= 1 + 1e-10)
+            expected[inside] = np.maximum(expected[inside], (z + u * c + v * f)[inside])
+        np.testing.assert_array_equal(mask[0], np.isfinite(expected))
+        np.testing.assert_allclose(depth[0][mask[0]], expected[mask[0]], atol=1e-6)
+
     def test_bad_geometry(self):
         t = demo.pod(3)
         for invalid in [

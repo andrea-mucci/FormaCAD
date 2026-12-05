@@ -172,28 +172,36 @@ def depth_views(tri, meta):
     depth = np.full((3, SIDE, SIDE), -np.inf)
     budget = 20_000_000
     for axis, plane in enumerate(depth):
-        projected = np.roll(centered, -(axis + 1), axis=2).copy()
-        projected[:, :, :2] = projected[:, :, :2] / pitch + (SIDE - 1) / 2
-        for t in projected:
-            x, y, z = t[0]
-            a, b, c = t[1] - t[0]
-            d, e, f = t[2] - t[0]
+        # Bound intermediate allocations even when many triangles span the entire image.
+        for start in range(0, len(centered), 64):
+            projected = np.roll(centered[start : start + 64], -(axis + 1), axis=2)
+            projected[:, :, :2] = projected[:, :, :2] / pitch + (SIDE - 1) / 2
+            first, second, third = projected.transpose(1, 0, 2)
+            x, y, z = first.T
+            a, b, c = (second - first).T
+            d, e, f = (third - first).T
             det = a * e - b * d
-            if abs(det) < 1e-14:
-                continue
-            i, j = np.ceil(t[:, :2].min(0)).astype(int)
-            k, end_y = np.floor(t[:, :2].max(0)).astype(int) + 1
-            if i >= k or j >= end_y:
-                continue
-            budget -= (k - i) * (end_y - j)
+            lo = np.ceil(projected[:, :, :2].min(1)).astype(int).clip(0, SIDE)
+            hi = (np.floor(projected[:, :, :2].max(1)).astype(int) + 1).clip(0, SIDE)
+            size = hi - lo
+            count = size.prod(1)
+            count[np.abs(det) < 1e-14] = 0
+            total = int(count.sum())
+            budget -= total
             check(budget >= 0, "depth raster work limit")
-            dx = np.arange(i, k) - x
-            dy = np.arange(j, end_y)[:, None] - y
-            u = (dx * e - dy * d) / det
-            v = (dy * a - dx * b) / det
+            if not total:
+                continue
+            # Flatten each bounding rectangle in row order, retaining its triangle index.
+            i = np.repeat(np.arange(len(count)), count)
+            offset = np.arange(total) - (count.cumsum() - count)[i]
+            col = lo[i, 0] + offset % size[i, 0]
+            row = lo[i, 1] + offset // size[i, 0]
+            dx, dy = col - x[i], row - y[i]
+            u = (dx * e[i] - dy * d[i]) / det[i]
+            v = (dy * a[i] - dx * b[i]) / det[i]
             inside = (u >= -1e-10) & (v >= -1e-10) & (u + v <= 1 + 1e-10)
-            tile = plane[j:end_y, i:k]
-            np.maximum(tile, np.where(inside, z + u * c + v * f, -np.inf), out=tile)
+            values = z[i] + u * c[i] + v * f[i]
+            np.maximum.at(plane, (row[inside], col[inside]), values[inside])
         check(np.isfinite(plane).any(), "empty depth view at current resolution")
     mask = np.isfinite(depth)
     return np.where(mask, depth, 0).astype("<f4"), mask, float(pitch)

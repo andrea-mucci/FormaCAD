@@ -17,9 +17,16 @@ def main(root):
     for j, family in enumerate([r["outer"], *r["openings"]]):
         sections = []
         for ring, t in zip(family, r["levels"][r["floor_index"] if j else 0 :]):
-            p = doc.addObject("Part::Polygon", "Opening" if j else "Outer")
-            p.Nodes = [App.Vector(float(x), float(y), 0) for x, y in ring]
-            p.Close = True
+            name = "Opening" if j else "Outer"
+            if r["schema"] == "formacad.circle-loft20.v1":
+                p = doc.addObject("Part::Circle", name)
+                x, y, radius = map(float, ring)
+                p.Radius = radius
+                p.Placement = App.Placement(App.Vector(x, y, 0), App.Rotation())
+            else:
+                p = doc.addObject("Part::Polygon", name)
+                p.Nodes = [App.Vector(float(x), float(y), 0) for x, y in ring]
+                p.Close = True
             p.setExpression("Placement.Base.z", f"Dimensions.Height * {float(t):.17g}")
             p.Visibility = False
             sections.append(p)

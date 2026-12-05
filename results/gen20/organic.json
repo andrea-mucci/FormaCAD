@@ -1,0 +1,135 @@
+{
+  "rows": [
+    {
+      "checks": {
+        "gen19": {
+          "frame": "local",
+          "levels": 10,
+          "method": "corner simplification",
+          "native": [
+            {
+              "height_factor": 1,
+              "name": "initial",
+              "volume_mm3": 5545.830232925016
+            },
+            {
+              "height_factor": 1.05,
+              "name": "taller",
+              "volume_mm3": 5823.121744571268
+            }
+          ],
+          "openings": 1,
+          "original_history_recovered": false,
+          "step_reopened": true,
+          "volume_mm3": 5545.830232925029
+        },
+        "gen20": {
+          "frame": "local",
+          "levels": 37,
+          "method": "adaptive fitted circles",
+          "native": [
+            {
+              "height_factor": 1,
+              "name": "initial",
+              "volume_mm3": 5574.64180791782
+            },
+            {
+              "height_factor": 1.05,
+              "name": "taller",
+              "volume_mm3": 5853.373898313768
+            }
+          ],
+          "openings": 1,
+          "original_history_recovered": false,
+          "step_reopened": true,
+          "volume_mm3": 5574.641807917056
+        }
+      },
+      "kind": "neck",
+      "scores": {
+        "gen19": {
+          "extra_fraction": 0.1931454225515851,
+          "extra_mm3": 1076.790997680859,
+          "iou": 0.6719795134244383,
+          "missing_fraction": 0.1982307195091901,
+          "missing_mm3": 1105.141666892398,
+          "source_mm3": 5575.027269379219
+        },
+        "gen20": {
+          "extra_fraction": 0.0021959152095206167,
+          "extra_mm3": 12.24228717432202,
+          "iou": 0.995594570119522,
+          "missing_fraction": 0.0022191886214363403,
+          "missing_mm3": 12.372037080403674,
+          "source_mm3": 5575.027269379219
+        }
+      }
+    },
+    {
+      "checks": {
+        "gen19": {
+          "frame": "local",
+          "levels": 10,
+          "method": "shared rays",
+          "native": [
+            {
+              "height_factor": 1,
+              "name": "initial",
+              "volume_mm3": 5543.32029115477
+            },
+            {
+              "height_factor": 1.05,
+              "name": "taller",
+              "volume_mm3": 5820.4863057124685
+            }
+          ],
+          "openings": 1,
+          "original_history_recovered": false,
+          "step_reopened": true,
+          "volume_mm3": 5543.320291154726
+        },
+        "gen20": {
+          "frame": "local",
+          "levels": 10,
+          "method": "adaptive compensated polygons",
+          "native": [
+            {
+              "height_factor": 1,
+              "name": "initial",
+              "volume_mm3": 5628.302739828791
+            },
+            {
+              "height_factor": 1.05,
+              "name": "taller",
+              "volume_mm3": 5909.717876820247
+            }
+          ],
+          "openings": 1,
+          "original_history_recovered": false,
+          "step_reopened": true,
+          "volume_mm3": 5628.302739828484
+        }
+      },
+      "kind": "petals",
+      "scores": {
+        "gen19": {
+          "extra_fraction": 0.21446089450387681,
+          "extra_mm3": 1196.9575340767676,
+          "iou": 0.640850105948003,
+          "missing_fraction": 0.22171260708748414,
+          "missing_mm3": 1237.4310760340925,
+          "source_mm3": 5581.239119820654
+        },
+        "gen20": {
+          "extra_fraction": 0.11563776406255598,
+          "extra_mm3": 645.4020125145282,
+          "iou": 0.803456869411364,
+          "missing_fraction": 0.10363317468920494,
+          "missing_mm3": 578.4015286865981,
+          "source_mm3": 5581.239119820652
+        }
+      }
+    }
+  ],
+  "scope": "Project-generated shape approximations on a common 160 by 160 scanline grid. Both methods request nine sections and 32 sides. The adaptive circle branch can use more levels."
+}

@@ -36,18 +36,30 @@ def intersects(a, b, same=False):
     return hits.any()
 
 
+CIRCLES = "formacad.circle-loft20.v1"
+
+
+def circle_wire(row, z):
+    x, y, r = map(float, row)
+    return cq.Wire.makeCircle(r, (x, y, float(z)), (0, 0, 1))
+
+
 def validate(r):
-    check(isinstance(r, dict) and r.get("schema") == "formacad.loft19.v1", "invalid recipe")
+    check(
+        isinstance(r, dict) and r.get("schema") in ("formacad.loft19.v1", CIRCLES), "invalid recipe"
+    )
+    circles = r["schema"] == CIRCLES
     h = r.get("height_mm")
     idx = r.get("floor_index")
     check(
-        type(h) in (float, int) and 0.01 <= h <= 10000 and type(idx) is int and idx in (0, 1),
+        type(h) in (float, int) and 0.01 <= h <= 10000 and type(idx) is int and idx >= 0,
         "invalid height or floor",
     )
     levels = np.asarray(r.get("levels"), dtype=float)
     check(
         levels.ndim == 1
-        and 2 <= len(levels) <= 18
+        and 2 <= len(levels) <= (66 if circles else 18)
+        and idx <= len(levels) - 2
         and levels[0] == 0
         and levels[-1] == 1
         and np.all(np.diff(levels) * h > 1e-5),
@@ -58,6 +70,17 @@ def validate(r):
     families = []
     for j, raw in enumerate([r.get("outer"), *holes]):
         p = np.asarray(raw, dtype=float)
+        if circles:
+            check(
+                p.shape == (len(levels) - (idx if j else 0), 3)
+                and len(p) >= 2
+                and np.isfinite(p).all()
+                and np.abs(p).max() <= 10000
+                and np.min(p[:, 2]) > 1e-5,
+                "invalid circular sections",
+            )
+            families.append(p)
+            continue
         check(
             p.ndim == 3
             and p.shape[0] == len(levels) - (idx if j else 0)
@@ -76,6 +99,15 @@ def validate(r):
                 "degenerate or crossing ring",
             )
         families.append(p)
+    if circles:
+        check(len(holes) <= 1, "only one circular opening supported")
+        if holes:
+            outer, inner = families[0][idx:], families[1]
+            clearance = (
+                outer[:, 2] - inner[:, 2] - np.linalg.norm(outer[:, :2] - inner[:, :2], axis=1)
+            )
+            check(np.min(clearance) > 1e-5, "opening crosses circular boundary")
+        return families
     for i, outer in enumerate(families[0][idx:]):
         for j, hole in enumerate(families[1:]):
             q = hole[i]
@@ -98,7 +130,9 @@ def body(r):
     for j, family in enumerate(families):
         z = levels[r["floor_index"] if j else 0 :]
         wires = [
-            cq.Wire.makePolygon([(float(x), float(y), float(h)) for x, y in ring], close=True)
+            circle_wire(ring, h)
+            if r["schema"] == CIRCLES
+            else cq.Wire.makePolygon([(float(x), float(y), float(h)) for x, y in ring], close=True)
             for ring, h in zip(family, z)
         ]
         part = cq.Solid.makeLoft(wires, ruled=True)

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>FormaCAD · Material sections</title>
+<style>
+body{font:16px/1.5 system-ui;background:#f7f6f0;color:#18343b;max-width:1100px;margin:3em auto;padding:0 4%}
+header{font-size:.8rem;letter-spacing:.16em;font-weight:700}h1{font:clamp(2em,5vw,3.4em) Georgia;margin:.2em 0}
+section,main{display:flex;gap:1em;flex-wrap:wrap}section{align-items:end;margin:1.3em 0}label{display:grid;gap:.3em}
+select,input{font:inherit;padding:.45em;accent-color:#106c66}label:last-child{flex:auto;min-width:170px}
+figure{flex:1;min-width:min(100%,290px);margin:0}canvas{width:100%;background:#fff;image-rendering:pixelated}
+figcaption{font-weight:600;margin-bottom:.4em}strong{padding:.22em .55em;color:white}p{max-width:78ch}
+</style>
+<header>FORMACAD / GEN-20 &nbsp; · &nbsp; PRIVATE</header><h1>Where the material changed</h1>
+<p>Move the section up or down through the source. Switch reconstructions to see where walls shifted, cavities filled or openings changed.</p>
+<section><label>Object<select id="object"></select></label><label>Compare with<select id="method"></select></label><label>Height above source base <output id="height"></output><input id="level" type="range" min="0" max="60" value="30"></label></section>
+<main><figure><figcaption>Source cross-section</figcaption><canvas id="source"></canvas></figure>
+<figure><figcaption>Material overlay</figcaption><canvas id="overlay"></canvas></figure></main>
+<section><strong style="background:#126760">Shared</strong><strong style="background:#b44a15">Missing</strong><strong style="background:#6546aa">Added</strong><b id="score"></b></section>
+<p id="scale"></p><p>These sampled sections can miss thin details. Overlap here measures one layer. Intentional edits can lower it. Use the benchmark report for volume comparisons.</p><small id="credit"></small>
+<script>
+const d=/*DATA*/,n=d.side,$=id=>document.getElementById(id);
+function options(node,names){node.replaceChildren();for(const name of names){const o=document.createElement('option');o.textContent=name;node.append(o)}}
+function mask(s){const raw=atob(s),m=new Uint8Array(n*n),v=i=>raw.charCodeAt(i)+256*raw.charCodeAt(i+1);for(let i=0;i<raw.length;i+=6){let y=n*v(i);m.fill(1,y+v(i+2),y+v(i+4))}return m}
+function paint(id,m){const c=$(id);c.width=c.height=n;const ctx=c.getContext('2d'),p=ctx.createImageData(n,n),colors=[[255,255,255,255],[180,74,21,255],[101,70,170,255],[18,103,96,255]];m.forEach((v,i)=>p.data.set(colors[v],4*i));ctx.putImageData(p,0,0)}
+function draw(){const c=d.cases[$('object').selectedIndex],i=+$('level').value,a=mask(c.layers.Source[i]),b=mask(c.layers[$('method').value][i]);let common=0,total=0;
+ const m=a.map((v,j)=>{const x=v+2*b[j];if(x)total++;if(x===3)common++;return x});
+ paint('source',a.map(v=>3*v));paint('overlay',m);
+ $('height').textContent=c.z[i].toFixed(2)+' mm';$('score').textContent=total?(100*common/total).toFixed(1)+'% section overlap':'Empty section';
+ $('scale').textContent='Both panels span '+c.width.toFixed(2)+' mm. Each pixel represents '+(c.width/n).toFixed(3)+' mm.';
+ $('credit').textContent=c.credit}
+function change(){options($('method'),Object.keys(d.cases[$('object').selectedIndex].layers).filter(k=>k!=='Source'));draw()}
+options($('object'),d.cases.map(c=>c.name));$('object').onchange=change;$('method').onchange=$('level').oninput=draw;change()
+</script></html>

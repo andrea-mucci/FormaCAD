@@ -15,7 +15,7 @@ Choose a fresh directory each time. Omit `--native` for CadQuery and STEP alone.
 
 Open part.FCStd and change Dimensions.Height. Every section elevation tracks that height. Expand the loft and edit a polygon’s Nodes to move an individual contour. Recheck wall clearance, shape validity and fit after edits. The exported model is in the local section frame. To restore a local point to the source frame, add source.origin_in_permuted_mm and assign those three coordinates back to the source axes in source.local_order.
 
-The recipe stores ordered outer XY polygons and up to two matching series of opening polygons. Each series can shift, taper or change outline independently. The levels array specifies normalized elevations. A floor_index of zero carries openings through the bottom. With a floor, the openings start at level one. Change levels[1] to adjust that floor while retaining increasing heights. The original mesh remains unchanged.
+The recipe stores ordered outer XY polygons and up to two matching series of opening polygons. Each series can shift, taper or change outline independently. The levels array specifies normalized elevations. A floor_index of zero carries openings through the bottom. Gen-19 fits start a blind opening at level one. The updated builder accepts any shared floor_index with at least two remaining opening levels. Change the corresponding level to adjust that floor while retaining increasing heights. The original mesh remains unchanged.
 
 ## Supported shapes
 

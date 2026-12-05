@@ -2,6 +2,12 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-20 guide](GEN20.md)** · [Neural CAD generation](GENERATE20.md) · [Adaptive organic reconstruction](ORGANIC20.md)
+
+Gen-20 turns point samples, depth maps and short edit requests into editable section lofts. With a full mesh it can preserve measured contours, recover thin circular walls and compare reconstructed sections. An optional PrusaSlicer dry run checks layer coverage.
+
+## Gen-19
+
 **[Gen-19 guide](GEN19.md)** · [Editable sections and cavities](LOFT19.md) · [Shared multimodal transformer](UNIFIED19.md) · [Native Boolean histories](HISTORY19.md)
 
 Gen-19 adds asymmetric mesh reconstruction, private offline shape search and six-direction print screening. The retrieval model understands a small geometric vocabulary. Editable reconstruction and native operation prediction remain separate tools.
