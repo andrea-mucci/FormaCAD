@@ -25,6 +25,7 @@ def read_release(root):
     for row in rows.values():
         o.validate(row)
         check(row["split"] == "train", "only development train pools are eligible")
+        check(row.get("intended_use") != "evaluation_only", "evaluation-only release")
         check(row["rights"]["license"] in ("CC0 1.0", "CC BY 4.0"), "unsupported mesh license")
         check(
             not any(x in row["source"].lower() for x in ("printables.com", "grabcad.com")),

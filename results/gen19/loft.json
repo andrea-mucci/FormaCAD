@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "checks": {
+        "frame": "local",
+        "native": [
+          {
+            "height_factor": 1,
+            "name": "initial",
+            "volume_mm3": 11064.962330648319
+          },
+          {
+            "height_factor": 1.05,
+            "name": "taller",
+            "volume_mm3": 11618.21044718073
+          }
+        ],
+        "openings": 0,
+        "original_history_recovered": false,
+        "step_reopened": true,
+        "volume_mm3": 11064.962330648319
+      },
+      "errors": {
+        "gen18": {
+          "extra_fraction": 0.8747310104243824,
+          "extra_mm3": 9882.381132240625,
+          "iou": 0.5007188778719283,
+          "missing_fraction": 0.06128679214859697,
+          "missing_mm3": 692.3950690750146,
+          "source_mm3": 11297.6229429046
+        },
+        "gen19": {
+          "extra_fraction": 7.519683138880278e-05,
+          "extra_mm3": 0.8495454475318669,
+          "iou": 0.9793468986852318,
+          "missing_fraction": 0.0205794575311565,
+          "missing_mm3": 232.49895155652447,
+          "source_mm3": 11297.622942904598
+        }
+      },
+      "kind": "solid"
+    },
+    {
+      "checks": {
+        "frame": "local",
+        "native": [
+          {
+            "height_factor": 1,
+            "name": "initial",
+            "volume_mm3": 7738.75486408596
+          },
+          {
+            "height_factor": 1.05,
+            "name": "taller",
+            "volume_mm3": 8125.6926072902625
+          }
+        ],
+        "openings": 1,
+        "original_history_recovered": false,
+        "step_reopened": true,
+        "volume_mm3": 7738.754864085951
+      },
+      "errors": {
+        "gen18": {
+          "extra_fraction": 1.2154112490311213,
+          "extra_mm3": 9614.320700861655,
+          "iou": 0.3683804218553536,
+          "missing_fraction": 0.1838858694988196,
+          "missing_mm3": 1454.600426915398,
+          "source_mm3": 7910.343686983166
+        },
+        "gen19": {
+          "extra_fraction": 0.008934915323567265,
+          "extra_mm3": 70.67825102350949,
+          "iou": 0.9617696889587444,
+          "missing_fraction": 0.029636980309635564,
+          "missing_mm3": 234.43870009357016,
+          "source_mm3": 7910.3436869831685
+        }
+      },
+      "kind": "cup"
+    },
+    {
+      "checks": {
+        "frame": "local",
+        "native": [
+          {
+            "height_factor": 1,
+            "name": "initial",
+            "volume_mm3": 9711.637299397718
+          },
+          {
+            "height_factor": 1.05,
+            "name": "taller",
+            "volume_mm3": 10197.21916436759
+          }
+        ],
+        "openings": 1,
+        "original_history_recovered": false,
+        "step_reopened": true,
+        "volume_mm3": 9711.637299397715
+      },
+      "errors": {
+        "gen18": {
+          "extra_fraction": 0.8459138065453303,
+          "extra_mm3": 8385.679633931233,
+          "iou": 0.4732747391565209,
+          "missing_fraction": 0.12637562470183825,
+          "missing_mm3": 1252.781895847627,
+          "source_mm3": 9913.160855215177
+        },
+        "gen19": {
+          "extra_fraction": 0.003254562749681125,
+          "extra_mm3": 32.2630040509804,
+          "iou": 0.9733684976441428,
+          "missing_fraction": 0.02346361350171137,
+          "missing_mm3": 232.59857488706348,
+          "source_mm3": 9913.160855215177
+        }
+      },
+      "kind": "through"
+    }
+  ],
+  "scope": "Synthetic shape recovery. Gen18 uses sampled points and Gen19 uses full triangles. Estimated volumes on 160 squared scanlines.",
+  "sealed_refused": true
+}

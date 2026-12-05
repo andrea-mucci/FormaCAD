@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FormaCAD · Shape search</title>
+<style>
+body{margin:3vw auto;padding:0 4vw;max-width:1220px;background:#f5f4ee;color:#122c32;font:16px/1.5 system-ui}
+h1{font:clamp(32px,5vw,56px) Georgia;margin:.25em 0}p{max-width:74ch}
+small,label{display:block;font-size:.86rem}header{letter-spacing:.16em;font-weight:bold;color:#18685d}
+section{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:1rem 0}
+button,select,input{font:inherit;border:1px solid #668683;background:white;color:inherit;border-radius:6px;padding:.45em}
+button{background:#165c54;color:white;cursor:pointer}button:disabled{opacity:.45}
+main{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+article{background:white;padding:16px;border-radius:12px;overflow-wrap:anywhere}
+canvas{width:33%;background:#122c32}a{color:#145953}h2{font-size:1rem}summary{cursor:pointer}
+</style>
+<header>FORMACAD / 19 &nbsp; · &nbsp; PRIVATE</header><h1>Find related shapes</h1>
+<p>Search by four shape properties or choose a reference below. Each result shows three depth views. Scores compare the query with the views, and higher means closer. Names only filter the list. The words describe coarse geometry and may have little influence when combined with a reference.</p>
+<section id="controls"></section>
+<section><label>Search mode<br><select id="mode"><option>Shape words</option><option disabled>Reference points</option><option disabled>Points and words</option></select></label>
+<label>Filter by name, ID or creator<br><input id="filter" type="search"></label><button id="clear">Reset</button></section>
+<p id="ref"></p><section><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></section>
+<main id="grid"></main><p>Local exploration only. This mixed collection includes training examples and related components. Scores are neither probabilities nor held-out results. Source links open online. Keep the accompanying license records.</p>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id);
+function add(parent,tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;parent.append(e);return e}
+const fields=data.groups.map((g,i)=>{let l=add($('controls'),'label',['Plan proportions','Thickness','Radial variation','Outer reach'][i]);add(l,'br');let s=add(l,'select');g.forEach(w=>add(s,'option',w));s.onchange=resetPage;return s});
+let ref=null,start=0;
+function resetPage(){start=0;show()}
+function fused(r,k,n){let raw=atob(r.fused);return Array.from({length:n},(_,i)=>{let j=2*(k*n+i),v=raw.charCodeAt(j)+256*raw.charCodeAt(j+1);return (v>=32768?v-65536:v)/32767})}
+function paint(a,src){let c=add(a,'canvas');c.width=c.height=64;let ctx=c.getContext('2d'),p=ctx.createImageData(64,64);Array.from(atob(src),(b,i)=>{let v=b.charCodeAt(0);if(v)p.data.set([50+.7*v,118+.5*v,122+.45*v,255],4*i)});ctx.putImageData(p,0,0)}
+function show(){
+ const mode=$('mode').selectedIndex,k=fields.reduce((v,s)=>3*v+s.selectedIndex,0),text=data.queries[k];
+ const q=mode===0?text:mode===1?ref.point:fused(ref,k,text.length),filter=$('filter').value.toLowerCase();
+ fields.forEach(s=>s.disabled=mode===1);
+ $('ref').textContent=mode?'Reference · '+ref.name+' · excluded from results':'Searching all depth views';
+ const rows=data.items.filter(r=>(!mode||r!==ref)&&[r.name,r.id,r.credit].join(' ').toLowerCase().includes(filter)).map(r=>[r,r.view.reduce((v,x,i)=>v+x*q[i],0)/Math.hypot(...q)]).sort((a,b)=>b[1]-a[1]);
+ $('count').textContent=(rows.length?start+1:0)+'–'+Math.min(rows.length,start+24)+' of '+rows.length;
+ $('prev').disabled=!start;$('next').disabled=start+24>=rows.length;$('grid').replaceChildren();
+ for(const [r,score] of rows.slice(start,start+24)){
+ let a=add($('grid'),'article');add(a,'small','Similarity  '+score.toFixed(4));add(a,'h2',r.name);r.pictures.forEach(p=>paint(a,p));
+ add(a,'p',r.attributes.map((v,i)=>data.groups[i][v]).join(' · '));add(a,'small',r.credit+' · '+r.license);
+ let b=add(a,'button','Use as reference');b.onclick=()=>{ref=r;fields.forEach((s,i)=>s.selectedIndex=r.attributes[i]);for(let o of $('mode').options)o.disabled=false;$('mode').selectedIndex=1;resetPage();$('mode').focus()};
+ let d=add(a,'details');add(d,'summary','Source and processing');add(d,'small',r.id);add(d,'p',r.changes);
+ if(/^https:\/\//i.test(r.source)){let l=add(d,'a','Open source listing');l.href=r.source;l.target='_blank';l.rel='noopener noreferrer'}
+ }}
+$('prev').onclick=()=>{start-=24;show()};$('next').onclick=()=>{start+=24;show()};
+$('filter').oninput=$('mode').onchange=resetPage;$('clear').onclick=()=>location.reload();show();
+</script></html>
