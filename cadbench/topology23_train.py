@@ -82,6 +82,12 @@ def example(index, split):
             break
     else:
         raise ValueError("disconnected grid")
+    return render(solid, v, rng, family)
+
+
+def render(solid, v, rng, family):
+    """Render an implicit field and its connected 62 cubed occupancy grid."""
+    u = (np.arange(62) + 0.5) / 62
     # Sample exposed faces. Smoothed outward normals reduce stair-step artifacts.
     pad = np.pad(v, 1)
     normals = -np.stack(np.gradient(ndi.gaussian_filter(pad.astype(float), 1)), axis=-1)[

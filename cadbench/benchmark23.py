@@ -13,7 +13,7 @@ from . import learn18_data, loft19_eval, organic16 as o, recovery23
 from .organic16_mesh import check, inspect
 
 
-def release(root):
+def release(root, *, per_project=False):
     rows = o.inventory(root / "inventory.jsonl")
     summary = json.loads((root / "bounded/summary.json").read_text())
     check(summary["inventory_sha256"] == o.digest_lines(rows), "changed inventory")
@@ -36,10 +36,17 @@ def release(root):
         and n
         == summary["accepted"]
         == len(rows)
-        == len({r["project_id"] for r, _ in records})
+        == len({r["asset_id"] for r, _ in records})
         == len({fp for _, fp in records}),
         "need complete distinct projects and meshes",
     )
+    if per_project:
+        # Select by identity before opening geometry or computing any score.
+        first = {}
+        for item in sorted(records, key=lambda x: o.digest(x[0]["asset_id"].encode())):
+            first.setdefault(item[0]["project_id"], item)
+        return list(first.values())
+    check(len({r["project_id"] for r, _ in records}) == n, "need distinct projects")
     return records
 
 

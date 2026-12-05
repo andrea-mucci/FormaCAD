@@ -1,0 +1,1629 @@
+{
+  "geometry": {
+    "parent_primary": {
+      "correct": 60,
+      "failed": 0,
+      "mean_iou": 0.9412817653177447
+    },
+    "parent_primary_corrected": {
+      "correct": 60,
+      "failed": 0,
+      "mean_iou": 0.9597065347027925
+    },
+    "primary": {
+      "correct": 60,
+      "failed": 0,
+      "mean_iou": 0.9419488894542044
+    },
+    "primary_corrected": {
+      "correct": 60,
+      "failed": 0,
+      "mean_iou": 0.96011888686183
+    }
+  },
+  "parameters": 117936,
+  "regression": {
+    "agreement": {
+      "current": {
+        "asked": 1016,
+        "asked_for_scale": 46,
+        "correct_scale_requests": 46,
+        "disagreements": 231,
+        "edits": 384,
+        "models": 3,
+        "proposed_correct": 184,
+        "proposed_wrong": 0,
+        "trials": 1200
+      },
+      "parent": {
+        "asked": 1014,
+        "asked_for_scale": 46,
+        "correct_scale_requests": 46,
+        "disagreements": 231,
+        "edits": 384,
+        "models": 3,
+        "proposed_correct": 186,
+        "proposed_wrong": 0,
+        "trials": 1200
+      }
+    },
+    "designs": 60,
+    "language": {
+      "parent_primary": {
+        "action_correct": 1018,
+        "appropriate_abstentions": 769,
+        "ask_expected": 816,
+        "asked_for_scale": 55,
+        "correct_scale_requests": 55,
+        "edit_action_correct": 306,
+        "edits": 384,
+        "intent_correct": 882,
+        "proposed_correct": 215,
+        "proposed_wrong": 65,
+        "trials": 1200
+      },
+      "parent_repeat_2": {
+        "action_correct": 1056,
+        "appropriate_abstentions": 814,
+        "ask_expected": 816,
+        "asked_for_scale": 105,
+        "correct_scale_requests": 95,
+        "edit_action_correct": 363,
+        "edits": 384,
+        "intent_correct": 1076,
+        "proposed_correct": 256,
+        "proposed_wrong": 2,
+        "trials": 1200
+      },
+      "parent_repeat_3": {
+        "action_correct": 1080,
+        "appropriate_abstentions": 791,
+        "ask_expected": 816,
+        "asked_for_scale": 72,
+        "correct_scale_requests": 60,
+        "edit_action_correct": 325,
+        "edits": 384,
+        "intent_correct": 965,
+        "proposed_correct": 254,
+        "proposed_wrong": 34,
+        "trials": 1200
+      },
+      "primary": {
+        "action_correct": 1020,
+        "appropriate_abstentions": 770,
+        "ask_expected": 816,
+        "asked_for_scale": 55,
+        "correct_scale_requests": 55,
+        "edit_action_correct": 307,
+        "edits": 384,
+        "intent_correct": 881,
+        "proposed_correct": 212,
+        "proposed_wrong": 60,
+        "trials": 1200
+      },
+      "repeat_2": {
+        "action_correct": 1057,
+        "appropriate_abstentions": 815,
+        "ask_expected": 816,
+        "asked_for_scale": 105,
+        "correct_scale_requests": 95,
+        "edit_action_correct": 361,
+        "edits": 384,
+        "intent_correct": 1076,
+        "proposed_correct": 255,
+        "proposed_wrong": 1,
+        "trials": 1200
+      },
+      "repeat_3": {
+        "action_correct": 1079,
+        "appropriate_abstentions": 791,
+        "ask_expected": 816,
+        "asked_for_scale": 72,
+        "correct_scale_requests": 60,
+        "edit_action_correct": 325,
+        "edits": 384,
+        "intent_correct": 961,
+        "proposed_correct": 256,
+        "proposed_wrong": 34,
+        "trials": 1200
+      }
+    },
+    "phrases": 20
+  },
+  "topology": {
+    "novel": {
+      "gen23": {
+        "all": {
+          "correct_components": 1011,
+          "correct_holes": 880,
+          "correct_sections": 837,
+          "designs": 150,
+          "exact_designs": 25
+        },
+        "families": {
+          "fork": {
+            "correct_components": 235,
+            "correct_holes": 243,
+            "correct_sections": 219,
+            "designs": 50,
+            "exact_designs": 0
+          },
+          "handle": {
+            "correct_components": 398,
+            "correct_holes": 368,
+            "correct_sections": 366,
+            "designs": 50,
+            "exact_designs": 25
+          },
+          "prongs": {
+            "correct_components": 378,
+            "correct_holes": 269,
+            "correct_sections": 252,
+            "designs": 50,
+            "exact_designs": 0
+          }
+        }
+      },
+      "no_count_bias": {
+        "all": {
+          "correct_components": 1169,
+          "correct_holes": 1005,
+          "correct_sections": 985,
+          "designs": 150,
+          "exact_designs": 22
+        },
+        "families": {
+          "fork": {
+            "correct_components": 387,
+            "correct_holes": 362,
+            "correct_sections": 356,
+            "designs": 50,
+            "exact_designs": 9
+          },
+          "handle": {
+            "correct_components": 388,
+            "correct_holes": 344,
+            "correct_sections": 332,
+            "designs": 50,
+            "exact_designs": 13
+          },
+          "prongs": {
+            "correct_components": 394,
+            "correct_holes": 299,
+            "correct_sections": 297,
+            "designs": 50,
+            "exact_designs": 0
+          }
+        }
+      },
+      "no_previous_pair": {
+        "all": {
+          "correct_components": 1186,
+          "correct_holes": 1158,
+          "correct_sections": 1145,
+          "designs": 150,
+          "exact_designs": 102
+        },
+        "families": {
+          "fork": {
+            "correct_components": 392,
+            "correct_holes": 392,
+            "correct_sections": 384,
+            "designs": 50,
+            "exact_designs": 35
+          },
+          "handle": {
+            "correct_components": 398,
+            "correct_holes": 376,
+            "correct_sections": 374,
+            "designs": 50,
+            "exact_designs": 29
+          },
+          "prongs": {
+            "correct_components": 396,
+            "correct_holes": 390,
+            "correct_sections": 387,
+            "designs": 50,
+            "exact_designs": 38
+          }
+        }
+      },
+      "points": {
+        "all": {
+          "correct_components": 1010,
+          "correct_holes": 943,
+          "correct_sections": 844,
+          "designs": 150,
+          "exact_designs": 24
+        },
+        "families": {
+          "fork": {
+            "correct_components": 241,
+            "correct_holes": 289,
+            "correct_sections": 213,
+            "designs": 50,
+            "exact_designs": 0
+          },
+          "handle": {
+            "correct_components": 395,
+            "correct_holes": 366,
+            "correct_sections": 362,
+            "designs": 50,
+            "exact_designs": 23
+          },
+          "prongs": {
+            "correct_components": 374,
+            "correct_holes": 288,
+            "correct_sections": 269,
+            "designs": 50,
+            "exact_designs": 1
+          }
+        }
+      },
+      "points_proxy": {
+        "all": {
+          "correct_components": 1160,
+          "correct_holes": 1180,
+          "correct_sections": 1142,
+          "designs": 150,
+          "exact_designs": 102
+        },
+        "families": {
+          "fork": {
+            "correct_components": 391,
+            "correct_holes": 398,
+            "correct_sections": 389,
+            "designs": 50,
+            "exact_designs": 39
+          },
+          "handle": {
+            "correct_components": 377,
+            "correct_holes": 388,
+            "correct_sections": 366,
+            "designs": 50,
+            "exact_designs": 25
+          },
+          "prongs": {
+            "correct_components": 392,
+            "correct_holes": 394,
+            "correct_sections": 387,
+            "designs": 50,
+            "exact_designs": 38
+          }
+        }
+      },
+      "primary_both": {
+        "all": {
+          "correct_components": 1185,
+          "correct_holes": 1106,
+          "correct_sections": 1091,
+          "designs": 150,
+          "exact_designs": 72
+        },
+        "families": {
+          "fork": {
+            "correct_components": 392,
+            "correct_holes": 387,
+            "correct_sections": 379,
+            "designs": 50,
+            "exact_designs": 31
+          },
+          "handle": {
+            "correct_components": 396,
+            "correct_holes": 363,
+            "correct_sections": 359,
+            "designs": 50,
+            "exact_designs": 30
+          },
+          "prongs": {
+            "correct_components": 397,
+            "correct_holes": 356,
+            "correct_sections": 353,
+            "designs": 50,
+            "exact_designs": 11
+          }
+        }
+      },
+      "primary_points_only": {
+        "all": {
+          "correct_components": 1184,
+          "correct_holes": 1122,
+          "correct_sections": 1106,
+          "designs": 150,
+          "exact_designs": 80
+        },
+        "families": {
+          "fork": {
+            "correct_components": 391,
+            "correct_holes": 392,
+            "correct_sections": 383,
+            "designs": 50,
+            "exact_designs": 34
+          },
+          "handle": {
+            "correct_components": 397,
+            "correct_holes": 367,
+            "correct_sections": 364,
+            "designs": 50,
+            "exact_designs": 30
+          },
+          "prongs": {
+            "correct_components": 396,
+            "correct_holes": 363,
+            "correct_sections": 359,
+            "designs": 50,
+            "exact_designs": 16
+          }
+        }
+      },
+      "primary_views_only": {
+        "all": {
+          "correct_components": 1156,
+          "correct_holes": 1004,
+          "correct_sections": 974,
+          "designs": 150,
+          "exact_designs": 29
+        },
+        "families": {
+          "fork": {
+            "correct_components": 388,
+            "correct_holes": 332,
+            "correct_sections": 326,
+            "designs": 50,
+            "exact_designs": 5
+          },
+          "handle": {
+            "correct_components": 381,
+            "correct_holes": 365,
+            "correct_sections": 347,
+            "designs": 50,
+            "exact_designs": 20
+          },
+          "prongs": {
+            "correct_components": 387,
+            "correct_holes": 307,
+            "correct_sections": 301,
+            "designs": 50,
+            "exact_designs": 4
+          }
+        }
+      },
+      "repeat_2_both": {
+        "all": {
+          "correct_components": 1180,
+          "correct_holes": 1086,
+          "correct_sections": 1066,
+          "designs": 150,
+          "exact_designs": 46
+        },
+        "families": {
+          "fork": {
+            "correct_components": 391,
+            "correct_holes": 373,
+            "correct_sections": 364,
+            "designs": 50,
+            "exact_designs": 17
+          },
+          "handle": {
+            "correct_components": 392,
+            "correct_holes": 369,
+            "correct_sections": 361,
+            "designs": 50,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 397,
+            "correct_holes": 344,
+            "correct_sections": 341,
+            "designs": 50,
+            "exact_designs": 3
+          }
+        }
+      },
+      "repeat_3_both": {
+        "all": {
+          "correct_components": 1176,
+          "correct_holes": 1108,
+          "correct_sections": 1087,
+          "designs": 150,
+          "exact_designs": 75
+        },
+        "families": {
+          "fork": {
+            "correct_components": 391,
+            "correct_holes": 389,
+            "correct_sections": 380,
+            "designs": 50,
+            "exact_designs": 33
+          },
+          "handle": {
+            "correct_components": 392,
+            "correct_holes": 368,
+            "correct_sections": 360,
+            "designs": 50,
+            "exact_designs": 29
+          },
+          "prongs": {
+            "correct_components": 393,
+            "correct_holes": 351,
+            "correct_sections": 347,
+            "designs": 50,
+            "exact_designs": 13
+          }
+        }
+      },
+      "views": {
+        "all": {
+          "correct_components": 1015,
+          "correct_holes": 665,
+          "correct_sections": 636,
+          "designs": 150,
+          "exact_designs": 4
+        },
+        "families": {
+          "fork": {
+            "correct_components": 267,
+            "correct_holes": 168,
+            "correct_sections": 163,
+            "designs": 50,
+            "exact_designs": 0
+          },
+          "handle": {
+            "correct_components": 385,
+            "correct_holes": 313,
+            "correct_sections": 304,
+            "designs": 50,
+            "exact_designs": 4
+          },
+          "prongs": {
+            "correct_components": 363,
+            "correct_holes": 184,
+            "correct_sections": 169,
+            "designs": 50,
+            "exact_designs": 0
+          }
+        }
+      },
+      "views_proxy": {
+        "all": {
+          "correct_components": 1141,
+          "correct_holes": 997,
+          "correct_sections": 964,
+          "designs": 150,
+          "exact_designs": 45
+        },
+        "families": {
+          "fork": {
+            "correct_components": 379,
+            "correct_holes": 316,
+            "correct_sections": 312,
+            "designs": 50,
+            "exact_designs": 11
+          },
+          "handle": {
+            "correct_components": 381,
+            "correct_holes": 367,
+            "correct_sections": 348,
+            "designs": 50,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 381,
+            "correct_holes": 314,
+            "correct_sections": 304,
+            "designs": 50,
+            "exact_designs": 8
+          }
+        }
+      }
+    },
+    "shift": {
+      "gen23": {
+        "all": {
+          "correct_components": 1105,
+          "correct_holes": 1043,
+          "correct_sections": 1002,
+          "designs": 150,
+          "exact_designs": 82
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 234,
+            "correct_sections": 234,
+            "designs": 30,
+            "exact_designs": 25
+          },
+          "fork": {
+            "correct_components": 167,
+            "correct_holes": 202,
+            "correct_sections": 167,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "handle": {
+            "correct_components": 221,
+            "correct_holes": 127,
+            "correct_sections": 124,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "prongs": {
+            "correct_components": 237,
+            "correct_holes": 240,
+            "correct_sections": 237,
+            "designs": 30,
+            "exact_designs": 27
+          }
+        }
+      },
+      "no_count_bias": {
+        "all": {
+          "correct_components": 1189,
+          "correct_holes": 1124,
+          "correct_sections": 1113,
+          "designs": 150,
+          "exact_designs": 117
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 165,
+            "correct_sections": 165,
+            "designs": 30,
+            "exact_designs": 9
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 240,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "handle": {
+            "correct_components": 237,
+            "correct_holes": 239,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 234,
+            "correct_holes": 240,
+            "correct_sections": 234,
+            "designs": 30,
+            "exact_designs": 24
+          }
+        }
+      },
+      "no_previous_pair": {
+        "all": {
+          "correct_components": 1191,
+          "correct_holes": 1171,
+          "correct_sections": 1163,
+          "designs": 150,
+          "exact_designs": 127
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 213,
+            "correct_sections": 213,
+            "designs": 30,
+            "exact_designs": 17
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 240,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "handle": {
+            "correct_components": 237,
+            "correct_holes": 239,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 236,
+            "correct_holes": 239,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          }
+        }
+      },
+      "points": {
+        "all": {
+          "correct_components": 1082,
+          "correct_holes": 1054,
+          "correct_sections": 988,
+          "designs": 150,
+          "exact_designs": 79
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 220,
+            "correct_sections": 220,
+            "designs": 30,
+            "exact_designs": 21
+          },
+          "fork": {
+            "correct_components": 173,
+            "correct_holes": 234,
+            "correct_sections": 173,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "handle": {
+            "correct_components": 191,
+            "correct_holes": 120,
+            "correct_sections": 117,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "prongs": {
+            "correct_components": 238,
+            "correct_holes": 240,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          }
+        }
+      },
+      "points_proxy": {
+        "all": {
+          "correct_components": 1172,
+          "correct_holes": 1164,
+          "correct_sections": 1140,
+          "designs": 150,
+          "exact_designs": 108
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 238,
+            "correct_holes": 212,
+            "correct_sections": 212,
+            "designs": 30,
+            "exact_designs": 17
+          },
+          "fork": {
+            "correct_components": 237,
+            "correct_holes": 240,
+            "correct_sections": 237,
+            "designs": 30,
+            "exact_designs": 27
+          },
+          "handle": {
+            "correct_components": 226,
+            "correct_holes": 236,
+            "correct_sections": 222,
+            "designs": 30,
+            "exact_designs": 15
+          },
+          "prongs": {
+            "correct_components": 231,
+            "correct_holes": 236,
+            "correct_sections": 229,
+            "designs": 30,
+            "exact_designs": 19
+          }
+        }
+      },
+      "primary_both": {
+        "all": {
+          "correct_components": 1191,
+          "correct_holes": 1179,
+          "correct_sections": 1170,
+          "designs": 150,
+          "exact_designs": 129
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 220,
+            "correct_sections": 220,
+            "designs": 30,
+            "exact_designs": 19
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 240,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "handle": {
+            "correct_components": 237,
+            "correct_holes": 239,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 236,
+            "correct_holes": 240,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          }
+        }
+      },
+      "primary_points_only": {
+        "all": {
+          "correct_components": 1189,
+          "correct_holes": 1167,
+          "correct_sections": 1156,
+          "designs": 150,
+          "exact_designs": 126
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 208,
+            "correct_sections": 208,
+            "designs": 30,
+            "exact_designs": 18
+          },
+          "fork": {
+            "correct_components": 237,
+            "correct_holes": 240,
+            "correct_sections": 237,
+            "designs": 30,
+            "exact_designs": 27
+          },
+          "handle": {
+            "correct_components": 237,
+            "correct_holes": 239,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 235,
+            "correct_holes": 240,
+            "correct_sections": 235,
+            "designs": 30,
+            "exact_designs": 25
+          }
+        }
+      },
+      "primary_views_only": {
+        "all": {
+          "correct_components": 1163,
+          "correct_holes": 1025,
+          "correct_sections": 998,
+          "designs": 150,
+          "exact_designs": 83
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 176,
+            "correct_sections": 176,
+            "designs": 30,
+            "exact_designs": 12
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 231,
+            "correct_sections": 229,
+            "designs": 30,
+            "exact_designs": 22
+          },
+          "handle": {
+            "correct_components": 228,
+            "correct_holes": 141,
+            "correct_sections": 136,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "prongs": {
+            "correct_components": 217,
+            "correct_holes": 237,
+            "correct_sections": 217,
+            "designs": 30,
+            "exact_designs": 19
+          }
+        }
+      },
+      "repeat_2_both": {
+        "all": {
+          "correct_components": 1191,
+          "correct_holes": 1179,
+          "correct_sections": 1170,
+          "designs": 150,
+          "exact_designs": 128
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 220,
+            "correct_sections": 220,
+            "designs": 30,
+            "exact_designs": 18
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 240,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "handle": {
+            "correct_components": 237,
+            "correct_holes": 239,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 236,
+            "correct_holes": 240,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          }
+        }
+      },
+      "repeat_3_both": {
+        "all": {
+          "correct_components": 1190,
+          "correct_holes": 1186,
+          "correct_sections": 1176,
+          "designs": 150,
+          "exact_designs": 130
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 227,
+            "correct_sections": 227,
+            "designs": 30,
+            "exact_designs": 21
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 240,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "handle": {
+            "correct_components": 237,
+            "correct_holes": 239,
+            "correct_sections": 236,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "prongs": {
+            "correct_components": 235,
+            "correct_holes": 240,
+            "correct_sections": 235,
+            "designs": 30,
+            "exact_designs": 25
+          }
+        }
+      },
+      "views": {
+        "all": {
+          "correct_components": 1097,
+          "correct_holes": 849,
+          "correct_sections": 811,
+          "designs": 150,
+          "exact_designs": 61
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 177,
+            "correct_sections": 177,
+            "designs": 30,
+            "exact_designs": 14
+          },
+          "fork": {
+            "correct_components": 173,
+            "correct_holes": 175,
+            "correct_sections": 157,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "handle": {
+            "correct_components": 224,
+            "correct_holes": 17,
+            "correct_sections": 17,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "prongs": {
+            "correct_components": 220,
+            "correct_holes": 240,
+            "correct_sections": 220,
+            "designs": 30,
+            "exact_designs": 17
+          }
+        }
+      },
+      "views_proxy": {
+        "all": {
+          "correct_components": 1146,
+          "correct_holes": 1024,
+          "correct_sections": 982,
+          "designs": 150,
+          "exact_designs": 73
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 181,
+            "correct_sections": 181,
+            "designs": 30,
+            "exact_designs": 14
+          },
+          "fork": {
+            "correct_components": 236,
+            "correct_holes": 226,
+            "correct_sections": 224,
+            "designs": 30,
+            "exact_designs": 21
+          },
+          "handle": {
+            "correct_components": 226,
+            "correct_holes": 139,
+            "correct_sections": 133,
+            "designs": 30,
+            "exact_designs": 0
+          },
+          "prongs": {
+            "correct_components": 204,
+            "correct_holes": 238,
+            "correct_sections": 204,
+            "designs": 30,
+            "exact_designs": 8
+          }
+        }
+      }
+    },
+    "test": {
+      "gen23": {
+        "all": {
+          "correct_components": 1193,
+          "correct_holes": 1187,
+          "correct_sections": 1180,
+          "designs": 150,
+          "exact_designs": 136
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 230,
+            "correct_sections": 230,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 239,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 235,
+            "correct_holes": 238,
+            "correct_sections": 233,
+            "designs": 30,
+            "exact_designs": 23
+          }
+        }
+      },
+      "no_count_bias": {
+        "all": {
+          "correct_components": 1186,
+          "correct_holes": 1137,
+          "correct_sections": 1124,
+          "designs": 150,
+          "exact_designs": 119
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 180,
+            "correct_sections": 180,
+            "designs": 30,
+            "exact_designs": 15
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 239,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 228,
+            "correct_holes": 238,
+            "correct_sections": 227,
+            "designs": 30,
+            "exact_designs": 17
+          }
+        }
+      },
+      "no_previous_pair": {
+        "all": {
+          "correct_components": 1190,
+          "correct_holes": 1178,
+          "correct_sections": 1170,
+          "designs": 150,
+          "exact_designs": 126
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 221,
+            "correct_sections": 221,
+            "designs": 30,
+            "exact_designs": 17
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 238,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 233,
+            "correct_holes": 238,
+            "correct_sections": 232,
+            "designs": 30,
+            "exact_designs": 22
+          }
+        }
+      },
+      "points": {
+        "all": {
+          "correct_components": 1191,
+          "correct_holes": 1186,
+          "correct_sections": 1178,
+          "designs": 150,
+          "exact_designs": 132
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 229,
+            "correct_sections": 229,
+            "designs": 30,
+            "exact_designs": 23
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 239,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 233,
+            "correct_holes": 238,
+            "correct_sections": 232,
+            "designs": 30,
+            "exact_designs": 22
+          }
+        }
+      },
+      "points_proxy": {
+        "all": {
+          "correct_components": 1183,
+          "correct_holes": 1177,
+          "correct_sections": 1164,
+          "designs": 150,
+          "exact_designs": 116
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 225,
+            "correct_sections": 225,
+            "designs": 30,
+            "exact_designs": 17
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 232,
+            "correct_holes": 238,
+            "correct_sections": 230,
+            "designs": 30,
+            "exact_designs": 20
+          },
+          "prongs": {
+            "correct_components": 232,
+            "correct_holes": 234,
+            "correct_sections": 230,
+            "designs": 30,
+            "exact_designs": 20
+          }
+        }
+      },
+      "primary_both": {
+        "all": {
+          "correct_components": 1192,
+          "correct_holes": 1185,
+          "correct_sections": 1178,
+          "designs": 150,
+          "exact_designs": 133
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 228,
+            "correct_sections": 228,
+            "designs": 30,
+            "exact_designs": 23
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 238,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 235,
+            "correct_holes": 238,
+            "correct_sections": 233,
+            "designs": 30,
+            "exact_designs": 23
+          }
+        }
+      },
+      "primary_points_only": {
+        "all": {
+          "correct_components": 1191,
+          "correct_holes": 1184,
+          "correct_sections": 1176,
+          "designs": 150,
+          "exact_designs": 128
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 227,
+            "correct_sections": 227,
+            "designs": 30,
+            "exact_designs": 19
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 238,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 234,
+            "correct_holes": 238,
+            "correct_sections": 232,
+            "designs": 30,
+            "exact_designs": 22
+          }
+        }
+      },
+      "primary_views_only": {
+        "all": {
+          "correct_components": 1178,
+          "correct_holes": 1125,
+          "correct_sections": 1103,
+          "designs": 150,
+          "exact_designs": 108
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 176,
+            "correct_sections": 176,
+            "designs": 30,
+            "exact_designs": 12
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 232,
+            "correct_sections": 230,
+            "designs": 30,
+            "exact_designs": 26
+          },
+          "handle": {
+            "correct_components": 235,
+            "correct_holes": 239,
+            "correct_sections": 234,
+            "designs": 30,
+            "exact_designs": 24
+          },
+          "prongs": {
+            "correct_components": 225,
+            "correct_holes": 238,
+            "correct_sections": 223,
+            "designs": 30,
+            "exact_designs": 16
+          }
+        }
+      },
+      "repeat_2_both": {
+        "all": {
+          "correct_components": 1192,
+          "correct_holes": 1182,
+          "correct_sections": 1175,
+          "designs": 150,
+          "exact_designs": 132
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 225,
+            "correct_sections": 225,
+            "designs": 30,
+            "exact_designs": 22
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 238,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 235,
+            "correct_holes": 238,
+            "correct_sections": 233,
+            "designs": 30,
+            "exact_designs": 23
+          }
+        }
+      },
+      "repeat_3_both": {
+        "all": {
+          "correct_components": 1191,
+          "correct_holes": 1191,
+          "correct_sections": 1183,
+          "designs": 150,
+          "exact_designs": 133
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 234,
+            "correct_sections": 234,
+            "designs": 30,
+            "exact_designs": 24
+          },
+          "fork": {
+            "correct_components": 239,
+            "correct_holes": 240,
+            "correct_sections": 239,
+            "designs": 30,
+            "exact_designs": 29
+          },
+          "handle": {
+            "correct_components": 238,
+            "correct_holes": 239,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "prongs": {
+            "correct_components": 234,
+            "correct_holes": 238,
+            "correct_sections": 232,
+            "designs": 30,
+            "exact_designs": 22
+          }
+        }
+      },
+      "views": {
+        "all": {
+          "correct_components": 1180,
+          "correct_holes": 1146,
+          "correct_sections": 1127,
+          "designs": 150,
+          "exact_designs": 117
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 189,
+            "correct_sections": 189,
+            "designs": 30,
+            "exact_designs": 16
+          },
+          "fork": {
+            "correct_components": 238,
+            "correct_holes": 240,
+            "correct_sections": 238,
+            "designs": 30,
+            "exact_designs": 28
+          },
+          "handle": {
+            "correct_components": 234,
+            "correct_holes": 239,
+            "correct_sections": 233,
+            "designs": 30,
+            "exact_designs": 23
+          },
+          "prongs": {
+            "correct_components": 228,
+            "correct_holes": 238,
+            "correct_sections": 227,
+            "designs": 30,
+            "exact_designs": 20
+          }
+        }
+      },
+      "views_proxy": {
+        "all": {
+          "correct_components": 1167,
+          "correct_holes": 1136,
+          "correct_sections": 1103,
+          "designs": 150,
+          "exact_designs": 106
+        },
+        "families": {
+          "body": {
+            "correct_components": 240,
+            "correct_holes": 240,
+            "correct_sections": 240,
+            "designs": 30,
+            "exact_designs": 30
+          },
+          "bores": {
+            "correct_components": 240,
+            "correct_holes": 179,
+            "correct_sections": 179,
+            "designs": 30,
+            "exact_designs": 15
+          },
+          "fork": {
+            "correct_components": 235,
+            "correct_holes": 240,
+            "correct_sections": 235,
+            "designs": 30,
+            "exact_designs": 27
+          },
+          "handle": {
+            "correct_components": 232,
+            "correct_holes": 239,
+            "correct_sections": 231,
+            "designs": 30,
+            "exact_designs": 23
+          },
+          "prongs": {
+            "correct_components": 220,
+            "correct_holes": 238,
+            "correct_sections": 218,
+            "designs": 30,
+            "exact_designs": 11
+          }
+        }
+      }
+    }
+  }
+}

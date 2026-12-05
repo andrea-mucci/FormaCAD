@@ -7,7 +7,7 @@ from . import topology23 as t
 from .organic16_mesh import check
 
 
-def features(arrays):
+def frame(arrays):
     p, n, c, d, m, pitch = (
         np.asarray(arrays[k])
         for k in ("points_mm", "normals", "center_mm", "depth_mm", "mask", "pitch_mm")
@@ -40,7 +40,11 @@ def features(arrays):
         image = np.where(m[axis], d[axis] / span[axis] + 0.5, -np.inf)
         view = image[np.ix_(pixels[:, j], pixels[:, i])]
         front.append(view.T if i < j else view)
-    return t.features((p - c) / span + 0.5, normals / length, front)
+    return (p - c) / span + 0.5, normals / length, front, c, span
+
+
+def features(arrays):
+    return t.features(*frame(arrays)[:3])
 
 
 def predict(model, arrays):

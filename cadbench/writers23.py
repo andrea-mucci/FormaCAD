@@ -64,10 +64,14 @@ def main():
         "--reviewed", help="Digest after checking all answers, consent and writer separation"
     )
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--shared24", action="store_true", help="Evaluate Gen-24 checkpoints")
     a = p.parse_args()
     os.umask(0o077)
     if a.kit:
-        check(not (a.responses or a.training or a.weights or a.reviewed), "kit takes only --output")
+        check(
+            not (a.responses or a.training or a.weights or a.reviewed or a.shared24),
+            "kit takes only --output",
+        )
         with a.output.open("x") as f:
             f.write(kit())
         return
@@ -91,7 +95,12 @@ def main():
         )
         return
     check(a.reviewed == digest, "review changed")
-    result = score(rows, [unified22.load(f) for f in a.weights])
+    loader = unified22.load
+    if a.shared24:
+        from . import unified24
+
+        loader = unified24.load
+    result = score(rows, [loader(f) for f in a.weights])
     with a.output.open("x") as f:
         json.dump(dict(result, review=digest, weights=weights), f, indent=2)
 

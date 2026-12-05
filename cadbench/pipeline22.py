@@ -50,13 +50,20 @@ def build(
     agree=(),
     fallback=None,
     topology=None,
+    shared24=False,
 ):
     check(not output.exists(), "choose a fresh output")
     check(0 <= threshold <= 1, "invalid review threshold")
     check(opening_scale is None or instruction is not None, "opening scale requires an instruction")
     check(not agree or instruction is not None, "agreement requires an instruction")
     estimator = read(paths["quality"])
-    model = unified22.load(paths["unified"])
+    loader = unified22.load
+    if shared24:
+        from . import unified24, generate24
+
+        check(topology is None, "shared model already supplies topology")
+        loader = unified24.load
+    model = loader(paths["unified"])
     correction = correct22.load(paths["correction"])
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -121,7 +128,7 @@ def build(
                     model,
                     arrays,
                     stage / "edit",
-                    agree=[unified22.load(f) for f in agree],
+                    agree=[loader(f) for f in agree],
                     before=selected,
                     text=instruction,
                     opening_scale=opening_scale,
@@ -131,6 +138,15 @@ def build(
                 loft19.export(selected, stage / "native", native=True)
         elif instruction is not None:
             result["edit"] = dict(action="defer", reason="Resolve reconstruction before editing.")
+        if shared24:
+            # Keep section CAD separate. The quality regressor was calibrated on lofts.
+            profile = unified24.predict_registered(model, arrays)
+            result["section_candidate"], _ = generate24.generate(
+                arrays, profile, stage / "sections"
+            )
+            result["section_scope"] = (
+                "Independent source reconstruction for review only. The ranking and any requested edit apply only to the loft."
+            )
         if topology is not None:
             from .observations23 import review
 
@@ -153,6 +169,11 @@ if __name__ == "__main__":
     p.add_argument("--agree", type=Path, nargs="+", default=[])
     p.add_argument("--fallback", type=Path)
     p.add_argument("--topology", type=Path, help="Optional section review, advisory only")
+    p.add_argument(
+        "--shared24",
+        action="store_true",
+        help="Use Gen-24 weights and also generate a separate section candidate",
+    )
     a = p.parse_args()
     os.umask(0o077)
     torch.set_num_threads(1)
@@ -170,5 +191,6 @@ if __name__ == "__main__":
             agree=a.agree,
             fallback=a.fallback,
             topology=a.topology,
+            shared24=a.shared24,
         )
     print(json.dumps(result, indent=2))

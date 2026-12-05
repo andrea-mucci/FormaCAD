@@ -1,0 +1,39 @@
+{
+  "correct_sections": 28,
+  "depth_sections": 32,
+  "direct_sections": 23,
+  "exact_profiles": 2,
+  "methods": {
+    "direct": {
+      "all_mean": 0.675050677234898,
+      "decoded_exact": 1,
+      "same_genus": 2,
+      "scored": 3,
+      "scored_mean": 0.9000675696465307
+    },
+    "guided": {
+      "all_mean": 0.9072088363026571,
+      "decoded_exact": 2,
+      "same_genus": 3,
+      "scored": 4,
+      "scored_mean": 0.9072088363026571
+    },
+    "points": {
+      "all_mean": 0.6756099173317074,
+      "decoded_exact": 2,
+      "same_genus": 2,
+      "scored": 3,
+      "scored_mean": 0.9008132231089432
+    }
+  },
+  "paired": {
+    "change": "guided minus points",
+    "interval95": [
+      -0.0008169160719609381,
+      0.6958225312776746
+    ],
+    "mean": 0.23159891897094978
+  },
+  "projects": 4,
+  "sections": 32
+}

@@ -1,0 +1,28 @@
+{
+  "methods": {
+    "combined": {
+      "all_mean": 0.9960342272564618,
+      "scored": 4,
+      "scored_mean": 0.9960342272564618
+    },
+    "previous": {
+      "all_mean": 0.9577006079756728,
+      "scored": 4,
+      "scored_mean": 0.9577006079756728
+    },
+    "smooth": {
+      "all_mean": 0.9942895396686934,
+      "scored": 4,
+      "scored_mean": 0.9942895396686934
+    }
+  },
+  "paired": {
+    "change": "combined minus previous",
+    "interval95": [
+      0.001064631637356428,
+      0.08872133039844068
+    ],
+    "mean": 0.03833361928078907
+  },
+  "projects": 4
+}
