@@ -20,7 +20,8 @@ def inside(p, q):
     return bool(np.count_nonzero(active & ((cross(a, b) > 0) == (b[:, 1] > a[:, 1]))) % 2)
 
 
-def rings(v, f, z):
+def trace(v, f, z, limit=3):
+    """Trace all oriented loops between vertex heights, before classifying nesting."""
     pts = v[f]
     above = pts[:, :, 2] > z
     change = np.roll(above, -1, axis=1).astype(int) - above
@@ -46,7 +47,12 @@ def rings(v, f, z):
             key = edges.pop(key)
         check(key == start and len(points) >= 3, "broken contour")
         loops.append(np.asarray(points))
-        check(len(loops) <= 3, "more than two openings")
+        check(len(loops) <= limit, "too many section loops")
+    return loops
+
+
+def rings(v, f, z):
+    loops = trace(v, f, z)
     loops.sort(key=area, reverse=True)
     check(loops and area(loops[0]) > 0, "missing outer section")
     for q in loops[1:]:
@@ -81,8 +87,8 @@ def survey(v, f):
     return z, counts
 
 
-def simplify(p, n):
-    """Keep high deviation corners. Split straight spans when more nodes are needed."""
+def corners(p, n, tolerance=1e-8, minimum=2):
+    """Keep up to n high deviation corners."""
     seed = int(np.argmax(p[:, 0]))
     p = np.roll(p, -seed, axis=0)
     keep = [0, int(np.argmax(np.linalg.norm(p - p[0], axis=1)))]
@@ -98,11 +104,16 @@ def simplify(p, n):
             dist = np.linalg.norm(w - np.clip((w @ d) / denom, 0, 1)[:, None] * d, axis=1)
             i = int(dist.argmax())
             best = max(best, (float(dist[i]), a + i + 1))
-        if best[0] <= 1e-8:
+        if best[0] <= tolerance and len(keep) >= minimum:
             break
         keep.append(best[1])
         keep.sort()
-    q = p[keep]
+    return p[keep]
+
+
+def simplify(p, n):
+    """Keep high deviation corners. Split straight spans when more nodes are needed."""
+    q = corners(p, n)
     while len(q) < n:
         i = int(np.linalg.norm(q - np.roll(q, -1, axis=0), axis=1).argmax())
         q = np.insert(q, i + 1, (q[i] + q[(i + 1) % len(q)]) / 2, axis=0)

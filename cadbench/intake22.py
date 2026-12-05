@@ -154,7 +154,7 @@ def identities(row):
     }
 
 
-def prepare(root, protected, output, reserved=None):
+def prepare(root, protected, output, reserved=None, *, workers=1):
     check(protected and not output.exists(), "supply protected indexes and a fresh destination")
     blocked = set()
     signatures = []
@@ -276,7 +276,9 @@ def prepare(root, protected, output, reserved=None):
             ),
         )
         ids = list(rows)
-        arrays = data.collect(ids, dict.fromkeys(ids, release), rows, True, map)
+        with data.executor(workers) as pool:
+            mapper = pool.map if pool else map
+            arrays = data.collect(ids, dict.fromkeys(ids, release), rows, True, mapper)
         path = train / "train.npz"
         np.savez_compressed(path, **arrays)
         manifest = dict(

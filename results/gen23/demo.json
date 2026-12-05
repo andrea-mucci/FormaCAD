@@ -1,0 +1,77 @@
+{
+  "audit_resolution": 96,
+  "cases": {
+    "cup": {
+      "audit": {
+        "layers": {
+          "extra_fraction": 0.02727198186004352,
+          "extra_mm3": 215.50377391027416,
+          "iou": 0.9469571753288468,
+          "missing_fraction": 0.027217425763346743,
+          "missing_mm3": 215.0726704874168,
+          "source_mm3": 7902.021019822219
+        },
+        "loft": {
+          "extra_fraction": 0.0019560150858808426,
+          "extra_mm3": 15.456472323719781,
+          "iou": 0.9899392935799755,
+          "missing_fraction": 0.008124370227675919,
+          "missing_mm3": 64.19894431191294,
+          "source_mm3": 7902.021019822219
+        }
+      },
+      "candidate": "loft",
+      "iou": 0.9899392935799755,
+      "source_genus": 0
+    },
+    "fork": {
+      "audit": {
+        "layers": {
+          "extra_fraction": 0.018520784527939496,
+          "extra_mm3": 422.5137864134913,
+          "iou": 0.9651421352238042,
+          "missing_fraction": 0.016982675250880333,
+          "missing_mm3": 387.4249718123808,
+          "source_mm3": 22812.952970545546
+        }
+      },
+      "candidate": "layers",
+      "iou": 0.9651421352238042,
+      "source_genus": 0
+    },
+    "handle": {
+      "audit": {
+        "layers": {
+          "extra_fraction": 0.06533479744779053,
+          "extra_mm3": 1003.7424982591107,
+          "iou": 0.8790842336582205,
+          "missing_fraction": 0.06348097599617336,
+          "missing_mm3": 975.2621256573666,
+          "source_mm3": 15363.061300698268
+        }
+      },
+      "candidate": "layers",
+      "iou": 0.8790842336582205,
+      "source_genus": 1
+    },
+    "holder": {
+      "audit": {
+        "layers": {
+          "extra_fraction": 0.0018415547929673624,
+          "extra_mm3": 46.162125710983084,
+          "iou": 0.9966367694406909,
+          "missing_fraction": 0.00152786933969806,
+          "missing_mm3": 38.2989943054866,
+          "source_mm3": 25066.930339118728
+        }
+      },
+      "candidate": "layers",
+      "iou": 0.9966367694406909,
+      "source_genus": 0
+    }
+  },
+  "mean_iou": 0.9577006079756728,
+  "proposed": 4,
+  "scope": "Constructed full-mesh demonstrations. Questions count as zero.",
+  "selection_resolution": 64
+}

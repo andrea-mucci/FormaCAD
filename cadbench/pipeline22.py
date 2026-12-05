@@ -49,6 +49,7 @@ def build(
     opening_scale=None,
     agree=(),
     fallback=None,
+    topology=None,
 ):
     check(not output.exists(), "choose a fresh output")
     check(0 <= threshold <= 1, "invalid review threshold")
@@ -130,6 +131,11 @@ def build(
                 loft19.export(selected, stage / "native", native=True)
         elif instruction is not None:
             result["edit"] = dict(action="defer", reason="Resolve reconstruction before editing.")
+        if topology is not None:
+            from .observations23 import review
+
+            result["topology_review"] = review(topology, arrays, recipes.get(result["candidate"]))
+            result["topology_sha256"] = o.digest(topology.read_bytes())
         o.write(stage / "decision.json", result)
         stage.rename(output)
     return result, meshes
@@ -146,6 +152,7 @@ if __name__ == "__main__":
     p.add_argument("--opening-scale", type=float)
     p.add_argument("--agree", type=Path, nargs="+", default=[])
     p.add_argument("--fallback", type=Path)
+    p.add_argument("--topology", type=Path, help="Optional section review, advisory only")
     a = p.parse_args()
     os.umask(0o077)
     torch.set_num_threads(1)
@@ -162,5 +169,6 @@ if __name__ == "__main__":
             opening_scale=a.opening_scale,
             agree=a.agree,
             fallback=a.fallback,
+            topology=a.topology,
         )
     print(json.dumps(result, indent=2))

@@ -2,6 +2,10 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-23 guide](GEN23.md)** · [Changing sections](SECTIONS23.md) · [Topology prediction](TOPOLOGY23.md) · [Reviewed sources](INTAKE23.md)
+
+Gen-23 recovers editable handles, branches and multiple wells from complete meshes. A separate transformer flags possible changes in section topology for review. Try the four offline examples in the guide.
+
 **[Gen-22 guide](GEN22.md)** · [Unified transformer](UNIFIED22.md) · [Learned correction](CORRECT22.md) · [Dataset expansion](INTAKE22.md)
 
 Gen-22 reconstructs a section loft, evaluates a learned contour correction and can apply a short edit instruction through the same transformer that inferred the source geometry.

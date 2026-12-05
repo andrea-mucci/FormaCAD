@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>FormaCAD · Four reconstruction studies</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:2rem 4%;background:#f6f5f0;color:#17313a;font:16px/1.55 system-ui}
+header,figcaption,.stats,nav,section{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+header,figcaption{justify-content:space-between}header{border-bottom:1px solid #bccbc6;padding-bottom:1rem;font-size:.77rem;font-weight:750;letter-spacing:.13em}
+h1{font:clamp(2rem,5vw,4rem)/1.08 Georgia;margin:1.8rem 0 .45rem}
+p{max-width:78ch;margin:.65rem 0 1.2rem}button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1px solid #9cb0ad;border-radius:2rem;padding:.4rem 1rem}
+button[aria-pressed=true]{background:#17313a;color:white}button:hover{border-color:#17313a}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.1rem 0}
+figure{margin:0;min-width:0;background:white;border:1px solid #dce1dc;border-radius:1rem;overflow:hidden}
+figcaption{padding:1rem 1.2rem 0;font-weight:700}small{font-size:.85rem;color:#536a70;font-weight:400}
+canvas{width:100%;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 87%,#e9eeeb,white 60%)}
+.stats{gap:2rem;border-top:1px solid #bccbc6;padding-top:1rem}.stats b{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums}
+section{margin-bottom:1.6rem}label{display:flex;align-items:center;gap:.6rem}input{accent-color:#117467;width:8rem}
+@media(max-width:620px){main{grid-template-columns:1fr}canvas{max-height:36vh;object-fit:contain}.stats{gap:1rem}}
+</style>
+<header><span>FORMACAD &nbsp; / &nbsp; GEN 23</span><span>OFFLINE STUDY &nbsp; · &nbsp; 04 PARTS</span></header>
+<h1>How well did the shape survive?</h1>
+<p>Compare a complete input mesh with the solid reopened from STEP. Drag either shape to rotate both. The views share a scale.</p>
+<nav id="parts" aria-label="Example"></nav>
+<main>
+<figure><figcaption>Source <small>Triangle mesh</small></figcaption><canvas id="source" width="760" height="580" aria-label="Source geometry"></canvas></figure>
+<figure><figcaption>Reconstruction <small id="method"></small></figcaption><canvas id="cad" width="760" height="580" aria-label="Recovered geometry"></canvas></figure>
+</main>
+<section><label>Turn <input id="yaw" type="range" min="-180" max="180"></label><label>Tilt <input id="tilt" type="range" min="-90" max="90"></label><button id="front">Front</button><button id="top">Top</button><button id="reset">Reset view</button></section>
+<div class="stats"><div><small>Material overlap</small><b id="iou"></b></div><div><small>Missing material</small><b id="missing"></b></div><div><small>Added material</small><b id="extra"></b></div><div><small>Source tunnels</small><b id="genus"></b></div></div>
+<p id="note"></p>
+<small>These four synthetic examples illustrate full-mesh reconstruction. The selector checks tunnel count and overlap on a 64 × 64 grid of scanlines. The displayed measurements use 96 × 96 scanlines. Overlap divides shared material by the union. Missing and added volumes are relative to the source. Inspect small features separately.</small>
+<script>
+const examples=/*DATA*/,$=id=>document.getElementById(id),pct=x=>(100*x).toFixed(2)+'%';
+let current,center,scale,frame;
+function paint(id,base){
+ const canvas=$(id),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,img=ctx.createImageData(w,h),depth=new Float64Array(w*h).fill(-Infinity);
+ const az=+$('yaw').value*Math.PI/180,el=+$('tilt').value*Math.PI/180,c=Math.cos(az),s=Math.sin(az),u=Math.cos(el),v=Math.sin(el);
+ function project(p){
+   const [x,y,z]=p.map((a,i)=>(a-center[i])*scale),d=s*x-c*y;
+   return [w/2+c*x+s*y,h/2-u*z+v*d,u*d+v*z];
+ }
+ for(const tri of current[id]){
+   const [a,b,d]=tri.map(project),x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],X=d[0]-a[0],Y=d[1]-a[1],Z=d[2]-a[2];
+   const nx=y*Z-z*Y,ny=z*X-x*Z,nz=x*Y-y*X;
+   if(nz>=-1e-9)continue;
+   const light=.36+.85*Math.max(0,(.39*nx+.72*ny-.57*nz)/Math.hypot(nx,ny,nz)),rgb=base.map(t=>Math.min(255,light*t+10));
+   const left=Math.max(0,Math.floor(Math.min(a[0],b[0],d[0]))),right=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],d[0]))),
+         top=Math.max(0,Math.floor(Math.min(a[1],b[1],d[1]))),bottom=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],d[1])));
+   for(let j=top;j<=bottom;j++)for(let i=left;i<=right;i++){
+     const dx=i+.5-a[0],dy=j+.5-a[1],p=(dx*Y-dy*X)/nz,q=(x*dy-y*dx)/nz;
+     if(p<0||q<0||p+q>1)continue;
+     const k=j*w+i,t=a[2]+p*z+q*Z;
+     if(t<=depth[k])continue;
+     depth[k]=t;img.data[k*4]=rgb[0];img.data[k*4+1]=rgb[1];img.data[k*4+2]=rgb[2];img.data[k*4+3]=255;
+   }
+ }
+ ctx.putImageData(img,0,0);
+}
+function draw(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{paint('source',[70,147,153]);paint('cad',[220,141,67])})}
+function view(y,t){$('yaw').value=((y+540)%360+360)%360-180;$('tilt').value=Math.max(-90,Math.min(90,t));draw()}
+function reset(){view(24,current===examples[2]?52:20)}
+function select(row){
+ current=row;
+ for(const [i,b] of [...$('parts').children].entries())b.setAttribute('aria-pressed',examples[i]===row);
+ const points=[...row.source,...row.cad].flat(),lo=[Infinity,Infinity,Infinity],hi=lo.map(()=>-Infinity);
+ for(const p of points)p.forEach((x,i)=>{lo[i]=Math.min(lo[i],x);hi[i]=Math.max(hi[i],x)});
+ center=lo.map((x,i)=>(x+hi[i])/2);
+ let radius=0;for(const p of points)radius=Math.max(radius,Math.hypot(...p.map((x,i)=>x-center[i])));
+ scale=258/radius;
+ const m=row.audit[row.candidate];
+ $('method').textContent=({layers:'Stacked extrusions',loft:'Continuous loft'})[row.candidate]||'Review needed';
+ $('iou').textContent=m?pct(m.iou):'No proposal';$('missing').textContent=m?pct(m.missing_fraction):'—';$('extra').textContent=m?pct(m.extra_fraction):'—';
+ $('genus').textContent=row.source_genus;$('note').textContent=row.note;reset();
+}
+for(const row of examples){const b=document.createElement('button');b.textContent=row.name;b.onclick=()=>select(row);$('parts').append(b)}
+for(const id of ['source','cad']){
+ const c=$(id);let start;
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=[e.clientX,e.clientY,+$('yaw').value,+$('tilt').value]};
+ c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))view(start[2]-(e.clientX-start[0])*.55,start[3]+(e.clientY-start[1])*.55)};
+}
+$('front').onclick=()=>view(0,0);$('top').onclick=()=>view(0,90);$('reset').onclick=reset;$('yaw').oninput=$('tilt').oninput=draw;
+select(examples[0]);
+</script></html>
