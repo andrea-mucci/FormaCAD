@@ -1,0 +1,397 @@
+{
+  "epochs": 75,
+  "gallery_meshes": 54,
+  "gallery_unseen_combinations": 18,
+  "parameters": 39500,
+  "random_top1": 0.018518518518518517,
+  "random_top5": 0.09259259259259259,
+  "rotated_x_90": {
+    "fused": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.11392,
+          "queries": 54,
+          "top1": 1,
+          "top5": 7
+        },
+        "seen_combinations": {
+          "mrr": 0.127156,
+          "queries": 36,
+          "top1": 1,
+          "top5": 6
+        },
+        "unseen_combinations": {
+          "mrr": 0.087447,
+          "queries": 18,
+          "top1": 0,
+          "top5": 1
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 0.179053,
+          "queries": 54,
+          "top1": 5,
+          "top5": 13
+        },
+        "seen_combinations": {
+          "mrr": 0.195611,
+          "queries": 36,
+          "top1": 4,
+          "top5": 9
+        },
+        "unseen_combinations": {
+          "mrr": 0.145937,
+          "queries": 18,
+          "top1": 1,
+          "top5": 4
+        }
+      }
+    },
+    "points": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.147058,
+          "queries": 54,
+          "top1": 2,
+          "top5": 10
+        },
+        "seen_combinations": {
+          "mrr": 0.146877,
+          "queries": 36,
+          "top1": 1,
+          "top5": 8
+        },
+        "unseen_combinations": {
+          "mrr": 0.14742,
+          "queries": 18,
+          "top1": 1,
+          "top5": 2
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 0.228916,
+          "queries": 54,
+          "top1": 6,
+          "top5": 18
+        },
+        "seen_combinations": {
+          "mrr": 0.261362,
+          "queries": 36,
+          "top1": 5,
+          "top5": 13
+        },
+        "unseen_combinations": {
+          "mrr": 0.164024,
+          "queries": 18,
+          "top1": 1,
+          "top5": 5
+        }
+      }
+    },
+    "views": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.091399,
+          "queries": 54,
+          "top1": 1,
+          "top5": 6
+        },
+        "seen_combinations": {
+          "mrr": 0.100169,
+          "queries": 36,
+          "top1": 1,
+          "top5": 4
+        },
+        "unseen_combinations": {
+          "mrr": 0.073858,
+          "queries": 18,
+          "top1": 0,
+          "top5": 2
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 0.122713,
+          "queries": 54,
+          "top1": 3,
+          "top5": 7
+        },
+        "seen_combinations": {
+          "mrr": 0.12528,
+          "queries": 36,
+          "top1": 2,
+          "top5": 5
+        },
+        "unseen_combinations": {
+          "mrr": 0.117578,
+          "queries": 18,
+          "top1": 1,
+          "top5": 2
+        }
+      }
+    }
+  },
+  "scope": "Procedural radial families. Held-out dimensions and wording use familiar attributes. No human or external meshes.",
+  "seed": 1701,
+  "sha256": "712986c23e60f73ee8b0c8232c38201677e6163ee567365810f2af9377450186",
+  "trained": {
+    "fused": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.962963,
+          "queries": 54,
+          "top1": 50,
+          "top5": 54
+        },
+        "seen_combinations": {
+          "mrr": 1.0,
+          "queries": 36,
+          "top1": 36,
+          "top5": 36
+        },
+        "unseen_combinations": {
+          "mrr": 0.888889,
+          "queries": 18,
+          "top1": 14,
+          "top5": 18
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 1.0,
+          "queries": 54,
+          "top1": 54,
+          "top5": 54
+        },
+        "seen_combinations": {
+          "mrr": 1.0,
+          "queries": 36,
+          "top1": 36,
+          "top5": 36
+        },
+        "unseen_combinations": {
+          "mrr": 1.0,
+          "queries": 18,
+          "top1": 18,
+          "top5": 18
+        }
+      }
+    },
+    "points": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.990741,
+          "queries": 54,
+          "top1": 53,
+          "top5": 54
+        },
+        "seen_combinations": {
+          "mrr": 1.0,
+          "queries": 36,
+          "top1": 36,
+          "top5": 36
+        },
+        "unseen_combinations": {
+          "mrr": 0.972222,
+          "queries": 18,
+          "top1": 17,
+          "top5": 18
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 1.0,
+          "queries": 54,
+          "top1": 54,
+          "top5": 54
+        },
+        "seen_combinations": {
+          "mrr": 1.0,
+          "queries": 36,
+          "top1": 36,
+          "top5": 36
+        },
+        "unseen_combinations": {
+          "mrr": 1.0,
+          "queries": 18,
+          "top1": 18,
+          "top5": 18
+        }
+      }
+    },
+    "views": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.904938,
+          "queries": 54,
+          "top1": 45,
+          "top5": 54
+        },
+        "seen_combinations": {
+          "mrr": 1.0,
+          "queries": 36,
+          "top1": 36,
+          "top5": 36
+        },
+        "unseen_combinations": {
+          "mrr": 0.714815,
+          "queries": 18,
+          "top1": 9,
+          "top5": 18
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 0.905556,
+          "queries": 54,
+          "top1": 45,
+          "top5": 54
+        },
+        "seen_combinations": {
+          "mrr": 0.986111,
+          "queries": 36,
+          "top1": 35,
+          "top5": 36
+        },
+        "unseen_combinations": {
+          "mrr": 0.744444,
+          "queries": 18,
+          "top1": 10,
+          "top5": 18
+        }
+      }
+    }
+  },
+  "training_combinations": 36,
+  "training_meshes": 108,
+  "untrained": {
+    "fused": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.085583,
+          "queries": 54,
+          "top1": 1,
+          "top5": 5
+        },
+        "seen_combinations": {
+          "mrr": 0.074286,
+          "queries": 36,
+          "top1": 0,
+          "top5": 3
+        },
+        "unseen_combinations": {
+          "mrr": 0.108175,
+          "queries": 18,
+          "top1": 1,
+          "top5": 2
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 0.105611,
+          "queries": 54,
+          "top1": 2,
+          "top5": 7
+        },
+        "seen_combinations": {
+          "mrr": 0.081276,
+          "queries": 36,
+          "top1": 0,
+          "top5": 5
+        },
+        "unseen_combinations": {
+          "mrr": 0.154282,
+          "queries": 18,
+          "top1": 2,
+          "top5": 2
+        }
+      }
+    },
+    "points": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.084196,
+          "queries": 54,
+          "top1": 1,
+          "top5": 5
+        },
+        "seen_combinations": {
+          "mrr": 0.096873,
+          "queries": 36,
+          "top1": 1,
+          "top5": 4
+        },
+        "unseen_combinations": {
+          "mrr": 0.058842,
+          "queries": 18,
+          "top1": 0,
+          "top5": 1
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 0.079625,
+          "queries": 54,
+          "top1": 1,
+          "top5": 5
+        },
+        "seen_combinations": {
+          "mrr": 0.070797,
+          "queries": 36,
+          "top1": 0,
+          "top5": 4
+        },
+        "unseen_combinations": {
+          "mrr": 0.097281,
+          "queries": 18,
+          "top1": 1,
+          "top5": 1
+        }
+      }
+    },
+    "views": {
+      "shape_to_text": {
+        "all": {
+          "mrr": 0.089995,
+          "queries": 54,
+          "top1": 1,
+          "top5": 8
+        },
+        "seen_combinations": {
+          "mrr": 0.090514,
+          "queries": 36,
+          "top1": 1,
+          "top5": 4
+        },
+        "unseen_combinations": {
+          "mrr": 0.088959,
+          "queries": 18,
+          "top1": 0,
+          "top5": 4
+        }
+      },
+      "text_to_shape": {
+        "all": {
+          "mrr": 0.105258,
+          "queries": 54,
+          "top1": 2,
+          "top5": 6
+        },
+        "seen_combinations": {
+          "mrr": 0.093427,
+          "queries": 36,
+          "top1": 1,
+          "top5": 4
+        },
+        "unseen_combinations": {
+          "mrr": 0.12892,
+          "queries": 18,
+          "top1": 1,
+          "top5": 2
+        }
+      }
+    }
+  }
+}

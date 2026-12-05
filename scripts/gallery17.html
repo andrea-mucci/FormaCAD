@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FormaCAD · Surface library</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#f3f4ee;color:#142e39;margin:0}main{max-width:1280px;margin:auto;padding:3vw}h1{font-size:clamp(2em,5vw,4em);letter-spacing:-.05em;margin:.1em 0}p{max-width:74ch}small{letter-spacing:.12em;color:#176557;font-weight:700}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:grid;font-size:.86em;gap:4px}button,input,select{font:inherit;padding:9px;border:1px solid #aab8b8;border-radius:6px;background:white;color:inherit;max-width:100%}button{cursor:pointer;color:#065a52}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px}article{background:white;border-radius:12px;padding:18px;overflow-wrap:anywhere}canvas{width:100%;background:#112f3c;border-radius:7px;image-rendering:pixelated}h2{font-size:1.1rem;margin:.7em 0 .2em}a{color:#08685d}details{margin:.6em 0}summary{cursor:pointer}article p{margin:.4em 0;font-size:.9em}#status{font-weight:600}
+</style>
+<main><small>FORMACAD &nbsp; / &nbsp; GEN 17 &nbsp; / &nbsp; PRIVATE</small>
+<h1>Surface library</h1>
+<p>Each card shows three depth projections along X, Y and Z. Lighter areas are closer within each view. Check the source and scale before reuse. Passing mesh checks does not establish printability.</p>
+<p>Filter by name or creator, rank by a learned shape description, or select a reference mesh. For reference matches, compare learned similarity with relative dimensions in the current orientation. Similarity scores depend on orientation and are not confidence estimates. All comparisons run locally.</p>
+<nav><label>Filter<input id="filter" type="search" placeholder="Name, creator or ID"></label>
+<label>License<select id="rights"><option value="">All licenses</option></select></label>
+<label>Neural shape ranking<select id="query"><option value="">No shape selected</option></select></label>
+<label>Reference comparison<select id="metric"><option value="size">Relative dimensions</option><option value="learned">Neural similarity</option></select></label>
+<button id="reset">Reset</button></nav><p id="status" aria-live="polite"></p><section id="grid"></section></main>
+<script>
+const data=/*DATA*/, el=id=>document.getElementById(id), node=(tag,text)=>{let n=document.createElement(tag);n.textContent=text;return n};
+let reference=null;
+for(let key of Object.keys(data.queries))el('query').add(new Option(key,key));
+for(let key of new Set(data.items.map(i=>i.license)))el('rights').add(new Option(key,key));
+function draw(views){
+ let c=document.createElement('canvas');c.width=192;c.height=64;c.setAttribute('role','img');c.setAttribute('aria-label','X, Y and Z depth views');
+ let ctx=c.getContext('2d');
+ views.forEach((v,i)=>{let b=atob(v),im=ctx.createImageData(64,64);
+ for(let j=0;j<b.length;j++){let t=b.charCodeAt(j)/255;if(t)im.data.set([35+210*t,125+119*t,132+88*t,255],4*j)}
+ ctx.putImageData(im,64*i,0)});return c
+}
+function update(){
+ let q=reference?.vector||data.queries[el('query').value],filter=el('filter').value.toLowerCase(),lic=el('rights').value;
+ let dimensions=reference&&el('metric').value==='size';
+ function score(i){
+   if(dimensions)return -Math.hypot(...i.size.map((x,j)=>x/Math.max(...i.size)-reference.size[j]/Math.max(...reference.size)));
+   return q?i.vector.reduce((s,x,j)=>s+x*q[j],0):0;
+ }
+ let rows=data.items.filter(i=>(!lic||i.license===lic)&&[i.name,i.author,i.id].join(' ').toLowerCase().includes(filter)).map(i=>[i,score(i)]).sort((a,b)=>b[1]-a[1]);
+ el('status').textContent=rows.length+' of '+data.items.length+' meshes'+(reference?' · Similar to '+reference.id:'');
+ let grid=el('grid');grid.replaceChildren();
+ for(let [i,score] of rows){
+ let card=node('article',''),a=node('a',i.author);if(/^https:\/\//i.test(i.source)){a.href=i.source;a.rel='noreferrer noopener';a.target='_blank'}
+ let details=node('details','');details.append(node('summary','Scale and provenance'),node('p',i.id),node('p',i.units),node('p',i.changes));
+ if(i.caption)details.append(node('p',i.origin+' caption · '+i.caption));
+ if(i.license_url.startsWith('https://')){let link=node('a','License terms');link.href=i.license_url;link.target='_blank';link.rel='noreferrer noopener';details.append(link)}
+ let button=node('button','Find similar shapes');button.onclick=()=>{reference=i;el('query').value='';update();el('status').scrollIntoView()};
+ card.append(draw(i.views),node('h2',i.name),a,node('p',i.license+' · '+i.faces.toLocaleString()+' triangles'),node('p',i.size.map(x=>x.toFixed(1)).join(' × ')+' mm nominal'),details,button);
+ if(q)card.append(node('p',dimensions?'Proportion distance '+(-score).toFixed(3)+' · smaller is closer':'Similarity '+score.toFixed(3)));grid.append(card)
+ }}
+el('metric').onchange=el('filter').oninput=el('rights').onchange=update;el('query').onchange=()=>{reference=null;update()};
+el('reset').onclick=()=>{for(let id of ['filter','rights','query'])el(id).value='';el('metric').value='size';reference=null;update()};update();
+</script></html>

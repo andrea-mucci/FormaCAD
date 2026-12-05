@@ -1,0 +1,277 @@
+{
+  "scope": "Procedural geometry round trips, independent of retrieval. Each edit increases height by 25 percent.",
+  "initial_passed": 54,
+  "edits_passed": 54,
+  "rows": [
+    {
+      "shape": "ball-squat-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-squat-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-squat-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-balanced-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-balanced-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-balanced-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-tall-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-tall-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "ball-tall-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-squat-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-squat-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-squat-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-balanced-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-balanced-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-balanced-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-tall-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-tall-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "pear-tall-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-squat-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-squat-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-squat-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-balanced-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-balanced-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-balanced-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-tall-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-tall-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "acorn-tall-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-squat-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-squat-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-squat-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-balanced-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-balanced-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-balanced-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-tall-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-tall-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "hourglass-tall-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-squat-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-squat-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-squat-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-balanced-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-balanced-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-balanced-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-tall-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-tall-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "mushroom-tall-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-squat-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-squat-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-squat-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-balanced-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-balanced-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-balanced-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-tall-smooth",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-tall-fluted",
+      "faces": 432,
+      "height_ratio": 1.25
+    },
+    {
+      "shape": "spindle-tall-twisted",
+      "faces": 432,
+      "height_ratio": 1.25
+    }
+  ]
+}
