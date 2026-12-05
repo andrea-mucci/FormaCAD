@@ -1,0 +1,14 @@
+{
+  "learned": 0.021804703399538994,
+  "metric": "Mean knot distance to nearest matching source contour point at the original polygon sample, divided by pole spacing. Eligible rings only.",
+  "parameters": 3537,
+  "seed": 2505,
+  "steps": 800,
+  "test_candidates": 40,
+  "test_designs": 32,
+  "test_rings": 556,
+  "training_candidates": 160,
+  "training_designs": 129,
+  "training_rings": 2253,
+  "uniform": 0.09284055233001709
+}

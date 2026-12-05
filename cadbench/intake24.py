@@ -220,6 +220,15 @@ def candidates(root, reviews, commons):
 
 
 def prepare(root, reviews, protected, output, commons=None):
+    return prepare_records(
+        candidates(root, reviews, commons),
+        protected,
+        output,
+        "Poly Haven assets via its public API. https://polyhaven.com/license",
+    )
+
+
+def prepare_records(records, protected, output, credit):
     from . import topology23 as t, observations23
 
     check(not output.exists(), "choose fresh destination")
@@ -239,11 +248,11 @@ def prepare(root, reviews, protected, output, commons=None):
         excluded = []
         credits = [
             "Private training only. Keep all source evidence and credit records.",
-            "Poly Haven assets via its public API. https://polyhaven.com/license",
+            credit,
             "",
         ]
         seen = set()
-        for row, raw, files in candidates(root, reviews, commons):
+        for row, raw, files in records:
             key = row["asset_id"]
             check(key not in seen, "duplicate candidate")
             seen.add(key)
@@ -338,7 +347,11 @@ def load(batch, protected):
         key = row["asset_id"]
         prefix = "release/original/" + key + "/"
         ev = row["evidence"]
-        if key.startswith("ph-"):
+        if key.startswith("si-"):
+            from . import intake25
+
+            intake25.verify(batch, prefix, row, mesh_bytes)
+        elif key.startswith("ph-"):
             review = ev["review"]
             check(
                 review["approved"] is True

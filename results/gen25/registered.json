@@ -1,0 +1,39 @@
+{
+  "methods": {
+    "polygon": {
+      "exact_profiles": 3,
+      "mean_all": 0.6736807778062269,
+      "mean_valid": 0.8982410370749693,
+      "same_genus": 3,
+      "valid": 3
+    },
+    "previous": {
+      "exact_profiles": 2,
+      "mean_all": 0.9072088363026571,
+      "mean_valid": 0.9072088363026571,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "selected": {
+      "exact_profiles": 3,
+      "mean_all": 0.6719841079491267,
+      "mean_valid": 0.8959788105988356,
+      "same_genus": 3,
+      "valid": 3
+    },
+    "spline": {
+      "exact_profiles": 3,
+      "mean_all": 0.6719841079491267,
+      "mean_valid": 0.8959788105988356,
+      "same_genus": 3,
+      "valid": 3
+    }
+  },
+  "projects": 4,
+  "sections": {
+    "adaptive": 30,
+    "depth": 32,
+    "previous": 28
+  },
+  "spline_minus_polygon": -0.002262226476133722
+}

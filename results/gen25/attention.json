@@ -1,0 +1,539 @@
+{
+  "edit_regression": {
+    "agreement": {
+      "current": {
+        "asked": 1016,
+        "asked_for_scale": 46,
+        "correct_scale_requests": 46,
+        "disagreements": 231,
+        "edits": 384,
+        "models": 3,
+        "proposed_correct": 184,
+        "proposed_wrong": 0,
+        "trials": 1200
+      },
+      "parent": {
+        "asked": 1016,
+        "asked_for_scale": 46,
+        "correct_scale_requests": 46,
+        "disagreements": 231,
+        "edits": 384,
+        "models": 3,
+        "proposed_correct": 184,
+        "proposed_wrong": 0,
+        "trials": 1200
+      }
+    },
+    "designs": 60,
+    "language": {
+      "fit_1": {
+        "action_correct": 1020,
+        "appropriate_abstentions": 770,
+        "ask_expected": 816,
+        "asked_for_scale": 55,
+        "correct_scale_requests": 55,
+        "edit_action_correct": 307,
+        "edits": 384,
+        "intent_correct": 881,
+        "proposed_correct": 212,
+        "proposed_wrong": 60,
+        "trials": 1200
+      },
+      "fit_2": {
+        "action_correct": 1057,
+        "appropriate_abstentions": 815,
+        "ask_expected": 816,
+        "asked_for_scale": 105,
+        "correct_scale_requests": 95,
+        "edit_action_correct": 361,
+        "edits": 384,
+        "intent_correct": 1076,
+        "proposed_correct": 255,
+        "proposed_wrong": 1,
+        "trials": 1200
+      },
+      "fit_3": {
+        "action_correct": 1079,
+        "appropriate_abstentions": 791,
+        "ask_expected": 816,
+        "asked_for_scale": 72,
+        "correct_scale_requests": 60,
+        "edit_action_correct": 325,
+        "edits": 384,
+        "intent_correct": 961,
+        "proposed_correct": 256,
+        "proposed_wrong": 34,
+        "trials": 1200
+      },
+      "parent_fit_1": {
+        "action_correct": 1020,
+        "appropriate_abstentions": 770,
+        "ask_expected": 816,
+        "asked_for_scale": 55,
+        "correct_scale_requests": 55,
+        "edit_action_correct": 307,
+        "edits": 384,
+        "intent_correct": 881,
+        "proposed_correct": 212,
+        "proposed_wrong": 60,
+        "trials": 1200
+      },
+      "parent_fit_2": {
+        "action_correct": 1057,
+        "appropriate_abstentions": 815,
+        "ask_expected": 816,
+        "asked_for_scale": 105,
+        "correct_scale_requests": 95,
+        "edit_action_correct": 361,
+        "edits": 384,
+        "intent_correct": 1076,
+        "proposed_correct": 255,
+        "proposed_wrong": 1,
+        "trials": 1200
+      },
+      "parent_fit_3": {
+        "action_correct": 1079,
+        "appropriate_abstentions": 791,
+        "ask_expected": 816,
+        "asked_for_scale": 72,
+        "correct_scale_requests": 60,
+        "edit_action_correct": 325,
+        "edits": 384,
+        "intent_correct": 961,
+        "proposed_correct": 256,
+        "proposed_wrong": 34,
+        "trials": 1200
+      }
+    },
+    "phrases": 20
+  },
+  "identical_joint_output_designs_per_fit": 60,
+  "parameters": 125456,
+  "sources": [
+    "points",
+    "large_points",
+    "views",
+    "history",
+    "reset"
+  ],
+  "splits": {
+    "novel": {
+      "interval95": [
+        0.23333333333333334,
+        0.38
+      ],
+      "lost": 0,
+      "mean_attention": [
+        [
+          0.0010784765472635627,
+          0.1511702686548233,
+          0.004173383582383394,
+          0.8281026482582092,
+          0.015475193969905376
+        ],
+        [
+          0.0030686266254633665,
+          0.41290175914764404,
+          0.03684120252728462,
+          0.5282078385353088,
+          0.018980540335178375
+        ]
+      ],
+      "paired_exact_change": 0.30666666666666664,
+      "recovered": 46,
+      "scores": {
+        "adaptive": {
+          "correct_components": 1187,
+          "correct_holes": 1178,
+          "correct_sections": 1165,
+          "designs": 150,
+          "exact_designs": 118
+        },
+        "history": {
+          "correct_components": 1185,
+          "correct_holes": 1106,
+          "correct_sections": 1091,
+          "designs": 150,
+          "exact_designs": 72
+        },
+        "large_points": {
+          "correct_components": 1181,
+          "correct_holes": 1192,
+          "correct_sections": 1173,
+          "designs": 150,
+          "exact_designs": 123
+        },
+        "points": {
+          "correct_components": 1160,
+          "correct_holes": 1180,
+          "correct_sections": 1142,
+          "designs": 150,
+          "exact_designs": 102
+        },
+        "points_only": {
+          "correct_components": 1185,
+          "correct_holes": 1171,
+          "correct_sections": 1156,
+          "designs": 150,
+          "exact_designs": 110
+        },
+        "repeat_2": {
+          "correct_components": 1183,
+          "correct_holes": 1157,
+          "correct_sections": 1140,
+          "designs": 150,
+          "exact_designs": 99
+        },
+        "repeat_3": {
+          "correct_components": 1184,
+          "correct_holes": 1155,
+          "correct_sections": 1140,
+          "designs": 150,
+          "exact_designs": 100
+        },
+        "reset": {
+          "correct_components": 1186,
+          "correct_holes": 1158,
+          "correct_sections": 1145,
+          "designs": 150,
+          "exact_designs": 102
+        },
+        "uniform": {
+          "correct_components": 1182,
+          "correct_holes": 1178,
+          "correct_sections": 1161,
+          "designs": 150,
+          "exact_designs": 112
+        },
+        "views": {
+          "correct_components": 1141,
+          "correct_holes": 997,
+          "correct_sections": 964,
+          "designs": 150,
+          "exact_designs": 45
+        },
+        "views_only": {
+          "correct_components": 1167,
+          "correct_holes": 1002,
+          "correct_sections": 981,
+          "designs": 150,
+          "exact_designs": 53
+        }
+      }
+    },
+    "shift": {
+      "interval95": [
+        0.02,
+        0.09333333333333334
+      ],
+      "lost": 0,
+      "mean_attention": [
+        [
+          0.013800074346363544,
+          0.29404860734939575,
+          0.09041068702936172,
+          0.5668739676475525,
+          0.034866660833358765
+        ],
+        [
+          0.004503662697970867,
+          0.5063842535018921,
+          0.04388987645506859,
+          0.4189041554927826,
+          0.02631809003651142
+        ]
+      ],
+      "paired_exact_change": 0.05333333333333334,
+      "recovered": 8,
+      "scores": {
+        "adaptive": {
+          "correct_components": 1191,
+          "correct_holes": 1195,
+          "correct_sections": 1186,
+          "designs": 150,
+          "exact_designs": 137
+        },
+        "history": {
+          "correct_components": 1191,
+          "correct_holes": 1179,
+          "correct_sections": 1170,
+          "designs": 150,
+          "exact_designs": 129
+        },
+        "large_points": {
+          "correct_components": 1185,
+          "correct_holes": 1176,
+          "correct_sections": 1162,
+          "designs": 150,
+          "exact_designs": 125
+        },
+        "points": {
+          "correct_components": 1172,
+          "correct_holes": 1164,
+          "correct_sections": 1140,
+          "designs": 150,
+          "exact_designs": 108
+        },
+        "points_only": {
+          "correct_components": 1189,
+          "correct_holes": 1177,
+          "correct_sections": 1166,
+          "designs": 150,
+          "exact_designs": 129
+        },
+        "repeat_2": {
+          "correct_components": 1191,
+          "correct_holes": 1195,
+          "correct_sections": 1186,
+          "designs": 150,
+          "exact_designs": 137
+        },
+        "repeat_3": {
+          "correct_components": 1190,
+          "correct_holes": 1192,
+          "correct_sections": 1182,
+          "designs": 150,
+          "exact_designs": 133
+        },
+        "reset": {
+          "correct_components": 1191,
+          "correct_holes": 1171,
+          "correct_sections": 1163,
+          "designs": 150,
+          "exact_designs": 127
+        },
+        "uniform": {
+          "correct_components": 1187,
+          "correct_holes": 1174,
+          "correct_sections": 1162,
+          "designs": 150,
+          "exact_designs": 125
+        },
+        "views": {
+          "correct_components": 1146,
+          "correct_holes": 1024,
+          "correct_sections": 982,
+          "designs": 150,
+          "exact_designs": 73
+        },
+        "views_only": {
+          "correct_components": 1158,
+          "correct_holes": 1025,
+          "correct_sections": 997,
+          "designs": 150,
+          "exact_designs": 83
+        }
+      }
+    },
+    "stress": {
+      "interval95": [
+        0.39,
+        0.61
+      ],
+      "lost": 2,
+      "mean_attention": [
+        [
+          0.02726973593235016,
+          0.3797522783279419,
+          0.5236312747001648,
+          0.03771166503429413,
+          0.031635068356990814
+        ],
+        [
+          0.012526375241577625,
+          0.4855344891548157,
+          0.17157404124736786,
+          0.27711108326911926,
+          0.05325397476553917
+        ]
+      ],
+      "paired_exact_change": 0.5,
+      "recovered": 52,
+      "scores": {
+        "adaptive": {
+          "correct_components": 778,
+          "correct_holes": 767,
+          "correct_sections": 748,
+          "designs": 100,
+          "exact_designs": 66
+        },
+        "history": {
+          "correct_components": 570,
+          "correct_holes": 731,
+          "correct_sections": 531,
+          "designs": 100,
+          "exact_designs": 16
+        },
+        "large_points": {
+          "correct_components": 760,
+          "correct_holes": 725,
+          "correct_sections": 690,
+          "designs": 100,
+          "exact_designs": 43
+        },
+        "points": {
+          "correct_components": 660,
+          "correct_holes": 683,
+          "correct_sections": 560,
+          "designs": 100,
+          "exact_designs": 12
+        },
+        "points_only": {
+          "correct_components": 771,
+          "correct_holes": 728,
+          "correct_sections": 704,
+          "designs": 100,
+          "exact_designs": 47
+        },
+        "repeat_2": {
+          "correct_components": 782,
+          "correct_holes": 768,
+          "correct_sections": 751,
+          "designs": 100,
+          "exact_designs": 67
+        },
+        "repeat_3": {
+          "correct_components": 780,
+          "correct_holes": 766,
+          "correct_sections": 749,
+          "designs": 100,
+          "exact_designs": 64
+        },
+        "reset": {
+          "correct_components": 586,
+          "correct_holes": 700,
+          "correct_sections": 520,
+          "designs": 100,
+          "exact_designs": 14
+        },
+        "uniform": {
+          "correct_components": 748,
+          "correct_holes": 732,
+          "correct_sections": 687,
+          "designs": 100,
+          "exact_designs": 39
+        },
+        "views": {
+          "correct_components": 751,
+          "correct_holes": 747,
+          "correct_sections": 706,
+          "designs": 100,
+          "exact_designs": 54
+        },
+        "views_only": {
+          "correct_components": 750,
+          "correct_holes": 747,
+          "correct_sections": 704,
+          "designs": 100,
+          "exact_designs": 54
+        }
+      }
+    },
+    "test": {
+      "interval95": [
+        0.0,
+        0.04666666666666667
+      ],
+      "lost": 0,
+      "mean_attention": [
+        [
+          0.01158775482326746,
+          0.2097901552915573,
+          0.05928709730505943,
+          0.6791061758995056,
+          0.04022885859012604
+        ],
+        [
+          0.004709344822913408,
+          0.42820560932159424,
+          0.03690461441874504,
+          0.5023969411849976,
+          0.027783488854765892
+        ]
+      ],
+      "paired_exact_change": 0.02,
+      "recovered": 3,
+      "scores": {
+        "adaptive": {
+          "correct_components": 1192,
+          "correct_holes": 1193,
+          "correct_sections": 1186,
+          "designs": 150,
+          "exact_designs": 136
+        },
+        "history": {
+          "correct_components": 1192,
+          "correct_holes": 1185,
+          "correct_sections": 1178,
+          "designs": 150,
+          "exact_designs": 133
+        },
+        "large_points": {
+          "correct_components": 1190,
+          "correct_holes": 1187,
+          "correct_sections": 1177,
+          "designs": 150,
+          "exact_designs": 129
+        },
+        "points": {
+          "correct_components": 1183,
+          "correct_holes": 1177,
+          "correct_sections": 1164,
+          "designs": 150,
+          "exact_designs": 116
+        },
+        "points_only": {
+          "correct_components": 1192,
+          "correct_holes": 1187,
+          "correct_sections": 1179,
+          "designs": 150,
+          "exact_designs": 130
+        },
+        "repeat_2": {
+          "correct_components": 1192,
+          "correct_holes": 1194,
+          "correct_sections": 1187,
+          "designs": 150,
+          "exact_designs": 137
+        },
+        "repeat_3": {
+          "correct_components": 1192,
+          "correct_holes": 1193,
+          "correct_sections": 1185,
+          "designs": 150,
+          "exact_designs": 135
+        },
+        "reset": {
+          "correct_components": 1190,
+          "correct_holes": 1178,
+          "correct_sections": 1170,
+          "designs": 150,
+          "exact_designs": 126
+        },
+        "uniform": {
+          "correct_components": 1190,
+          "correct_holes": 1185,
+          "correct_sections": 1175,
+          "designs": 150,
+          "exact_designs": 127
+        },
+        "views": {
+          "correct_components": 1167,
+          "correct_holes": 1136,
+          "correct_sections": 1103,
+          "designs": 150,
+          "exact_designs": 106
+        },
+        "views_only": {
+          "correct_components": 1179,
+          "correct_holes": 1135,
+          "correct_sections": 1115,
+          "designs": 150,
+          "exact_designs": 115
+        }
+      }
+    }
+  },
+  "trainable": 7520,
+  "unchanged_parent_tensors": true
+}
