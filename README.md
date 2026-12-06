@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-45 measurements and clarification](GEN45.md)** · [Independent audit status](AUDIT_STATUS.md) · [Review a measured draft](UNCERTAINTY.md) · [Editable multi-bore stock](COMPOUND_STOCK.md)
+
+Gen-45 compares three and six visible depth views with fixed neural weights. The single-bore solver can ask for uncertain dimensions. Multiple offset cuts and counterbores require an explicit program. Every draft needs manual review.
+
 **[Gen-44 architecture and measurements](GEN44.md)** · [Editable drafts and input format](AXIAL_DATA.md) · [Numerical fitting](AXIAL_FIT.md) · [Family and sensor comparison](CROSSED.md)
 
 Gen-44 measures dimensions directly and tests a compact transformer for stock and cut selection. For an upright box or cylinder with one centered circular cut, a separate numerical path can export an editable draft without a checkpoint. Every draft requires review.
