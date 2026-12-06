@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD · Gen-29 reconstruction review</title>
+<style>
+body{margin:auto;padding:4vw;max-width:1440px;background:#f6f7f4;color:#193338;font:16px/1.5 system-ui}
+h1{font-size:clamp(28px,4vw,54px);letter-spacing:-.045em;margin:0}small{letter-spacing:.14em;font-weight:700;color:#267267}
+button,select{font:inherit;padding:.45em .9em;border:1px solid #b5c8c3;background:white;border-radius:7px;color:inherit;cursor:pointer;margin:3px}
+[aria-pressed=true]{background:#164c49;color:white}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+article{padding:20px;background:white;border-radius:12px;border-top:4px solid #5b8598}
+article:nth-child(2){border-color:#d2853e}article:nth-child(3){border-color:#1d9a84}
+canvas{width:100%;touch-action:none}h2{font-size:19px;margin:0}label{display:inline-block;margin:.4em}input{vertical-align:middle;accent-color:#164c49}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<small>FORMACAD &nbsp; / &nbsp; GEN 29</small>
+<h1>Reconstruction review</h1>
+<p>Drag a model to rotate all three views. Switch to a horizontal section to inspect openings and thin walls.</p>
+<nav id="parts" aria-label="Example"></nav>
+<main>
+<article><h2>Reference</h2><canvas id="c0" width="640" height="510"></canvas><div id="reference"></div></article>
+<article><h2>Neural surface</h2><canvas id="c1" width="640" height="510"></canvas><div id="mesh"></div></article>
+<article><h2>Editable STEP</h2><canvas id="c2" width="640" height="510"></canvas><div id="cad"></div></article>
+</main>
+<button id="solid">Solid</button><button id="slice">Section</button>
+<label>Display <select id="mode"><option>All</option><option>Reference only</option><option>Surface only</option><option>STEP only</option></select></label>
+<div id="rotate"><button id="front">Front</button><button id="top">Top</button><button id="reset">Reset</button>
+<label>Rotation <input id="yaw" type="range" min="-180" max="180"></label><label>Tilt <input id="tilt" type="range" min="-90" max="90"></label></div>
+<div id="cut" hidden><label>Height <input id="height" type="range" min="0" max="100" step="0.1"></label><span id="level"></span></div>
+<p>Large meshes are simplified for display. Scores use the original geometry. The surface score uses a 128³ grid. STEP overlap uses scanlines. Each score compares its own reconstruction with the reference. The surface panel includes diagnostic meshes that may fail the export screen. Inspect every result before printing.</p>
+<script>
+const examples=/*data*/, $=id=>document.getElementById(id);
+/*canvas*/
+function refresh(){
+ const index=$('mode').selectedIndex;
+ parts=row.parts.map((m,i)=>!index||i===index-1?m:null);
+ const lo=[Infinity,Infinity,Infinity],hi=lo.map(()=>-Infinity);
+ for(const m of row.parts)if(m)for(const p of m.vertices)for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],p[j]);hi[j]=Math.max(hi[j],p[j])}
+ center=lo.map((x,j)=>(x+hi[j])/2);scale=455/Math.hypot(...lo.map((x,j)=>hi[j]-x));low=lo[2];high=hi[2];
+ const pct=v=>(100*v).toFixed(1)+'% overlap';
+ $('reference').textContent='Reference tunnels · '+row.genus;
+ $('mesh').textContent=row.field?pct(row.field.iou)+' · grid topology '+(row.field.topology_exact?'matched':'differed'):'No checked surface';
+ $('cad').textContent=row.cad?row.choice+' · '+pct(row.cad.iou)+' · tunnels '+(row.cad.same_genus?'matched':'differed'):'No STEP returned. More observations requested.';
+ draw();
+}
+/*controls*/
+</script></html>

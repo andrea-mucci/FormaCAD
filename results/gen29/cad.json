@@ -1,0 +1,89 @@
+{
+  "methods": {
+    "previous": {
+      "exact_profiles": 2,
+      "mean_all": 0.959060795141366,
+      "mean_valid": 0.959060795141366,
+      "overlap_at_least_half": 4,
+      "returned": 4,
+      "same_genus": 3
+    },
+    "screen_only": {
+      "exact_profiles": 2,
+      "mean_all": 0.959060795141366,
+      "mean_valid": 0.959060795141366,
+      "overlap_at_least_half": 4,
+      "returned": 4,
+      "same_genus": 3
+    },
+    "selected": {
+      "exact_profiles": 2,
+      "mean_all": 0.959060795141366,
+      "mean_valid": 0.959060795141366,
+      "overlap_at_least_half": 4,
+      "returned": 4,
+      "same_genus": 3
+    }
+  },
+  "paired": {
+    "draws": 10000,
+    "metrics": {
+      "exact_profiles": {
+        "change": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "previous": 0.5,
+        "selected": 0.5,
+        "sign_p": 1.0,
+        "ties": 4,
+        "wins": 0
+      },
+      "iou": {
+        "change": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "previous": 0.959060795141366,
+        "selected": 0.959060795141366,
+        "sign_p": 1.0,
+        "ties": 4,
+        "wins": 0
+      },
+      "returned": {
+        "change": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "previous": 1.0,
+        "selected": 1.0,
+        "sign_p": 1.0,
+        "ties": 4,
+        "wins": 0
+      },
+      "same_genus": {
+        "change": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "previous": 0.75,
+        "selected": 0.75,
+        "sign_p": 1.0,
+        "ties": 4,
+        "wins": 0
+      }
+    },
+    "projects": 4,
+    "seed": 2805
+  },
+  "projects": 4,
+  "replacements": 0
+}

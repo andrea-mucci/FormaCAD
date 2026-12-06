@@ -1,0 +1,51 @@
+{
+  "size": "compact",
+  "examples": [
+    {
+      "status": "correct",
+      "relative_volume_error": 0.0018551103472852493
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.0006540763202658173
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.0035796780110513016
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.00865153884134684
+    },
+    {
+      "status": "ask"
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.004247127548448804
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.010042970910634663
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.004652549645727477
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.0007935513683690054
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.0017199291892897595
+    },
+    {
+      "status": "correct",
+      "relative_volume_error": 0.005057543585339497
+    },
+    {
+      "status": "ask"
+    }
+  ]
+}

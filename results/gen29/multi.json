@@ -1,0 +1,875 @@
+{
+  "training_shapes": 1024,
+  "test_shapes_per_family": 64,
+  "updates": 500,
+  "batch": 64,
+  "seeds": [
+    2901,
+    2902
+  ],
+  "controls": {
+    "familiar_seen": {
+      "observed": {
+        "trials": 320,
+        "requested_edits": 164,
+        "action": 320,
+        "raw_target": 263,
+        "before_counts": 235,
+        "correct_edits": 116,
+        "wrong_edits": 0,
+        "correct_questions": 156,
+        "missed_edits": 48
+      },
+      "recipe": {
+        "trials": 320,
+        "requested_edits": 164,
+        "action": 320,
+        "raw_target": 320,
+        "before_counts": 320,
+        "correct_edits": 164,
+        "wrong_edits": 0,
+        "correct_questions": 156,
+        "missed_edits": 0
+      }
+    },
+    "familiar_reworded": {
+      "observed": {
+        "trials": 320,
+        "requested_edits": 164,
+        "action": 256,
+        "raw_target": 239,
+        "before_counts": 235,
+        "correct_edits": 99,
+        "wrong_edits": 17,
+        "correct_questions": 156,
+        "missed_edits": 48
+      },
+      "recipe": {
+        "trials": 320,
+        "requested_edits": 164,
+        "action": 256,
+        "raw_target": 301,
+        "before_counts": 320,
+        "correct_edits": 145,
+        "wrong_edits": 19,
+        "correct_questions": 156,
+        "missed_edits": 0
+      }
+    },
+    "more_flutes_seen": {
+      "observed": {
+        "trials": 320,
+        "requested_edits": 162,
+        "action": 320,
+        "raw_target": 268,
+        "before_counts": 240,
+        "correct_edits": 116,
+        "wrong_edits": 0,
+        "correct_questions": 158,
+        "missed_edits": 46
+      },
+      "recipe": {
+        "trials": 320,
+        "requested_edits": 162,
+        "action": 320,
+        "raw_target": 320,
+        "before_counts": 320,
+        "correct_edits": 162,
+        "wrong_edits": 0,
+        "correct_questions": 158,
+        "missed_edits": 0
+      }
+    },
+    "more_flutes_reworded": {
+      "observed": {
+        "trials": 320,
+        "requested_edits": 162,
+        "action": 256,
+        "raw_target": 245,
+        "before_counts": 240,
+        "correct_edits": 100,
+        "wrong_edits": 16,
+        "correct_questions": 158,
+        "missed_edits": 46
+      },
+      "recipe": {
+        "trials": 320,
+        "requested_edits": 162,
+        "action": 256,
+        "raw_target": 303,
+        "before_counts": 320,
+        "correct_edits": 145,
+        "wrong_edits": 17,
+        "correct_questions": 158,
+        "missed_edits": 0
+      }
+    }
+  },
+  "fits": [
+    {
+      "seed": 2901,
+      "size": "compact",
+      "parameters": 19698,
+      "scores": {
+        "familiar_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 291,
+            "before_counts": 267,
+            "correct_edits": 121,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 43
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 143,
+            "before_counts": 52,
+            "correct_edits": 21,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 143
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 128,
+            "before_counts": 35,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 246,
+            "before_counts": 210,
+            "correct_edits": 87,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 77
+          }
+        },
+        "familiar_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 267,
+            "raw_target": 278,
+            "before_counts": 254,
+            "correct_edits": 97,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 67
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 256,
+            "raw_target": 162,
+            "before_counts": 51,
+            "correct_edits": 10,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 154
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 128,
+            "before_counts": 35,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 259,
+            "raw_target": 247,
+            "before_counts": 209,
+            "correct_edits": 72,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 92
+          }
+        },
+        "more_flutes_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 304,
+            "before_counts": 293,
+            "correct_edits": 136,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 26
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 145,
+            "before_counts": 55,
+            "correct_edits": 22,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 140
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 127,
+            "before_counts": 35,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 256,
+            "before_counts": 219,
+            "correct_edits": 96,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 66
+          }
+        },
+        "more_flutes_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 271,
+            "raw_target": 295,
+            "before_counts": 282,
+            "correct_edits": 114,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 48
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 256,
+            "raw_target": 162,
+            "before_counts": 55,
+            "correct_edits": 11,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 151
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 127,
+            "before_counts": 35,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 260,
+            "raw_target": 256,
+            "before_counts": 222,
+            "correct_edits": 77,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 85
+          }
+        }
+      }
+    },
+    {
+      "seed": 2901,
+      "size": "large",
+      "parameters": 306930,
+      "scores": {
+        "familiar_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 294,
+            "before_counts": 271,
+            "correct_edits": 131,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 33
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 156,
+            "before_counts": 52,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 156,
+            "before_counts": 40,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 266,
+            "before_counts": 218,
+            "correct_edits": 106,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 58
+          }
+        },
+        "familiar_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 292,
+            "before_counts": 246,
+            "correct_edits": 121,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 43
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 176,
+            "before_counts": 54,
+            "correct_edits": 11,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 153
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 156,
+            "before_counts": 40,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 241,
+            "before_counts": 196,
+            "correct_edits": 81,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 83
+          }
+        },
+        "more_flutes_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 313,
+            "before_counts": 313,
+            "correct_edits": 154,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 8
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 158,
+            "before_counts": 55,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 158,
+            "before_counts": 35,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 271,
+            "before_counts": 219,
+            "correct_edits": 106,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 56
+          }
+        },
+        "more_flutes_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 306,
+            "before_counts": 283,
+            "correct_edits": 134,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 28
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 174,
+            "before_counts": 55,
+            "correct_edits": 11,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 151
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 158,
+            "before_counts": 35,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 247,
+            "before_counts": 197,
+            "correct_edits": 79,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 83
+          }
+        }
+      }
+    },
+    {
+      "seed": 2902,
+      "size": "compact",
+      "parameters": 19698,
+      "scores": {
+        "familiar_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 285,
+            "before_counts": 265,
+            "correct_edits": 121,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 43
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 177,
+            "before_counts": 55,
+            "correct_edits": 22,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 142
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 122,
+            "before_counts": 45,
+            "correct_edits": 1,
+            "wrong_edits": 4,
+            "correct_questions": 153,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 258,
+            "before_counts": 219,
+            "correct_edits": 102,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 62
+          }
+        },
+        "familiar_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 293,
+            "raw_target": 277,
+            "before_counts": 246,
+            "correct_edits": 92,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 72
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 256,
+            "raw_target": 177,
+            "before_counts": 55,
+            "correct_edits": 22,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 142
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 122,
+            "before_counts": 45,
+            "correct_edits": 1,
+            "wrong_edits": 4,
+            "correct_questions": 153,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 293,
+            "raw_target": 238,
+            "before_counts": 198,
+            "correct_edits": 86,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 78
+          }
+        },
+        "more_flutes_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 294,
+            "before_counts": 287,
+            "correct_edits": 134,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 28
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 173,
+            "before_counts": 55,
+            "correct_edits": 22,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 140
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 134,
+            "before_counts": 55,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 267,
+            "before_counts": 237,
+            "correct_edits": 107,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 55
+          }
+        },
+        "more_flutes_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 289,
+            "raw_target": 283,
+            "before_counts": 267,
+            "correct_edits": 98,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 64
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 256,
+            "raw_target": 173,
+            "before_counts": 55,
+            "correct_edits": 22,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 140
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 134,
+            "before_counts": 55,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 290,
+            "raw_target": 237,
+            "before_counts": 215,
+            "correct_edits": 88,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 74
+          }
+        }
+      }
+    },
+    {
+      "seed": 2902,
+      "size": "large",
+      "parameters": 306930,
+      "scores": {
+        "familiar_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 291,
+            "before_counts": 269,
+            "correct_edits": 132,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 32
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 156,
+            "before_counts": 50,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 152,
+            "before_counts": 45,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 320,
+            "raw_target": 259,
+            "before_counts": 220,
+            "correct_edits": 103,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 61
+          }
+        },
+        "familiar_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 261,
+            "raw_target": 284,
+            "before_counts": 265,
+            "correct_edits": 111,
+            "wrong_edits": 9,
+            "correct_questions": 156,
+            "missed_edits": 44
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 256,
+            "raw_target": 156,
+            "before_counts": 50,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 64,
+            "raw_target": 152,
+            "before_counts": 45,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 164
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 164,
+            "action": 258,
+            "raw_target": 236,
+            "before_counts": 183,
+            "correct_edits": 73,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 91
+          }
+        },
+        "more_flutes_seen": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 310,
+            "before_counts": 304,
+            "correct_edits": 149,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 13
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 158,
+            "before_counts": 55,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 156,
+            "before_counts": 50,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 320,
+            "raw_target": 269,
+            "before_counts": 232,
+            "correct_edits": 108,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 54
+          }
+        },
+        "more_flutes_reworded": {
+          "full": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 264,
+            "raw_target": 295,
+            "before_counts": 295,
+            "correct_edits": 124,
+            "wrong_edits": 9,
+            "correct_questions": 158,
+            "missed_edits": 29
+          },
+          "geometry": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 256,
+            "raw_target": 158,
+            "before_counts": 55,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "text": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 64,
+            "raw_target": 156,
+            "before_counts": 50,
+            "correct_edits": 0,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 162
+          },
+          "points": {
+            "trials": 320,
+            "requested_edits": 162,
+            "action": 259,
+            "raw_target": 243,
+            "before_counts": 192,
+            "correct_edits": 75,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 87
+          }
+        }
+      }
+    }
+  ],
+  "distinct_mesh_rebuilds": 234
+}

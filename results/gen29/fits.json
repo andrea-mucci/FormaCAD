@@ -1,0 +1,14 @@
+{
+  "circular_ring": {
+    "correct_tunnels": 12,
+    "mean_returned_iou": 0.9874710498920863,
+    "projects": 12,
+    "returned": 12
+  },
+  "varying_sweep": {
+    "correct_tunnels": 1,
+    "mean_returned_iou": 0.6880491614639145,
+    "projects": 12,
+    "returned": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "familiar": {
+    "adapted": {
+      "boundary_error": 0.10817087692935413,
+      "components_exact": 0.9583333333333334,
+      "iou": 0.9244143838717521,
+      "section_hole_count_mae": 0.17903645833333334,
+      "section_holes_exact": 0.8997395833333334,
+      "section_pairs_exact": 0.7903645833333334,
+      "topology_exact": 0.375
+    },
+    "parent": {
+      "boundary_error": 0.107114171340842,
+      "components_exact": 0.9583333333333334,
+      "iou": 0.9249054392009447,
+      "section_hole_count_mae": 0.18619791666666666,
+      "section_holes_exact": 0.890625,
+      "section_pairs_exact": 0.7825520833333334,
+      "topology_exact": 0.4166666666666667
+    }
+  },
+  "per_group": 24,
+  "replay": 32,
+  "steps": 150,
+  "sweeps": 96,
+  "topology_enabled": 96,
+  "waves_4_5": {
+    "adapted": {
+      "boundary_error": 0.027376225037903712,
+      "components_exact": 0.9583333333333334,
+      "iou": 0.9730706338236116,
+      "section_hole_count_mae": 0.0006510416666666666,
+      "section_holes_exact": 0.9993489583333334,
+      "section_pairs_exact": 0.9830729166666666,
+      "topology_exact": 0.9583333333333334
+    },
+    "parent": {
+      "boundary_error": 0.04023336515917426,
+      "components_exact": 0.9583333333333334,
+      "iou": 0.9606297658568873,
+      "section_hole_count_mae": 0.0006510416666666666,
+      "section_holes_exact": 0.9993489583333334,
+      "section_pairs_exact": 0.9759114583333334,
+      "topology_exact": 0.9583333333333334
+    }
+  }
+}
