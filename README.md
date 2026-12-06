@@ -2,6 +2,10 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-32 guide](GEN32.md)** · [Stepped regions](REGION32.md) · [Tunnel review](AUDIT32.md) · [Printer dataset](INTAKE32.md) · [Plane learning](SEGMENT32.md)
+
+Gen-32 checks earlier proposals for tunnel errors and tries editable alternatives using linked layers and three intersecting silhouettes. It supports layer edits and undo. A separate training study measures whether learned plane scores improve reconstruction on a new publisher.
+
 **[Gen-31 guide](GEN31.md)** · [Editable profiles](PROFILE31.md) · [Surface segmentation](SEGMENT31.md) · [Multimodal editor](JOINT31.md)
 
 Gen-31 recovers editable outlines with openings and curved ribbons, checks projections and supports local dimension edits with undo. The fluted-part study compares two transformer sizes and checks channel geometry.

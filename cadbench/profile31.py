@@ -6,8 +6,7 @@ import tempfile
 
 import cadquery as cq
 import numpy as np
-from scipy.sparse import csr_matrix
-from scipy.sparse.csgraph import min_weight_full_bipartite_matching
+from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
 
 from . import loft19_eval, organic16 as o, repair29, sections23
@@ -43,6 +42,7 @@ def frame(points, normals, weights):
 
 def cycles(p, n):
     """Assign one successor and predecessor to each sample, favoring forward tangents."""
+    check(4 <= len(p) <= 4096, "unsupported wall sample count")
     t = np.c_[-n[:, 1], n[:, 0]]
     d, j = cKDTree(p).query(p, min(64, len(p)))
     i = np.arange(len(p))[:, None]
@@ -50,11 +50,11 @@ def cycles(p, n):
     a = (u * t[:, None]).sum(2)
     b = (u * t[j]).sum(2)
     c = d * (1 + 2 * (2 - a - b) + 5 * np.maximum(-np.minimum(a, b), 0))
-    graph = csr_matrix(
-        (c.ravel(), (np.broadcast_to(i, j.shape).ravel(), j.ravel())), shape=(len(p), len(p))
-    )
-    graph.eliminate_zeros()
-    starts, following = min_weight_full_bipartite_matching(graph)
+    # Sparse matching can stall on symmetric wall samples. Preserve the same
+    # allowed edges and floating costs in a bounded dense assignment (128 MiB max).
+    costs = np.full((len(p), len(p)), np.inf)
+    costs[i, j] = np.where(c > 0, c, np.inf)
+    starts, following = linear_sum_assignment(costs)
     seen = set()
     for start in starts:
         if start in seen:

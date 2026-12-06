@@ -26,7 +26,7 @@ python -m cadbench.generate31 rebuild "$d/edited.json" "$d/edited.step"
 ## How recovery works
 
 1. Rank candidate end-plane directions using binned normal votes. With the optional [segmentation checkpoint](SEGMENT31.md), each vote and its contribution to the refined direction receive weight 0.1 plus the predicted planar probability. At least 99% of samples must agree with the caps or perpendicular walls.
-2. Project wall observations into the cap frame. Each outward normal determines the local boundary tangent. A sparse minimum-cost assignment gives each point one predecessor and one successor. Long edges, tangent disagreement and backward links cost more. This produces cycles without knowing the number of holes.
+2. Project wall observations into the cap frame. Each outward normal determines the local boundary tangent. A minimum-cost assignment over the nearest candidate edges gives each point one predecessor and one successor. Long edges, tangent disagreement and backward links cost more. This produces cycles without knowing the number of holes.
 3. Intersect tangents at sharp turns, simplify each cycle and check crossings and containment. Reject fragmented or nested profiles that cannot be expressed as one exterior with disjoint openings.
 4. Extrude the wires and verify a single valid solid, its volume and its tunnel count after STEP reimport. Apply the Gen-29 bidirectional surface screen and require at least 90% coverage each way. Check at least 90% normal agreement against a denser 131,072-sample surface to distinguish opposite faces of thin walls.
 5. The combined recovery command also checks all three registered views. A silhouette or depth mismatch can veto a candidate. Small or hidden openings can still escape this check.

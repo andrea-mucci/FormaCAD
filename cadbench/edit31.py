@@ -55,7 +55,7 @@ def propose(recipe, text, previous=None):
     return r
 
 
-def edit(source, instruction, output):
+def edit(source, instruction, output, *, propose_fn=propose, rebuild_fn=generate31.rebuild):
     check(not output.exists(), "choose a fresh output")
     recipe = read(source / "recipe.json")
     previous = read(source / "decision.json") if (source / "decision.json").exists() else None
@@ -64,9 +64,9 @@ def edit(source, instruction, output):
         stage = Path(tmp) / "edit"
         stage.mkdir()
         try:
-            revised = propose(recipe, instruction, previous)
+            revised = propose_fn(recipe, instruction, previous)
             before = repair29.reopen(source / "part.step")
-            after = generate31.rebuild(revised, stage / "part.step")
+            after = rebuild_fn(revised, stage / "part.step")
             check(sections23.genus(before) == sections23.genus(after), "changed tunnel count")
             o.write(stage / "recipe.json", revised)
             decision = dict(

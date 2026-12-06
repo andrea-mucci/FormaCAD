@@ -1,0 +1,58 @@
+{
+  "all": {
+    "mean_all": 0.9999406601194433,
+    "mean_returned": 0.9999406601194433,
+    "projects": 30,
+    "returned": 30,
+    "same_genus": 30
+  },
+  "blind": {
+    "mean_all": 0.9999866506219348,
+    "mean_returned": 0.9999866506219348,
+    "projects": 2,
+    "returned": 2,
+    "same_genus": 2
+  },
+  "bridge": {
+    "mean_all": 0.9999855957421917,
+    "mean_returned": 0.9999855957421917,
+    "projects": 2,
+    "returned": 2,
+    "same_genus": 2
+  },
+  "counterbore": {
+    "mean_all": 0.999226260101858,
+    "mean_returned": 0.999226260101858,
+    "projects": 2,
+    "returned": 2,
+    "same_genus": 2
+  },
+  "fork": {
+    "mean_all": 0.9999924113239816,
+    "mean_returned": 0.9999924113239816,
+    "projects": 2,
+    "returned": 2,
+    "same_genus": 2
+  },
+  "island": {
+    "mean_all": 0.9999830821894329,
+    "mean_returned": 0.9999830821894329,
+    "projects": 2,
+    "returned": 2,
+    "same_genus": 2
+  },
+  "rear_pocket": {
+    "mean_all": 0.9999945341987081,
+    "mean_returned": 0.9999945341987081,
+    "projects": 10,
+    "returned": 10,
+    "same_genus": 10
+  },
+  "transverse": {
+    "mean_all": 0.9999926461637418,
+    "mean_returned": 0.9999926461637418,
+    "projects": 10,
+    "returned": 10,
+    "same_genus": 10
+  }
+}

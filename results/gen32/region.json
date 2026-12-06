@@ -1,0 +1,67 @@
+{
+  "families": {
+    "blind": {
+      "mean_all": 0.9999882257572362,
+      "mean_returned": 0.9999882257572362,
+      "projects": 6,
+      "returned": 6,
+      "same_genus": 6
+    },
+    "bridge": {
+      "mean_all": 0.9999871376359807,
+      "mean_returned": 0.9999871376359807,
+      "projects": 6,
+      "returned": 6,
+      "same_genus": 6
+    },
+    "counterbore": {
+      "mean_all": 0.9992109285262449,
+      "mean_returned": 0.9992109285262449,
+      "projects": 6,
+      "returned": 6,
+      "same_genus": 6
+    },
+    "fork": {
+      "mean_all": 0.9999874906325342,
+      "mean_returned": 0.9999874906325342,
+      "projects": 6,
+      "returned": 6,
+      "same_genus": 6
+    },
+    "island": {
+      "mean_all": 0.999983936655946,
+      "mean_returned": 0.999983936655946,
+      "projects": 6,
+      "returned": 6,
+      "same_genus": 6
+    }
+  },
+  "gen31": {
+    "mean_all": 0.39999996975509194,
+    "mean_returned": 0.9999999243877299,
+    "projects": 30,
+    "returned": 12,
+    "same_genus": 12
+  },
+  "region": {
+    "mean_all": 0.9998315438415885,
+    "mean_returned": 0.9998315438415885,
+    "projects": 30,
+    "returned": 30,
+    "same_genus": 30
+  },
+  "retry_after_gen31": {
+    "mean_all": 0.9998365879429775,
+    "mean_returned": 0.9998365879429775,
+    "projects": 30,
+    "returned": 30,
+    "same_genus": 30
+  },
+  "seed": 32800,
+  "timeout_seconds": 45,
+  "timeouts": {
+    "gen31": 0,
+    "region": 0
+  },
+  "verified_thickness_edits": 30
+}

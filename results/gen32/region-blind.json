@@ -1,0 +1,47 @@
+{
+  "correct_pocket_counts": 12,
+  "families": {
+    "blind": {
+      "mean_all": 0.996545443658756,
+      "mean_returned": 0.996545443658756,
+      "projects": 4,
+      "returned": 4,
+      "same_genus": 4
+    },
+    "fresh_blind": {
+      "mean_all": 0.9959160715437212,
+      "mean_returned": 0.9959160715437212,
+      "projects": 8,
+      "returned": 8,
+      "same_genus": 8
+    }
+  },
+  "gen31": {
+    "mean_all": 0.0,
+    "mean_returned": null,
+    "projects": 12,
+    "returned": 0,
+    "same_genus": 0
+  },
+  "region": {
+    "mean_all": 0.9961258622487327,
+    "mean_returned": 0.9961258622487327,
+    "projects": 12,
+    "returned": 12,
+    "same_genus": 12
+  },
+  "retry_after_gen31": {
+    "mean_all": 0.9961258622487327,
+    "mean_returned": 0.9961258622487327,
+    "projects": 12,
+    "returned": 12,
+    "same_genus": 12
+  },
+  "seed": null,
+  "timeout_seconds": 45,
+  "timeouts": {
+    "gen31": 0,
+    "region": 0
+  },
+  "verified_thickness_edits": 12
+}
