@@ -2,6 +2,10 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-35 training and planning](GEN35.md)** · [Geometry transformer training](GEOMETRY35.md)
+
+Gen-35 trains a small tool selector, compares multimodal geometry training on two dataset sizes and adds a separate real-mesh learning study. The planner can combine two CAD tools, inspect their outputs, retry a failed proposal or ask for a missing dimension.
+
 **[Gen-34 tool execution](GEN34.md)** · [Engineering roadmap through Gen-40](ROADMAP34.md)
 
 Gen-34 runs reviewed CAD operations in isolated Linux workers, inspects the resulting geometry and records private execution traces. It adds Blender and OpenSCAD alongside FreeCAD, CadQuery and direct OCCT. A separate review step flags conflicting tunnel counts in Gen-33 reconstructions.

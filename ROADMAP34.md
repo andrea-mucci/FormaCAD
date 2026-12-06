@@ -10,7 +10,11 @@ The goal is a model trained from scratch that can interpret a request, maintain 
 4. Let the model choose from a capability registry. Compile checked arguments into trusted Python or CAD templates. Run tools out of process. Return structured observations including failures, timings and artifact hashes. Enforce budgets outside the model.
 5. Train on complete trajectories. Separate pre-call prediction, post-inspection decisions and verified repair targets. Keep later observations out of earlier inputs. Evaluate the final artifact independently of model confidence.
 
-These are engineering targets. [Gen-34](GEN34.md) implements the first execution and feedback paths. The existing language and geometry networks still have separate checkpoints.
+These are engineering targets. [Gen-34](GEN34.md) implements the first execution and feedback paths. [Gen-35](GEN35.md) adds a trained action ranker, verified procedural trajectories and separate geometry training studies. The existing language and geometry networks still have separate checkpoints.
+
+## Training commitments for each milestone
+
+Pair tool development with new data, actual fitting and evaluation. Record how many unique designs, creators, human instructions, derived observations and decision steps were added. Report which examples entered each checkpoint and which remain quarantined or reserved for evaluation. Preserve a matched baseline and test on fresh families before promoting a model. Publish code and synthetic aggregates only. Keep private data, provenance, real measurements and weights local.
 
 ## Milestones and release criteria
 
