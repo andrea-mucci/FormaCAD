@@ -1,0 +1,114 @@
+{
+  "size": "scaled",
+  "refined": false,
+  "examples": [
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.0016067474744385635,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 2.688343440282459e-05,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.001929498327330359,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0018376193571814081,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.002682018338808545,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0025015191427906203,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.003429556764233288,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0035112873933096367,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.003357360332457926,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0035012520608852515,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.0021131590673080236,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.002032366261716767,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.0021713535081711033,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0018071307086955368,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.0027914789942444784,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0025199593132452236,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.0006749089205217995,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0004946000907126713,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.0028237562073401,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0010227648332096217,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.003802783970547452,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0037640788563675365,
+      "final_counts_match": true
+    },
+    {
+      "draft_step": true,
+      "edit_step": true,
+      "draft_volume_error": 0.0023147152439968455,
+      "source_counts_match": true,
+      "status": "proposal",
+      "edit_volume_error": 0.0024813143602249177,
+      "final_counts_match": true
+    }
+  ]
+}

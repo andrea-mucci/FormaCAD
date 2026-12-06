@@ -216,6 +216,13 @@ def predict(model, arrays, instruction, recipe):
 
 
 def edit(model, record, arrays, instruction, output, step=False):
+    return validated_edit(
+        record, arrays, output, step, lambda source, r: predict(model, source, instruction, r)
+    )
+
+
+def validated_edit(record, arrays, output, step, propose):
+    """Check observations, then hand the regenerated source to an editor."""
     recipe = record["recipe"]
     meta, source = organic28.sample(recipe)
     check(meta["normalized_sha256"] == record["mesh"]["normalized_sha256"], "stale source recipe")
@@ -223,7 +230,7 @@ def edit(model, record, arrays, instruction, output, step=False):
         check(
             np.array_equal(arrays[key], source[key]), "observations do not match the source recipe"
         )
-    report = predict(model, arrays, instruction, recipe)
+    report = propose(source, recipe)
     check(not output.exists(), "choose a fresh destination")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:

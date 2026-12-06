@@ -1,0 +1,674 @@
+{
+  "shapes": {
+    "train": 1024,
+    "cal": 64,
+    "familiar": 64,
+    "more_flutes": 64,
+    "novel": 64
+  },
+  "updates": 500,
+  "batch": 32,
+  "fits": [
+    {
+      "seed": 2901,
+      "size": "small",
+      "parameters": 114717,
+      "temperature": 0.5,
+      "threshold": 0.8,
+      "geometry": {
+        "familiar": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.651198590036792,
+            "channel_state_accuracy": 0.859375,
+            "lobe_accuracy": 0.1875,
+            "radius_mae_mm": 3.6069556930376967,
+            "height_mae_mm": 6.940630061415923
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.5885244741262229,
+            "channel_state_accuracy": 0.890625,
+            "lobe_accuracy": 0.21875,
+            "radius_mae_mm": 3.9829069375452733,
+            "height_mae_mm": 10.41596133435336
+          }
+        },
+        "more_flutes": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6552794146508779,
+            "channel_state_accuracy": 0.9375,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.351772992413886,
+            "height_mae_mm": 6.775147627401422
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.5811149130298904,
+            "channel_state_accuracy": 0.953125,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.8716793379096015,
+            "height_mae_mm": 11.581887797009644
+          }
+        },
+        "novel": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6468686499362669,
+            "channel_state_accuracy": 0.90625,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.7701328263679232,
+            "height_mae_mm": 7.132362300386706
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.5873294471470689,
+            "channel_state_accuracy": 0.890625,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.973049751024751,
+            "height_mae_mm": 10.993635850533105
+          }
+        }
+      },
+      "edits": {
+        "familiar_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0034407905768603086,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 4.123138751310762e-06,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          }
+        },
+        "familiar_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.003623492317274213,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 4.764628101838753e-06,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          }
+        },
+        "more_flutes_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.003480429295450449,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 4.288539457775187e-06,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          }
+        },
+        "more_flutes_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.003627672791481018,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 4.807095137948636e-06,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          }
+        },
+        "novel": {
+          "raw": {
+            "trials": 640,
+            "action_correct": 634,
+            "intent_nll": 0.0419209785759449,
+            "correct_edits": 325,
+            "wrong_edits": 3,
+            "correct_questions": 312,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 640,
+            "action_correct": 634,
+            "intent_nll": 0.02001265622675419,
+            "correct_edits": 323,
+            "wrong_edits": 1,
+            "correct_questions": 312,
+            "missed_edits": 4
+          }
+        }
+      }
+    },
+    {
+      "seed": 2901,
+      "size": "scaled",
+      "parameters": 1230941,
+      "temperature": 1.0,
+      "threshold": 0.8,
+      "geometry": {
+        "familiar": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6853985190865934,
+            "channel_state_accuracy": 0.84375,
+            "lobe_accuracy": 0.140625,
+            "radius_mae_mm": 2.2129563882109684,
+            "height_mae_mm": 6.880220835378936
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.6462780813734104,
+            "channel_state_accuracy": 0.890625,
+            "lobe_accuracy": 0.125,
+            "radius_mae_mm": 3.0054579888465707,
+            "height_mae_mm": 6.973713112497225
+          }
+        },
+        "more_flutes": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.7065012866079844,
+            "channel_state_accuracy": 0.96875,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 2.76516429938359,
+            "height_mae_mm": 5.113613295141748
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.639886494990325,
+            "channel_state_accuracy": 0.96875,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.2532844424200325,
+            "height_mae_mm": 7.39878025583802
+          }
+        },
+        "novel": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6952947622695914,
+            "channel_state_accuracy": 0.890625,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 2.8530529201249117,
+            "height_mae_mm": 4.849618300027338
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.63200984211223,
+            "channel_state_accuracy": 0.875,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.193733314294216,
+            "height_mae_mm": 7.3612255810703395
+          }
+        }
+      },
+      "edits": {
+        "familiar_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0009603108046576381,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0009603108046576381,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          }
+        },
+        "familiar_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 319,
+            "intent_nll": 0.037574850022792816,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 319,
+            "intent_nll": 0.037574850022792816,
+            "correct_edits": 159,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 5
+          }
+        },
+        "more_flutes_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0009497399441897869,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0009497399441897869,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          }
+        },
+        "more_flutes_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 319,
+            "intent_nll": 0.03673806041479111,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 319,
+            "intent_nll": 0.03673806041479111,
+            "correct_edits": 157,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 5
+          }
+        },
+        "novel": {
+          "raw": {
+            "trials": 640,
+            "action_correct": 587,
+            "intent_nll": 0.15207789838314056,
+            "correct_edits": 300,
+            "wrong_edits": 34,
+            "correct_questions": 290,
+            "missed_edits": 16
+          },
+          "calibrated": {
+            "trials": 640,
+            "action_correct": 587,
+            "intent_nll": 0.15207789838314056,
+            "correct_edits": 288,
+            "wrong_edits": 3,
+            "correct_questions": 309,
+            "missed_edits": 40
+          }
+        }
+      }
+    },
+    {
+      "seed": 2902,
+      "size": "small",
+      "parameters": 114717,
+      "temperature": 1.5,
+      "threshold": 0.9300293221838267,
+      "geometry": {
+        "familiar": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6516510954265021,
+            "channel_state_accuracy": 0.84375,
+            "lobe_accuracy": 0.125,
+            "radius_mae_mm": 3.347342541340957,
+            "height_mae_mm": 5.9421452969872
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.5903421479973986,
+            "channel_state_accuracy": 0.828125,
+            "lobe_accuracy": 0.1875,
+            "radius_mae_mm": 3.935390418420665,
+            "height_mae_mm": 8.383950461352457
+          }
+        },
+        "more_flutes": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6492409711660903,
+            "channel_state_accuracy": 0.953125,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.1339269708668547,
+            "height_mae_mm": 6.27281423194915
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.5607279498374699,
+            "channel_state_accuracy": 0.96875,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 4.072066843036245,
+            "height_mae_mm": 11.723181921455824
+          }
+        },
+        "novel": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6427560124223853,
+            "channel_state_accuracy": 0.875,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.5002002744185847,
+            "height_mae_mm": 6.228036856240747
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.568276589297398,
+            "channel_state_accuracy": 0.90625,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.960640179713994,
+            "height_mae_mm": 10.635599491525566
+          }
+        }
+      },
+      "edits": {
+        "familiar_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.002920342143625021,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.030660126358270645,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          }
+        },
+        "familiar_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.005025989376008511,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.03945339471101761,
+            "correct_edits": 163,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 1
+          }
+        },
+        "more_flutes_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0030388354789465666,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.03139185905456543,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          }
+        },
+        "more_flutes_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.005094258114695549,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.039970338344573975,
+            "correct_edits": 161,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 1
+          }
+        },
+        "novel": {
+          "raw": {
+            "trials": 640,
+            "action_correct": 640,
+            "intent_nll": 0.0066610416397452354,
+            "correct_edits": 328,
+            "wrong_edits": 0,
+            "correct_questions": 312,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 640,
+            "action_correct": 640,
+            "intent_nll": 0.04604358598589897,
+            "correct_edits": 311,
+            "wrong_edits": 0,
+            "correct_questions": 312,
+            "missed_edits": 17
+          }
+        }
+      }
+    },
+    {
+      "seed": 2902,
+      "size": "scaled",
+      "parameters": 1230941,
+      "temperature": 1.0,
+      "threshold": 0.8,
+      "geometry": {
+        "familiar": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.6995898108190046,
+            "channel_state_accuracy": 0.859375,
+            "lobe_accuracy": 0.109375,
+            "radius_mae_mm": 2.246101795071909,
+            "height_mae_mm": 5.835761378980995
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.6289586239689741,
+            "channel_state_accuracy": 0.90625,
+            "lobe_accuracy": 0.125,
+            "radius_mae_mm": 3.1444049428291603,
+            "height_mae_mm": 7.725602075993129
+          }
+        },
+        "more_flutes": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.707254613392055,
+            "channel_state_accuracy": 0.984375,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 2.81629512136185,
+            "height_mae_mm": 4.985212030106828
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.6143441187386484,
+            "channel_state_accuracy": 0.984375,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.81029317376916,
+            "height_mae_mm": 7.859272437550331
+          }
+        },
+        "novel": {
+          "full": {
+            "shapes": 64,
+            "iou48": 0.7088998437669985,
+            "channel_state_accuracy": 0.921875,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 2.677354995013324,
+            "height_mae_mm": 5.2225162113844075
+          },
+          "without_oblique": {
+            "shapes": 64,
+            "iou48": 0.6171230576878475,
+            "channel_state_accuracy": 0.921875,
+            "lobe_accuracy": 0.0,
+            "radius_mae_mm": 3.504239457403282,
+            "height_mae_mm": 7.6266269206473005
+          }
+        }
+      },
+      "edits": {
+        "familiar_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.001010791165754199,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.001010791165754199,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          }
+        },
+        "familiar_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0014976108213886619,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0014976108213886619,
+            "correct_edits": 164,
+            "wrong_edits": 0,
+            "correct_questions": 156,
+            "missed_edits": 0
+          }
+        },
+        "more_flutes_seen": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0010176085634157062,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0010176085634157062,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          }
+        },
+        "more_flutes_reworded": {
+          "raw": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0014926348812878132,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 320,
+            "action_correct": 320,
+            "intent_nll": 0.0014926348812878132,
+            "correct_edits": 162,
+            "wrong_edits": 0,
+            "correct_questions": 158,
+            "missed_edits": 0
+          }
+        },
+        "novel": {
+          "raw": {
+            "trials": 640,
+            "action_correct": 640,
+            "intent_nll": 0.006541938986629248,
+            "correct_edits": 328,
+            "wrong_edits": 0,
+            "correct_questions": 312,
+            "missed_edits": 0
+          },
+          "calibrated": {
+            "trials": 640,
+            "action_correct": 640,
+            "intent_nll": 0.006541938986629248,
+            "correct_edits": 328,
+            "wrong_edits": 0,
+            "correct_questions": 312,
+            "missed_edits": 0
+          }
+        }
+      }
+    }
+  ],
+  "distinct_edit_rebuilds": 352
+}

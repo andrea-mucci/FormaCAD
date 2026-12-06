@@ -92,6 +92,16 @@ load = prior.load
 CLASSES = {"Gastropoda", "Bivalvia", "Anthozoa", "Echinoidea"}
 
 
+# Explicit opt-in keeps archived shell-only reviews on their original policy.
+NATURAL30 = frozenset(
+    """
+    Polychaeta Maxillopoda Malacostraca Hydrozoa Asteroidea Demospongiae Hexactinellida
+    Thecostraca Insecta Trilobita Dicotyledonae Equisetopsida Ophiuroidea Merostomata
+    Cephalopoda Pteridophyte Monocotyledonae Crinoidea Ichnites Actinopoda
+""".split()
+)
+
+
 def resource(review, size):
     k = o.ident(review["package_id"])
     check(re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", k), "invalid package")
@@ -104,7 +114,18 @@ def resource(review, size):
     content = review["record"]["content"]
     classes = content["indexedStructured"]["tax_class"]
     d = content["descriptiveNonRepeating"]
-    check(len(classes) == 1 and classes[0] in CLASSES, "unsupported collection")
+    policy = review.get("collection", "shell25")
+    check(policy in ("shell25", "natural30"), "unsupported collection")
+    if policy == "natural30":
+        check(
+            review.get("rights_checked") is True and review.get("role") == "training",
+            "unreviewed collection",
+        )
+    allowed = NATURAL30 if policy == "natural30" else CLASSES
+    check(
+        isinstance(classes, list) and len(classes) == 1 and classes[0] in allowed,
+        "unsupported collection",
+    )
     package = "3d_package:" + k
     matches = [m for m in d["online_media"]["media"] if m.get("id") == package]
     check(len(matches) == 1, "ambiguous package")

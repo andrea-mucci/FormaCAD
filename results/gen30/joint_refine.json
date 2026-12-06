@@ -1,0 +1,80 @@
+{
+  "familiar": {
+    "neural": {
+      "shapes": 64,
+      "iou48": 0.6853983624859699,
+      "channel_state_accuracy": 0.84375,
+      "lobe_accuracy": 0.140625,
+      "radius_mae_mm": 2.2129564080597808,
+      "height_mae_mm": 6.880221090677737
+    },
+    "refined": {
+      "shapes": 64,
+      "iou48": 0.989783640214182,
+      "channel_state_accuracy": 0.84375,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.07882965232538447,
+      "height_mae_mm": 1.4026618355145182e-06
+    },
+    "observed_control": {
+      "shapes": 64,
+      "iou48": 0.9882869277469011,
+      "channel_state_accuracy": 0.734375,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.07882965222895605,
+      "height_mae_mm": 1.4026618355145182e-06
+    }
+  },
+  "more_flutes": {
+    "neural": {
+      "shapes": 64,
+      "iou48": 0.706501032402529,
+      "channel_state_accuracy": 0.96875,
+      "lobe_accuracy": 0.0,
+      "radius_mae_mm": 2.76516431381909,
+      "height_mae_mm": 5.113612629362523
+    },
+    "refined": {
+      "shapes": 64,
+      "iou48": 0.9842201247664194,
+      "channel_state_accuracy": 0.96875,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.1014769826127388,
+      "height_mae_mm": 1.5148389537200657e-06
+    },
+    "observed_control": {
+      "shapes": 64,
+      "iou48": 0.9826907061276018,
+      "channel_state_accuracy": 0.75,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.10147698267351557,
+      "height_mae_mm": 1.5148389537200657e-06
+    }
+  },
+  "novel": {
+    "neural": {
+      "shapes": 64,
+      "iou48": 0.6952947622695914,
+      "channel_state_accuracy": 0.890625,
+      "lobe_accuracy": 0.0,
+      "radius_mae_mm": 2.853052865991787,
+      "height_mae_mm": 4.849617048562628
+    },
+    "refined": {
+      "shapes": 64,
+      "iou48": 0.9827103199640633,
+      "channel_state_accuracy": 0.890625,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.11298750691769976,
+      "height_mae_mm": 1.4962445669675084e-06
+    },
+    "observed_control": {
+      "shapes": 64,
+      "iou48": 0.9813965384770017,
+      "channel_state_accuracy": 0.75,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.11298750681011926,
+      "height_mae_mm": 1.4962445669675084e-06
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "bridge-eval": {
+    "choices": {
+      "close": 2,
+      "open": 3,
+      "smooth-0.9-0.43": 2,
+      "smooth-0.9-0.5": 4,
+      "smooth-0.9-0.57": 1
+    },
+    "methods": {
+      "fixed": {
+        "boundary_error": 0.06393251149552616,
+        "components_exact": 0.5833333333333334,
+        "iou": 0.9493386814150243,
+        "section_hole_count_mae": 0.07486979166666667,
+        "section_holes_exact": 0.9602864583333334,
+        "section_pairs_exact": 0.6256510416666666,
+        "topology_exact": 0.4166666666666667,
+        "tunnels_exact": 0.5833333333333334
+      },
+      "gen29": {
+        "boundary_error": 0.06333803622306039,
+        "components_exact": 0.5,
+        "iou": 0.9514917878407916,
+        "section_hole_count_mae": 0.08138020833333333,
+        "section_holes_exact": 0.9524739583333334,
+        "section_pairs_exact": 0.6419270833333334,
+        "topology_exact": 0.25,
+        "tunnels_exact": 0.3333333333333333
+      },
+      "learned": {
+        "boundary_error": 0.06325763210048259,
+        "components_exact": 0.5833333333333334,
+        "iou": 0.951340744620199,
+        "section_hole_count_mae": 0.07421875,
+        "section_holes_exact": 0.9609375,
+        "section_pairs_exact": 0.62109375,
+        "topology_exact": 0.4166666666666667,
+        "tunnels_exact": 0.5833333333333334
+      }
+    },
+    "projects": 12
+  },
+  "fresh": {
+    "methods": {
+      "analytic29": {
+        "correct_tunnels": 1,
+        "mean_all": 0.019935369658478842,
+        "mean_returned": 0.4784488718034922,
+        "projects": 24,
+        "returned": 1
+      },
+      "fallback": {
+        "correct_tunnels": 24,
+        "mean_all": 0.9617987837547505,
+        "mean_returned": 0.9617987837547505,
+        "projects": 24,
+        "returned": 24
+      },
+      "geometry": {
+        "correct_tunnels": 24,
+        "mean_all": 0.9827601753491754,
+        "mean_returned": 0.9827601753491754,
+        "projects": 24,
+        "returned": 24
+      },
+      "learned": {
+        "correct_tunnels": 24,
+        "mean_all": 0.9827650300587529,
+        "mean_returned": 0.9827650300587529,
+        "projects": 24,
+        "returned": 24
+      }
+    },
+    "ring": false,
+    "start": 128
+  },
+  "old": {
+    "methods": {
+      "analytic29": {
+        "correct_tunnels": 1,
+        "mean_all": 0.057337430121992876,
+        "mean_returned": 0.6880491614639145,
+        "projects": 12,
+        "returned": 1
+      },
+      "fallback": {
+        "correct_tunnels": 12,
+        "mean_all": 0.9586182791876964,
+        "mean_returned": 0.9586182791876964,
+        "projects": 12,
+        "returned": 12
+      },
+      "geometry": {
+        "correct_tunnels": 12,
+        "mean_all": 0.9833629172709067,
+        "mean_returned": 0.9833629172709067,
+        "projects": 12,
+        "returned": 12
+      },
+      "learned": {
+        "correct_tunnels": 12,
+        "mean_all": 0.9833535772352073,
+        "mean_returned": 0.9833535772352073,
+        "projects": 12,
+        "returned": 12
+      }
+    },
+    "ring": false,
+    "start": 0
+  },
+  "ranking": {
+    "frames": 256,
+    "geometry": {
+      "oracle_dimension_mae": [
+        0.03779701763786079,
+        0.2376606615941802,
+        0.07819926947635605
+      ],
+      "top_one": 238,
+      "top_two": 250
+    },
+    "learned": {
+      "oracle_dimension_mae": [
+        0.005445447932857563,
+        0.06348665102685817,
+        0.021666972032248256
+      ],
+      "top_one": 254,
+      "top_two": 255
+    },
+    "projects": 256
+  },
+  "ring": {
+    "methods": {
+      "analytic29": {
+        "correct_tunnels": 12,
+        "mean_all": 0.9874710498920866,
+        "mean_returned": 0.9874710498920866,
+        "projects": 12,
+        "returned": 12
+      },
+      "fallback": {
+        "correct_tunnels": 12,
+        "mean_all": 0.9874710498920866,
+        "mean_returned": 0.9874710498920866,
+        "projects": 12,
+        "returned": 12
+      },
+      "geometry": {
+        "correct_tunnels": 4,
+        "mean_all": 0.3182738663377916,
+        "mean_returned": 0.9548215990133747,
+        "projects": 12,
+        "returned": 4
+      },
+      "learned": {
+        "correct_tunnels": 0,
+        "mean_all": 0.0,
+        "mean_returned": null,
+        "projects": 12,
+        "returned": 0
+      }
+    },
+    "ring": true,
+    "start": 0
+  },
+  "stress": {
+    "bridge": {
+      "correct_tunnels": 0,
+      "mean_all": 0.0,
+      "mean_returned": null,
+      "projects": 12,
+      "returned": 0
+    },
+    "noisy": {
+      "correct_tunnels": 12,
+      "mean_all": 0.969905102770449,
+      "mean_returned": 0.969905102770449,
+      "projects": 12,
+      "returned": 12
+    }
+  }
+}

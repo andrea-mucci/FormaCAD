@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormaCAD · Editable curves</title>
+<style>
+body{margin:auto;padding:4vw;max-width:1400px;background:#f4f6f6;color:#152d39;font:16px/1.55 system-ui}
+h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.045em;margin:0}small{letter-spacing:.15em;font-weight:700;color:#226b69}
+button,select{font:inherit;padding:.45em .8em;border:1px solid #96ada9;background:white;border-radius:6px;color:inherit;cursor:pointer;margin:3px}
+[aria-pressed=true]{background:#154752;color:white}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+article{padding:18px;background:white;border-radius:10px;border-top:4px solid #5b8598}
+article:nth-child(2){border-color:#d2853e}article:nth-child(3){border-color:#1d9a84}
+canvas{width:100%;touch-action:none}h2{font-size:19px;margin:0}label{display:inline-block;margin:.4em}input{vertical-align:middle;accent-color:#164c49}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<small>FORMACAD &nbsp; / &nbsp; GEN 30</small>
+<h1>From a surface to an editable curve</h1>
+<p>Drag any shape to rotate all three. Use a section to see how the cross section changes after editing.</p>
+<nav id="parts" aria-label="Example"></nav>
+<main>
+<article><h2>Input mesh</h2><canvas id="c0" width="640" height="510"></canvas>2,048 sampled points and normals</article>
+<article><h2>Recovered STEP</h2><canvas id="c1" width="640" height="510"></canvas><div id="fit"></div></article>
+<article><h2>Edited STEP</h2><canvas id="c2" width="640" height="510"></canvas><div id="edit"></div></article>
+</main>
+<button id="solid">Solid</button><button id="slice">Section</button>
+<label>Display <select id="mode"><option>All</option><option>Input only</option><option>Recovered only</option><option>Edited only</option></select></label>
+<div id="rotate"><button id="front">Front</button><button id="top">Top</button><button id="reset">Reset</button>
+<label>Rotation <input id="yaw" type="range" min="-180" max="180"></label><label>Tilt <input id="tilt" type="range" min="-90" max="90"></label></div>
+<div id="cut" hidden><label>Height <input id="height" type="range" min="0" max="100" step="0.1"></label><span id="level"></span></div>
+<p>Each example comes from a synthetic sweep. Both STEP files were reopened and checked. The display may simplify large surfaces. The overlap score compares the recovered solid with the input before editing.</p>
+<script>
+const examples=/*data*/, $=id=>document.getElementById(id);
+/*canvas*/
+function refresh(){
+ const index=$('mode').selectedIndex;
+ parts=row.parts.map((m,i)=>!index||i===index-1?m:null);
+ const lo=[Infinity,Infinity,Infinity],hi=lo.map(()=>-Infinity);
+ for(const m of row.parts)for(const p of m.vertices)for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],p[j]);hi[j]=Math.max(hi[j],p[j])}
+ center=lo.map((x,j)=>(x+hi[j])/2);scale=455/Math.hypot(...lo.map((x,j)=>hi[j]-x));low=lo[2];high=hi[2];
+ $('fit').textContent=(100*row.iou).toFixed(2)+'% volume overlap · '+row.waves+' waves';
+ $('edit').textContent='Cross section enlarged by 25% in both directions · volume increased by '+row.gain.toFixed(1)+'%';
+ draw();
+}
+/*controls*/
+</script></html>

@@ -1,0 +1,47 @@
+{
+  "choices": {
+    "clean": 1,
+    "close": 1,
+    "open": 1,
+    "original": 6,
+    "smooth-0.9-0.43": 13,
+    "smooth-0.9-0.5": 8,
+    "smooth-0.9-0.57": 1,
+    "smooth-1.5-0.43": 7,
+    "smooth-1.5-0.5": 2,
+    "smooth-1.5-0.57": 8
+  },
+  "methods": {
+    "fixed": {
+      "boundary_error": 0.22605396121391994,
+      "components_exact": 0.8541666666666666,
+      "iou": 0.9098658810634798,
+      "section_hole_count_mae": 0.48095703125,
+      "section_holes_exact": 0.7882486979166666,
+      "section_pairs_exact": 0.6114908854166666,
+      "topology_exact": 0.4791666666666667,
+      "tunnels_exact": 0.5208333333333334
+    },
+    "gen29": {
+      "boundary_error": 0.22564353113284222,
+      "components_exact": 0.8958333333333334,
+      "iou": 0.9106566460765695,
+      "section_hole_count_mae": 0.439453125,
+      "section_holes_exact": 0.8084309895833334,
+      "section_pairs_exact": 0.64208984375,
+      "topology_exact": 0.375,
+      "tunnels_exact": 0.3958333333333333
+    },
+    "learned": {
+      "boundary_error": 0.22615442202651237,
+      "components_exact": 0.8958333333333334,
+      "iou": 0.9096305867974496,
+      "section_hole_count_mae": 0.4070638020833333,
+      "section_holes_exact": 0.8165690104166666,
+      "section_pairs_exact": 0.6337890625,
+      "topology_exact": 0.6041666666666666,
+      "tunnels_exact": 0.625
+    }
+  },
+  "projects": 48
+}
