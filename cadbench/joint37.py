@@ -143,16 +143,16 @@ def result_loss(intent, state, actions, states, table):
     return -logp.masked_fill(~match, -torch.inf).logsumexp((1, 2)).mean()
 
 
-def fit(net, train, seed, updates, device):
+def fit(net, train, seed, updates, device, *, modes=("clean", "partial")):
     check(updates > 0, "empty schedule")
     torch.manual_seed(seed)
     net.requires_grad_(True).train().to(device)
     with torch.no_grad():
         # These columns also encode camera pixels in other tokens. Preserve their initialization.
         obs = torch.tensor(
-            np.stack([[x for x, _ in train[k]] for k in ("clean", "partial")]), device=device
+            np.stack([[x for x, _ in train[k]] for k in modes]), device=device
         )
-    recipes = [r for _, r in train["clean"]]
+    recipes = [r for _, r in train[modes[0]]]
     states = torch.tensor(
         [j.STATES.index((r["channels"], r["through"])) for r in recipes], device=device
     )
@@ -166,7 +166,7 @@ def fit(net, train, seed, updates, device):
     for step in range(updates):
         idx = torch.randint(len(recipes), (40,))
         words = torch.cat([g[torch.randint(len(g), (8,))] for g in groups])
-        x = obs[torch.randint(2, (40,)), idx]
+        x = obs[torch.randint(len(modes), (40,)), idx]
         a, s, lobe, p = net(x, words)
         loss = (
             F.cross_entropy(a, actions)

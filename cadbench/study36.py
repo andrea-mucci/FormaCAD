@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import random
+from threading import Lock
 
 import numpy as np
 import torch
@@ -187,6 +188,11 @@ def evaluate(rows, model):
     return counts
 
 
+# CadQuery resolves overloaded methods lazily in a process-wide dispatch cache.
+# Keep independent sandbox workers parallel and serialize the in-process oracle.
+_ORACLE_LOCK = Lock()
+
+
 def live(row, model, root):
     # Start from the first edited snapshot so the reverse edit is an actual CAD rebuild.
     target = row["target"]
@@ -202,8 +208,9 @@ def live(row, model, root):
         checks = trace["attempts"][0]["inspection"]["checks"]
         errors = []
         for check, change in zip(checks, [edits[0], {}, *edits[1:]], strict=True):
-            solid = geo.read_shape(folder / trace["accepted"] / check["step"])
-            match = geo.compare_shapes(geo.oracle(target, change), solid)
+            with _ORACLE_LOCK:
+                solid = geo.read_shape(folder / trace["accepted"] / check["step"])
+                match = geo.compare_shapes(geo.oracle(target, change), solid)
             if not match["ok"]:
                 return record
             errors.append(match["relative_difference"])

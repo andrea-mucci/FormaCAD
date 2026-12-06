@@ -11,9 +11,15 @@ from .organic16_mesh import check
 
 
 def contour(prob, center, span):
+    check(np.shape(prob) == (64,) * 3, "invalid occupancy")
+    return surface(prob, center, span, 0.85)
+
+
+def surface(prob, center, span, sigma):
+    """Extract at native cell centres with a caller-selected smoothing width."""
     p = np.asarray(prob, float)
     center, span = np.asarray(center, float), np.asarray(span, float)
-    check(p.shape == (64, 64, 64) and ((p >= 0) & (p <= 1)).all(), "invalid occupancy")
+    check(p.shape in ((32,) * 3, (64,) * 3) and ((p >= 0) & (p <= 1)).all(), "invalid occupancy")
     check(
         center.shape == span.shape == (3,)
         and np.isfinite([center, span]).all()
@@ -21,7 +27,7 @@ def contour(prob, center, span):
         "invalid frame",
     )
     # ZXY cell centers to VTK's X-fastest storage. Pad outside the observation box.
-    smooth = ndi.gaussian_filter(np.pad(p.transpose(0, 2, 1), 2), 0.85, mode="constant")
+    smooth = ndi.gaussian_filter(np.pad(p.transpose(0, 2, 1), 2), sigma, mode="constant")
     # Avoid corner hits at the isovalue, including after conversion to float.
     smooth = np.where(smooth >= 0.5, np.maximum(smooth, 0.5001), np.minimum(smooth, 0.4999))
     grid = vtkImageData()
@@ -35,7 +41,7 @@ def contour(prob, center, span):
     check(mesh.GetNumberOfPolys() > 0, "empty predicted surface")
     coords = vtk_to_numpy(mesh.GetPoints().GetData()).astype(float)
     faces = vtk_to_numpy(mesh.GetPolys().GetConnectivityArray()).reshape(-1, 3)
-    return center + ((coords[faces] - 1.5) / 64 - 0.5) * span
+    return center + ((coords[faces] - 1.5) / len(p) - 0.5) * span
 
 
 def predict(model, arrays, budget=768):

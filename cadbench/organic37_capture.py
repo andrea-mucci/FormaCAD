@@ -20,8 +20,7 @@ def fit(probability, center, span, budget=768):
     return organic37.infer(organic37_field.contour(p, center, span), budget)
 
 
-def convert(source, output, budget=768):
-    check(not output.exists(), "choose a fresh output folder")
+def archive(source):
     with np.load(source, allow_pickle=False) as data:
         fields = {
             "advisory_only",
@@ -43,16 +42,22 @@ def convert(source, output, budget=768):
         p = data["probability_zxy"]
         cameras = data["available_xyz"]
         check(cameras.shape == (3,) and cameras.dtype == bool, "invalid camera mask")
-        recipe = fit(p, data["center_mm"], data["span_mm"], budget)
+
         decision = dict(
-            candidate="predicted_cage",
             review_required=True,
             source=o.digest(source.read_bytes()),
             weights=digest,
             available_xyz=cameras.tolist(),
             side=len(p),
-            predicted_tunnels=recipe["tunnels"],
         )
+        return p, data["center_mm"], data["span_mm"], decision
+
+
+def convert(source, output, budget=768):
+    check(not output.exists(), "choose a fresh output folder")
+    p, center, span, decision = archive(source)
+    recipe = fit(p, center, span, budget)
+    decision.update(candidate="predicted_cage", predicted_tunnels=recipe["tunnels"])
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "candidate"

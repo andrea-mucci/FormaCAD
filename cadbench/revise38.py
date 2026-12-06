@@ -1,0 +1,66 @@
+"""Rebuild a reviewed Gen-38 channel proposal after explicit dimension confirmation."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+
+from . import multi29 as m, tools34
+from .organic16_mesh import check
+
+
+def confirm(record, review, count):
+    recipe = record["recipe"]
+    check(review["recipe"] == recipe and review["review_required"] is True, "stale review")
+    if record.get("origin") == "shared38_estimate":
+        status, action, value = review["status"], review["intent"], review["proposed_through"]
+    else:
+        check(record.get("origin") == "view38_estimate", "unexpected draft")
+        if review.get("requested"):
+            check(
+                tuple(review.get("measured_channels_and_through", ()))
+                == (recipe["channels"], recipe["through"]),
+                "opening count conflict",
+            )
+        edit = review.get("edit", {})
+        status, action, value = (
+            edit.get("status"),
+            edit.get("action"),
+            edit.get("predicted_through"),
+        )
+    check(status == "proposal" and action in m.ACTIONS, "no proposal to confirm")
+    expected = m.target(m.ACTIONS.index(action), recipe["channels"], recipe["through"])
+    check(
+        type(value) is type(count) is int and expected != m.ASK and value == expected == count,
+        "review the proposed through count",
+    )
+    return dict(status="proposal", action=action, predicted_through=count, review_required=True)
+
+
+def artifacts(draft):
+    names = ["record.json", "observations.npz", "part.stl"]
+    if (draft / "part.step").exists():
+        names.append("part.step")
+    return {k: tools34.digest(draft / k) for k in names}
+
+
+def revise(draft, output, count, step=False):
+    record = json.loads((draft / "record.json").read_text())
+    review = json.loads((draft / "review.json").read_text())
+    check(review.get("artifacts") == artifacts(draft), "changed draft artifacts")
+    decision = confirm(record, review, count)
+    with np.load(draft / "observations.npz", allow_pickle=False) as arrays:
+        return m.validated_edit(record, arrays, output, step, lambda *_: decision)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("draft", type=Path)
+    p.add_argument("--confirm-through", type=int, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--step", action="store_true")
+    a = p.parse_args()
+    print(json.dumps(revise(a.draft, a.output, a.confirm_through, a.step)))

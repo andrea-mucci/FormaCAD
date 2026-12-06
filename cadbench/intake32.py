@@ -115,6 +115,12 @@ def audit(reviews, evidence):
             "entry outside pinned tree",
         )
 
+        if r["license_entry"]["path"] == "LICENSE-CCBYSA40":
+            scope = o.blob(evidence, repo + "/README.md", o.LIMIT)
+            check("README.md" in entries, "missing data license scope")
+            git_blob(entries["README.md"], scope)
+            check(o.digest(scope) == r.get("scope_sha256"), "changed data license scope")
+
 
 def git_blob(entry, raw):
     digest = sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
@@ -148,8 +154,18 @@ def metadata(evidence, raw, license_text, role, *, policy=None):
     )
     name = git_blob(r["license_entry"], license_text)
     label = licenses.get(o.digest(license_text))
+    # Mixed code/data repositories require a separate review of the pinned
+    # README. The scope decision applies only to the reviewed STL export.
+    data_license = (
+        name == "LICENSE-CCBYSA40"
+        and policy is not None
+        and label == "CC BY-SA 4.0"
+        and r.get("data_license_checked") is True
+        and isinstance(r.get("scope_sha256"), str)
+        and re.fullmatch("[0-9a-f]{64}", r["scope_sha256"])
+    )
     check(
-        name in ("LICENSE", "LICENSE.md", "license.txt", "LICENSE.txt") and label,
+        (name in ("LICENSE", "LICENSE.md", "license.txt", "LICENSE.txt") or data_license) and label,
         "unrecognized repository license",
     )
     check(isinstance(r["aliases"], list), "supply reviewed aliases")
