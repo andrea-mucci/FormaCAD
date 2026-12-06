@@ -2,6 +2,10 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-40 overview](GEN40.md)** · [Shared transformer](SHARED40.md) · [Topology preservation](TOPOLOGY40.md) · [Dataset expansion](INTAKE40.md) · [Local training costs](BUDGET40.md)
+
+Gen-40 compares three transformer sizes up to 213M parameters. It protects visible openings during single-body reconstruction and checks supplied drawing dimensions on reopened [STEP proposals](PRECISION40.md).
+
 **[Gen-39 overview](GEN39.md)** · [Adaptive reconstruction](REFINE39.md) · [Multimodal training](SHARED39.md) · [Scaling and cost estimates](SCALING39.md)
 
 Gen-39 learns local corrections at 64³ resolution, compares a shared section transformer with a separately trained control and checks the positions of openings after STEP export. All generated proposals require review.

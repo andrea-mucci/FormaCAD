@@ -26,6 +26,21 @@ Recompute a scenario locally with measured throughput. The calculator uses rough
 
 Budget separately for collecting and licensing data, CAD execution, preprocessing, staff, evaluations, failed trials, post-training, storage, networking and serving. Long-context attention, image and point encoders, imbalance, activation recomputation and checkpoint stalls need measured corrections. A rough 16 bytes per parameter for mixed-precision Adam training gives 16 TB for 1T before activations, buffers, replicas and checkpoint copies. This requires distributed sharding and fast interconnects. Four-bit raw weights alone would still occupy about 500 GB at inference.
 
+## Dense 14B and 32B budgets
+
+For a smaller cluster, [Lambda lists 64 H100s](https://lambda.com/pricing) at $5.85 per GPU-hour with a two-week minimum. Assume 20 training tokens per parameter, one uninterrupted run and the same sustained throughput range as above. The reservation column includes the minimum term, assumes proportional billing thereafter and excludes tax and all other costs listed above. Confirm actual terms before booking.
+
+| Dense size | Tokens | GPU hours | Days on 64 | Usage cost | With minimum | BF16 weights / Adam state estimate |
+|---|---:|---:|---:|---:|---:|---:|
+| 14B | 280B | 16,333–26,133 | 10.6–17.0 | $95,550–152,880 | $125,798–152,880 | 28 / 224 GB |
+| 32B | 640B | 85,333–136,533 | 55.6–88.9 | $499,200–798,720 | $499,200–798,720 | 64 / 512 GB |
+
+For the same number of tokens, leading compute scales roughly with active parameters. Here 32B processes more tokens as well, so its estimated work is about 5.22 times the 14B run. CAD execution, vision and spatial encoders can change the ratio. Use the following command at both 400 and 250 TFLOP/s. For 32B substitute 32 for both sizes and 0.64 for tokens.
+
+```sh
+.venv/bin/python -m cadbench.scale39 --total-b 14 --active-b 14 --tokens-t 0.28 --sustained-tflops 400 --hourly 5.85 --gpus 64 --minimum-days 14
+```
+
 ## Evidence required before each increase
 
 1. **5–10M, then 30–100M.** Train matched sizes and data budgets on the same split policy. Log tokens by modality, unique designs, validated editable trajectories, author diversity and repetitions. Plot holdout quality against GPU-hours. Compare direct geometry measurements, disconnected controls and the smaller model. Stop scaling when improvements fall within run variation or geometry checks regress.

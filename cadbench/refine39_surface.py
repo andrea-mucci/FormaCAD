@@ -51,7 +51,15 @@ def distance(a, b, diagonal):
     )
 
 
-def run(evaluation, fields, output, condition, count):
+METHODS = ("coarse", "linear", "adaptive", "guarded", "blind", "projected")
+
+
+def run(evaluation, fields, output, condition, count, method=None):
+    methods = METHODS[:3] if method is None else method
+    check(
+        methods and len(set(methods)) == len(methods) and set(methods) <= set(METHODS),
+        "invalid or duplicate methods",
+    )
     check(
         not output.exists() and 256 <= count <= 262144,
         "choose fresh output and bounded sample count",
@@ -65,7 +73,7 @@ def run(evaluation, fields, output, condition, count):
             target = source(tri, weights, count, 3911)
             result = {}
             frame = None
-            for name in ("coarse", "linear", "adaptive"):
+            for name in methods:
                 field, center, span, _ = organic37_capture.archive(
                     fields / key / condition / (name + ".npz")
                 )
@@ -95,6 +103,7 @@ if __name__ == "__main__":
     parser.add_argument("--fields", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--condition", default="full")
+    parser.add_argument("--method", action="append", choices=METHODS)
     parser.add_argument("--count", type=int, default=32768)
     os.umask(0o077)
     run(**vars(parser.parse_args()))

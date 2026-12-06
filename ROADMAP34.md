@@ -28,7 +28,8 @@ Pair tool development with new data, actual fitting and evaluation. Record how m
 | Pending | Add Gmsh meshing and CalculiX structural screening with explicit loads, constraints, materials and units | Reproduce analytic cases and mesh convergence. Ask for missing boundary conditions. Report assumptions, sensitivity and failure modes |
 | 39 | Expand licensed data, refine uncertain regions and train shared section features | Compare interpolation, surface fidelity, topology, reopened STEP coverage and a trained disconnected editor |
 | Pending | Add PrusaSlicer and OrcaSlicer dry runs, printer profiles, orientation, supports, wall checks and material estimates | Validate layer coverage and settings against known profiles. Compare estimates with measured prints before relying on them. Keep physical printing under user control |
-| 40 | Unify planning, generation, tool feedback, repair and conversation. Evaluate the [scaling plan](SCALING39.md) through 100M toward 70B+, with an optional later sparse trillion-parameter experiment | Beat smaller baselines on protected tasks at matched budgets across multiple seeds. Report quality, cost, memory, latency and calibration |
+| 40 | [Scale the shared editor and protect observed openings](GEN40.md) | Compare matched compact and large training, test independent designs and verify conversion through reopened STEP |
+| Pending | Unify planning, generation, tool feedback, repair and conversation. Evaluate the [scaling plan](SCALING39.md) through 100M toward 70B+, with an optional later sparse trillion-parameter experiment | Beat smaller baselines on protected tasks at matched budgets across multiple seeds. Report quality, cost, memory, latency and calibration |
 
 Advanced placement prediction is a required model capability. Structured input remains available for exact placements. Test plane attachment, local versus global transforms, axis direction and dependent edits on unseen assemblies.
 

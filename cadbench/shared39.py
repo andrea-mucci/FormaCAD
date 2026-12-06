@@ -110,7 +110,11 @@ def load(path):
 
 @torch.inference_mode()
 def generate(weights, observations, instruction, output, step=False):
-    net = load(weights)
+    return draft(load(weights), "shared39_estimate", weights, observations, instruction, output, step)
+
+
+@torch.inference_mode()
+def draft(net, origin, weights, observations, instruction, output, step=False):
     words = q.m.tokens(instruction)
     with np.load(observations, allow_pickle=False) as a:
         x, t, c, span = s.data.encode(a)
@@ -118,7 +122,7 @@ def generate(weights, observations, instruction, output, step=False):
         planes = evidence(prob)
         obs, maps, _ = net.bridge(torch.from_numpy(t)[None], planes)
         record = q.j.reconstruct(
-            net.editor, a, output, step, features_fn=lambda _: obs, origin="shared39_estimate"
+            net.editor, a, output, step, features_fn=lambda _: obs, origin=origin
         )
     r = record["recipe"]
     intent = None
