@@ -1,6 +1,7 @@
 """Train, calibrate and compare joint recipe and instruction transformers."""
 
 import argparse
+from functools import partial
 import hashlib
 import json
 import os
@@ -90,11 +91,17 @@ def language(groups):
     return torch.tensor([t for t, _ in pairs]), torch.tensor([a for _, a in pairs])
 
 
-def fit(rows, size, seed, updates):
+def trainer_for(device):
+    check(device in ("cpu", "cuda"), "expected cpu or cuda")
+    check(device != "cuda" or torch.cuda.is_available(), "CUDA requested but unavailable")
+    return partial(fit, device=device)
+
+
+def fit(rows, size, seed, updates, *, device="cpu"):
     check(updates > 0, "empty schedule")
     torch.manual_seed(seed)
     rng = torch.Generator().manual_seed(seed + 1)
-    net = j.Joint(size)
+    net = j.Joint(size).to(device)
     opt = torch.optim.AdamW(net.parameters(), lr=0.001 if size == "small" else 0.00045)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, updates)
     x = torch.from_numpy(np.stack([a for a, r in rows]))
@@ -108,12 +115,13 @@ def fit(rows, size, seed, updates):
         obs = x[i]
         # Camera dropout makes the missing-oblique comparison an in-distribution input.
         obs[torch.rand(32, generator=rng) < 0.15, 8:] = 0
-        a, s, lobe_scores, p = net(obs, words[k])
+        # Keep the original CPU sampling stream and transfer only this batch.
+        a, s, lobe_scores, p = net(obs.to(device), words[k].to(device))
         loss = (
-            F.cross_entropy(a, actions[k])
-            + F.cross_entropy(s, state[i])
-            + 0.35 * F.cross_entropy(lobe_scores, lobes[i])
-            + 8 * F.mse_loss(p, params[i])
+            F.cross_entropy(a, actions[k].to(device))
+            + F.cross_entropy(s, state[i].to(device))
+            + 0.35 * F.cross_entropy(lobe_scores, lobes[i].to(device))
+            + 8 * F.mse_loss(p, params[i].to(device))
         )
         opt.zero_grad()
         loss.backward()
@@ -122,7 +130,7 @@ def fit(rows, size, seed, updates):
         schedule.step()
         if (step + 1) % 100 == 0:
             print(size, seed, step + 1, float(loss.detach()), flush=True)
-    return net.eval()
+    return net.cpu().eval()
 
 
 @torch.inference_mode()
@@ -311,7 +319,13 @@ if __name__ == "__main__":
     parser.add_argument("--cal", type=int, default=64)
     parser.add_argument("--updates", type=int, default=500)
     parser.add_argument("--seeds", type=int, nargs="+", default=[2901, 2902])
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu", help="training device")
     args = parser.parse_args()
+    trainer = trainer_for(args.device)
     benchmark(
-        dataset(args.root, args.train, args.test, args.cal), args.output, args.seeds, args.updates
+        dataset(args.root, args.train, args.test, args.cal),
+        args.output,
+        args.seeds,
+        args.updates,
+        trainer=trainer,
     )

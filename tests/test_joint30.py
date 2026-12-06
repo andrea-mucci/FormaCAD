@@ -74,6 +74,25 @@ class Joint(unittest.TestCase):
             self.assertLessEqual(r["bore_fraction"], 0.25 if n > 1 else 0.59)
             organic28.mesh(r)
 
+    def test_training_device(self):
+        with self.assertRaises(ValueError):
+            train.trainer_for("invalid")
+        r = organic28.design(2)
+        _, arrays = organic28.sample(r)
+        rows = [(j.observe(arrays)[0].numpy(), r)]
+        devices = ["cpu"]
+        if torch.cuda.is_available():
+            devices.append("cuda")
+        else:
+            with self.assertRaisesRegex(ValueError, "unavailable"):
+                train.trainer_for("cuda")
+        for device in devices:
+            with self.subTest(device=device):
+                net = train.trainer_for(device)(rows, "small", 31, 2)
+                self.assertFalse(net.training)
+                self.assertTrue(all(v.device.type == "cpu" for v in net.parameters()))
+                self.assertTrue(torch.isfinite(train.infer(net, rows, train.CAL)[0]).all())
+
     def test_fit_reload_reconstruct_edit(self):
         r = organic28.design(2)
         _, a = organic28.sample(r)
