@@ -30,7 +30,7 @@ Pair tool development with new data, actual fitting and evaluation. Record how m
 | Pending | Add PrusaSlicer and OrcaSlicer dry runs, printer profiles, orientation, supports, wall checks and material estimates | Validate layer coverage and settings against known profiles. Compare estimates with measured prints before relying on them. Keep physical printing under user control |
 | 40 | [Scale the shared editor and protect observed openings](GEN40.md) | Compare matched compact and large training, test independent designs and verify conversion through reopened STEP |
 | 41 | [Recover editable geometry and train against physical measurements](GEN41.md) | Verify unseen edits, inspect reopened solids against individual limits and compare learned correction with direct prediction and numerical fitting |
-| Pending | Unify planning, generation, tool feedback, repair and conversation. Evaluate the [scaling plan](SCALING39.md) through 100M toward 70B+, with an optional later sparse trillion-parameter experiment | Beat smaller baselines on protected tasks at matched budgets across multiple seeds. Report quality, cost, memory, latency and calibration |
+| Pending | Unify planning, generation, tool feedback, repair and conversation. Evaluate the [speculative scaling scenarios](SCALING39.md) through 100M toward 70B+, with an optional later sparse trillion-parameter experiment | Beat smaller baselines on protected tasks at matched budgets across multiple seeds. Report quality, cost, memory, latency and calibration |
 
 Advanced placement prediction is a required model capability. Structured input remains available for exact placements. Test plane attachment, local versus global transforms, axis direction and dependent edits on unseen assemblies.
 

@@ -4,6 +4,7 @@
 __pycache__/
 *.py[cod]
 *.pt
+/runs
 runs/
 results/cad/artifacts/
 *.log

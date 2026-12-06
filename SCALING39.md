@@ -1,5 +1,7 @@
 # Scaling a CAD transformer trained from scratch
 
+> **Speculative historical scenarios.** No FormaCAD scaling curve supports these parameter targets, token budgets, throughput assumptions or prices. The Gen-40 comparison found no gain at 213M. These tables do not justify a training purchase.
+
 The long-term target is 70B or more parameters. A trillion total parameters is a possible later experiment with sparse experts. Count shared layers, routed experts, frozen parameters and mean active parameters per token separately. A parameter target alone says little about reliability on unseen parts.
 
 ## Illustrative cost of one training run

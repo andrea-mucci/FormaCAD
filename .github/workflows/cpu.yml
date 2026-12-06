@@ -1,0 +1,48 @@
+name: CPU checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      VTK_SMP_MAX_THREADS: 1
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install native CAD and sandbox dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libegl1 libxrender1 bubblewrap openscad apparmor-utils
+          sudo snap install freecad
+          scripts/freecad-python -c 'import FreeCAD, Part, Sketcher'
+      - name: Prepare sandboxed CPU Python
+        run: |
+          # Bubblewrap mounts /usr and the venv. Keep the runner's base Python
+          # visible there without exposing its tool cache or the rest of /opt.
+          base=/usr/local/formacad-python
+          sudo mkdir "$base"
+          sudo mount --bind "$pythonLocation" "$base"
+          echo "$base/lib" | sudo tee /etc/ld.so.conf.d/formacad-python.conf
+          sudo ldconfig
+          "$base/bin/python" -m venv .venv
+          .venv/bin/pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-cpu.lock ruff==0.15.6
+          .venv/bin/pip check
+      - name: Check isolated user namespaces
+        run: |
+          if ! bwrap --unshare-all --ro-bind / / true; then
+            # Scope Ubuntu's user namespace exception to the sandbox launcher.
+            printf '%s\n' 'abi <abi/4.0>,' 'include <tunables/global>' \
+              'profile formacad-bwrap /usr/bin/bwrap flags=(unconfined) {' \
+              '  userns,' '}' | sudo apparmor_parser -r
+            bwrap --unshare-all --ro-bind / / true
+          fi
+      - run: .venv/bin/ruff check .
+      - run: .venv/bin/python -m unittest discover -s tests -t . -v

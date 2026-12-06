@@ -1,5 +1,7 @@
 # Geometry feedback inside the shared editor
 
+> Historical experiment. See [the independent controls](GEN43.md) and [tracked reproduction commands](REPRODUCTION.md). The recurring 20 edit phrases use a 34-word vocabulary with 0% out-of-vocabulary tokens. They are retired from generalization testing.
+
 [Gen-42 overview](GEN42.md) · [Parent editor](SHARED41.md) · [Earlier correction study](FEEDBACK41.md)
 
 ## What changes

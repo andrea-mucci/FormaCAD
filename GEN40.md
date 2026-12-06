@@ -1,5 +1,7 @@
 # FormaCAD Gen-40
 
+> Historical experiment. See [the independent controls](GEN43.md) and [tracked reproduction commands](REPRODUCTION.md). The recurring 20 edit phrases use a 34-word vocabulary with 0% out-of-vocabulary tokens. They are retired from generalization testing.
+
 [Training and evaluation](SHARED40.md) · [Dataset preparation](INTAKE40.md) · [Topology](TOPOLOGY40.md) · [Local compute](BUDGET40.md) · [Dimensional inspection](PRECISION40.md)
 
 Gen-40 compares shared editors with 1.62 million, 6.09 million and 213.07 million parameters. All inherit our connected Gen-39 model. Geometry and short instructions share attention in the editor. The spatial encoder stays frozen. A separate high-resolution model checks the proposed shape. The system still needs review and supports a limited family of editable fluted parts. Use the [native workflow](GEN36.md) for supported mechanical graphs.

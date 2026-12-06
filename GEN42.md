@@ -1,5 +1,7 @@
 # FormaCAD Gen-42
 
+> Historical experiment. See [the independent controls](GEN43.md) and [tracked reproduction commands](REPRODUCTION.md). The recurring 20 edit phrases use a 34-word vocabulary with 0% out-of-vocabulary tokens. They are retired from generalization testing.
+
 [Shared transformer](SHARED42.md) · [Dataset intake](INTAKE42.md) · [Faceted solver](PRECISION42.md) · [Reconstruction and drawing checks](RECONSTRUCT42.md)
 
 Gen-42 trains the shared editor to use differences between a rendered draft and registered observations. It also adds two numerical fitting routes and an independent check of where each upper opening ends. Use the input type to choose a route.

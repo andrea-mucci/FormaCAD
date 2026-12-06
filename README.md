@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-43 independent measurements and audit](GEN43.md)** · [Package structure](PACKAGE.md) · [Local reproduction](REPRODUCTION.md)
+
+The repository contains separate research prototypes. The latest measured neural editor predicts one family of fluted parts and five short instruction classes. The plate tools, general CAD adapters and numerical reconstruction routines have separate capabilities. Earlier generation reports are historical. Their recurring language probes and generator-specific precision figures do not establish general industrial accuracy.
+
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
 **[Gen-42 overview](GEN42.md)** · [Shared geometry feedback](SHARED42.md) · [Reconstruction and channel inspection](RECONSTRUCT42.md) · [Dataset intake](INTAKE42.md)

@@ -1,95 +1,13 @@
-"""Fit continuous dimensions against registered depth, keeping the draft topology fixed."""
+"""Compatibility entry point for formacad.solvers.feedback_fit."""
+import sys
 
-import numpy as np
+if __name__ == "__main__":
+    import runpy
+    from pathlib import Path
 
-from . import feedback41 as m
-from .organic16_mesh import check
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    runpy.run_module("formacad.solvers.feedback_fit", run_name="__main__", alter_sys=True)
+else:
+    from importlib import import_module
 
-
-def mismatch(observed, rendered, pitch):
-    """Charge two pixels for a missing ray. Clip depth errors to the same penalty."""
-    a, z = observed
-    b, q = rendered
-    loss = np.where(a & b, np.minimum(np.abs(z - q) / pitch, 2.0), 2.0 * (a ^ b))
-    return float(loss.sum() / (a | b).sum())
-
-
-def anchored(recipe, obs):
-    h, floor = m.levels(obs)
-    result = dict(recipe, height_mm=h)
-    if 0.05 * h <= floor <= 0.4 * h and recipe["through"] < recipe["channels"]:
-        result["floor_fraction"] = floor / h
-    return result
-
-
-def refine(obs, draft, prediction, steps=7):
-    """Damped finite differences on common visible rays, accepting only measured improvement."""
-    check(0 <= steps <= 16, "invalid fit budget")
-    check(
-        all(draft[k] == prediction[k] for k in ("channels", "through", "lobes")),
-        "changed discrete state",
-    )
-    measured = m.planes(obs)
-    pitch = float(obs["pitch_mm"])
-    check(np.isfinite(pitch) and pitch > 0, "invalid pitch")
-
-    def evaluate(recipe):
-        rendered = m.planes(m.data.render(recipe, obs))
-        return mismatch(measured, rendered, pitch), rendered
-
-    initial, raw = evaluate(draft)
-    best, view, r = initial, raw, draft
-    trace = []
-    for name, proposal in (("draft", draft), ("prediction", prediction)):
-        candidate = anchored(proposal, obs)
-        loss, image = evaluate(candidate)
-        trace.append(dict(start=name, loss=loss))
-        if loss < best:
-            best, view, r = loss, image, candidate
-    # Floor sampling affects facet levels even for through channels. When no floor
-    # is observed, treat its position as a nuisance parameter of the faceted renderer.
-    _, floor = m.levels(obs)
-    keys = [
-        k
-        for k in m.j.RANGES
-        if k != "height_mm"
-        and (k != "floor_fraction" or (not floor or r["through"] == r["channels"]))
-    ]
-    bounds = np.array([m.j.RANGES[k] for k in keys], float)
-    if r["channels"] > 1:
-        bounds[keys.index("bore_fraction"), 1] = 0.25
-    scale = np.ptp(bounds, axis=1)
-    for step in range(steps):
-        x = np.array([r[k] for k in keys])
-        use = measured[0] & view[0]
-        residual = measured[1] - view[1]
-        jac = []
-        for i, k in enumerate(keys):
-            eps = 0.0004 if x[i] + 0.0004 * scale[i] <= bounds[i, 1] else -0.0004
-            perturbed = dict(r)
-            perturbed[k] = float(x[i] + eps * scale[i])
-            image = m.planes(m.data.render(perturbed, obs))
-            dz = image[1] - view[1]
-            use &= image[0] & (np.abs(dz) < 0.25 * pitch)
-            jac.append(dz / eps)
-        if use.sum() < 64:
-            break
-        a = np.stack([v[use] for v in jac], axis=1)
-        b = residual[use]
-        # Downweight occlusion boundaries and outliers. Tighten with convergence.
-        sigma = max(0.005, min(1.0, np.median(np.abs(b)) + pitch * 0.25 ** (step + 1)))
-        w = 1 / np.sqrt(1 + (b / sigma) ** 2)
-        lhs = a.T @ (w[:, None] * a)
-        delta = np.linalg.solve(lhs + np.diag(np.diag(lhs) * 0.001 + 1.0), a.T @ (w * b))
-        old = best
-        for amount in (1.0, 0.5, 0.25):
-            values = np.clip(x + amount * scale * delta, *bounds.T)
-            candidate = dict(r, **dict(zip(keys, values.tolist(), strict=True)))
-            loss, image = evaluate(candidate)
-            if loss < best:
-                best, view, r = loss, image, candidate
-                break
-        trace.append(dict(step=step, rays=int(use.sum()), loss=best))
-        if old - best < 1e-7:
-            break
-    return r, dict(initial=initial, final=best, trace=trace)
+    sys.modules[__name__] = import_module("formacad.solvers.feedback_fit")
