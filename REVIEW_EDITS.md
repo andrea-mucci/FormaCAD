@@ -50,3 +50,31 @@ The replay uses 32 synthetic axial height changes and 32 compound paired diamete
 **STEP round-trip.** All 32/32 axial and 32/32 compound exports reopened and passed the existing geometry checks. All saved programs matched independently constructed expected edits.
 
 Each family blocked 32/32 stale confirmations, 32/32 mismatched starting values, 32/32 invalid dimensions and 32/32 unsupported fields. In both families, 32/32 alternative plausible values passed the confirmation check when explicitly confirmed against their own preview. The latter test stops before export. Confirming the wrong intent is still possible. No test case was dropped.
+
+## Select a cut by position across edits
+
+Gen-47 adds a separate spatial request format to the same review command. Start with a known upright program and six registered views in the **same world frame**. Supply one to three visible circular cuts. For example, to change a linked pair by pointing at one occurrence, a request could contain
+
+```json
+{"frame":"world","target_xy_mm":[12,18],"affected_cuts":2,"dimension":"diameter","from_mm":8,"to_mm":8.4}
+```
+
+Use the actual world XY location, current value and intended number of affected cuts. Supported dimensions are diameter, blind depth, counterbore.diameter and counterbore.depth where present. A shared profile stays linked. A request for one occurrence of a linked pair fails. Splitting the group requires a separate design decision.
+
+```sh
+umask 077
+python -m formacad.cli.review_edit "$PROGRAM" "$CHANGE" "$PRIVATE/preview1" --observation "$CAPTURE"
+# Inspect review/preview.json, then supply the reviewed digest as above.
+python -m formacad.cli.review_edit "$PROGRAM" "$CHANGE" "$PRIVATE/export1" --observation "$CAPTURE" --reply "$REPLY"
+```
+
+For a second change, use the reviewed program under `export1/review/draft/program.json`, a corresponding new capture, a fresh request and new destinations. Every preview binds the source, request, six ray images, camera metadata, proposed program and matching evidence. A changed image invalidates the previous reply even if the proposed dimensions stay identical. A digest detects changes. It does not establish who reviewed an edit, the freshness of a supplied image or whether the operator chose the intended feature.
+
+The [matcher](formacad/inspect/spatial_target.py) requires a complete unambiguous one-to-one correspondence within 2 mm in XY. Each detected center must have exactly one nominal neighbor. The requested point must uniquely identify that same opening in both sets. The deterministic depth rule must agree with every through and counterbore flag. A direct envelope check also requires each stock span to agree within 0.5 mm and the midpoint within 2 mm. These are screening limits for the synthetic fixtures. They give no manufacturing guarantee. Inspect all dimensions, orientation, alignment and linked changes independently. In particular, a different pilot diameter elsewhere can pass this screen.
+
+The learned votes remain advisory. To inspect the expanded fits use both release digests in training order. ORIGINAL and EXPANDED each contain their own data and study directories.
+
+```sh
+python -m formacad.cli.review_cuts "$CAPTURE" "$EXPANDED/study" "$ORIGINAL/data/manifest.sha256" "$PRIVATE/votes" \
+  --additional-release-digest "$EXPANDED/data/manifest.sha256" --seeds 4601 4602
+```

@@ -87,6 +87,10 @@ def propose(program, request):
         targeted_group_cuts=count if len(parts) > 1 else None,
         placement="Stock midpoint stays fixed. Cut depths are measured from the top.",
     )
+    return bind(preview)
+
+
+def bind(preview):
     encoded = json.dumps(preview, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     return dict(preview, preview_sha256=hashlib.sha256(encoded).hexdigest())
 
@@ -101,8 +105,23 @@ def check_reply(preview, reply):
     )
 
 
-def run(source, request, output, reply=None):
-    proposal = propose(read(source), read(request))
+def spatial_proposal(program, request, obs):
+    from formacad.inspect.spatial_target import resolve
+
+    change, evidence = resolve(program, request, obs)
+    preview = propose(program, change)
+    del preview["preview_sha256"]
+    return bind(dict(preview, schema="formacad.spatial-review.v1", spatial=evidence))
+
+
+def run(source, request, output, reply=None, observation=None):
+    program, change = read(source), read(request)
+    if observation is None:
+        proposal = propose(program, change)
+    else:
+        from formacad.cli.measured_draft import read_observation
+
+        proposal = spatial_proposal(program, change, read_observation(observation))
     if reply is not None:
         check_reply(proposal, read(reply))
     output = Path(output)
@@ -122,13 +141,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("source", "request", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument(
+        "--observation", type=Path, help="Six registered views for a world XY request"
+    )
     parser.add_argument("--reply", type=Path)
     os.umask(0o077)
     try:
         result = run(**vars(parser.parse_args()))
     except Exception:
         raise SystemExit(
-            "No reviewed bundle published. Check program, change, confirmation and fresh private output."
+            "No reviewed bundle published. Check program, target, linked cuts, camera agreement, confirmation and fresh private output."
         ) from None
     print(json.dumps(result))
 

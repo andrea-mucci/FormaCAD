@@ -44,8 +44,10 @@ def inspect(obs, nets):
     return result
 
 
-def run(observation, weights, release_digest, seeds, output):
+def run(observation, weights, release_digest, seeds, output, additional_release_digest=None):
     digest = release_digest.read_text().strip()
+    if additional_release_digest is not None:
+        digest += ":" + additional_release_digest.read_text().strip()
     nets = [cut_recognition.restore(weights / f"{seed}.pt", seed, digest)[0] for seed in seeds]
     result = inspect(read_observation(observation), nets)
     private_output(output)
@@ -57,6 +59,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("observation", "weights", "release_digest", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument(
+        "--additional-release-digest",
+        type=Path,
+        help="Second manifest.sha256 for the expanded visibility fits",
+    )
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     os.umask(0o077)
     try:

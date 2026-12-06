@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-47 results](GEN47.md)** · [Audit tracker](AUDIT_STATUS.md) · [Partial views](VISIBILITY.md) · [Spatial edit review](REVIEW_EDITS.md) · [Native CAD intake](NATIVE_INTAKE.md)
+
+Gen-47 adds 800 synthetic designs. The retrained cut classifiers reached 83.9% on partial views, close to retrieval at 83.3%. Spatial editing requires a known program, matching views and manual confirmation. No new physical training examples qualified.
+
 **[Gen-46 results](GEN46.md)** · [Audit tracker](AUDIT_STATUS.md) · [Cut study](CUT_STUDY.md) · [Review edits](REVIEW_EDITS.md) · [Real training pool](POOL_AUDIT.md)
 
 Gen-46 recognizes circular cut types in simulated depth images and checks opposing cameras for disagreement on single-bore stock. Nearest-neighbour retrieval matched both new neural fits on the primary test. Compound edits still require an explicit program and manual review.

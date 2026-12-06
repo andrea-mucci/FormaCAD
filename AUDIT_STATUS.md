@@ -1,8 +1,8 @@
-# Independent audit status through Gen-46
+# Independent audit status through Gen-47
 
 **Open.** Four of the sixteen corrective findings are resolved within their stated evaluation or reporting scope. Twelve still need work. F-17 through F-19 are strengths to preserve. A new benchmark, mitigation or negative result alone cannot close a capability gap.
 
-The original audit examined Gen-42. [Gen-43](GEN43.md) records the original dispositions, [Gen-44](GEN44.md) separates family and sensor transfer, and [Gen-45](GEN45.md) tests additional measurements. [Gen-46](GEN46.md) tests feature identity, camera disagreement and edit review. This is the project’s assessment. It has not received independent sign-off.
+The original audit examined Gen-42. [Gen-43](GEN43.md) records the original dispositions, [Gen-44](GEN44.md) separates family and sensor transfer, and [Gen-45](GEN45.md) tests additional measurements. [Gen-46](GEN46.md) tests feature identity, camera disagreement and edit review. [Gen-47](GEN47.md) tests missing depth, spatial editing and native evidence intake. This is the project’s assessment. It has not received independent sign-off.
 
 ## Resolved for the stated scope
 
@@ -13,23 +13,23 @@ The original audit examined Gen-42. [Gen-43](GEN43.md) records the original disp
 
 ## Open findings and evidence needed
 
-* **F-01, integration.** [Reviewed editing](REVIEW_EDITS.md) now routes a typed dimension change across two validated program schemas. The fluted editor is separate. Recognized cuts still need an explicit program. Test end-to-end routing and unsupported requests across families.
+* **F-01, integration.** [Spatial review](REVIEW_EDITS.md) connects camera evidence to two editable stock schemas. It requires the program and world frame. The fluted editor remains separate. Test reconstruction and routing across families.
 * **F-02, language.** Unchanged. The reused probe was retired. Freeze independently authored requests, split by author and design, report vocabulary and OOV alongside outcomes and test follow-up references.
-* **F-03, neural contribution.** [Cut recognition](CUT_STUDY.md) tied retrieval on the primary panel. The learned tie-break added no exact passes over geometric rules. The axial replay again found no joint benefit after fitting. Require a reproducible gain against retrieval on new layouts or keep the simpler path.
-* **F-04, height.** Direct measurements still bypass the axial encoder. No learned height residual was tested. The original pooling hypothesis remains untested. Compare under missing and misregistered views.
-* **F-07, acquisition shortcuts.** The [opposing-view check](ALIGNMENT.md) missed one shifted capture and rejected three aligned ones. Common pose error, automatic framing, upright stock and legacy assumptions remain. Test independently calibrated physical captures.
-* **F-08, real supervision.** The [pool audit](POOL_AUDIT.md) found zero verified scales among 1,755 meshes. No real data entered new training. Obtain licensed native history, independent dimensions and paired observations before claiming real dimensional supervision.
-* **F-09, real benefit.** Fresh inference on the same 200 creator groups reproduced the historical section deficit exactly. Retain the raw field. Require paired improvement on untouched groups.
-* **F-10, editing risk.** The [edit check](REVIEW_EDITS.md) blocked stale confirmations across both schemas. Plausible wrong values still passed when confirmed. Keep manual review. Test independent operators, ambiguous targets and conflicting measurements.
-* **F-12, limited evidence.** Added two fits, 128 held-out compound designs, 96 paired layout probes and 128 independent camera challenges. These are synthetic variations. More families, training runs and physical instruments remain necessary.
-* **F-14, structure.** Shared private output guards, duplicate-key checks, creator grouping, restricted cut checkpoint loading and a typed edit dispatcher reduce duplication. The historical loaders, schemas and entry points still need consolidation and parity tests.
-* **F-15, reproduction.** A fresh locked CPU installation reproduced both cut fits’ aggregate summary. [Tracked replay and sharded tests](REPRODUCTION.md) cover current work. Native tools were already installed. Historical stages and independent hosted CI remain unverified.
-* **F-16, source skew.** [Measured concentration](POOL_AUDIT.md) gives 12.31 effective creator groups in 166 released meshes. The audit identified 63 additional candidates for review. Test balancing and expand verified sources without touching protected groups.
+* **F-03, neural contribution.** [Expanded training](VISIBILITY.md) improved partial-view signatures by 15.36 points. Retrieval also improved. The neural lead of 0.52 points has a paired interval including zero. Require replication on independent groups. The historical solver gain remains unproven.
+* **F-04, height.** [Height replay](HEIGHT.md) confirms the axial path copies the measured envelope. Masked pooling hurts aligned measurements. Missing or shifted views increase error. No learned residual or causal Gen-42 ablation was tested.
+* **F-07, acquisition shortcuts.** The [missing-band study](VISIBILITY.md) exposes 28/192 incomplete associations. Common pose, upright stock, automatic framing and simulated rays remain. Test calibrated physical views.
+* **F-08, real supervision.** [Native intake](NATIVE_INTAKE.md) screened local archives and exercised one synthetic evidence packet. No verified physical example entered training. Require reviewed rights, editable history, independent scale and paired real observations.
+* **F-09, real benefit.** Fresh inference reproduced the section deficit across the same 200 creator groups. Retain the raw field. There are no real cut labels for the new fits. Require paired improvement on untouched groups.
+* **F-10, editing risk.** [Two-turn review](GEN47.md) blocked all 96 stale replies. All 24 plausible wrong coordinates produced alternative previews. A stale pilot elsewhere passed whenever the intended preview passed. Require per-cut checks, independent operators and manual review.
+* **F-12, limited evidence.** Added 192 paired visibility designs, two fits and 96 two-turn sequences. The height and real panels were reused. Broaden families, operators and physical instruments. Repeated fits and views are paired within designs.
+* **F-14, structure.** A common reviewed edit command now handles named fields and spatial requests. Native intake reuses historical readers. Consolidation of loaders, schemas and entry points with parity checks remains incomplete.
+* **F-15, reproduction.** [Tracked commands](GEN47.md) reproduce the new studies. A second local CPU environment reproduced both expanded fits’ predictions and summaries exactly. Historical stages, independent clean-machine replay with native dependencies and hosted CI remain unverified.
+* **F-16, source skew.** The [pool audit](POOL_AUDIT.md) still gives 12.31 effective creator groups among 166 released meshes. Native archive counts include generated variants. No verified real source expansion or balancing trial yet.
 
 ## Preserve and recheck
 
-* **F-17, separation.** Keep evaluation-only rights and creator groups isolated. Replayed all 200 standing selections in order. The audit found no recorded overlap for the 166 released meshes. Explicit evaluation restrictions override 918 misleading historical split tags.
-* **F-18, security.** Keep restricted checkpoint loading, non-pickle array reads and sandboxing. Treat calibrations as trusted local inputs. New cut checkpoints use restricted loading. No external design code runs in this path.
-* **F-19, deterministic verification.** Preserve connection tracing, paired controls and STEP reopening. All 64 new typed edits reopened and matched their expected programs. Connection tracing remains in regression coverage.
+* **F-17, separation.** The new synthetic release checks profile and capture separation. Real roles are unchanged. Native review checks recorded identities against the frozen inventory. Aliases, near duplicates and incoming contributions still require human review.
+* **F-18, security.** Restricted checkpoint loading, non-pickle camera reads and sandbox controls remain. Native review parses selected XML fields without executing submitted design code. Isolate untrusted geometry and keep evidence local.
+* **F-19, deterministic verification.** All 192 new reviewed edits reopened and matched nominal expectations. Preserve connection tracing, paired controls and kernel verification. STEP agreement cannot establish operator intent.
 
 Update this register with evidence at each milestone. Announce completion only when every open finding has a documented disposition and the retained controls have been rechecked. Distinguish internal verification from independent review.
