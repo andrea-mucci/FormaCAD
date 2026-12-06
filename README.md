@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-46 results](GEN46.md)** · [Audit tracker](AUDIT_STATUS.md) · [Cut study](CUT_STUDY.md) · [Review edits](REVIEW_EDITS.md) · [Real training pool](POOL_AUDIT.md)
+
+Gen-46 recognizes circular cut types in simulated depth images and checks opposing cameras for disagreement on single-bore stock. Nearest-neighbour retrieval matched both new neural fits on the primary test. Compound edits still require an explicit program and manual review.
+
 **[Gen-45 measurements and clarification](GEN45.md)** · [Independent audit status](AUDIT_STATUS.md) · [Review a measured draft](UNCERTAINTY.md) · [Editable multi-bore stock](COMPOUND_STOCK.md)
 
 Gen-45 compares three and six visible depth views with fixed neural weights. The single-bore solver can ask for uncertain dimensions. Multiple offset cuts and counterbores require an explicit program. Every draft needs manual review.

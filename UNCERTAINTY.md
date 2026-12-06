@@ -14,7 +14,7 @@ Split conformal prediction targets marginal joint coverage under exchangeable ca
 
 ## Private use
 
-Use a trusted local solver calibration from the metrology benchmark. Keep inputs and outputs outside version control. Supply registered orthographic depth maps in the format described in [OPPOSING.md](OPPOSING.md). Choose the matching three-view or six-view file. The command rejects a different view count. The operator must check the remaining acquisition assumptions.
+Use a trusted local solver calibration from the metrology benchmark. Keep inputs and outputs outside version control. Supply registered orthographic depth maps in the format described in [OPPOSING.md](OPPOSING.md). Choose the matching three-view or six-view file. The command rejects a different view count. Six-view inputs now undergo an [opposing camera check](ALIGNMENT.md) before fitting. Reacquire any flagged capture. Three-view inputs lack this check. The operator must check the remaining acquisition assumptions.
 
 ```sh
 python -m formacad.cli.measured_draft "$CAPTURE" "$RESULTS/solver-6.json" "$FIRST"

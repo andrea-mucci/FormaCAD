@@ -9,20 +9,10 @@ from zipfile import ZipFile
 import numpy as np
 
 from formacad.data import opposing
-from formacad.inspect import uncertainty
+from formacad.inspect import alignment, uncertainty
 from formacad.kernel import axial_program
-from formacad.models.train_axial import private_output
+from formacad.data.private_io import private_output, read_unique as _read
 from formacad.solvers.measured_stock import predict_solver
-
-
-def _unique(items):
-    if len(dict(items)) != len(items):
-        raise ValueError("duplicate JSON field")
-    return dict(items)
-
-
-def _read(path):
-    return json.loads(Path(path).read_text(), object_pairs_hook=_unique)
 
 
 def read_observation(path):
@@ -52,13 +42,18 @@ def run(observation, calibration, output, reply=None, local_frame=False):
     record = _read(calibration)
     if record["views"] != views:
         raise ValueError("wrong calibration for camera")
+    check = alignment.screen(obs)
+    blocked = check["status"] not in {"consistent", "unavailable_three_views"}
     try:
-        prediction = predict_solver(obs)
+        prediction = None if blocked else predict_solver(obs)
     except (ValueError, np.linalg.LinAlgError):
         prediction = None
     fitted = uncertainty.assess(record["calibration"], prediction)
+    if blocked:
+        fitted["questions"] = ["Can you realign the cameras and repeat all six views?"]
     review = dict(
         fitted,
+        alignment=check,
         stage="after solver",
         views=views,
         target=record["calibration"]["coverage"],
@@ -102,6 +97,7 @@ def run(observation, calibration, output, reply=None, local_frame=False):
         key: review[key]
         for key in (
             "stage",
+            "alignment",
             "frame",
             "topology_confirmed",
             "decision",

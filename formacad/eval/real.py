@@ -67,9 +67,16 @@ def order(value):
     return digest(("standing-v1:" + value).encode())
 
 
-def select(rows, size=200, min_creators=50):
-    """Reserve across creator aliases, then draw round-robin independently of outcomes."""
-    require(size >= min_creators >= 2)
+def creator_keys(row):
+    return [
+        field + ":" + normalized(row["provenance"][field])
+        for field in ("creator_id", "creator_credit")
+        if row["provenance"].get(field) and normalized(row["provenance"][field])
+    ]
+
+
+def creator_groups(rows):
+    """Join transitive aliases exactly as in the standing evaluation freeze."""
     parent = {}
 
     def root(x):
@@ -79,35 +86,37 @@ def select(rows, size=200, min_creators=50):
             x = parent[x]
         return x
 
-    def authors(row):
-        return [
-            k + ":" + normalized(row["provenance"][k])
-            for k in ("creator_id", "creator_credit")
-            if row["provenance"].get(k) and normalized(row["provenance"][k])
-        ]
-
     for row in rows:
-        names = authors(row)
+        names = creator_keys(row)
+        for name in names:
+            root(name)
         if len(names) == 2:
             a, b = sorted(map(root, names))
             parent[b] = a
+    return {name: root(name) for name in parent}
+
+
+def select(rows, size=200, min_creators=50):
+    """Reserve across creator aliases, then draw round-robin independently of outcomes."""
+    require(size >= min_creators >= 2)
+    owners_by_name = creator_groups(rows)
     blocked = set()
     excluded = set()
     available = []
     for row in rows:
-        names = authors(row)
+        names = creator_keys(row)
         if row["provenance"].get("intended_use") != "evaluation_only":
             blocked.update(identity(row))
-            excluded.update(map(root, names))
+            excluded.update(owners_by_name[name] for name in names)
         else:
             available.append(row)
     groups = defaultdict(dict)
     owners = {}
     for row in available:
-        names = authors(row)
-        if len(names) != 2 or root(names[0]) in excluded or blocked & identity(row):
+        names = creator_keys(row)
+        if len(names) != 2 or owners_by_name[names[0]] in excluded or blocked & identity(row):
             continue
-        owner = order(root(names[0]))
+        owner = order(owners_by_name[names[0]])
         require(owners.setdefault(key(row), owner) == owner)
         groups[owner][key(row)] = row
     require(len(groups) >= min_creators and len(owners) >= size)

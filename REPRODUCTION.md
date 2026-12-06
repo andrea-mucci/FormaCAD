@@ -95,3 +95,14 @@ as above.
 ```bash
 "${run[@]}" train --authorize-training --earlier "$B" --prior "$A"
 ```
+
+## Current local CPU regression suite
+
+For a single process use the CI discovery command. For a parallel local run, keep the checkout fixed and use a fresh private log directory. Install the native dependencies from the CPU workflow first. Some sandbox tests expect the standard project environment layout.
+
+```sh
+umask 077
+.venv/bin/python scripts/check_cpu.py "$PRIVATE/tests" --jobs 6
+```
+
+The runner partitions discovered test IDs across twelve fresh interpreters, limits numerical library threads, checks worker exits and compares completed IDs with final discovery. It reports skips separately. Reduce concurrency on smaller computers. The logs may contain local diagnostics and must stay private. The [Gen-46 report](GEN46.md) links the independent commands for training, transfer, registration, editing and pool checks.

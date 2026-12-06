@@ -10,17 +10,9 @@ import time
 import torch
 
 from formacad.data import axial_examples
+from formacad.data.private_io import private_output as private_output
 from formacad.models import axial
 from formacad.data.visible_samples import from_rays
-
-
-def private_output(path):
-    resolved = path.resolve()
-    if resolved.is_relative_to(Path(__file__).resolve().parents[2]) or any(
-        (parent / ".git").exists() for parent in (resolved, *resolved.parents)
-    ):
-        raise ValueError("choose a fresh destination outside version control")
-    path.mkdir(mode=0o700, parents=True)
 
 
 def fingerprint(root):
