@@ -20,12 +20,12 @@ def synthetic(index, test):
     return (*field26_train.sensors(solid, rng, 2048), np.zeros(3), np.ones(3)), y, fp
 
 
-def real(root, row, fp):
+def real(root, row, fp, *, raster=generate26.raster):
     tri = s.learn18_data.triangles(root, row)
     meta, arrays = targets(tri)
     check(meta["normalized_sha256"] == fp, "changed source mesh")
     obs = observations23.frame(arrays)
-    return obs, generate26.raster(tri, *obs[3:], 32), fp
+    return obs, raster(tri, *obs[3:], 32), fp
 
 
 def encode(points, normals, cameras):
@@ -62,10 +62,10 @@ def inputs(points, rays, keep):
     ).astype(np.float32)
 
 
-def cache(job):
+def cache(job, *, raster=generate26.raster, allow_full=False):
     directory, source, args = job
-    obs, y, fp = synthetic(*args) if source == "generated" else real(*args)
-    check(y.shape == (32,) * 3 and y.any() and not y.all(), "invalid training grid")
+    obs, y, fp = synthetic(*args) if source == "generated" else real(*args, raster=raster)
+    check(y.shape == (32,) * 3 and y.any() and (allow_full or not y.all()), "invalid training grid")
     views = dict(field37_train.cases(obs, int(fp[:16], 16)))
     clean, rays = encode(*views["full"])
     noisy, _ = encode(*views["sparse"])
