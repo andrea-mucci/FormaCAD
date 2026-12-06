@@ -17,11 +17,11 @@ LABELS = (
 )
 
 
-def table(rows, headers, cells):
+def table(rows, headers, cells, *, labels=LABELS):
     if set(rows) != set(RUNGS):
         raise ValueError("Incomplete comparison")
     lines = ["| Rung | " + " | ".join(headers) + " |", "|---|" + "---:|" * len(headers)]
-    for key, label in zip(RUNGS, LABELS, strict=True):
+    for key, label in zip(RUNGS, labels, strict=True):
         values = cells(rows[key])
         if len(values) != len(headers):
             raise ValueError("Wrong number of metrics")

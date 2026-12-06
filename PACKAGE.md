@@ -1,6 +1,6 @@
 # Code locations and compatibility
 
-The active package is importable from the repository root. Python 3.14 on Linux is the tested environment. See [local reproduction](REPRODUCTION.md) for the CPU and GPU pins. The [current evaluation](GEN43.md) uses existing checkpoints only.
+The active package is importable from the repository root. Python 3.14 on Linux is the tested environment. See [local reproduction](REPRODUCTION.md) for the CPU and GPU pins. The [Gen-43 audit](GEN43.md) uses existing checkpoints only. The separate [Gen-44 prototype](GEN44.md) trains a compact axial encoder. Start with `formacad.cli.axial_draft` for inference and `formacad.eval.axial` for the six-rung study.
 
 | Package | Responsibilities and example entry points |
 |---|---|

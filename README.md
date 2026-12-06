@@ -1,8 +1,12 @@
 # FormaCAD
 
+**[Gen-44 architecture and measurements](GEN44.md)** · [Editable drafts and input format](AXIAL_DATA.md) · [Numerical fitting](AXIAL_FIT.md) · [Family and sensor comparison](CROSSED.md)
+
+Gen-44 measures dimensions directly and tests a compact transformer for stock and cut selection. For an upright box or cylinder with one centered circular cut, a separate numerical path can export an editable draft without a checkpoint. Every draft requires review.
+
 **[Gen-43 independent measurements and audit](GEN43.md)** · [Package structure](PACKAGE.md) · [Local reproduction](REPRODUCTION.md)
 
-The repository contains separate research prototypes. The latest measured neural editor predicts one family of fluted parts and five short instruction classes. The plate tools, general CAD adapters and numerical reconstruction routines have separate capabilities. Earlier generation reports are historical. Their recurring language probes and generator-specific precision figures do not establish general industrial accuracy.
+The repository contains separate research prototypes. The Gen-42 neural editor predicts one family of fluted parts and five short instruction classes. The plate tools, general CAD adapters and numerical reconstruction routines have separate capabilities. Earlier generation reports are historical. Their recurring language probes and generator-specific precision figures do not establish general industrial accuracy.
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
