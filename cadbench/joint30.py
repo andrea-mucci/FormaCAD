@@ -188,11 +188,22 @@ def predict(bundle, arrays, instruction, source):
 
 
 @torch.inference_mode()
-def reconstruct(net, arrays, output, step=False, refine=False, check_channels=False):
+def reconstruct(
+    net,
+    arrays,
+    output,
+    step=False,
+    refine=False,
+    check_channels=False,
+    *,
+    features_fn=None,
+    origin="joint30_estimate",
+):
     """Export a draft with new observations for a later, explicitly reviewed edit."""
     import tempfile
 
-    _, s, lobe_scores, p = net(observe(arrays), torch.zeros((1, m.LENGTH), dtype=torch.long))
+    x = (features_fn or observe)(arrays)
+    _, s, lobe_scores, p = net(x, torch.zeros((1, m.LENGTH), dtype=torch.long))
     r = recipe(s.argmax().item(), lobe_scores.argmax().item(), p[0].numpy())
     if refine:
         from .joint30_refine import refine as fit_walls
@@ -204,9 +215,7 @@ def reconstruct(net, arrays, output, step=False, refine=False, check_channels=Fa
         check(refine, "channel checks require --refine")
         r, evidence = channels(r, arrays)
     meta, obs = organic28.sample(r)
-    record = dict(
-        recipe=r, mesh=meta, review_required=True, origin="joint30_estimate", refined=refine
-    )
+    record = dict(recipe=r, mesh=meta, review_required=True, origin=origin, refined=refine)
     if check_channels:
         record["channel_evidence"] = evidence
     check(not output.exists(), "choose a fresh destination")

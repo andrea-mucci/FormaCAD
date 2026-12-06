@@ -2,6 +2,10 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-37 organic reconstruction](GEN37.md)** · [Joint transformer training](JOINT37.md) · [Partial observations](FIELD37.md) · [Editable faceted solids](ORGANIC37.md)
+
+Gen-37 jointly trains reconstruction and editing on fluted shapes. A separate model learns material occupancy with missing depth views. An optional conversion path produces editable faceted STEP solids for review.
+
 **[Gen-36 parametric reconstruction](GEN36.md)** · [Training and editing reliability](EDIT36.md)
 
 Gen-36 recovers dimension links from aligned measurements, checks locked edits and supports undo with native CAD replay. A separate transformer study improves channel edits and tests when to ask for clarification.
