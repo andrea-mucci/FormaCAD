@@ -144,7 +144,19 @@ def metadata(evidence, raw, license_text, role, *, policy=None):
     check(publishers.get(owner) == r["role"] == role and role in t.ROLES, "publisher role")
     rev = r["revision"]
     check(re.fullmatch("[a-f0-9]{40}", rev), "unpinned revision")
-    path = git_blob(r["asset"], raw)
+    if "lfs_pointer" in r:
+        # Authenticate the literal Git blob first, then the resolved mesh.
+        # Only the canonical single-object v1 format is supported. Never execute
+        # a downloaded filter or follow a URL from a review.
+        pointer = r["lfs_pointer"]
+        expected = (
+            "version https://git-lfs.github.com/spec/v1\n"
+            f"oid sha256:{o.digest(raw)}\nsize {len(raw)}\n"
+        )
+        check(pointer == expected and 0 < len(raw) <= o.LIMIT, "Git LFS object mismatch")
+        path = git_blob(r["asset"], expected.encode("ascii"))
+    else:
+        path = git_blob(r["asset"], raw)
     check(
         path.lower().endswith(".stl")
         and "\\" not in path

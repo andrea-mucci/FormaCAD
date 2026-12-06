@@ -14,13 +14,18 @@ from .organic16_mesh import check
 def confirm(record, review, count):
     recipe = record["recipe"]
     check(review["recipe"] == recipe and review["review_required"] is True, "stale review")
-    if record.get("origin") in ("shared39_estimate", "shared40_estimate"):
+    if record.get("origin") in ("shared39_estimate", "shared40_estimate", "shared42_estimate"):
         check(
             review.get("section_conflict") is False
             and review.get("section_counts") == [recipe["channels"], recipe["through"]],
             "section count conflict",
         )
-    if record.get("origin") in ("shared38_estimate", "shared39_estimate", "shared40_estimate"):
+    if record.get("origin") in (
+        "shared38_estimate",
+        "shared39_estimate",
+        "shared40_estimate",
+        "shared42_estimate",
+    ):
         status, action, value = review["status"], review["intent"], review["proposed_through"]
     else:
         check(record.get("origin") == "view38_estimate", "unexpected draft")

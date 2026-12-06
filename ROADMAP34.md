@@ -52,3 +52,9 @@ Start with the compact dense models. Compare exact dimension copying, constraine
 Use local storage for private artifacts, with the additional disk available for large caches. Record seeds, environment versions, split manifests and checkpoint hashes. Estimate accelerator hours from measured throughput before renting hardware. Cloud work requires an approved budget and data scope. Terminate temporary resources after use.
 
 The immediate priority is diverse, independently verified execution data. Five tools performing the same small task provide parity tests but weak supervision for deciding which tool is best.
+
+## After Gen-42
+
+[Gen-42](GEN42.md) connects rendered geometry feedback to the shared editor and checks channel connections after rebuilding. The next precision experiments should separate sensor noise, tessellation bias and registration error. Measure which additional datum most reduces error, then ask for it explicitly. Calibrate the decision to hold a draft on a separate cohort with independently measured sections. Include changing floor depths, nonuniform openings and out-of-family parts.
+
+Collect reviewed native histories with known units, attachment frames, edited states and measured reference geometry across independent creators. Keep mesh section supervision separate from verified dimensions. Repeat the direct and feedback controls at matched compute before increasing transformer width. Track incorrect edits, unrequested changes and review coverage alongside overlap.

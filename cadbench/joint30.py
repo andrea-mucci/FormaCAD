@@ -115,13 +115,16 @@ class Joint(nn.Module):
         mask[: NOBS + 1, NOBS + 1 :] = True
         self.register_buffer("mask", mask, persistent=False)
 
-    def forward(self, x, t):
+    def encode(self, x, t):
         obs = self.obs(x)
         blank = torch.zeros_like(obs[:, :1])
         seq = torch.cat((blank, obs, blank, self.text(t)), 1) + self.pos
         valid = torch.zeros_like(t[:, :1], dtype=torch.bool)
         pad = torch.cat((valid, x[:, :, 0] == 0, valid, t == 0), 1)
-        z = self.blocks(seq, mask=self.mask, src_key_padding_mask=pad)
+        return self.blocks(seq, mask=self.mask, src_key_padding_mask=pad)
+
+    def forward(self, x, t):
+        z = self.encode(x, t)
         state, lobes, params = self.geometry(z[:, 0]).split((len(STATES), 6, len(RANGES)), 1)
         return self.action(z[:, NOBS + 1]), state, lobes, params.sigmoid()
 
