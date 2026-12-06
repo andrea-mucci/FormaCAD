@@ -20,7 +20,7 @@ LABELS = {
 }
 
 
-def example(root, key):
+def example(root, key, *, refined=False):
     row = view24.result(root, key)
     folder = root / key
     decision = json.loads((folder / "decision.json").read_text())
@@ -42,18 +42,35 @@ def example(root, key):
             **view24.packed(demo23.fixture(key)),
         ),
     )
-    for method, label in LABELS.items():
+    labels = dict(LABELS)
+    if refined:
+        labels["curved"] = "Refined curved loft"
+        item["protected"] = len(decision.get("protected_probes", []))
+        item["parents"] = int(decision.get("child_parents", 0))
+        item["overlap_only"] = decision.get("overlap_only")
+        check(item["overlap_only"] in (*labels, None), "invalid overlap choice")
+    for method, label in labels.items():
         score = row["scores"].get(method)
         item[method] = None
         if score is None:
             continue
-        base = folder / "base"
-        if method == "fine":
+        prior = folder / "base" if refined else folder
+        base = prior / "base"
+        if method == "curved":
             base = folder
+        elif method == "fine":
+            base = prior
         elif method in ("polygon", "spline"):
             base = base / "previous"
         shape = cq.importers.importStep(str(base / method / "part.step")).val()
-        mesh = loft26.tessellate(shape) if method == "loft" else scan.triangles(shape)
+        if method == "curved":
+            recipe = json.loads((base / method / "recipe.json").read_text())
+            mesh, mode = loft26.replay_mesh(shape, recipe)
+            checks = json.loads((base / method / "checks.json").read_text())
+            check(mode == checks.get("tessellation", "relative"), "changed loft tessellation")
+            item["meshing"] = mode
+        else:
+            mesh = loft26.tessellate(shape) if method == "loft" else scan.triangles(shape)
         genus = decision["genus"][method]
         check((genus == row["genus"]) == score["same_genus"], "inconsistent tunnel score")
         evidence = decision.get("diagnostics", {}).get(method)
@@ -62,19 +79,40 @@ def example(root, key):
             if evidence is None
             else {k: float(evidence[k]) for k in ("section_support", "tunnel_support", "score")}
         )
+        if refined and metrics is not None:
+            retained = evidence["retained"]
+            check(
+                len(retained) == item["protected"] and all(type(x) is bool for x in retained),
+                "invalid protected checks",
+            )
+            metrics.update(matched=sum(retained), eligible=bool(evidence["eligible"]))
         item[method] = dict(
             label=label, genus=genus, iou=score["iou"], metrics=metrics, **view24.packed(mesh)
         )
     for method in (item["selected"], item["previous"]):
         check(
-            method is None or (method in LABELS and item[method] is not None),
+            method is None or (method in labels and item[method] is not None),
             "missing chosen shape",
         )
     return item
 
 
 def render(root, output):
-    view26.export(root, output, example, "view27.html")
+    view26.export(
+        root,
+        output,
+        example,
+        "view27.html",
+        substitutions={
+            "{{CURRENT}}": "27",
+            "{{PRIOR}}": "26",
+            "{{OPTION}}": "",
+            "{{PROTECTION}}": "",
+            "{{RANK}}": "The score combines predicted material overlap, tunnel support and section agreement. Higher ranks first. Scores can exceed one.",
+            "{{CHECKS}}": "Tunnel estimates disagree or are incomplete.",
+            "/*PROTECTION*/": "",
+        },
+    )
 
 
 if __name__ == "__main__":

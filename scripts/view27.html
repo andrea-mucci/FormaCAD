@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
-<title>FormaCAD · Gen-27 reconstruction</title>
+<title>FormaCAD · Gen-{{CURRENT}} reconstruction</title>
 <style>
 *{box-sizing:border-box}body{max-width:1390px;margin:auto;padding:2rem 4%;color:#172e38;background:#f7f6f1;font:16px/1.55 system-ui}
 header,nav,section,.controls,label{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}header{justify-content:space-between;font-size:.78rem;font-weight:700;letter-spacing:.13em;border-bottom:1px solid #bac5c3;padding-bottom:1rem}
@@ -24,18 +24,18 @@ section{justify-content:space-between;margin:1.15rem 0}.controls{margin:1rem 0}a
 #votes span[data-mismatch=true]{background:#f8dec5}
 #votes small{display:block;font-size:.75rem}
 </style>
-<header><span>FORMACAD &nbsp; / &nbsp; GEN 27</span><span>OFFLINE CAD STUDY</span></header>
+<header><span>FORMACAD &nbsp; / &nbsp; GEN {{CURRENT}}</span><span>OFFLINE CAD STUDY</span></header>
 <h1>Which openings survive?</h1>
 <p>Both generations receive the same oriented points and depth views. Drag any solid to rotate all three views. Switch to a horizontal section to inspect openings and wall thickness at the same height.</p>
 <nav id="parts" aria-label="Example"></nav>
 <section>
 <div class="controls"><button id="solid">3D solids</button><button id="slice">Horizontal section</button></div>
-<label id="compare">Right panel <select id="mode"><option value="selected">Selected result</option><option value="fine">Fine sections</option><option value="polygon">Fixed polygons</option><option value="spline">Neural splines</option><option value="adaptive">Adaptive sections</option><option value="loft">Continuous loft</option></select></label>
+<label id="compare">Right panel <select id="mode"><option value="selected">Selected result</option>{{OPTION}}<option value="fine">Fine sections</option><option value="polygon">Fixed polygons</option><option value="spline">Neural splines</option><option value="adaptive">Adaptive sections</option><option value="loft">Continuous loft</option></select></label>
 </section>
 <main>
 <figure><figcaption><b>Source</b><small id="label0"></small></figcaption><canvas id="c0" width="640" height="510" aria-label="Source"></canvas><footer><strong id="stat0"></strong><span id="detail0"></span></footer></figure>
-<figure><figcaption><b>Gen-26</b><small id="label1"></small></figcaption><canvas id="c1" width="640" height="510" aria-label="Earlier recovery"></canvas><footer><strong id="stat1"></strong><span id="detail1"></span></footer></figure>
-<figure><figcaption><b>Gen-27</b><small id="label2"></small></figcaption><canvas id="c2" width="640" height="510" aria-label="Current recovery"></canvas><footer><strong id="stat2"></strong><span id="detail2"></span></footer></figure>
+<figure><figcaption><b>Gen-{{PRIOR}}</b><small id="label1"></small></figcaption><canvas id="c1" width="640" height="510" aria-label="Earlier recovery"></canvas><footer><strong id="stat1"></strong><span id="detail1"></span></footer></figure>
+<figure><figcaption><b>Gen-{{CURRENT}}</b><small id="label2"></small></figcaption><canvas id="c2" width="640" height="510" aria-label="Current recovery"></canvas><footer><strong id="stat2"></strong><span id="detail2"></span></footer></figure>
 </main>
 <div class="controls" id="rotate"><label>Turn <input id="yaw" type="range" min="-180" max="180"></label><label>Tilt <input id="tilt" type="range" min="-90" max="90"></label><button id="front">Front</button><button id="top">Top</button><button id="reset">Reset</button></div>
 <div class="controls" id="cut"><label>Height <input id="height" type="range" min="1" max="99" value="50"></label><output id="level"></output></div>
@@ -43,7 +43,7 @@ section{justify-content:space-between;margin:1.15rem 0}.controls{margin:1rem 0}a
 <div class="evidence">
 <article><b>Tunnel estimates</b><div id="votes"></div><small>Each cell shows the field threshold and the inferred number of tunnels. An orange cell differs from the right panel. A dash means the estimate failed.</small></article>
 <article><b>Section agreement</b><div class="values" id="sections"></div><small>How often the right panel matches the predicted region and hole counts across sampled slices on all three axes.</small></article>
-<article><b>Ranking score</b><div class="values" id="ranking"></div><small>The score combines predicted material overlap, tunnel support and section agreement. Higher ranks first. Scores can exceed one.</small></article>
+{{PROTECTION}}<article><b>Ranking score</b><div class="values" id="ranking"></div><small>{{RANK}}</small></article>
 </div>
 <aside><small>Four constructed examples. Overlap compares the reopened STEP solid to the source using 96 × 96 scanlines. It divides shared volume by total volume covered by either shape, even in section view. A matching tunnel count can hide misplaced openings or missing details. Review every result before printing.</small></aside>
 <script>
@@ -64,8 +64,8 @@ function refresh(){
  scale=465/Math.hypot(...lo.map((x,i)=>x-hi[i]));
  low=Infinity;high=-Infinity;for(const p of row.source.vertices){low=Math.min(low,p[2]);high=Math.max(high,p[2])}
  const chosen=row.selected && row[row.selected];
- $('note').textContent=chosen?'Gen-27 selected '+chosen.label.toLowerCase()+' using the predicted material field.':'Gen-27 requested more observations for this example.';
- if(row.disagreement)$('note').textContent+=' Tunnel estimates disagree or are incomplete. Inspect the horizontal sections.';
+ $('note').textContent=chosen?'Gen-{{CURRENT}} selected '+chosen.label.toLowerCase()+' using the predicted material field.':'Gen-{{CURRENT}} requested more observations for this example.';
+ if(row.disagreement)$('note').textContent+=' {{CHECKS}} Inspect the horizontal sections.';
  const m=parts[2],d=m?.metrics;
  $('votes').replaceChildren();
  row.votes.forEach((g,i)=>{
@@ -77,7 +77,7 @@ function refresh(){
  });
  $('sections').textContent=d?pct(d.section_support):'Unavailable';
  $('ranking').textContent=d?d.score.toFixed(3)+' · '+pct(d.tunnel_support)+' tunnel support':'Unavailable';
- draw();
+ /*PROTECTION*/draw();
 }
 /*CONTROLS*/
 </script></html>

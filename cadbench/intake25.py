@@ -92,13 +92,13 @@ load = prior.load
 CLASSES = {"Gastropoda", "Bivalvia", "Anthozoa", "Echinoidea"}
 
 
-def metadata(review, original):
+def resource(review, size):
     k = o.ident(review["package_id"])
     check(re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", k), "invalid package")
     check(
         review["approved"] is True
         and re.fullmatch("[a-f0-9]{40}", review["catalog_revision"])
-        and o.digest(original) == review["sha256"],
+        and re.fullmatch("[a-f0-9]{64}", review["sha256"]),
         "unapproved or changed original",
     )
     content = review["record"]["content"]
@@ -131,9 +131,15 @@ def metadata(review, original):
         attrs.get("UNITS") == "m"
         and attrs.get("FILE_TYPE") == "glb"
         and attrs.get("DRACO_COMPRESSED") is False
-        and attrs.get("FILE_SIZE", len(original)) == len(original),
+        and attrs.get("FILE_SIZE", size) == size,
         "unsupported metadata",
     )
+    return k, classes, d, m, url
+
+
+def metadata(review, original):
+    k, classes, d, m, url = resource(review, len(original))
+    check(o.digest(original) == review["sha256"], "unapproved or changed original")
     key = "si-" + k
     evidence = json.dumps(review, sort_keys=True).encode()
     check(len(evidence) <= o.LIMIT, "oversize review")

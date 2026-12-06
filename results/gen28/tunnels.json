@@ -1,0 +1,30 @@
+{
+  "by_tunnels": {
+    "0": {
+      "correct": 30,
+      "total": 46
+    },
+    "1": {
+      "correct": 22,
+      "total": 46
+    },
+    "2": {
+      "correct": 8,
+      "total": 25
+    },
+    "3": {
+      "correct": 3,
+      "total": 11
+    }
+  },
+  "correct": {
+    "majority": 46,
+    "neural": 63,
+    "projection": 92
+  },
+  "outside_neural_range": 0,
+  "parameters": 10488,
+  "population": "synthetic_lobes_9_10",
+  "projects": 128,
+  "training": 2048
+}

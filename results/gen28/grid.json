@@ -1,0 +1,38 @@
+{
+  "mean_queries": 360448.0,
+  "methods": {
+    "fused": {
+      "boundary_error": 0.20453819857622063,
+      "components_exact": 1.0,
+      "iou": 0.9700724639220895,
+      "section_hole_count_mae": 0.173828125,
+      "section_holes_exact": 0.93359375,
+      "section_pairs_exact": 0.9296875
+    },
+    "previous": {
+      "boundary_error": 0.20815487932412435,
+      "components_exact": 1.0,
+      "iou": 0.969062055512018,
+      "section_hole_count_mae": 0.275390625,
+      "section_holes_exact": 0.92578125,
+      "section_pairs_exact": 0.91796875
+    },
+    "sparse": {
+      "boundary_error": 0.08907486713996896,
+      "components_exact": 0.75,
+      "iou": 0.9853750761376708,
+      "section_hole_count_mae": 0.4375,
+      "section_holes_exact": 0.8828125,
+      "section_pairs_exact": 0.810546875
+    },
+    "trained": {
+      "boundary_error": 0.20619562231823468,
+      "components_exact": 0.75,
+      "iou": 0.9688991803885235,
+      "section_hole_count_mae": 0.287109375,
+      "section_holes_exact": 0.92578125,
+      "section_pairs_exact": 0.90625
+    }
+  },
+  "projects": 4
+}

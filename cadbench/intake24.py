@@ -379,6 +379,10 @@ def load(batch, protected):
             from . import catalog26
 
             catalog26.verify(batch, prefix, row, mesh_bytes)
+        elif key.startswith("si-") and ev.get("conversion_schema") == "formacad.private.scan28.v1":
+            from . import catalog28
+
+            catalog28.verify(batch, prefix, row, mesh_bytes)
         elif key.startswith("si-"):
             from . import intake25
 

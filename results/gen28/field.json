@@ -1,0 +1,331 @@
+{
+  "local": {
+    "control": {
+      "base_side": 64.0,
+      "child_queries": 98304.0,
+      "fusion_flips": 1212.5208333333333,
+      "local_side": 128.0,
+      "mixed_parents": 10373.0,
+      "native_child_error": 0.22079086303710938,
+      "parent_budget": 12288.0,
+      "refined_parents": 12288.0,
+      "regularization_flips": 769.5208333333334,
+      "repeated_child_error": 0.3761283026801216
+    },
+    "topology": {
+      "base_side": 64.0,
+      "child_queries": 98304.0,
+      "fusion_flips": 1109.6666666666667,
+      "local_side": 128.0,
+      "mixed_parents": 10467.4375,
+      "native_child_error": 0.21882269117567277,
+      "parent_budget": 12288.0,
+      "refined_parents": 12288.0,
+      "regularization_flips": 693.9375,
+      "repeated_child_error": 0.3749688466389974
+    }
+  },
+  "mean": {
+    "all": {
+      "control": {
+        "boundary_error": 0.11830122791362437,
+        "components_exact": 0.3541666666666667,
+        "iou": 0.9141518688129509,
+        "section_hole_count_mae": 0.4114583333333333,
+        "section_holes_exact": 0.806640625,
+        "section_pairs_exact": 0.6145833333333334
+      },
+      "control_full": {
+        "boundary_error": 0.1040381916071078,
+        "components_exact": 0.9166666666666666,
+        "iou": 0.9240702618087507,
+        "section_hole_count_mae": 0.1748046875,
+        "section_holes_exact": 0.8922526041666666,
+        "section_pairs_exact": 0.7626953125
+      },
+      "control_local": {
+        "boundary_error": 0.1122563004164908,
+        "components_exact": 0.6458333333333334,
+        "iou": 0.919572032754223,
+        "section_hole_count_mae": 0.3056640625,
+        "section_holes_exact": 0.8557942708333334,
+        "section_pairs_exact": 0.7099609375
+      },
+      "control_smooth": {
+        "boundary_error": 0.10970016906643572,
+        "components_exact": 0.9166666666666666,
+        "iou": 0.919977653555257,
+        "section_hole_count_mae": 0.21647135416666666,
+        "section_holes_exact": 0.8733723958333334,
+        "section_pairs_exact": 0.7350260416666666
+      },
+      "gen27": {
+        "boundary_error": 0.11646803088121799,
+        "components_exact": 0.5208333333333334,
+        "iou": 0.9144107544649159,
+        "section_hole_count_mae": 0.3333333333333333,
+        "section_holes_exact": 0.83203125,
+        "section_pairs_exact": 0.6399739583333334
+      },
+      "topology": {
+        "boundary_error": 0.11740281050041627,
+        "components_exact": 0.4791666666666667,
+        "iou": 0.9149945752418057,
+        "section_hole_count_mae": 0.3828125,
+        "section_holes_exact": 0.8199869791666666,
+        "section_pairs_exact": 0.6429036458333334
+      },
+      "topology_full": {
+        "boundary_error": 0.10365631774868711,
+        "components_exact": 0.9375,
+        "iou": 0.924576038060283,
+        "section_hole_count_mae": 0.16666666666666666,
+        "section_holes_exact": 0.8961588541666666,
+        "section_pairs_exact": 0.7747395833333334
+      },
+      "topology_local": {
+        "boundary_error": 0.11120652019590734,
+        "components_exact": 0.75,
+        "iou": 0.9202494786254931,
+        "section_hole_count_mae": 0.2923177083333333,
+        "section_holes_exact": 0.86328125,
+        "section_pairs_exact": 0.7242838541666666
+      },
+      "topology_smooth": {
+        "boundary_error": 0.1097901652196721,
+        "components_exact": 0.9583333333333334,
+        "iou": 0.9201949400114037,
+        "section_hole_count_mae": 0.216796875,
+        "section_holes_exact": 0.8763020833333334,
+        "section_pairs_exact": 0.744140625
+      }
+    },
+    "bores": {
+      "control": {
+        "boundary_error": 0.10760712953720014,
+        "components_exact": 0.3125,
+        "iou": 0.9714641737386416,
+        "section_hole_count_mae": 0.4384765625,
+        "section_holes_exact": 0.8583984375,
+        "section_pairs_exact": 0.703125
+      },
+      "control_full": {
+        "boundary_error": 0.09079039871631958,
+        "components_exact": 0.8125,
+        "iou": 0.9760819619409176,
+        "section_hole_count_mae": 0.1318359375,
+        "section_holes_exact": 0.92578125,
+        "section_pairs_exact": 0.84375
+      },
+      "control_local": {
+        "boundary_error": 0.10487002128233987,
+        "components_exact": 0.5625,
+        "iou": 0.9725233398040971,
+        "section_hole_count_mae": 0.3369140625,
+        "section_holes_exact": 0.8984375,
+        "section_pairs_exact": 0.7919921875
+      },
+      "control_smooth": {
+        "boundary_error": 0.0957911967199422,
+        "components_exact": 0.75,
+        "iou": 0.9746467441586651,
+        "section_hole_count_mae": 0.16796875,
+        "section_holes_exact": 0.91015625,
+        "section_pairs_exact": 0.818359375
+      },
+      "gen27": {
+        "boundary_error": 0.10235605652506949,
+        "components_exact": 0.375,
+        "iou": 0.9725778353779209,
+        "section_hole_count_mae": 0.28125,
+        "section_holes_exact": 0.90234375,
+        "section_pairs_exact": 0.7421875
+      },
+      "topology": {
+        "boundary_error": 0.10654661923852514,
+        "components_exact": 0.4375,
+        "iou": 0.9717505068434878,
+        "section_hole_count_mae": 0.39453125,
+        "section_holes_exact": 0.8720703125,
+        "section_pairs_exact": 0.7275390625
+      },
+      "topology_full": {
+        "boundary_error": 0.09046438088573139,
+        "components_exact": 0.875,
+        "iou": 0.9761534881074407,
+        "section_hole_count_mae": 0.1171875,
+        "section_holes_exact": 0.9345703125,
+        "section_pairs_exact": 0.85546875
+      },
+      "topology_local": {
+        "boundary_error": 0.10259809504527642,
+        "components_exact": 0.75,
+        "iou": 0.9730683393924506,
+        "section_hole_count_mae": 0.3115234375,
+        "section_holes_exact": 0.9052734375,
+        "section_pairs_exact": 0.80859375
+      },
+      "topology_smooth": {
+        "boundary_error": 0.09620350066637466,
+        "components_exact": 0.875,
+        "iou": 0.9745664618292768,
+        "section_hole_count_mae": 0.1591796875,
+        "section_holes_exact": 0.9208984375,
+        "section_pairs_exact": 0.8349609375
+      }
+    },
+    "thin": {
+      "control": {
+        "boundary_error": 0.11759748066174733,
+        "components_exact": 0.375,
+        "iou": 0.846459491756002,
+        "section_hole_count_mae": 0.421875,
+        "section_holes_exact": 0.783203125,
+        "section_pairs_exact": 0.5654296875
+      },
+      "control_full": {
+        "boundary_error": 0.10485518994900811,
+        "components_exact": 0.9375,
+        "iou": 0.8622249347921908,
+        "section_hole_count_mae": 0.2255859375,
+        "section_holes_exact": 0.86328125,
+        "section_pairs_exact": 0.6669921875
+      },
+      "control_local": {
+        "boundary_error": 0.10974885259730219,
+        "components_exact": 0.625,
+        "iou": 0.8567103951282753,
+        "section_hole_count_mae": 0.3125,
+        "section_holes_exact": 0.8359375,
+        "section_pairs_exact": 0.6435546875
+      },
+      "control_smooth": {
+        "boundary_error": 0.11075708444289163,
+        "components_exact": 1.0,
+        "iou": 0.8553221716708133,
+        "section_hole_count_mae": 0.27734375,
+        "section_holes_exact": 0.84765625,
+        "section_pairs_exact": 0.6572265625
+      },
+      "gen27": {
+        "boundary_error": 0.1184148552225179,
+        "components_exact": 0.625,
+        "iou": 0.8451968000595033,
+        "section_hole_count_mae": 0.396484375,
+        "section_holes_exact": 0.7900390625,
+        "section_pairs_exact": 0.57421875
+      },
+      "topology": {
+        "boundary_error": 0.11737346942339649,
+        "components_exact": 0.625,
+        "iou": 0.8471699277950522,
+        "section_hole_count_mae": 0.400390625,
+        "section_holes_exact": 0.796875,
+        "section_pairs_exact": 0.59765625
+      },
+      "topology_full": {
+        "boundary_error": 0.10470809937770081,
+        "components_exact": 0.9375,
+        "iou": 0.862812462904655,
+        "section_hole_count_mae": 0.2138671875,
+        "section_holes_exact": 0.87109375,
+        "section_pairs_exact": 0.689453125
+      },
+      "topology_local": {
+        "boundary_error": 0.10973114407495821,
+        "components_exact": 0.6875,
+        "iou": 0.8570597426592963,
+        "section_hole_count_mae": 0.306640625,
+        "section_holes_exact": 0.8408203125,
+        "section_pairs_exact": 0.6591796875
+      },
+      "topology_smooth": {
+        "boundary_error": 0.11111665455832376,
+        "components_exact": 1.0,
+        "iou": 0.8552197560120383,
+        "section_hole_count_mae": 0.27734375,
+        "section_holes_exact": 0.8505859375,
+        "section_pairs_exact": 0.662109375
+      }
+    },
+    "vessels": {
+      "control": {
+        "boundary_error": 0.12969907354192567,
+        "components_exact": 0.375,
+        "iou": 0.9245319409442094,
+        "section_hole_count_mae": 0.3740234375,
+        "section_holes_exact": 0.7783203125,
+        "section_pairs_exact": 0.5751953125
+      },
+      "control_full": {
+        "boundary_error": 0.1164689861559957,
+        "components_exact": 1.0,
+        "iou": 0.9339038886931441,
+        "section_hole_count_mae": 0.1669921875,
+        "section_holes_exact": 0.8876953125,
+        "section_pairs_exact": 0.77734375
+      },
+      "control_local": {
+        "boundary_error": 0.12215002736983033,
+        "components_exact": 0.75,
+        "iou": 0.9294823633302964,
+        "section_hole_count_mae": 0.267578125,
+        "section_holes_exact": 0.8330078125,
+        "section_pairs_exact": 0.6943359375
+      },
+      "control_smooth": {
+        "boundary_error": 0.12255222603647332,
+        "components_exact": 1.0,
+        "iou": 0.9299640448362924,
+        "section_hole_count_mae": 0.2041015625,
+        "section_holes_exact": 0.8623046875,
+        "section_pairs_exact": 0.7294921875
+      },
+      "gen27": {
+        "boundary_error": 0.12863318089606654,
+        "components_exact": 0.5625,
+        "iou": 0.9254576279573238,
+        "section_hole_count_mae": 0.322265625,
+        "section_holes_exact": 0.8037109375,
+        "section_pairs_exact": 0.603515625
+      },
+      "topology": {
+        "boundary_error": 0.1282883428393272,
+        "components_exact": 0.375,
+        "iou": 0.9260632910868773,
+        "section_hole_count_mae": 0.353515625,
+        "section_holes_exact": 0.791015625,
+        "section_pairs_exact": 0.603515625
+      },
+      "topology_full": {
+        "boundary_error": 0.1157964729826291,
+        "components_exact": 1.0,
+        "iou": 0.9347621631687533,
+        "section_hole_count_mae": 0.1689453125,
+        "section_holes_exact": 0.8828125,
+        "section_pairs_exact": 0.779296875
+      },
+      "topology_local": {
+        "boundary_error": 0.12129032146748733,
+        "components_exact": 0.8125,
+        "iou": 0.9306203538247322,
+        "section_hole_count_mae": 0.2587890625,
+        "section_holes_exact": 0.84375,
+        "section_pairs_exact": 0.705078125
+      },
+      "topology_smooth": {
+        "boundary_error": 0.12205034043431787,
+        "components_exact": 1.0,
+        "iou": 0.9307986021928956,
+        "section_hole_count_mae": 0.2138671875,
+        "section_holes_exact": 0.857421875,
+        "section_pairs_exact": 0.7353515625
+      }
+    }
+  },
+  "parameters": 6593,
+  "seed": 2801,
+  "steps": 800,
+  "test": 48,
+  "train": 192
+}

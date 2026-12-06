@@ -2,6 +2,10 @@
 
 FormaCAD is an experimental language-to-CAD system for editable mechanical parts. Describe a plate, its features and the dimensions that should change together. Review the proposed design, then export a parametric FreeCAD document, a CadQuery program and verified STEP solids.
 
+**[Gen-28 guide](GEN28.md)** · [Adaptive occupancy](FIELD28.md) · [Organic CAD](GEOMETRY28.md) · [Procedural training](ORGANIC28.md) · [Scan intake](CATALOG28.md)
+
+Gen-28 samples uncertain regions at 128³ resolution, trains on local connectivity and checks supported openings before replacing an editable solid.
+
 **[Gen-27 guide](GEN27.md)** · [64³ occupancy](FIELD27.md) · [Topology checks](GEOMETRY27.md) · [Private browser intake](CATALOG27.md)
 
 Gen-27 checks how openings and material connect across sections, ranks editable CAD candidates and shows disagreements in an offline comparison viewer.

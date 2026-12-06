@@ -1,0 +1,45 @@
+{
+  "curved_selected": 1,
+  "methods": {
+    "curved": {
+      "exact_profiles": 0,
+      "matched_sections": 7,
+      "mean_all": 0.2369153583271303,
+      "mean_valid": 0.9476614333085212,
+      "same_genus": 1,
+      "valid": 1
+    },
+    "overlap_only": {
+      "exact_profiles": 2,
+      "matched_sections": 30,
+      "mean_all": 0.9585158522047091,
+      "mean_valid": 0.9585158522047091,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "previous": {
+      "exact_profiles": 2,
+      "matched_sections": 30,
+      "mean_all": 0.9552316977887514,
+      "mean_valid": 0.9552316977887514,
+      "same_genus": 3,
+      "valid": 4
+    },
+    "selected": {
+      "exact_profiles": 2,
+      "matched_sections": 30,
+      "mean_all": 0.9585158522047091,
+      "mean_valid": 0.9585158522047091,
+      "same_genus": 3,
+      "valid": 4
+    }
+  },
+  "paired": {
+    "gained_genus": 0,
+    "lost_genus": 0,
+    "mean_iou_change": 0.003284154415957752,
+    "returned": 4
+  },
+  "projects": 4,
+  "warnings": 2
+}

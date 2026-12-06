@@ -119,18 +119,21 @@ def credit(s):
     return "".join(c for c in unicodedata.normalize("NFKD", s.casefold()) if c.isalnum())
 
 
-def near(x, y):
+def near_mask(x, y):
+    """Return all matching historical positions for audit and split screening."""
     if not len(y):
-        return False
+        return np.zeros(0, dtype=bool)
     y = np.asarray(y)
     d = np.abs(y - x)
-    return bool(
-        np.any(
-            (np.max(d[:, :3] / np.maximum(0.03, (x[:3] + y[:, :3]) / 2), axis=1) < 0.08)
-            & (d[:, 3:17].mean(axis=1) < 0.035)
-            & (d[:, 17:38].mean(axis=1) < 0.035)
-        )
+    return (
+        (np.max(d[:, :3] / np.maximum(0.03, (x[:3] + y[:, :3]) / 2), axis=1) < 0.08)
+        & (d[:, 3:17].mean(axis=1) < 0.035)
+        & (d[:, 17:38].mean(axis=1) < 0.035)
     )
+
+
+def near(x, y):
+    return bool(near_mask(x, y).any())
 
 
 def tags(row, fingerprint):

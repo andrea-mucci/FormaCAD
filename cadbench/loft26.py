@@ -11,6 +11,11 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
+from OCP.BRep import BRep_Tool
+from OCP.BRepMesh import BRepMesh_IncrementalMesh
+from OCP.BRepTools import BRepTools
+from OCP.TopAbs import TopAbs_REVERSED
+from OCP.TopLoc import TopLoc_Location
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace
 from OCP.Geom import Geom_BSplineSurface
 from OCP.gp import gp_Pnt
@@ -22,6 +27,7 @@ from .organic16_mesh import check
 
 SCHEMA = "formacad.loft26.v1"
 COUNT = 20
+RETRY_POLICY = "relative_then_absolute_0.01mm_0.13rad_v1"
 
 
 def sample(ring):
@@ -182,6 +188,49 @@ def tessellate(actual):
     # separated by roundoff. Join only numerically coincident edge endpoints.
     vertices, faces = actual.tessellate(0.01, 0.13)
     points = np.asarray([v.toTuple() for v in vertices])
+    return checked_mesh(points, faces)
+
+
+def absolute_mesh(shape):
+    """Remesh the same B-rep at fixed physical deflection, preserving face orientations."""
+    BRepTools.Clean_s(shape.wrapped, True)
+    job = BRepMesh_IncrementalMesh(shape.wrapped, 0.01, False, 0.13)
+    check(job.IsDone(), "absolute tessellation failed")
+    points = []
+    faces = []
+    # Read the OCCT triangulation directly. CadQuery's convenience method can
+    # trigger another relative remesh when checking cached deflection.
+    for face in shape.Faces():
+        location = TopLoc_Location()
+        poly = BRep_Tool.Triangulation_s(face.wrapped, location)
+        check(poly is not None and poly.NbTriangles(), "missing tessellated face")
+        transform = location.Transformation()
+        offset = len(points) - 1
+        for i in range(1, poly.NbNodes() + 1):
+            points.append(poly.Node(i).Transformed(transform).Coord())
+        triangles = np.asarray([triangle.Get() for triangle in poly.Triangles()]) + offset
+        if face.wrapped.Orientation() == TopAbs_REVERSED:
+            triangles = triangles[:, [0, 2, 1]]
+        faces.append(triangles)
+    return checked_mesh(np.asarray(points), np.concatenate(faces))
+
+
+def replay_mesh(shape, recipe):
+    policy = recipe.get("mesh_policy")
+    check(policy in (None, RETRY_POLICY), "unknown loft mesh policy")
+    try:
+        return tessellate(shape), "relative"
+    except MeshError:
+        if policy is None:
+            raise
+    return absolute_mesh(shape), "absolute"
+
+
+class MeshError(ValueError):
+    """The tessellation fails the edge pairing checks."""
+
+
+def checked_mesh(points, faces):
     radius = min(1e-7, 1e-9 * np.ptp(points, axis=0).max())
     parent = np.arange(len(points))
     for i, j in cKDTree(points).query_pairs(radius):
@@ -194,14 +243,14 @@ def tessellate(actual):
         parent = parent[parent]
     ids = parent[np.asarray(faces)]
     other = np.roll(ids, -1, axis=1)
-    check(np.all(ids != other), "collapsed mesh edge")
+    if not np.all(ids != other):
+        raise MeshError("collapsed mesh edge")
     edges = ids * len(points) + other
     reversed_edges = other * len(points) + ids
-    check(
-        np.unique(edges).size == ids.size
-        and np.array_equal(np.sort(edges.ravel()), np.sort(reversed_edges.ravel())),
-        "open or nonmanifold tessellation",
-    )
+    if np.unique(edges).size != ids.size or not np.array_equal(
+        np.sort(edges.ravel()), np.sort(reversed_edges.ravel())
+    ):
+        raise MeshError("open or nonmanifold tessellation")
     return points[ids]
 
 
@@ -250,7 +299,7 @@ def export(recipe, folder):
             check(
                 actual.isValid() and cad.genus(actual) == g, "invalid STEP or changed tunnel count"
             )
-            mesh = tessellate(actual)
+            mesh, mode = replay_mesh(actual, recipe)
             check(
                 np.isclose(spline25.measured(mesh), volume, rtol=0.005, atol=1e-10),
                 "STEP volume mismatch",
@@ -266,6 +315,11 @@ def export(recipe, folder):
             dict(
                 genus=g,
                 run_lengths=lengths,
+                **(
+                    dict(tessellation=mode, mesh_policy=RETRY_POLICY)
+                    if recipe.get("mesh_policy")
+                    else {}
+                ),
                 volume_mm3=volume,
                 step_reopened=True,
                 section_counts_checked=True,

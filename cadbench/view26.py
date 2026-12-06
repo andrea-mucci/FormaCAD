@@ -66,7 +66,7 @@ def render(root, output):
     export(root, output, example, "view26.html")
 
 
-def export(root, output, build, page):
+def export(root, output, build, page, *, substitutions=None):
     manifest = json.loads((root / "manifest.json").read_text())
     check("index" in manifest and manifest["index"] is None, "requires synthetic benchmark")
     rows = [build(root, key) for key in demo23.NAMES]
@@ -77,6 +77,9 @@ def export(root, output, build, page):
         .replace("/*CONTROLS*/\n", (scripts / "view-controls.js").read_text())
         .replace("/*CANVAS*/\n", (scripts / "view-canvas.js").read_text())
     )
+    for token, replacement in (substitutions or {}).items():
+        check(token in template, "missing viewer placeholder")
+        template = template.replace(token, replacement)
     data = json.dumps(rows, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
     with output.open("x", encoding="utf-8") as stream:
         stream.write(template.replace("/*DATA*/", data))
