@@ -1,0 +1,9 @@
+{
+  "after_iou": 0.9958790040152844,
+  "before_iou": 0.9471290916975373,
+  "blind": 6,
+  "false_cuts": 0,
+  "matching_tunnels": 12,
+  "missing": 12,
+  "repairs": 12
+}

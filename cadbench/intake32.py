@@ -23,6 +23,34 @@ LICENSES = {
 PUBLISHERS = {"VoronDesign": "evaluation_only", "prusa3d": "training"}
 
 
+def policy_tables(policy):
+    """Additional exact, privately reviewed publisher assignments and license texts."""
+    if policy is None:
+        return PUBLISHERS, LICENSES
+    check(isinstance(policy, dict) and policy.keys() == {"publishers", "licenses"}, "policy fields")
+    publishers, licenses = policy["publishers"], policy["licenses"]
+    check(
+        isinstance(publishers, dict) and publishers and isinstance(licenses, dict), "policy tables"
+    )
+    combined = PUBLISHERS | publishers
+    check(len({k.casefold() for k in combined}) == len(combined), "ambiguous publisher spelling")
+    for owner, role in publishers.items():
+        check(
+            re.fullmatch("[A-Za-z0-9-]+", owner)
+            and role in t.ROLES
+            and PUBLISHERS.get(owner, role) == role,
+            "invalid publisher assignment",
+        )
+    for digest, label in licenses.items():
+        check(
+            re.fullmatch("[a-f0-9]{64}", digest)
+            and label in ("GPL-2.0", "GPL-3.0", "CC BY 4.0", "CC BY-SA 4.0", "MIT")
+            and LICENSES.get(digest, label) == label,
+            "invalid license assignment",
+        )
+    return combined, LICENSES | licenses
+
+
 def tree_hash(entries, expected):
     """Rebuild Git's binary tree objects from a complete recursive GitHub listing."""
     directories = {"": []}
@@ -100,13 +128,14 @@ def git_blob(entry, raw):
     return o.text(entry["path"])
 
 
-def metadata(evidence, raw, license_text, role):
+def metadata(evidence, raw, license_text, role, *, policy=None):
+    publishers, licenses = policy_tables(policy)
     r = json.loads(evidence, object_pairs_hook=o.unique)
     check(r["approved"] is True and r["rights_checked"] is True, "unreviewed")
     repo = r["repo"]
     check(re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_-]+", repo), "repository")
     owner = repo.split("/")[0]
-    check(PUBLISHERS.get(owner) == r["role"] == role and role in t.ROLES, "publisher role")
+    check(publishers.get(owner) == r["role"] == role and role in t.ROLES, "publisher role")
     rev = r["revision"]
     check(re.fullmatch("[a-f0-9]{40}", rev), "unpinned revision")
     path = git_blob(r["asset"], raw)
@@ -118,14 +147,19 @@ def metadata(evidence, raw, license_text, role):
         "asset path or digest",
     )
     name = git_blob(r["license_entry"], license_text)
-    label = LICENSES.get(o.digest(license_text))
-    check(name in ("LICENSE", "LICENSE.md") and label, "unrecognized repository license")
+    label = licenses.get(o.digest(license_text))
+    check(
+        name in ("LICENSE", "LICENSE.md", "license.txt", "LICENSE.txt") and label,
+        "unrecognized repository license",
+    )
     check(isinstance(r["aliases"], list), "supply reviewed aliases")
     base = f"https://github.com/{repo}/blob/{rev}/"
     key = "git-" + o.digest((repo + "/" + path).encode())[:24]
     project = "github-" + repo.lower().replace("/", "-")
     publisher = "github-" + owner.lower()
     credit = owner + " and repository contributors"
+    if policy is not None and "attribution" in r:
+        credit += ". " + o.text(r["attribution"])
     row = dict(
         schema=o.SCHEMA,
         asset_id=key,
@@ -167,16 +201,18 @@ def metadata(evidence, raw, license_text, role):
             aliases=[owner, *map(o.text, r["aliases"])],
         ),
     )
+    if policy is not None:
+        row["evidence"]["policy_sha256"] = o.digest(json.dumps(policy, sort_keys=True).encode())
     o.validate(row)
     return row
 
 
-def candidate(root, key, role):
+def candidate(root, key, role, *, policy=None):
     o.ident(key)
     review = o.blob(root, key + ".json", 65536)
     license_text = o.blob(root, key + ".license", 65536)
     raw = o.blob(root, key + ".stl", o.LIMIT)
-    return metadata(review, raw, license_text, role), raw, review, license_text
+    return metadata(review, raw, license_text, role, policy=policy), raw, review, license_text
 
 
 def admit(row, description, prior, current, signatures):
@@ -209,12 +245,12 @@ def indexes(protected):
     return [o.digest((d / "index.jsonl").read_bytes()) for d in protected]
 
 
-def freeze(root, role, protected, output, evidence):
+def freeze(root, role, protected, output, evidence, *, policy=None):
     audit(root, evidence)
-    return _publish(root, role, protected, output, *t.intake24.exclusions(protected))
+    return _publish(root, role, protected, output, *t.intake24.exclusions(protected), policy=policy)
 
 
-def _publish(root, role, protected, output, prior, signatures):
+def _publish(root, role, protected, output, prior, signatures, *, policy=None):
     check(not output.exists(), "choose fresh output")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
@@ -223,7 +259,7 @@ def _publish(root, role, protected, output, prior, signatures):
         (stage / "reviews").mkdir()
         rows, rejected, current = [], {}, set()
         for path in sorted(root.glob("*.json")):
-            row, raw, review, license_text = candidate(root, path.stem, role)
+            row, raw, review, license_text = candidate(root, path.stem, role, policy=policy)
             try:
                 admit(row, t.describe(row, raw), prior, current, signatures)
             except ValueError as exc:
@@ -251,7 +287,7 @@ def _publish(root, role, protected, output, prior, signatures):
     return len(rows)
 
 
-def verify(output, role, protected, evidence):
+def verify(output, role, protected, evidence, *, policy=None):
     audit(output / "reviews", evidence)
 
     def read(name):
@@ -273,7 +309,7 @@ def verify(output, role, protected, evidence):
         raw = o.asset(output, rows[key], o.LIMIT)
         review = o.blob(output, "reviews/" + key + ".json", 65536)
         license_text = o.blob(output, "reviews/" + key + ".license", 65536)
-        row = metadata(review, raw, license_text, role)
+        row = metadata(review, raw, license_text, role, policy=policy)
         check(
             row == rows.pop(key) == item["provenance"] and item["split"] == row["split"],
             "changed provenance",
@@ -300,12 +336,20 @@ def main():
     parser.add_argument("--protected", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument(
+        "--policy", type=Path, help="private reviewed publisher and license assignments"
+    )
     args = parser.parse_args()
+    policy = (
+        json.loads(args.policy.read_bytes(), object_pairs_hook=o.unique) if args.policy else None
+    )
     os.umask(0o077)
     if args.verify:
-        print(verify(args.output, args.role, args.protected, args.evidence))
+        print(verify(args.output, args.role, args.protected, args.evidence, policy=policy))
     else:
-        print(freeze(args.root, args.role, args.protected, args.output, args.evidence))
+        print(
+            freeze(args.root, args.role, args.protected, args.output, args.evidence, policy=policy)
+        )
 
 
 if __name__ == "__main__":
