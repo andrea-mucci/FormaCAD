@@ -40,7 +40,7 @@ def editor_rate(size):
     return 0.000025 * min(1.0, 2 / m.WIDTHS[size])
 
 
-def fit(net, train, real, steps, device, seed, fused=None):
+def fit(net, train, real, steps, device, seed, fused=None, metric=None):
     torch.manual_seed(seed)
     net.train().to(device)
     net.field.eval()
@@ -77,6 +77,8 @@ def fit(net, train, real, steps, device, seed, fused=None):
             + F.binary_cross_entropy_with_logits(maps, target)
             + 0.25 * topology_loss(maps, target)
         )
+        if metric is not None:
+            loss = loss + metric(p, train["params"][i], st, train["lobes"][i])
         opt.zero_grad()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1, error_if_nonfinite=True)

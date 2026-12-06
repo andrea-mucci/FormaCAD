@@ -15,14 +15,14 @@ d, tr = cache.d, cache.tr
 START = dict(train=7100000, test=7300000)
 
 
-def build(output, train, test, workers):
+def build(output, train, test, workers, starts=START):
     check(1 <= workers <= 8 and all(1 <= n <= 100000 for n in (train, test)), "invalid sizes")
     output.mkdir(parents=True, exist_ok=False)
     groups = {}
     with ProcessPoolExecutor(workers) as pool:
         for k, count in dict(train=train, test=test).items():
             groups[k] = []
-            for r in pool.map(d.d.case, ((output, i) for i in range(START[k], START[k] + count))):
+            for r in pool.map(d.d.case, ((output, i) for i in range(starts[k], starts[k] + count))):
                 groups[k].append(r)
                 if len(groups[k]) % 32 == 0:
                     print(k, len(groups[k]), flush=True)
@@ -34,7 +34,7 @@ def read(root):
     return json.loads((root / "manifest.json").read_text())
 
 
-def releases(batch, external, extra, dataset, hist, output):
+def releases(batch, external, extra, dataset, hist, output, previous_indexes=()):
     s = prep.s
     protected = read(external)
     check(protected["role"] == "evaluation_only", "missing previous evaluation")
@@ -44,6 +44,7 @@ def releases(batch, external, extra, dataset, hist, output):
         + read(dataset)["protected_indexes"]
         + read(dataset)["training_indexes"]
     )
+    required.update(previous_indexes)
     hist["previous_external"] = protected["rows"]
     info = {}
     seen = {r["grid"] for rows in hist.values() for r in rows}

@@ -48,7 +48,7 @@ def lineage(dataset, paired, views, joint, new, extra, parent, field, editor):
 
 
 @torch.no_grad()
-def collect(model, device, root, rows, real):
+def collect(model, device, root, rows, real, legacy=True):
     data = []
     scores = []
     for i, row in enumerate(rows):
@@ -64,7 +64,11 @@ def collect(model, device, root, rows, real):
         y = torch.as_tensor(a["truth"], dtype=torch.float32)[None].expand(len(x), -1, -1, -1)
         data.append((m.evidence(grid.sigmoid()), m.sections(y), m.sections(grid.sigmoid())))
         if not real:
-            old = model.connect(torch.from_numpy(a["t"])[None].to(device), mixed).cpu()[0]
+            old = (
+                model.connect(torch.from_numpy(a["t"])[None].to(device), mixed).cpu()[0]
+                if legacy
+                else None
+            )
             scores.append((a["t"], row["index"], old))
         if (i + 1) % 128 == 0:
             print(i + 1, flush=True)
@@ -72,7 +76,9 @@ def collect(model, device, root, rows, real):
     out = dict(planes=planes, truth=truth, raw=raw)
     if scores:
         t, ids, old = zip(*scores, strict=True)
-        out.update(t=torch.from_numpy(np.stack(t)), ids=list(ids), old=torch.stack(old))
+        out.update(t=torch.from_numpy(np.stack(t)), ids=list(ids))
+        if legacy:
+            out["old"] = torch.stack(old)
     return out
 
 
