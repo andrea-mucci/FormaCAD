@@ -1,0 +1,114 @@
+{
+  "control": [
+    23,
+    0.3
+  ],
+  "evaluation": [
+    "fork",
+    "handle",
+    "bridge",
+    "sweep"
+  ],
+  "metrics": {
+    "clean_geometry_grouped": {
+      "fn": 32,
+      "fp": 1968,
+      "iou": 0.5841131212310252,
+      "precision": 0.5880259577140464,
+      "recall": 0.9887363604364661,
+      "tp": 2809
+    },
+    "clean_geometry_instances": {
+      "fn": 0,
+      "fp": 4,
+      "iou": 0.7647058823529411,
+      "precision": 0.7647058823529411,
+      "recall": 1.0,
+      "tp": 13
+    },
+    "clean_geometry_point": {
+      "fn": 31,
+      "fp": 1978,
+      "iou": 0.5831085287404025,
+      "precision": 0.5868838763575606,
+      "recall": 0.9890883491728265,
+      "tp": 2810
+    },
+    "clean_learned_grouped": {
+      "fn": 6,
+      "fp": 1990,
+      "iou": 0.5868350238045953,
+      "precision": 0.5875647668393782,
+      "recall": 0.9978880675818373,
+      "tp": 2835
+    },
+    "clean_learned_instances": {
+      "fn": 0,
+      "fp": 5,
+      "iou": 0.7222222222222222,
+      "precision": 0.7222222222222222,
+      "recall": 1.0,
+      "tp": 13
+    },
+    "clean_learned_point": {
+      "fn": 5,
+      "fp": 2053,
+      "iou": 0.5794850837760523,
+      "precision": 0.5800777255062385,
+      "recall": 0.9982400563181978,
+      "tp": 2836
+    },
+    "noisy_geometry_grouped": {
+      "fn": 152,
+      "fp": 1843,
+      "iou": 0.5740819812126388,
+      "precision": 0.5933362753751104,
+      "recall": 0.9464977120732136,
+      "tp": 2689
+    },
+    "noisy_geometry_instances": {
+      "fn": 0,
+      "fp": 4,
+      "iou": 0.7647058823529411,
+      "precision": 0.7647058823529411,
+      "recall": 1.0,
+      "tp": 13
+    },
+    "noisy_geometry_point": {
+      "fn": 152,
+      "fp": 1859,
+      "iou": 0.5721276595744681,
+      "precision": 0.5912489006156553,
+      "recall": 0.9464977120732136,
+      "tp": 2689
+    },
+    "noisy_learned_grouped": {
+      "fn": 136,
+      "fp": 1920,
+      "iou": 0.568157950010502,
+      "precision": 0.5848648648648649,
+      "recall": 0.9521295318549806,
+      "tp": 2705
+    },
+    "noisy_learned_instances": {
+      "fn": 0,
+      "fp": 5,
+      "iou": 0.7222222222222222,
+      "precision": 0.7222222222222222,
+      "recall": 1.0,
+      "tp": 13
+    },
+    "noisy_learned_point": {
+      "fn": 132,
+      "fp": 1989,
+      "iou": 0.5608695652173913,
+      "precision": 0.5766283524904214,
+      "recall": 0.9535374868004224,
+      "tp": 2709
+    }
+  },
+  "training": [
+    "holder",
+    "cup"
+  ]
+}

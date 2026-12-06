@@ -280,7 +280,7 @@ def evaluate(net, splits, output, seed, verified):
     return report
 
 
-def benchmark(splits, output, seeds, updates, trainer=fit):
+def benchmark(splits, output, seeds, updates, trainer=fit, sizes=None):
     check(len(set(seeds)) == len(seeds) > 0, "need distinct seeds")
     output.mkdir(parents=True)
     report = dict(
@@ -291,7 +291,7 @@ def benchmark(splits, output, seeds, updates, trainer=fit):
     )
     verified = set()
     for seed in seeds:
-        for size in j.SIZES:
+        for size in j.SIZES if sizes is None else sizes:
             net = trainer(splits["train"], size, seed, updates)
             report["fits"].append(evaluate(net, splits, output, seed, verified))
             report["distinct_edit_rebuilds"] = len(verified)

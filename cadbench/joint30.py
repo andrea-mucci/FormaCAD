@@ -15,6 +15,8 @@ from .organic16_mesh import check, depth_views
 
 SCHEMA = "formacad.joint30.v1"
 SIZES = {"small": (64, 3), "scaled": (192, 4)}
+# Gen-31 uses the same checkpoint layout. Preserve the original benchmark grid.
+ARCHITECTURES = {**SIZES, "wide": (256, 6)}
 # Scale continuous targets by the generator ranges. A single bore can be wider.
 RANGES = dict(
     radius_mm=(18, 49),
@@ -91,7 +93,7 @@ class Joint(nn.Module):
     def __init__(self, size):
         super().__init__()
         self.size = size
-        d, layers = SIZES[size]
+        d, layers = ARCHITECTURES[size]
         self.text = nn.Embedding(len(m.VOCAB) + 2, d, padding_idx=0)
         self.obs = nn.Linear(WIDTH, d)
         self.pos = nn.Parameter(torch.randn(1, NOBS + 2 + m.LENGTH, d) * 0.04)
@@ -155,7 +157,7 @@ def load(path):
         obj["schema"] == SCHEMA
         and obj["vocab"] == m.VOCAB
         and tuple(obj["actions"]) == m.ACTIONS
-        and obj["size"] in SIZES,
+        and obj["size"] in ARCHITECTURES,
         "incompatible checkpoint",
     )
     t, h = obj["temperature"], obj["threshold"]
@@ -186,7 +188,7 @@ def predict(bundle, arrays, instruction, source):
 
 
 @torch.inference_mode()
-def reconstruct(net, arrays, output, step=False, refine=False):
+def reconstruct(net, arrays, output, step=False, refine=False, check_channels=False):
     """Export a draft with new observations for a later, explicitly reviewed edit."""
     import tempfile
 
@@ -196,10 +198,17 @@ def reconstruct(net, arrays, output, step=False, refine=False):
         from .joint30_refine import refine as fit_walls
 
         r = fit_walls(r, arrays)
+    if check_channels:
+        from .joint31 import channels
+
+        check(refine, "channel checks require --refine")
+        r, evidence = channels(r, arrays)
     meta, obs = organic28.sample(r)
     record = dict(
         recipe=r, mesh=meta, review_required=True, origin="joint30_estimate", refined=refine
     )
+    if check_channels:
+        record["channel_evidence"] = evidence
     check(not output.exists(), "choose a fresh destination")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -228,6 +237,7 @@ def main():
         p.add_argument("--step", action="store_true")
         if mode == "reconstruct":
             p.add_argument("--refine", action="store_true")
+            p.add_argument("--check-channels", action="store_true")
         if mode == "edit":
             p.add_argument("--record", type=Path, required=True)
             p.add_argument("--instruction", required=True)
@@ -243,7 +253,9 @@ def main():
                 lambda src, r: predict(bundle, src, args.instruction, r),
             )
         else:
-            result = reconstruct(bundle[0], arrays, args.output, args.step, args.refine)
+            result = reconstruct(
+                bundle[0], arrays, args.output, args.step, args.refine, args.check_channels
+            )
     print(json.dumps(result))
 
 

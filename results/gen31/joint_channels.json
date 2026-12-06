@@ -1,0 +1,242 @@
+{
+  "geometry_control": {
+    "size": "geometry_control",
+    "supported": 62,
+    "rescued": 14,
+    "lost": 0,
+    "raw": {
+      "shapes": 64,
+      "iou48": 0.36504282611435246,
+      "channel_state_accuracy": 0.765625,
+      "lobe_accuracy": 0.0,
+      "radius_mae_mm": 7.158760218873225,
+      "height_mae_mm": 23.868901993245018
+    },
+    "fit": {
+      "shapes": 64,
+      "iou48": 0.9834786590669765,
+      "channel_state_accuracy": 0.765625,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732250196907,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "checked": {
+      "shapes": 64,
+      "iou48": 0.9850801224714999,
+      "channel_state_accuracy": 0.984375,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732250196907,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "sessions": []
+  },
+  "scaled_2901": {
+    "size": "scaled",
+    "supported": 62,
+    "rescued": 3,
+    "lost": 0,
+    "raw": {
+      "shapes": 64,
+      "iou48": 0.7114965627183543,
+      "channel_state_accuracy": 0.953125,
+      "lobe_accuracy": 0.0,
+      "radius_mae_mm": 2.5191570048111616,
+      "height_mae_mm": 4.315128833874293
+    },
+    "fit": {
+      "shapes": 64,
+      "iou48": 0.9848637796409365,
+      "channel_state_accuracy": 0.953125,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732252532217,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "checked": {
+      "shapes": 64,
+      "iou48": 0.9851327855770314,
+      "channel_state_accuracy": 1.0,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732252532217,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "sessions": []
+  },
+  "scaled_2902": {
+    "size": "scaled",
+    "supported": 62,
+    "rescued": 4,
+    "lost": 0,
+    "raw": {
+      "shapes": 64,
+      "iou48": 0.7082952343421325,
+      "channel_state_accuracy": 0.90625,
+      "lobe_accuracy": 0.0,
+      "radius_mae_mm": 2.558215117651287,
+      "height_mae_mm": 4.676260037952125
+    },
+    "fit": {
+      "shapes": 64,
+      "iou48": 0.9846454999748561,
+      "channel_state_accuracy": 0.90625,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732246720621,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "checked": {
+      "shapes": 64,
+      "iou48": 0.9849997890552008,
+      "channel_state_accuracy": 0.96875,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732246720621,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "sessions": []
+  },
+  "wide_2901": {
+    "size": "wide",
+    "supported": 62,
+    "rescued": 2,
+    "lost": 0,
+    "raw": {
+      "shapes": 64,
+      "iou48": 0.7186982417915925,
+      "channel_state_accuracy": 0.96875,
+      "lobe_accuracy": 0.0,
+      "radius_mae_mm": 2.4446453439137437,
+      "height_mae_mm": 4.270498709158541
+    },
+    "fit": {
+      "shapes": 64,
+      "iou48": 0.9850220302056101,
+      "channel_state_accuracy": 0.96875,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732252552306,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "checked": {
+      "shapes": 64,
+      "iou48": 0.985131034889916,
+      "channel_state_accuracy": 1.0,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.09221732252552306,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "sessions": [
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.002844274466993202
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.0068664296328282415
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.003564634361073571
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.004498751480486618
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.0036374438548341104
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.002309886448447207
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.003936414431876756
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.004848530235123327
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.0023510101450014975
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.0033437462099707993
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.005823009571174653
+      },
+      {
+        "source_match": true,
+        "edit_match": true,
+        "undo_exact": true,
+        "steps": 3,
+        "max_volume_error": 0.0015338405802440835
+      }
+    ]
+  },
+  "wide_2902": {
+    "size": "wide",
+    "supported": 62,
+    "rescued": 3,
+    "lost": 0,
+    "raw": {
+      "shapes": 64,
+      "iou48": 0.6697657079340614,
+      "channel_state_accuracy": 0.9375,
+      "lobe_accuracy": 0.0,
+      "radius_mae_mm": 3.0261953338603855,
+      "height_mae_mm": 5.310816759085964
+    },
+    "fit": {
+      "shapes": 64,
+      "iou48": 0.9848510050281417,
+      "channel_state_accuracy": 0.9375,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.0922173225090479,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "checked": {
+      "shapes": 64,
+      "iou48": 0.9850452862318083,
+      "channel_state_accuracy": 0.984375,
+      "lobe_accuracy": 1.0,
+      "radius_mae_mm": 0.0922173225090479,
+      "height_mae_mm": 1.3013522929261612e-06
+    },
+    "sessions": []
+  }
+}
