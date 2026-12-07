@@ -163,7 +163,22 @@ its own margin. The detailed reports state these; the summary must too.
 
 ## Project assessment at Gen-55
 
-See [Gen-55](GEN55.md) for acceptance results. Independent re-audit is pending.
+See [Gen-55](GEN55.md) for all attempts, thresholds, controls and reproduction. Independent re-audit is pending. I adopt Claude’s stricter original count of **seven resolved, five partial and four open** pending evidence of generalization. The old internal count of nine credited rule integration and training diversity more broadly than the independent review accepted.
+
+Gen-55 passed B, D and E. **A failed** on the original cameras in two seeds (173 and 176 complete after fitting against a minimum of 177, with the other seed exactly at 177). **C failed** under combined perturbations (137/192 returned at 0.30 mm against 80%). B passed across all noise levels, so the conditional retry was unnecessary. Only 14–18/96 held compositions passed every check after fitting. D documents continuing false proposals. E covers software regression. Keep autonomous editing and model promotion blocked.
+
+* **Resolved in scope** are F-03 (retired initialization), F-04 (simulation only, tied by median span), F-05 (metrics), F-06 (test exists), F-11 (speculative scaling marked), F-13 (attribution) and F-15 (replayed paths).
+* **Partial** are F-07 (randomized acquisition still simulated), F-08 (limited native labels), F-12 (no physical replication), F-14 (legacy dependencies remain) and F-16 (training breadth and units lack independent verification).
+* **Open** are F-01 (one learned grammar now exists, general reconstruction remains unproven), F-02 (no independent language evidence), F-09 (no confirmed real benefit) and F-10 (unsafe to automate).
+* **F-17 through F-19 retained as requirements.** Training excludes the reserved pairs. The same sealed cameras are reused across seeds and any retry. Local checkpoints use restricted loading, numeric archives disable pickles, and OCCT checks STEP reopen. This does not independently re-audit historical inventories or every security boundary.
+* **F-20 addressed architecturally.** The public command dispatcher now exposes `propose`, which requires learned weights and returns a review draft. The original `reconstruct` route remains deterministic. No model is approved for automatic use.
+* **F-21 open.** On re-created controls at 0.10 mm, local checks reduced unsupported returns from 354 to 22 of 1,216, including 17 yaw errors where the previous route had none. At 0.30 and 0.50 mm, loosening the noise limits exposed 129 and 227 false proposals where the old route refused everything.
+* **F-22 partial.** Noise-dependent limits recovered 157/160 correct returns at isolated 0.30 mm. At 1 mm translation the revised route returned all 160 and got 20 wrong. This remains a simulation result.
+* **F-23 partial.** The active package fell from 297 to 243 tracked Python files, including the historical dialogue link. Old training and network sources moved under `archive` with import compatibility. The frozen comparator duplicates selected Gen-53 code. Archival reduces the active surface but does not erase maintenance cost. The generation adds one top-level report.
+* **F-24 open.** No new independent writers or calibrated specimens. No recruitment or spending requested.
+* **F-25 addressed.** Public source pushed. [CI on the implementation](https://github.com/andrea-mucci/FormaCAD/actions/runs/47839975568) passed Ruff and 1,636 tests including Blender. Earlier runs exposed a one-unit rounding difference in a historical five-decimal diagnostic. Only those score fields gained a one-digit tolerance. Decisions and CAD values still compare exactly.
+* **F-26 planning corrected.** Withdraw both prior requests. The 148-group calculation relied on an effect above the observed interval. Reconsider only after comparison with direct carving and a credible effect estimate. No expansion of the height kit.
+* **F-27 reporting corrected.** Gen-54 visibility missed its five-point target with a 2.85-point lower bound. Median span tied 786/786, shared scale error broke all 786 and slip produced 82 wrong returns. The section improvement missed its one-point lower-bound requirement at 0.67 points. Gen-55 reports failures alongside gains. Keep this reporting requirement active.
 
 ## Historical project register through Gen-54 (superseded)
 
