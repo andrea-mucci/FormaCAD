@@ -64,3 +64,5 @@ python -m formacad.eval.solid_sections "$@" score "$PRIVATE/results" --workers 4
 ```
 
 Preparation freezes the panel before constructing captures. Scoring rebuilds the selection, verifies the stored inputs and checkpoints, and rejects changed bindings. Verification repeats inference and compares all per-case scores and summaries. It reuses the same prepared captures. This assumes trusted local storage. Worker count affects memory use. One worker is the default.
+
+The four-worker CPU replay matched the five-worker run on every retained score and aggregate. The two earlier single-worker attempts were stopped for runtime before producing results. All scored arms and cases remained as specified in the original protocol.
