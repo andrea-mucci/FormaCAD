@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -151,6 +152,33 @@ def evaluate(panel, *, pilot, required=None):
     return dict(required=required, rows=rows), result
 
 
+def physical(panel, *, pilot, required=None):
+    from formacad.data import specimens
+
+    evidence, result = evaluate(panel, pilot=pilot, required=required)
+    complete = sum(
+        row["height_mm"] is not None
+        and all(row["captures"][key] is not None for key in CONDITIONS[:2])
+        for row in panel
+    )
+    result.update(
+        paired_reference_available=complete,
+        missing_interior=sum(row["interior"] is None for row in panel),
+    )
+    # Failed attempts still count, but an uninformative pilot cannot authorize confirmation.
+    if pilot and complete < 12:
+        for key in ("assumed_discordance", "power", "effect"):
+            result.pop(key)
+        result["required"] = evidence["required"] = None
+    evidence["protocol"] = hashlib.sha256(
+        b"".join(
+            Path(source).read_bytes()
+            for source in (__file__, specimens.__file__, camera.__file__, end_height.__file__)
+        )
+    ).hexdigest()
+    return evidence, result
+
+
 def main():
     from formacad.data.specimens import load_panel
 
@@ -168,13 +196,13 @@ def main():
         if args.stage == "confirm":
             if not args.plan or not args.pilot:
                 raise ValueError
-            baseline = evaluate(load_panel(args.pilot), pilot=True)
+            baseline = physical(load_panel(args.pilot), pilot=True)
             private_io.study_results(args.plan, *baseline, verify=True)
             required = baseline[0]["required"]
         elif args.plan or args.pilot:
             raise ValueError
         panel = load_panel(args.panel, prior=args.pilot, plan=args.plan)
-        evidence, result = evaluate(panel, pilot=args.stage == "pilot", required=required)
+        evidence, result = physical(panel, pilot=args.stage == "pilot", required=required)
         private_io.private_output(args.output)
         private_io.study_results(args.output, evidence, result, verify=args.verify)
         print(json.dumps(result, allow_nan=False))

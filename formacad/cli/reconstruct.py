@@ -14,6 +14,11 @@ def main(argv=None):
     parser.add_argument("request", type=Path, help="JSON with field and signed delta_mm")
     parser.add_argument("output", type=Path, help="fresh private directory")
     parser.add_argument("--reply", type=Path, help="confirmation bound to a reviewed preview")
+    parser.add_argument(
+        "--height-evidence",
+        type=Path,
+        help="check and bind an independent source height before review",
+    )
     args = parser.parse_args(argv)
     os.umask(0o077)
     try:

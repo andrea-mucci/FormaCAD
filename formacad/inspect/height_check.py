@@ -1,0 +1,60 @@
+"""Optional same-specimen height evidence for a reviewed reconstruction."""
+
+from decimal import Decimal
+import hashlib
+
+from formacad.data.private_io import read_unique
+from formacad.kernel.axial_program import require, scalar
+
+
+def discrepancy(predicted, reading, bound, tolerance):
+    require(
+        all(scalar(v, 0, 100000) and v > 0 for v in (predicted, reading, bound, tolerance))
+        and reading > bound
+        and tolerance <= 0.5,
+        "invalid height interval",
+    )
+    error = abs(Decimal(str(predicted)) - Decimal(str(reading))) + Decimal(str(bound))
+    require(error <= Decimal(str(tolerance)), "independent height disagrees")
+    return float(error)
+
+
+def check(folder, camera_sha256, predicted):
+    record, log = folder / "height.json", folder / "height.log"
+    for path, limit in ((record, 16384), (log, 8 * 1024**2)):
+        require(
+            path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= limit,
+            "height evidence missing",
+        )
+    data = read_unique(record)
+    require(
+        type(data) is dict
+        and set(data)
+        == {
+            "schema",
+            "camera_sha256",
+            "log_sha256",
+            "independent_same_specimen",
+            "reading_mm",
+            "bound_mm",
+            "tolerance_mm",
+        },
+        "invalid height evidence",
+    )
+    raw = log.read_bytes()
+    require(
+        data["schema"] == "formacad.height-check.v1"
+        and data["independent_same_specimen"] is True
+        and raw.strip()
+        and data["camera_sha256"] == camera_sha256
+        and data["log_sha256"] == hashlib.sha256(raw).hexdigest(),
+        "unbound height evidence",
+    )
+    error = discrepancy(predicted, data["reading_mm"], data["bound_mm"], data["tolerance_mm"])
+    return dict(
+        stage="with supplied measurements",
+        source_height_only=True,
+        record_authenticated=False,
+        discrepancy_plus_bound_mm=error,
+        record=data,
+    )

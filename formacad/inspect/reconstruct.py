@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from formacad.data import camera
 from formacad.data.private_io import private_output, read_unique
-from formacad.inspect import review_edit
+from formacad.inspect import height_check, review_edit
 from formacad.kernel import pedestal
 from formacad.kernel.axial_program import require, scalar
 from formacad.solvers.stock_family import reconstruct, kernel
@@ -75,8 +75,14 @@ def _publish(proposal, output, reply):
     return dict(exported_for_review=reply is not None, approved=False)
 
 
-def run(observation, request, output, reply=None):
+def run(observation, request, output, reply=None, height_evidence=None):
     proposal = preview(camera.read_observation(observation), read_unique(request))
+    if height_evidence is not None:
+        proposal.pop("preview_sha256")
+        proposal["independent_height"] = height_check.check(
+            Path(height_evidence), proposal["camera_sha256"], proposal["source"]["height"]
+        )
+        proposal = review_edit.bind(proposal)
     answer = None if reply is None else read_unique(reply)
     require(reply is None or type(answer) is dict, "invalid confirmation")
     return _publish(proposal, output, answer)
