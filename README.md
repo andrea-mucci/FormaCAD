@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-52 results](GEN52.md)** · [Experimental dialogue review](DIALOG_REVIEW.md) · [Independent writer pilot](HUMAN_DIALOGS.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Two-turn text can now propose a signed dimension change on a supplied box. The caller supplies the magnitude. Cancellations and incorrect edits remain a concern. Keep manual review.
+
 **[Gen-51 results](GEN51.md)** · [Native training](NATIVE_LENGTH.md) · [Expanded shape releases](SHAPE_RELEASE.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Training now includes nominal FreeCAD extrusion lengths and 52 additional scale-free meshes in separate studies. The native pilot requires a supplied sketch. Keep manual review.

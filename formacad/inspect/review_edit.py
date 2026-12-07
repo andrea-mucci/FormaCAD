@@ -175,6 +175,11 @@ def run(
         proposal = bind(
             dict(proposal, replacement=dict(side=repeat_side, fixture=readings, screen=result))
         )
+    return publish(proposal, output, reply)
+
+
+def publish(proposal, output, reply=None):
+    """Publish only a freshly computed proposal. Never accept a saved preview as input."""
     if reply is not None:
         check_reply(proposal, read(reply))
     output = Path(output)
