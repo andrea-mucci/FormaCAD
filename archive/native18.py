@@ -33,7 +33,7 @@ def subtree(e):
     return dict(tag=e.tag, attributes=e.attrib, children=[subtree(c) for c in e])
 
 
-def extract(path):
+def extract(path, *, include_types=False):
     path = Path(path)
     raw = org.blob(path.parent, path.name, inv.LIMIT)
     inv.archive(raw, [inv.TOTAL])
@@ -65,6 +65,8 @@ def extract(path):
             expressions={},
         )
         props = unique(data[name].findall("./Properties/Property"), "name")
+        if include_types:
+            obj["property_types"] = {key: p.get("type") for key, p in props.items()}
         for key, p in props.items():
             if "Link" in p.get("type", ""):
                 for node in p.iter():

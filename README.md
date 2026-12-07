@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-51 results](GEN51.md)** · [Native training](NATIVE_LENGTH.md) · [Expanded shape releases](SHAPE_RELEASE.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Training now includes nominal FreeCAD extrusion lengths and 52 additional scale-free meshes in separate studies. The native pilot requires a supplied sketch. Keep manual review.
+
 **[Gen-50 consolidation](GEN50.md)** · [Review commands](PACKAGE.md) · [Rebuild studies](REPRODUCTION.md) · [Audit tracker](AUDIT_STATUS.md) · [Closure criteria](AUDIT_ACCEPTANCE.md)
 
 Run `python -m formacad --help` for the six supported stock review commands. These commands share camera handling and keep evaluation code outside the review path. All edits still require review.
