@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from formacad.cli.measured_draft import read_observation
+from formacad.data.camera import read_observation
 from formacad.models import view_request
 from formacad.inspect import fiducials
 from formacad.data.private_io import read_unique
@@ -25,7 +25,7 @@ def recommend(obs, weights, release_digest, replacement=None, fixture=None):
     )
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("observation", "weights", "release_digest"):
         parser.add_argument(key, type=Path)
@@ -39,7 +39,7 @@ if __name__ == "__main__":
         type=Path,
         help="Independent surveyed and observed markers for both captures. Required to pass replacement screening.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         result = recommend(
             read_observation(args.observation),
@@ -51,3 +51,7 @@ if __name__ == "__main__":
     except Exception:
         raise SystemExit("No recommendation. Verify the six views and bound local fit.") from None
     print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

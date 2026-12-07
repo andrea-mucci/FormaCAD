@@ -11,9 +11,10 @@ import numpy as np
 
 from formacad.data import compound_examples, opposing, visibility
 from formacad.data.axial_examples import digest
+from formacad.data.camera import VIEWS, replace_view
 from formacad.data.mesh_io import depth_views
 from formacad.data.private_io import private_output, read_unique
-from formacad.eval.bench_v1 import sensor
+from formacad.data import sensor
 from formacad.kernel import compound_stock
 from formacad.kernel.axial_program import require
 from formacad.kernel.section_loft import tessellate
@@ -21,7 +22,6 @@ from formacad.kernel.section_loft import tessellate
 COUNTS = dict(train=576, validation=128, test=192)
 VERSION = "repeat-axial-v1"
 PANEL = "d116c0797b3d4601ad47f414a7f2ae0640096c04a9f4f5f5cdecac0a4eefda76"
-VIEWS = ("", "negative_")
 
 
 def seed(split, index):
@@ -91,23 +91,6 @@ def acquire(tri, key):
         obs[prefix + field][2, missing] = 0
     opposing.validate_observation(obs)
     return obs, repeats
-
-
-def replace_view(obs, prefix, depth, mask):
-    """Replace one image in the same registered camera frame. No hidden-band metadata."""
-    require(
-        prefix in VIEWS
-        and np.shape(depth) == np.shape(mask) == (64, 64)
-        and np.asarray(mask).dtype.kind == "b"
-        and np.asarray(depth).dtype.kind in "iuf",
-        "invalid repeat",
-    )
-    opposing.validate_observation(obs)
-    result = {field: np.array(obs[field], copy=True) for field in compound_examples.FIELDS}
-    result[prefix + "depth_mm"][2] = depth
-    result[prefix + "mask"][2] = mask
-    opposing.validate_observation(result)
-    return result
 
 
 def write(job):

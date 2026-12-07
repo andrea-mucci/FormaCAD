@@ -10,7 +10,7 @@ import torch
 from formacad.data.private_io import private_output
 from formacad.eval import real, section_balance
 from formacad.eval.real import require
-from formacad.models import metric_encoder, section_residual
+from formacad.models import checkpoint, metric_encoder, section_residual
 
 
 def select_extra(rows, training, standing):
@@ -85,15 +85,16 @@ def restore(study, parents, training, standing, device):
             path = study / f"{seed}-{arm}.pt"
             hashes.append(real.file_hash(path))
             require(hashes[-1] == evidence["weights"][len(hashes) - 1])
-            data = torch.load(path, map_location="cpu", weights_only=True)
-            require(
-                data["private"] is True
-                and data["weight_release"] == data["redistribution"] == "deny"
+            net, _ = checkpoint.restore(
+                path,
+                section_residual.Residual,
+                private=True,
+                weight_release="deny",
+                redistribution="deny",
+                seed=seed,
+                arm=arm,
             )
-            require(data["seed"] == seed and data["arm"] == arm)
-            net = section_residual.Residual()
-            net.load_state_dict(data["weights"])
-            heads[arm] = net.to(device).eval()
+            heads[arm] = net.to(device)
         models.append(heads)
     require(hashes == evidence["weights"])
     return models

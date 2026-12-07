@@ -6,7 +6,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from formacad.cli.review_edit import spatial_proposal
+from formacad.inspect.review_edit import spatial_proposal
 from formacad.data import visibility
 
 

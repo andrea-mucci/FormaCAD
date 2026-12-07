@@ -13,7 +13,7 @@ from formacad.data.private_io import private_output, study_results
 from formacad.eval import cut_study, layout_transfer
 from formacad.eval import visibility as study
 from formacad.eval.baselines import RUNGS
-from formacad.models import cut_recognition, view_request
+from formacad.models import cut_recognition, cut_runtime, view_request
 
 
 def rule_correct(target, obs):
@@ -37,11 +37,9 @@ def supervise(root, split):
 
 
 def frozen(original, expanded, weights):
-    release = compound_examples.verify(original) + ":" + visibility.verify(expanded)
-    nets = [
-        cut_recognition.restore(weights / f"{seed}.pt", seed, release)[0]
-        for seed in cut_study.SEEDS
-    ]
+    nets, _ = cut_runtime.load(
+        weights, cut_study.SEEDS, compound_examples.verify(original), visibility.verify(expanded)
+    )
     train, _ = study.expanded(expanded, "train", cut_study.supervised(original, "train"))
     signatures = [
         compound_examples.signature(source.recipe("train", i))

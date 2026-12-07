@@ -141,3 +141,59 @@ python -m formacad.cli.rebuild_cuts "$PRIVATE/cuts" --verify
 Verification runs inference again, recomputes aggregates and checks the three release manifests, five checkpoints and six evidence and summary files against a private SHA-256 receipt. The study readers check the underlying release files. Verification never trains. The receipt detects changes within trusted storage. It does not authenticate a run. A failed build can leave partial private logs and artifacts. Use another fresh destination to retry.
 
 For the [independent occlusion test](OCCLUSION.md), the original data, expanded data, expanded weights, request data and request weights are respectively `original/data`, `expanded/data`, `expanded/study`, `requests/data` and `requests/study/request.pt` below that destination. Keep the new evaluation release outside the training inputs. The three studies reuse a narrow synthetic family. Rebuilding these fits does not reproduce historical real-data training.
+
+## Isolated rebuild and comparison
+
+On Linux with Bubblewrap and a system Python 3.14 CPU environment, run the following from a clean checkout. Keep the source index stable. The runner uses the staged tree, refuses a launcher that differs from the index and records the tree locally. Set `FORMACAD_CPU_VENV` to use a different locked environment based on a Python installation under `/usr`. Install the CPU lock first. The runner checks pinned versions. This check cannot authenticate installed binaries.
+
+```sh
+umask 077
+scripts/reproduce_cuts.sh "${PRIVATE:?}/isolated" 4
+python -m formacad.cli.compare_cuts "$PRIVATE/isolated/results" \
+  "$REFERENCE_CUTS" "$REFERENCE_PANEL" "$REFERENCE_STUDY" "$REFERENCE_REVIEW"
+```
+
+The first command needs no earlier research artifacts. It runs the three training studies, generates the separate irregular outage panel, scores and verifies that panel and exercises reviewed STEP export. Each stage starts without network access and sees the tracked package and lock, system runtime, trusted environment, temporary storage and the new results directory. No home directory, checkout, previous runs or reference weights are mounted. Native libraries and the kernel remain shared. Failure leaves private diagnostics and partial outputs. Retry in a fresh destination.
+
+Comparison runs separately on the host. Supply the previous three-study rebuild root, frozen outage data directory, outage study directory and combined review directory in that order. A second isolated rebuild can supply these as `results/{cuts,panel,study,review}`. The comparator checks each training receipt against its actual files and compares both runs. It rejects references pointing to the same artifact. The 18 comparisons cover four manifests, five weights, four prediction files and five summaries. STEP exports are checked during execution. Their serialized timestamps are outside the comparison. Byte equality against trusted references establishes repeatability only.
+
+For the separate real-data prediction replay use [the section command](SECTION_REPLAY.md). Its private path bindings are data. No private Python wrapper is required.
+
+## Compare a complete historical feedback rebuild
+
+After the historical stages above, compare the rebuilt study with the retained study using the same trusted parent inputs. The original scoring stage needs an output location outside the checkout. For a new study omit `--reports` so scores sit alongside the new fits.
+
+```sh
+"${run[@]}" score --workers 2
+"${run[@]}" compare
+"${run[@]}" verify
+"$p" scripts/compare_feedback.py "$D" "$REFERENCE_FEEDBACK" "$H"
+```
+
+Both studies must pass their own lineage and aggregate checks. The comparator checks all checkpoint tensors by dtype and value, and compares checkpoint metadata except elapsed seconds and peak allocation. Those fields are serialized, so the two new checkpoint file digests per seed may differ. Each digest is checked locally before exclusion from the score comparison. All remaining score fields must agree and the summary must match byte for byte. This is a strict same-environment test. It cannot establish rights or reproduce the upstream parent fits.
+
+### Repeat the feedback fits with strict algorithms
+
+The historical training command preserves the original defaults. A fixed seed alone did not reproduce its exact weights. For new replication attempts use `--deterministic` on the **train** stage. Each worker must start before CUDA initialization. It sets the cuBLAS workspace configuration, disables cuDNN benchmarking and requires deterministic algorithms. An unsupported operation fails. The checkpoint records the mode. Scores and comparisons use the original evaluation settings.
+
+The following Bash example reuses the regenerated inputs from the completed study in `D`. It creates two new independent fit directories. Use the same trusted GPU environment for both. Set `p` to that interpreter, `H` to the parent study, and `B` and `A` to the two earlier studies as above. Use absolute paths outside version control.
+
+```bash
+set -eu
+umask 077
+for repeat in first second; do
+    target="${PRIVATE:?}/$repeat"
+    mkdir "$target"
+    for input in data fast real1 real2; do
+        ln -s "$D/$input" "$target/$input"
+    done
+    repeat_run=("$p" scripts/replay_feedback.py --allow-legacy-priors --study "$target" --parents "$H" --device cuda)
+    "${repeat_run[@]}" train --earlier "$B" --prior "$A" --authorize-training --deterministic
+    "${repeat_run[@]}" score --workers 1
+    "${repeat_run[@]}" compare
+    "${repeat_run[@]}" verify
+done
+"$p" scripts/compare_feedback.py "$PRIVATE/first" "$PRIVATE/second" "$H"
+```
+
+These repetitions share the same immutable input data and parent weights. They test fitting and scoring on one host. Compare the two new runs to each other. Preserve the original reference and any failed historical comparisons. The strict mode changes the numerical execution path and records additional metadata.

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from formacad.cli import review_edit
+from formacad.inspect import review_edit
 from formacad.data import metrology_panel
 from formacad.kernel import compound_stock
 

@@ -5,36 +5,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from zipfile import ZipFile
 
 import numpy as np
 
-from formacad.data import opposing
+from formacad.data.camera import camera_digest, read_observation
 from formacad.inspect import alignment, uncertainty
 from formacad.kernel import axial_program
 from formacad.data.private_io import private_output, read_unique as _read
 from formacad.solvers.measured_stock import predict_solver
-
-
-def read_observation(path):
-    camera = {"center_mm", "pitch_mm", "depth_mm", "mask"}
-    back = {"negative_depth_mm", "negative_mask"}
-    allowed = camera | back | {"normals", "points_mm"}
-    with Path(path).open("rb") as stream:
-        with ZipFile(stream) as archive:
-            entries = archive.infolist()
-            names = {e.filename for e in entries}
-            if (
-                len(names) != len(entries)
-                or names - {key + ".npy" for key in allowed}
-                or sum(e.file_size for e in entries) > 2**20
-            ):
-                raise ValueError("unexpected observation fields or size")
-        stream.seek(0)
-        with np.load(stream, allow_pickle=False) as arrays:
-            obs = {key: arrays[key] for key in camera | back if key in arrays}
-    opposing.validate_observation(obs)
-    return obs
 
 
 def run(observation, calibration, output, reply=None, local_frame=False):
@@ -64,7 +42,7 @@ def run(observation, calibration, output, reply=None, local_frame=False):
     # Bind even unused calibration metadata and all rays, including off-target ones.
     binding = dict(
         schema="formacad.measured-review.v1",
-        camera=opposing.camera_digest(obs),
+        camera=camera_digest(obs),
         calibration=record,
         local_frame=local_frame,
         proposal=review,

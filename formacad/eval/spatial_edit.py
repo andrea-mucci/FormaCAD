@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from formacad.cli import review_edit
+from formacad.inspect import review_edit
 from formacad.data import compound_examples, metrology_panel, opposing
 from formacad.eval.review_edit import rejected
 from formacad.kernel import compound_stock

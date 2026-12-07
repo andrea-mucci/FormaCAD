@@ -132,7 +132,21 @@ def captures(cache, split):
     return parts
 
 
-def run(old, previous, last, parent, cache, release, output, steps, seed, device):
+def configure_determinism():
+    """Call in a fresh training interpreter before CUDA initialization."""
+    if torch.cuda.is_initialized():
+        raise RuntimeError("deterministic training requires a fresh process")
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.use_deterministic_algorithms(True)
+
+
+def run(
+    old, previous, last, parent, cache, release, output, steps, seed, device, deterministic=False
+):
+    if deterministic:
+        configure_determinism()
     check(steps > 0, "empty schedule")
     hashes = lineage(parent, cache, release)
     history = metric_examples_module.read(release)["hashes"]
@@ -186,6 +200,8 @@ def run(old, previous, last, parent, cache, release, output, steps, seed, device
             peak_allocated=torch.cuda.max_memory_allocated() if device == "cuda" else None,
             torch_version=str(torch.__version__),
         )
+        if deterministic:
+            meta["deterministic"] = True
         torch.save(dict(meta, weights=net.state_dict()), output / (arm + ".pt"))
         sources_module.write(output / (arm + ".json"), meta)
 
@@ -196,6 +212,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in "old previous last parent cache release output".split():
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--deterministic", action="store_true")
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--steps", type=int, default=500)
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")

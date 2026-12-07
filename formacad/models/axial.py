@@ -5,6 +5,7 @@ import torch
 from torch import nn
 from torch.nn import functional
 
+from formacad.models import checkpoint
 from formacad.solvers.axial_fit import envelope
 
 SCHEMA = "formacad.axial.encoder.v1"
@@ -141,11 +142,5 @@ def predict(net, obs):
 
 
 def load(path):
-    data = torch.load(path, map_location="cpu", weights_only=True)
-    if data.get("schema") != SCHEMA or data.get("private") is not True:
-        raise ValueError("unrecognized checkpoint")
-    net = AxialEncoder()
-    net.load_state_dict(data["weights"])
-    if not all(torch.isfinite(v).all() for v in net.parameters()):
-        raise ValueError("nonfinite weights")
-    return net.eval()
+    model, _ = checkpoint.restore(path, AxialEncoder, schema=SCHEMA, private=True)
+    return model

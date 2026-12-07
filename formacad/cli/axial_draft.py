@@ -4,42 +4,12 @@ import argparse
 import json
 import os
 from pathlib import Path
-from zipfile import ZipFile
 
-import numpy as np
-
-from formacad.data import axial_examples, visible_samples
+from formacad.data import axial_examples
+from formacad.data.camera import read_axial as read_observation
 from formacad.kernel import axial_program
 from formacad.models import axial, train_axial
 from formacad.solvers import axial_fit
-
-
-def read_observation(path, *, rays_only=False):
-    keys = set(axial_examples.SHAPES)
-    if rays_only:
-        keys -= {"points_mm", "normals"}
-    expected = {key + ".npy" for key in keys}
-    with Path(path).open("rb") as stream:
-        with ZipFile(stream) as archive:
-            entries = archive.infolist()
-            if (
-                len(entries) != len(expected)
-                or {entry.filename for entry in entries} != expected
-                or sum(entry.file_size for entry in entries) > 2**20
-            ):
-                raise ValueError("unexpected observation fields or size")
-        stream.seek(0)
-        with np.load(stream, allow_pickle=False) as arrays:
-            obs = {key: arrays[key] for key in keys}
-    if rays_only:
-        if obs["mask"].dtype.kind != "b" or any(
-            v.shape != axial_examples.SHAPES[k] or v.dtype.kind not in "biuf"
-            for k, v in obs.items()
-        ):
-            raise ValueError("invalid depth fields")
-        obs = visible_samples.from_rays(obs, 4404)
-    axial_examples.validate_observation(obs)
-    return obs
 
 
 def run(checkpoint, observation, output, *, refine=False, rays_only=False, solver_only=False):

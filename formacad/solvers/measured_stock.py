@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from formacad.data import opposing
+from formacad.data import camera
 from formacad.kernel import axial_program
 from formacad.solvers import axial_fit
 
@@ -15,7 +15,7 @@ def stock(spans, center, solid, through, diameter, depth):
 
 def rescale(obs, draft):
     """Retain predicted ratios and categories while replacing the metric envelope."""
-    spans, center = opposing.measure(obs)
+    spans, center = camera.measure(obs)
     base = np.mean(spans[:2]) if draft["solid"] == "cylinder" else min(spans[:2])
     return stock(
         spans,
@@ -29,7 +29,7 @@ def rescale(obs, draft):
 
 def predict_solver(obs, draft=None):
     """The optional draft breaks ambiguous ties. Only sensor fields enter the fit."""
-    spans, center = map(np.asarray, opposing.measure(obs))
+    spans, center = map(np.asarray, camera.measure(obs))
     rays, mask, pitch = axial_fit._top(obs)
     xyz = rays - center
     xy = abs(xyz[:, :2]) / spans[:2]

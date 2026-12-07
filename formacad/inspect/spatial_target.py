@@ -3,8 +3,7 @@
 import math
 
 
-from formacad.data import opposing
-from formacad.data.opposing import camera_digest
+from formacad.data import camera
 from formacad.kernel import axial_program, compound_stock
 from formacad.kernel.axial_program import require
 from formacad.models import cut_recognition
@@ -69,7 +68,7 @@ def resolve(program, request, obs, *, legacy=False):
     expected = nominal(program)
     tokens, positions = cut_recognition.located_regions(obs)
     require(len(tokens) == len(expected), "recapture all cuts")
-    spans, midpoint = opposing.measure(obs)
+    spans, midpoint = camera.measure(obs)
     nominal_spans = [program[key] for key in ("width", "length", "height")]
     require(max(abs(spans - nominal_spans)) <= SPAN_LIMIT_MM, "stock span disagreement")
     require(math.dist(midpoint, program["center"]) <= RADIUS_MM, "stock position disagreement")
@@ -87,7 +86,7 @@ def resolve(program, request, obs, *, legacy=False):
     )
     evidence = dict(
         request=request,
-        camera_sha256=camera_digest(obs),
+        camera_sha256=camera.camera_digest(obs),
         radius_mm=RADIUS_MM,
         measured_stock_spans_mm=spans.tolist(),
         measured_midpoint_mm=midpoint.tolist(),

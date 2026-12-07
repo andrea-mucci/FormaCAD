@@ -5,7 +5,7 @@ from itertools import product
 import numpy as np
 from scipy.spatial import ConvexHull, QhullError
 
-from formacad.data.opposing import camera_digest
+from formacad.data.camera import camera_digest
 from formacad.inspect.alignment import repeat_screen
 
 SCHEMA = "formacad.fixture.v1"

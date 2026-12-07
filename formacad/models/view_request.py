@@ -4,6 +4,7 @@ import numpy as np
 import torch
 from torch import nn
 
+from formacad.models import checkpoint
 from formacad.models import cut_recognition
 
 SEED = 4801
@@ -81,14 +82,11 @@ def fit(train, validation):
 
 
 def restore(path, release):
-    state = torch.load(path, map_location="cpu", weights_only=True)
-    if state.pop("release") != release:
-        raise ValueError("wrong release")
-    net = model()
-    net.load_state_dict(state.pop("weights"))
-    if not np.isfinite(state["threshold"]):
+    net, state = checkpoint.restore(path, model, release=release)
+    state.pop("release")
+    if type(state.get("threshold")) not in (int, float) or not np.isfinite(state["threshold"]):
         raise ValueError("invalid threshold")
-    return net.eval(), state
+    return net, state
 
 
 @torch.inference_mode()

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from formacad.cli.review_edit import spatial_proposal
+from formacad.inspect.review_edit import spatial_proposal
 from formacad.data import recapture, visibility
 from formacad.inspect import cut_dimensions
 from formacad.kernel import compound_stock

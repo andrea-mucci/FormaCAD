@@ -1,56 +1,17 @@
 """Paired orthographic captures and depth-only stock measurements in millimetres."""
 
-import hashlib
-
 import numpy as np
 
+from formacad.data.camera import (
+    CAMERA_FIELDS as CAMERA_FIELDS,
+    camera_digest as camera_digest,
+    measure as measure,
+    validate_observation as validate_observation,
+)
 from formacad.data.mesh_io import depth_views
 from formacad.data.visible_samples import from_rays
-from formacad.eval.bench_v1 import sensor
+from formacad.data import sensor
 from formacad.kernel import axial_program
-
-
-CAMERA_FIELDS = ("center_mm", "pitch_mm", "mask", "depth_mm", "negative_mask", "negative_depth_mm")
-
-
-def camera_digest(obs):
-    """Bind the validated camera arrays in historical six-view order."""
-    validate_observation(obs)
-    digest = hashlib.sha256()
-    for key in CAMERA_FIELDS:
-        if key in obs:
-            value = np.asarray(obs[key])
-            digest.update(f"{key}:{value.dtype.str}:{value.shape}:".encode())
-            digest.update(value.tobytes())
-    return digest.hexdigest()
-
-
-def validate_observation(obs):
-    """Check ray data only. Never trust an accompanying surface sample."""
-    required = {"center_mm", "pitch_mm", "mask", "depth_mm"}
-    extra = {"negative_mask", "negative_depth_mm"}
-    if not required <= obs.keys() or len(extra.intersection(obs)) == 1:
-        raise ValueError("expected three or six registered images")
-    center, pitch = map(np.asarray, (obs["center_mm"], obs["pitch_mm"]))
-    if (
-        center.shape != (3,)
-        or pitch.shape != ()
-        or any(arr.dtype.kind not in "iuf" or not np.isfinite(arr).all() for arr in (center, pitch))
-        or pitch <= 0
-    ):
-        raise ValueError("invalid camera")
-    for prefix in ("", "negative_") if extra <= obs.keys() else ("",):
-        depth, mask = map(np.asarray, (obs[prefix + "depth_mm"], obs[prefix + "mask"]))
-        if (
-            depth.shape != (3, 64, 64)
-            or mask.shape != depth.shape
-            or mask.dtype.kind != "b"
-            or depth.dtype.kind not in "iuf"
-            or not np.isfinite(depth).all()
-            or not mask.any(axis=(1, 2)).all()
-            or np.any(depth[~mask] != 0)
-        ):
-            raise ValueError("invalid masked depth")
 
 
 def from_views(obs, seed):
@@ -110,43 +71,3 @@ def capture_triangles(triangles, seed, *, rear_registration_error=False):
 def capture(program, seed):
     vertices, faces = axial_program.build(program).tessellate(0.01, 0.13)
     return capture_triangles(np.asarray([v.toTuple() for v in vertices])[np.asarray(faces)], seed)
-
-
-def _support(depth, mask, sign, axis):
-    """Estimate an exterior face or rounded extremum in camera-relative coordinates."""
-    hits = sign * depth[mask]
-    q25, middle, q75 = np.percentile(hits, [25, 50, 75])
-    if axis == 2:
-        # A recessed floor may skew the cap median. Drop separate deep returns.
-        middle = np.median(hits[hits >= q75 - 1.2])
-    elif q75 - q25 > 1.5:
-        # A curved side has no large coplanar patch at its extremum.
-        middle = np.percentile(hits, 95)
-    return sign * middle
-
-
-def _silhouette(mask, pitch, axis):
-    # Look across the requested dimension. Estimate the edge half a pixel
-    # outside the first hit in each occupied scanline. The median resists dropout.
-    view = (1, 0, 0)[axis]
-    rows = mask[view] if axis == (view + 1) % 3 else mask[view].T
-    return (np.median(rows[rows.any(axis=1)].argmax(axis=1)) - 32) * pitch
-
-
-def measure(obs):
-    """Return (XYZ spans, XYZ midpoint) for approximately upright axial stock."""
-    validate_observation(obs)
-    depth = np.asarray(obs["depth_mm"], float)
-    mask = np.asarray(obs["mask"])
-    high = np.array([_support(depth[i], mask[i], 1, i) for i in range(3)])
-    if "negative_mask" in obs:
-        back = np.asarray(obs["negative_depth_mm"], float)
-        valid = np.asarray(obs["negative_mask"])
-        low = np.array([_support(back[i], valid[i], -1, i) for i in range(3)])
-    else:
-        low = np.array([_silhouette(mask, float(obs["pitch_mm"]), i) for i in range(3)])
-    spans = high - low
-    center = np.asarray(obs["center_mm"]) + (high + low) / 2
-    if not np.isfinite([spans, center]).all() or min(spans) <= 0:
-        raise ValueError("inconsistent measured bounds")
-    return spans, center

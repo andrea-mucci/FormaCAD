@@ -10,20 +10,13 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from formacad.eval.bench_v1 import sensor
+from formacad.data import sensor
+from formacad.data.camera import SHAPES, validate_axial as validate_observation
 from formacad.kernel import axial_program as program
 
 COUNTS = {"train": 512, "validation": 96, "test": 128}
 VERSION = "axial-v1"
 STREAM = {"train": 441, "validation": 442, "test": 443}
-SHAPES = {
-    "center_mm": (3,),
-    "pitch_mm": (),
-    "points_mm": (512, 3),
-    "normals": (512, 3),
-    "depth_mm": (3, 64, 64),
-    "mask": (3, 64, 64),
-}
 
 
 def require(ok):
@@ -92,23 +85,6 @@ def load(root, split, index):
     require(program.validate(target) == expected)
     validate_observation(obs)
     return target, obs
-
-
-def validate_observation(obs):
-    require(set(obs) == set(SHAPES))
-    require(
-        all(
-            v.shape == SHAPES[k]
-            and (v.dtype.kind == "b" if k == "mask" else v.dtype.kind in "iuf")
-            and np.isfinite(v).all()
-            for k, v in obs.items()
-        )
-    )
-    mask = obs["mask"]
-    require(
-        mask.dtype == bool and mask.any(axis=(1, 2)).all() and (obs["depth_mm"][~mask] == 0).all()
-    )
-    require(obs["pitch_mm"] > 0 and np.allclose(np.linalg.norm(obs["normals"], axis=1), 1))
 
 
 def write_one(job):

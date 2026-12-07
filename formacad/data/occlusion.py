@@ -15,7 +15,7 @@ from formacad.data.axial_examples import digest
 from formacad.data.mesh_io import depth_views
 from formacad.data.private_io import private_output, read_unique
 from formacad.eval import layout_transfer, repeat_motion
-from formacad.eval.bench_v1 import sensor
+from formacad.data import sensor
 from formacad.kernel import compound_stock
 from formacad.kernel.axial_program import require
 from formacad.kernel.section_loft import tessellate

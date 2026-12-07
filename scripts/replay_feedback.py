@@ -83,6 +83,8 @@ def replay(args):
     stage = args.stage
     if stage != "compare" and stage != "data":
         require(parents is not None)
+    if getattr(args, "deterministic", False):
+        require(stage == "train")
     if stage == "verify":
         verify(study, reports, parents)
         return
@@ -197,7 +199,15 @@ def replay(args):
                 )
             elif stage == "train":
                 call(
-                    f"train{i}", "train", *common, *history, "--output", fitted, "--seed", 4200 + i
+                    f"train{i}",
+                    "train",
+                    *common,
+                    *history,
+                    "--output",
+                    fitted,
+                    "--seed",
+                    4200 + i,
+                    *(["--deterministic"] if getattr(args, "deterministic", False) else []),
                 )
             elif stage == "score":
                 call(
@@ -223,6 +233,11 @@ def main():
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=2)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--allow-legacy-priors", action="store_true", required=True)
+    parser.add_argument(
+        "--deterministic",
+        action="store_true",
+        help="Train only. Require deterministic PyTorch algorithms in fresh workers.",
+    )
     parser.add_argument("--authorize-training", action="store_true")
     args = parser.parse_args()
     for name, value in vars(args).items():

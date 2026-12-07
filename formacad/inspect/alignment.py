@@ -3,7 +3,7 @@
 import numpy as np
 from scipy import ndimage
 
-from formacad.data import opposing
+from formacad.data import camera
 
 
 def _cap(depth, mask, xy):
@@ -26,7 +26,7 @@ def _largest(mask):
 
 def diagnostics(obs):
     """Use depth and support only. No simulator transform or fitted program enters."""
-    opposing.validate_observation(obs)
+    camera.validate_observation(obs)
     if "negative_mask" not in obs:
         raise ValueError("opposing views required")
     front, rear = map(np.asarray, (obs["mask"], obs["negative_mask"]))
@@ -35,7 +35,7 @@ def diagnostics(obs):
     patch = max(
         _largest(a & ~b) for pair in zip(front, rear, strict=True) for a, b in (pair, pair[::-1])
     )
-    spans, center = opposing.measure(obs)
+    spans, center = camera.measure(obs)
     pitch = float(obs["pitch_mm"])
     pixels = (np.indices((64, 64))[::-1].transpose(1, 2, 0) - 31.5) * pitch
     xy = pixels - (center - obs["center_mm"])[:2]
@@ -57,7 +57,7 @@ LIMIT = 5.0
 def screen(obs):
     """Malformed views fail closed. A declared three-view rig has no opposing check."""
     try:
-        opposing.validate_observation(obs)
+        camera.validate_observation(obs)
         if "negative_mask" not in obs:
             return dict(status="unavailable_three_views")
         metrics = diagnostics(obs)
@@ -76,19 +76,17 @@ def repeat_screen(initial, replacement, action):
     Compare connected gaps and repeated depths. The single-bore annulus model
     is unsuitable for multiple cuts. This cannot detect common camera motion.
     """
-    from formacad.data.recapture import replace_view
-
     if type(action) is not int or action not in (1, 2):
         raise ValueError("expected one requested axial repeat")
-    opposing.validate_observation(replacement)
+    camera.validate_observation(replacement)
     if "negative_mask" not in initial or "negative_mask" not in replacement:
         raise ValueError("expected six views")
     prefix = "" if action == 1 else "negative_"
-    expected = replace_view(
+    expected = camera.replace_view(
         initial, prefix, replacement[prefix + "depth_mm"][2], replacement[prefix + "mask"][2]
     )
-    fingerprint = opposing.camera_digest(replacement)
-    if fingerprint != opposing.camera_digest(expected) or fingerprint == opposing.camera_digest(
+    fingerprint = camera.camera_digest(replacement)
+    if fingerprint != camera.camera_digest(expected) or fingerprint == camera.camera_digest(
         initial
     ):
         raise ValueError("replace exactly the requested image in the original frame")

@@ -12,7 +12,7 @@ from formacad.data import compound_examples, visibility
 from formacad.data.private_io import private_output, study_results
 from formacad.eval import cut_study, layout_transfer
 from formacad.eval.baselines import RUNGS, risk_curve
-from formacad.models import cut_recognition
+from formacad.models import cut_recognition, cut_runtime
 
 
 def labels_at_regions(program, xy):
@@ -90,7 +90,8 @@ def run(original, weights, root, output, verify=False):
         private_output(output)
     torch.set_num_threads(1)
     prior = compound_examples.verify(original)
-    combined = prior + ":" + visibility.verify(root)
+    extra_digest = visibility.verify(root)
+    combined = cut_runtime.release_key(prior, extra_digest)
     old = cut_study.supervised(original, "train")
     train, retained = expanded(root, "train", old)
     validation, selected = expanded(
@@ -108,16 +109,13 @@ def run(original, weights, root, output, verify=False):
         "frozen": cut_study.Controls(old, signatures),
         "expanded": cut_study.Controls(train, signatures + extra),
     }
-    nets = {key: [] for key in controls}
-    fits = []
-    for seed in cut_study.SEEDS:
-        nets["frozen"].append(cut_recognition.restore(weights / f"{seed}.pt", seed, prior)[0])
-        path = output / f"{seed}.pt"
-        if not verify:
+    frozen, _ = cut_runtime.load(weights, cut_study.SEEDS, prior)
+    if not verify:
+        for seed in cut_study.SEEDS:
+            path = cut_runtime.checkpoint_path(output, seed)
             torch.save(dict(cut_study.fit(train, validation, seed), release=combined), path)
-        net, state = cut_recognition.restore(path, seed, combined)
-        fits.append(state)
-        nets["expanded"].append(net)
+    expanded_nets, fits = cut_runtime.load(output, cut_study.SEEDS, prior, extra_digest)
+    nets = {"frozen": frozen, "expanded": expanded_nets}
     cases = {key: {arm: [] for arm in visibility.ARMS} for key in controls}
     for index in range(visibility.COUNTS["test"]):
         program, arms = visibility.load(root, "test", index)

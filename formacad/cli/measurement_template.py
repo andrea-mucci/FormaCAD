@@ -5,17 +5,16 @@ import json
 import os
 from pathlib import Path
 
-from formacad.cli.measured_draft import read_observation
-from formacad.data.opposing import camera_digest
+from formacad.data.camera import camera_digest, read_observation
 from formacad.data.private_io import private_output, read_unique
 from formacad.inspect.edit_measurements import template
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("source", "observation", "output"):
         parser.add_argument(key, type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     os.umask(0o077)
     try:
         obs = read_observation(args.observation)

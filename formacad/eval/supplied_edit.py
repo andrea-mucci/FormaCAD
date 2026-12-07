@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import random
 
-from formacad.cli import review_edit
+from formacad.inspect import review_edit
 from formacad.data import recapture
 from formacad.eval import dimension_screen
 from formacad.inspect import edit_measurements

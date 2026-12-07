@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-50 consolidation](GEN50.md)** · [Review commands](PACKAGE.md) · [Rebuild studies](REPRODUCTION.md) · [Audit tracker](AUDIT_STATUS.md) · [Closure criteria](AUDIT_ACCEPTANCE.md)
+
+Run `python -m formacad --help` for the six supported stock review commands. These commands share camera handling and keep evaluation code outside the review path. All edits still require review.
+
 **[Gen-49 results](GEN49.md)** · [Audit tracker](AUDIT_STATUS.md) · [Plan retakes](OCCLUSION.md) · [Check registration](REGISTRATION.md) · [Review measured edits](VERIFIED_EDIT.md) · [Rebuild the fits](REPRODUCTION.md)
 
 A simple batch rule beat learned retake requests on fresh simulated outages. Independent fixture and dimension records can now travel with a reviewed edit. Part slip and incorrect records can still pass. Keep manual review.

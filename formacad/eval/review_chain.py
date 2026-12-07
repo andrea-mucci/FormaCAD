@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from formacad.cli import review_edit
+from formacad.inspect import review_edit
 from formacad.data import occlusion, opposing
 from formacad.data.private_io import private_output, read_unique
 from formacad.eval import dimension_screen, supplied_edit

@@ -15,7 +15,7 @@ from formacad.data import compound_examples, opposing
 from formacad.eval import cut_study
 from formacad.kernel import compound_stock
 from formacad.kernel.section_loft import tessellate
-from formacad.models import cut_recognition
+from formacad.models import cut_recognition, cut_runtime
 from formacad.data.private_io import private_output
 
 COUNT = 96
@@ -96,10 +96,7 @@ def run(root, weights, output, verify=False):
         private_output(output)
     torch.set_num_threads(1)
     release = compound_examples.verify(root)
-    nets = []
-    for seed in cut_study.SEEDS:
-        net, _ = cut_recognition.restore(weights / f"{seed}.pt", seed, release)
-        nets.append(net)
+    nets, _ = cut_runtime.load(weights, cut_study.SEEDS, release)
     controls = cut_study.Controls(
         cut_study.supervised(root, "train"),
         [

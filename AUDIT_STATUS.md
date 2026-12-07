@@ -1,8 +1,8 @@
-# Independent audit status through Gen-49
+# Independent audit status through Gen-50
 
-**Open.** Four of the sixteen corrective findings are resolved within their stated evaluation or reporting scope. Twelve still need work. F-17 through F-19 are strengths to preserve. A new benchmark, mitigation or negative result alone cannot close a capability gap.
+**Open.** Five of the sixteen corrective findings are resolved within their stated scopes. Eleven remain open. F-15 is newly resolved for the audited study and supported replays. Exact recreation of the original training trajectory and portability remain unverified. F-17 through F-19 are strengths to preserve. A new benchmark, mitigation or negative result alone cannot close a capability gap.
 
-The original audit examined Gen-42. [Gen-43](GEN43.md) records the original dispositions, [Gen-44](GEN44.md) separates family and sensor transfer, and [Gen-45](GEN45.md) tests additional measurements. [Gen-46](GEN46.md) tests feature identity, camera disagreement and edit review. [Gen-47](GEN47.md) tests missing depth, spatial editing and native evidence intake. [Gen-48](GEN48.md) tests requested views, individual dimensions, end-plane height and real section correction. [Gen-49](GEN49.md) tests irregular outages, independent references, reviewed exports and language collisions. This is the project’s assessment. It has not received independent sign-off.
+The original audit examined Gen-42. [Gen-43](GEN43.md) records the original dispositions, [Gen-44](GEN44.md) separates family and sensor transfer, and [Gen-45](GEN45.md) tests additional measurements. [Gen-46](GEN46.md) tests feature identity, camera disagreement and edit review. [Gen-47](GEN47.md) tests missing depth, spatial editing and native evidence intake. [Gen-48](GEN48.md) tests requested views, individual dimensions, end-plane height and real section correction. [Gen-49](GEN49.md) tests irregular outages, independent references, reviewed exports and language collisions. [Gen-50](GEN50.md) consolidates the review interface and checks reproduction. See the [evidence required for closure](AUDIT_ACCEPTANCE.md). This is the project’s assessment. It has not received independent sign-off.
 
 ## Resolved for the stated scope
 
@@ -10,6 +10,7 @@ The original audit examined Gen-42. [Gen-43](GEN43.md) records the original disp
 * **F-06, missing independent evaluation.** [Three independent OCCT families](BENCH_V1.md), the [standing creator panel](REAL_BENCH.md) and [crossed comparisons](CROSSED.md) expose transfer failures. This closes the missing-test finding only.
 * **F-11, unsupported scaling narrative.** [Scaling scenarios](SCALING39.md) are marked speculative. Require measured gains and costs before proposing scale increases.
 * **F-13, attribution.** Reports separate learned predictions, deterministic fits, supplied values and STEP persistence. The [compound checks](COMPOUND_STOCK.md) cover explicitly specified programs only.
+* **F-15, dependence on private run scripts.** [Tracked commands](REPRODUCTION.md) reproduced the audited Gen-42 scoring and rebuilt its training stages from declared upstream inputs. Two fresh strict repetitions matched all 1,056 tensors, both score payloads and the summary. The isolated cut rebuild matched 18 artifacts. The [real replay](SECTION_REPLAY.md) matched evidence and summaries for both panels. This closes the script dependency for these paths. The historical defaults still drift when refitted. Earlier exploratory runs, upstream parent training and cross-host portability remain unverified. See [the failed comparison](GEN50.md).
 
 ## Open findings and evidence needed
 
@@ -22,8 +23,7 @@ The original audit examined Gen-42. [Gen-43](GEN43.md) records the original disp
 * **F-09, real benefit.** The historical feedback replay again lost to raw input across 200 groups. The [separate residual correction](BALANCE.md) improved overlap on those groups but failed to replicate on 24 additional groups. Both historical and additional-panel summaries matched on replay. Keep raw input. Require independent physical and full-solid tests.
 * **F-10, editing risk.** [Bounded readings](VERIFIED_EDIT.md) blocked all out-of-band challenges with truthful simulated evidence. False readings, plausible mistaken targets and part slip can still pass. The combined preview binds both captures, survey and supplied source checks when invoked. Require independent operator trials. Keep manual review.
 * **F-12, limited evidence.** Added 192 held-out irregular-occlusion designs and 128 separate fixture designs. The combined edit replay reuses the former. Repeats, fits and motion conditions are paired. The standing creator replay is also a reuse. Independent instruments, authors and broader families remain missing.
-* **F-14, structure.** Four cut studies now share one strict evidence writer and verifier. Batch planning and evaluation use the same ranking function. Historical loaders, schemas and commands remain fragmented.
-* **F-15, reproduction.** The [tracked CPU rebuild](REPRODUCTION.md) covers three synthetic releases, five fits and prediction replay from an empty output directory. Historical private stages, another machine and hosted CI remain unverified.
+* **F-14, structure. Partially resolved.** The [six review commands](PACKAGE.md) now reach 30 package modules instead of 194 by the same static count. Evaluation dependencies fell from 15 to zero. A regression test enforces this separation. Four inference paths share restricted tensor restoration. Historical training, parent adapters and replay still span multiple incompatible interfaces. Keep the broader finding open.
 * **F-16, source skew.** No change in real training diversity. The [released pool](POOL_AUDIT.md) remains 166 meshes across 29 groups. The [weighting trial](BALANCE.md) changes loss contributions without adding creators. Seek independent rights-cleared contributors.
 
 ## Preserve and recheck

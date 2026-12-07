@@ -4,8 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from formacad.cli.measured_draft import read_observation
-from formacad.data.opposing import camera_digest
+from formacad.data.camera import camera_digest, read_observation
 from formacad.data.private_io import read_unique
 from formacad.inspect import fiducials
 from formacad.models import view_request
@@ -43,7 +42,7 @@ def plan(paths, budget, index=None, replacement=None, fixture=None):
     )
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--budget", type=int, required=True)
@@ -51,6 +50,10 @@ if __name__ == "__main__":
     parser.add_argument("--replacement", type=Path)
     parser.add_argument("--fixture", type=Path)
     try:
-        print(json.dumps(plan(**vars(parser.parse_args())), allow_nan=False))
+        print(json.dumps(plan(**vars(parser.parse_args(argv))), allow_nan=False))
     except Exception:
         parser.exit(1, "No plan. Check the batch, budget and replacement evidence.\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -37,3 +37,45 @@ ruff check .
 ```
 
 Keep private studies, panel membership, checkpoints, detailed reports and caches outside the checkout. Never use an evaluation-only file for fitting. Use the historical revision for exact archival reproduction when source hashes differ.
+
+## Reviewed stock operations
+
+Start with `python -m formacad --help`. Each subcommand keeps the arguments of its original module. Run `python -m formacad edit --help` for the source, change, observation and confirmation options. The user selects the operation. This interface performs no learned routing.
+
+| Command | Responsibility |
+|---|---|
+| draft | Fit one centered axial cut with an explicit calibration |
+| cuts | Locate and classify two or three circular cuts for review |
+| plan | Allocate a batch retake budget with the fixed rule |
+| request | Consult a local learned retake policy |
+| measurements | Prepare a record for independently measured dimensions |
+| edit | Preview a typed edit, then check a matching reply before exporting for review |
+
+The [camera reader](formacad/data/camera.py) owns validation, view replacement, measurements and capture fingerprints. It expects NPZ with plain numeric or Boolean NPY v1 or v2 arrays. The archive limit is 2 MiB with at most 1 MiB of declared contents. Duplicate fields, unexpected fields and inconsistent selected array sizes fail before array allocation. Older v3 archives need conversion from trusted numeric arrays with ordinary NumPy saving. Do not enable pickle. Keep the original and check the capture fingerprint after conversion.
+
+The [cut runtime](CUT_RUNTIME.md) handles trusted checkpoint bindings and predictions. The [edit service](formacad/inspect/review_edit.py) handles typed changes, linked fields, evidence, preview binding and reviewed export. Benchmarks import these implementations directly. Compatibility commands remain available. A matching reply confirms a preview for review only.
+
+### Check the dependency boundary
+
+Run these commands at the repository root. Use a fresh private directory for the optional historical comparison.
+
+```sh
+python scripts/check_review_imports.py
+python -m unittest tests.test_review_boundary
+mkdir "${PRIVATE:?}/previous"
+git archive 539c19d formacad | tar -x -C "$PRIVATE/previous"
+python scripts/check_review_imports.py "$PRIVATE/previous"
+```
+
+The counter starts at the same six implementation modules in both trees. It follows static imports including function-local imports, imported package children and package initializers. It counts each reachable FormaCAD module once. Dynamic imports and third-party internals are outside the count. The test rejects dependencies on evaluation, the old capture simulator, archive, tests and legacy experiment imports. Library code in this graph cannot depend on command wrappers. This check covers the review surface only. Training and historical replay still use a broader graph.
+
+## Checkpoint formats and remaining separation
+
+[Restricted restoration](formacad/models/checkpoint.py) is shared by the axial encoder, cut classifiers, retake policy and additional-panel section heads. All use trusted local tensor mappings. Loading checks caller-specified metadata, exact keys, dtype, shape and finite values before applying the state. This prevents accidental conversion of incompatible tensors. It cannot authenticate an untrusted file.
+
+* Axial drafts require their private schema. They predict one centered cut. The older experimental axial CLI also accepts surface samples and keeps its original solver prior. It is outside the six-command interface.
+* Region classifiers require a seed and an ordered release binding. Their labels describe through cuts and shoulders. A retake policy instead predicts acquisition gain and carries a decision threshold.
+* Residual section heads use a private redistribution restriction, seed and weighting arm. The evaluator additionally checks evidence hashes. Their two masks cannot represent a parametric program.
+* The historical feedback editor embeds its own frozen parent, vocabulary and rendering assumptions. Keep that format behind the explicit historical replay path. Training caches, parent adapters and legacy generation commands still have separate contracts.
+
+Do not substitute a checkpoint across these tasks. A common loader cannot make their outputs interchangeable. The remaining consolidation work is to separate supported training and evaluation entry points from archival tooling and document their lineage with the same rigor as the review path.

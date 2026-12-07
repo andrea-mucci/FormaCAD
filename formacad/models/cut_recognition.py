@@ -5,7 +5,8 @@ from scipy import ndimage, spatial
 import torch
 from torch import nn
 
-from formacad.data import opposing
+from formacad.models import checkpoint
+from formacad.data import camera
 
 LIMIT = 3
 WIDTH = 10
@@ -13,7 +14,7 @@ WIDTH = 10
 
 def located_regions(obs):
     """Left-to-right components on the recessed cap. Only the two Z images are used."""
-    opposing.validate_observation(obs)
+    camera.validate_observation(obs)
     if "negative_mask" not in obs:
         raise ValueError("opposing views required")
     front = obs["mask"][2]
@@ -124,10 +125,6 @@ def predict(net, tokens):
 
 def restore(path, seed, release):
     """Load a trusted local fit with restricted deserialization and release checks."""
-    state = torch.load(path, map_location="cpu", weights_only=True)
-    if state["release"] != release or state["seed"] != seed:
-        raise ValueError("unmatched checkpoint")
-    net = CutEncoder()
-    net.load_state_dict(state.pop("weights"))
+    net, state = checkpoint.restore(path, CutEncoder, release=release, seed=seed)
     state.pop("release")
-    return net.eval(), state
+    return net, state

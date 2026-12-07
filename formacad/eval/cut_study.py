@@ -13,7 +13,7 @@ from torch.nn import functional
 from formacad.data import compound_examples as data
 from formacad.eval import report
 from formacad.eval.baselines import RUNGS, risk_curve
-from formacad.models import cut_recognition as model
+from formacad.models import cut_recognition as model, cut_runtime
 from formacad.data.private_io import private_output, study_results
 
 SEEDS = (4601, 4602)
@@ -102,13 +102,8 @@ class Controls:
             median=fixed,
             box=(box, margin),
             nearest=(nearest, -float(distance.min(1).max())),
-            solver=model.solve(tokens),
         )
-        rows = []
-        for net in nets:
-            raw = model.predict(net, tokens)
-            rows.append(dict(**controls, network=raw, network_solver=model.solve(tokens, raw[0])))
-        return rows
+        return [dict(**controls, **row) for row in cut_runtime.infer(tokens, nets)]
 
 
 def evaluate(cases):
@@ -167,16 +162,12 @@ def run(root, output, *, verify=False):
     controls = Controls(
         train, [data.signature(data.recipe("train", i)) for i in range(data.COUNTS["train"])]
     )
-    fits = []
-    nets = []
-    for seed in SEEDS:
-        path = output / f"{seed}.pt"
-        if not verify:
+    if not verify:
+        for seed in SEEDS:
+            path = cut_runtime.checkpoint_path(output, seed)
             state = fit(train, validation, seed)
             torch.save(dict(state, release=release), path)
-        net, restored = model.restore(path, seed, release)
-        fits.append(restored)
-        nets.append(net)
+    nets, fits = cut_runtime.load(output, SEEDS, release)
     cases = [(truth, controls.predict(tokens, nets)) for tokens, truth in split_rows(root, "test")]
     summary = dict(
         evaluate(cases),
