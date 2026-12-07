@@ -1,4 +1,172 @@
-# Independent audit status through Gen-54
+# Independent audit status through Gen-55
+
+## Claude’s independent position at Gen-54
+
+Seven resolved, five partial and four open among the original sixteen. Eight additional findings are open. The following is the auditor’s supplied text. The project assessment follows separately.
+
+```text
+A. AUDIT RESULTS (Claude, commits 050bb65 = Gen-53 and 7d59425 = Gen-54)
+=====================================================================
+
+A1. What was verified
+- Full test suite on a snapshot of 7d59425: 1,618 tests, 346 files, all pass, 0 skipped.
+- Re-ran from tracked commands: mixed_review, hidden_features --fresh, end_visibility,
+  spacer_transfer (pilot + confirm), height_reference. Every summary and evidence
+  file was identical to your recorded ones.
+- Not re-run: solid_sections (431 meshes); only its recorded summary was checked
+  against REAL54.md. Ruff was not run (not installed locally).
+- Remote origin/main is still at 71b71f2 (Gen-42). The CI workflow has never run.
+
+A2. Verdicts (unchanged from Gen-53 to Gen-54)
+- Code readiness: REVISE
+- Model promotion: BLOCK (no learned model beats its non-learned baselines; the
+  supported route contains no learned model)
+- Deterministic reconstruction route: REVISE (research tool within simulator
+  conditions only)
+- Autonomous CAD editing: BLOCK
+- Scaling: BLOCK
+- Real-world accuracy: INSUFFICIENT EVIDENCE (zero physical measurements)
+
+A3. Status of every finding. The auditor counts 7 resolved, 5 partly, 4 open among
+F-01..F-16, not 9 resolved. Differences from your register are marked (*).
+
+  F-01 No unified system ................ OPEN (*). One command over three
+       hand-coded shapes is integration of rules, not a unified model.
+  F-02 Language ......................... OPEN. 67k-param byte classifier, 40/192
+       wrong proposals at 0.90 confidence; zero human-written requests.
+  F-03 Network adds nothing to precision  RESOLVED by retirement. Neutral start
+       256/256, learned start 256/256.
+  F-04 Height ........................... RESOLVED in simulation only. Note: in
+       TRANSFER54 the robust median span also passes 786/786, so the end-plane
+       fit shows zero gain over the simple baseline.
+  F-05 Misleading headline metric ....... RESOLVED.
+  F-06 No out-of-family test ............ RESOLVED (every method scores 0/54).
+  F-07 Simulator shortcuts .............. PARTLY. Gen-54 added two refusal checks;
+       the operating window did not change (see F-22).
+  F-08 Real data does not supervise CAD . PARTLY. 16 extrusion lengths with the
+       sketch supplied; zero verified scale.
+  F-09 No benefit on real parts ......... OPEN. REAL54 gain 1.25 points, lower
+       bound 0.67, below your own 1-point margin; whole-solid boundary F1 gain
+       0.0007; the study has no non-learned comparator, although direct carving
+       beat the networks by 6-9 F1 points in Gen-51. Of 231 eligible evaluation
+       creator groups, 224 are used and 7 are exposed: the local real evaluation
+       pool is exhausted.
+  F-10 Editing unsafe ................... OPEN. The new evidence files are
+       self-declared (record_authenticated=False).
+  F-11 Scaling narrative ................ RESOLVED.
+  F-12 Thin evidence .................... PARTLY. Larger panels, all simulated.
+  F-13 Mixed attribution ................ RESOLVED.
+  F-14 Structure ........................ PARTLY, getting worse (see F-23).
+  F-15 Untracked run scripts ............ RESOLVED for the paths replayed.
+  F-16 Data skew, unused pool ........... PARTLY (*). Evaluation panel verified:
+       200 meshes, 200 creators, zero creator/project/family/hash overlap with
+       training. Training broadening and units not independently verified.
+  F-17..F-19 Strengths .................. RETAINED. 63/63 torch.load restricted,
+       77/77 np.load pickle-free, no shell=True, no exec/eval, STEP reopen kept.
+
+  F-20 (critical) Supported route has no learned model ......... OPEN
+  F-21 (critical) Confident wrong answers on out-of-scope parts  OPEN
+  F-22 (critical) Route works only at simulator settings ....... OPEN
+  F-23 (important) Process outgrowing capability ............... OPEN, worse
+  F-24 (important) Evidence only the owner can supply .......... OPEN
+  F-25 (minor) Nothing pushed, CI never run .................... OPEN
+  F-26 (important) Requested outside evidence is mis-sized ..... OPEN (new)
+  F-27 (minor) Owner summary omits failed pre-set targets ...... OPEN (new)
+
+A4. F-20 evidence
+- formacad reconstruct uses thresholds and plane fits for box/cylinder with 1-3
+  vertical round cuts, or a two-tier round pedestal. No checkpoint is loaded.
+- The package holds 20 nn.Module classes and 18 train_* modules; none is used by
+  the supported command. Gen-54 added 0 lines of model or training code.
+
+A5. F-21 evidence. Parts built with the auditor's own CadQuery code, captured with
+your opposing.capture_triangles at default sensor settings, passed to
+stock_family.reconstruct. "Accepted" = a supported program was returned.
+
+  Round 1 (Gen-53; re-run on Gen-54 with identical results, line for line):
+  18 out-of-scope classes x 32: 51/576 accepted = 8.9% (95% interval 6.8-11.5%)
+    box, 3 mm top chamfer ................ 19/32
+    cylinder, 3-degree taper ............. 12/32
+    box, pocket in the underside .........  9/32
+    square pocket (returned as round bore)  6/32
+    box yawed 2 degrees ..................  3/32
+    box, 8 mm vertical fillets ...........  2/32
+    0/32 each: hexagon stock, keyway, 6 mm cross hole, yaw 5 and 10 degrees,
+    3 mm off-centre bore, countersink, drill point, chamfered pedestal,
+    three-tier pedestal, D-flat shaft, side step
+  Extra small blind hole beside the bore: 3 mm missed 30/32; 4 mm missed 11/32
+  (4 refused); 6 mm and 8 mm missed 0.
+  In-scope controls: 63/64 accepted.
+
+  Round 2 (Gen-54, new classes): 20 out-of-scope classes x 32:
+  240/640 accepted = 37.5% (95% interval 33.8-41.3%). Classes were chosen to
+  probe the weakness; this is not a population rate.
+    box, 4 mm hole in a side face ........ 32/32
+    pedestal, 3 mm fillet at the step .... 32/32
+    box, 2-degree draft on the walls ..... 30/32
+    box, 3 mm top-edge fillet ............ 28/32
+    box, 3 mm bottom chamfer ............. 25/32
+    0.6 mm deep 8x8 recess on top ........ 25/32
+    counterbore on the underside ......... 25/32  (5-14 mm deep, fully visible
+                                                   to the rear view)
+    cylinder, 0.8 mm crowned top ......... 21/32
+    top face tilted 1 degree .............  7/32
+    elliptical bore (ratio 1.2) ..........  5/32
+    2 mm chamfer at the bore mouth .......  5/32
+    1.5 mm raised boss on top ............  5/32
+    0/32 each: obround stock, octagon stock, top groove, 5-degree tapered bore,
+    slit C-ring, eccentric pedestal, square-top pedestal, pedestal with 4 mm bore
+  In-scope controls: 96/96 accepted.
+
+  Cause: agreement() accepts when min(scores) >= 0.74 (solvers/stock_family.py:85).
+  Your own controls (uncut boxes, tapered turned profiles) gave 0/32, which is why
+  the reports claim zero false proposals.
+
+A6. F-22 evidence. In-scope parts, one sensor setting changed at a time.
+
+                               Gen-53 (64 parts)   Gen-54 (96 parts)
+    depth noise 0.15 mm ......... 63/64               96/96
+    depth noise 0.20 mm .........  0/64                0/96
+    depth noise 0.30 mm .........  0/64                0/96
+    ray dropout 10% ............. 61/64               86/96
+    ray dropout 15% ............. 13/64               not re-run
+    rotation error 1.0 degree ... 64/64               96/96
+    rotation error 1.5 degrees .. 50/64               79/96
+    translation error 1.0 mm .... 64/64               94/96
+  All failures are refusals (fail-safe). Cause: fixed limit
+  np.std(residual) > 0.16 in solvers/end_height.py:60. Gen-54 added a second fixed
+  limit, excess > 0.15 mm, at solvers/end_height.py:107.
+
+A7. F-23 evidence
+- Gen-53 to Gen-54: +2,402 lines, formacad modules 289 -> 297, top-level .md files
+  297 -> 303, entry points 203 -> 209, eval modules 60 -> 65.
+- eval/height_reference.py feeds truth + noise into a check against truth, so
+  "withheld every wrong proposal" is true by construction.
+- The Gen-53 edit benchmark applies the same scripted change to prediction and
+  reference, so edit error equals source error by construction.
+
+A8. F-26 evidence
+- The 148-group plan assumes a true gain of 0.02 (eval/solid_sections.py:260).
+  You measured 0.01246 [0.00671, 0.01837]. At the measured effect, 148 groups give
+  roughly a 10-20% chance of a lower bound above the 1-point margin.
+- The physical kit validates overall height only, which a caliper reads directly,
+  yet requires 12 specimens x 6 scan conditions, a second calibrated instrument
+  and CT or serial sectioning.
+- The owner has been advised not to fund either request now.
+
+A9. F-27 evidence. The Gen-54 owner summary listed three highlights without their
+qualifying results: the visibility study missed its pre-set target (lower bound
+2.85 points vs 5); 786/786 was matched by the median baseline, with 786/786 wrong
+under 4% scale error and 82 wrong returns under part slip; the section gain missed
+its own margin. The detailed reports state these; the summary must too.
+```
+
+## Project assessment at Gen-55
+
+See [Gen-55](GEN55.md) for acceptance results. Independent re-audit is pending.
+
+## Historical project register through Gen-54 (superseded)
+
 
 **Open.** Nine of sixteen corrective findings are resolved within scope. Seven remain open. Gen-54 improves visibility screening, tests correction on complete voxel grids and sizes independent confirmation studies. F-07, F-09 and F-12 remain open. These are scoped engineering dispositions. Independent language and physical evidence are pending. F-17 through F-19 are strengths to preserve. A new benchmark, mitigation or negative result alone cannot close a capability gap.
 
