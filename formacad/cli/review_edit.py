@@ -105,23 +105,24 @@ def check_reply(preview, reply):
     )
 
 
-def spatial_proposal(program, request, obs):
+def spatial_proposal(program, request, obs, *, legacy=False):
     from formacad.inspect.spatial_target import resolve
 
-    change, evidence = resolve(program, request, obs)
+    change, evidence = resolve(program, request, obs, legacy=legacy)
     preview = propose(program, change)
     del preview["preview_sha256"]
-    return bind(dict(preview, schema="formacad.spatial-review.v1", spatial=evidence))
+    schema = "formacad.spatial-review.v1" if legacy else "formacad.spatial-review.v2"
+    return bind(dict(preview, schema=schema, spatial=evidence))
 
 
-def run(source, request, output, reply=None, observation=None):
+def run(source, request, output, reply=None, observation=None, *, legacy=False):
     program, change = read(source), read(request)
     if observation is None:
         proposal = propose(program, change)
     else:
         from formacad.cli.measured_draft import read_observation
 
-        proposal = spatial_proposal(program, change, read_observation(observation))
+        proposal = spatial_proposal(program, change, read_observation(observation), legacy=legacy)
     if reply is not None:
         check_reply(proposal, read(reply))
     output = Path(output)
@@ -150,7 +151,7 @@ def main():
         result = run(**vars(parser.parse_args()))
     except Exception:
         raise SystemExit(
-            "No reviewed bundle published. Check program, target, linked cuts, camera agreement, confirmation and fresh private output."
+            "No reviewed bundle published. Check program, target, linked cuts, camera agreement, cut dimensions, confirmation and fresh private output."
         ) from None
     print(json.dumps(result))
 

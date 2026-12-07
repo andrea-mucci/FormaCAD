@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-48 results](GEN48.md)** · [Audit tracker](AUDIT_STATUS.md) · [Request another view](RECAPTURE.md) · [Check cut dimensions](DIMENSION_SCREEN.md) · [Real section training](BALANCE.md)
+
+Gen-48 adds 896 synthetic designs and tests when to request another image. Retrieval ties both cut classifiers on aligned retakes. Small drawing errors still pass the new dimension screen. Keep every edit under manual review.
+
 **[Gen-47 results](GEN47.md)** · [Audit tracker](AUDIT_STATUS.md) · [Partial views](VISIBILITY.md) · [Spatial edit review](REVIEW_EDITS.md) · [Native CAD intake](NATIVE_INTAKE.md)
 
 Gen-47 adds 800 synthetic designs. The retrained cut classifiers reached 83.9% on partial views, close to retrieval at 83.3%. Spatial editing requires a known program, matching views and manual confirmation. No new physical training examples qualified.

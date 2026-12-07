@@ -63,7 +63,7 @@ def intent(program, turn):
     ), expected
 
 
-def trial(family, i, root, counts):
+def trial(family, i, root, counts, *, legacy):
     program = fixture(family, i)
     previous = None
     for turn in range(2):
@@ -81,7 +81,7 @@ def trial(family, i, root, counts):
         change.write_text(json.dumps(request))
         counts["submitted"] += 1
         try:
-            review_edit.run(source, change, folder / "preview", observation=camera)
+            review_edit.run(source, change, folder / "preview", observation=camera, legacy=legacy)
         except ValueError:
             counts["refused"] += 1
             return
@@ -94,7 +94,7 @@ def trial(family, i, root, counts):
             counts["stale_blocked"] += rejected(lambda: review_edit.check_reply(proposal, previous))
         previous = dict(preview_sha256=proposal["preview_sha256"], export_for_review=True)
         answer.write_text(json.dumps(previous))
-        review_edit.run(source, change, folder / "export", answer, camera)
+        review_edit.run(source, change, folder / "export", answer, camera, legacy=legacy)
         program = review_edit.read(folder / "export/review/draft/program.json")
         if program != expected:
             raise ValueError("changed program")
@@ -102,7 +102,9 @@ def trial(family, i, root, counts):
         if turn == 0 and family == "compound" and i % 2:
             # Another valid, equally sized hole is a plausible operator mistake.
             other = dict(request, target_xy_mm=[program["center"][0], program["center"][1] + 22])
-            alternative = review_edit.spatial_proposal(review_edit.read(source), other, obs)
+            alternative = review_edit.spatial_proposal(
+                review_edit.read(source), other, obs, legacy=legacy
+            )
             counts["wrong_coordinate_preview"] += alternative["proposed"] != expected
             counts["changed_target_blocked"] += rejected(
                 lambda: review_edit.check_reply(alternative, previous)
@@ -110,14 +112,14 @@ def trial(family, i, root, counts):
     counts["complete"] += 1
 
 
-def run(n=48):
+def run(n=48, *, legacy=True):
     result = {}
     for family in ("axial", "compound"):
         counts = Counter(designs=n, planned_edits=2 * n, errors=0, wrong_preview=0, refused=0)
         for i in range(n):
             try:
                 with TemporaryDirectory() as temp:
-                    trial(family, i, Path(temp), counts)
+                    trial(family, i, Path(temp), counts, legacy=legacy)
             except Exception:
                 counts["errors"] += 1
         counts["unreached"] = 2 * n - counts["submitted"]
@@ -127,7 +129,15 @@ def run(n=48):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    result = run()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--screen-dimensions",
+        action="store_true",
+        help="Run the current screen instead of the historical replay",
+    )
+    result = run(legacy=not parser.parse_args().screen_dimensions)
     print(json.dumps(result))
     raise SystemExit(
         int(

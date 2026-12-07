@@ -48,7 +48,7 @@ def probe(program, obs, index):
         ("stale_other_cut_preview", stale_cut, obs),
     ):
         try:
-            preview = spatial_proposal(source, request, camera)
+            preview = spatial_proposal(source, request, camera, legacy=True)
         except ValueError:
             if arm == "intended":
                 result["refused"] += 1

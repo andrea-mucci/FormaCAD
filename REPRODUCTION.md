@@ -106,3 +106,23 @@ umask 077
 ```
 
 The runner partitions discovered test IDs across twelve fresh interpreters, limits numerical library threads, checks worker exits and compares completed IDs with final discovery. It reports skips separately. Reduce concurrency on smaller computers. The logs may contain local diagnostics and must stay private. The [Gen-46 report](GEN46.md) links the independent commands for training, transfer, registration, editing and pool checks.
+
+## Test a clean source snapshot
+
+To check for dependencies on ignored scripts or files, export the tracked index into a fresh directory outside the checkout. Stage only reviewed source first. For a committed release use a clean index matching the commit. Install the native tools described above on the host. Use absolute paths and keep logs private.
+
+```bash
+set -eu
+umask 077
+mkdir "${PRIVATE:?}/snapshot"
+git write-tree > "$PRIVATE/snapshot.tree"
+git checkout-index -a --prefix="$PRIVATE/snapshot/"
+cd "$PRIVATE/snapshot"
+export PYTHONPATH="$PWD"
+python3.14 -m venv .venv
+.venv/bin/python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-cpu.lock
+.venv/bin/python -m pip check
+.venv/bin/python scripts/check_cpu.py "$PRIVATE/tests" --jobs 6
+```
+
+The Gen-48 local check used a fresh venv and the CPU lock with an existing trusted offline uv cache. When both cached indexes contain the same package, permit matching the pinned version on either trusted index. The export excludes ignored data and the working environment. Native system libraries, the host and the package cache are shared. A successful run here cannot establish portability to another host. Replay private studies separately with their explicitly supplied inputs.

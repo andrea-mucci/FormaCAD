@@ -18,7 +18,7 @@ from formacad.kernel.axial_program import require
 VERSION = "compound-visible-v1"
 COUNTS = dict(train=512, validation=96, test=128)
 STREAM = dict(train=461, validation=462, test=463)
-FIELDS = ("center_mm", "pitch_mm", "mask", "depth_mm", "negative_mask", "negative_depth_mm")
+FIELDS = opposing.CAMERA_FIELDS
 
 
 def seed(split, index):

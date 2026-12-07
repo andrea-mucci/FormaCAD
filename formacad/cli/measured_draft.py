@@ -1,6 +1,7 @@
 """Ask for missing axial measurements or export a private draft for manual review."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -59,16 +60,32 @@ def run(observation, calibration, output, reply=None, local_frame=False):
         target=record["calibration"]["coverage"],
         scope="Inspect the stock, placement and centered cut manually. Only upright single-bore boxes and cylinders are supported.",
     )
+    # Hash parsed values, so reformatting a local file does not invalidate review.
+    # Bind even unused calibration metadata and all rays, including off-target ones.
+    binding = dict(
+        schema="formacad.measured-review.v1",
+        camera=opposing.camera_digest(obs),
+        calibration=record,
+        local_frame=local_frame,
+        proposal=review,
+    )
+    encoded = json.dumps(binding, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    preview = hashlib.sha256(encoded).hexdigest() if prediction is not None else None
+    review["preview_sha256"] = preview
     if reply is not None:
         answer = _read(reply)
         if (
             prediction is None
-            or set(answer) != {"solid", "through", "measurements_mm"}
+            or not isinstance(answer, dict)
+            or set(answer) != {"solid", "through", "measurements_mm", "preview_sha256"}
+            or answer["preview_sha256"] != preview
             or answer["solid"] != prediction["solid"]
             or answer["through"] is not prediction["through"]
             or not isinstance(answer["measurements_mm"], dict)
         ):
-            raise ValueError("confirm matching stock and cut before supplying dimensions")
+            raise ValueError(
+                "confirm the current private preview, stock and cut before supplying dimensions"
+            )
         updated = uncertainty.assess(record["calibration"], prediction, answer["measurements_mm"])
         review = dict(
             review,
@@ -117,7 +134,9 @@ def main(argv=None):
     )
     parser.add_argument("output", type=Path, help="Fresh directory outside version control")
     parser.add_argument(
-        "--reply", type=Path, help="Confirmed stock, cut and dimension replies as JSON"
+        "--reply",
+        type=Path,
+        help="Current private preview digest, confirmed stock, cut and dimension replies as JSON",
     )
     parser.add_argument(
         "--local-frame",

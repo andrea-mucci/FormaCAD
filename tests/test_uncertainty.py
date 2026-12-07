@@ -87,13 +87,44 @@ class JointIntervals(unittest.TestCase):
             first = measured_draft.run(source, calibration, root / "first")
             self.assertEqual(first["decision"], "ask")
             self.assertFalse((root / "first/draft").exists())
+            preview = json.loads((root / "first/review.json").read_text())["preview_sha256"]
             answer = dict(
-                solid="cylinder", through=True, measurements_mm={"center_z": 11.0, "width": 45.0}
+                preview_sha256=preview,
+                solid="cylinder",
+                through=True,
+                measurements_mm={"center_z": 11.0, "width": 45.0},
             )
             for invalid in (dict(answer, through=1), dict(answer, solid="box")):
                 reply.write_text(json.dumps(invalid))
                 with self.assertRaises(ValueError):
                     measured_draft.run(source, calibration, root / "invalid", reply)
+            reply.write_text(json.dumps(answer))
+            with self.assertRaises(ValueError):
+                measured_draft.run(
+                    source, calibration, root / "wrong-frame", reply, local_frame=True
+                )
+            record = calibration.read_text()
+            calibration.write_text(json.dumps(dict(json.loads(record), revision=2)))
+            with self.assertRaises(ValueError):
+                measured_draft.run(source, calibration, root / "wrong-calibration", reply)
+            calibration.write_text(record)
+            with patch.object(measured_draft, "predict_solver", return_value=PART):
+                with self.assertRaises(ValueError):
+                    measured_draft.run(source, calibration, root / "changed-fit", reply)
+            # A changed ray invalidates the reply even if the solver result is identical.
+            changed = both["depth_mm"].copy()
+            changed[tuple(np.argwhere(both["mask"])[0])] += 0.00001
+            np.savez(source, **dict(both, depth_mm=changed))
+            original = json.loads((root / "first/review.json").read_text())["program"]
+            with patch.object(measured_draft, "predict_solver", return_value=original):
+                with self.assertRaises(ValueError):
+                    measured_draft.run(source, calibration, root / "wrong-rays", reply)
+            np.savez(source, **both)
+            unbound = dict(answer)
+            del unbound["preview_sha256"]
+            reply.write_text(json.dumps(unbound))
+            with self.assertRaises(ValueError):
+                measured_draft.run(source, calibration, root / "unbound", reply)
             reply.write_text(json.dumps(answer))
             result = measured_draft.run(source, calibration, root / "second", reply)
             self.assertEqual(result["stage"], "with supplied measurements")
@@ -121,14 +152,22 @@ class JointIntervals(unittest.TestCase):
             root = Path(tmp)
             np.savez(root / "capture.npz", **opposing.capture(PART, 45)[1])
             (root / "cal.json").write_text(json.dumps(dict(views=6, calibration=calibration)))
-            (root / "reply.json").write_text(
-                json.dumps(dict(solid="cylinder", through=True, measurements_mm={}))
-            )
             args = (root / "capture.npz", root / "cal.json")
             with patch.object(measured_draft, "predict_solver", return_value=bias):
                 first = measured_draft.run(*args, root / "first", local_frame=True)
                 self.assertEqual(first["decision"], "ask")
                 self.assertFalse((root / "first/draft").exists())
+                preview = json.loads((root / "first/review.json").read_text())["preview_sha256"]
+                (root / "reply.json").write_text(
+                    json.dumps(
+                        dict(
+                            solid="cylinder",
+                            through=True,
+                            measurements_mm={},
+                            preview_sha256=preview,
+                        )
+                    )
+                )
                 second = measured_draft.run(
                     *args, root / "second", root / "reply.json", local_frame=True
                 )

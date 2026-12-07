@@ -23,10 +23,12 @@ python -m formacad.cli.measured_draft "$CAPTURE" "$RESULTS/solver-6.json" "$SECO
 
 Each destination must be fresh. Read the private review.json to see the proposed stock, cut, dimensions, intervals and questions. Half-widths exceeding 0.50 mm trigger questions in descending uncertainty order. A cylinder needs one outer diameter and a through bore shares the stock height. Confirm these links before answering. If the geometry disagrees, stop and inspect it manually.
 
+From Gen-48 onward, copy `preview_sha256` from the private initial review into the reply after checking it. Old replies without a digest are rejected. Changed camera values, calibration, placement mode or fit require a fresh review. A failed fit has no usable digest. This checks consistency only. It cannot authenticate an operator or verify the answers they enter.
+
 For example, a reply for confirmed cylindrical stock with a through bore could be
 
 ```json
-{"solid":"cylinder","through":true,"measurements_mm":{"width":45,"center_z":11}}
+{"preview_sha256":"REPLACE_WITH_REVIEW_DIGEST","solid":"cylinder","through":true,"measurements_mm":{"width":45,"center_z":11}}
 ```
 
 Use width, length, height, diameter, depth, center_x, center_y or center_z. Coordinates refer to the stock midpoint in the capture frame. Diameter refers to the bore. Repeat with all known replies together on each invocation. Contradictory linked dimensions, changed topology and invalid geometry are rejected. The operator remains responsible for measurement units and instrument error.

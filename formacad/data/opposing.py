@@ -1,11 +1,28 @@
 """Paired orthographic captures and depth-only stock measurements in millimetres."""
 
+import hashlib
+
 import numpy as np
 
 from formacad.data.mesh_io import depth_views
 from formacad.data.visible_samples import from_rays
 from formacad.eval.bench_v1 import sensor
 from formacad.kernel import axial_program
+
+
+CAMERA_FIELDS = ("center_mm", "pitch_mm", "mask", "depth_mm", "negative_mask", "negative_depth_mm")
+
+
+def camera_digest(obs):
+    """Bind the validated camera arrays in historical six-view order."""
+    validate_observation(obs)
+    digest = hashlib.sha256()
+    for key in CAMERA_FIELDS:
+        if key in obs:
+            value = np.asarray(obs[key])
+            digest.update(f"{key}:{value.dtype.str}:{value.shape}:".encode())
+            digest.update(value.tobytes())
+    return digest.hexdigest()
 
 
 def validate_observation(obs):

@@ -68,3 +68,44 @@ def screen(obs):
         limit=LIMIT,
         **metrics,
     )
+
+
+def repeat_screen(initial, replacement, action):
+    """Screen one requested axial replacement on constant-section upright stock.
+
+    Compare connected gaps and repeated depths. The single-bore annulus model
+    is unsuitable for multiple cuts. This cannot detect common camera motion.
+    """
+    from formacad.data.recapture import replace_view
+
+    if type(action) is not int or action not in (1, 2):
+        raise ValueError("expected one requested axial repeat")
+    opposing.validate_observation(replacement)
+    if "negative_mask" not in initial or "negative_mask" not in replacement:
+        raise ValueError("expected six views")
+    prefix = "" if action == 1 else "negative_"
+    expected = replace_view(
+        initial, prefix, replacement[prefix + "depth_mm"][2], replacement[prefix + "mask"][2]
+    )
+    fingerprint = opposing.camera_digest(replacement)
+    if fingerprint != opposing.camera_digest(expected) or fingerprint == opposing.camera_digest(
+        initial
+    ):
+        raise ValueError("replace exactly the requested image in the original frame")
+    front, rear = replacement["mask"][2], replacement["negative_mask"][2]
+    patch = max(_largest(front & ~rear), _largest(rear & ~front))
+    common = initial[prefix + "mask"][2] & replacement[prefix + "mask"][2]
+    depth = prefix + "depth_mm"
+    delta = abs(initial[depth][2, common].astype(float) - replacement[depth][2, common])
+    discrepancy = float(np.median(delta)) if len(delta) >= 32 else None
+    passed = patch <= LIMIT and discrepancy is not None and discrepancy <= 0.40
+    return dict(
+        decision="review" if passed else "repeat_or_realign",
+        common_pixels=len(delta),
+        median_change_mm=discrepancy,
+        limit_mm=0.40,
+        patch_pixels=patch,
+        limit_pixels=LIMIT,
+        approved=False,
+        manual_review_required=True,
+    )

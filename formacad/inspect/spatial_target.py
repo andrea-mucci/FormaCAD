@@ -1,28 +1,16 @@
 """Conservative association in an explicitly shared world XY frame, in millimetres."""
 
-import hashlib
 import math
 
-import numpy as np
 
 from formacad.data import opposing
-from formacad.data.compound_examples import FIELDS
+from formacad.data.opposing import camera_digest
 from formacad.kernel import axial_program, compound_stock
 from formacad.kernel.axial_program import require
 from formacad.models import cut_recognition
 
 RADIUS_MM = 2.0
 SPAN_LIMIT_MM = 0.5
-
-
-def camera_digest(obs):
-    """Bind all six ray images, including evidence outside the selected opening."""
-    digest = hashlib.sha256()
-    for key in FIELDS:
-        value = np.asarray(obs[key])
-        digest.update(f"{key}:{value.dtype.str}:{value.shape}:".encode())
-        digest.update(value.tobytes())
-    return digest.hexdigest()
 
 
 def nominal(program):
@@ -65,7 +53,7 @@ def associate(expected, observed, labels, target):
     return mapping, index
 
 
-def resolve(program, request, obs):
+def resolve(program, request, obs, *, legacy=False):
     keys = {"target_xy_mm", "dimension", "from_mm", "to_mm", "affected_cuts", "frame"}
     require(
         type(request) is dict and set(request) == keys and request["frame"] == "world",
@@ -119,4 +107,9 @@ def resolve(program, request, obs):
             for point, i, label in zip(observed, mapping, labels, strict=True)
         ],
     )
+    if not legacy:
+        from formacad.inspect import cut_dimensions
+
+        values = cut_dimensions.measure(obs, positions, tokens, labels)
+        evidence["dimension_screen"] = cut_dimensions.screen(program, evidence["matches"], values)
     return change, evidence
