@@ -1,0 +1,59 @@
+"""Experimental learned reconstruction for inspection only. Hidden features can be missed."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from formacad.data import camera
+from formacad.data.private_io import private_output
+from formacad.kernel import program
+from formacad.models import program as network
+from formacad.solvers.program_fit import refine
+
+
+def run(observation, weights, output, request="", measurements=(), step_for_review=False):
+    obs = camera.read_observation(observation)
+    model = network.load(weights)
+    raw = network.predict(model, obs, request=request, measurements=measurements)
+    fitted, objective = refine(raw, obs)
+    record = dict(
+        camera_sha256=camera.camera_digest(obs),
+        weights_sha256=hashlib.sha256(weights.read_bytes()).hexdigest(),
+        raw_network=raw,
+        after_solver=fitted,
+        objective=objective,
+        request=request,
+        supplied_mm=list(measurements),
+        approved=False,
+        review_required=True,
+        warning="Experimental. Verify every feature, scale and interior independently.",
+    )
+    private_output(output)
+    with TemporaryDirectory(dir=output) as tmp:
+        folder = Path(tmp) / "draft"
+        folder.mkdir()
+        if step_for_review:
+            program.roundtrip(fitted, folder / "review.step")
+        (folder / "proposal.json").write_text(json.dumps(record, allow_nan=False, indent=2))
+        folder.rename(output / "draft")
+    return dict(approved=False, review_required=True, step_reopened=step_for_review)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("observation", type=Path)
+    parser.add_argument("weights", type=Path, help="trusted local program checkpoint")
+    parser.add_argument("output", type=Path, help="fresh directory outside version control")
+    parser.add_argument("--request", default="")
+    parser.add_argument("--measurements", nargs="+", type=float, default=())
+    parser.add_argument("--step-for-review", action="store_true")
+    os.umask(0o077)
+    try:
+        print(json.dumps(run(**vars(parser.parse_args(argv)))))
+    except Exception:
+        raise SystemExit(
+            "No draft. Check the six views, trusted weights, decoded geometry and output."
+        ) from None

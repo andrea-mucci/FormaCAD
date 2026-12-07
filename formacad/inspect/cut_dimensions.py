@@ -8,11 +8,12 @@ import numpy as np
 from scipy import ndimage
 
 from formacad.kernel.axial_program import require
+from formacad.data import camera
 
 LIMITS = {"diameter": 0.85, "depth": 0.40}
 
 
-def cap_gap(front, depth):
+def cap_gap(front, depth, *, sigma=0.0):
     """Signed distance below the dominant sloped cap in the camera frame."""
     rows, cols = np.indices(front.shape)
     design = np.stack((cols, rows, np.ones_like(rows)), axis=-1)
@@ -21,27 +22,27 @@ def cap_gap(front, depth):
         plane, _, rank, _ = np.linalg.lstsq(design[keep], depth[keep], rcond=None)
         require(rank == 3 and keep.sum() >= 24, "insufficient cap support")
         gap = design @ plane - depth
-        keep = front & (np.abs(gap) < 0.5)
+        keep = front & (np.abs(gap) < max(0.5, 3.5 * sigma))
     return gap
 
 
-def levels(samples, count):
+def levels(samples, count, *, sigma=0.0):
     """Select distinct supported flat levels, ignoring isolated wall returns."""
     remaining = np.sort(samples)
     found = []
     for _ in range(count):
-        end = np.searchsorted(remaining, remaining + 0.60)
+        end = np.searchsorted(remaining, remaining + max(0.60, 4.5 * sigma))
         support = end - np.arange(len(end))
         require(support.max(initial=0) >= 4, "recapture cut floors")
         start = int(support.argmax())
         level = float(np.median(remaining[start : end[start]]))
         found.append(level)
-        remaining = remaining[np.abs(remaining - level) > 0.75]
+        remaining = remaining[np.abs(remaining - level) > max(0.75, 3.5 * sigma)]
     require(len(remaining) <= max(3, len(samples) * 0.15), "unexplained floor returns")
     return sorted(found)
 
 
-def diameter(xy, inside, outside, pitch):
+def diameter(xy, inside, outside, pitch, *, sparse=False):
     """Fit midpoints of adjacent inside/outside rays. Unknown pixels supply no edges."""
     edges = []
     for axis in (0, 1):
@@ -50,6 +51,13 @@ def diameter(xy, inside, outside, pitch):
             left, right = (slice(None), left), (slice(None), right)
         crosses = (inside[left] & outside[right]) | (outside[left] & inside[right])
         edges.extend((xy[left][crosses] + xy[right][crosses]) / 2)
+    if sparse and 4 <= len(edges) < 8:
+        # Include diagonal transitions only for undersampled rims. Both endpoints
+        # still need evidence and the same angular/radial checks apply.
+        for columns in ((slice(None, -1), slice(1, None)), (slice(1, None), slice(None, -1))):
+            left, right = (slice(None, -1), columns[0]), (slice(1, None), columns[1])
+            crosses = (inside[left] & outside[right]) | (outside[left] & inside[right])
+            edges.extend((xy[left][crosses] + xy[right][crosses]) / 2)
     require(len(edges) >= 8, "recapture cut boundary")
     points = np.array(edges)
     design = np.column_stack((2 * points, np.ones(len(points))))
@@ -69,10 +77,10 @@ def diameter(xy, inside, outside, pitch):
     return float(2 * radii.mean())
 
 
-def measure(obs, positions, tokens, labels, *, allow_rim_returns=False):
+def measure(obs, positions, tokens, labels, *, allow_rim_returns=False, sigma=0.0):
     """Estimate every independent cut dimension. Through depth follows stock height."""
     front, rear = obs["mask"][2], obs["negative_mask"][2]
-    gap = cap_gap(front, obs["depth_mm"][2])
+    gap = cap_gap(front, obs["depth_mm"][2], sigma=sigma)
     pitch = float(obs["pitch_mm"])
     grid = np.indices(front.shape)[::-1].transpose(1, 2, 0)
     xy = obs["center_mm"][:2] + (grid - 31.5) * pitch
@@ -81,18 +89,22 @@ def measure(obs, positions, tokens, labels, *, allow_rim_returns=False):
     # A solitary double miss can be dropout. Only connected voids supply through evidence.
     components, _ = ndimage.label(~front & ~rear)
     void = (components != 0) & (np.bincount(components.ravel())[components] >= 4)
+    if sigma:
+        void = camera.shared_void(front, rear)
     result = []
     for index, (point, token, label) in enumerate(zip(positions, tokens, labels, strict=True)):
         through, stepped = bool(label & 1), bool(label & 2)
         radius = float(token[0]) * 10
         local = (nearest == index) & (distances[:, :, index] <= radius + 1.6 * pitch)
-        deep = local & front & (gap > 0.7)
-        top = local & front & (abs(gap) < 0.5)
+        deep = local & front & (gap > max(0.7, 4 * sigma))
+        top = local & front & (abs(gap) < max(0.5, 3.5 * sigma))
         hole = local & void
         require(through == (hole.sum() >= 4), "uncertain breakthrough")
         check_rim = allow_rim_returns and through and not stepped
-        floors = [] if check_rim else levels(gap[deep], int(stepped) + int(not through))
-        outer = diameter(xy - point, deep | hole, top, pitch)
+        floors = (
+            [] if check_rim else levels(gap[deep], int(stepped) + int(not through), sigma=sigma)
+        )
+        outer = diameter(xy - point, deep | hole, top, pitch, sparse=bool(sigma))
         if check_rim:
             # An inclined through wall can produce isolated deep returns in the
             # boundary pixel. Never discard an interior floor or a dense ring.
@@ -104,9 +116,9 @@ def measure(obs, positions, tokens, labels, *, allow_rim_returns=False):
         measured = {}
         if stepped:
             shoulder = floors[0]
-            ring = deep & (abs(gap - shoulder) <= 0.5)
-            pilot = (deep & (gap > shoulder + 0.5)) | hole
-            inner = diameter(xy - point, pilot, ring | top, pitch)
+            ring = deep & (abs(gap - shoulder) <= max(0.5, 3.5 * sigma))
+            pilot = (deep & (gap > shoulder + max(0.5, 3.5 * sigma))) | hole
+            inner = diameter(xy - point, pilot, ring | top, pitch, sparse=bool(sigma))
             require(inner < outer, "inconsistent shoulder")
             measured.update({"counterbore.diameter": outer, "counterbore.depth": shoulder})
         else:

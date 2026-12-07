@@ -12,7 +12,7 @@ LIMIT = 3
 WIDTH = 10
 
 
-def located_regions(obs):
+def located_regions(obs, *, sigma=0.0):
     """Left-to-right components on the recessed cap. Only the two Z images are used."""
     camera.validate_observation(obs)
     if "negative_mask" not in obs:
@@ -31,9 +31,10 @@ def located_regions(obs):
     for _ in range(2):
         plane = np.linalg.lstsq(matrix[keep.ravel()], depth[keep], rcond=None)[0]
         gap = (matrix @ plane).reshape(front.shape) - depth
-        keep = front & (np.abs(gap) < 0.5)
-    deep = front & (gap > 0.7)
-    labels, n = ndimage.label(interior & (deep | (~front & ~rear)), structure=np.ones((3, 3)))
+        keep = front & (np.abs(gap) < max(0.5, 3.5 * sigma))
+    deep = front & (gap > max(0.7, 4 * sigma))
+    void = camera.shared_void(front, rear) if sigma else ~front & ~rear
+    labels, n = ndimage.label(interior & (deep | void), structure=np.ones((3, 3)))
     result = []
     for i in range(1, n + 1):
         mask = labels == i
@@ -45,7 +46,7 @@ def located_regions(obs):
         quantiles = np.percentile(levels, [10, 25, 50, 75, 90]) / 30 if levels.size else np.zeros(5)
         # Is there a densely occupied floor? A sloping side wall rarely has one.
         samples = np.sort(levels)
-        counts = np.searchsorted(samples, samples + 0.65) - np.arange(len(samples))
+        counts = np.searchsorted(samples, samples + max(0.65, 4 * sigma)) - np.arange(len(samples))
         peak = int(counts.max(initial=0)) / area
         radius = float(obs["pitch_mm"]) * np.sqrt(area / np.pi)
         result.append(
@@ -73,7 +74,7 @@ def regions(obs):
     return located_regions(obs)[0]
 
 
-def solve(tokens, prior=None):
+def solve(tokens, prior=None, *, sigma=0.0):
     """Use joint misses to detect breakthrough and supported floor levels for shoulders."""
     labels = []
     margins = []
@@ -82,7 +83,7 @@ def solve(tokens, prior=None):
         missing = 1 - fraction
         through = missing > 0.12
         evidence = peak if through else (high - low) * 30
-        threshold = 0.22 if through else 1.1
+        threshold = 0.22 if through else max(1.1, 4 * sigma)
         stepped = evidence > threshold
         margin = min(abs(missing - 0.12) / 0.2, abs(evidence / threshold - 1))
         if prior is not None and margin < 0.12:

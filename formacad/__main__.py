@@ -7,6 +7,7 @@ import sys
 
 # Only load the requested implementation. Never accept an arbitrary module name.
 COMMANDS = {
+    "propose": ("propose", "Experimental learned operation draft from six views, for inspection only"),
     "height": ("end_height", "Measure upright height from two end planes and check side views"),
     "reconstruct": ("reconstruct", "Fit a family from six views and preview an editable change"),
     "draft": ("measured_draft", "Fit one centered axial cut using a supplied calibration"),

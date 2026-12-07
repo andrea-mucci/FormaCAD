@@ -15,7 +15,7 @@ from formacad.kernel.axial_program import require
 from formacad.models import cut_recognition
 
 
-def _stock(obs):
+def _stock(obs, sigma):
     spans, center = camera.measure(obs)
     require("negative_mask" in obs, "six registered views required")
     pitch = float(obs["pitch_mm"])
@@ -29,7 +29,7 @@ def _stock(obs):
         if solid == "box":
             clearance = np.minimum(spans[0] / 2 - abs(x), spans[1] / 2 - abs(y))
         else:
-            if abs(spans[0] - spans[1]) > 0.5:
+            if abs(spans[0] - spans[1]) > 0.5 + sigma:
                 continue
             clearance = spans[:2].mean() / 2 - np.hypot(x, y)
         # Missing pixels can be through cuts. Determine the exterior from the
@@ -56,7 +56,7 @@ def _stock(obs):
             outward = -along if prefix else along
             extent = np.hypot(along, other) if solid == "cylinder" else outward
             valid = (
-                (abs(extent - spans[axis] / 2) <= 1)
+                (abs(extent - spans[axis] / 2) <= (max(1, 3 * sigma) + (pitch if sigma else 0)))
                 & (outward > 0)
                 & (abs(other) <= spans[1 - axis] / 2 + pitch)
                 & (abs(z) <= spans[2] / 2 + pitch)
@@ -73,7 +73,7 @@ def _stock(obs):
     return stock, (x, y, clearance, relative[2], pitch)
 
 
-def _ends(obs, stock, groups, frame):
+def _ends(obs, stock, groups, frame, sigma):
     x, y, clearance, middle, pitch = frame
     for prefix in camera.VIEWS:
         expected = clearance > pitch
@@ -84,28 +84,32 @@ def _ends(obs, stock, groups, frame):
             rim = group if prefix else group["counterbore"] or group
             expected &= np.hypot(x - dx, y - dy) > rim["diameter"] / 2 + pitch
         height = middle + (-1 if prefix else 1) * stock["height"] / 2
-        observed = obs[prefix + "mask"][2] & (abs(obs[prefix + "depth_mm"][2] - height) <= 1)
+        observed = obs[prefix + "mask"][2] & (
+            abs(obs[prefix + "depth_mm"][2] - height) <= max(1, 3 * sigma) + (pitch if sigma else 0)
+        )
         require(
-            expected.sum() >= 24 and observed[expected].mean() >= 0.85,
+            expected.sum() >= 24 and observed[expected].mean() >= (0.75 if sigma else 0.85),
             "incomplete end face or unexplained recess",
         )
 
 
-def _fit(obs, labels):
-    stock, frame = _stock(obs)
+def _fit(obs, labels, sigma=0.0):
+    stock, frame = _stock(obs, sigma)
     try:
-        tokens, positions = cut_recognition.located_regions(obs)
+        tokens, positions = cut_recognition.located_regions(obs, sigma=sigma)
     except (QhullError, np.linalg.LinAlgError) as error:
         raise ValueError("insufficient cap evidence") from error
     require(1 <= len(tokens) <= 3, "expected one to three distinct openings")
     if labels is None:
-        labels = cut_recognition.solve(tokens)[0]
+        labels = cut_recognition.solve(tokens, sigma=sigma)[0]
     require(
         len(labels) == len(tokens)
         and all(isinstance(v, (int, np.integer)) and 0 <= v <= 3 for v in labels),
         "expected one profile per opening",
     )
-    values = cut_dimensions.measure(obs, positions, tokens, labels, allow_rim_returns=True)
+    values = cut_dimensions.measure(
+        obs, positions, tokens, labels, allow_rim_returns=True, sigma=sigma
+    )
     groups = {}
     for index, (xy, profile, label) in enumerate(zip(positions, values, labels, strict=True)):
         step = None
@@ -119,11 +123,12 @@ def _fit(obs, labels):
             counterbore=step,
             offsets=[(xy - stock["center"][:2]).tolist()],
         )
-    _ends(obs, stock, groups, frame)
+    _ends(obs, stock, groups, frame, sigma)
     if len(groups) == 1:
         cut = groups["cut_0"]
         require(
-            cut["counterbore"] is None and np.linalg.norm(cut["offsets"][0]) <= 1,
+            cut["counterbore"] is None
+            and np.linalg.norm(cut["offsets"][0]) <= (1 + 0.02 * stock["height"] if sigma else 1),
             "single cut must be centered and plain",
         )
         through = cut["depth"] == "through"
@@ -138,9 +143,9 @@ def _fit(obs, labels):
     return compound_stock.validate(dict(stock, schema=compound_stock.SCHEMA, groups=groups))
 
 
-def predict(obs):
+def predict(obs, *, sigma=0.0):
     """Return an unapproved editable hypothesis or raise ValueError for recapture."""
-    return _fit(obs, None)
+    return _fit(obs, None, sigma)
 
 
 def from_labels(obs, labels):

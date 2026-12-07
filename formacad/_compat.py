@@ -8,3 +8,10 @@ def legacy_attributes(namespace, aliases):
         raise AttributeError(name)
 
     return lookup
+
+
+def replay_path(package):
+    """Resolve historical imports after the active package, preserving module names."""
+    from pathlib import Path
+
+    return str(Path(__file__).resolve().parents[1] / "archive" / package.rsplit(".", 1)[-1])

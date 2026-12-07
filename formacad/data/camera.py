@@ -63,6 +63,13 @@ def validate_observation(obs):
             raise ValueError("invalid masked depth")
 
 
+def shared_void(front, rear):
+    """Reject isolated pairs of missing rays when estimating the bore footprint."""
+    from scipy import ndimage
+
+    return ndimage.binary_opening(~front & ~rear, structure=np.ones((2, 2), bool))
+
+
 def _support(depth, mask, sign, axis):
     """Estimate an exterior face or rounded extremum in camera-relative coordinates."""
     hits = sign * depth[mask]

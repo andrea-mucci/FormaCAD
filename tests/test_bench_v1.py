@@ -98,8 +98,10 @@ LEGACY_COMPARISONS = [
 class FrozenBenchmark(unittest.TestCase):
     def test_package_shortcut_inventory(self):
         package = Path(evaluate.__file__).parents[2]
-        archived = inventory(package.parent / "archive" / "models")
-        combined = inventory(package) + [("models/" + name, fn, expr) for name, fn, expr in archived]
+        combined = inventory(package)
+        for name in ("models", "data", "inspect", "kernel", "solvers", "eval"):
+            archived = inventory(package.parent / "archive" / name)
+            combined.extend((name + "/" + path, fn, expr) for path, fn, expr in archived)
         self.assertEqual(sorted(combined), LEGACY_COMPARISONS)
 
     def test_cases_and_topology(self):

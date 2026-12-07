@@ -1,6 +1,5 @@
 """Inference dependencies. Resolve historical imports from the read-only replay sources."""
 
-from pathlib import Path
+from formacad._compat import replay_path
 
-# Keep fully qualified names stable for old commands and checkpoint metadata.
-__path__.append(str(Path(__file__).resolve().parents[2] / "archive" / "models"))
+__path__.append(replay_path(__name__))
