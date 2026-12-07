@@ -19,6 +19,11 @@ def main(argv=None):
         type=Path,
         help="check and bind an independent source height before review",
     )
+    parser.add_argument(
+        "--interior-evidence",
+        type=Path,
+        help="check and bind independent feature counts before review",
+    )
     args = parser.parse_args(argv)
     os.umask(0o077)
     try:

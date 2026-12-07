@@ -9,7 +9,7 @@ import numpy as np
 
 from formacad.data import private_io
 from formacad.eval import mixed_review
-from formacad.inspect import height_check, reconstruct
+from formacad.inspect import source_checks, reconstruct
 
 
 def trial(group, i):
@@ -33,7 +33,7 @@ def trial(group, i):
             returned = predicted is not None
             if returned and reading is not None:
                 try:
-                    height_check.discrepancy(predicted, reading, 0.05, 0.5)
+                    source_checks.discrepancy(predicted, reading, 0.05, 0.5)
                 except ValueError:
                     returned = False
             result[condition + "_" + mode] = dict(

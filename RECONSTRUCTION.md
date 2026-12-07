@@ -54,3 +54,24 @@ For a measured review, add `--height-evidence "$PRIVATE/check"` on **both** the 
 ```
 
 Supply an absolute error bound and a positive tolerance up to 0.50 mm. The entire reading interval must fit inside the reconstructed **source** height tolerance. Disagreement stops publication. The check never rescales geometry. Review the new preview and use its new digest. Changing or omitting the evidence invalidates that reply. An ordinary preview remains available without this check. Require the `independent_height` field when reviewing a measured result. Neither the digest nor agreement proves the instrument was independent. Check other dimensions and interior features separately.
+
+## Check independently observed interior counts
+
+Use `--interior-evidence "$PRIVATE/check"` on both calls when an independent interior inspection exists. This can accompany the height check. Put the original inspection log in `interior.log` and supply `interior.json` in the same directory.
+
+```json
+{
+  "schema": "formacad.interior-check.v1",
+  "camera_sha256": "replace",
+  "log_sha256": "replace",
+  "independent_same_specimen": false,
+  "method": "ct",
+  "detection_limit_mm": null,
+  "required_limit_mm": null,
+  "observed": {"blind": null, "through": null, "shoulders": null, "sealed": null}
+}
+```
+
+Specify the smallest relevant feature before review in `required_limit_mm`. The inspection's documented detection limit must be at least that sensitive. Use CT or existing serial section evidence (`serial_section`). Supply integer counts of blind bores, through bores, counterbore shoulders and sealed cavities, counting linked occurrences individually. A shoulder adds no extra bore. Stop if any count is unknown or the interior is more complex. Never copy predicted counts into the observation.
+
+The check rejects conflicting counts, including every disclosed sealed cavity because no supported family represents one. Inspect `independent_interior` in the new preview. The command binds the evidence to confirmation and never infers an unseen cavity. Independently match the physical specimen to the inspection log. Two distinct specimens can have **identical camera digests**. Even truthful equal counts leave feature positions, connections and shapes unresolved.
