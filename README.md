@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-53 results](GEN53.md)** · [Reconstruct and edit](RECONSTRUCTION.md) · [Height measurement](HEIGHT_STUDY.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Six registered depth views can now produce a reviewed editable draft across three upright families. The reconstruction command uses geometric measurements. Small openings and hidden cavities can be missed. Check the interior independently before using a draft.
+
 **[Gen-52 results](GEN52.md)** · [Experimental dialogue review](DIALOG_REVIEW.md) · [Independent writer pilot](HUMAN_DIALOGS.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Two-turn text can now propose a signed dimension change on a supplied box. The caller supplies the magnitude. Cancellations and incorrect edits remain a concern. Keep manual review.
@@ -10,7 +14,7 @@ Training now includes nominal FreeCAD extrusion lengths and 52 additional scale-
 
 **[Gen-50 consolidation](GEN50.md)** · [Review commands](PACKAGE.md) · [Rebuild studies](REPRODUCTION.md) · [Audit tracker](AUDIT_STATUS.md) · [Closure criteria](AUDIT_ACCEPTANCE.md)
 
-Run `python -m formacad --help` for the six supported stock review commands. These commands share camera handling and keep evaluation code outside the review path. All edits still require review.
+Run `python -m formacad --help` for the supported stock review commands. These commands share camera handling and keep evaluation code outside the review path. All edits still require review.
 
 **[Gen-49 results](GEN49.md)** · [Audit tracker](AUDIT_STATUS.md) · [Plan retakes](OCCLUSION.md) · [Check registration](REGISTRATION.md) · [Review measured edits](VERIFIED_EDIT.md) · [Rebuild the fits](REPRODUCTION.md)
 

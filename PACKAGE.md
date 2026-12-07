@@ -44,6 +44,8 @@ Start with `python -m formacad --help`. Each subcommand keeps the arguments of i
 
 | Command | Responsibility |
 |---|---|
+| reconstruct | [Fit a supported family from six views and review a signed edit](RECONSTRUCTION.md) |
+| height | [Measure height from two ends and check the sides](HEIGHT_STUDY.md) |
 | draft | Fit one centered axial cut with an explicit calibration |
 | cuts | Locate and classify two or three circular cuts for review |
 | plan | Allocate a batch retake budget with the fixed rule |
@@ -62,18 +64,20 @@ Run these commands at the repository root. Use a fresh private directory for the
 ```sh
 python scripts/check_review_imports.py
 python -m unittest tests.test_review_boundary
-mkdir "${PRIVATE:?}/previous"
+mkdir "${PRIVATE:?}/previous" "$PRIVATE/six"
+git archive 26f6e80 formacad scripts/check_review_imports.py | tar -x -C "$PRIVATE/six"
 git archive 539c19d formacad | tar -x -C "$PRIVATE/previous"
-python scripts/check_review_imports.py "$PRIVATE/previous"
+python "$PRIVATE/six/scripts/check_review_imports.py"
+python "$PRIVATE/six/scripts/check_review_imports.py" "$PRIVATE/previous"
 ```
 
-The counter starts at the same six implementation modules in both trees. It follows static imports including function-local imports, imported package children and package initializers. It counts each reachable FormaCAD module once. Dynamic imports and third-party internals are outside the count. The test rejects dependencies on evaluation, the old capture simulator, archive, tests and legacy experiment imports. Library code in this graph cannot depend on command wrappers. This check covers the review surface only. Training and historical replay still use a broader graph.
+The current eight commands reach 38 package modules and zero evaluation modules. The last two commands reproduce the historical comparison using the original six entry points in both trees. It follows static imports including function-local imports, imported package children and package initializers. It counts each reachable FormaCAD module once. Dynamic imports and third-party internals are outside the count. The test rejects dependencies on evaluation, the old capture simulator, archive, tests and legacy experiment imports. Library code in this graph cannot depend on command wrappers. This check covers the review surface only. Training and historical replay still use a broader graph.
 
 ## Checkpoint formats and remaining separation
 
 [Restricted restoration](formacad/models/checkpoint.py) is shared by the axial encoder, cut classifiers, retake policy and additional-panel section heads. All use trusted local tensor mappings. Loading checks caller-specified metadata, exact keys, dtype, shape and finite values before applying the state. This prevents accidental conversion of incompatible tensors. It cannot authenticate an untrusted file.
 
-* Axial drafts require their private schema. They predict one centered cut. The older experimental axial CLI also accepts surface samples and keeps its original solver prior. It is outside the six-command interface.
+* Axial drafts require their private schema. They predict one centered cut. The older experimental axial CLI also accepts surface samples and keeps its original solver prior. It is outside the review interface.
 * Region classifiers require a seed and an ordered release binding. Their labels describe through cuts and shoulders. A retake policy instead predicts acquisition gain and carries a decision threshold.
 * Residual section heads use a private redistribution restriction, seed and weighting arm. The evaluator additionally checks evidence hashes. Their two masks cannot represent a parametric program.
 * The historical feedback editor embeds its own frozen parent, vocabulary and rendering assumptions. Keep that format behind the explicit historical replay path. Training caches, parent adapters and legacy generation commands still have separate contracts.
