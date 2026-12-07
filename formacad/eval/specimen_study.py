@@ -180,7 +180,7 @@ def physical(panel, *, pilot, required=None):
 
 
 def main():
-    from formacad.data.specimens import load_panel
+    from formacad.data.specimens import load_panel, private
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["pilot", "confirm"])
@@ -203,7 +203,10 @@ def main():
             raise ValueError
         panel = load_panel(args.panel, prior=args.pilot, plan=args.plan)
         evidence, result = physical(panel, pilot=args.stage == "pilot", required=required)
-        private_io.private_output(args.output)
+        if args.verify:
+            private(args.output)
+        else:
+            private_io.private_output(args.output)
         private_io.study_results(args.output, evidence, result, verify=args.verify)
         print(json.dumps(result, allow_nan=False))
     except Exception:
