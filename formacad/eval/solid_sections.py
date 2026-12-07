@@ -262,27 +262,22 @@ def planning(study):
     )
 
 
-def run(bindings, cache, output, verify=False):
-    if not verify:
-        private_io.private_output(output)
+def load_predictors(bindings):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    expected, grids = selection(bindings)
-    require(private_io.read_unique(cache / "panel.json") == expected)
-    captures = private_io.read_unique(cache / "captures.json")
-    require(
-        captures["private"] is True and captures["panel"] == real.file_hash(cache / "panel.json")
-    )
     _, training, standing, _, study, parents = inputs(bindings)
     models = section_extension.restore(study, parents, training, standing, "cpu")
     fields = [metric_encoder.load(path).field.eval() for path in parents]
-    panel = expected["panel"]
-    records = []
-    seen = set()
-    repeated = 0
-    for i, (row, sha) in enumerate(zip(panel, captures["hashes"], strict=True)):
+    return fields, models
+
+
+def score_block(job):
+    bindings, cache, grids, items = job
+    fields, models = load_predictors(bindings)
+    results = []
+    for i, row, sha in items:
         if sha is None:
-            records.append(dict(failure="preparation"))
+            results.append((i, None, dict(failure="preparation")))
             continue
         path = cache / f"{i}.npz"
         require(real.file_hash(path) == sha)
@@ -290,11 +285,35 @@ def run(bindings, cache, output, verify=False):
             arrays = dict(data)
         grid = real.digest(np.packbits(arrays["truth"]).tobytes())
         if grid in grids:
-            records.append(dict(failure="training_grid"))
+            results.append((i, None, dict(failure="training_grid")))
             continue
-        repeated += int(grid in seen)
-        seen.add(grid)
-        records.append(predict(row, arrays, fields, models))
+        results.append((i, grid, predict(row, arrays, fields, models)))
+    return results
+
+
+def run(bindings, cache, output, verify=False, workers=1):
+    require(1 <= workers <= 8)
+    if not verify:
+        private_io.private_output(output)
+    expected, grids = selection(bindings)
+    require(private_io.read_unique(cache / "panel.json") == expected)
+    captures = private_io.read_unique(cache / "captures.json")
+    require(
+        captures["private"] is True and captures["panel"] == real.file_hash(cache / "panel.json")
+    )
+    study = inputs(bindings)[4]
+    panel = expected["panel"]
+    items = list(zip(range(len(panel)), panel, captures["hashes"], strict=True))
+    jobs = [(bindings, cache, grids, items[i::workers]) for i in range(workers)]
+    if workers == 1:
+        results = score_block(jobs[0])
+    else:
+        with ProcessPoolExecutor(workers) as pool:
+            results = sorted(item for block in pool.map(score_block, jobs) for item in block)
+    require([i for i, _, _ in results] == list(range(len(panel))))
+    successful = [grid for _, grid, _ in results if grid is not None]
+    repeated = len(successful) - len(set(successful))
+    records = [record for _, _, record in results]
     groups = [row["group"] for row in panel]
     report = summary(groups, records)
     report.update(
@@ -326,6 +345,7 @@ def main(argv=None):
     score = commands.add_parser("score")
     score.add_argument("output", type=Path)
     score.add_argument("--verify", action="store_true")
+    score.add_argument("--workers", type=int, default=1)
     args = vars(parser.parse_args(argv))
     action = {"prepare": prepare, "score": run, "screen": screen}[args.pop("command")]
     os.umask(0o077)
