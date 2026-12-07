@@ -121,7 +121,7 @@ def evaluate(job):
 
 def interval(count, n, alternative="two-sided"):
     bounds = binomtest(count, n, alternative=alternative).proportion_ci(method="exact")
-    return dict(count=count, designs=n, lower=bounds.low, upper=bounds.high)
+    return dict(count=count, designs=n, lower=float(bounds.low), upper=float(bounds.high))
 
 
 def rates(errors):
