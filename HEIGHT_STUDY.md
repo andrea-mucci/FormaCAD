@@ -45,7 +45,7 @@ F-04 supports a deterministic review choice on complete captures only. Reject kn
 
 A separate same-host replay in the locked CPU environment reproduced all four probe states, case evidence and summaries exactly. This checks repeatability on this machine.
 
-Use the [locked CPU environment](REPRODUCTION.md). Supply the retained Gen-42 shared study locally. The first run creates a fresh external directory. Verification rebuilds the four diagnostic regressors, compares their tensors, regenerates the observations and checks case evidence and aggregates. The historical opt-in is for evaluation only. The separate review command needs just a six-view NPZ and a fresh private output location.
+Use the [locked CPU environment](REPRODUCTION.md). Supply the retained Gen-42 shared study locally. The first run creates a fresh external directory. Verification rebuilds the four diagnostic regressors, compares their tensors, regenerates the observations and checks case evidence and aggregates. The historical opt-in is for evaluation only. The separate review command needs just a six-view NPZ and a fresh private output location. Since Gen-54 that command also [checks visibility](VISIBILITY54.md). This historical evaluation retains the original plane fit.
 
 ```sh
 umask 077
