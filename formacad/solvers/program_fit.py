@@ -1,37 +1,43 @@
-"""Damped image-space least squares over a fixed typed program.
+"""Bounded point-to-plane registration, independent fit check and six-view refusal.
 
-Each trial goes through the same kernel as export. No ground truth, codebook,
-shape-specific inverse, or alternative topology enters refinement.
+No class routing. Use half the rays to fit stock spans and pose. Keep the typed
+features (including cut dimensions) fixed. Rebuild in the kernel before testing
+the other rays. The final refusal screen always uses the full original capture.
 """
 
-from functools import lru_cache
-
 import numpy as np
-from scipy.ndimage import gaussian_filter
+from scipy import ndimage
 from scipy.spatial.transform import Rotation
 
 from formacad.data import camera, mesh_io
 from formacad.kernel import program
+from formacad.kernel.axial_program import require
+from formacad.solvers import stock_family
+
+# Fixed in advance. This is a tolerance scale, never an estimated noise level.
+SCREEN_MM = 0.40
 
 
-def slots(code):
-    for i, (op, *args) in enumerate(code):
-        for j, (field, value) in enumerate(zip(program.SPEC[op], args, strict=True), 1):
-            if field in ("face", "count") or (field == "depth" and value == 0):
-                continue
-            yield i, j, field
+def _surface(tri):
+    return stock_family._surface(tri.reshape(-1, 3), np.arange(tri.size // 3))
 
 
-def images(tri, obs, tilt):
-    # Marginalize small camera tilt without changing the program coordinate system.
-    centered = tri - obs["center_mm"]
-    centered = centered @ Rotation.from_euler("xy", tilt, degrees=True).as_matrix().T
-    frame = dict(center_mm=np.zeros(3), extent_mm=[62 * float(obs["pitch_mm"])] * 3)
-    front, visible, _ = mesh_io.depth_views(centered, frame)
-    back, rear, _ = mesh_io.depth_views(-centered, frame)
+def _frame(tri, obs, tilt):
+    return (tri - obs["center_mm"]) @ Rotation.from_euler("xy", tilt, degrees=True).as_matrix().T
+
+
+def _render(centered, obs):
+    size = obs["mask"].shape[-1]
+    frame = dict(center_mm=np.zeros(3), extent_mm=[(size - 2) * float(obs["pitch_mm"])] * 3)
+    front, visible, _ = mesh_io.depth_views(centered, frame, resolution=size)
+    back, rear, _ = mesh_io.depth_views(-centered, frame, resolution=size)
     return np.concatenate([front, -back[:, ::-1, ::-1]]), np.concatenate(
         [visible, rear[:, ::-1, ::-1]]
     )
+
+
+def images(tri, obs, tilt):
+    return _render(_frame(tri, obs, tilt), obs)
 
 
 def observed(obs):
@@ -40,80 +46,181 @@ def observed(obs):
     )
 
 
-def features(depth, mask, pitch):
-    # Blur over pixels only. Normalize depth by local support to avoid
-    # interpreting lost rays as measured zero. Isolated misses carry little weight.
-    support, total = gaussian_filter(
-        np.stack((mask, depth / pitch)).astype(float), (0, 0, 1.1, 1.1), truncate=3
-    )
-    occupancy = np.minimum(support / 0.8, 1)
-    level = total / np.maximum(support, 0.12)
-    return occupancy, level
+def _partition(size):
+    row, col = np.indices((size, size))
+    return (row + col) % 2 == 0
 
 
-def refine(code, obs, iterations=5):
-    camera.validate_observation(obs)
-    pitch = float(obs["pitch_mm"])
-    program.validate(code)
-    active = list(slots(code))
-    x = np.array([code[i][j] for i, j, _ in active] + [0.0, 0.0], float)
-    if len(active) > 128:
-        raise ValueError("program exceeds interactive fit budget")
-    target, depth = features(*observed(obs), pitch)
+def _points(depth, seen, fit, pitch):
+    # Equal budget per view. No validation ray participates in registration.
+    parts = []
+    center = (fit.shape[0] - 1) / 2
+    for axis, (plane, mask) in enumerate(zip(depth, seen, strict=True)):
+        row, col = np.nonzero(mask & fit)
+        require(len(row) >= 12, "too few registration rays")
+        select = np.linspace(0, len(row) - 1, min(160, len(row)), dtype=int)
+        row, col = row[select], col[select]
+        xyz = np.column_stack((plane[row, col], (col - center) * pitch, (row - center) * pitch))
+        parts.append(np.roll(xyz, axis % 3, axis=1))
+    return np.vstack(parts)
 
-    def decode(values):
-        rows = [list(row) for row in code]
-        for (i, j, _), value in zip(active, values[:-2], strict=True):
-            rows[i][j] = float(value)
-        return rows
 
-    @lru_cache(maxsize=4)
-    def local_mesh(body):
-        return program.triangles([list(row) for row in body] + [["move", 0, 0, 0]])
+def _align(code, tri, obs, points, iterations):
+    """Robust anisotropic ICP in stock coordinates using exact closest triangle points.
 
-    def residual(values):
-        try:
-            draft = program.validate(decode(values))
-            if any(draft[i][j] == 0 for i, j, name in active if name == "depth"):
-                return None
-            tri = local_mesh(tuple(map(tuple, draft[:-1]))) + draft[-1][1:]
-            seen, level = features(*images(tri, obs, values[-2:]), pitch)
-        except Exception:
-            # Invalid trial dimensions are outside the feasible kernel domain.
-            return None
-        diff = (level - depth) * np.minimum(target, seen)
-        return np.stack((6 * (seen - target), 4 * np.arcsinh(diff / 4))).ravel()
+    Axis scales approximate surface motion for the linearization only. The trial
+    applies those scales to stock dimensions, never to the measured rays or cuts.
+    """
+    origin = np.asarray(code[-1][1:], float)
+    center = origin - obs["center_mm"]
+    yaw = code[-2][1] if code[-2][0] == "yaw" else 0.0
+    base = Rotation.from_euler("z", yaw, degrees=True).as_matrix()
+    local = (tri - origin) @ base
+    distance = _surface(local)
+    radius = np.maximum(np.ptp(local, axis=(0, 1)) / 2, 1.0)
+    box = code[0][0] == "box"
+    groups = np.eye(3) if box else np.array([[1, 0], [1, 0], [0, 1]])
+    params = np.zeros(6 + groups.shape[1])
+    nearest = [0.0] * 3
 
-    error = residual(x)
-    if error is None:
-        raise ValueError("initial program is not renderable")
-    initial = float(error @ error)
-    # One finite-difference linearization, followed by rank-one secant updates.
-    # This bounds expensive boolean rebuilds even for multi-cut programs.
-    step = max(0.35, pitch * 0.75)
-    columns = []
-    for direction in np.eye(len(x)) * step:
-        trial = residual(x + direction)
-        if trial is not None:
-            columns.append((trial - error) / step)
-        else:
-            trial = residual(x - direction)
-            columns.append((error - trial) / step if trial is not None else np.zeros_like(error))
-    jac = np.asarray(columns)
+    def transform():
+        rotation = Rotation.from_euler("xyz", params[3:6], degrees=True).as_matrix()
+        return rotation @ base, 1 + groups @ params[6:] / radius
+
     for _ in range(iterations):
-        gram = jac @ jac.T
-        damping = np.diag(1 + 0.03 * np.diag(gram))
-        delta = np.linalg.solve(gram + damping, -(jac @ error)).clip(-5, 5)
-        for scale in (1, 0.5, 0.2):
-            candidate = x + scale * delta
-            candidate[-2:] = candidate[-2:].clip(-2, 2)
-            trial = residual(candidate)
-            if trial is not None and trial @ trial < error @ error:
-                change = candidate - x
-                mismatch = trial - error - change @ jac
-                jac += np.outer(change / max(change @ change, 1e-12), mismatch)
-                x, error = candidate, trial
-                break
-        else:
+        rot, scales = transform()
+        query = ((points - center - params[:3]) @ rot) / scales
+        match = np.empty_like(query)
+        for i, point in enumerate(query):
+            distance.EvaluateFunctionAndGetClosestPoint(point, nearest)
+            match[i] = nearest
+        surface = (match * scales) @ rot.T
+        delta = points - center - params[:3] - surface
+        length = np.linalg.norm(delta, axis=1)
+        normal = delta / np.maximum(length[:, None], 1e-8)
+        # Near zero tilt, world-axis infinitesimal rotations approximate Euler increments.
+        angular = np.deg2rad(np.cross(surface, normal))
+        if not yaw:
+            angular[:, 2] = 0
+        spans = ((normal @ rot) * match / radius) @ groups
+        jac = np.column_stack((normal, angular, spans))
+        weight = 1 / (1 + (length / 1.5) ** 2)
+        weighted = jac.T * weight
+        update = np.linalg.solve(weighted @ jac + np.eye(len(params)), weighted @ length)
+        params[:3] = np.clip(params[:3] + update[:3], -2, 2)
+        params[3:6] = np.clip(params[3:6] + update[3:6], -2, 2)
+        params[6:] = np.clip(params[6:] + update[6:], -3, 3)
+        if np.max(np.abs(update)) < 0.002:
             break
-    return decode(x), dict(initial=initial, final=float(error @ error), tilt_deg=x[-2:].tolist())
+
+    scales = transform()[1]
+    trial = [row.copy() for row in code]
+    axes = dict(width=0, length=1, height=2, upper_diameter=0, lower_height=2)
+    for i, name in enumerate(program.SPEC[code[0][0]], 1):
+        if name in axes:
+            trial[0][i] = float(code[0][i] * scales[axes[name]])
+    if yaw:
+        trial[-2][1] = float(yaw + params[5])
+    tilt = params[3:5].tolist()
+    inverse = Rotation.from_euler("xy", tilt, degrees=True).inv()
+    trial[-1][1:] = (obs["center_mm"] + inverse.apply(center + params[:3])).tolist()
+    return trial, tilt
+
+
+def _held_error(actual, seen, prediction, check):
+    """Worst local mean and average over local windows on held rays only.
+
+    Penalize unexpected hits and shared missing material. A one-sided miss
+    carries no depth information. Log compression bounds the influence of rims.
+    """
+    depth, mask = prediction
+    opposite = np.roll(seen, 3, axis=0)
+    missing = ~seen & ~opposite & mask
+    gap = np.where(seen & mask, np.log1p(np.abs(depth - actual)), 0.0)
+    gap[missing | (seen & ~mask)] = 4.0
+    windows = ndimage.uniform_filter(np.where(check, gap, 0.0), (1, 7, 7), mode="constant")
+    return float(windows.max()), float(windows.mean())
+
+
+def _verify(centered, obs, rendered, actual, seen):
+    pitch = float(obs["pitch_mm"])
+    expected, masks = rendered
+    require(actual.shape[0] == 6, "six views required")
+    # Reject obvious contradictions before expensive closest-triangle queries.
+    for i in range(6):
+        require(int(masks[i].sum()) >= 12, "insufficient projection")
+        stock_family._projection(
+            pitch, SCREEN_MM, seen[i], actual[i], seen[(i + 3) % 6], masks[i], expected[i]
+        )
+    distance = _surface(centered)
+    for i in range(6):
+        stock_family._local(
+            distance,
+            i % 3,
+            pitch,
+            SCREEN_MM,
+            seen[i],
+            actual[i],
+            seen[(i + 3) % 6],
+            masks[i],
+            expected[i],
+        )
+
+
+def verify(code, obs, tilt=(0, 0)):
+    """Raise on unexplained geometry. A pass permits human inspection only."""
+    camera.validate_observation(obs)
+    require("negative_mask" in obs, "six views required")
+    require(np.shape(tilt) == (2,) and np.all(np.abs(tilt) <= 2), "invalid pose")
+    centered = _frame(program.triangles(code), obs, tilt)
+    _verify(centered, obs, _render(centered, obs), *observed(obs))
+
+
+def refine(code, obs, iterations=6):
+    camera.validate_observation(obs)
+    require("negative_mask" in obs, "six views required")
+    original = program.triangles(code)
+    actual, seen = observed(obs)
+    fit = _partition(seen.shape[-1])
+    centered = _frame(original, obs, (0, 0))
+    rendered = _render(centered, obs)
+    initial, mean = _held_error(actual, seen, rendered, ~fit)
+    selected = code
+    info = dict(
+        initial=initial,
+        final=initial,
+        initial_mean=mean,
+        final_mean=mean,
+        tilt_deg=[0.0, 0.0],
+        fit_accepted=False,
+    )
+    try:
+        points = _points(actual, seen, fit, float(obs["pitch_mm"]))
+        trial, tilt = _align(code, original, obs, points, iterations)
+        # A better camera angle alone cannot justify changing the CAD dimensions.
+        aligned = _frame(original, obs, tilt)
+        aligned_render = _render(aligned, obs)
+        aligned_loss, aligned_mean = _held_error(actual, seen, aligned_render, ~fit)
+        info.update(pose_only=aligned_loss, pose_only_mean=aligned_mean)
+        if aligned_loss < initial and aligned_mean <= mean:
+            centered, rendered = aligned, aligned_render
+            info.update(final=aligned_loss, final_mean=aligned_mean, tilt_deg=tilt)
+        proposed = _frame(program.triangles(trial), obs, tilt)
+        prediction = _render(proposed, obs)
+        loss, average = _held_error(actual, seen, prediction, ~fit)
+        if (
+            trial != code
+            and loss < min(initial, aligned_loss)
+            and average <= min(mean, aligned_mean)
+        ):
+            centered, rendered, selected = proposed, prediction, trial
+            info.update(final=loss, final_mean=average, tilt_deg=tilt, fit_accepted=True)
+    except Exception:
+        # A failed fit cannot replace the original. Still verify the returned draft.
+        info["fit_error"] = True
+    try:
+        _verify(centered, obs, rendered, actual, seen)
+        info.update(accepted=True)
+    except Exception:
+        info.update(accepted=False)
+    return selected, info

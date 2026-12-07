@@ -1,8 +1,7 @@
 """Fit the shared program decoder from ordered private camera shards on one CUDA GPU.
 
-The block schedule overlaps generation. Every sample appears eight times in
-its arrival block, then twice in independently reshuffled block traversals.
-All three initializations use exactly the same corpus. No evaluation reads.
+Training starts from scratch. Arrival blocks are followed by full-corpus
+shuffles. A persistent cumulative clock covers all seeds and survives restarts.
 """
 
 import argparse
@@ -23,18 +22,21 @@ from formacad.data.private_io import private_output
 from formacad.kernel.axial_program import require
 from formacad.models import program
 
-SEEDS = (5501, 5502, 5503)
-BLOCK = 8192
-BATCH = 256
-FIELDS = ("pixels", "values", "hints", "local", "targets")
+SEEDS = (5601, 5602, 5603)
+BLOCK = 2048
+BATCH = 64
+ARRIVAL = 6
+SHUFFLED = 18
+LIMIT = 6 * 3600 - 300  # reserve five minutes for the disposable timing check
+FIELDS = ("pixels", "values", "hints", "anchors", "targets")
 
 
 def encode(rows, views, index):
-    """Optional synthetic hints only in training. Most cases are camera-only."""
-    rng = np.random.default_rng([index, 5500])
-    request = rows[rng.integers(len(rows) - 1)][0] if rng.random() < 0.1 else ""
+    """Optional synthetic hints after the first 2,000 camera-only diagnostic cases."""
+    rng = np.random.default_rng([index, 5600])
+    request = rows[rng.integers(len(rows) - 1)][0] if index >= 2000 and rng.random() < 0.1 else ""
     supplied = []
-    if rng.random() < 0.1:
+    if index >= 2000 and rng.random() < 0.1:
         dimensions = [
             value
             for op, *args in rows
@@ -42,12 +44,12 @@ def encode(rows, views, index):
             if field not in ("face", "count", "angle")
         ]
         supplied = rng.choice(dimensions, size=min(len(dimensions), 4), replace=False)
-    pixels, bank, hints, local = program._input(views, request, supplied)
+    pixels, bank, hints, anchors = program._input(views, request, supplied)
     return (
         pixels,
         bank.astype(np.float32),
         hints.astype(np.int64),
-        local,
+        anchors,
         program._targets(rows, bank),
     )
 
@@ -70,11 +72,12 @@ def cache_shard(path, cache, start):
     with np.load(path, allow_pickle=False) as data:
         views = {field: data[field] for field in CAMERA_FIELDS}
         rows = data["program"]
+    require(views["mask"].shape[1:] == (3, 128, 128), "expected 128 training grid")
     examples = []
     for i, text in enumerate(rows):
         code = json.loads(text)
         require(
-            not any(set(pair) <= {row[0] for row in code} for pair in programs.HELD),
+            not programs.holdouts(code),
             "reserved combination in training",
         )
         examples.append(encode(code, {k: v[i] for k, v in views.items()}, start + i))
@@ -107,12 +110,21 @@ def blocks(source, cache, count, wait, prepared=False):
         yield files
 
 
-def read(files):
-    chunks = []
+def read(files, size):
+    """Allocate once so the final shuffle needs only one copy of the corpus."""
+    start = 0
+    batch = None
     for path, _ in files:
         with np.load(path, allow_pickle=False) as data:
-            chunks.append([data[key] for key in FIELDS])
-    return tuple(torch.from_numpy(np.concatenate(parts)) for parts in zip(*chunks, strict=True))
+            arrays = [torch.from_numpy(data[key]) for key in FIELDS]
+            if batch is None:
+                batch = tuple(item.new_empty((size, *item.shape[1:])) for item in arrays)
+            stop = start + len(arrays[0])
+            for dest, src in zip(batch, arrays, strict=True):
+                dest[start:stop].copy_(src)
+            start = stop
+    require(start == size, "incomplete cache")
+    return batch
 
 
 def save(payload, path):
@@ -121,7 +133,30 @@ def save(payload, path):
     partial.replace(path)
 
 
-def update(output, seed, index, batch, epochs, total, corpus):
+class Budget:
+    """Charge active training wall time, prepaying short intervals for interrupted runs."""
+
+    def __init__(self, path, limit=LIMIT):
+        self.path = path
+        self.limit = limit
+        self.used = float(path.read_text()) if path.exists() else 0.0
+        require(0 <= self.used < limit, "training budget exhausted")
+        self.paid = self.used
+
+    def check(self, start, finish=False):
+        elapsed = self.used + time.perf_counter() - start
+        if not finish and elapsed + 5 < self.paid:
+            return
+        self.paid = elapsed if finish else min(self.limit, elapsed + 60)
+        require(elapsed + (0 if finish else 5) < self.limit, "training budget exhausted")
+        temp = self.path.with_suffix(".partial")
+        temp.write_text(str(self.paid))
+        temp.replace(self.path)
+        if finish:
+            self.used = elapsed
+
+
+def update(output, seed, index, batch, epochs, total, corpus, budget):
     """Resume only at a complete block boundary with identical preceding data."""
     path = output / f"state-{seed}.pt"
     torch.manual_seed(seed)
@@ -141,7 +176,11 @@ def update(output, seed, index, batch, epochs, total, corpus):
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     start = time.perf_counter()
-    model = program.Program().cuda()
+    budget.check(start)
+    model = program.Program(resolution=128).cuda()
+    require(
+        5_000_000 <= sum(p.numel() for p in model.parameters()) <= 5_722_896, "parameter budget"
+    )
     optimizer = torch.optim.AdamW(model.parameters(), weight_decay=0.01, fused=True)
     if prior is not None:
         model.load_state_dict(prior["weights"])
@@ -151,11 +190,12 @@ def update(output, seed, index, batch, epochs, total, corpus):
     running = torch.zeros((), device="cuda")
     for _ in range(epochs):
         for indices in torch.randperm(size, generator=rng).split(BATCH):
+            budget.check(start)
             step = record["step"] + 1
             progress = record["examples"] / total
             decay = max(0.0, (progress - 0.65) / 0.35)
             lr = (
-                0.00045 * min(1.0, step / 200) * (0.08 + 0.92 * (1 + math.cos(math.pi * decay)) / 2)
+                0.00035 * min(1.0, step / 150) * (0.08 + 0.92 * (1 + math.cos(math.pi * decay)) / 2)
             )
             optimizer.param_groups[0]["lr"] = lr
             optimizer.zero_grad(set_to_none=True)
@@ -168,6 +208,7 @@ def update(output, seed, index, batch, epochs, total, corpus):
             record["step"] = step
             record["examples"] += len(indices)
     torch.cuda.synchronize()
+    budget.check(start, finish=True)
     seconds = time.perf_counter() - start
     average = float(running) / (epochs * size)
     require(math.isfinite(average), "nonfinite training loss")
@@ -243,19 +284,20 @@ def train(args):
         return prepare(args)
     previous = []
     index = 0
-    total = args.count * 10
+    total = args.count * (ARRIVAL + SHUFFLED)
+    budget = Budget(args.output / "training-seconds")
 
     def run(files, epochs):
         nonlocal index
-        batch = read(files)
+        batch = read(files, min(BLOCK, args.count - index * BLOCK))
         corpus = hashlib.sha256("".join(sha for _, sha in files).encode()).hexdigest()
         for seed in SEEDS:
-            update(args.output, seed, index, batch, epochs, total, corpus)
+            update(args.output, seed, index, batch, epochs, total, corpus, budget)
         index += 1
 
     for files in blocks(args.source, args.cache, args.count, args.wait, args.prepared):
         previous.append(files)
-        run(files, 8)
+        run(files, ARRIVAL)
     if args.wait:
         while not list(args.source.glob(f"manifest-*-{args.count}.json")):
             time.sleep(5)
@@ -263,11 +305,12 @@ def train(args):
     for files in previous:
         for path, sha in files:
             require(digest(args.source / path.name) == sha, "source changed during training")
-    rng = np.random.default_rng(55)
-    for _ in range(2):
-        for block in rng.permutation(len(previous)):
-            run(previous[block], 1)
+    files = [item for block in previous for item in block]
+    batch = read(files, args.count)
+    corpus = hashlib.sha256("".join(sha for _, sha in files).encode()).hexdigest()
     for seed in SEEDS:
+        for epoch in range(SHUFFLED):
+            update(args.output, seed, index + epoch, batch, 1, total, corpus, budget)
         state = torch.load(args.output / f"state-{seed}.pt", map_location="cpu", weights_only=True)
         record = state["record"]
         require(record["examples"] == total, "incomplete training")
@@ -275,6 +318,10 @@ def train(args):
         model.load_state_dict(state["weights"])
         summary = dict(
             seed=seed,
+            resolution=128,
+            arrival_passes=ARRIVAL,
+            shuffled_passes=SHUFFLED,
+            batch_size=BATCH,
             programs=args.count,
             examples=record["examples"],
             steps=record["step"],
@@ -303,7 +350,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "cache", "output"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--count", type=int, default=100000)
+    parser.add_argument("--count", type=int, default=24000)
     parser.add_argument(
         "--wait", action="store_true", help="wait for atomic shards and sealed release"
     )

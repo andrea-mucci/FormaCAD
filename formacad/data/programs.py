@@ -24,100 +24,139 @@ HELD = (("polygon", "slot"), ("cylinder", "pocket"), ("box", "countersink"))
 SHARD = 256
 
 
-def compose(index, held=False, attempt=0):
-    """Disjoint random streams. Exclude each held pair anywhere in the operation list."""
-    rng = random.Random(f"program:v1:{held}:{index}:{attempt}")
+HOLDOUTS = tuple("-".join(pair) for pair in HELD) + ("three-kinds", "circular-five")
+MAX_ATTEMPTS = 256
+
+
+def holdouts(code):
+    """Split on the editable program, before pattern expansion."""
+    cuts = [row[0] for row in code if row[0] in program.CUTS]
+    flags = [
+        *(code[0][0] == stock and kind in cuts for stock, kind in HELD),
+        len(cuts) == len(set(cuts)) == 3,
+        ["circular", 5] in code,
+    ]
+    return tuple(label for label, flag in zip(HOLDOUTS, flags, strict=True) if flag)
+
+
+def legacy_envelope(code):
+    """Conservative superset of the three old stock families for the 15% cap."""
+    stock = code[0][0]
+    features = [row for row in code[1:-1] if row[0] not in ("yaw", *program.PATTERNS)]
+    if stock == "revolve":
+        return not features
+    return (
+        stock in ("box", "cylinder")
+        and len(features) >= 1
+        and all(
+            row[0] in ("blind", "through", "counterbore") and row[1] in ("top", "bottom")
+            for row in features
+        )
+    )
+
+
+def _cut(rng, kind, face, spans, repeat):
+    """Sample in the local face frame. The kernel rejects missed or ineffective cuts."""
+    u, v, thickness = spans
     draw = rng.uniform
-    mode = 99 if held else index % 100
-    pair = HELD[index % len(HELD)] if held else None
-    stock = (
-        pair[0]
-        if held
-        else rng.choice(("box", "cylinder"))
-        if mode < 55
-        else "revolve"
-        if mode < 70
-        else rng.choice(program.STOCK)
-    )
-    width, height = draw(54, 111), draw(20, 55)
-    length = draw(54, 100) if stock == "box" else width
-    if 35 <= mode < 55:
-        width, height = draw(86, 112), draw(16, 40)
-        length = draw(58, 100) if stock == "box" else width
-    if stock == "box":
-        ops = [[stock, width, length, height]]
-    elif stock == "cylinder":
-        ops = [[stock, width, height]]
-    elif stock == "polygon":
-        ops = [[stock, rng.randint(5, 9), width, height]]
+    span = min(u, v)
+    # Include small features even on large stock. Bias repeats towards smaller tools
+    # so multi-instance patterns can fit. Full size and depth ranges remain reachable.
+    size = 4 + (0.45 * span - 4) * rng.random() ** (2 if repeat else 1)
+    x, y = (0, 0) if rng.random() < 0.18 else (draw(-u / 2, u / 2), draw(-v / 2, v / 2))
+    if repeat and repeat[0] == "linear":
+        n = repeat[1]
+        # Draw two endpoints anywhere on the face. Keep the first endpoint canonical
+        # to avoid learning arbitrary reversals of the same line.
+        end = (draw(-u / 2, u / 2), draw(-v / 2, v / 2))
+        (x, y), (ex, ey) = sorted(((x, y), end))
+        repeat.extend([(ex - x) / (n - 1), (ey - y) / (n - 1)])
+    elif repeat:
+        radius = draw(size / 2, span / 2)
+        phase = draw(0, math.tau / repeat[1])
+        x, y = radius * math.cos(phase), radius * math.sin(phase)
+    row = [kind, face, x, y]
+    depth = draw(2, thickness)
+    if kind in ("slot", "pocket"):
+        other = draw(4, 0.45 * span)
+        if kind == "slot":
+            size, other = max(size, other), min(size, other)
+        row.extend([size, other, depth])
+    elif kind in ("counterbore", "countersink"):
+        pilot = draw(4, size)
+        row.extend([pilot, rng.choice((0, depth)), size, draw(0.5, depth * 0.9)])
     else:
-        height = draw(30, 64)
-        ops = [[stock, width, height, width * draw(0.40, 0.68), height * draw(0.25, 0.55)]]
-    if mode < 35:
-        diameter = min(width, length) * draw(0.22, 0.50)
-        ops.append(
-            ["blind", "top", 0, 0, diameter, height * draw(0.30, 0.75)]
-            if rng.random() < 0.5
-            else ["through", "top", 0, 0, diameter]
-        )
-    elif mode < 55:
-        count = rng.choice((2, 3))
-        for j in range(count):
-            x = -24 + j * 48 / (count - 1) + draw(-1.8, 1.8)
-            y, diameter = draw(-15, 15), draw(6, 12)
-            depth = height * draw(0.45, 0.82)
-            pos = ["top", x, y, diameter]
-            blind = rng.random() < 0.5
-            if rng.random() < 0.5:
-                ops.append(
-                    [
-                        "counterbore",
-                        *pos,
-                        depth if blind else 0,
-                        diameter + draw(3, 7),
-                        depth * draw(0.22, 0.65),
-                    ]
-                )
-            else:
-                ops.append(["blind", *pos, depth] if blind else ["through", *pos])
-    elif mode >= 70:
-        if stock != "revolve" and rng.random() < 0.17:
-            ops.append(["draft", draw(1, 5)])
-        if rng.random() < 0.20:
-            ops.append([rng.choice(program.EDGES), rng.choice(("top", "bottom")), draw(1, 4)])
-        kind = pair[1] if held else rng.choice([k for k in program.CUTS if (stock, k) not in HELD])
-        face = rng.choice(("top", "top", "top", "bottom", *program.FACES[2:]))
-        pattern = (
-            rng.choice(program.PATTERNS)
-            if face in ("top", "bottom") and rng.random() < 0.23 and stock != "revolve"
-            else None
-        )
-        x, y = draw(-5, 5), draw(-3, 3)
-        if pattern:
-            x, y = (-11, 0) if pattern == "linear" else (14, 0)
-        diameter = draw(6, 11)
-        depth = draw(8, 15)
-        row = [kind, face, x, y]
-        if kind in ("slot", "pocket"):
-            row.extend([draw(14, 19), diameter, depth])
+        row.append(size)
+        if kind != "through":
+            row.append(depth)
+    return row
+
+
+def compose(index, held=False, attempt=0):
+    """Draw independent operations subject to the grammar, split and kernel feasibility.
+
+    The number of cuts stays fixed across failed geometry attempts. Otherwise rejection
+    sampling silently over-represents unmachined stock. Held streams condition on
+    exactly one exclusion and randomize the position of its required operation.
+    """
+    group = index % len(HOLDOUTS) if held else None
+    pair = HELD[group] if held and group < len(HELD) else None
+    rng = random.Random(f"program:v2:{held}:{index}")
+    count = rng.choices(range(5), weights=(12, 30, 26, 18, 14))[0]
+    if held:
+        count = 3 if group == 3 else max(count, 1)
+    rng = random.Random(f"program:v2:{held}:{index}:{attempt}")
+    draw = rng.uniform
+    while True:
+        stock = pair[0] if pair else rng.choice(program.STOCK)
+        width, height = draw(54, 112), draw(20, 64)
+        length = draw(54, 104) if stock == "box" else width
+        if stock == "box":
+            ops = [[stock, width, length, height]]
+        elif stock == "cylinder":
+            ops = [[stock, width, height]]
+        elif stock == "polygon":
+            ops = [[stock, rng.randint(5, 9), width, height]]
         else:
-            row.append(diameter)
-            if kind in ("counterbore", "countersink"):
-                row.extend([rng.choice((depth, 0)), diameter + draw(3, 6), draw(3, 6)])
-            elif kind != "through":
-                row.append(depth)
-        ops.append(row)
-        if pattern:
-            ops.append(["linear", 2, 22, 0] if pattern == "linear" else ["circular", 3])
-        if rng.random() < 0.18:
+            ops = [[stock, width, height, width * draw(0.4, 0.75), height * draw(0.25, 0.65)]]
+        if stock != "revolve" and rng.random() < 0.24:
+            ops.append(["draft", draw(1, 5)])
+        for face in ("top", "bottom"):
+            if rng.random() < 0.22:
+                ops.append([rng.choice(program.EDGES), face, draw(1, 4)])
+        eligible = [kind for kind in program.CUTS if (stock, kind) not in HELD]
+        kinds = rng.choices(eligible, k=count)
+        required = rng.randrange(count) if count else None
+        if pair:
+            kinds[required] = pair[1]
+        if group == 3:
+            kinds = rng.sample(eligible, 3)
+        for i, kind in enumerate(kinds):
+            face = rng.choices(program.FACES, weights=(45, 15, 10, 10, 10, 10))[0]
+            if face in ("top", "bottom"):
+                spans = width, length, height
+            elif face in ("right", "left"):
+                spans = length, height, width
+            else:
+                spans = width, height, length
+            repeat = None
+            if group == 4 and i == required:
+                repeat = ["circular", 5]
+            elif rng.random() < 0.22:
+                repeat = (
+                    ["linear", rng.randint(2, 5)]
+                    if rng.random() < 0.5
+                    else ["circular", rng.choice((3, 4, 6, 7, 8))]
+                )
+            ops.append(_cut(rng, kind, face, spans, repeat))
+            if repeat:
+                ops.append(repeat)
+        if rng.random() < 0.2:
             ops.append(["yaw", draw(-15, 15)])
-    ops.append(["move", *(draw(-30, 30) for _ in range(3))])
-    present = {row[0] for row in ops}
-    require(
-        [item for item in HELD if set(item) <= present] == ([pair] if held else []),
-        "combination leaked",
-    )
-    return ops
+        ops.append(["move", *(draw(-30, 30) for _ in range(3))])
+        if holdouts(ops) != ((HOLDOUTS[group],) if held else ()):
+            continue
+        return program.validate(ops)
 
 
 def sample(index, held=False):
@@ -126,7 +165,7 @@ def sample(index, held=False):
 
 
 def _sample(index, held, temp):
-    for attempt in range(32):
+    for attempt in range(MAX_ATTEMPTS):
         recipe = compose(index, held, attempt)
         path = temp / "sample.step"
         try:
@@ -134,7 +173,7 @@ def _sample(index, held, temp):
             program.reopen(shape, path)
             return recipe, program.tessellate(shape), attempt
         except Exception:
-            if attempt == 31:
+            if attempt == MAX_ATTEMPTS - 1:
                 raise
         finally:
             path.unlink(missing_ok=True)
@@ -153,12 +192,13 @@ def _drop(mask, rate, rng):
         patch = count // 3
         if patch:
             center = rng.choice(hits)
-            dist = (hits // 64 - center // 64) ** 2 + (hits % 64 - center % 64) ** 2
+            side = plane.shape[1]
+            dist = (hits // side - center // side) ** 2 + (hits % side - center % side) ** 2
             plane.flat[hits[np.argpartition(dist, patch)[:patch]]] = False
         plane.flat[rng.choice(np.flatnonzero(plane), count - patch, replace=False)] = False
 
 
-def capture(triangles, seed, noise=None):
+def capture(triangles, seed, noise=None, resolution=64):
     sigma, rate, angle, shift = settings(seed)
     if noise is not None:
         require(0.05 <= noise <= 0.50, "invalid noise")
@@ -177,7 +217,7 @@ def capture(triangles, seed, noise=None):
     obs = dict(center_mm=center)
     frame = dict(center_mm=np.zeros(3), extent_mm=[extent] * 3)
     for sign, prefix in ((1, ""), (-1, "negative_")):
-        depth, mask, pitch = depth_views(sign * (tri - center), frame)
+        depth, mask, pitch = depth_views(sign * (tri - center), frame, resolution)
         if sign < 0:
             depth, mask = -depth[:, ::-1, ::-1], mask[:, ::-1, ::-1].copy()
         _drop(mask, rate, rng)
@@ -203,7 +243,7 @@ def _write(job):
                     dict(
                         program=json.dumps(recipe, allow_nan=False),
                         rejected=rejected,
-                        **capture(triangles, i),
+                        **capture(triangles, i, resolution=128),
                     )
                 )
         with partial.open("wb") as stream:
@@ -233,7 +273,9 @@ def verify(directory, count):
     """Audit a contiguous prefix. Exclude translation and yaw when detecting repeats."""
     seen = set()
     operations = Counter()
+    cuts, edges, repeats, pattern_counts = (Counter() for _ in range(4))
     retries = 0
+    legacy = 0
     start = 0
     while start < count:
         manifests = list(directory.glob(f"manifest-{start}-*.json"))
@@ -264,29 +306,49 @@ def verify(directory, count):
             for i, label in enumerate(labels):
                 code = program.validate(json.loads(label))
                 require(
-                    0 <= rejected[i] < 32 and code == compose(start + i, False, int(rejected[i])),
+                    0 <= rejected[i] < MAX_ATTEMPTS
+                    and code == compose(start + i, False, int(rejected[i])),
                     "changed composition",
                 )
                 require(
-                    not any(set(pair) <= {row[0] for row in code} for pair in HELD),
-                    "held pair in training",
+                    not holdouts(code),
+                    "held composition in training",
                 )
                 validate_observation({key: rows[i] for key, rows in views.items()})
+                legacy += legacy_envelope(code)
+                require(views["mask"][i].shape == (3, 128, 128), "expected 128 training grid")
                 operations.update(row[0] for row in code)
+                cuts[sum(row[0] in program.CUTS for row in code)] += 1
+                edges[sum(row[0] in program.EDGES for row in code)] += 1
+                patterns = [row for row in code if row[0] in program.PATTERNS]
+                repeats[len(patterns)] += 1
+                pattern_counts.update(f"{row[0]}-{row[1]}" for row in patterns)
                 signature = json.dumps([row for row in code if row[0] not in ("move", "yaw")])
                 digest = hashlib.sha256(signature.encode()).digest()
                 require(digest not in seen, "duplicate program modulo placement")
                 seen.add(digest)
             start += entry["count"]
     require(start == count, "unexpected release size")
-    return dict(valid=start, rejected=retries, operations=dict(operations), held_pair_leaks=0)
+    require(100 * legacy <= 15 * count, "legacy family cap exceeded")
+    return dict(
+        valid=start,
+        rejected=retries,
+        operations=dict(operations),
+        cuts_per_design=dict(cuts),
+        edges_per_design=dict(edges),
+        patterns_per_design=dict(repeats),
+        pattern_counts=dict(pattern_counts),
+        legacy_upper_bound=legacy,
+        held_pair_leaks=0,
+        held_composition_leaks=0,
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--start", type=int, default=0)
-    parser.add_argument("--count", type=int, default=100000)
+    parser.add_argument("--count", type=int, default=24000)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument(
         "--verify", action="store_true", help="verify a prefix of --count training rows"

@@ -1,201 +1,110 @@
-"""Six-view program decoder. Exact scalar values bypass the learned embedding.
+"""One six-view image transformer with bipartite set supervision.
 
-Parallel queries describe typed operation slots. Unused optional slots emit a
-null operation. This bounded language permits three independent cuts, one edge
-modifier and one pattern. Execution and refinement remain explicit caller steps.
+Each camera gets 64 spatial tokens. A learned center score initializes eight
+cut queries. Every query carries its own repeat and can move away from its
+initial cell. No connected-component detector or cut classifier is external.
 """
 
 import numpy as np
-from scipy import ndimage
+from scipy.optimize import linear_sum_assignment
 import torch
 from torch import nn
-from torch.nn import functional as functional
+from torch.nn import functional as F
 
 from formacad.data import camera
-from formacad.kernel.program import CUTS, FACES, SPEC
+from formacad.kernel.program import CUTS, FACES, SPEC, STOCK, EDGES, PATTERNS
 from formacad.models import checkpoint
 
-VERSION = "six-view-program-v1"
-
+VERSION = "six-view-program-v2"
+GRID = 8
+VIEWS = 6
+NCUT = 8
+# One cut and its repeat always move together in the assignment.
 SLOTS = (
-    ("box", "cylinder", "polygon", "revolve"),
+    STOCK,
     ("", "draft"),
-    ("", "fillet", "chamfer"),
-    *(("", *CUTS),) * 3,
-    ("", "linear", "circular"),
+    ("", *EDGES),
+    ("", *EDGES),
     ("", "yaw"),
     ("move",),
+    *(("", *CUTS),) * NCUT,
+    *(("", *PATTERNS),) * NCUT,
 )
+CUT = slice(6, 6 + NCUT)
+REPEAT = slice(6 + NCUT, 6 + 2 * NCUT)
 OPS = tuple(dict.fromkeys(op for slot in SLOTS for op in slot))
-ARGS = 8
-WIDTH = 256
-COUNT = 16
-TOKENS = 160
-REQUEST = 48
-AVAILABLE = 8
-RULER = np.arange(-22, 66, dtype=float)
+NULL = OPS.index("")
+ARGS, COUNT, WIDTH = 8, 16, 240
+REQUEST, AVAILABLE, TOKENS = 48, 8, 20
+REGRESS = TOKENS
+# Camera order +X,+Y,+Z,-X,-Y,-Z. Local coordinates on Y faces use X,Z.
+SIDE = np.array([2, 5, 0, 3, 4, 1])
+AXES = np.array([[1, 2], [0, 2], [0, 1]] * 2)
+XY = np.array(
+    [[(x + 0.5 - GRID / 2, y + 0.5 - GRID / 2) for y in range(GRID) for x in range(GRID)]] * 6
+)
+XY[[1, 4]] = XY[[1, 4], :, ::-1]
 assert set(OPS) == {"", *SPEC} and max(map(len, SPEC.values())) <= ARGS
-
-
-def _regions(depth, valid, back, pitch, offset, span, axis):
-    """Generic 2-D component moments and two depth strata, ordered left to right.
-
-    These noisy observations do not assert any operation or recover hidden
-    material. Edge returns and skew can contaminate or erase small regions.
-    """
-    closed = ndimage.binary_closing(valid | back, iterations=2)
-    inside = ndimage.binary_fill_holes(closed)
-    footprint = ndimage.binary_erosion(inside, iterations=2)
-    if axis == 2:
-        near = np.percentile(depth[valid], 75)
-    else:
-        # Estimate local vertical support on a curved side instead of treating
-        # the entire exterior curvature as a recess.
-        near = np.max(np.where(valid, depth, -np.inf), axis=axis, keepdims=True)
-    gap = near - depth
-    low = gap > max(1.8, min(3.0, span * 0.065))
-    # Require neighboring missing rays. Single dropouts do not mark openings.
-    empty = ~valid & ~back
-    hole = empty & (ndimage.uniform_filter(empty.astype(float), 3) > 0.3)
-    field = footprint & (hole | (valid & low))
-    labels, _ = ndimage.label(ndimage.binary_closing(field))
-    areas = np.bincount(labels.ravel())[1:]
-    regions = []
-    border = footprint & ~ndimage.binary_erosion(footprint)
-    # Prefer enclosed components over peripheral strips on curved surfaces.
-    touched = set(np.unique(labels[border]))
-    order = sorted(np.argsort(-areas)[:6], key=lambda i: i + 1 in touched)
-    interior_exists = any(i + 1 not in touched and areas[i] >= 5 for i in order)
-    for index in order:
-        if areas[index] < 4 or len(regions) == 3 or (interior_exists and index + 1 in touched):
-            continue
-        region = labels == index + 1
-        y, x = np.where(region)
-        projected = np.array([x, y])
-        position = (projected.mean(1) - 31.5) * pitch - offset
-        span_xy = (np.ptp(projected, axis=1) + 1) * pitch
-        if axis == 1:
-            position, span_xy = position[::-1], span_xy[::-1]
-        values = gap[region & valid & low]
-        quantiles = (
-            np.percentile(values, [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95])
-            if len(values)
-            else np.zeros(11)
-        )
-        shallow, deep = quantiles[[2, 8]]
-        missing = region & hole
-        inner = (gap > (shallow + deep) / 2) & valid if deep - shallow > 2 else valid
-        if missing.sum() >= max(4, 0.12 * len(x)):
-            inner = missing
-            deep = 0.0
-        diameter = 2 * pitch / np.sqrt(np.pi)
-        outer = diameter * np.sqrt(len(x))
-        interior = diameter * np.sqrt((region & inner).sum())
-        # Local shape and relief statistics deliberately omit stock identity.
-        # A shared learned cut classifier can reuse these across unseen stocks.
-        aspect = max(span_xy) / min(span_xy)
-        fill = len(x) * pitch**2 / np.prod(span_xy)
-        radial = np.hypot(x - x.mean(), y - y.mean()) * pitch / max(outer, 0.1)
-        projected_radius = np.percentile(radial, [50, 80, 95])
-        profile = quantiles / max(float(quantiles[-1]), 1.0)
-        standardized = (projected - projected.mean(1, keepdims=True)) / np.maximum(
-            projected.std(1, keepdims=True), 0.5
-        )
-        features = [
-            min(aspect, 5),
-            fill,
-            missing.sum() / len(x),
-            len(values) / len(x),
-            interior / outer,
-            outer / 20,
-            shallow / 12,
-            deep / 12,
-            *projected_radius,
-            *profile,
-            np.std(profile),
-            np.max(np.diff(profile)),
-            *np.mean(standardized**4, axis=1),
-            np.mean(np.prod(standardized**2, axis=0)),
-            np.mean(np.min(abs(standardized), axis=0) > 1),
-        ]
-        regions.append(([*position, *span_xy, outer, interior, shallow, deep], features))
-    crest = valid & ~low
-    loss = valid.sum() / max(inside.sum(), 1)
-    high_width = 2 * pitch * np.sqrt(crest.sum() / (np.pi * max(loss, 0.5)))
-    lower = span - np.median(gap[valid & low]) if (valid & low).any() else 0.0
-    return high_width, lower, regions
 
 
 def _input(views, request="", measurements=()):
     spans, center = camera.measure(views)
-    pitch = float(views["pitch_mm"])
-    relative = center - views["center_mm"]
     if "negative_mask" not in views:
         raise ValueError("six registered views required")
+    relative = center - views["center_mm"]
     supplied = np.asarray(measurements, dtype=float)
     if supplied.ndim != 1 or supplied.size > AVAILABLE or not np.isfinite(supplied).all():
         raise ValueError("expected up to eight finite measurements")
     text = request.encode("utf-8")
     if len(text) > REQUEST:
         raise ValueError("request hint exceeds 48 UTF-8 bytes")
-    hints = np.zeros(REQUEST, dtype=np.int16)
-    hints[: len(text)] = np.frombuffer(text, np.uint8).astype(np.int16) + 1
+    hints = np.zeros(REQUEST, dtype=np.int64)
+    hints[: len(text)] = np.frombuffer(text, np.uint8).astype(np.int64) + 1
     depth = np.concatenate([views[p + "depth_mm"] for p in camera.VIEWS]).astype(float)
     mask = np.concatenate([views[p + "mask"] for p in camera.VIEWS])
     depth -= np.tile(relative, 2)[:, None, None]
     depth[3:] *= -1
-    lengths = np.tile(spans, 2)[:, None, None]
+    pixels = np.where(mask, np.clip(depth / np.tile(spans, 2)[:, None, None], -2, 2), np.nan)
     bank = np.full(TOKENS, np.nan)
-    bank[:8] = [0.0, *spans, *center, pitch]
-    # Three top components and one from each other view. Numeric observations
-    # alone populate these slots, even when no corresponding operation exists.
-    local = np.zeros((8, 28), dtype=np.float32)
-    cursor = 16
-    for axis in (2, 5, 0, 3, 1, 4):
-        crest, lower, regions = _regions(
-            depth[axis],
-            mask[axis],
-            mask[(axis + 3) % 6],
-            pitch,
-            relative[[(axis + 1) % 3, (axis + 2) % 3]],
-            spans[axis % 3],
-            axis % 3,
-        )
-        if axis == 2:
-            bank[8:10] = crest, lower
-        limit = 3 if axis == 2 else 1
-        for index, (region, features) in enumerate(sorted(regions[:limit])):
-            local[(cursor - 16) // 8 + index] = features
-            bank[cursor + 8 * index : cursor + 8 * (index + 1)] = region
-        cursor += 8 * limit
-    bank[10:16] = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
-    # A signed pitch ruler gives the decoder fallback pointers for unobserved
-    # spans. Small angular candidates use the same scalar vocabulary.
-    bank[64:-AVAILABLE] = RULER * pitch
-    bank[-AVAILABLE:][: len(supplied)] = supplied
-    pixels = np.where(mask, np.clip(depth / lengths, -2, 2), np.nan)
-    return pixels.astype(np.float16), bank, hints, local
+    bank[:12] = [0, *spans, *center, float(views["pitch_mm"]), depth.shape[-1], *relative]
+    bank[12 : 12 + len(supplied)] = supplied
+    cell = bank[7] * bank[8] / GRID
+    anchors = (XY - relative[AXES][:, None, :] / cell).reshape(-1, 2)
+    return pixels.astype(np.float16), bank, hints, anchors.astype(np.float32)
 
 
 def measure(views):
-    """Return the camera pointer bank. NaNs indicate unavailable pointers."""
     return _input(views)[1]
 
 
+def _scale(field, bank):
+    # A grid unit is resolution/GRID pixels. Convert to mm only via observed pitch.
+    return 5.0 if field == "angle" else bank[7] * bank[8] / GRID
+
+
 def _targets(rows, bank):
-    """Encode a bounded program for teacher supervision. No target enters the input."""
-    labels = np.full((len(SLOTS), 3 + ARGS), -1, np.int64)
-    occupied = set()
-    for i, slot in enumerate(SLOTS):
-        if "" in slot:
-            labels[i, 0] = OPS.index("")
+    """Operation, face, count, pointer sources, continuous targets in grid units."""
+    labels = np.full((len(SLOTS), 3 + 2 * ARGS), -1, np.float32)
+    labels[:, 0] = NULL
+    cuts = 0
+    previous = None
     for op, *args in rows:
-        slot = next(
-            (i for i, allowed in enumerate(SLOTS) if op in allowed and i not in occupied), None
-        )
-        if slot is None:
+        if op in CUTS:
+            if cuts >= NCUT:
+                raise ValueError("outside decoder operation budget")
+            slot = CUT.start + cuts
+            cuts += 1
+        elif op in PATTERNS:
+            if previous not in CUTS:
+                raise ValueError("repeat requires cut")
+            slot = REPEAT.start + cuts - 1
+        elif op in EDGES:
+            slot = 2 + FACES.index(args[0])
+        else:
+            slot = next(i for i, allowed in enumerate(SLOTS) if op in allowed)
+        if labels[slot, 0] != NULL or op not in SLOTS[slot]:
             raise ValueError("outside decoder operation budget")
-        occupied.add(slot)
+        previous = op
         labels[slot, 0] = OPS.index(op)
         for j, (field, value) in enumerate(zip(SPEC[op], args, strict=True)):
             if field == "face":
@@ -205,225 +114,310 @@ def _targets(rows, bank):
                     raise ValueError("count outside vocabulary")
                 labels[slot, 2] = value
             else:
-                # Prefer repeatable measurement sources to accidental near-ties.
-                # Anchors are supervision only. Inference must select each pointer.
-                preferred = {}
+                source = REGRESS
                 if op == "move":
-                    preferred = dict(x=4, y=5, z=6)
-                elif slot == 0:
-                    preferred = dict(width=1, length=2, height=3, upper_diameter=8, lower_height=9)
-                elif op in CUTS:
-                    start = (
-                        16 + 8 * (slot - 3) if args[0] == "top" else 32 + 8 * FACES.index(args[0])
-                    )
-                    preferred = dict(
-                        x=start,
-                        y=start + 1,
-                        width=start + 2,
-                        length=start + 3,
-                        diameter=start + (5 if op in ("counterbore", "countersink") else 4),
-                        mouth=start + 4,
-                        shoulder=start + 6,
-                        depth=start + 7,
-                    )
-                error = abs(bank - value)
-                error[64:-AVAILABLE] += 0.35
-                if field in preferred:
-                    error[preferred[field]] -= 2.0
-                error[-AVAILABLE:] -= np.where(error[-AVAILABLE:] < 1e-7, 3.0, 0.0)
-                labels[slot, 3 + j] = 0 if value == 0 else np.nanargmin(error)
-    if min(labels[:, 0]) < 0:
+                    source = {"x": 4, "y": 5, "z": 6}[field]
+                elif op in STOCK:
+                    source = {"width": 1, "length": 2, "height": 3}.get(field, REGRESS)
+                elif value == 0:
+                    source = 0
+                matches = np.flatnonzero(bank[12:] == value)
+                if len(matches) and field != "angle":
+                    source = 12 + matches[0]
+                labels[slot, 3 + j] = source
+                labels[slot, 3 + ARGS + j] = value / _scale(field, bank)
+    if NULL in labels[[0, 5], 0]:
         raise ValueError("missing stock or placement")
     return labels
 
 
-class Program(nn.Module):
-    """Shared patch encoder and parallel transformer decoder with a copy head."""
+def _conv(source, target, stride):
+    return [nn.Conv2d(source, target, 3, stride, 1, bias=False), nn.BatchNorm2d(target), nn.SiLU()]
 
-    def __init__(self):
+
+class Program(nn.Module):
+    """Shared CNN, global context encoder and spatial cross-attention decoder."""
+
+    def __init__(self, resolution=None):
         super().__init__()
+        if resolution not in (None, 64, 128):
+            raise ValueError("expected 64 or 128")
+        self.resolution = resolution
         self.image = nn.Sequential(
             nn.PixelUnshuffle(2),
-            nn.Conv2d(72, 64, 3, 2, 1),
-            nn.BatchNorm2d(64),
-            nn.GELU(),
-            nn.Conv2d(64, 128, 3, 2, 1),
-            nn.BatchNorm2d(128),
-            nn.GELU(),
-            nn.Conv2d(128, WIDTH, 3, 2, 1),
-            nn.BatchNorm2d(WIDTH),
-            nn.GELU(),
+            *_conv(12, 32, 2),
+            *_conv(32, 64, 2),
+            *_conv(64, 64, 1),
+            *_conv(64, 128, 2),
+            *_conv(128, 128, 1),
         )
-        self.bytes = nn.Embedding(257, 32, padding_idx=0)
-        self.text = nn.Conv1d(32, WIDTH, 3, padding=1)
-        self.numbers = nn.Linear(24, WIDTH)
-        self.position = nn.Parameter(torch.randn(16 + TOKENS // 8 + 1 + 8, WIDTH) * 0.1)
-        self.queries = nn.Parameter(torch.randn(len(SLOTS), WIDTH) * 0.3)
+        self.project = nn.Linear(128, WIDTH)
+        self.view = nn.Parameter(torch.randn(6, 1, WIDTH) * 0.15)
+        self.grid = nn.Parameter(torch.randn(1, GRID**2, WIDTH) * 0.08)
+        self.coord = nn.Linear(2, WIDTH)
+        self.bytes = nn.Embedding(257, WIDTH, padding_idx=0)
+        self.numbers = nn.Linear(2, WIDTH)
+        self.source = nn.Parameter(torch.randn(TOKENS + 1, WIDTH) * 0.25)
+        self.queries = nn.Parameter(torch.randn(len(SLOTS), WIDTH) * 0.22)
         self.encoder = nn.TransformerEncoder(
-            nn.TransformerEncoderLayer(WIDTH, 4, 768, 0.0, "gelu", batch_first=True),
-            2,
+            nn.TransformerEncoderLayer(WIDTH, 4, 672, 0.0, "gelu", batch_first=True),
+            1,
             enable_nested_tensor=False,
         )
         self.decoder = nn.TransformerDecoder(
-            nn.TransformerDecoderLayer(WIDTH, 4, 768, 0.0, "gelu", batch_first=True), 4
+            nn.TransformerDecoderLayer(WIDTH, 4, 672, 0.0, "gelu", batch_first=True), 5
         )
+        self.center = nn.Sequential(nn.Linear(WIDTH, 96), nn.SiLU(), nn.Linear(96, 1))
+        nn.init.constant_(self.center[-1].bias, -2.4)
+        self.proposal_score = nn.Linear(1, WIDTH)
+        self.residual = nn.Sequential(nn.LayerNorm(WIDTH), nn.Linear(WIDTH, WIDTH))
         self.operation = nn.Linear(WIDTH, len(OPS))
-        self.local = nn.Sequential(nn.Linear(28, 128), nn.GELU(), nn.Linear(128, WIDTH), nn.GELU())
-        self.cut_type = nn.Linear(WIDTH, len(CUTS))
-        self.face_condition = nn.Embedding(len(FACES), WIDTH)
-        self.condition = nn.Embedding(len(OPS), WIDTH)
         self.category = nn.Linear(WIDTH, len(FACES) + COUNT)
+        self.condition = nn.Embedding(len(OPS), WIDTH)
+        self.keys = nn.Linear(WIDTH, 32)
         self.pointer = nn.Sequential(
             nn.Linear(WIDTH, WIDTH), nn.GELU(), nn.Linear(WIDTH, ARGS * 32)
         )
-        self.keys = nn.Linear(WIDTH, 8 * 32)
+        self.regression = nn.Sequential(nn.Linear(WIDTH, 384), nn.GELU(), nn.Linear(384, ARGS))
         self.register_buffer(
             "forbidden",
             torch.tensor([[op not in slot for op in OPS] for slot in SLOTS]),
             persistent=False,
         )
+        self.register_buffer(
+            "sides", torch.tensor(SIDE).repeat_interleave(GRID**2), persistent=False
+        )
 
-    def forward(self, pixels, values, hints, local, teacher=None):
+    def images(self, pixels, values, anchors):
+        n, views, height, width = pixels.shape
+        if (
+            views != VIEWS
+            or height != width
+            or height not in (64, 128)
+            or self.resolution not in (None, height)
+        ):
+            raise ValueError("unexpected view resolution")
         mask = torch.isfinite(pixels)
         depth = pixels.float().nan_to_num()
         lengths = values[:, 1:4].repeat(1, 2)[:, :, None, None]
         relief = torch.where(mask, ((0.5 - depth) * lengths / 5).clamp(-1, 1), 0.0)
-        patches = self.image(torch.cat([depth, mask, relief], 1)).flatten(2).transpose(1, 2)
+        # Camera is part of the batch, never a convolution channel.
+        planes = torch.stack([depth, mask, relief], 2).flatten(0, 1)
+        if height == 64:
+            planes = F.interpolate(planes, scale_factor=2, mode="nearest")
+        encoded = self.image(planes).flatten(2).transpose(1, 2)
+        spatial = self.project(encoded).reshape(n, VIEWS, GRID**2, WIDTH) + self.view + self.grid
+        return spatial.flatten(1, 2) + self.coord(anchors / GRID)
+
+    def forward(self, pixels, values, hints, anchors):
+        size = len(values)
+        patches = self.images(pixels, values, anchors)
         valid = torch.isfinite(values)
-        scalar = values.nan_to_num()
-        features = torch.stack(
-            [scalar / 50, torch.sign(scalar) * torch.log1p(abs(scalar)) / 4, valid], -1
+        numbers = (
+            self.numbers(torch.stack([values.nan_to_num() / 50, valid], -1)) + self.source[:-1]
         )
-        numeric = self.numbers(features.reshape(-1, TOKENS // 8, 24))
-        text = self.text(self.bytes(hints).transpose(1, 2)).amax(2, keepdim=True).transpose(1, 2)
-        regions = self.local(local)
-        memory = self.encoder(torch.cat([patches, numeric, regions, text], 1) + self.position)
-        hidden = self.decoder(self.queries.expand(len(values), -1, -1), memory)
-        ops = self.operation(hidden).masked_fill(self.forbidden, -1e4)
+        context = torch.cat(
+            [
+                patches.reshape(size, VIEWS, -1, WIDTH).mean(2),
+                numbers,
+                self.bytes(hints).sum(1, keepdim=True) / 4,
+            ],
+            1,
+        )
+        context = self.encoder(context)
+        scores = self.center(patches + context[:, :VIEWS].repeat_interleave(GRID**2, 1)).squeeze(-1)
+        top = scores.topk(NCUT, dim=1).indices
+        batch = torch.arange(size, device=values.device)[:, None]
+        selected = patches[batch, top] + self.proposal_score(scores[batch, top, None])
+        initial = torch.cat([context[:, :6], selected, selected], 1) + self.queries
+        hidden = self.decoder(initial, torch.cat([patches, context], 1)) + self.residual(initial)
+        op = self.operation(hidden).masked_fill(self.forbidden, -1e4)
         face, count = self.category(hidden).split([len(FACES), COUNT], -1)
-        side = face.argmax(-1) if teacher is None else teacher[:, :, 1].clamp_min(0)
-        # Factor presence, location and local cut type. The shared regional
-        # logits never condition on stock. Supervision supplies face only
-        # during training. At inference the decoder selects it from the views.
-        chosen = side[:, 3:6]
-        index = torch.where(chosen == 0, torch.arange(3, device=chosen.device), chosen + 2)
-        local_logits = self.cut_type(regions).gather(1, index[..., None].expand(-1, -1, len(CUTS)))
-        begin = OPS.index(CUTS[0])
-        cut_logits = ops[:, 3:6, begin : begin + len(CUTS)]
-        gated = cut_logits.logsumexp(-1, keepdim=True) + local_logits.log_softmax(-1)
-        ops = ops.clone()
-        ops[:, 3:6, begin : begin + len(CUTS)] = gated
-        selected = ops.argmax(-1) if teacher is None else teacher[:, :, 0]
-        side = torch.where(
-            (torch.arange(len(SLOTS), device=side.device)[None, :] >= 2)
-            & (torch.arange(len(SLOTS), device=side.device)[None, :] <= 5),
-            side,
-            0,
+        face = face.clone()
+        face[:, CUT] += 3 * F.one_hot(self.sides[top], len(FACES))
+        # Include an explicit regression choice even if every pointer is legal.
+        keys = self.keys(
+            torch.cat([context[:, 6 : 6 + TOKENS], self.source[-1:].expand(size, 1, -1)], 1)
         )
-        hidden = hidden + self.condition(selected) + self.face_condition(side)
-        keys = self.keys(memory[:, 16 : 16 + TOKENS // 8]).reshape(-1, TOKENS, 32)
-        query = self.pointer(hidden).reshape(len(values), -1, 32)
-        logits = (
-            torch.bmm(query, keys.transpose(1, 2)).reshape(-1, len(SLOTS), ARGS, TOKENS) / 32**0.5
-        )
-        return ops, face, count, logits.masked_fill(~valid[:, None, None, :], -1e4)
+        offset = anchors[batch, top]
+        return op, face, count, hidden, keys, offset, scores, top
+
+    def numbers_for(self, outputs, values, operations):
+        _, _, _, hidden, keys, offset, _, _ = outputs
+        conditional = hidden + self.condition(operations)
+        query = self.pointer(conditional).reshape(len(values), -1, 32)
+        pointers = (query @ keys.transpose(1, 2)).reshape(
+            len(values), len(SLOTS), ARGS, -1
+        ) / 32**0.5
+        mask = F.pad(torch.isfinite(values), (0, 1), value=True)
+        # Camera metadata is context only.
+        mask[:, 7:12] = False
+        regression = self.regression(conditional)
+        regression[:, CUT, 1:3] += offset
+        return pointers.masked_fill(~mask[:, None, None], -1e4), regression
 
 
-def loss(model, pixels, values, hints, local, labels):
-    op, face, count, points = model(pixels, values, hints, local, labels)
+@torch.no_grad()
+def _match(outputs, anchors, labels, sides):
+    """Assign cuts and attached repeats jointly. Also supervise dense proposals.
 
-    def ce(logits, target):
-        return functional.cross_entropy(
-            logits.flatten(0, -2), target.flatten(), ignore_index=-1, reduction="sum"
+    Hungarian matching on the full grid assigns unique foreground cells even
+    when two centers fall into the same cell. Decoder matching uses only the
+    eight predicted proposals, with extra cost for wrong operation and face.
+    """
+    op, face, _, _, _, _, scores, top = outputs
+    target = labels[:, CUT]
+    distance = torch.cdist(anchors, target[:, :, 3 + ARGS + 1 : 3 + ARGS + 3])
+    cost = distance + 4 * (sides[None, :, None] != target[:, None, :, 1])
+    reduced = cost.gather(1, top[:, :, None].expand(-1, -1, NCUT))
+    reduced -= op[:, CUT].softmax(-1).gather(2, target[:, None, :, 0].long().expand(-1, NCUT, -1))
+    reduced -= (
+        face[:, CUT]
+        .softmax(-1)
+        .gather(2, target[:, None, :, 1].long().clamp_min(0).expand(-1, NCUT, -1))
+    )
+    packed = torch.cat([cost, reduced, target[:, None, :, 0]], 1).cpu().numpy()
+    dense = np.zeros(scores.shape, np.float32)
+    order = np.tile(np.arange(len(SLOTS)), (len(labels), 1))
+    cells = scores.shape[1]
+    for i, item in enumerate(packed):
+        active = item[-1] != NULL
+        if active.any():
+            indices, _ = linear_sum_assignment(item[:cells, active])
+            dense[i, indices] = 1
+            rows, cols = linear_sum_assignment(item[cells:-1, active])
+            assignment = np.empty(NCUT, int)
+            assignment[rows] = np.flatnonzero(active)[cols]
+            remaining = np.ones(NCUT, bool)
+            remaining[rows] = False
+            assignment[remaining] = np.flatnonzero(~active)
+            for group in (CUT, REPEAT):
+                order[i, group] = group.start + assignment
+    batch = torch.arange(len(labels), device=labels.device)[:, None]
+    return labels[batch, torch.as_tensor(order, device=labels.device)], torch.as_tensor(
+        dense, device=labels.device
+    )
+
+
+def loss(model, pixels, values, hints, anchors, labels):
+    outputs = model(pixels, values, hints, anchors)
+    op, face, count, _, _, _, scores, _ = outputs
+    matched, dense = _match(outputs, anchors, labels, model.sides)
+    operations = matched[:, :, 0].long()
+    pointers, regression = model.numbers_for(outputs, values, operations)
+    sources = matched[:, :, 3 : 3 + ARGS].long()
+
+    def ce(logits, target, weights=None):
+        return F.cross_entropy(
+            logits.flatten(0, -2),
+            target.long().flatten(),
+            weight=weights,
+            ignore_index=-1,
+            reduction="sum",
         ) / (target >= 0).sum().clamp_min(1)
 
-    # Rare cut kinds get additional weight. All terms optimize one joint model.
-    target = labels[:, 3:6, 0]
-    rare = torch.isin(
-        target,
-        torch.tensor(
-            [OPS.index(k) for k in ("point", "pocket", "slot", "countersink")], device=target.device
-        ),
-    )
+    focus = (dense - scores.sigmoid()).square()
+    centers = (
+        focus * F.binary_cross_entropy_with_logits(scores, dense, reduction="none")
+    ).sum() / dense.sum().clamp_min(len(labels))
+    weights = op.new_ones(len(OPS))
+    weights[NULL] = 0.25
+    active = sources == REGRESS
+    errors = F.smooth_l1_loss(regression, matched[:, :, 3 + ARGS :], reduction="none", beta=0.15)
+    numeric = (errors * active).sum() / active.sum().clamp_min(1)
     return (
-        2 * ce(op, labels[:, :, 0])
-        + 0.08 * ce(op[:, 3:6], torch.where(rare, target, -1))
-        + 0.3 * ce(face, labels[:, :, 1])
-        + 0.12 * ce(count, labels[:, :, 2])
-        + ce(points, labels[:, :, 3:])
+        ce(op[:, :6], operations[:, :6])
+        + 3 * ce(op[:, CUT], operations[:, CUT], weights)
+        + 2
+        * ce(
+            op[:, REPEAT],
+            operations[:, REPEAT].masked_fill(operations[:, CUT] == NULL, -1),
+            weights,
+        )
+        + 0.6 * ce(face[:, CUT], matched[:, CUT, 1])
+        + 0.4 * ce(count, matched[:, :, 2])
+        + ce(pointers, sources)
+        + numeric
+        + 0.4 * centers
     )
 
 
 def decode(outputs, bank):
-    operation, face, count, pointers = outputs
+    operation, face, count, pointers, regression = outputs
     result = []
-    positive = bank[np.isfinite(bank) & (bank > 0)]
-    if not len(positive):
-        raise ValueError("no positive measurements")
-    for i, index in enumerate(operation.argmax(-1)):
-        op = OPS[index]
-        if not op:
+    active = False
+    for i in (
+        0,
+        1,
+        2,
+        3,
+        *(j for k in range(NCUT) for j in (CUT.start + k, REPEAT.start + k)),
+        4,
+        5,
+    ):
+        op = OPS[operation[i].argmax()]
+        if CUT.start <= i < CUT.stop:
+            active = bool(op)
+        if (
+            not op
+            or (i >= REPEAT.start and not active)
+            or (op == "draft" and result[0][0] == "revolve")
+        ):
             continue
         row = [op]
         for j, field in enumerate(SPEC[op]):
             if field == "face":
-                row.append(FACES[face[i].argmax()])
+                row.append(FACES[i - 2 if op in EDGES else face[i].argmax()])
             elif field == "count":
-                minimum = 3 if op == "polygon" else 2
+                minimum = 3 if op in ("polygon", "circular") else 2
                 row.append(int(count[i, minimum:].argmax() + minimum))
             else:
                 legal = np.isfinite(bank)
-                if field not in ("x", "y", "z", "dx", "dy", "angle"):
-                    legal &= (
-                        bank >= 0
-                        if field == "depth" and op in ("counterbore", "countersink")
-                        else bank > 0
-                    )
+                legal[7:12] = False
+                signed = field in ("x", "y", "z", "dx", "dy", "angle")
+                pilot = field == "depth" and op in ("counterbore", "countersink")
+                if not signed:
+                    legal &= bank >= 0 if pilot else bank > 0
+                source = np.where(np.r_[legal, True], pointers[i, j], -np.inf).argmax()
+                value = float(
+                    bank[source] if source != REGRESS else regression[i, j] * _scale(field, bank)
+                )
                 if field == "angle":
-                    legal &= (abs(bank) <= 15) & (bank != 0)
-                # Leave at least one legal pointer for dependent dimensions.
-                if (op == "revolve" and field in ("width", "height")) or (
-                    op == "slot" and field == "width"
-                ):
-                    legal &= bank > positive.min()
-                if op in ("counterbore", "countersink"):
-                    if field == "diameter":
-                        legal &= bank < positive.max()
-                    if field == "depth":
-                        legal &= (bank == 0) | (bank > positive.min())
+                    value = float(np.clip(value, -15, 15)) or 0.001
+                elif not signed and not (pilot and source != REGRESS and value == 0):
+                    value = max(value, 0.01)
                 if field == "upper_diameter":
-                    legal &= bank < row[1]
+                    value = min(value, row[1] * 0.99)
                 if field == "lower_height":
-                    legal &= bank < row[2]
+                    value = min(value, row[2] * 0.99)
                 if field == "mouth":
-                    legal &= bank > row[4]
+                    value = max(value, row[4] + 0.01)
                 if field == "shoulder" and row[5]:
-                    legal &= bank < row[5]
-                if op == "slot" and field == "length":
-                    legal &= bank < row[4]
-                if not legal.any():
-                    raise ValueError("no legal measurement token")
-                row.append(float(bank[np.where(legal, pointers[i, j], -np.inf).argmax()]))
+                    value = min(value, row[5] * 0.99)
+                if field == "length" and op == "slot":
+                    value = min(value, row[4] * 0.99)
+                row.append(value)
         result.append(row)
     return result
 
 
 @torch.inference_mode()
 def predict(model, views, request="", measurements=()):
-    pixels, bank, hints, local = _input(views, request, measurements)
+    pixels, bank, hints, anchors = _input(views, request, measurements)
     device = next(model.parameters()).device
     batch = [
         torch.as_tensor(item, device=device, dtype=dtype).unsqueeze(0)
         for item, dtype in zip(
-            (pixels, bank, hints, local),
+            (pixels, bank, hints, anchors),
             (torch.float32, torch.float32, torch.long, torch.float32),
             strict=True,
         )
     ]
     outputs = model(*batch)
-    if not all(torch.isfinite(item).all() for item in outputs):
+    decoded = (*outputs[:3], *model.numbers_for(outputs, batch[1], outputs[0].argmax(-1)))
+    if not all(torch.isfinite(item).all() for item in decoded):
         raise ValueError("nonfinite model prediction")
-    return decode([item[0].cpu().numpy() for item in outputs], bank)
+    return decode([item[0].cpu().numpy() for item in decoded], bank)
 
 
 def load(path, device="cpu"):

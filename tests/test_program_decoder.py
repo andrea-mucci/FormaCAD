@@ -7,8 +7,8 @@ import torch
 
 from formacad.data import programs
 from formacad.kernel import program as kernel
-from formacad.models import program
-from scripts import train_program
+from archive.program55 import program
+from archive.program55 import train_program
 
 
 class ProgramDecoder(unittest.TestCase):

@@ -49,10 +49,13 @@ def validate_observation(obs):
         or pitch <= 0
     ):
         raise ValueError("invalid camera")
+    shape = np.shape(obs["depth_mm"])
+    if shape not in ((3, 64, 64), (3, 128, 128)):
+        raise ValueError("invalid masked depth")
     for prefix in VIEWS if extra <= obs.keys() else ("",):
         depth, mask = map(np.asarray, (obs[prefix + "depth_mm"], obs[prefix + "mask"]))
         if (
-            depth.shape != (3, 64, 64)
+            depth.shape != shape
             or mask.shape != depth.shape
             or mask.dtype.kind != "b"
             or depth.dtype.kind not in "iuf"
@@ -88,7 +91,7 @@ def _silhouette(mask, pitch, axis):
     # outside the first hit in each occupied scanline. The median resists dropout.
     view = (1, 0, 0)[axis]
     rows = mask[view] if axis == (view + 1) % 3 else mask[view].T
-    return (np.median(rows[rows.any(axis=1)].argmax(axis=1)) - 32) * pitch
+    return (np.median(rows[rows.any(axis=1)].argmax(axis=1)) - rows.shape[1] / 2) * pitch
 
 
 def measure(obs):
@@ -112,7 +115,7 @@ def measure(obs):
 
 def validate_axial(obs):
     """Validate the historical three-view contract with 512 oriented samples."""
-    if set(obs) != set(SHAPES):
+    if set(obs) != set(SHAPES) or np.shape(obs["depth_mm"]) != SHAPES["depth_mm"]:
         raise ValueError("invalid axial fields")
     validate_observation(obs)
     for key in ("points_mm", "normals"):
@@ -138,8 +141,12 @@ def _array(data, key):
     if version not in readers:
         raise ValueError("unsupported camera array format")
     shape, _, dtype = readers[version](stream)
+    field = key.removeprefix("negative_")
+    permitted = [SHAPES[field]]
+    if field in ("depth_mm", "mask"):
+        permitted.append((3, 128, 128))
     if (
-        shape != SHAPES[key.removeprefix("negative_")]
+        shape not in permitted
         or dtype.kind not in "biuf"
         or len(data) - stream.tell() != int(np.prod(shape)) * dtype.itemsize
     ):
@@ -169,10 +176,12 @@ def _read(path, *, allowed, selected):
             }
 
 
-def read_observation(path):
-    """Read three or six depth views. Ignore optional historical surface samples."""
+def read_observation(path, *, allow_high_resolution=False):
+    """Keep fixed-grid legacy consumers on 64². Only resolution-aware callers opt in."""
     obs = _read(path, allowed=set(CAMERA_FIELDS) | set(SHAPES), selected=CAMERA_FIELDS)
     validate_observation(obs)
+    if not allow_high_resolution and obs["depth_mm"].shape != SHAPES["depth_mm"]:
+        raise ValueError("expected legacy camera grid")
     return obs
 
 
@@ -184,6 +193,8 @@ def read_axial(path, *, rays_only=False):
     obs = _read(path, allowed=keys, selected=keys)
     if rays_only:
         validate_observation(obs)
+        if obs["depth_mm"].shape != SHAPES["depth_mm"]:
+            raise ValueError("expected legacy camera grid")
         obs = visible_samples.from_rays(obs, 4404)
     validate_axial(obs)
     return obs

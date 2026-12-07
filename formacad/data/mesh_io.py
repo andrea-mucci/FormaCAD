@@ -163,26 +163,27 @@ def inspect(tri, *, limit=MAX_FACES):
     return meta, cross / double[:, None], double / double.sum()
 
 
-def depth_views(tri, meta):
+def depth_views(tri, meta, resolution=SIDE):
     """Frontmost signed distance from box center, measured along +X, +Y, +Z.
     Camera looks down each positive axis. Rows increase along the second projected axis.
     """
+    check(type(resolution) is int and resolution in (64, 128), "unsupported ray grid")
     centered = tri - np.array(meta["center_mm"])
-    pitch = max(meta["extent_mm"]) / (SIDE - 2)
-    depth = np.full((3, SIDE, SIDE), -np.inf)
-    budget = 20_000_000
+    pitch = max(meta["extent_mm"]) / (resolution - 2)
+    depth = np.full((3, resolution, resolution), -np.inf)
+    budget = 20_000_000 * (resolution // SIDE) ** 2
     for axis, plane in enumerate(depth):
         # Bound intermediate allocations even when many triangles span the entire image.
         for start in range(0, len(centered), 64):
             projected = np.roll(centered[start : start + 64], -(axis + 1), axis=2)
-            projected[:, :, :2] = projected[:, :, :2] / pitch + (SIDE - 1) / 2
+            projected[:, :, :2] = projected[:, :, :2] / pitch + (resolution - 1) / 2
             first, second, third = projected.transpose(1, 0, 2)
             x, y, z = first.T
             a, b, c = (second - first).T
             d, e, f = (third - first).T
             det = a * e - b * d
-            lo = np.ceil(projected[:, :, :2].min(1)).astype(int).clip(0, SIDE)
-            hi = (np.floor(projected[:, :, :2].max(1)).astype(int) + 1).clip(0, SIDE)
+            lo = np.ceil(projected[:, :, :2].min(1)).astype(int).clip(0, resolution)
+            hi = (np.floor(projected[:, :, :2].max(1)).astype(int) + 1).clip(0, resolution)
             size = hi - lo
             count = size.prod(1)
             count[np.abs(det) < 1e-14] = 0

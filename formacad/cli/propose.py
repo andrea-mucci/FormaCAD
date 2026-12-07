@@ -15,7 +15,7 @@ from formacad.solvers.program_fit import refine
 
 
 def run(observation, weights, output, request="", measurements=(), step_for_review=False):
-    obs = camera.read_observation(observation)
+    obs = camera.read_observation(observation, allow_high_resolution=True)
     model = network.load(weights)
     raw = network.predict(model, obs, request=request, measurements=measurements)
     fitted, objective = refine(raw, obs)
@@ -23,7 +23,10 @@ def run(observation, weights, output, request="", measurements=(), step_for_revi
         camera_sha256=camera.camera_digest(obs),
         weights_sha256=hashlib.sha256(weights.read_bytes()).hexdigest(),
         raw_network=raw,
-        after_solver=fitted,
+        after_solver=fitted if objective["accepted"] else None,
+        accepted=objective["accepted"],
+        status="review" if objective["accepted"] else "refused",
+        raw_is_diagnostic_only=True,
         objective=objective,
         request=request,
         supplied_mm=list(measurements),
@@ -35,11 +38,16 @@ def run(observation, weights, output, request="", measurements=(), step_for_revi
     with TemporaryDirectory(dir=output) as tmp:
         folder = Path(tmp) / "draft"
         folder.mkdir()
-        if step_for_review:
+        if step_for_review and objective["accepted"]:
             program.roundtrip(fitted, folder / "review.step")
         (folder / "proposal.json").write_text(json.dumps(record, allow_nan=False, indent=2))
         folder.rename(output / "draft")
-    return dict(approved=False, review_required=True, step_reopened=step_for_review)
+    return dict(
+        approved=False,
+        review_required=True,
+        accepted=objective["accepted"],
+        step_reopened=step_for_review and objective["accepted"],
+    )
 
 
 def main(argv=None):

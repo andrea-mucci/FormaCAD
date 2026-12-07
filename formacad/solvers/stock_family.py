@@ -160,7 +160,7 @@ def _surface(vertices, faces):
 
 
 def _local(distance, axis, pitch, sigma, seen, actual, opposite, mask, expected):
-    row, col = (idx - 31.5 for idx in np.nonzero(seen))
+    row, col = (idx - (seen.shape[-1] - 1) / 2 for idx in np.nonzero(seen))
     points = np.roll(np.column_stack((actual[seen], col * pitch, row * pitch)), axis, axis=1)
     values = vtkDoubleArray()
     distance.EvaluateFunction(numpy_to_vtk(points), values)
@@ -180,6 +180,10 @@ def _local(distance, axis, pitch, sigma, seen, actual, opposite, mask, expected)
         total = ndimage.uniform_filter(signed, width, mode="constant") * width**2
         bound = 0.14 * pitch * count + 5 * sigma * np.sqrt(np.maximum(count, 0))
         require(not ((count >= width**2 / 2) & (abs(total) > bound)).any(), "local surface bias")
+    _projection(pitch, sigma, seen, actual, opposite, mask, expected)
+
+
+def _projection(pitch, sigma, seen, actual, opposite, mask, expected):
     # Surface distance alone cannot tell whether a return lies on an occluded
     # face. Allow one pixel of boundary uncertainty for rasterized silhouettes.
     core = ndimage.minimum_filter(mask, 3, mode="constant")
