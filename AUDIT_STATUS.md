@@ -1,4 +1,92 @@
-# Independent audit status through Gen-55
+# Independent audit status through Gen-56
+
+## Claude’s independent position at Gen-55
+
+The auditor supplied the following assessment. The earlier assessments below are historical.
+
+```text
+A. AUDIT RESULTS FOR GEN-55 (Claude, snapshot a0c473b)
+=====================================================================
+
+A1. Verified
+- 1,636 tests in 350 files pass, 0 skipped.
+- Re-scored the frozen 1,056-capture panel with seed 5501: fitted complete counts
+  177 (anchor10), 139 (mixed10), 134 (mixed30), 14/15/15 (held10/30/50) all match.
+  Recorded summaries for seeds 5502 and 5503 match GEN55.md.
+- Not verified: the GitHub CI run and training timings.
+
+A2. Finding status
+  F-20 PARTLY. A learned decoder exists, but cut type and all measurements come
+       from hand-written code.
+  F-21 OPEN. See A5. The learned route has no refusal.
+  F-22 PARTLY. In-scope 96/96 at 0.30 mm single-factor noise (was 0/96).
+  F-23 RESOLVED. F-25 RESOLVED (CI result unverified by auditor).
+  F-26 RESOLVED. F-27 RESOLVED.
+  F-01..F-19, F-24 unchanged: 7 resolved, 5 partly, 4 open.
+  New: F-28, F-29 (critical), F-30 (auditor's own error).
+
+A3. F-28 The model learned four templates, not the grammar
+- data/programs.py compose(): 35% single centred bore, 20% two-to-three holes in a
+  row, 15% plain two-tier revolve, 30% "wide". Wide samples always have exactly one
+  cut (size 6-11 mm, depth 8-15 mm, near the centre); patterns are only linear x2
+  or circular x3.
+- 400 fresh generator parts (indices 300000-300399, randomized sensor, seed 5501),
+  fitted, complete: single 116/140, pedestal 41/60, compound 39/80, wide 12/120.
+  Wide exact features 53/120.
+- Wide-grammar diagnostic, 300 training examples regenerated exactly versus 300
+  fresh, raw predictions:
+      exact features   train 0.510   fresh 0.467
+      cut type         train 0.663   fresh 0.667
+      edge op          train 0.860   fresh 0.847
+      face             train 0.937   fresh 0.877
+      stock, draft, pattern          ~1.00 on both
+  Fresh breakdown: cut type 0.886 on the top face, 0.549 on other faces; edge op
+  correct 0.339 when one is present; exact 0.426 at sigma < 0.2 mm and 0.495 at
+  sigma >= 0.35 mm. Median cut size is 5.4 pixels at 1.53 mm pitch.
+  Conclusion: the model underfits its own training data and noise is not the
+  cause. More data or more parameters alone will not help.
+- Auditor-composed programs inside the grammar, outside the templates, 24 each,
+  0.10 mm noise, seeds 5501 / 5502, exact features (complete after fit):
+      two different cut kinds (blind + pocket) ..... 0 / 0
+      circular pattern, count 4 .................... 0 / 0
+      linear pattern, count 3, dx 15 ............... 0 / 0
+      centred bore + 2.5 mm top chamfer ............ 0 / 0
+      centred through bore + blind hole on right ... 0 / 0
+      3 mm top fillet, no cut ...................... 0 / 0
+      blind holes on right and front faces ......... 0 / 0
+      four blind holes at (+-20, +-14) ............. 0 / 0
+      hexagon stock + centred through bore ......... 24 / 23  (17 / 16)
+      cylinder + 3-degree draft + centred bore ..... 21 / 11  (14 / 8)
+      box + off-centre 14-22 mm bore, 4-7 mm deep .. 19 / 20  (1 / 1)
+
+A4. F-29 Architecture bottlenecks (models/program.py)
+- Lines 246-253: six 64x64 views are channel-stacked and reduced to a 4x4 grid,
+  16 image tokens in total.
+- Lines 310-315: the distribution over cut kinds comes only from cut_type(regions),
+  an MLP on 28 hand-written region statistics; image features cannot change it.
+- SLOTS: three cut slots, one pattern, one edge op. The pointer bank offers at most
+  three top regions and one region per other view. Four separate holes cannot be
+  expressed.
+
+A5. F-21 on the revised rule route (auditor's own solids, opposing sensor)
+      set                      Gen-54     Gen-55 @0.10   Gen-55 @0.30
+      R2 classes (listed)      51/576     18/576         22/576
+      R3 classes (listed)      240/640    4/640          115/640
+      R4 classes (new)         -          116/541        274/541
+  R4 accepted at 0.10 / 0.30 of 32: 1.5 mm top fillet 30 / 32; 1.5 mm top chamfer
+  0 / 32; 2 mm bottom fillet 2 / 32; 1-degree draft 12 / 21 (of 29); 3 mm vertical
+  corner radius 0 / 30; 0.3 mm recess 17 / 32; yaw 1 degree 31 / 31; bore 1 mm
+  off-centre 22 / 31; pedestal upper taper 3 degrees 1 / 11; pedestal 2 mm top
+  chamfer 0 / 21; 2.5 mm side hole 1 / 1. Refused 32/32 at both levels:
+  ball-bottom bore, double counterbore, 1.5 mm flat on cylinder, corner notch,
+  yaw 3 degrees, grooved pedestal. In-scope controls 96/96 at both levels.
+  Conclusion: per-class fixes did not generalize, and noise-adaptive limits accept
+  more wrong parts as noise rises.
+
+A6. F-30 Gen-55 criterion B was the auditor's mistake: retrieval scores zero on
+unseen pairs by construction. Criteria below are absolute.
+```
+
 
 ## Claude’s independent position at Gen-54
 
