@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -28,8 +29,8 @@ def prepare(root, tag="p", *, confirmation=False):
     save(root / "roster.json", roster)
 
 
-def record(root, tag="p", shift=0):
-    folder = root / "1"
+def record(root, tag="p", shift=0, slot=1):
+    folder = root / str(slot)
     row = specimens.template()
     row.update(
         reviewer="private-test",
@@ -156,3 +157,42 @@ class PhysicalPanel(unittest.TestCase):
         save(plan / "evidence.json", dict(required=1, changed=True))
         with self.assertRaises(ValueError):
             specimens.load_panel(confirmed, **kwargs)
+
+    def test_pilot_cli_replays_existing_output_and_detects_changed_policy(self):
+        from formacad.eval import specimen_study
+
+        self.addCleanup(os.umask, os.umask(0o077))
+        panel = self.root.parent / "fixture"
+        plan = self.root.parent / "plan"
+        specimens.prepare(panel)
+        roster = specimens.read(panel, "roster.json")
+        roster["independent_new_groups_checked"] = True
+        for i, row in enumerate(roster["enrolled"]):
+            row.update(
+                creator=f"writer{i}", project=f"project{i}", specimen=f"item{i}", family=str(i % 2)
+            )
+        save(panel / "roster.json", roster)
+        specimens.register(panel)
+        for i in range(12):
+            record(panel, str(i), i / 100, slot=i + 1)
+        specimens.seal_panel(panel)
+
+        def run(*flags):
+            output = StringIO()
+            with (
+                patch("sys.argv", ["study", "pilot", str(panel), str(plan), *flags]),
+                redirect_stdout(output),
+                redirect_stderr(output),
+            ):
+                specimen_study.main()
+            return json.loads(output.getvalue())
+
+        original = run()
+        self.assertEqual(original["paired_reference_available"], 12)
+        self.assertGreater(original["required"], 0)
+        self.assertEqual(run("--verify"), original)
+        evidence = specimens.read(plan, "evidence.json")
+        evidence["protocol"] = "changed"
+        save(plan / "evidence.json", evidence)
+        with self.assertRaises(SystemExit):
+            run("--verify")
