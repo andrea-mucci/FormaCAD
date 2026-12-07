@@ -53,7 +53,7 @@ def preview(obs, request):
             linked_fields=links,
             approved=False,
             review_required=True,
-            scope="Fixed midpoint. Check family, all features, placement and dimensions manually. No physical accuracy guarantee.",
+            scope="Fixed midpoint. Hidden cavities and small features can be missed. Independently verify the interior, family, placement and dimensions. No physical accuracy guarantee.",
         )
     )
 

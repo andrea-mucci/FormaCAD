@@ -14,6 +14,16 @@ def kernel(program):
     return pedestal if program.get("schema") == pedestal.SCHEMA else adapter(program)
 
 
+def _flat_patch(region, valid, depth, level):
+    # Whole-image scores can hide a small bore. Away from projected rims,
+    # a deep return contradicts a planar face. A connected void can be a
+    # through opening or local dropout. In either case request inspection.
+    require(region.sum() >= 20, "unresolved face")
+    require(not (region & valid & (abs(depth - level) > 1.2)).any(), "unexplained relief")
+    labels, _ = ndimage.label(region & ~valid)
+    require(np.bincount(labels.ravel())[1:].max(initial=0) < 7, "unexplained opening")
+
+
 def _pedestal(obs):
     # The bottom footprint is a disk. Estimate its area and centroid after
     # closing isolated misses. A raised central disk must sit above a flat rim.
@@ -37,6 +47,11 @@ def _pedestal(obs):
     upper = mask & (top > (high + low) / 2)
     votes = ndimage.convolve(2 * upper.astype(int) - mask.astype(int), np.ones((3, 3), int))
     area = (upper | (~mask & (votes > 0) & disk)).sum()
+    distance = radial * radius
+    edge = np.sqrt(area / np.pi)
+    _flat_patch(distance < edge - 1.5, mask, top, high)
+    _flat_patch((distance > edge + 1.5) & (distance < radius - 1.5), mask, top, low)
+    _flat_patch(distance < radius - 1.5, rear, obs["negative_depth_mm"][2], bottom)
     center = np.asarray(obs["center_mm"]) + [
         (cx - 31.5) * pitch,
         (cy - 31.5) * pitch,

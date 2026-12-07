@@ -74,3 +74,11 @@ class MixedReview(unittest.TestCase):
         self.assertIsNone(mixed_review.errors(target, dict(target, groups={})))
         moved = dict(target, center=[x + 2 for x in target["center"]])
         self.assertAlmostEqual(mixed_review.errors(target, moved)["cz"], 2)
+
+    def test_local_opening_and_unobservable_cavity(self):
+        from formacad.eval.hidden_features import challenge
+
+        result = challenge(0)
+        self.assertTrue(result["solid"]["proposed"])
+        self.assertEqual(result["sealed"], result["solid"])
+        self.assertFalse(result["drilled"]["proposed"])
