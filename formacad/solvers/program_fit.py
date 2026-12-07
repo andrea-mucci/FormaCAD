@@ -19,6 +19,14 @@ SCREEN_MM = 0.40
 
 
 def _surface(tri):
+    # OCCT may emit collapsed pole triangles on cones. VTK can dereference
+    # a missing cell when asked for the closest point on a degenerate face.
+    require(np.isfinite(tri).all(), "invalid tessellation")
+    a, b = tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+    area = np.linalg.norm(np.cross(a, b), axis=1)
+    scale = np.maximum((a * a).sum(1), (b * b).sum(1))
+    tri = tri[area > 1e-12 * scale]
+    require(len(tri) > 0, "no usable triangles")
     return stock_family._surface(tri.reshape(-1, 3), np.arange(tri.size // 3))
 
 

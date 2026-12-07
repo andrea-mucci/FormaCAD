@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from formacad.data import camera
-from formacad.data.private_io import private_output
+from formacad.data.private_io import disable_crash_dumps, private_output
 from formacad.kernel import program
 from formacad.models import program as network
 from formacad.solvers.program_fit import refine
@@ -59,6 +59,7 @@ def main(argv=None):
     parser.add_argument("--measurements", nargs="+", type=float, default=())
     parser.add_argument("--step-for-review", action="store_true")
     os.umask(0o077)
+    disable_crash_dumps()
     try:
         print(json.dumps(run(**vars(parser.parse_args(argv)))))
     except Exception:

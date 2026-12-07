@@ -35,3 +35,16 @@ def study_results(output, evidence, summary, *, verify):
         else:
             with path.open("x") as stream:
                 stream.write(payload)
+
+
+def disable_crash_dumps():
+    """Prevent Linux crash handlers from collecting private inference memory."""
+    import sys
+
+    if sys.platform.startswith("linux"):
+        import ctypes
+
+        # PR_SET_DUMPABLE applies only to this process. A zero core size limit
+        # alone does not prevent a piped crash handler from receiving a dump.
+        if ctypes.CDLL(None, use_errno=True).prctl(4, 0, 0, 0, 0) != 0:
+            raise OSError(ctypes.get_errno(), "cannot disable inference crash dumps")

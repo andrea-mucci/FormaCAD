@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from formacad.data import camera, programs
-from formacad.data.private_io import private_output, read_unique
+from formacad.data.private_io import disable_crash_dumps, private_output, read_unique
 from formacad.eval import mixed_review, programs as study
 from formacad.kernel import program
 from formacad.kernel.axial_program import require
@@ -334,6 +334,7 @@ def retrieve(root, keys, seal):
 
 
 def initialize(checkpoint):
+    disable_crash_dumps()
     global model
     if checkpoint:
         import torch

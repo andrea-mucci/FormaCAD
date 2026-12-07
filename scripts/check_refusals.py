@@ -258,6 +258,7 @@ def bind(path, value):
 
 
 def start(weights):
+    private_io.disable_crash_dumps()
     import torch
     from formacad.models import program as network
 

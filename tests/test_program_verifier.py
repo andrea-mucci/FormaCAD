@@ -16,6 +16,19 @@ from formacad.solvers import program_fit
 class ProgramVerifier(unittest.TestCase):
     code = [["box", 54, 46, 32], ["move", 0, 0, 0]]
 
+    def test_collapsed_pole_triangles_never_reach_native_distance(self):
+        collapsed = np.array([[[0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0]]])
+        solid = program.triangles(self.code)
+        with patch.object(program_fit.stock_family, "_surface") as native:
+            program_fit._surface(np.concatenate([solid, collapsed]))
+            vertices, faces = native.call_args.args
+            faces = faces.reshape(-1, 3)
+            self.assertEqual(len(faces), len(solid))
+            np.testing.assert_allclose(vertices[faces], solid)
+            with self.assertRaises(ValueError):
+                program_fit._surface(collapsed)
+            native.assert_called_once()
+
     def capture(self, size=64):
         obs = dict(
             center_mm=np.zeros(3),
