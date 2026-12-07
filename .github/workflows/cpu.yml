@@ -22,6 +22,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libgl1 libegl1 libxrender1 bubblewrap openscad apparmor-utils
           sudo snap install freecad
+          sudo snap install blender --classic
+          test -x /snap/blender/current/blender
           scripts/freecad-python -c 'import FreeCAD, Part, Sketcher'
       - name: Prepare sandboxed CPU Python
         run: |

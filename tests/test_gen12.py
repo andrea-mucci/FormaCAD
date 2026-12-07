@@ -118,7 +118,26 @@ class Generation(unittest.TestCase):
 
     def test_proposal(self):
         a = cad_request.propose(example12.PART, "gen12")
-        self.assertEqual(a, read("demo/proposal.json"))
+        # CPU kernels can round the final displayed probability digit differently.
+        # Only diagnostic scores have a tolerance. All choices, CAD values,
+        # candidate order and non-score trace fields remain exact.
+        def compare(actual, expected, path=()):
+            if isinstance(expected, dict):
+                self.assertEqual(actual.keys(), expected.keys(), path)
+                for key, value in expected.items():
+                    compare(actual[key], value, (*path, key))
+            elif isinstance(expected, list):
+                self.assertEqual(len(actual), len(expected), path)
+                for index, value in enumerate(expected):
+                    compare(actual[index], value, (*path, index))
+            elif isinstance(expected, float) and "pointers" in path and any(
+                key in path for key in ("owners", "sources", "role_score", "sign_score")
+            ):
+                self.assertAlmostEqual(actual, expected, delta=0.00001000001, msg=path)
+            else:
+                self.assertEqual(actual, expected, path)
+
+        compare(a, read("demo/proposal.json"))
         self.assertEqual(a["route"], "linked12")
         self.assertEqual(a["trace"]["base"]["route"], "model12")
         self.assertEqual(gen12.replay(a), example12.target())
