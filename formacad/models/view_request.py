@@ -98,3 +98,15 @@ def decide(signal, net, threshold):
     if not np.isfinite(gain):
         raise ValueError("nonfinite prediction")
     return choice if gain > threshold else 0
+
+
+def upper_first(signals, budget):
+    """Allocate a fixed batch budget. Positive upper gaps first, then severity, then input order."""
+    if type(budget) is not int or not 0 <= budget <= len(signals):
+        raise ValueError("invalid repeat budget")
+    ranked = sorted(
+        range(len(signals)),
+        key=lambda i: (signals[i][0] != 1 or signals[i][1] <= 0, -signals[i][1]),
+    )
+    selected = set(ranked[:budget])
+    return [signal[0] if i in selected else 0 for i, signal in enumerate(signals)]

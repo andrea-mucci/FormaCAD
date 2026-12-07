@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-49 results](GEN49.md)** · [Audit tracker](AUDIT_STATUS.md) · [Plan retakes](OCCLUSION.md) · [Check registration](REGISTRATION.md) · [Review measured edits](VERIFIED_EDIT.md) · [Rebuild the fits](REPRODUCTION.md)
+
+A simple batch rule beat learned retake requests on fresh simulated outages. Independent fixture and dimension records can now travel with a reviewed edit. Part slip and incorrect records can still pass. Keep manual review.
+
 **[Gen-48 results](GEN48.md)** · [Audit tracker](AUDIT_STATUS.md) · [Request another view](RECAPTURE.md) · [Check cut dimensions](DIMENSION_SCREEN.md) · [Real section training](BALANCE.md)
 
 Gen-48 adds 896 synthetic designs and tests when to request another image. Retrieval ties both cut classifiers on aligned retakes. Small drawing errors still pass the new dimension screen. Keep every edit under manual review.

@@ -14,7 +14,7 @@ from formacad.data import compound_examples as data
 from formacad.eval import report
 from formacad.eval.baselines import RUNGS, risk_curve
 from formacad.models import cut_recognition as model
-from formacad.data.private_io import private_output
+from formacad.data.private_io import private_output, study_results
 
 SEEDS = (4601, 4602)
 LABELS = (
@@ -185,14 +185,7 @@ def run(root, output, *, verify=False):
         supervised=[len(train[0]), len(validation[0])],
         by_count={n: evaluate([case for case in cases if len(case[0]) == n]) for n in (2, 3)},
     )
-    for name, value in (("evidence", cases), ("summary", summary)):
-        path = output / f"{name}.json"
-        payload = json.dumps(value, allow_nan=False)
-        if verify:
-            if json.loads(path.read_text()) != json.loads(payload):
-                raise ValueError("changed predictions or report")
-        else:
-            path.write_text(payload)
+    study_results(output, cases, summary, verify=verify)
     return summary
 
 

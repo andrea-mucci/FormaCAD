@@ -101,6 +101,13 @@ def evaluate(root, *, legacy_registered_features=False):
     if legacy_registered_features is not True:
         raise ValueError("The frozen cache contains historical simulator features")
     validate()
+    return score_groups(root, PROBE, legacy_registered_features=True)
+
+
+@torch.inference_mode()
+def score_groups(root, prompts, *, legacy_registered_features=False):
+    if legacy_registered_features is not True:
+        raise ValueError("The frozen cache contains historical simulator features")
     verified_weights([root / f"study{i}" / "feedback.pt" for i in (1, 2)], root / "data")
     predictions = []
     for seed in (1, 2):
@@ -115,7 +122,7 @@ def evaluate(root, *, legacy_registered_features=False):
         net = feedback_encoder.load(path)
         predict, obs = adapter(net, batch, "cpu")
         counts = (3 * batch["planes"][:, -2:, 0, 0]).round().long().tolist()
-        for action, group in enumerate(PROBE):
+        for action, group in enumerate(prompts):
             for text in group:
                 tokens = edits.tokens(text)
                 logits, states, *_ = predict(obs, torch.tensor([tokens] * len(obs)))
@@ -152,8 +159,10 @@ def evaluate(root, *, legacy_registered_features=False):
     for subset in (None, False, True):
         rows = [r for r in predictions if subset is None or r[0] == subset]
         groups = [
-            [t for t in g if subset is None or (1 in edits.tokens(t)) == subset] for g in PROBE
+            [t for t in g if subset is None or (1 in edits.tokens(t)) == subset] for g in prompts
         ]
+        if not rows:
+            continue
         reports.append(
             dict(
                 subset={None: "all", False: "known", True: "unknown"}[subset],

@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from formacad.data import compound_examples, visibility
-from formacad.data.private_io import private_output, read_unique
+from formacad.data.private_io import private_output, study_results
 from formacad.eval import cut_study, layout_transfer
 from formacad.eval.baselines import RUNGS, risk_curve
 from formacad.models import cut_recognition
@@ -143,14 +143,7 @@ def run(original, weights, root, output, verify=False):
             key: paired(study["paired"], study["partial"]) for key, study in cases.items()
         },
     )
-    for name, obj in (("evidence", cases), ("summary", summary)):
-        path = output / f"{name}.json"
-        payload = json.dumps(obj, allow_nan=False)
-        if verify:
-            if read_unique(path) != json.loads(payload):
-                raise ValueError("changed evidence or report")
-        else:
-            path.write_text(payload)
+    study_results(output, cases, summary, verify=verify)
     return summary
 
 

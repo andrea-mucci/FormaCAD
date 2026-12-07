@@ -115,14 +115,68 @@ def spatial_proposal(program, request, obs, *, legacy=False):
     return bind(dict(preview, schema=schema, spatial=evidence))
 
 
-def run(source, request, output, reply=None, observation=None, *, legacy=False):
+def measured_proposal(preview, packet, tolerance_mm):
+    from formacad.inspect.edit_measurements import check
+
+    require(preview["schema"] == "formacad.spatial-review.v2", "current spatial review required")
+    evidence = check(preview["source"], preview["spatial"]["camera_sha256"], packet, tolerance_mm)
+    updated = dict(preview, schema="formacad.measured-spatial-review.v1", supplied=evidence)
+    del updated["preview_sha256"]
+    return bind(updated)
+
+
+def run(
+    source,
+    request,
+    output,
+    reply=None,
+    observation=None,
+    *,
+    legacy=False,
+    measurements=None,
+    record=None,
+    source_tolerance_mm=None,
+    initial=None,
+    fixture=None,
+    repeat_side=None,
+):
     program, change = read(source), read(request)
     if observation is None:
         proposal = propose(program, change)
     else:
         from formacad.cli.measured_draft import read_observation
 
-        proposal = spatial_proposal(program, change, read_observation(observation), legacy=legacy)
+        camera = read_observation(observation)
+        proposal = spatial_proposal(program, change, camera, legacy=legacy)
+    options = (measurements, record, source_tolerance_mm)
+    if any(item is not None for item in options):
+        require(all(item is not None for item in options), "supply all measurement options")
+        packet = read(measurements)
+        with Path(record).open("rb") as stream:
+            require(stream.read(1), "empty measurement record")
+            stream.seek(0)
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        require(packet.get("record_sha256") == digest, "measurement record changed")
+        proposal = measured_proposal(proposal, packet, source_tolerance_mm)
+    if any(item is not None for item in (initial, fixture, repeat_side)):
+        from formacad.inspect.fiducials import screen
+
+        require(
+            observation is not None
+            and initial is not None
+            and fixture is not None
+            and repeat_side in ("positive", "negative")
+            and not legacy,
+            "supply the initial capture, fixture and repeated side",
+        )
+        readings = read(fixture)
+        action = 1 if repeat_side == "positive" else 2
+        result = screen(read_observation(initial), camera, action, readings)
+        require(result["decision"] == "review", "unverified replacement")
+        del proposal["preview_sha256"]
+        proposal = bind(
+            dict(proposal, replacement=dict(side=repeat_side, fixture=readings, screen=result))
+        )
     if reply is not None:
         check_reply(proposal, read(reply))
     output = Path(output)
@@ -145,13 +199,23 @@ def main():
     parser.add_argument(
         "--observation", type=Path, help="Six registered views for a world XY request"
     )
+    parser.add_argument("--initial", type=Path, help="Original six views before a replacement")
+    parser.add_argument("--fixture", type=Path, help="Survey and marker readings for both captures")
+    parser.add_argument("--repeat-side", choices=("positive", "negative"), help="Repeated Z view")
+    parser.add_argument("--record", type=Path, help="Original private instrument record")
+    parser.add_argument("--measurements", type=Path, help="Independent compound source readings")
+    parser.add_argument(
+        "--source-tolerance-mm",
+        type=float,
+        help="Maximum absolute discrepancy including supplied bounds for every source field",
+    )
     parser.add_argument("--reply", type=Path)
     os.umask(0o077)
     try:
         result = run(**vars(parser.parse_args()))
     except Exception:
         raise SystemExit(
-            "No reviewed bundle published. Check program, target, linked cuts, camera agreement, cut dimensions, confirmation and fresh private output."
+            "No reviewed bundle published. Check program, target, linked cuts, camera agreement, cut dimensions, independent evidence, confirmation and fresh private output."
         ) from None
     print(json.dumps(result))
 

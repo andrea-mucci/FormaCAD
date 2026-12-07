@@ -91,6 +91,8 @@ python -m unittest discover -s tests -p test_retake_stress.py
 
 ## Exploratory check before accepting a repeat
 
+Since Gen-49 the command reports these historical checks under `image_decision`. A final review recommendation also requires [independent fixture readings](REGISTRATION.md).
+
 After seeing the failures above, we applied the existing [alignment](ALIGNMENT.md) connected-patch limit to the two axial masks. This check is available through the request command with `--replacement`. Supply another six-view archive in the same frame, changing only the requested axial image. An unchanged archive, a change to the wrong image or altered camera metadata is rejected. A connected patch larger than five pixels present in just one axial mask prompts realignment or recapture. The output is a recommendation for manual inspection. Other commands accepting a standalone camera archive cannot know whether it contains a repeat.
 
 Of 108 requested replacements per condition, the check blocked one ideal, 102 persistent, 108 one-column and 108 two-column replacements. The 84 designs without requests were unchanged. The following counts include blocked designs as unsuccessful, without falling back to the original image. The two last rows count both fits.

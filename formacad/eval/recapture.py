@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from formacad.data import compound_examples, recapture, visibility
-from formacad.data.private_io import private_output, read_unique
+from formacad.data.private_io import private_output, study_results
 from formacad.eval import cut_study, layout_transfer
 from formacad.eval import visibility as study
 from formacad.eval.baselines import RUNGS
@@ -65,17 +65,12 @@ def policies(signals, net, threshold):
     count = sum(bool(action) for action in learned)
     budget = set(ranked[:count])
     # Exploratory controls added after observing the directional request imbalance.
-    front_first = set(
-        sorted(ranked, key=lambda i: signals[i][0] != 1 or signals[i][1] <= 0)[:count]
-    )
     return dict(
         initial=[0] * len(signals),
         severity=[signal[0] if i in budget else 0 for i, signal in enumerate(signals)],
         learned=learned,
         exploratory_front=[int(choice == 1 and severity > 0) for choice, severity, _ in signals],
-        exploratory_priority=[
-            signal[0] if i in front_first else 0 for i, signal in enumerate(signals)
-        ],
+        exploratory_priority=view_request.upper_first(signals, count),
         any_band=[choice if severity > 0 else 0 for choice, severity, _ in signals],
     )
 
@@ -134,14 +129,7 @@ def run(original, expanded, weights, root, output, verify=False):
         for name, choices in actions.items():
             cases[name].append(scored[choices[i]])
     summary = dict(counts=recapture.COUNTS, fit=fit, arms=summarize(cases, actions))
-    for name, obj in (("evidence", dict(actions=actions, cases=cases)), ("summary", summary)):
-        path = output / f"{name}.json"
-        payload = json.dumps(obj, allow_nan=False)
-        if verify:
-            if read_unique(path) != json.loads(payload):
-                raise ValueError("changed evidence or summary")
-        else:
-            path.write_text(payload)
+    study_results(output, dict(actions=actions, cases=cases), summary, verify=verify)
     return summary
 
 

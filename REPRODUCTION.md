@@ -126,3 +126,18 @@ python3.14 -m venv .venv
 ```
 
 The Gen-48 local check used a fresh venv and the CPU lock with an existing trusted offline uv cache. When both cached indexes contain the same package, permit matching the pinned version on either trusted index. The export excludes ignored data and the working environment. Native system libraries, the host and the package cache are shared. A successful run here cannot establish portability to another host. Replay private studies separately with their explicitly supplied inputs.
+
+## Rebuild the current synthetic cut models from an empty directory
+
+The [CPU rebuild command](formacad/cli/rebuild_cuts.py) needs the tracked source and locked environment. It generates three private synthetic releases from their fixed programs and seeds, trains the original and expanded cut classifiers with two seeds each, trains the single request policy, then replays each study with its retained checkpoints. No earlier releases, user responses, real meshes, historical scripts or pretrained weights are inputs. Use a fresh absolute destination outside version control. The worker count controls geometry generation. Training runs on CPU with one numerical library thread.
+
+```sh
+umask 077
+export PYTHONPATH="$PWD"
+python -m formacad.cli.rebuild_cuts "${PRIVATE:?}/cuts" --workers 4
+python -m formacad.cli.rebuild_cuts "$PRIVATE/cuts" --verify
+```
+
+Verification runs inference again, recomputes aggregates and checks the three release manifests, five checkpoints and six evidence and summary files against a private SHA-256 receipt. The study readers check the underlying release files. Verification never trains. The receipt detects changes within trusted storage. It does not authenticate a run. A failed build can leave partial private logs and artifacts. Use another fresh destination to retry.
+
+For the [independent occlusion test](OCCLUSION.md), the original data, expanded data, expanded weights, request data and request weights are respectively `original/data`, `expanded/data`, `expanded/study`, `requests/data` and `requests/study/request.pt` below that destination. Keep the new evaluation release outside the training inputs. The three studies reuse a narrow synthetic family. Rebuilding these fits does not reproduce historical real-data training.

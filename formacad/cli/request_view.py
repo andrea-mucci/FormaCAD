@@ -6,14 +6,17 @@ from pathlib import Path
 
 from formacad.cli.measured_draft import read_observation
 from formacad.models import view_request
-from formacad.inspect.alignment import repeat_screen
+from formacad.inspect import fiducials
+from formacad.data.private_io import read_unique
 
 
-def recommend(obs, weights, release_digest, replacement=None):
+def recommend(obs, weights, release_digest, replacement=None, fixture=None):
+    if fixture is not None and replacement is None:
+        raise ValueError("fixture requires a replacement")
     net, state = view_request.restore(weights, release_digest.read_text().strip())
     action = view_request.decide(view_request.evidence(obs), net, state["threshold"])
     if replacement is not None:
-        return repeat_screen(obs, replacement, action)
+        return fiducials.screen(obs, replacement, action, fixture)
     return dict(
         action=view_request.ACTIONS[action],
         approved=False,
@@ -31,6 +34,11 @@ if __name__ == "__main__":
         type=Path,
         help="Check a second six-view archive with only the requested image replaced",
     )
+    parser.add_argument(
+        "--fixture",
+        type=Path,
+        help="Independent surveyed and observed markers for both captures. Required to pass replacement screening.",
+    )
     args = parser.parse_args()
     try:
         result = recommend(
@@ -38,6 +46,7 @@ if __name__ == "__main__":
             args.weights,
             args.release_digest,
             read_observation(args.replacement) if args.replacement else None,
+            read_unique(args.fixture) if args.fixture else None,
         )
     except Exception:
         raise SystemExit("No recommendation. Verify the six views and bound local fit.") from None

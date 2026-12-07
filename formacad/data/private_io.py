@@ -20,3 +20,18 @@ def private_output(path):
     ):
         raise ValueError("choose a fresh destination outside version control")
     path.mkdir(mode=0o700, parents=True)
+
+
+def study_results(output, evidence, summary, *, verify):
+    """Write once or check both JSON artifacts, preserving types and rejecting duplicate keys."""
+    for name, value in (("evidence", evidence), ("summary", summary)):
+        path = output / f"{name}.json"
+        payload = json.dumps(value, allow_nan=False)
+        if verify:
+            actual = json.dumps(read_unique(path), sort_keys=True, allow_nan=False)
+            expected = json.dumps(json.loads(payload), sort_keys=True, allow_nan=False)
+            if actual != expected:
+                raise ValueError("changed study evidence or summary")
+        else:
+            with path.open("x") as stream:
+                stream.write(payload)
