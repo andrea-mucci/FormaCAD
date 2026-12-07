@@ -1,4 +1,4 @@
-"""Export one unapproved axial draft from an observation-only NPZ using measured geometry or a trusted local checkpoint."""
+"""Historical research replay only. Use python -m formacad draft for reviewed single-cut fitting."""
 
 import argparse
 import json

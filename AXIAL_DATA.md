@@ -1,5 +1,7 @@
 # Editable axial examples
 
+**Historical research only.** Gen-53 retires learned initialization for supported single-cut drafts. Use `python -m formacad draft` for review. See the [paired decision](PAIRED_STOCK.md).
+
 This experiment adds two stock primitives and one subtractive operation. A program describes a box or vertical cylinder with one centered circular cut from the top. The cut can stop inside the stock or go through it. All dimensions are in millimetres. Placement is the world-space XYZ midpoint of the stock bounds. The base follows from the midpoint and height.
 
 The editable JSON fields are `solid`, `through`, `width`, `length`, `height`, `diameter`, `depth` and `center`. The cylinder links length to width. A through cut links depth to height. Use `formacad.kernel.axial_program.edit(program, **changes)` to propagate these links. Inconsistent explicit dimensions, nonfinite values, vanishing walls and invalid floors are rejected. Converting a through cut to a blind cut requires a smaller depth.

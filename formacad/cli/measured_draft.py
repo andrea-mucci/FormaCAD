@@ -12,7 +12,12 @@ from formacad.data.camera import camera_digest, read_observation
 from formacad.inspect import alignment, uncertainty
 from formacad.kernel import axial_program
 from formacad.data.private_io import private_output, read_unique as _read
-from formacad.solvers.measured_stock import predict_solver
+from formacad.solvers import measured_stock
+
+
+def predict_solver(obs):
+    """Supported single-cut fits always start without a learned fallback."""
+    return measured_stock.predict_solver(obs, draft=None)
 
 
 def run(observation, calibration, output, reply=None, local_frame=False):
