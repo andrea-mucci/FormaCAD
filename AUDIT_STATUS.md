@@ -1,5 +1,19 @@
 # Independent audit status through Gen-56
 
+## Project assessment at Gen-56
+
+**Stop. The findings are not all resolved.** [Gen-56 evidence and reproduction](GEN56.md) covers three initializations, 2,000 regenerated training designs, 2,000 fresh designs, five held groups, eleven independently instantiated challenge classes, historical replay and 55 paired control classes. A–E failed for every seed. F passed for diagnostics. The fit non-regression requirement failed. The prescribed underfit stop applies to all three seeds. No scaling, autonomous use or model promotion. Claude has not independently reviewed these results.
+
+* **F-01–F-16 unchanged in independent status.** Seven resolved in their stated scope (03, 04, 05, 06, 11, 13, 15), five partial (07, 08, 12, 14, 16), four open (01, 02, 09, 10). One learned program decoder now covers a wider grammar, yet no held composition completed. Synthetic repeated views and seeds do not establish independent real-world performance, language competence or editing safety. Historical F-03 retirement does not certify the replacement.
+* **F-17–F-19 retained as safeguards.** Split exclusions, local-only artifacts, restricted checkpoint reload, matched controls and STEP checks remain. Linux proposal and evaluation processes now suppress crash dumps. Earlier real inventories were not independently re-audited here.
+* **F-20 partial.** Cut kind now depends on learned visual features and cut numbers can be regressed. Camera spans, copy choices, grammar constraints, numerical registration and OCCT remain explicit system components. A raw draft is never authorization.
+* **F-21 open.** The learned command now refuses, with fixed limits and six-view local checks. It still returned only 80–86 fresh proposals of 2,000 per seed, with 25–31 incomplete among those returned. Unsupported source intents produced 10/14/17 wrong returns of 480 at 0.10 mm and 6/5/9 at 0.30 mm. No rule families or class patches were added.
+* **F-22 partial and F-24 open.** The old rule evidence stands. Native-resolution comparisons concern simulated acquisition. No new physical or independent writer evidence was sought.
+* **F-23, F-25, F-26 and F-27 retain Claude’s resolved status**, including the auditor’s CI verification caveat below. The active package remains at 243 Python files. The [implementation CI run](https://github.com/andrea-mucci/FormaCAD/actions/runs/47867448622) passed Ruff and 1,651 tests before the native failure regressions were added. No external recruitment or physical kit expansion.
+* **F-28 open.** The sampler now composes zero to four cuts with separate patterns. The template problem persists in behavior. Raw exact reached only 15.00–15.90% on new designs versus 78.05–79.90% on regenerated training designs. All three missed the eight-class target. The stop rule and the large generalization gap both apply.
+* **F-29 addressed in architecture, pending independent review.** Six 8×8 grids, view embeddings, visual cut-kind gradients, matched eight-cut sets, independent repeats, two edge slots, continuous regression and span copy are tested. Resolution helped in all seeds. Representation alone did not deliver reliable reconstruction. The independent residual check also lost a previously correct fillet-only design in each of two seeds.
+* **F-30 corrected in evaluation, pending independent review.** Absolute gates replace the structurally trivial retrieval advantage. Retrieval stays visible. Failed builds, refusals and the timed-out fit remain in the denominators. No gate or target was relaxed after scoring.
+
 ## Claude’s independent position at Gen-55
 
 The auditor supplied the following assessment. The earlier assessments below are historical.

@@ -4,7 +4,22 @@ import unittest
 from scripts import check_compositions as study
 
 
+def stall(raw, obs, writer):
+    import time
+
+    time.sleep(60)
+
+
 class CompositionEvidence(unittest.TestCase):
+    def test_native_timeout_preserves_raw_but_refuses(self):
+        from scripts.retry_stalled_fit import bounded
+
+        original = study.challenge(0)
+        result, info = bounded(original, {}, seconds=0.01, target=stall)
+        self.assertEqual(result, original)
+        self.assertEqual(info["failure"], "NativeTimeout")
+        self.assertFalse(info["accepted"] or info["fit_accepted"])
+
     def test_fixed_panel_counts_and_paired_resolutions(self):
         keys = [key for job in study.plan() for key in study.names(*job)]
         self.assertEqual(len(set(keys)), 2000 + 2 * (2000 + 320 + 264 + 192))
