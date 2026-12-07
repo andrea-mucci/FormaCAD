@@ -7,6 +7,8 @@ import sys
 
 # Only load the requested implementation. Never accept an arbitrary module name.
 COMMANDS = {
+    "height": ("end_height", "Measure upright height from two end planes and check side views"),
+    "reconstruct": ("reconstruct", "Fit a family from six views and preview an editable change"),
     "draft": ("measured_draft", "Fit one centered axial cut using a supplied calibration"),
     "cuts": ("review_cuts", "Inspect candidate circular cuts using trusted local fits"),
     "plan": ("plan_views", "Allocate retakes across a batch with the upper-first rule"),

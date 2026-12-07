@@ -69,7 +69,7 @@ def diameter(xy, inside, outside, pitch):
     return float(2 * radii.mean())
 
 
-def measure(obs, positions, tokens, labels):
+def measure(obs, positions, tokens, labels, *, allow_rim_returns=False):
     """Estimate every independent cut dimension. Through depth follows stock height."""
     front, rear = obs["mask"][2], obs["negative_mask"][2]
     gap = cap_gap(front, obs["depth_mm"][2])
@@ -90,8 +90,17 @@ def measure(obs, positions, tokens, labels):
         top = local & front & (abs(gap) < 0.5)
         hole = local & void
         require(through == (hole.sum() >= 4), "uncertain breakthrough")
-        floors = levels(gap[deep], int(stepped) + int(not through))
+        check_rim = allow_rim_returns and through and not stepped
+        floors = [] if check_rim else levels(gap[deep], int(stepped) + int(not through))
         outer = diameter(xy - point, deep | hole, top, pitch)
+        if check_rim:
+            # An inclined through wall can produce isolated deep returns in the
+            # boundary pixel. Never discard an interior floor or a dense ring.
+            rim = abs(distances[:, :, index] - outer / 2) <= pitch
+            require(
+                deep.sum() <= max(3, 0.25 * hole.sum()) and not (deep & ~rim).any(),
+                "unexplained interior returns",
+            )
         measured = {}
         if stepped:
             shoulder = floors[0]
