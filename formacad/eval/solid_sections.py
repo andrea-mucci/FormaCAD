@@ -51,14 +51,20 @@ def remainder(rows, previous):
 
 
 def inputs(bindings):
+    bindings = bindings.resolve(strict=True)
     config = private_io.read_unique(bindings)
+
+    def local(value):
+        require(isinstance(value, str) and value.strip())
+        return (bindings.parent / value).resolve(strict=True)
+
     return (
-        Path(config["index_list"]),
-        list(map(Path, config["training"])),
-        Path(config["standing"]),
-        Path(config["extension"]),
-        Path(config["study"]),
-        list(map(Path, config["parents"])),
+        local(config["index_list"]),
+        list(map(local, config["training"])),
+        local(config["standing"]),
+        local(config["extension"]),
+        local(config["study"]),
+        list(map(local, config["parents"])),
     )
 
 
