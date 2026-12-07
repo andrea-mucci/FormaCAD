@@ -11,7 +11,7 @@ from formacad.solvers import end_height
 
 def run(capture, output):
     obs = camera.read_observation(capture)
-    result = end_height.measure(obs)
+    result = end_height.review(obs)
     result.update(camera_sha256=camera.camera_digest(obs), private=True, redistribution="deny")
     private_io.private_output(output)
     (output / "height.json").write_text(json.dumps(result, allow_nan=False, indent=2) + "\n")

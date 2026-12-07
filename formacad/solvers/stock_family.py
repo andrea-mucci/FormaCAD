@@ -89,7 +89,7 @@ def agreement(obs, program):
 def reconstruct(obs):
     camera.validate_observation(obs)
     require(set(obs) == set(camera.CAMERA_FIELDS), "six registered views required")
-    measured = end_height.measure(obs)
+    measured = end_height.review(obs)
     candidates = []
     for fit in (_pedestal, route_stock.predict):
         try:

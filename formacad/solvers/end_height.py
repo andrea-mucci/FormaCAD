@@ -28,7 +28,7 @@ def _side_limits(obs, pitch):
     return np.asarray(levels)
 
 
-def measure(obs):
+def _fit(obs):
     """Require two broad, parallel terminal patches consistent with all four side views."""
     camera.validate_observation(obs)
     if "negative_mask" not in obs:
@@ -64,11 +64,51 @@ def measure(obs):
     height = float((fit[2] - fit[3]) / np.hypot(1, tilt))
     if not 1 <= height <= 500:
         raise ValueError("unsupported separation")
-    return dict(
+    return fit, dict(
         height_mm=height,
         support_upper_lower=support,
         stage="after solver",
         method="opposing end planes with side silhouette checks",
         review_required=True,
         approved=False,
+    )
+
+
+def measure(obs):
+    """Historical plane estimate retained for paired comparisons and replay."""
+    return _fit(obs)[1]
+
+
+def review(obs):
+    """Withhold inconsistent fits. Agreement cannot establish scale or hidden geometry."""
+    fit, result = _fit(obs)
+    front, rear = obs["mask"], obs["negative_mask"]
+    common = (front & rear).sum((1, 2))
+    overlap = common / np.maximum(front.sum((1, 2)), rear.sum((1, 2)))
+    if min(overlap) < 0.8:
+        raise ValueError("opposing views lack shared support")
+
+    # Back-project each valid side ray. Its observed Z must lie between
+    # the fitted ends at that ray's XY, even when the end masks agree.
+    pitch = float(obs["pitch_mm"])
+    low, high = np.inf, -np.inf
+    for prefix in camera.VIEWS:
+        for axis in (0, 1):
+            mask = obs[prefix + "mask"][axis]
+            row, col = (idx - 31.5 for idx in np.nonzero(mask))
+            depth = obs[prefix + "depth_mm"][axis][mask]
+            if axis == 0:
+                x, y, z = depth, col * pitch, row * pitch
+            else:
+                x, y, z = row * pitch, depth, col * pitch
+            level = z - fit[0] * x - fit[1] * y
+            low, high = min(low, level.min()), max(high, level.max())
+    excess = max(0.0, high - fit[2], fit[3] - low)
+    if not np.isfinite(excess) or excess > 0.15:
+        raise ValueError("side rays extend beyond fitted ends")
+    return dict(
+        result,
+        opposing_overlap_xyz=overlap.tolist(),
+        side_excess_mm=float(excess),
+        warning="Check calibration, registration, both ends and the interior independently. Shared errors can pass.",
     )
