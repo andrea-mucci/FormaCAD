@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-54 results](GEN54.md)** · [Review reconstruction](RECONSTRUCTION.md) · [Physical pilot](PHYSICAL54.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Height review now rejects more incomplete captures. Independent height and interior records can be checked before export. Shared scale errors and hidden cavities still require independent inspection. Keep the original geometry available.
+
 **[Gen-53 results](GEN53.md)** · [Reconstruct and edit](RECONSTRUCTION.md) · [Height measurement](HEIGHT_STUDY.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Six registered depth views can now produce a reviewed editable draft across three upright families. The reconstruction command uses geometric measurements. Small openings and hidden cavities can be missed. Check the interior independently before using a draft.

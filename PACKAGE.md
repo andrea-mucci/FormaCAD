@@ -71,7 +71,7 @@ python "$PRIVATE/six/scripts/check_review_imports.py"
 python "$PRIVATE/six/scripts/check_review_imports.py" "$PRIVATE/previous"
 ```
 
-The current eight commands reach 38 package modules and zero evaluation modules. The last two commands reproduce the historical comparison using the original six entry points in both trees. It follows static imports including function-local imports, imported package children and package initializers. It counts each reachable FormaCAD module once. Dynamic imports and third-party internals are outside the count. The test rejects dependencies on evaluation, the old capture simulator, archive, tests and legacy experiment imports. Library code in this graph cannot depend on command wrappers. This check covers the review surface only. Training and historical replay still use a broader graph.
+The current eight commands reach 39 package modules and zero evaluation modules. The last two commands reproduce the historical comparison using the original six entry points in both trees. It follows static imports including function-local imports, imported package children and package initializers. It counts each reachable FormaCAD module once. Dynamic imports and third-party internals are outside the count. The test rejects dependencies on evaluation, the old capture simulator, archive, tests and legacy experiment imports. Library code in this graph cannot depend on command wrappers. This check covers the review surface only. Training and historical replay still use a broader graph.
 
 ## Checkpoint formats and remaining separation
 
