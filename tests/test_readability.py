@@ -238,3 +238,84 @@ print(json.dumps([len(bounded(90, extra, 24*i)) for i in range(11)]))
             intake.source("../outside.py")
         self.assertTrue(intake.near([1.0], [1.0001]))
         self.assertFalse(intake.near([1.0], [1.01]))
+
+    def test_reserved_confirmation_never_reissues_and_missing_is_failure(self):
+        from scripts import import_confirmation as intake
+
+        meta = dict(panel="test", truth=None, typed=False)
+        row, draft = intake.lost(meta, "sha")
+        intake.validate(meta, "sha", row, draft)
+        self.assertEqual(row["scores"]["f"], metrics.empty())
+        self.assertFalse(row["fit"]["accepted"])
+        with self.assertRaises(ValueError):
+            intake.validate(
+                meta, "sha", dict(row, fit=dict(accepted=True, fit_accepted=False)), draft
+            )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "eval").mkdir()
+            info = ("arm", dict(count=96000), dict(key="sha"), dict(receipt="token"))
+            with (
+                patch.object(intake, "details", return_value=info),
+                patch.object(check, "check_split"),
+            ):
+                self.assertEqual(intake.reserve(root, 5701), "token")
+                with self.assertRaises((ValueError, FileExistsError)):
+                    intake.reserve(root, 5701)
+                dest = root / "eval" / "arm" / "test"
+                self.assertEqual((dest / "key.claim").read_text(), "sha")
+                self.assertFalse(intake.copy_case(root, dest, root, "key", "sha", False))
+                with patch.object(check, "read", return_value=(meta, None, None)):
+                    self.assertTrue(intake.copy_case(root, dest, root, "key", "sha", True))
+                self.assertEqual(check.read_unique(dest / "key.json"), row)
+
+    def test_confirmation_rejects_ungated_changes(self):
+        from scripts import import_confirmation as intake
+
+        raw = [["box", 80, 60, 30], ["move", 1, 2, 3]]
+        final = deepcopy(raw)
+        final[0][1] += 0.5
+        meta = dict(panel="test", truth=raw)
+        score = dict.fromkeys(metrics.empty(), 1)
+        fit = dict(
+            accepted=True,
+            fit_accepted=True,
+            initial=2,
+            initial_mean=1,
+            pose_only=1,
+            pose_only_mean=1,
+            trial=0.5,
+            trial_mean=0.5,
+            final=0.5,
+            final_mean=0.5,
+        )
+        row = dict(
+            panel="test",
+            sha="sha",
+            drafts=dict(e=raw, f=final),
+            scores=dict(e=score, f=score),
+            fit=fit,
+        )
+        draft = dict(sha="sha", raw=raw)
+        intake.validate(meta, "sha", row, draft)
+        fit["pose_only"] = 0.5
+        with self.assertRaises(ValueError):
+            intake.validate(meta, "sha", row, draft)
+
+    def test_control_retrieval_must_preserve_source_and_relative_placement(self):
+        from scripts import import_controls as intake
+
+        poses = {intake.fingerprint(check.study.FIXED): (np.zeros(3), np.zeros((2, 3)))}
+        obs = views()
+        meta = dict(panel="dev", truth=check.study.FIXED)
+        drafts = dict(
+            a=check.study.FIXED, b=check.study.FIXED, c=deepcopy(check.study.FIXED), d=None
+        )
+        row = dict(
+            panel="dev", sha="sha", drafts=drafts, scores={k: metrics.empty() for k in "abcd"}
+        )
+        with patch.object(check.study, "box", return_value=check.study.FIXED):
+            intake.validate(meta, obs, "sha", row, poses)
+            drafts["c"][-1][1] += 1
+            with self.assertRaises(ValueError):
+                intake.validate(meta, obs, "sha", row, poses)

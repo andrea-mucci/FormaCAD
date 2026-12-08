@@ -68,6 +68,11 @@ def validate(meta, sha, row, draft, claim):
         "row mismatch",
     )
     json.dumps(row, allow_nan=False)
+    validate_score(meta["truth"], draft["raw"], score)
+    require(not failure or draft["raw"] is None, "failed prediction contains draft")
+
+
+def validate_score(truth, raw, score):
     fields = set(check.metrics.empty())
     require(
         fields <= score.keys() <= fields | {"failure", "geometry_failure", "typed_failure"},
@@ -79,15 +84,17 @@ def validate(meta, sha, row, draft, claim):
         and score["geometry"] <= score["executable"],
         "inconsistent result",
     )
-    if draft["raw"] is None:
+    if raw is None:
         require(score == check.metrics.empty(), "missing draft earned credit")
     else:
-        require(not failure and isinstance(draft["raw"], list), "invalid draft")
+        require(isinstance(raw, list), "invalid draft")
         # Recheck the non-native typed comparison, including the tolerance gate.
-        if score["executable"]:
+        if truth is None:
+            require(not score["exact"] and not score["complete"], "untyped credit")
+        elif score["executable"]:
             try:
                 diff = check.study.errors(
-                    check.readable.canonical(meta["truth"]), check.readable.canonical(draft["raw"])
+                    check.readable.canonical(truth), check.readable.canonical(raw)
                 )
             except ValueError:
                 diff = None
