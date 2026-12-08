@@ -25,3 +25,58 @@ Train fresh seeds 5701–5703 of the selected configuration. Only these enter th
 ### Resource and privacy boundaries
 
 Local only, zero cloud spend. All runs share a 14-hour ledger that charges synchronized GPU work including transfers, optimizer work, matching and checkpoint copies. CPU input waits and cooling pauses extend wall time. The allocator limit is 65% of the local 6 GiB device. Evaluation uses CPU workers with process deadlines, crash-dump suppression and refusal on native failure. Only code, tests and aggregate findings belong in version control. Checkpoints, observations, programs, per-case results and manifests stay outside the checkout.
+
+### Numerical recovery
+
+The generic fit keeps stock kind, cut kinds, entry faces, through sentinels, counts, associations and operation order fixed. It can change continuous fields by at most 4 mm (4° for angles). A 60-second process deadline covers the entire fit. A timeout or native failure refuses release. Camera registration estimates a small rotation and translation separately from CAD placement, preferring the smallest placement edit consistent with the estimated pose. This convention cannot identify the original pose uniquely.
+
+Only one checkerboard parity supplies fitting rays. First register the stock, then approximate its tapered, stepped and treated surfaces with signed distances. Fit cutter surfaces to measured hits and intervening free space. Polish the result by tracing entry rays through the candidate tool, including pattern copies. This approximation can miss re-entry and interactions. Compare a full edit and a cut-only edit on fitting rays. OCCT rebuilds the candidates. On the other parity, the worst local residual must strictly improve and the mean must stay no worse than both the original and the pose-only control. A tie rejects the change. The network has seen both parities. The separate six-view verifier decides whether to return the result for inspection. No path approves fabrication.
+
+The exploratory fitter stream starts at 8,000,000. On the final sampler, 68 of 100 pilot designs recovered all dimensions after fitting. Eleven proposals tied the worst held-out error and stayed unchanged. Earlier pilots on superseded generator versions do not enter the benchmark. Freeze the fitter before evaluating 500 different one- or two-cut designs from index 10,000,000. Supply their true structure, placement and stock, then independently perturb every continuous cut and pattern field uniformly by up to 3 mm. Preserve discrete counts and through sentinels. Redraw the perturbation on the same design until the starting program builds, at most 128 draws. Count an exhausted design as a failure. The primary oracle measure checks every matched number, including stock and placement, within 1 mm or 1°. Complete additionally requires STEP reopen. This diagnostic uses no learned prediction.
+
+### Reproduction
+
+Use the locked CPU environment for generation, scoring and tests, and the locked CUDA environment for training. Run from the repository root. Set `D` to a new private directory on a volume with ample space, outside any checkout. Set `CPU` and `GPU` to the respective Python executables. Use Linux single-threaded CPU workers for the forked native deadlines. The commands below show dependencies in serial order. Generation beyond the first 96k seal can overlap training. Worker counts affect elapsed time and deadline failures. Keep one shared GPU ledger. Preserve each sealed directory when resuming.
+
+```bash
+set -eu
+umask 077
+export PYTHONPATH="$PWD" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 VTK_SMP_MAX_THREADS=1 TMPDIR="$D/tmp"
+mkdir -p "$TMPDIR"
+"$CPU" scripts/generate_readable.py "$D/train" --workers 6
+"$CPU" scripts/generate_readable.py "$D/train" --verify --count 192000
+"$CPU" scripts/generate_readable.py "$D/prefix" --prefix-source "$D/train" --count 96000 --workers 2
+"$CPU" scripts/generate_readable.py "$D/prefix" --prefix-source "$D/train" --count 96000 --verify
+"$CPU" scripts/check_dimension_fit.py "$D/oracle" --workers 1
+panel() { "$CPU" scripts/check_readability.py "$D" "$@"; }
+train() { "$GPU" scripts/train_decoders.py "$D/train" "$D/models" "$@"; }
+panel prepare-dev
+panel prepare-test
+panel base-dev
+panel base-test
+for n in 24000 48000 96000; do
+    train --arm A --count "$n" --seed 5700
+    panel dev --arm A --count "$n"
+done
+train --arm B --count 96000 --seed 5700 --prefix "$D/prefix"
+panel dev --arm B
+# Include these three commands only when the budget allows C and all final runs.
+train --arm C --count 96000 --seed 5700
+panel dev --arm C --passes 6
+panel dev --arm C --passes 12
+panel select --with-c  # omit --with-c if C was unaffordable
+# Set ARM to the selected letter and N to the selected count.
+# If B wins at 192k, extend the prefix release to that count first.
+for seed in 5701 5702 5703; do
+    if [ "$ARM" = B ]; then
+        train --arm B --count "$N" --seed "$seed" --prefix "$D/prefix"
+    else
+        train --arm "$ARM" --count "$N" --seed "$seed"
+    fi
+    panel final --seed "$seed"
+done
+panel report
+ruff check .
+"$CPU" scripts/check_cpu.py "$D/suite" --jobs 3
+```

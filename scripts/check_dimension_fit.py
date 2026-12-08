@@ -6,6 +6,7 @@ import hashlib
 import json
 import multiprocessing
 import os
+import time
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,7 @@ from formacad.eval import readability, programs as scoring
 from formacad.kernel import program, deadline
 from formacad.kernel.deadline import bounded
 from formacad.solvers import program_fit, surface_fit, tool_rays
+from scripts.generate_readable import _package_temperature
 
 
 def indices(start, count):
@@ -70,6 +72,9 @@ def worker(job):
     directory, index, count = job
     path = directory / f"{index}.json"
     if not path.exists():
+        # Cool between cases, outside the fixed evaluation deadlines.
+        while (_package_temperature() or 0) >= 93000:
+            time.sleep(3)
         try:
             row = bounded(120, case, index, count)
         except (RuntimeError, TimeoutError) as exc:
