@@ -295,9 +295,16 @@ def main():
     parser.add_argument("--timeout", type=float, default=360)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument(
+        "--shards-only",
+        action="store_true",
+        help="generate synthetic shards without writing a manifest, then seal on the local host",
+    )
+    parser.add_argument(
         "--replay", type=int, help="independently rebuild this many evenly spaced training designs"
     )
     args = parser.parse_args()
+    if args.shards_only and (args.verify or args.replay is not None):
+        parser.error("--shards-only is a generation option")
     disable_crash_dumps()
     os.umask(0o077)
     directory = args.directory
@@ -330,10 +337,12 @@ def main():
     start = time.monotonic()
     results = []
     with ProcessPoolExecutor(args.workers, mp_context=mp.get_context("fork")) as pool:
-        for entry in _ordered(pool, jobs, 2 * args.workers):
-            results.append(entry)
-            n = len(results) * readable.SHARD
+        for index, entry in enumerate(_ordered(pool, jobs, 2 * args.workers), 1):
+            n = index * readable.SHARD
             print(n, round(time.monotonic() - start, 1), flush=True)
+            if args.shards_only:
+                continue
+            results.append(entry)
             if n in (24000, 48000, 96000, args.count):
                 path = directory / f"manifest-{n}.json"
                 payload = json.dumps(results)

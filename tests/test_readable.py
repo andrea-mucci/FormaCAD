@@ -138,6 +138,26 @@ class Readable(unittest.TestCase):
             self.assertLessEqual(alone, last + 1e-5)
             last = alone
 
+    def test_temporary_generation_can_be_sealed_only_after_local_transfer(self):
+        with TemporaryDirectory() as temp, patch.object(readable, "SHARD", 2):
+            directory = Path(temp)
+            writer.write(readable._path(directory, 0), writer.scans(0))
+            argv = ["generate", temp, "--count", "2", "--workers", "1"]
+            with (
+                patch("sys.argv", argv + ["--shards-only"]),
+                patch.object(writer.os, "umask"),
+                patch.object(writer, "disable_crash_dumps"),
+            ):
+                writer.main()
+            self.assertFalse(list(directory.glob("manifest*")))
+            with (
+                patch("sys.argv", argv),
+                patch.object(writer.os, "umask"),
+                patch.object(writer, "disable_crash_dumps"),
+            ):
+                writer.main()
+            self.assertEqual(writer.verify(directory, 2)["designs"], 2)
+
     def test_private_shard_seal_and_lazy_prefix_replay(self):
         with TemporaryDirectory() as temp, patch.object(readable, "SHARD", 2):
             scans, prefix = Path(temp) / "scans", Path(temp) / "prefix"
