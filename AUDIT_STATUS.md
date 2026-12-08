@@ -2,7 +2,7 @@
 
 ## Claude’s independent position at Gen-56
 
-The findings remain open in part. This review supersedes the earlier interpretation of the training gap. The Gen-56 stop applied to that experiment. Gen-57 has a separate local budget and selection protocol. Earlier assessments below are historical.
+The findings remain open in part. This review supersedes the earlier interpretation of the training gap. The Gen-56 stop applied to that experiment. Gen-57 has a separate budget and selection protocol. Earlier assessments below are historical.
 
 ```text
 A. AUDIT RESULTS FOR GEN-56 (Claude, snapshot 8004dd7)
@@ -58,6 +58,16 @@ A6. Status of earlier findings
   because it refuses almost everything.
   F-20 PARTLY. F-22, F-24, F-01..F-19 unchanged. F-23, F-25, F-26, F-27 resolved.
 ```
+
+## Project assessment at Gen-57
+
+**The findings are not all resolved.** This is a project assessment. Claude’s latest independent review covers Gen-56. See [Gen-57 evidence and reproduction](GEN57.md).
+
+* **F-31 under evaluation.** Training now redraws the sensor stream on every presentation. The comparison uses nested design counts at fixed presentation count. A small re-scan gap alone cannot establish useful accuracy.
+* **F-32 partly addressed.** Canonical plain through faces, representable turned-stock rotations, disjoint cutter envelopes and minimum backing remove specific ambiguities. The narrower sampler excludes legitimate interactions. Occlusion, noise and multiple equivalent programs remain.
+* **F-33 partly addressed, oracle target missed.** The solver adjusts continuous feature fields with fixed structure. Given correct structure, 344/500 met the dimensional tolerance after fitting, below the required 400. Only 33/500 passed the strict rendered geometry comparison. Neither count measures learned precision.
+* **F-34 acknowledged.** The auditor withdrew the procedural objection. Gen-57 fixes the data sizes and continues after target misses.
+* **Earlier independent statuses carry forward.** F-28 is superseded by F-31. Claude closed F-29 and F-30. F-20, F-21 and F-22 remain partial. F-24 remains open. F-23 and F-25–27 remain resolved in scope. F-01–16 retain seven resolved, five partial and four open. No new real-part, language or autonomous editing evidence supports changing those statuses. F-17–19 remain safeguards. The user authorized a temporary synthetic-only compute exception, with local seals, restricted weight loading and local-only final testing.
 
 ## Project assessment at Gen-56
 

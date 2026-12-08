@@ -212,3 +212,29 @@ print(json.dumps([len(bounded(90, extra, 24*i)) for i in range(11)]))
         self.assertIn("0/0 miss", text)
         self.assertIn("C12 96k", text)
         self.assertEqual(text.count("| a · fixed |"), text.count("| f · after solver |"))
+
+    def test_import_only_accepts_matching_development_evidence(self):
+        from scripts import import_development as intake
+
+        truth = [["box", 80, 60, 30], ["move", 1, 2, 3]]
+        meta = dict(panel="dev", truth=truth, camera="capture")
+        score = dict.fromkeys(metrics.empty(), 1)
+        row = dict(
+            panel="dev", camera="capture", sha="digest", drafts={"e": truth}, scores={"e": score}
+        )
+        draft = dict(sha="digest", raw=truth)
+        intake.validate(meta, "digest", row, draft, "digest")
+        for changed, new_row in (
+            (dict(meta, panel="test"), dict(row, panel="test")),
+            (meta, dict(row, camera="other")),
+            (meta, dict(row, scores={"e": dict(score, exact=0, complete=0)})),
+            (meta, dict(row, scores={"e": dict(score, geometry=2)})),
+        ):
+            with self.assertRaises(ValueError):
+                intake.validate(changed, "digest", new_row, draft, "digest")
+        with self.assertRaises(ValueError):
+            intake.validate(meta, "digest", row, draft, "wrong")
+        with self.assertRaises(ValueError):
+            intake.source("../outside.py")
+        self.assertTrue(intake.near([1.0], [1.0001]))
+        self.assertFalse(intake.near([1.0], [1.01]))
