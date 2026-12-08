@@ -2,6 +2,8 @@
 
 from copy import deepcopy
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -83,8 +85,19 @@ class Readability(unittest.TestCase):
         self.assertFalse(set(check.panel_names("dev")) & set(check.panel_names("test")))
         self.assertEqual(check.START["dev"], 5000000)
         self.assertEqual(check.START["test"], 6000000)
-        for i in range(11):
-            self.assertTrue(len(deadline.bounded(90, check.extra, 24 * i)))
+        # A long-lived test runner can already own native OCCT worker pools.
+        # Start from the same clean interpreter boundary as panel preparation.
+        command = """
+import json
+from formacad.kernel.deadline import bounded
+from scripts.check_readability import extra
+print(json.dumps([len(bounded(90, extra, 24*i)) for i in range(11)]))
+"""
+        import json
+
+        counts = json.loads(subprocess.check_output([sys.executable, "-c", command], timeout=180))
+        self.assertEqual(len(counts), 11)
+        self.assertTrue(all(n > 0 for n in counts))
 
     def test_strict_gap_inclusive_tie_and_comparator_order(self):
         result = metrics.select(dict(A=comparison(gap=150), B=comparison(multi=115)))
