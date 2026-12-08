@@ -7,17 +7,25 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import torch
+
 from formacad.data import camera
 from formacad.data.private_io import disable_crash_dumps, private_output
 from formacad.kernel import program
+from formacad.kernel.deadline import bounded
 from formacad.models import program as network
 from formacad.solvers.program_fit import refine
 
 
+def _export(code, path):
+    program.roundtrip(code, path)
+
+
 def run(observation, weights, output, request="", measurements=(), step_for_review=False):
+    torch.set_num_threads(1)
     obs = camera.read_observation(observation, allow_high_resolution=True)
     model = network.load(weights)
-    raw = network.predict(model, obs, request=request, measurements=measurements)
+    raw = bounded(120, network.predict, model, obs, request=request, measurements=measurements)
     fitted, objective = refine(raw, obs)
     record = dict(
         camera_sha256=camera.camera_digest(obs),
@@ -39,7 +47,7 @@ def run(observation, weights, output, request="", measurements=(), step_for_revi
         folder = Path(tmp) / "draft"
         folder.mkdir()
         if step_for_review and objective["accepted"]:
-            program.roundtrip(fitted, folder / "review.step")
+            bounded(60, _export, fitted, folder / "review.step")
         (folder / "proposal.json").write_text(json.dumps(record, allow_nan=False, indent=2))
         folder.rename(output / "draft")
     return dict(

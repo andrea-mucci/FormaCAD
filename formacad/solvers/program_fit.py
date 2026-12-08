@@ -1,7 +1,7 @@
 """Bounded point-to-plane registration, independent fit check and six-view refusal.
 
-No class routing. Use half the rays to fit stock spans and pose. Keep the typed
-features (including cut dimensions) fixed. Rebuild in the kernel before testing
+Use half the rays to fit continuous dimensions and pose at fixed structure.
+Limit each change to four units. Rebuild in the kernel before testing
 the other rays. The final refusal screen always uses the full original capture.
 """
 
@@ -12,7 +12,8 @@ from scipy.spatial.transform import Rotation
 from formacad.data import camera, mesh_io
 from formacad.kernel import program
 from formacad.kernel.axial_program import require
-from formacad.solvers import stock_family
+from formacad.kernel.deadline import bounded
+from formacad.solvers import stock_family, surface_fit
 
 # Fixed in advance. This is a tolerance scale, never an estimated noise level.
 SCREEN_MM = 0.40
@@ -31,12 +32,18 @@ def _surface(tri):
 
 
 def _frame(tri, obs, tilt):
-    return (tri - obs["center_mm"]) @ Rotation.from_euler("xy", tilt, degrees=True).as_matrix().T
+    return (tri - obs["center_mm"]) @ Rotation.from_euler(
+        "xyz"[: len(tilt)], tilt, degrees=True
+    ).as_matrix().T
 
 
 def _render(centered, obs):
     size = obs["mask"].shape[-1]
     frame = dict(center_mm=np.zeros(3), extent_mm=[(size - 2) * float(obs["pitch_mm"])] * 3)
+    if size == 128:
+        return observed(
+            camera.render(centered, dict(center_mm=np.zeros(3), pitch_mm=obs["pitch_mm"]))
+        )
     front, visible, _ = mesh_io.depth_views(centered, frame, resolution=size)
     back, rear, _ = mesh_io.depth_views(-centered, frame, resolution=size)
     return np.concatenate([front, -back[:, ::-1, ::-1]]), np.concatenate(
@@ -175,16 +182,87 @@ def _verify(centered, obs, rendered, actual, seen):
         )
 
 
-def verify(code, obs, tilt=(0, 0)):
+def _registered(original, trial, center, tilt):
+    """Separate small rigid registration errors from actual placement edits.
+
+    The fit estimates pose about the camera center. Express it in world coordinates
+    and prefer the smallest CAD placement change consistent with up to 1 mm of
+    registration translation and 2 degrees of rotation. No truth pose is supplied.
+    """
+    rows = [r.copy() for r in trial]
+    rot = Rotation.from_euler("xyz", tilt, degrees=True)
+    target = rot.apply(np.asarray(rows[-1][1:]) - center) + center
+    if rows[-2][0] == "yaw":
+        delta = rows[-2][1] - original[-2][1]
+        angle = np.clip(delta, -2, 2)
+        rot = rot * Rotation.from_euler("z", angle, degrees=True)
+        rows[-2][1] = float(rows[-2][1] - angle)
+    vector = rot.as_rotvec()
+    rot = Rotation.from_rotvec(vector / max(1.0, np.linalg.norm(vector) / np.deg2rad(2)))
+    if rot.magnitude() < np.deg2rad(0.005):
+        rot = Rotation.identity()
+    start = np.asarray(original[-1][1:])
+    shift = target - rot.apply(start)
+    shift /= max(1.0, np.linalg.norm(shift))
+    if np.linalg.norm(shift) < 0.005:
+        shift[:] = 0
+    move = rot.inv().apply(target - shift)
+    rows[-1][1:] = np.clip(move, start - 4, start + 4).tolist()
+    # Suppress sub-resolution numerical motion, particularly at silhouette ties.
+    for i, j, _ in surface_fit.variables(original):
+        if abs(rows[i][j] - original[i][j]) < 0.005:
+            rows[i][j] = original[i][j]
+    return rows, rot.as_euler("xyz", degrees=True).tolist(), shift.tolist()
+
+
+def _world_frame(tri, obs, tilt, shift):
+    return (
+        Rotation.from_euler("xyz", tilt, degrees=True).apply(tri.reshape(-1, 3)).reshape(tri.shape)
+        + shift
+        - obs["center_mm"]
+    )
+
+
+def _candidate(code, trial, tilt, obs, actual, seen, fit):
+    trial, tilt, shift = _registered(code, trial, obs["center_mm"], tilt)
+    # Approximate distance fitting can move an already accurate edge. Compare a
+    # cut-only edit at the same registration against the full edit on fit rays.
+    local = [row.copy() for row in code]
+    for i, row in enumerate(trial):
+        if row[0] in (*program.CUTS, *program.PATTERNS):
+            local[i] = row
+    choices = []
+    for candidate in [trial, local] if local != trial else [trial]:
+        try:
+            tri = _world_frame(program.triangles(candidate), obs, tilt, shift)
+            image = _render(tri, obs)
+            worst, mean = _held_error(actual, seen, image, fit)
+            choices.append((worst + mean, candidate, tri, image))
+        except Exception:
+            continue
+    require(choices, "no executable trial")
+    _, candidate, tri, image = min(choices, key=lambda item: item[0])
+    return candidate, tri, image, tilt, shift
+
+
+def verify(code, obs, tilt=(0, 0), shift=None):
     """Raise on unexplained geometry. A pass permits human inspection only."""
     camera.validate_observation(obs)
     require("negative_mask" in obs, "six views required")
-    require(np.shape(tilt) == (2,) and np.all(np.abs(tilt) <= 2), "invalid pose")
-    centered = _frame(program.triangles(code), obs, tilt)
+    require(np.shape(tilt) in ((2,), (3,)) and np.all(np.abs(tilt) <= 2), "invalid pose")
+    tri = program.triangles(code)
+    if shift is None:
+        centered = _frame(tri, obs, tilt)
+    else:
+        require(
+            len(tilt) == 3 and np.shape(shift) == (3,) and np.linalg.norm(shift) <= 1 + 1e-10,
+            "invalid world registration",
+        )
+        centered = _world_frame(tri, obs, tilt, shift)
     _verify(centered, obs, _render(centered, obs), *observed(obs))
 
 
-def refine(code, obs, iterations=6):
+def _refine(code, obs, iterations):
     camera.validate_observation(obs)
     require("negative_mask" in obs, "six views required")
     original = program.triangles(code)
@@ -199,30 +277,37 @@ def refine(code, obs, iterations=6):
         final=initial,
         initial_mean=mean,
         final_mean=mean,
-        tilt_deg=[0.0, 0.0],
+        tilt_deg=[0.0, 0.0, 0.0],
+        shift_mm=[0.0, 0.0, 0.0],
         fit_accepted=False,
     )
     try:
         points = _points(actual, seen, fit, float(obs["pitch_mm"]))
         trial, tilt = _align(code, original, obs, points, iterations)
+        trial, tilt = surface_fit.exterior(code, trial, tilt, obs, actual, seen, fit)
+        trial = surface_fit.cuts(trial, tilt, obs, actual, seen, fit, images)
         # A better camera angle alone cannot justify changing the CAD dimensions.
-        aligned = _frame(original, obs, tilt)
+        trial, proposed, prediction, tilt, shift = _candidate(
+            code, trial, tilt, obs, actual, seen, fit
+        )
+        aligned = _world_frame(original, obs, tilt, shift)
         aligned_render = _render(aligned, obs)
         aligned_loss, aligned_mean = _held_error(actual, seen, aligned_render, ~fit)
         info.update(pose_only=aligned_loss, pose_only_mean=aligned_mean)
         if aligned_loss < initial and aligned_mean <= mean:
             centered, rendered = aligned, aligned_render
-            info.update(final=aligned_loss, final_mean=aligned_mean, tilt_deg=tilt)
-        proposed = _frame(program.triangles(trial), obs, tilt)
-        prediction = _render(proposed, obs)
+            info.update(final=aligned_loss, final_mean=aligned_mean, tilt_deg=tilt, shift_mm=shift)
         loss, average = _held_error(actual, seen, prediction, ~fit)
+        info.update(trial=loss, trial_mean=average)
         if (
             trial != code
             and loss < min(initial, aligned_loss)
             and average <= min(mean, aligned_mean)
         ):
             centered, rendered, selected = proposed, prediction, trial
-            info.update(final=loss, final_mean=average, tilt_deg=tilt, fit_accepted=True)
+            info.update(
+                final=loss, final_mean=average, tilt_deg=tilt, shift_mm=shift, fit_accepted=True
+            )
     except Exception:
         # A failed fit cannot replace the original. Still verify the returned draft.
         info["fit_error"] = True
@@ -232,3 +317,15 @@ def refine(code, obs, iterations=6):
     except Exception:
         info.update(accepted=False)
     return selected, info
+
+
+def refine(code, obs, iterations=6):
+    """Refuse on a native failure or deadline. Never release a partially fitted part."""
+    camera.validate_observation(obs)
+    require("negative_mask" in obs, "six views required")
+    try:
+        return bounded(60, _refine, code, obs, iterations)
+    except (TimeoutError, RuntimeError) as exc:
+        return code, dict(
+            accepted=False, fit_accepted=False, fit_error=True, failure=type(exc).__name__
+        )

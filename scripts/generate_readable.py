@@ -7,6 +7,7 @@ import hashlib
 import json
 import multiprocessing as mp
 import os
+import signal
 from pathlib import Path
 import time
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -62,31 +63,42 @@ def _write(directory, start, source):
         write(path, values)
 
 
-def _cool():
-    """Let hot Linux laptop CPUs rest between shards, outside the native deadline."""
-    paths = Path("/sys/class/thermal").glob("thermal_zone*")
-    for path in paths:
+def _package_temperature():
+    for path in Path("/sys/class/thermal").glob("thermal_zone*"):
         try:
-            if (path / "type").read_text().strip() != "x86_pkg_temp":
-                continue
-            sensor = path / "temp"
-            if int(sensor.read_text()) >= 95000:
-                for _ in range(10):
-                    time.sleep(2)
-                    if int(sensor.read_text()) < 90000:
-                        break
+            if (path / "type").read_text().strip() == "x86_pkg_temp":
+                return int((path / "temp").read_text())
         except (OSError, ValueError):
             continue
+    return None
+
+
+def _wait(child, timeout):
+    """Cool only our own shard worker, never changing host power settings.
+
+    The native deadline still counts elapsed wall time. Always wake a paused
+    child, including on errors. A live child PID cannot be reused until reaped.
+    """
+    end = time.monotonic() + timeout
+    while child.is_alive() and time.monotonic() < end:
+        child.join(min(2, max(0, end - time.monotonic())))
+        if child.is_alive() and (_package_temperature() or 0) >= 95000:
+            try:
+                os.kill(child.pid, signal.SIGSTOP)
+                for _ in range(4):
+                    time.sleep(1)
+                    if (_package_temperature() or 0) < 89000:
+                        break
+            finally:
+                os.kill(child.pid, signal.SIGCONT)
 
 
 def _job(args):
     directory, start, source, timeout = args
     disable_crash_dumps()
-    if not readable._path(directory, start).exists():
-        _cool()
     child = mp.get_context("fork").Process(target=_write, args=(directory, start, source))
     child.start()
-    child.join(timeout)
+    _wait(child, timeout)
     if child.is_alive():
         child.kill()
         child.join()
@@ -116,6 +128,8 @@ def verify(directory, count, source=None):
     seen = set()
     counts = Counter()
     operations = Counter()
+    proposed = Counter()
+    faces = Counter()
     perturbations = Counter()
     exposure = Counter()
     exclusions = Counter()
@@ -130,7 +144,9 @@ def verify(directory, count, source=None):
             with np.load(path, allow_pickle=False) as data:
                 retries += int(data["rejected"].sum())
                 exclusions.update(json.loads(data["stats"].item()))
-            for code, poses in rows:
+            for i, (code, poses) in enumerate(rows):
+                proposed.update(row[0] for row in readable.programs.compose(start + i))
+                faces.update(row[1] for row in code if row[0] in program.CUTS)
                 require(
                     readable.canonical(code) == code and not readable.programs.holdouts(code),
                     "invalid training target",
@@ -186,7 +202,13 @@ def verify(directory, count, source=None):
                             "invalid perturbed target",
                         )
                         perturbations[kind] += 1
+    require(
+        sum(v for key, v in exclusions.items() if key.startswith("design ")) == retries,
+        "inconsistent design rejection accounting",
+    )
     return dict(
+        first_candidate_operations=dict(proposed),
+        accepted_cut_faces=dict(faces),
         designs=sum(counts.values()),
         cuts=dict(counts),
         operations=dict(operations),
@@ -300,7 +322,9 @@ def main():
                 if path.exists():
                     require(path.read_text() == payload, "changed sealed release")
                 else:
-                    path.write_text(payload)
+                    tmp = path.with_suffix(".partial")
+                    tmp.write_text(payload)
+                    tmp.replace(path)
 
 
 if __name__ == "__main__":
