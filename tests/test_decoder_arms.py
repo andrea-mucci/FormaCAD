@@ -232,3 +232,37 @@ class DecoderArms(unittest.TestCase):
                 cooler.wait()
             self.assertEqual(cooler.peak, 91)
             self.assertEqual(pause.call_count, 2)
+
+    def test_manifest_free_binding_matches_local_seal_and_caps_large_devices(self):
+        for size in (6 * 2**30, 24 * 2**30, 80 * 2**30):
+            self.assertLess(training.allocation_fraction(size) * size, 5_300_000_000)
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(training, "_sensor", return_value=None),
+        ):
+            directory = Path(tmp)
+            entries = []
+            for start in (0, 64):
+                data = f"synthetic-{start}".encode()
+                (directory / f"shard-{start:06d}.npz").write_bytes(data)
+                entries.append(dict(start=start, sha256=hashlib.sha256(data).hexdigest()))
+            derived = training.binding(directory, 128, derive=True)
+            self.assertEqual(len(list(directory.iterdir())), 2)
+            with self.assertRaises(FileNotFoundError):
+                training.binding(directory, 192, derive=True)
+            (directory / "manifest-128.json").write_text(json.dumps(entries))
+            self.assertEqual(derived, training.binding(directory, 128))
+            (directory / "shard-000064.npz").write_bytes(b"changed")
+            self.assertNotEqual(derived[0], training.binding(directory, 128, derive=True)[0])
+            with self.assertRaisesRegex(ValueError, "changed shard"):
+                training.binding(directory, 128)
+
+    def test_timing_prefix_is_not_a_production_option(self):
+        training.validate_size(2560, True)
+        training.validate_size(96000, False)
+        with self.assertRaisesRegex(ValueError, "timing"):
+            training.validate_size(2560, False)
+        with self.assertRaisesRegex(ValueError, "timing"):
+            training.validate_size(64, True)
+        order = training.schedule(2560, 123)[: training.TIMING_STEPS]
+        self.assertEqual(sorted(order), list(range(0, 2560, 64)))

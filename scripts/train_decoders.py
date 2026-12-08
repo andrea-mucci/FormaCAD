@@ -30,6 +30,7 @@ BATCH = readable.SHARD
 LIMIT = 14 * 3600
 SIZES = (24_000, 48_000, 96_000, 192_000)
 PERIOD = 125
+TIMING_STEPS = 40
 
 
 def _write(path, text):
@@ -158,10 +159,19 @@ def schedule(count, seed, total=TOTAL):
     ]
 
 
-def binding(directory, count):
-    """Verify all bytes once. Detect replacement of verified inputs during training."""
-    entries = json.loads((directory / f"manifest-{count}.json").read_text())
-    require([row["start"] for row in entries] == list(range(0, count, BATCH)), "incomplete release")
+def binding(directory, count, *, derive=False):
+    """Hash contiguous shards in order and detect replacement during training.
+
+    A temporary compute host can derive the same aggregate directly from
+    synthetic shard bytes. The local evaluator still authenticates that digest
+    against the independently sealed local release before scoring.
+    """
+    starts = list(range(0, count, BATCH))
+    if derive:
+        entries = [dict(start=start) for start in starts]
+    else:
+        entries = json.loads((directory / f"manifest-{count}.json").read_text())
+        require([row["start"] for row in entries] == starts, "incomplete release")
     hashes = hashlib.sha256()
     stamps = {}
     for row in entries:
@@ -171,7 +181,8 @@ def binding(directory, count):
         stamp = path.stat()
         with path.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        require(row["sha256"] == digest, "changed shard")
+        if not derive:
+            require(row["sha256"] == digest, "changed shard")
         hashes.update(bytes.fromhex(digest))
         stamps[start] = (stamp.st_ino, stamp.st_size, stamp.st_mtime_ns)
     return hashes.hexdigest(), stamps
@@ -305,6 +316,12 @@ def _resume(state, plan):
     return previous
 
 
+def allocation_fraction(total_bytes):
+    # Leave room for non-allocator CUDA context overhead on larger devices.
+    require(total_bytes > 0, "invalid device capacity")
+    return min(0.65, 5_250_000_000 / total_bytes)
+
+
 def _train(args):
     source, output = args.source, args.output
     arm, count, seed = args.arm, args.count, args.seed
@@ -322,7 +339,9 @@ def _train(args):
     cooler = Cooling()
     require(torch.cuda.is_available(), "local CUDA required")
     print("verifying source", name, flush=True)
-    sources = [binding(path, count) for path in (source, args.prefix) if path]
+    sources = [
+        binding(path, count, derive=args.derive_binding) for path in (source, args.prefix) if path
+    ]
     plan = dict(
         version=program.ONLINE_VERSION,
         arm=arm,
@@ -366,7 +385,7 @@ def _train(args):
         # Distinct entropy domain even when checking the same seed. No optimizer
         # snapshot, final weights or panel result survives a timing check.
         dataset.entropy.insert(0, 5755)
-        dataset = torch.utils.data.Subset(dataset, range(40))
+        dataset = torch.utils.data.Subset(dataset, range(TIMING_STEPS))
     loader = iter(
         torch.utils.data.DataLoader(
             dataset,
@@ -385,7 +404,9 @@ def _train(args):
     record["trainer_cpu_rest"] += rest_cpu()
     cooler.wait()
     with budget.charge():
-        torch.cuda.set_per_process_memory_fraction(0.65)
+        torch.cuda.set_per_process_memory_fraction(
+            allocation_fraction(torch.cuda.get_device_properties(0).total_memory)
+        )
         torch.cuda.reset_peak_memory_stats()
         torch.manual_seed(seed)
         model = program.Program(128, arm=arm).cuda()
@@ -457,7 +478,7 @@ def _train(args):
             print(json.dumps(event), flush=True)
             running.clear()
     if args.timing:
-        require(record["steps"] == 40, "incomplete timing check")
+        require(record["steps"] == TIMING_STEPS, "incomplete timing check")
         _write(final.with_suffix(".json"), json.dumps(record, indent=2, allow_nan=False) + "\n")
         return
     require(record["steps"] * BATCH == sum(record["categories"]) == TOTAL, "incomplete training")
@@ -492,7 +513,15 @@ def _train(args):
     print("complete", name, "cumulative GPU seconds", budget.used, flush=True)
 
 
+def validate_size(count, timing):
+    require(
+        count in SIZES or (timing and count == TIMING_STEPS * BATCH),
+        "small prefix is only valid for a timing check",
+    )
+
+
 def train(args):
+    validate_size(args.count, args.timing)
     os.umask(0o077)
     disable_crash_dumps()
     torch.set_num_threads(1)
@@ -515,9 +544,20 @@ if __name__ == "__main__":
         "output", type=Path, help="shared private directory for all arms and the GPU ledger"
     )
     parser.add_argument("--arm", choices=("A", "B", "C"), required=True)
-    parser.add_argument("--count", type=int, choices=SIZES, required=True)
+    parser.add_argument(
+        "--count",
+        type=int,
+        choices=(TIMING_STEPS * BATCH, *SIZES),
+        required=True,
+        help="2560 is available only for --timing",
+    )
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--prefix", type=Path)
+    parser.add_argument(
+        "--derive-binding",
+        action="store_true",
+        help="derive the aggregate from ordered synthetic shards without a local manifest; verify against the sealed release before scoring",
+    )
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument(
         "--timing",
