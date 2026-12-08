@@ -5,6 +5,8 @@ cut queries. Every query carries its own repeat and can move away from its
 initial cell. No connected-component detector or cut classifier is external.
 """
 
+from itertools import product
+
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 import torch
@@ -16,6 +18,7 @@ from formacad.kernel.program import CUTS, FACES, SPEC, STOCK, EDGES, PATTERNS
 from formacad.models import checkpoint
 
 VERSION = "six-view-program-v2"
+ONLINE_VERSION = "six-view-program-online-v1"
 GRID = 8
 VIEWS = 6
 NCUT = 8
@@ -138,14 +141,23 @@ def _conv(source, target, stride):
 class Program(nn.Module):
     """Shared CNN, global context encoder and spatial cross-attention decoder."""
 
-    def __init__(self, resolution=None):
+    def __init__(self, resolution=None, *, arm=None, passes=None):
         super().__init__()
+        self.online = arm is not None
+        if arm is None:
+            arm = "A"
+        if arm not in ("A", "B", "C") or (
+            passes is not None and (arm != "C" or passes not in (6, 12))
+        ):
+            raise ValueError("invalid arm or recurrence")
+        self.arm = arm
+        self.passes = (passes or 6) if arm == "C" else 1
         if resolution not in (None, 64, 128):
             raise ValueError("expected 64 or 128")
         self.resolution = resolution
         self.image = nn.Sequential(
             nn.PixelUnshuffle(2),
-            *_conv(12, 32, 2),
+            *_conv(28 if arm == "B" else 12, 32, 2),
             *_conv(32, 64, 2),
             *_conv(64, 64, 1),
             *_conv(64, 128, 2),
@@ -164,9 +176,15 @@ class Program(nn.Module):
             1,
             enable_nested_tensor=False,
         )
+        # Keep C above five million trainable weights without altering the encoder
+        # or query width. Its one wider feedforward block is shared at every pass.
+        feedforward = 7168 if arm == "C" else 672
         self.decoder = nn.TransformerDecoder(
-            nn.TransformerDecoderLayer(WIDTH, 4, 672, 0.0, "gelu", batch_first=True), 5
+            nn.TransformerDecoderLayer(WIDTH, 4, feedforward, 0.0, "gelu", batch_first=True),
+            1 if arm == "C" else 5,
         )
+        if arm == "B":
+            self.stop = nn.Linear(WIDTH, 1)
         self.center = nn.Sequential(nn.Linear(WIDTH, 96), nn.SiLU(), nn.Linear(96, 1))
         nn.init.constant_(self.center[-1].bias, -2.4)
         self.proposal_score = nn.Linear(1, WIDTH)
@@ -189,6 +207,8 @@ class Program(nn.Module):
         )
 
     def images(self, pixels, values, anchors):
+        if self.arm == "B":
+            pixels, draft = pixels.split(VIEWS, dim=1)
         n, views, height, width = pixels.shape
         if (
             views != VIEWS
@@ -202,7 +222,12 @@ class Program(nn.Module):
         lengths = values[:, 1:4].repeat(1, 2)[:, :, None, None]
         relief = torch.where(mask, ((0.5 - depth) * lengths / 5).clamp(-1, 1), 0.0)
         # Camera is part of the batch, never a convolution channel.
-        planes = torch.stack([depth, mask, relief], 2).flatten(0, 1)
+        channels = [depth, mask, relief]
+        if self.arm == "B":
+            built = torch.isfinite(draft)
+            rendered = draft.float().nan_to_num()
+            channels.extend([rendered, built, depth - rendered, mask.float() - built.float()])
+        planes = torch.stack(channels, 2).flatten(0, 1)
         if height == 64:
             planes = F.interpolate(planes, scale_factor=2, mode="nearest")
         encoded = self.image(planes).flatten(2).transpose(1, 2)
@@ -210,6 +235,9 @@ class Program(nn.Module):
         return spatial.flatten(1, 2) + self.coord(anchors / GRID)
 
     def forward(self, pixels, values, hints, anchors):
+        return self.stages(pixels, values, hints, anchors)[-1]
+
+    def stages(self, pixels, values, hints, anchors, *, supervise=False):
         size = len(values)
         patches = self.images(pixels, values, anchors)
         valid = torch.isfinite(values)
@@ -230,17 +258,31 @@ class Program(nn.Module):
         batch = torch.arange(size, device=values.device)[:, None]
         selected = patches[batch, top] + self.proposal_score(scores[batch, top, None])
         initial = torch.cat([context[:, :6], selected, selected], 1) + self.queries
-        hidden = self.decoder(initial, torch.cat([patches, context], 1)) + self.residual(initial)
-        op = self.operation(hidden).masked_fill(self.forbidden, -1e4)
-        face, count = self.category(hidden).split([len(FACES), COUNT], -1)
-        face = face.clone()
-        face[:, CUT] += 3 * F.one_hot(self.sides[top], len(FACES))
+        memory = torch.cat([patches, context], 1)
+        residual = self.residual(initial)
         # Include an explicit regression choice even if every pointer is legal.
         keys = self.keys(
             torch.cat([context[:, 6 : 6 + TOKENS], self.source[-1:].expand(size, 1, -1)], 1)
         )
         offset = anchors[batch, top]
-        return op, face, count, hidden, keys, offset, scores, top
+        state = 0
+        stages = []
+        for iteration in range(self.passes):
+            state = self.decoder(initial + state, memory)
+            if supervise or iteration == self.passes - 1:
+                hidden = state + residual
+                op = self.operation(hidden).masked_fill(self.forbidden, -1e4)
+                face, count = self.category(hidden).split([len(FACES), COUNT], -1)
+                face = face.clone()
+                face[:, CUT] += 3 * F.one_hot(self.sides[top], len(FACES))
+                stages.append((op, face, count, hidden, keys, offset, scores, top))
+        return stages
+
+    def action_logits(self, outputs):
+        """One categorical decision over (proposal, cut kind) pairs and STOP."""
+        op, _, _, hidden, *_ = outputs
+        choices = op[:, CUT, :][:, :, [OPS.index(name) for name in CUTS]]
+        return torch.cat([choices.flatten(1), self.stop(hidden[:, CUT].mean(1))], 1)
 
     def numbers_for(self, outputs, values, operations):
         _, _, _, hidden, keys, offset, _, _ = outputs
@@ -300,11 +342,23 @@ def _match(outputs, anchors, labels, sides):
 
 
 def loss(model, pixels, values, hints, anchors, labels):
-    outputs = model(pixels, values, hints, anchors)
+    stages = model.stages(pixels, values, hints, anchors, supervise=True)
+    return torch.stack(
+        [_stage_loss(model, outputs, pixels, values, anchors, labels) for outputs in stages]
+    ).mean()
+
+
+def _stage_loss(model, outputs, pixels, values, anchors, labels):
     op, face, count, _, _, _, scores, _ = outputs
     matched, dense = _match(outputs, anchors, labels, model.sides)
     operations = matched[:, :, 0].long()
     pointers, regression = model.numbers_for(outputs, values, operations)
+    if model.arm == "B":
+        # Blank render means stock prediction. Later steps only supervise the
+        # next missing operation (including its optional repeat), or STOP.
+        initial = ~torch.isfinite(pixels[:, VIEWS:]).flatten(1).any(1)
+        matched = matched.clone()
+        matched[:, :6, 1:] = matched[:, :6, 1:].masked_fill(~initial[:, None, None], -1)
     sources = matched[:, :, 3 : 3 + ARGS].long()
 
     def ce(logits, target, weights=None):
@@ -325,9 +379,19 @@ def loss(model, pixels, values, hints, anchors, labels):
     active = sources == REGRESS
     errors = F.smooth_l1_loss(regression, matched[:, :, 3 + ARGS :], reduction="none", beta=0.15)
     numeric = (errors * active).sum() / active.sum().clamp_min(1)
+    if model.arm == "B":
+        stock = ce(op[:, :6], operations[:, :6].masked_fill(~initial[:, None], -1))
+        kinds = torch.tensor([OPS.index(name) for name in CUTS], device=values.device)
+        gold = (operations[:, CUT, None] == kinds).flatten(1)
+        stop = ~gold.any(dim=1, keepdim=True)
+        actions = torch.cat([gold, stop], 1).long().argmax(1)
+        cuts = ce(model.action_logits(outputs), actions.masked_fill(initial, -1))
+    else:
+        stock = ce(op[:, :6], operations[:, :6])
+        cuts = ce(op[:, CUT], operations[:, CUT], weights)
     return (
-        ce(op[:, :6], operations[:, :6])
-        + 3 * ce(op[:, CUT], operations[:, CUT], weights)
+        stock
+        + 3 * cuts
         + 2
         * ce(
             op[:, REPEAT],
@@ -413,13 +477,171 @@ def predict(model, views, request="", measurements=()):
             strict=True,
         )
     ]
+    if model.arm == "B":
+        return _feedback(model, views, batch, bank)
     outputs = model(*batch)
     decoded = (*outputs[:3], *model.numbers_for(outputs, batch[1], outputs[0].argmax(-1)))
     if not all(torch.isfinite(item).all() for item in decoded):
         raise ValueError("nonfinite model prediction")
-    return decode([item[0].cpu().numpy() for item in decoded], bank)
+    rows = decode([item[0].cpu().numpy() for item in decoded], bank)
+    if model.online:
+        # Match the training grammar. Turned stock has no yaw production.
+        if rows[0][0] in ("cylinder", "revolve") and rows[-2][0] == "yaw":
+            rows.pop(-2)
+        for row in rows:
+            if row[0] == "through":
+                row[1] = {"bottom": "top", "left": "right", "back": "front"}.get(row[1], row[1])
+    return rows
 
 
-def load(path, device="cpu"):
-    model, _ = checkpoint.restore(path, Program, version=VERSION, operations=list(OPS))
+def feedback_pixels(render, bank):
+    """Express draft rays in the same measured frame as the observed image."""
+    depth = np.concatenate([render[p + "depth_mm"] for p in camera.VIEWS]).astype(float)
+    mask = np.concatenate([render[p + "mask"] for p in camera.VIEWS])
+    depth -= np.tile(bank[9:12], 2)[:, None, None]
+    depth[3:] *= -1
+    depth /= np.tile(bank[1:4], 2)[:, None, None]
+    return np.where(mask, np.clip(depth, -2, 2), np.nan).astype(np.float16)
+
+
+def _candidate(model, outputs, values, bank, operations, side=None, copies=None):
+    """Regenerate number distributions conditional on this discrete alternative."""
+    forced = torch.as_tensor(operations, device=values.device).reshape(1, -1)
+    numbers = model.numbers_for(outputs, values, forced)
+    tensors = (outputs[1], outputs[2], *numbers)
+    if not all(torch.isfinite(item).all() for item in tensors):
+        raise ValueError("nonfinite model prediction")
+    face, count, ptr, reg = [item[0].cpu().numpy().copy() for item in tensors]
+    if copies is not None:
+        slot, choice = copies
+        count[slot] = np.eye(COUNT)[choice]
+    if side is not None:
+        slot, choice = side
+        face[slot] = np.eye(len(FACES))[choice]
+    return decode((np.eye(len(OPS))[operations], face, count, ptr, reg), bank)
+
+
+def _options(logits, allowed):
+    """Conditional log probabilities after masking unavailable grammar branches."""
+    keys = list(allowed)
+    scores = logits[keys]
+    return zip(keys, scores - np.logaddexp.reduce(scores), strict=True)
+
+
+def _counts(logits, op):
+    if op not in (*PATTERNS, "polygon"):
+        return [(0, 0.0)]
+    return _options(logits, range(2 if op == "linear" else 3, COUNT))
+
+
+def _ranked(model, outputs, values, bank, current):
+    """Rank complete discrete actions by joint log probability, retaining STOP.
+
+    The numeric pointer mode and continuous estimate are decoded afresh for
+    each operation. A failed solid may retry another count, repeat, face,
+    proposal or operation. The evaluator's process deadline bounds retries.
+    """
+    op, face, count = [item[0].cpu().numpy() for item in outputs[:3]]
+    if not all(np.isfinite(item).all() for item in (op, face, count)):
+        raise ValueError("nonfinite model prediction")
+    if current is None:
+        ranked = []
+        for stock, base in _options(op[0], [OPS.index(name) for name in STOCK]):
+            kind = OPS[stock]
+            choices = [_options(op[i], [OPS.index(name) for name in SLOTS[i]]) for i in range(1, 5)]
+            if kind == "revolve":
+                choices[0] = [(NULL, 0.0)]
+            if kind in ("cylinder", "revolve"):
+                choices[3] = [(NULL, 0.0)]
+            for options in product(*choices, _counts(count[0], kind)):
+                head, scores = zip(*options, strict=True)
+                ranked.append((base + sum(scores), stock, *head))
+        for _, stock, draft, top, bottom, yaw, n in sorted(ranked, reverse=True):
+            ids = np.full(len(SLOTS), NULL, dtype=int)
+            ids[:6] = [stock, draft, top, bottom, yaw, OPS.index("move")]
+            yield _candidate(model, outputs, values, bank, ids, copies=(0, n) if n else None)
+        return
+    logits = model.action_logits(outputs)[0].cpu().numpy()
+    if not np.isfinite(logits).all():
+        raise ValueError("nonfinite action")
+    # All scores share the same omitted log normalizer over slot-kind pairs and STOP.
+    ranked = [(float(logits[-1]), -1, 0, 0, 0, 0)]
+    repeats = [OPS.index(name) for name in ("", *PATTERNS)]
+    for i, kind in product(range(NCUT), range(len(CUTS))):
+        allowed = (0, 2, 4) if CUTS[kind] == "through" else range(len(FACES))
+        sides = list(_options(face[CUT.start + i], allowed))
+        base = logits[i * len(CUTS) + kind]
+        slot = REPEAT.start + i
+        for pattern, repeat_score in _options(op[slot], repeats):
+            for n, count_score in _counts(count[slot], OPS[pattern]):
+                for side, face_score in sides:
+                    score = base + face_score + repeat_score + count_score
+                    ranked.append((float(score), i, kind, side, pattern, n))
+    for _, i, kind, side, pattern, n in sorted(ranked, reverse=True):
+        if i < 0:
+            yield None
+            return
+        ids = np.full(len(SLOTS), NULL, dtype=int)
+        # decode() requires stock and placement. Keep the existing draft intact.
+        ids[0], ids[5] = OPS.index("box"), OPS.index("move")
+        ids[CUT.start + i], ids[REPEAT.start + i] = OPS.index(CUTS[kind]), pattern
+        action = _candidate(
+            model,
+            outputs,
+            values,
+            bank,
+            ids,
+            (CUT.start + i, side),
+            (REPEAT.start + i, n) if n else None,
+        )[1:-1]
+        split = -2 if current[-2][0] == "yaw" else -1
+        yield [*current[:split], *action, *current[split:]]
+
+
+def _feedback(model, views, batch, bank):
+    """Run inside the evaluator's externally supervised native worker."""
+    from formacad.kernel import program as kernel
+
+    pixels, values, hints, anchors = batch
+    draft = torch.full_like(pixels, torch.nan)
+    current = None
+    for _ in range(10):
+        outputs = model(torch.cat([pixels, draft], 1), values, hints, anchors)
+        for candidate in _ranked(model, outputs, values, bank, current):
+            if candidate is None:
+                return current
+            try:
+                rendered = camera.render(kernel.triangles(candidate), views)
+            except Exception:
+                continue
+            if not rendered["mask"].any():
+                continue
+            draft = torch.as_tensor(
+                feedback_pixels(rendered, bank), device=pixels.device, dtype=pixels.dtype
+            )[None]
+            current = candidate
+            break
+        else:
+            raise ValueError("no executable action")
+    # The last built program is the bounded decoder output at the iteration cap.
+    return current
+
+
+def load(path, device="cpu", passes=None):
+    record = torch.load(path, map_location="cpu", weights_only=True)
+    if isinstance(record, dict) and record.get("version") == ONLINE_VERSION:
+        arm = record.get("arm")
+        if arm not in ("A", "B", "C"):
+            raise ValueError("unknown decoder arm")
+        model, _ = checkpoint.restore_record(
+            record,
+            lambda: Program(128, arm=arm, passes=passes),
+            version=ONLINE_VERSION,
+            arm=arm,
+            operations=list(OPS),
+        )
+    else:
+        if passes is not None:
+            raise ValueError("recurrence requires a shared layer")
+        model, _ = checkpoint.restore_record(record, Program, version=VERSION, operations=list(OPS))
     return model.to(device)

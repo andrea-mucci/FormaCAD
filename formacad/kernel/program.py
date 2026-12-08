@@ -288,3 +288,30 @@ def reopen(shape, path):
 
 def roundtrip(program, path):
     return reopen(build(program), path)
+
+
+def canonical(code):
+    """Remove unobservable face and rotation choices without changing the solid.
+
+    Opposite faces already share the same world-axis coordinates in this grammar.
+    A stepped opening still identifies its entry face even with a through pilot.
+    A turned slot, rectangle or lateral tool has no equivalent zero-yaw instruction.
+    Refuse that case instead of silently assigning a different target solid.
+    """
+    rows = [r.copy() for r in validate(code)]
+    for row in rows:
+        if row[0] == "through":
+            row[1] = {"bottom": "top", "left": "right", "back": "front"}.get(row[1], row[1])
+    if rows[0][0] in ("cylinder", "revolve") and rows[-2][0] == "yaw":
+        angle = math.radians(rows.pop(-2)[1])
+        c, s = math.cos(angle), math.sin(angle)
+        for row in rows:
+            if row[0] in CUTS:
+                require(
+                    row[1] in ("top", "bottom") and row[0] not in ("slot", "pocket"),
+                    "rotated tool not representable without yaw",
+                )
+            if row[0] in CUTS or row[0] == "linear":
+                x, y = row[2:4]
+                row[2:4] = [x * c - y * s, x * s + y * c]
+    return validate(rows)

@@ -217,3 +217,70 @@ def replace_view(obs, prefix, depth, mask):
     result[prefix + "mask"][2] = mask
     validate_observation(result)
     return result
+
+
+def _ranges(triangles, pitch):
+    """Both depth extrema in one barycentric pass, in mesh_io axis order."""
+    ranges = np.full((2, 3, 128, 128), -np.inf)
+    budget = 240_000_000
+    for axis in range(3):
+        i, j = (axis + 1) % 3, (axis + 2) % 3
+        for tri in triangles:
+            x, y = tri[0, i] / pitch + 63.5, tri[0, j] / pitch + 63.5
+            x1, y1 = tri[1, i] / pitch + 63.5, tri[1, j] / pitch + 63.5
+            x2, y2 = tri[2, i] / pitch + 63.5, tri[2, j] / pitch + 63.5
+            a, b, d, e = x1 - x, y1 - y, x2 - x, y2 - y
+            det = a * e - b * d
+            if abs(det) < 1e-14:
+                continue
+            z = tri[0, axis]
+            c, f = tri[1, axis] - z, tri[2, axis] - z
+            left = int(np.ceil(max(0.0, min(x, x1, x2))))
+            right = int(np.floor(min(127.0, max(x, x1, x2))))
+            low = int(np.ceil(max(0.0, min(y, y1, y2))))
+            high = int(np.floor(min(127.0, max(y, y1, y2))))
+            budget -= max(0, right - left + 1) * max(0, high - low + 1)
+            if budget < 0:
+                raise ValueError("depth raster work limit")
+            for row in range(low, high + 1):
+                for col in range(left, right + 1):
+                    u = ((col - x) * e - (row - y) * d) / det
+                    v = ((row - y) * a - (col - x) * b) / det
+                    if u >= -1e-10 and v >= -1e-10 and u + v <= 1 + 1e-10:
+                        depth = z + u * c + v * f
+                        ranges[0, axis, row, col] = max(ranges[0, axis, row, col], depth)
+                        ranges[1, axis, row, col] = max(ranges[1, axis, row, col], -depth)
+    return ranges
+
+
+def render(triangles, obs):
+    """Noise-free six-view rendering in a caller-supplied common 128-pixel frame."""
+    from numba import njit
+
+    global _raster
+    if _raster is None:
+        _raster = njit(cache=True)(_ranges)
+    center = np.asarray(obs["center_mm"], float)
+    pitch = float(obs["pitch_mm"])
+    tri = np.ascontiguousarray(triangles, dtype=float) - center
+    if (
+        tri.ndim != 3
+        or tri.shape[1:] != (3, 3)
+        or not np.isfinite(tri).all()
+        or not 0 < pitch < np.inf
+        or np.max(np.abs(tri)) / pitch > 1e10
+    ):
+        raise ValueError("invalid render frame")
+    front, rear = _raster(tri, pitch)
+    mask = np.isfinite(front)
+    return dict(
+        center_mm=center,
+        pitch_mm=np.asarray(pitch),
+        mask=mask,
+        negative_mask=mask.copy(),
+        depth_mm=np.where(mask, front, 0).astype("f4"),
+        negative_depth_mm=np.where(mask, -rear, 0).astype("f4"),
+    )
+
+
+_raster = None

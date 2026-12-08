@@ -6,6 +6,11 @@ import torch
 def restore(path, factory, **expected):
     """Check family metadata and every tensor before loading. Return remaining metadata."""
     record = torch.load(path, map_location="cpu", weights_only=True)
+    return restore_record(record, factory, **expected)
+
+
+def restore_record(record, factory, **expected):
+    """Consume one already weights-only-loaded CPU record without reopening its path."""
     if not isinstance(record, dict):
         raise ValueError("expected a checkpoint mapping")
     for key, value in expected.items():
