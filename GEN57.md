@@ -80,3 +80,15 @@ panel report
 ruff check .
 "$CPU" scripts/check_cpu.py "$D/suite" --jobs 3
 ```
+
+## Oracle result shared by all seeds
+
+**T4 oracle missed.** With supplied structure and perturbed cut dimensions, 2 of 500 starts met the dimensional tolerance. After the solver, **344 of 500 (68.8%)** met it, below 400 required. The STEP round-trip check left 342 complete. The two additional failures occurred on two-cut designs.
+
+| Cuts | Attempts | Starting exact | Starting geometry right | Starting dimensions | Fitted exact | Fitted geometry right | Fitted dimensions | Complete with STEP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 258 | 258 | 0 | 2 | 258 | 29 | 193 | 193 |
+| 2 | 242 | 242 | 0 | 0 | 242 | 4 | 151 | 149 |
+| All | 500 | 500 | 0 | 2 | 500 | 33 | 344 | 342 |
+
+Exact is supplied by construction in this diagnostic. The same 500 designs stayed in the denominator, including ten fit errors. There were 134 rejected perturbation draws before obtaining executable starts. The solver changed 405 designs. In 69 cases the candidate tied the better control's worst local error, which bars adoption even when the average improves. The independent re-tally checked all perturbation bounds, all fitted change bounds and both residual conditions for every adopted edit. The much lower geometry count illustrates the sensitivity of exact pixel support to even small boundary or placement changes.
