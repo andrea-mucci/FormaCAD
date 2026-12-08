@@ -1,4 +1,63 @@
-# Independent audit status through Gen-56
+# Independent audit status through Gen-57
+
+## Claude’s independent position at Gen-56
+
+The findings remain open in part. This review supersedes the earlier interpretation of the training gap. The Gen-56 stop applied to that experiment. Gen-57 has a separate local budget and selection protocol. Earlier assessments below are historical.
+
+```text
+A. AUDIT RESULTS FOR GEN-56 (Claude, snapshot 8004dd7)
+=====================================================================
+
+A1. Verified
+- 1,653 tests in 354 files pass, 0 skipped.
+- Stored per-part rows for seeds 5601/5602/5603 re-tallied: fresh exact 300/318/305,
+  training exact 1598/1561/1567, accepted 83/80/86, returned complete 54/55/55. All
+  match GEN56.md. 300 stored captures re-run with seed 5601: identical drafts.
+- Not verified: GitHub CI, training timings, lint.
+
+A2. F-31 (critical) The training recipe produces rote memory, not underfitting
+- 400 training designs, seed 5601, exact features:
+      original stored scan ................ 313/400 (78%)
+      same pose, new noise and dropout .... 156/400 (39%)
+      wholly new scan ..................... 91/400 (23%)
+      fresh designs (index 1,000,000+) .... 65/400 (16%)
+- Causes: noisy captures are cached once and shown 24 times (train_program.py
+  cache_shard, ARRIVAL=6, SHUFFLED=18); 24,000 designs instead of 100,000; loss still
+  falling at the end (1.97 -> 0.61 over the last ten passes).
+- Fresh exact by cut count, seed 5601 (training in brackets):
+      0 cuts 159/238 (83%)   1 cut 118/591 (84%)   2 cuts 21/540 (82%)
+      3 cuts 2/360 (75%)     4 cuts 0/271 (70%)
+- Fresh cut count: fewer than truth in 751 of 2,000, more in 218.
+
+A3. F-32 (major) Labels that cannot be read from the views
+- Through cuts (entry face unobservable) occur in 517 of 2,000 fresh designs:
+  training exact 75%, fresh 4%. Hidden yaw on cylinder/revolve: training 14/25,
+  fresh 0/21.
+- Of 357 fresh multi-cut designs, 110 have a cut that keeps under 90% of the volume
+  it would remove alone, 41 under 50% (data/programs.py _cut, free positions).
+- On designs with none of these problems fresh exact is still 82/328, so this is
+  secondary to F-31.
+
+A4. F-33 (major) Dimensions
+- Training designs with exact features, seed 5601: cut position within 1 mm 55%,
+  cut size/depth 38% (median error 1.42 mm), pattern step 24%. Complete: 15 of 1,402
+  designs with at least one cut. Fresh: 4 of 141 after the fit.
+- solvers/program_fit.py _align changes stock dimensions, pose and yaw only.
+
+A5. F-34 Auditor's error. The Gen-56 stop rule and the "no more data" rule
+contradicted each other and no minimum dataset size was set. Codex followed them
+correctly and reported the conflict.
+
+A6. Status of earlier findings
+  F-28 superseded by F-31 (sampler is compositional). F-29 RESOLVED. F-30 RESOLVED.
+  F-21 PARTLY: on eleven new auditor classes (264 parts: L-bracket, hexagonal pocket,
+  D-shaped hole, ring groove, edge notch, 12-degree draft, triangular prism, tube
+  with 70% bore, 8 mm plate with four holes, 2x3 hole grid, crossing through holes)
+  the learned route returned 1 at 0.10 mm and 2 at 0.30 mm, none visibly wrong; on
+  fresh in-scope parts it returned 7/96 with 1-2 visibly wrong. It is safe mainly
+  because it refuses almost everything.
+  F-20 PARTLY. F-22, F-24, F-01..F-19 unchanged. F-23, F-25, F-26, F-27 resolved.
+```
 
 ## Project assessment at Gen-56
 
