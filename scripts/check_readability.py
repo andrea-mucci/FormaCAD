@@ -12,6 +12,7 @@ import fcntl
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 
 import cadquery as cq
@@ -183,11 +184,35 @@ def generate(directory, label, i, train_code):
         tmp.replace(path)
 
 
+@lru_cache(maxsize=1)
+def package_sensor():
+    for zone in Path("/sys/class/thermal").glob("thermal_zone*"):
+        try:
+            if (zone / "type").read_text().strip() == "x86_pkg_temp":
+                return zone / "temp"
+        except OSError:
+            continue
+    return None
+
+
+def cool():
+    """Wait outside all case deadlines on thermally constrained Linux hosts."""
+    sensor = package_sensor()
+    if sensor is not None:
+        try:
+            if int(sensor.read_text()) >= 93000:
+                while int(sensor.read_text()) >= 91000:
+                    time.sleep(2)
+        except (OSError, ValueError):
+            return
+
+
 def prepare_one(job):
     root, label, i = job
     directory = root / "eval" / "panel"
     paths = [directory / (key + ".npz") for _, key, _ in keys(label, i)]
     if not all(p.is_file() for p in paths):
+        cool()
         code = None
         if label == "train":
             code = train_shard(root / "train", i - i % readable.SHARD)[i % readable.SHARD]
@@ -316,6 +341,7 @@ def retrieve(root, seal, split):
     best = np.full(len(q), np.inf)
     found = [None] * len(q)
     for start in range(0, 96000, readable.SHARD):
+        cool()
         records = readable.load(root / "train", start)
         require(len(records) == readable.SHARD, "short retrieval shard")
         for i, (code, _) in enumerate(records, start):
@@ -406,6 +432,7 @@ def score_one(job):
         row = read_unique(path)
         require(row["sha"] == sha, "changed case")
         return row
+    cool()
     meta, obs, target = read(root, key, sha)
     truth = meta.pop("truth")
     row = dict(**meta, sha=sha, scores={}, drafts={})
@@ -426,6 +453,7 @@ def score_one(job):
             final = raw
             info = dict(accepted=False, fit_accepted=False)
             if raw is not None:
+                cool()
                 try:
                     final, info = program_fit.refine(raw, obs)
                 except Exception as exc:

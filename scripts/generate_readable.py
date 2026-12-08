@@ -55,8 +55,18 @@ def scans(start):
     )
 
 
-def _write(directory, start, source):
+def _write(directory, start, source, parent):
+    import ctypes
+    import sys
+
     disable_crash_dumps()
+    if sys.platform.startswith("linux"):
+        # A stopped worker must not outlive an interrupted supervisor.
+        if (
+            ctypes.CDLL(None, use_errno=True).prctl(1, signal.SIGKILL, 0, 0, 0)
+            or os.getppid() != parent
+        ):
+            raise RuntimeError("lost shard supervisor")
     path = readable._path(directory, start)
     if not path.exists():
         values = scans(start) if source is None else readable.prefix_arrays(source, start)
@@ -76,19 +86,22 @@ def _package_temperature():
 def _wait(child, timeout):
     """Cool only our own shard worker, never changing host power settings.
 
-    The native deadline still counts elapsed wall time. Always wake a paused
-    child, including on errors. A live child PID cannot be reused until reaped.
+    Exclude cooling from the native-work allowance, with an additional wall
+    cap for persistent overheating. A child PID cannot be reused until reaped.
     """
-    end = time.monotonic() + timeout
-    while child.is_alive() and time.monotonic() < end:
-        child.join(min(2, max(0, end - time.monotonic())))
-        if child.is_alive() and (_package_temperature() or 0) >= 95000:
+    remaining = timeout
+    wall = time.monotonic() + 14 * timeout
+    while child.is_alive() and remaining > 0 and time.monotonic() < wall:
+        start = time.monotonic()
+        child.join(min(0.5, remaining))
+        remaining -= time.monotonic() - start
+        if child.is_alive() and (_package_temperature() or 0) >= 92000:
             try:
                 os.kill(child.pid, signal.SIGSTOP)
-                for _ in range(4):
-                    time.sleep(1)
-                    if (_package_temperature() or 0) < 89000:
-                        break
+                cool = 0
+                while cool < 2 and time.monotonic() < wall:
+                    time.sleep(0.5)
+                    cool = cool + 1 if (_package_temperature() or 0) <= 87000 else 0
             finally:
                 os.kill(child.pid, signal.SIGCONT)
 
@@ -96,7 +109,12 @@ def _wait(child, timeout):
 def _job(args):
     directory, start, source, timeout = args
     disable_crash_dumps()
-    child = mp.get_context("fork").Process(target=_write, args=(directory, start, source))
+    path = readable._path(directory, start)
+    if path.exists():
+        return dict(start=start, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    child = mp.get_context("fork").Process(
+        target=_write, args=(directory, start, source, os.getpid())
+    )
     child.start()
     _wait(child, timeout)
     if child.is_alive():
