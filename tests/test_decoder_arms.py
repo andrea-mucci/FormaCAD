@@ -217,3 +217,18 @@ class DecoderArms(unittest.TestCase):
             update(model, optimizer)
             update(restored, other)
             torch.testing.assert_close(restored.state_dict(), model.state_dict(), rtol=0, atol=0)
+
+    def test_cpu_and_gpu_idle_independently_until_cool(self):
+        with (
+            patch.object(training, "_sensor") as sensor,
+            patch.object(training.time, "sleep") as pause,
+        ):
+            sensor.return_value.read_text.side_effect = ["94000", "93000", "89000", "86000"]
+            training.rest_cpu()
+            self.assertEqual(pause.call_count, 2)
+            pause.reset_mock()
+            cooler = training.Cooling()
+            with patch.object(training.subprocess, "check_output", side_effect=["91", "87", "84"]):
+                cooler.wait()
+            self.assertEqual(cooler.peak, 91)
+            self.assertEqual(pause.call_count, 2)

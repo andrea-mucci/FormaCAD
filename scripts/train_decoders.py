@@ -8,6 +8,7 @@ step. Repeated passes in C use the same presentation. Validation never enters he
 import argparse
 from contextlib import contextmanager
 import fcntl
+from functools import cache
 import hashlib
 import json
 import math
@@ -86,6 +87,29 @@ class Ledger:
         self.reserved = self.used
 
 
+@cache
+def _sensor():
+    for zone in Path("/sys/class/thermal").glob("thermal_zone*"):
+        try:
+            if (zone / "type").read_text().strip() == "x86_pkg_temp":
+                return zone / "temp"
+        except OSError:
+            continue
+    return None
+
+
+def rest_cpu():
+    """Let this process idle at a batch boundary. Never touch host power settings."""
+    sensor = _sensor()
+    if sensor is None or int(sensor.read_text()) < 92000:
+        return 0.0
+    start = time.monotonic()
+    while int(sensor.read_text()) > 87000:
+        require(time.monotonic() - start < 300, "CPU did not cool")
+        time.sleep(0.5)
+    return time.monotonic() - start
+
+
 class Cooling:
     """Poll without modifying the desktop GPU's fan curve or power policy."""
 
@@ -141,6 +165,7 @@ def binding(directory, count):
     hashes = hashlib.sha256()
     stamps = {}
     for row in entries:
+        rest_cpu()
         start = row["start"]
         path = directory / f"shard-{start:06d}.npz"
         stamp = path.stat()
@@ -223,6 +248,7 @@ class Presentations(torch.utils.data.Dataset):
         return len(self.order) - self.skip
 
     def __getitem__(self, index):
+        rest_cpu()
         step = index + self.skip
         start = int(self.order[step])
         rows = _checked(self.source, start, self.stamps[0], readable.load)
@@ -234,6 +260,8 @@ class Presentations(torch.utils.data.Dataset):
         examples = []
         categories = np.zeros(6, dtype=np.int64)
         for i, ((code, poses), prefix) in enumerate(zip(rows, states, strict=True)):
+            if i % 16 == 0:
+                rest_cpu()
             ordinal = step * BATCH + i
             entropy = [*self.entropy, ordinal, 1]
             tensors, category = encode(
@@ -281,9 +309,14 @@ def _train(args):
     source, output = args.source, args.output
     arm, count, seed = args.arm, args.count, args.seed
     name = f"{arm}-{count}-{seed}"
+    if args.timing:
+        name = "timing-" + name
     final = output / f"{name}.pt"
     state = output / f"state-{name}.pt"
-    require(not final.exists(), "final model exists")
+    require(
+        not final.exists() and not (args.timing and final.with_suffix(".json").exists()),
+        "result exists",
+    )
     require((arm == "B") == bool(args.prefix), "only B requires --prefix")
     budget = Ledger(output / "gpu-seconds")
     cooler = Cooling()
@@ -304,13 +337,14 @@ def _train(args):
         steps=0,
         seconds=0.0,
         cooling=0.0,
+        trainer_cpu_rest=0.0,
         peak_celsius=0,
         peak_allocated_bytes=0,
         peak_reserved_bytes=0,
         categories=[0] * 6,
         history=[],
     )
-    if state.exists():
+    if state.exists() and not args.timing:
         previous = _resume(state, plan)
         record = previous["record"]
     # A restart may replay optimizer steps after the last checkpoint. Advance
@@ -328,6 +362,11 @@ def _train(args):
         attempt,
         record["steps"],
     )
+    if args.timing:
+        # Distinct entropy domain even when checking the same seed. No optimizer
+        # snapshot, final weights or panel result survives a timing check.
+        dataset.entropy.insert(0, 5755)
+        dataset = torch.utils.data.Subset(dataset, range(40))
     loader = iter(
         torch.utils.data.DataLoader(
             dataset,
@@ -336,12 +375,14 @@ def _train(args):
             worker_init_fn=_worker,
             multiprocessing_context="spawn" if args.workers else None,
             pin_memory=True,
+            prefetch_factor=1 if args.workers else None,
         )
     )
     start = budget.used
     carried = record["seconds"]
     cooled = record["cooling"]
     coolstart = time.monotonic()
+    record["trainer_cpu_rest"] += rest_cpu()
     cooler.wait()
     with budget.charge():
         torch.cuda.set_per_process_memory_fraction(0.65)
@@ -356,6 +397,7 @@ def _train(args):
             optimizer.load_state_dict(previous["optimizer"])
     running = []
     for batch, categories in loader:
+        record["trainer_cpu_rest"] += rest_cpu()
         cooler.wait()
         step = record["steps"] + 1
         with budget.charge():
@@ -373,10 +415,16 @@ def _train(args):
             running.append(float(loss.detach()))
         record["steps"] = step
         record["categories"] = (np.asarray(record["categories"]) + categories.numpy()).tolist()
-        if step == 1 or step % PERIOD == 0 or step * BATCH == TOTAL:
-            with budget.charge():
-                weights = _host(model.state_dict())
-                optim = _host(optimizer.state_dict())
+        if (
+            step == 1
+            or step % PERIOD == 0
+            or step * BATCH == TOTAL
+            or (args.timing and step % 10 == 0)
+        ):
+            if not args.timing:
+                with budget.charge():
+                    weights = _host(model.state_dict())
+                    optim = _host(optimizer.state_dict())
             record.update(
                 seconds=carried + budget.used - start,
                 cooling=cooled + cooler.seconds,
@@ -396,16 +444,22 @@ def _train(args):
                 active_seconds=record["seconds"],
                 ledger=budget.used,
                 cooling_seconds=record["cooling"],
+                trainer_cpu_rest_seconds=record["trainer_cpu_rest"],
                 session_wall_seconds=time.monotonic() - coolstart,
                 peak_celsius=record["peak_celsius"],
                 peak_reserved_bytes=record["peak_reserved_bytes"],
             )
             require(math.isfinite(event["loss"]), "nonfinite training loss")
             record["history"].append(event)
-            _save(state, dict(plan=plan, record=record, weights=weights, optimizer=optim))
+            if not args.timing:
+                _save(state, dict(plan=plan, record=record, weights=weights, optimizer=optim))
             budget.settle()
             print(json.dumps(event), flush=True)
             running.clear()
+    if args.timing:
+        require(record["steps"] == 40, "incomplete timing check")
+        _write(final.with_suffix(".json"), json.dumps(record, indent=2, allow_nan=False) + "\n")
+        return
     require(record["steps"] * BATCH == sum(record["categories"]) == TOTAL, "incomplete training")
     if arm == "B":
         require(sum(record["categories"][4:]) == 3 * TOTAL // 10, "wrong perturbation fraction")
@@ -464,5 +518,10 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, choices=SIZES, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--prefix", type=Path)
-    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument(
+        "--timing",
+        action="store_true",
+        help="charge 40 disposable steps with a distinct sensor stream and discard all weights",
+    )
     train(parser.parse_args())
