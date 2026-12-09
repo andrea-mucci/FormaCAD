@@ -3,6 +3,7 @@
 from copy import deepcopy
 import math
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -10,6 +11,7 @@ from scipy.spatial.transform import Rotation
 from formacad.data import camera, readable
 from formacad.eval import scan_frame as scan
 from formacad.kernel import program
+from scripts import check_scan_frame as study, replay_scan_frame as portable
 from scripts.check_scan_frame import sanity_summary
 
 
@@ -110,3 +112,49 @@ class ScanFrame(unittest.TestCase):
             sanity_summary(rows[:-1])
         rows[-1]["scores"]["removed"][0] = 1
         self.assertFalse(sanity_summary(rows)["passed"])
+
+    def test_portable_export_is_grammar_only(self):
+        pairs = [[BOX, None]] * 3
+        with patch.object(
+            study, "originals", return_value=({"private": "discard"}, pairs, [True] * 3)
+        ):
+            self.assertEqual(portable.strip(None, 0), pairs)
+        foreign = deepcopy(BOX)
+        foreign[1][1] = "unapproved text"
+        with patch.object(study, "originals", return_value=({}, [[foreign, None]], [])):
+            with self.assertRaises(ValueError):
+                portable.strip(None, 0)
+
+    def test_import_binds_every_case_and_keeps_decision_local(self):
+        score = dict(executable=1, exact=1, complete=1, geometry=1, geometry3=1)
+        meta = dict(camera="camera", truth=BOX, cuts=1)
+        pairs = [[BOX, BOX]] * 3
+        accepted = [True, False, False]
+        result = dict(
+            camera="camera",
+            truth=study.digest_json(BOX),
+            drafts=study.digest_json(pairs),
+            scorer=study.fingerprint(),
+            scores=[dict(e=score, f=score)] * 3,
+        )
+        rows = study.reconcile(meta, pairs, accepted, result)
+        self.assertEqual([r["returned"] for r in rows], accepted)
+        for key in ("camera", "truth", "drafts", "scorer"):
+            with self.assertRaises(ValueError):
+                study.reconcile(meta, pairs, accepted, {**result, key: "changed"})
+
+    def test_failed_projected_rebuild_keeps_all_primary_controls(self):
+        tri = program.triangles(BOX)
+        with (
+            patch.object(readable, "sample", return_value=(BOX, tri)),
+            patch.object(program, "triangles", side_effect=[tri, tri, ValueError("rejected")]),
+            patch.object(scan, "geometry", side_effect=[(1, 1), (0, 0), (0, 1)]),
+        ):
+            row = study.controls(0)
+        self.assertEqual(row["projected_failure"], "ValueError")
+        self.assertEqual(
+            row["scores"], dict(truth=(1, 1), removed=(0, 0), edited=(0, 1), projected=(0, 0))
+        )
+        totals = sanity_summary([row] * 500)
+        self.assertEqual(totals["projected_failures"], 500)
+        self.assertTrue(totals["passed"])

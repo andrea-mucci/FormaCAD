@@ -10,7 +10,6 @@ import json
 import os
 from pathlib import Path
 
-
 import numpy as np
 
 from formacad.data import camera, readable
@@ -60,14 +59,23 @@ def controls(index):
     target = tri @ rotation.T + shift
     removed = program.triangles(stock + readable._flatten(groups[1:]) + placement)
     edited, field = changed(code)
-    projected = program.triangles(scan_frame.label(code, rotation, shift))
+    failure = None
+    try:
+        projected = program.triangles(scan_frame.label(code, rotation, shift))
+    except (ValueError, RuntimeError) as exc:
+        # A failed auxiliary rebuild earns no credit. Preserve the three mesh controls.
+        projected = None
+        failure = type(exc).__name__
     scores = {
         "truth": scan_frame.geometry(target, target),
         "removed": scan_frame.geometry(target, removed @ rotation.T + shift),
         "edited": scan_frame.geometry(target, edited @ rotation.T + shift),
-        "projected": scan_frame.geometry(target, projected),
+        "projected": (0, 0) if projected is None else scan_frame.geometry(target, projected),
     }
-    return dict(field=field, scores=scores, cuts=len(groups))
+    result = dict(field=field, scores=scores, cuts=len(groups))
+    if failure:
+        result["projected_failure"] = failure
+    return result
 
 
 def sanity_summary(rows):
@@ -75,6 +83,7 @@ def sanity_summary(rows):
     counts = Counter()
     for row in rows:
         counts["field_" + row["field"]] += 1
+        counts["projected_failures"] += int("projected_failure" in row)
         for key, (two, three) in row["scores"].items():
             counts[key + "2"] += two
             counts[key + "3"] += three
@@ -123,6 +132,8 @@ def diagnose(index, missed, position):
 
 def diagnostic_worker(job):
     out, index, missed, position = job
+    if not (missed or position):
+        return {"n": 1}
     path = out / f"{index}.json"
     if not path.exists():
         cool()
@@ -164,32 +175,68 @@ def _seal(root):
     return read_unique(root / "test.json")
 
 
-def archived(root, index):
+def originals(root, index):
     stem = f"test-{index:04d}-0"
     sha = _seal(root)[stem]
     meta, _, _ = read(root.parent, stem, sha, target=False)
-    source, tri = readable.sample(6000000 + index)
-    require(source == meta["truth"], "different archived design")
-    matrix, shift = scan_frame.pose(tri, 576000000 + index, legacy=True)
-    label = scan_frame.label(source, matrix, shift)
-    target = tri @ matrix.T + shift
-    obs = readable.noisy(readable.clean(tri, 576000000 + index), 586000000 + index)
-    require(camera.camera_digest(obs) == meta["camera"], "legacy capture mismatch")
-    rows = []
+    pairs = []
+    accepted = []
     for seed in SEEDS:
         old = read_unique(root / f"A-96000-{seed}" / "test" / (stem + ".json"))
         require(
             old["camera"] == meta["camera"] and old["sha"] == sha, "different archived draft panel"
         )
         raw, fitted = (old["drafts"][arm] for arm in ("e", "f"))
+        pairs.append([raw, fitted])
+        accepted.append(old["fit"]["accepted"])
+    return meta, pairs, accepted
+
+
+def digest_json(value):
+    return hashlib.sha256(json.dumps(value, allow_nan=False, sort_keys=True).encode()).hexdigest()
+
+
+def regenerate(index, pairs):
+    source, tri = readable.sample(6000000 + index)
+    matrix, shift = scan_frame.pose(tri, 576000000 + index, legacy=True)
+    label = scan_frame.label(source, matrix, shift)
+    target = tri @ matrix.T + shift
+    obs = readable.noisy(readable.clean(tri, 576000000 + index), 586000000 + index)
+    require(len(pairs) == len(SEEDS), "incomplete archive")
+    rows = []
+    for raw, fitted in pairs:
         first = scan_frame.grade(label, raw, target)
         scores = dict(
             e=first, f=first if raw == fitted else scan_frame.grade(label, fitted, target)
         )
-        rows.append(
-            dict(seed=seed, cuts=meta["cuts"], returned=old["fit"]["accepted"], scores=scores)
-        )
+        rows.append(scores)
+    return dict(
+        camera=camera.camera_digest(obs),
+        truth=digest_json(source),
+        drafts=digest_json(pairs),
+        scores=rows,
+        scorer=fingerprint(),
+    )
+
+
+def reconcile(meta, pairs, accepted, result):
+    require(result["scorer"] == fingerprint(), "different scorer")
+    require(result["camera"] == meta["camera"], "legacy capture mismatch")
+    require(result["truth"] == digest_json(meta["truth"]), "different archived design")
+    require(result["drafts"] == digest_json(pairs), "different archived drafts")
+    rows = []
+    for seed, returned, scores in zip(SEEDS, accepted, result["scores"], strict=True):
+        require(set(scores) == {"e", "f"}, "missing score")
+        for score in scores.values():
+            for field in ("executable", "exact", "complete", "geometry", "geometry3"):
+                require(type(score[field]) is int and score[field] in (0, 1), "invalid score")
+        rows.append(dict(seed=seed, cuts=meta["cuts"], returned=returned, scores=scores))
     return rows
+
+
+def archived(root, index):
+    meta, pairs, accepted = originals(root, index)
+    return reconcile(meta, pairs, accepted, regenerate(index, pairs))
 
 
 def replay_summary(rows):
