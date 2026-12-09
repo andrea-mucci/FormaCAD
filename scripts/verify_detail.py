@@ -30,8 +30,13 @@ def split_check(root, source, count):
             elif sig:
                 require(sig not in seen, "duplicate evaluation design")
                 seen.add(sig)
-    for start in range(0, count, 64):
-        with np.load(readable._path(source, start), allow_pickle=False) as data:
+    original = common.read_unique(source / f"manifest-{count}.json")
+    require([r["start"] for r in original] == list(range(0, count, 64)), "short original release")
+    for record in original:
+        start = record["start"]
+        path = readable._path(source, start)
+        require(common.digest(path) == record["sha256"], "changed original release")
+        with np.load(path, allow_pickle=False) as data:
             for i, text in enumerate(data["program"], start):
                 sig = common.signature(json.loads(text)).hex()
                 require(sig not in seen, "training overlap")
@@ -101,6 +106,7 @@ def verify(root, label, split, claim=False):
         )
         with np.load(root / "panel" / (key + ".npz"), allow_pickle=False) as data:
             meta = json.loads(str(data["metadata"]))
+            pitch = float(data["pitch_mm"])
         truth = meta.pop("truth")
         require(all(row[k] == v for k, v in meta.items()), "changed denominator")
         stages = {"raw": row["draft"]["code"]}
@@ -110,6 +116,23 @@ def verify(root, label, split, claim=False):
                 stages["merged"] = row["merged_code"]
         for stage, code in stages.items():
             score = row[stage]
+            require(
+                score["features"]
+                == study.features(truth, code if score.get("executable") else None, pitch),
+                "wrong feature tally",
+            )
+            accepted = {"raw": False}
+            if split == "test":
+                accepted.update(
+                    continuous=row["fit"]["continuous_accepted"], final=row["fit"]["accepted"]
+                )
+                if choice["merged"]:
+                    accepted["merged"] = row["merged_fit"]["accepted"]
+            require(score["returned"] == int(accepted[stage]), "wrong inspection decision")
+            require(
+                score.get("complete", 0) <= score.get("exact", 0) <= score.get("executable", 0),
+                "inconsistent typed score",
+            )
             require(
                 score.get("geometry", 0) <= score.get("geometry3", 0), "inconsistent block scores"
             )

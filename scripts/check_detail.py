@@ -204,6 +204,32 @@ def choose(root, extended):
     print(choice, common.digest(root / "selection.json"))
 
 
+def evaluator_digest():
+    root = Path(__file__).resolve().parents[1]
+    files = (
+        "scripts/check_detail.py",
+        "scripts/detail_panel.py",
+        "scripts/check_readability.py",
+        "scripts/check_compositions.py",
+        "formacad/eval/detail_study.py",
+        "formacad/eval/scan_frame.py",
+        "formacad/eval/programs.py",
+        "formacad/data/camera.py",
+        "formacad/data/readable.py",
+        "formacad/data/programs.py",
+        "formacad/models/program.py",
+        "formacad/models/detail.py",
+        "formacad/models/checkpoint.py",
+        "formacad/kernel/program.py",
+        "formacad/kernel/deadline.py",
+        "formacad/solvers/type_search.py",
+        "formacad/solvers/program_fit.py",
+        "formacad/solvers/surface_fit.py",
+        "formacad/solvers/tool_rays.py",
+    )
+    return panel.binding({k: common.digest(root / k) for k in files})
+
+
 def evidence(root, label, split, seal, training, selection):
     checkpoint = root / "models" / (label + ".pt")
     summary = torch.load(checkpoint, map_location="cpu", weights_only=True)["summary"]
@@ -221,6 +247,7 @@ def evidence(root, label, split, seal, training, selection):
         weights=common.digest(checkpoint),
         selection=selection,
         scorer=gate(root),
+        evaluator=evaluator_digest(),
     )
 
 
