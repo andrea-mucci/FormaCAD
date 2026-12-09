@@ -33,6 +33,16 @@ class DetailReport(unittest.TestCase):
         self.assertEqual(report.frac(result, "invalid", "tried"), "1/3")
         self.assertEqual(report.percent(result, "returned_geometry", "returned"), "—")
 
+    def test_paired_search_rejects_mismatched_starts(self):
+        a = dict(index=1, start=[1], restored=True)
+        b = dict(index=2, start=[2], restored=False)
+        self.assertEqual(
+            report.paired_siblings([a, b], [dict(a, restored=False), dict(b, restored=True)]),
+            (1, 1),
+        )
+        with self.assertRaises(ValueError):
+            report.paired_siblings([a], [dict(a, start=[3])])
+
     def test_compact_aggregate_report(self):
         row = dict(
             n=1000,

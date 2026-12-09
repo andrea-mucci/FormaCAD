@@ -1,4 +1,5 @@
 import copy
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -81,6 +82,25 @@ class Search(unittest.TestCase):
         for key in ("initial", "search_pose_only", "continuous_score"):
             self.assertLess(info["final"]["worst"], info[key]["worst"])
             self.assertLessEqual(info["final"]["mean"], info[key]["mean"])
+
+    def test_cut_only_proposal_keeps_stock_and_placement(self):
+        code = [["box", 80, 70, 30], ["blind", "top", 0, 0, 10, 8], ["move", 0, 0, 0]]
+        full = [["box", 81, 70, 30], ["blind", "top", 0, 0, 10, 10], ["move", 0, 0, 1]]
+        scene = type_search.Scene.__new__(type_search.Scene)
+        scene.obs = dict(center_mm=np.zeros(3))
+        scene.depth = scene.seen = scene.fit = None
+
+        def render(rows, angles):
+            return SimpleNamespace(code=rows, cost=abs(rows[0][1] - 80))
+
+        with (
+            patch.object(surface_fit, "exterior", return_value=(full, [0, 0, 0])),
+            patch.object(surface_fit, "cuts", return_value=full),
+            patch.object(scene, "render", side_effect=render) as renderer,
+        ):
+            best = scene.fit_numbers(code, code, [0, 0])
+        self.assertEqual(renderer.call_count, 2)
+        self.assertEqual(best.code, [code[0], full[1], code[2]])
 
     def test_timeout_and_oracle_denominator(self):
         obs = dict(center_mm=np.zeros(3), pitch_mm=np.array(1.0))

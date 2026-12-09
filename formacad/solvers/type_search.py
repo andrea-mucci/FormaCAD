@@ -144,7 +144,21 @@ class Scene:
         start = np.asarray(code[-1][1:])
         move = center + rot.apply(np.asarray(rows[-1][1:]) - center)
         rows[-1][1:] = np.clip(move, start - 4, start + 4).tolist()
-        return self.render(rows, angles)
+        # A stock or placement that already matches the scan can be degraded
+        # by fitting noisy silhouette points. Retain the paired cut-only trial
+        # even when the edited stock would make the full candidate unbuildable.
+        local = [
+            new if new[0] in (*program.CUTS, *program.PATTERNS) else old
+            for old, new in zip(code, rows, strict=True)
+        ]
+        choices = []
+        for trial in [rows, local] if local != rows else [rows]:
+            try:
+                choices.append(self.render(trial, angles))
+            except Exception:
+                continue
+        require(choices, "no executable numeric proposal")
+        return min(choices, key=lambda draft: draft.cost)
 
 
 def _search(code, obs, discrete):

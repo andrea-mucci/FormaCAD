@@ -23,6 +23,7 @@ from scripts import check_dimension_fit as previous
 from scripts.generate_readable import _package_temperature
 
 START = dict(sibling=31_000_000, dimension=31_100_000, replay=10_000_000)
+CONFIRM = dict(dimension=31_400_000, sibling=31_500_000)
 PILOT = dict(sibling=31_200_000, dimension=31_300_000)
 
 
@@ -233,6 +234,9 @@ def main():
     parser.add_argument("kind", choices=START)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--history", type=Path, help="local original oracle directory for replay")
+    parser.add_argument(
+        "--confirm", action="store_true", help="fresh cases after restoring cut-only trials"
+    )
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--pilot", type=int, help="separate exploratory stream")
     parser.add_argument("--no-cooling", action="store_true", help="for a remote server")
@@ -240,6 +244,9 @@ def main():
     require((args.kind == "replay") == bool(args.history), "history only for replay")
     require(not args.history or args.pilot is None, "no replay pilot")
     start, count = (START[args.kind], 500) if args.pilot is None else (PILOT[args.kind], args.pilot)
+    if args.confirm:
+        require(args.kind in CONFIRM and args.pilot is None, "confirmation requires a fresh oracle")
+        start = CONFIRM[args.kind]
     require(min(count, args.workers) > 0, "positive counts required")
     os.umask(0o077)
     disable_crash_dumps()

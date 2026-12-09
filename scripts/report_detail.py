@@ -51,11 +51,14 @@ def gap(stats, split):
     return f"{float(study.gap(stats, split)) * 100:+.2f}"
 
 
-def oracle(root, kind):
-    folder = root / "oracle" / kind
+def oracle(root, run):
+    kind = run.split("-")[0]
+    folder = root / "oracle" / run
     rows = [read_unique(p) for p in sorted(folder.glob("[0-9]*.json"))]
     indices = [r["index"] for r in rows]
-    start = check_type_search.START[kind]
+    start = (check_type_search.CONFIRM if run.endswith("-confirm") else check_type_search.START)[
+        kind
+    ]
     expected = (
         list(range(start, start + len(rows)))
         if kind == "sibling"
@@ -67,7 +70,21 @@ def oracle(root, kind):
         tally == read_unique(folder / "summary.json") and tally["total"]["attempted"] == 500,
         "changed or incomplete oracle",
     )
-    return tally
+    return tally, rows
+
+
+def paired_siblings(first, second):
+    gained = lost = 0
+    for a, b in zip(first, second, strict=True):
+        for key in ("index", "ineligible", "truth", "start"):
+            require(a.get(key) == b.get(key), "different paired sibling inputs")
+
+        def success(row):
+            return bool(row.get("restored")) and "failure" not in row.get("fit", {})
+
+        gained += int(success(b) and not success(a))
+        lost += int(success(a) and not success(b))
+    return gained, lost
 
 
 def controls(root):
@@ -96,7 +113,8 @@ def controls(root):
     out = [
         "## Score controls and archived predictions",
         "Geometry columns give the number passing the 2×2 rule and the 3×3 sensitivity check. "
-        "Each control uses the same 500 designs. The projected label omits residual tilt.",
+        "Each control uses the same 500 designs. The projected label omits residual tilt. "
+        f"Its {sanity['projected_failures']} failed rebuilds count as misses.",
         table(
             ["Control", "Pass 2×2", "Pass 3×3"],
             [
@@ -124,7 +142,7 @@ def controls(root):
             ],
         ),
     ]
-    replay = oracle(root, "replay")
+    replay, _ = oracle(root, "replay")
     old = replay["total"]
     causes = Counter(replay["causes"])
     require(not old["failures"] and old["before"] == 344, "historical ablation incomplete")
@@ -146,10 +164,52 @@ def controls(root):
         "In a tie the worst changed window must improve, with global worst and mean no worse "
         "than both controls. Structural edits still require strict global worst improvement.",
     ]
-    dim = oracle(root, "dimension")
-    sibling = oracle(root, "sibling")
+    first_dim, _ = oracle(root, "dimension")
+    first_sibling, first = oracle(root, "sibling")
+    paired, second = oracle(root, "sibling-paired")
+    gained, lost = paired_siblings(first, second)
+    dim, _ = oracle(root, "dimension-confirm")
+    sibling, _ = oracle(root, "sibling-confirm")
     d, s = dim["total"], sibling["total"]
+    runs = (
+        ("Initial dimension", first_dim),
+        ("Initial sibling", first_sibling),
+        ("Restored sibling, same cases", paired),
+        ("Confirmation dimension", dim),
+        ("Confirmation sibling", sibling),
+    )
     out += [
+        "The first Gen-58 fitter dropped the cut-only proposal. After seeing its dimension results "
+        "we restored the comparison between changing all numbers and retaining the starting stock "
+        "and placement while updating cuts. Both use the same estimated tilt. Fitting rays select "
+        "the lower mean plus 0.01 times the worst local residual before held checks.",
+        f"On the same sibling cases the revision gained {gained} exact restorations and lost {lost}. "
+        "Only the fresh dimension and sibling streams starting at 31,400,000 and 31,500,000 "
+        "count as confirmation. The original starts were 31,100,000 and 31,000,000 respectively.",
+        table(
+            [
+                "Supplied control",
+                "Attempts",
+                "Failed cases",
+                "Exact",
+                "All numbers",
+                "Case fit errors",
+                "Failed / tried candidates",
+            ],
+            [
+                [
+                    name,
+                    r["attempted"],
+                    r["failures"],
+                    r["restored"],
+                    r["close"],
+                    r["fit_errors"],
+                    frac(r, "failed_candidates", "tried"),
+                ]
+                for name, stats in runs
+                for r in [stats["total"]]
+            ],
+        ),
         f"On fresh one- and two-cut designs the supplied scan label has its cut and repeat "
         f"lengths perturbed independently by up to 3 mm. All numbers were within tolerance "
         f"on {d['before']}/500 starts, {d['strict_close']}/500 under strict continuous acceptance "
@@ -165,7 +225,7 @@ def controls(root):
             ["Control", "Cuts", "Attempts", "Exact", "Within tolerance"],
             [
                 [name, b, r["attempted"], r["restored"], r["close"]]
-                for name, stats in (("Dimension", dim), ("Sibling", sibling))
+                for name, stats in runs
                 for b in (*study.BINS, "unknown")
                 if (r := stats["by_cuts"].get(b))
             ],
