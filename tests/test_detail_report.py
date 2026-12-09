@@ -1,4 +1,10 @@
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
+
+import numpy as np
 
 from scripts import report_detail as report
 
@@ -42,6 +48,29 @@ class DetailReport(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             report.paired_siblings([a], [dict(a, start=[3])])
+
+    def test_post_selection_rim_and_coarse_counts(self):
+        truth = [["box", 40, 40, 20], ["blind", "top", 0, 0, 8, 7], ["move", 0, 0, 0]]
+        draft = [truth[0], ["point", *truth[1][1:]], truth[2]]
+        row = dict(
+            raw=dict(executable=1),
+            draft=dict(code=draft),
+            continuous=dict(exact=1),
+            final=dict(exact=0),
+            fit=dict(changed_type=True, proposed_action="rim"),
+        )
+        choice = dict(arm="AR", count=96000, presentations=2400000, merged=True)
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(report.panel.SIZE, dev=1, test=1):
+            root = Path(tmp)
+            (root / "panel").mkdir()
+            for seed in range(5800, 5804):
+                key = report.panel.key("dev" if seed == 5800 else "test", 0)
+                np.savez(root / "panel" / (key + ".npz"), metadata=json.dumps(dict(truth=truth)))
+                folder = root / "scores" / report.check_detail.name("AR", 96000, 2400000, seed)
+                folder.mkdir(parents=True)
+                (folder / (key + ".json")).write_text(json.dumps(row))
+            output = report.diagnostics(root, choice)
+            self.assertIn("| 5801 | 1 | 1 | 0 | 1 | 1 |", output)
 
     def test_compact_aggregate_report(self):
         row = dict(

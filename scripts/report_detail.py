@@ -1,12 +1,16 @@
 """Re-tally locked private results into aggregate Markdown. No inference or geometry calls."""
 
 import argparse
+import json
+
+import numpy as np
 from collections import Counter
 from pathlib import Path
 
 from formacad.data import programs
 from formacad.data.private_io import read_unique
-from formacad.eval import detail_study as study
+from formacad.eval import detail_study as study, readability, scan_frame
+from formacad.solvers.type_search import merged_start
 from formacad.kernel import program
 from formacad.kernel.axial_program import require
 from scripts import check_detail, check_readability, check_scan_frame, check_type_search
@@ -40,7 +44,10 @@ def frac(row, key, den="n"):
 
 
 def percent(row, key, den):
-    return f"{100 * row[key] / row[den]:.2f}%" if row[den] else "—"
+    if not row[den]:
+        return "—"
+    lo, hi = readability.wilson(row[key], row[den])
+    return f"{100 * row[key] / row[den]:.2f}% [{100 * lo:.1f}, {100 * hi:.1f}]"
 
 
 def cutoff(stats, split):
@@ -524,6 +531,8 @@ def report(choice, dev, fitted, final, sanity, dimensions):
             ],
         ),
         "## Confirmation targets",
+        "Brackets give 95% Wilson intervals over synthetic cases within each seed. "
+        "Seeds share the same cases. These intervals do not measure transfer to other generators.",
         gate_table(final, sanity, dimensions),
         table(
             ["Seed", "Returned 2×2", "Returned complete", "Coverage", "All complete"],
@@ -618,6 +627,60 @@ def report(choice, dev, fitted, final, sanity, dimensions):
     return out
 
 
+def diagnostics(root, choice):
+    """Post-selection audit only. Never feed projected truth into fitting."""
+    rows = []
+    for seed in (5800, *study.SEEDS):
+        split = "dev" if seed == 5800 else "test"
+        count = 96000 if seed == 5800 else choice["count"]
+        label = check_detail.name(choice["arm"], count, choice["presentations"], seed)
+        folder = root / "scores" / label
+        totals = Counter()
+        for i in range(panel.SIZE[split]):
+            key = panel.key(split, i)
+            row = read_unique(folder / (key + ".json"))
+            info = row["fit"]
+            if info.get("changed_type") and info.get("proposed_action") == "rim":
+                totals["rim"] += 1
+                delta = row["final"].get("exact", 0) - row["continuous"].get("exact", 0)
+                totals["gain"] += int(delta > 0)
+                totals["loss"] += int(delta < 0)
+            if choice["merged"] and row["raw"].get("executable"):
+                with np.load(root / "panel" / (key + ".npz"), allow_pickle=False) as data:
+                    truth = json.loads(str(data["metadata"]))["truth"]
+                totals["coarse"] += int(
+                    scan_frame.errors(merged_start(truth), merged_start(row["draft"]["code"]))
+                    is not None
+                )
+        rows.append(
+            [
+                seed,
+                panel.SIZE[split],
+                totals["rim"],
+                totals["gain"],
+                totals["loss"],
+                totals["coarse"] if choice["merged"] else "—",
+            ]
+        )
+    return (
+        "### What changed during search\n\n"
+        "This post-selection check counts rim edits that passed the held-ray rule. Gains and losses compare exact structure with the continuous draft. "
+        "Coarse exact compares the original executable draft and reference after collapsing both sibling pairs in the labels only. "
+        "It gives no credit for invalid drafts and does not test the rebuilt representative. Seed 5800 uses development.\n\n"
+        + table(
+            [
+                "Seed",
+                "Attempts",
+                "Rim edits",
+                "Exact gained",
+                "Exact lost",
+                "Coarse exact before fit",
+            ],
+            rows,
+        )
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -625,6 +688,7 @@ def main():
     out, sanity, dimensions = controls(root)
     study_results = collect(root)
     out.extend(report(*study_results, sanity, dimensions))
+    out.insert(out.index("## Confirmation targets"), diagnostics(root, study_results[0]))
     out.insert(out.index("## Confirmation targets"), baseline_table(root, study_results[-1]))
     print("\n\n".join(out))
 

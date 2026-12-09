@@ -1,5 +1,7 @@
 # FormaCAD Gen-57
 
+> **Correction.** The original strict geometry counts below compare different coordinate frames. We withdraw those counts as evidence of reconstruction quality. [Gen-58](GEN58.md) regrades the saved predictions and separates session time from synchronized GPU work. The original report remains here for reproducibility.
+
 ## Decision
 
 **Keep the 5,215,266-parameter one-shot decoder as a research baseline. Disable automatic acceptance.** None of the three fresh seeds demonstrated fabrication reliability. The test panel is synthetic and has now been consumed. Use a new confirmation panel for any revised verifier.
