@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-57 results and reproduction](GEN57.md)** · [Audit status](AUDIT_STATUS.md)
+
+The selected 5.22M-parameter decoder remains experimental. Across three seeds, fewer than 1% of returned fresh synthetic drafts met the strict geometry criterion. Every draft requires independent inspection.
+
 **[Gen-55 learned CAD programs and acceptance results](GEN55.md)** · [Independent audit and project response](AUDIT_STATUS.md)
 
 Use `python -m formacad propose --help` for experimental camera-to-program drafts with local weights. The separate deterministic reconstruction command also requires manual inspection. Held-combination execution and feature targets passed, but two seeds missed the original precision comparison and randomized rule coverage missed 80%. The prior physical and creator recruitment plans are on hold.
