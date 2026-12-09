@@ -409,7 +409,7 @@ def baseline_table(root, final):
     variants.extend(
         (f"{seed} {STAGES[k]}", final[seed][k]["test"]) for seed in SEEDS for k in ("raw", "final")
     )
-    return table(
+    return "## Controls on the same confirmation cases\n\n" + table(
         ["Same 2,000 test cases", "Build", "Exact", "Complete", "2×2", "3×3"],
         [
             [label, *(r[k] for k in ("executable", "exact", "complete", "geometry", "geometry3"))]

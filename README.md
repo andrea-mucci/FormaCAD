@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-58 results and reproduction](GEN58.md)** · [Audit status](AUDIT_STATUS.md)
+
+The 5.46M-parameter research decoder recovered exact CAD structure on 48.6–49.8% of fresh synthetic cases across three seeds. Continuous fitting produced complete drafts on 27.5–28.1%. Automatic changes to feature types often damaged correct programs. Keep every draft under human review. Gen-58 also corrects the earlier scan-frame comparison and regrades all three Gen-57 seeds.
+
 **[Gen-57 results and reproduction](GEN57.md)** · [Audit status](AUDIT_STATUS.md)
 
 The selected 5.22M-parameter decoder remains experimental. The original Gen-57 geometry score compared different coordinate frames and is withdrawn. Claude’s placement-tolerant check passed 493 of 545 returned drafts on one seed, including 177 with incorrect feature structure. Every draft requires independent inspection.
