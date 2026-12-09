@@ -8,8 +8,10 @@ from pathlib import Path
 import random
 
 import numpy as np
+from scipy.spatial.transform import Rotation
 
 from formacad.data import camera, readable
+from formacad.eval import scan_frame
 from formacad.kernel import deadline, program
 from formacad.kernel.axial_program import require
 from scripts import check_readability as common
@@ -53,14 +55,47 @@ def meshes(stock, groups, pose, counts):
     return result
 
 
-def states(code, frame, seed, *, counts=None):
+def projected_meshes(index, pose_index, label, frame):
+    """Rigidly project the original validated prefix meshes without rebuilding cuts.
+
+    The stored meshes already contain the original yaw. Apply only the new Z
+    twist around the original placement point, even when canonicalization has
+    absorbed that twist into turned-stock cuts. Never use residual scan tilt.
+    """
+    original, clean, _ = readable._sample(index)
+    seed = [index, pose_index]
+    expected, _, obs = scan_frame.capture(original, clean[-1], seed)
+    require(expected == label, "replayed scan label differs")
+    require(
+        all(np.array_equal(obs[k], frame[k]) for k in ("center_mm", "pitch_mm")),
+        "replayed scan frame differs",
+    )
+    require(len(clean) == len(readable.split(label)[1]) + 1, "incomplete replay")
+    matrix, _ = scan_frame.pose(clean[-1], seed)
+    _, _, z, w = Rotation.from_matrix(matrix).as_quat()
+    twist = Rotation.from_quat([0, 0, z, w]).as_matrix()
+    origin = np.asarray(original[-1][1:])
+    move = np.asarray(label[-1][1:])
+    return [(mesh - origin) @ twist.T + move for mesh in clean]
+
+
+def states(code, frame, seed, *, counts=None, source=None):
     """Blank, each clean prefix (including STOP), then one perturbed prefix.
 
     Feedback is an upright editable draft in the observation frame. Do not
     apply the scanner's unobservable residual tilt to the feedback.
     """
     stock, groups, pose = readable.split(code)
-    clean = meshes(stock, groups, pose, counts if counts is not None else Counter())
+    if counts is None:
+        counts = Counter()
+    try:
+        clean = meshes(stock, groups, pose, counts)
+    except Exception as exc:
+        if source is None:
+            raise
+        counts["rebuild_" + type(exc).__name__] += 1
+        clean = projected_meshes(*source, code, frame)
+        counts["projected_recoveries"] += 1
     _, _, action, perturb = readable._perturb(stock, groups, pose, random.Random(seed))
     targets = [[], *groups, [], action]
     depth = [np.full((6, 128, 128), np.nan, np.float32)]
@@ -85,7 +120,11 @@ def build(path, output, start):
         frame = dict(center_mm=centers[i, j], pitch_mm=pitches[i, j])
         try:
             targets, depth = states(
-                json.loads(codes[i, j]), frame, f"scan-prefix:{start + i}:{j}", counts=counts
+                json.loads(codes[i, j]),
+                frame,
+                f"scan-prefix:{start + i}:{j}",
+                counts=counts,
+                source=(start + i, j),
             )
         except Exception as exc:
             counts["failed"] += 1

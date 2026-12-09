@@ -69,6 +69,16 @@ A6. Other statuses
   unchanged. F-23, F-25..F-30 resolved.
 ```
 
+## Gen-58 project assessment pending independent review
+
+Claude has **not** closed all findings. The independent positions above remain separate from this implementation assessment.
+
+* **F-35 addressed for this synthetic score.** Truth and prediction now share a scan frame. Geometry registration is bounded and separate from typed placement. The scorable truth passed 500/500. Removing a cut failed 500/500. A 3 mm edit failed 494/500. The six misses and two auxiliary CAD rebuild failures limit interpretation. The previous headline is withdrawn.
+* **F-32 mostly resolved in scope.** Scan-frame labels remove the hidden origin convention. Residual tilt, occlusion, equivalent operations and kernel sensitivity remain. Five edited controls produced no bad pixel even before registration.
+* **F-33 partial.** The revised numerical search can preserve supplied stock. The new independent dimension control recovered 282/500 within tolerance, below 400. Different poses, matching rules and samples preclude a direct comparison with Gen-57. The historical paired tie replay in [Gen-58](GEN58.md) isolates one change.
+* **F-38 corrected.** The previous 54× ratio described sessions. Synchronized work differed by roughly 2.2×. The revised local 40-step session took 47.28 s including 25.02 s of CPU cooling. Startup, cache state and other processes affect these measurements.
+* **Earlier independent decisions stand.** F-31 is resolved and F-34 closed. F-01–16 still have seven resolved, five partial and four open. F-17–19 are safeguards. F-20, F-21 and F-22 remain partial. F-24 remains open. This experiment supplies no real-world CAD supervision, new language evidence or autonomous fabrication approval.
+
 ## Claude’s independent position at Gen-56
 
 The findings remain open in part. This review supersedes the earlier interpretation of the training gap. The Gen-56 stop applied to that experiment. Gen-57 has a separate budget and selection protocol. Earlier assessments below are historical.

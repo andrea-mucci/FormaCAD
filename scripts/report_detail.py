@@ -70,6 +70,13 @@ def oracle(root, run):
         tally == read_unique(folder / "summary.json") and tally["total"]["attempted"] == 500,
         "changed or incomplete oracle",
     )
+    if kind != "replay" and "unknown" in tally["by_cuts"]:
+        # The source fixes the number of cuts before kernel retries. Keep
+        # failed transactions in the corresponding cut bin.
+        for row in rows:
+            if "cuts" not in row and not row.get("ineligible"):
+                row["cuts"] = len(study.cuts(programs.compose(row["index"])))
+        tally = check_type_search.summary(rows)
     return tally, rows
 
 
@@ -164,7 +171,15 @@ def controls(root):
         "In a tie the worst changed window must improve, with global worst and mean no worse "
         "than both controls. Structural edits still require strict global worst improvement.",
     ]
-    first_dim, _ = oracle(root, "dimension")
+    first_dim, initial_rows = oracle(root, "dimension")
+    mean_rejects = sum(
+        not row.get("close")
+        and "trial" in info
+        and not info["fit_accepted"]
+        and info["trial"]["mean"] > min(info[k]["mean"] for k in ("initial", "pose_only"))
+        for row in initial_rows
+        for info in [row.get("fit", {})]
+    )
     first_sibling, first = oracle(root, "sibling")
     paired, second = oracle(root, "sibling-paired")
     gained, lost = paired_siblings(first, second)
@@ -179,7 +194,9 @@ def controls(root):
         ("Confirmation sibling", sibling),
     )
     out += [
-        "The first Gen-58 fitter dropped the cut-only proposal. After seeing its dimension results "
+        f"The first Gen-58 fitter dropped the cut-only proposal. In {mean_rejects} of "
+        f"{500 - first_dim['total']['close']} initial dimension misses, a rejected proposal worsened "
+        "the mean against at least one control. After seeing these results "
         "we restored the comparison between changing all numbers and retaining the starting stock "
         "and placement while updating cuts. Both use the same estimated tilt. Fitting rays select "
         "the lower mean plus 0.01 times the worst local residual before held checks.",
