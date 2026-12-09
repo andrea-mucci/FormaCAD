@@ -24,12 +24,13 @@ def variables(rows):
             yield i, j, field
 
 
-def _limits(rows, fields):
+def _limits(rows, fields, *, scan_frame=False):
     values = np.array([rows[i][j] for i, j, _ in fields], float)
     lo, hi = values - 4, values + 4
     for k, (i, j, name) in enumerate(fields):
         if name == "angle":
-            lo[k], hi[k] = max(lo[k], -15), min(hi[k], 15)
+            limit = 17 if scan_frame and rows[i][0] == "yaw" else 15
+            lo[k], hi[k] = max(lo[k], -limit), min(hi[k], limit)
         elif name not in ("x", "y", "z", "dx", "dy"):
             lo[k] = max(lo[k], 0.00001)
     return lo, hi
@@ -99,7 +100,7 @@ def _cloud(depth, mask, pitch):
     return np.take_along_axis(plane, (np.arange(3) - axis[:, None]) % 3, axis=1)
 
 
-def exterior(original, initial, tilt, obs, depth, seen, fit):
+def exterior(original, initial, tilt, obs, depth, seen, fit, *, scan_frame=False):
     fields = [
         key
         for key in variables(original)
@@ -107,10 +108,10 @@ def exterior(original, initial, tilt, obs, depth, seen, fit):
     ]
     points = _cloud(depth, seen & fit, float(obs["pitch_mm"]))
     points = points[np.linspace(0, len(points) - 1, min(len(points), 4500), dtype=int)]
-    lo, hi = _limits(original, fields)
+    lo, hi = _limits(original, fields, scan_frame=scan_frame)
     # A rotation about Z is a nuisance registration parameter only when the
     # grammar has no yaw. Otherwise the two rotations would be confounded.
-    z_limit = 0.000001 if original[-2][0] == "yaw" else 2
+    z_limit = 0.000001 if scan_frame or original[-2][0] == "yaw" else 2
     lower, upper = np.r_[lo, -2, -2, -z_limit], np.r_[hi, 2, 2, z_limit]
     start = np.clip([*[initial[i][j] for i, j, _ in fields], *tilt, 0], lower, upper)
 

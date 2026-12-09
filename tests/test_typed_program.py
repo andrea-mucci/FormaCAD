@@ -77,7 +77,7 @@ class TypedPrograms(unittest.TestCase):
         for row in [
             ["polygon", True, 10, 4],
             ["circular", 3],
-            ["yaw", 16],
+            ["yaw", 17.01],
             ["yaw", float("nan")],
             ["blind", "top", 0, 0, 8],
             ["through", "side", 0, 0, 8],

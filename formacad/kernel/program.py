@@ -67,7 +67,8 @@ def validate(program):
             else:
                 require(type(value) in (int, float) and abs(value) <= 1e6, "invalid number")
                 if key == "angle":
-                    require(0 < abs(value) <= 15, "invalid angle")
+                    limit = 17 if op == "yaw" else 15  # Scan twist adds up to two degrees.
+                    require(0 < abs(value) <= limit, "invalid angle")
                 elif key not in ("x", "y", "z", "dx", "dy") and not (
                     key == "depth" and op in ("counterbore", "countersink") and value == 0
                 ):

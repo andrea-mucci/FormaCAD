@@ -142,7 +142,7 @@ def _align(code, tri, obs, points, iterations):
     return trial, tilt
 
 
-def _held_error(actual, seen, prediction, check):
+def _held_windows(actual, seen, prediction, check):
     """Worst local mean and average over local windows on held rays only.
 
     Penalize unexpected hits and shared missing material. A one-sided miss
@@ -154,6 +154,11 @@ def _held_error(actual, seen, prediction, check):
     gap = np.where(seen & mask, np.log1p(np.abs(depth - actual)), 0.0)
     gap[missing | (seen & ~mask)] = 4.0
     windows = ndimage.uniform_filter(np.where(check, gap, 0.0), (1, 7, 7), mode="constant")
+    return windows
+
+
+def _held_error(actual, seen, prediction, check):
+    windows = _held_windows(actual, seen, prediction, check)
     return float(windows.max()), float(windows.mean())
 
 
@@ -262,7 +267,7 @@ def verify(code, obs, tilt=(0, 0), shift=None):
     _verify(centered, obs, _render(centered, obs), *observed(obs))
 
 
-def _refine(code, obs, iterations):
+def _refine(code, obs, iterations, *, tie_break=None):
     camera.validate_observation(obs)
     require("negative_mask" in obs, "six views required")
     original = program.triangles(code)
@@ -270,6 +275,7 @@ def _refine(code, obs, iterations):
     fit = _partition(seen.shape[-1])
     centered = _frame(original, obs, (0, 0))
     rendered = _render(centered, obs)
+    unaligned_render = rendered
     initial, mean = _held_error(actual, seen, rendered, ~fit)
     selected = code
     info = dict(
@@ -299,11 +305,15 @@ def _refine(code, obs, iterations):
             info.update(final=aligned_loss, final_mean=aligned_mean, tilt_deg=tilt, shift_mm=shift)
         loss, average = _held_error(actual, seen, prediction, ~fit)
         info.update(trial=loss, trial_mean=average)
-        if (
-            trial != code
-            and loss < min(initial, aligned_loss)
-            and average <= min(mean, aligned_mean)
-        ):
+        improves = loss < min(initial, aligned_loss)
+        if tie_break is not None and loss == min(initial, aligned_loss):
+            # Opt-in counterfactual for replaying historical exact ties.
+            candidate = _held_windows(actual, seen, prediction, ~fit)
+            improves = all(
+                tie_break(candidate, _held_windows(actual, seen, reference, ~fit))
+                for reference in (unaligned_render, aligned_render)
+            )
+        if trial != code and improves and average <= min(mean, aligned_mean):
             centered, rendered, selected = proposed, prediction, trial
             info.update(
                 final=loss, final_mean=average, tilt_deg=tilt, shift_mm=shift, fit_accepted=True

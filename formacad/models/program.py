@@ -231,8 +231,15 @@ class Program(nn.Module):
         if height == 64:
             planes = F.interpolate(planes, scale_factor=2, mode="nearest")
         encoded = self.image(planes).flatten(2).transpose(1, 2)
-        spatial = self.project(encoded).reshape(n, VIEWS, GRID**2, WIDTH) + self.view + self.grid
+        spatial = (
+            self.project(encoded).reshape(n, VIEWS, self.grid.shape[1], WIDTH)
+            + self.view
+            + self.grid
+        )
         return spatial.flatten(1, 2) + self.coord(anchors / GRID)
+
+    def refine(self, hidden, pixels, values, top):
+        return hidden
 
     def forward(self, pixels, values, hints, anchors):
         return self.stages(pixels, values, hints, anchors)[-1]
@@ -253,7 +260,9 @@ class Program(nn.Module):
             1,
         )
         context = self.encoder(context)
-        scores = self.center(patches + context[:, :VIEWS].repeat_interleave(GRID**2, 1)).squeeze(-1)
+        scores = self.center(
+            patches + context[:, :VIEWS].repeat_interleave(self.grid.shape[1], 1)
+        ).squeeze(-1)
         top = scores.topk(NCUT, dim=1).indices
         batch = torch.arange(size, device=values.device)[:, None]
         selected = patches[batch, top] + self.proposal_score(scores[batch, top, None])
@@ -270,7 +279,7 @@ class Program(nn.Module):
         for iteration in range(self.passes):
             state = self.decoder(initial + state, memory)
             if supervise or iteration == self.passes - 1:
-                hidden = state + residual
+                hidden = self.refine(state + residual, pixels, values, top)
                 op = self.operation(hidden).masked_fill(self.forbidden, -1e4)
                 face, count = self.category(hidden).split([len(FACES), COUNT], -1)
                 face = face.clone()
@@ -406,7 +415,7 @@ def _stage_loss(model, outputs, pixels, values, anchors, labels):
     )
 
 
-def decode(outputs, bank):
+def decode(outputs, bank, *, yaw_limit=15):
     operation, face, count, pointers, regression = outputs
     result = []
     active = False
@@ -447,7 +456,8 @@ def decode(outputs, bank):
                     bank[source] if source != REGRESS else regression[i, j] * _scale(field, bank)
                 )
                 if field == "angle":
-                    value = float(np.clip(value, -15, 15)) or 0.001
+                    limit = yaw_limit if op == "yaw" else 15
+                    value = float(np.clip(value, -limit, limit)) or 0.001
                 elif not signed and not (pilot and source != REGRESS and value == 0):
                     value = max(value, 0.01)
                 if field == "upper_diameter":
@@ -518,7 +528,11 @@ def _candidate(model, outputs, values, bank, operations, side=None, copies=None)
     if side is not None:
         slot, choice = side
         face[slot] = np.eye(len(FACES))[choice]
-    return decode((np.eye(len(OPS))[operations], face, count, ptr, reg), bank)
+    return decode(
+        (np.eye(len(OPS))[operations], face, count, ptr, reg),
+        bank,
+        yaw_limit=getattr(model, "yaw_limit", 15),
+    )
 
 
 def _options(logits, allowed):
@@ -551,7 +565,7 @@ def _ranked(model, outputs, values, bank, current):
             choices = [_options(op[i], [OPS.index(name) for name in SLOTS[i]]) for i in range(1, 5)]
             if kind == "revolve":
                 choices[0] = [(NULL, 0.0)]
-            if kind in ("cylinder", "revolve"):
+            if kind in ("cylinder", "revolve") and not getattr(model, "turned_yaw", False):
                 choices[3] = [(NULL, 0.0)]
             for options in product(*choices, _counts(count[0], kind)):
                 head, scores = zip(*options, strict=True)
