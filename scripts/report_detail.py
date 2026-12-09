@@ -299,6 +299,11 @@ def collect(root):
         dev[f"{arm} {n // 1000}k"] = stats
         if arm == choice["arm"] and n == choice["presentations"]:
             fitted = stage_stats([r for r in rows if r["panel"] == "dev"], choice["merged"])
+    optional = check_detail.name("B", 96000, 600000, 5800)
+    if (root / "scores" / optional).exists():
+        dev["B matched (outside selection)"] = study.summarize(
+            verified(root, optional, "dev", None)
+        )
     final = {}
     selection = check_readability.digest(root / "selection.json")
     for seed in SEEDS:
