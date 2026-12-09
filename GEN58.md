@@ -187,24 +187,20 @@ This post-selection check counts rim edits that passed the held-ray rule. Gains 
 | 5802 | 2000 | 638 | 31 | 363 | 1139 |
 | 5803 | 2000 | 621 | 25 | 372 | 1159 |
 
-## Controls on the same confirmation cases
+## Controls on the same 2,000 confirmation cases
 
-| Same 2,000 test cases | Build | Exact | Complete | 2×2 | 3×3 |
+Read stacked entries in seed order 5801, 5802, 5803. Only the searched arm has the primary inspection policy. Dashes mean inapplicable. Brackets give 95% Wilson intervals over synthetic cases within each seed. Seeds share cases. These intervals do not measure transfer to other generators.
+
+| Rung | Build / exact / complete / 2×2 / 3×3 | All complete | Coverage | Returned 2×2 | Returned complete |
 | --- | --- | --- | --- | --- | --- |
-| Constant | 2000 | 7 | 0 | 0 | 0 |
-| Bounding box | 2000 | 7 | 0 | 1 | 1 |
-| Retrieval | 1995 | 11 | 1 | 0 | 0 |
-| Numerical rule | 8 | 6 | 6 | 6 | 8 |
-| 5801 Raw network | 1899 | 995 | 201 | 90 | 198 |
-| 5801 Type search | 1899 | 690 | 472 | 778 | 1125 |
-| 5802 Raw network | 1903 | 972 | 207 | 82 | 199 |
-| 5802 Type search | 1903 | 681 | 463 | 774 | 1148 |
-| 5803 Raw network | 1881 | 996 | 217 | 83 | 201 |
-| 5803 Type search | 1881 | 670 | 441 | 785 | 1132 |
+| a · Constant | 2000 / 7 / 0 / 0 / 0 | 0.00% [0.0, 0.2] | — | — | — |
+| b · Bounding box | 2000 / 7 / 0 / 1 / 1 | 0.00% [0.0, 0.2] | — | — | — |
+| c · Retrieval | 1995 / 11 / 1 / 0 / 0 | 0.05% [0.0, 0.3] | — | — | — |
+| d · Numerical rule | 8 / 6 / 6 / 6 / 8 | 0.30% [0.1, 0.7] | — | — | — |
+| e · Raw network | 1899 / 995 / 201 / 90 / 198<br>1903 / 972 / 207 / 82 / 199<br>1881 / 996 / 217 / 83 / 201 | 10.05% [8.8, 11.4]<br>10.35% [9.1, 11.8]<br>10.85% [9.6, 12.3] | —<br>—<br>— | —<br>—<br>— | —<br>—<br>— |
+| f · Type search | 1899 / 690 / 472 / 778 / 1125<br>1903 / 681 / 463 / 774 / 1148<br>1881 / 670 / 441 / 785 / 1132 | 23.60% [21.8, 25.5]<br>23.15% [21.4, 25.0]<br>22.05% [20.3, 23.9] | 42.00% [39.9, 44.2]<br>42.85% [40.7, 45.0]<br>42.35% [40.2, 44.5] | 66.79% [63.5, 69.9]<br>66.74% [63.5, 69.8]<br>67.77% [64.5, 70.8] | 37.62% [34.4, 40.9]<br>36.64% [33.5, 39.9]<br>34.59% [31.5, 37.9] |
 
 ## Confirmation targets
-
-Brackets give 95% Wilson intervals over synthetic cases within each seed. Seeds share the same cases. These intervals do not measure transfer to other generators.
 
 | Target | 5801 | 5802 | 5803 |
 | --- | --- | --- | --- |
@@ -214,12 +210,6 @@ Brackets give 95% Wilson intervals over synthetic cases within each seed. Seeds 
 | G4 searched complete ≥40%, shared dimensions ≥80% | miss · miss | miss · miss | miss · miss |
 | G5 returned 2×2 ≥90%, complete ≥75%, coverage ≥30%, wrong ≤2% each on extra and novel | miss · miss · pass · miss · miss | miss · miss · pass · miss · miss | miss · miss · pass · miss · miss |
 | G6 absolute raw gap ≤5 points | miss | miss | miss |
-
-| Seed | Returned 2×2 | Returned complete | Coverage | All complete |
-| --- | --- | --- | --- | --- |
-| 5801 | 66.79% [63.5, 69.9] | 37.62% [34.4, 40.9] | 42.00% [39.9, 44.2] | 23.60% [21.8, 25.5] |
-| 5802 | 66.74% [63.5, 69.8] | 36.64% [33.5, 39.9] | 42.85% [40.7, 45.0] | 23.15% [21.4, 25.0] |
-| 5803 | 67.77% [64.5, 70.8] | 34.59% [31.5, 37.9] | 42.35% [40.2, 44.5] | 22.05% [20.3, 23.9] |
 
 Scope checks count visibly wrong returns against all attempts. A wrong return fails the 2×2 test. The extra and novel panels have no typed reference.
 

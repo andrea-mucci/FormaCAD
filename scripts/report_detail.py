@@ -406,15 +406,49 @@ def baseline_table(root, final):
             ("rule", "Numerical rule"),
         )
     ]
-    variants.extend(
-        (f"{seed} {STAGES[k]}", final[seed][k]["test"]) for seed in SEEDS for k in ("raw", "final")
-    )
-    return "## Controls on the same confirmation cases\n\n" + table(
-        ["Same 2,000 test cases", "Build", "Exact", "Complete", "2×2", "3×3"],
-        [
-            [label, *(r[k] for k in ("executable", "exact", "complete", "geometry", "geometry3"))]
-            for label, r in variants
-        ],
+
+    def cells(r, inspected):
+        counts = " / ".join(
+            str(r[k]) for k in ("executable", "exact", "complete", "geometry", "geometry3")
+        )
+        returns = (
+            [
+                percent(r, k, d)
+                for k, d in (
+                    ("returned", "n"),
+                    ("returned_geometry", "returned"),
+                    ("returned_complete", "returned"),
+                )
+            ]
+            if inspected
+            else ["—"] * 3
+        )
+        return [counts, percent(r, "complete", "n"), *returns]
+
+    ladder = [[label, *cells(r, False)] for label, r in variants]
+    for stage in ("raw", "final"):
+        columns = [cells(final[seed][stage]["test"], stage == "final") for seed in SEEDS]
+        ladder.append([STAGES[stage], *("<br>".join(col) for col in zip(*columns, strict=True))])
+    return (
+        "## Controls on the same 2,000 confirmation cases\n\n"
+        "Read stacked entries in seed order 5801, 5802, 5803. Only the searched arm has the primary "
+        "inspection policy. Dashes mean inapplicable. Brackets give 95% Wilson intervals over "
+        "synthetic cases within each seed. Seeds share cases. These intervals do not measure transfer "
+        "to other generators.\n\n"
+        + table(
+            [
+                "Rung",
+                "Build / exact / complete / 2×2 / 3×3",
+                "All complete",
+                "Coverage",
+                "Returned 2×2",
+                "Returned complete",
+            ],
+            [
+                [letter + " · " + label, *values]
+                for letter, (label, *values) in zip("abcdef", ladder, strict=True)
+            ],
+        )
     )
 
 
@@ -531,28 +565,7 @@ def report(choice, dev, fitted, final, sanity, dimensions):
             ],
         ),
         "## Confirmation targets",
-        "Brackets give 95% Wilson intervals over synthetic cases within each seed. "
-        "Seeds share the same cases. These intervals do not measure transfer to other generators.",
         gate_table(final, sanity, dimensions),
-        table(
-            ["Seed", "Returned 2×2", "Returned complete", "Coverage", "All complete"],
-            [
-                [
-                    seed,
-                    *(
-                        percent(r, k, d)
-                        for k, d in (
-                            ("returned_geometry", "returned"),
-                            ("returned_complete", "returned"),
-                            ("returned", "n"),
-                            ("complete", "n"),
-                        )
-                    ),
-                ]
-                for seed in SEEDS
-                for r in [final[seed]["final"]["test"]]
-            ],
-        ),
         "Scope checks count visibly wrong returns against all attempts. A wrong return fails the 2×2 test. "
         "The extra and novel panels have no typed reference.",
         table(
