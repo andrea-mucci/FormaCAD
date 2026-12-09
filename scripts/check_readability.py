@@ -51,10 +51,10 @@ def signature(code):
     return hashlib.sha256(json.dumps(stock + sorted(groups)).encode()).digest()
 
 
-def extra(i):
+def extra(i, *, domain=572):
     """Independent realizations of A6 descriptions. No reference program is presumed."""
     kind = A6[i // 24]
-    rng = np.random.default_rng([572, i])
+    rng = np.random.default_rng([domain, i])
     w, length, h = rng.uniform([68, 62, 24], [100, 92, 42])
     r = float(rng.uniform(7, 11))
     t = float(rng.uniform(5, 9))

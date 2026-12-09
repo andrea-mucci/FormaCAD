@@ -1,0 +1,22 @@
+# FormaCAD Gen-58
+
+## Protocol fixed before production training
+
+Claude found that the previous geometry test compared two different frames. Its failure rates are withdrawn as evidence of shape quality. The audit is reproduced in [the tracker](AUDIT_STATUS.md). All returns are for inspection. No result authorizes manufacture.
+
+Rotate each scan around the part bounding-box centre. Transform the placement point with the full rigid motion. Add the Z twist to yaw, absorbing yaw into turned cut coordinates and pattern vectors when representable. Residual tilt stays in the observed mesh. Score discrete canonical structure on executable drafts. Treat omitted yaw as zero. Complete also requires every matched shape and angular field within 1 mm or 1°, placement Euclidean error at most 1 mm, and successful STEP reopen.
+
+For geometry only, register to the full posed truth by at most ten point-to-plane ICP updates on 20,000 area-weighted samples per mesh. Cap cumulative rotation at 2.5° and centre displacement at 3 mm. Render both meshes from six sides on the same truth-centred 128² grid. Reject overflow or any solid 2×2 square of support mismatches or shared hits differing by more than 1 mm. Also report 3×3. Registration cannot improve typed or complete scores. A shape pass can miss a sibling type, hidden floor or small detail.
+
+Check the true scan, removal of one cut and a 3 mm edit on 500 cut-bearing designs before model scoring. The initial edit prioritizes depth. Report invisible edits even if an additional control is necessary. Regrade archived predictions without new inference.
+
+Use the same 96,000 source designs and two newly rendered poses per design. Draw fresh noise and dropout on the GPU and measure the corrupted views there. Compare A8, A16 and AR from scratch with seed 5800 and 600,000 presentations each. Batch size is 64. Use optional matched B only if resources remain. Exclude it from selection. Do not repeat C.
+
+* Development uses 1,000 fresh designs starting at 33,000,000 and independent captures of the first 1,000 training designs. Count every attempt. Type accuracy uses all true one-cut cases, including missing, extra and invalid predictions as misses. Size means the larger entry span divided by pitch, using mouth diameter for stepped openings. Rim accuracy requires the full set of face and treatment pairs, including absence.
+* Keep arms within two percentage points of the best one-cut exact rate. Choose the highest under-eight-pixel type accuracy among them, breaking remaining ties in A8, A16, AR order. Train the winner for 2.4 million presentations from scratch. Use the longer schedule only for a gain of at least four points in overall fresh exact. Expand to 192,000 designs only for a signed re-scan advantage above ten points on the selected schedule.
+* If all four development runs miss 85% one-cut type accuracy, additionally replace point and countersink with blind and counterbore before fitting and allow the search to separate them again. Keep the ordinary search primary.
+* Lock selection locally before confirmation. Train fresh seeds 5801–5803. Each gets one attempt per capture. A missing prediction after reservation counts as a failure. The absolute re-scan gap determines G6.
+* Confirmation uses 2,000 fresh designs starting at 30,000,000, five held groups of 64, and three independently regenerated sets of eleven classes × 24. Include the older typed audit for continuity. Use the two untyped scope sets separately for the wrong-return limit. These are reconstructions from descriptions. All three audit sets use 0.10 mm noise. Other observations draw 0.05–0.50 mm. The panel includes no real scans.
+* The sibling oracle starts at 31,000,000. The fresh dimension oracle starts at 31,100,000. Both use supplied information and cannot establish learned precision. Fit on one checkerboard parity. Refit legal single edits and rank on fitting rays. A discrete change must strictly reduce worst held error with no mean increase against the original, placement control and continuous result. The network has seen both parities.
+
+The user authorized up to $20 for temporary synthetic computation. Keep one 12-hour synchronized GPU ledger including the local pilot. Limit each model to 5–8M parameters and less than 6 GB allocated or reserved by PyTorch. Keep authoritative seals, real meshes and human material local. Copy temporary weights and results back, then terminate the Pod. Publish only code, tests and aggregates.

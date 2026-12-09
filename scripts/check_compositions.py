@@ -36,9 +36,9 @@ AUDIT = (
 SIZE = 24000
 
 
-def challenge(index):
+def challenge(index, *, domain=560):
     """Independent reconstructions of the eleven descriptions. Evaluation only."""
-    rng = np.random.default_rng([560, index])
+    rng = np.random.default_rng([domain, index])
     draw = rng.uniform
     w, length, h = draw(76, 108), draw(65, 94), draw(29, 48)
     diameter, depth = draw(7, 12), draw(9, 20)

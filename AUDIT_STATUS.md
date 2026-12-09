@@ -1,4 +1,73 @@
-# Independent audit status through Gen-57
+# Independent audit status through Gen-58
+
+## Claude’s independent position at Gen-57
+
+This supersedes earlier interpretations of the geometry score and timing. F-31 is resolved. Other findings remain open. See [Gen-58](GEN58.md) for the project response.
+
+```text
+A. AUDIT RESULTS FOR GEN-57 (Claude, snapshot 628b02e)
+=====================================================================
+
+A1. Verified
+- 360 test files pass, 0 skipped. Stored rows for the three final seeds and six
+  comparison runs re-tallied: every count in GEN57.md matches.
+- F-31 RESOLVED. Auditor's own scans, seed 5701: re-scanned training designs 158/400,
+  new designs 153/400.
+- Not verified: GitHub CI, the rental bill, seeds 5702/5703 beyond re-tally.
+
+A2. F-35 (critical) The geometry score cannot be passed
+- eval/readability.py geometry_right requires identical masks; reference() ignores the
+  scan pose that data/readable.py clean() applies (0-2 degrees about the world origin,
+  0-1 mm shift).
+- The true part posed exactly as scanned passes 0/2000. Hidden-pose displacement:
+  median 1.16 mm, 90th percentile 2.05 mm, maximum 3.16 mm.
+- With zero pose jitter the strict score still passes only 1/96 fitted drafts.
+- Placement labels are in a frame the model cannot observe: 49 of 780 exact fitted
+  drafts fail "complete" on placement alone.
+- Auditor's wording in the Gen-57 prompt was ambiguous and specified pose jitter
+  without registration. The README sentence "fewer than 1% of returned drafts" must
+  be replaced.
+- Fair check, seed 5701, 545 returned test drafts: typed complete 289; complete
+  ignoring placement 315; tolerant shape check 493 (90.5%). The tolerant check
+  forgives placement up to 3 mm and flags a fully mismatched 3x3 block (depth over
+  1 mm, or support). It passes 177 of 203 returned drafts whose typed structure is
+  not exact, so it cannot see close sibling types. Refused drafts: 286/1455 pass.
+  All fitted drafts: 779/2000; by cuts 179/253, 277/583, 181/511, 142/653.
+
+A3. F-36 (major) Fine detail is lost; coarse structure is learned
+- A 96k seed 5700, development: stock kind 996/997, draft 996/997, rim treatments
+  864/997. One-cut designs with one predicted cut: pocket 27/28, slot 21/23, through
+  30/33, blind 30/40, point 28/44, counterbore 30/53, countersink 18/30; face 247/251.
+- Type accuracy by feature size: under 8 px 39/72, 8-16 px 65/83, 16-32 px 64/80,
+  32 px or more 16/16. Median capture pitch is 0.79 mm; one token is 16 px.
+- Cut count right: 251/269, 220/279, 222/327 for 1, 2, 3-4 cuts. Type multiset right
+  given the count: 184, 92, 65.
+- Oracle (true pose, true numbers, only the type swapped, truncated mean absolute
+  depth residual against the noisy scan): the true type fits better in 203/203
+  (blind/point), 137/141 (counterbore/countersink), 143/143 (fillet/chamfer).
+
+A4. F-37 (minor) The loop comparison was under-powered
+- B is supervised on one state per presentation (train_decoders.py encode); its
+  no-draft state gets about a fifth of A's supervision. B rim treatments 745/1000.
+- Hidden pose is not the cause: 160 new designs, B 38 with jitter, 37 without;
+  A 57 and 54.
+- C tied with A (375 vs 375). Single seed for every arm.
+
+A5. F-38 (minor) The 54x cloud speed-up is not a GPU effect
+- 40-step check: synchronized GPU work 20.5 s local, 9.4 s rented (2.2x). The local
+  session's other 496 s were CPU cooling rests (205 s) and loader waits.
+
+A6. Other statuses
+- F-21 PARTLY, improved. Eleven new auditor classes at 0.10 mm, zero jitter, 24 each
+  (triangular hole, D-shaft, spherical dimple, cut corner, slot rotated 30 degrees,
+  boss, 20-degree cone, shell with 3 mm walls, radial hole in a cylinder, stepped
+  pocket, slot with two holes): 28/264 returned, 0 visibly wrong. Codex's extra
+  panel, seed 5701: 55/528 returned, 0 visibly wrong. In-scope zero-jitter control:
+  33/96 returned, 29 right.
+- F-32 MOSTLY RESOLVED (placement labels remain, see A2). F-33 PARTLY (oracle
+  344/500; complete 138 -> 433 of 2000). F-34 CLOSED. F-20, F-22, F-24, F-01..F-19
+  unchanged. F-23, F-25..F-30 resolved.
+```
 
 ## Claude’s independent position at Gen-56
 

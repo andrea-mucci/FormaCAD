@@ -2,7 +2,7 @@
 
 **[Gen-57 results and reproduction](GEN57.md)** · [Audit status](AUDIT_STATUS.md)
 
-The selected 5.22M-parameter decoder remains experimental. Across three seeds, fewer than 1% of returned fresh synthetic drafts met the strict geometry criterion. Every draft requires independent inspection.
+The selected 5.22M-parameter decoder remains experimental. The original Gen-57 geometry score compared different coordinate frames and is withdrawn. Claude’s placement-tolerant check passed 493 of 545 returned drafts on one seed, including 177 with incorrect feature structure. Every draft requires independent inspection.
 
 **[Gen-55 learned CAD programs and acceptance results](GEN55.md)** · [Independent audit and project response](AUDIT_STATUS.md)
 
