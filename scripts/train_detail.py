@@ -148,7 +148,11 @@ def expand(inputs, owners, frames, labels):
 class Batches(torch.utils.data.Dataset):
     """Choose one of two paired poses per design. Never use a clean depth for measurement."""
 
-    def __init__(self, source, stamps, count, seed, total, skip, attempt, timing, prefix=None):
+    def __init__(
+        self, source, stamps, count, seed, total, skip, attempt, timing, prefix=None, cache_dir=None
+    ):
+        require(not (prefix and cache_dir), "feedback sidecars require raw input")
+        self.cache_dir = cache_dir
         self.prefix = prefix
         self.source = source
         self.stamps = stamps
@@ -165,16 +169,26 @@ class Batches(torch.utils.data.Dataset):
         rng = np.random.default_rng([*self.entropy, self.skip + i])
         indices = np.arange(BATCH), rng.integers(2, size=BATCH)
 
-        check_stamp(path, self.stamps[start])
-        with np.load(path, allow_pickle=False) as data:
+        if self.cache_dir:
+            from scripts import cache_training
 
-            def views(key):
-                return np.concatenate([data[p + key][indices] for p in ("", "negative_")], 1)
+            data = cache_training.load(
+                self.source, self.cache_dir, start, self.stamps[start], indices[1]
+            )
+            depth = np.concatenate([data[p + "depth_mm"] for p in ("", "negative_")], 1)
+            mask = np.concatenate([data[p + "mask"] for p in ("", "negative_")], 1)
+            center, pitch, codes = data["center_mm"], data["pitch_mm"], data["program"]
+        else:
+            check_stamp(path, self.stamps[start])
+            with np.load(path, allow_pickle=False) as data:
 
-            depth, mask = views("depth_mm"), views("mask")
-            center, pitch = data["center_mm"][indices], data["pitch_mm"][indices]
-            codes = data["program"][indices]
-        check_stamp(path, self.stamps[start])
+                def views(key):
+                    return np.concatenate([data[p + key][indices] for p in ("", "negative_")], 1)
+
+                depth, mask = views("depth_mm"), views("mask")
+                center, pitch = data["center_mm"][indices], data["pitch_mm"][indices]
+                codes = data["program"][indices]
+            check_stamp(path, self.stamps[start])
         # With no supplied measurements the only metadata needed for label
         # encoding is pixel scale. All numerical inputs are measured after noise.
         labels = []
@@ -200,6 +214,35 @@ class Batches(torch.utils.data.Dataset):
         )
 
 
+def cosine_rate(step, steps):
+    """Warm up, then decay continuously to exactly zero on the last update."""
+    require(1 <= step <= steps and steps >= 2, "invalid schedule")
+    warm = min(150, max(1, steps // 10))
+    if step <= warm:
+        return 0.00035 * step / warm
+    return 0.00035 * (1 + math.cos(math.pi * (step - warm) / (steps - warm))) / 2
+
+
+def track_tail(record, step, steps, loss):
+    """Compare the two halves of the final tenth, prorating boundary updates."""
+    if step * 20 <= 18 * steps:
+        return
+    tail = record.setdefault(
+        "tail_loss",
+        dict(sums=[0.0, 0.0], weights=[0.0, 0.0], means=[None, None], decline_fraction=None),
+    )
+    for i in range(2):
+        overlap = min(step * 20, (19 + i) * steps) - max((step - 1) * 20, (18 + i) * steps)
+        if overlap > 0:
+            tail["weights"][i] += overlap / 20
+            tail["sums"][i] += loss * overlap / 20
+            tail["means"][i] = tail["sums"][i] / tail["weights"][i]
+    if step == steps:
+        before, after = tail["means"]
+        if before:
+            tail["decline_fraction"] = (before - after) / before
+
+
 def train(args):
     os.umask(0o077)
     disable_crash_dumps()
@@ -208,6 +251,10 @@ def train(args):
     require(
         args.seed >= 0 and args.workers >= 0 and BATCH % args.microbatch == 0, "invalid options"
     )
+    if args.gen59:
+        require(args.arm in detail.GEN59_ARMS, "invalid Gen-59 arm")
+    else:
+        require(args.arm in detail.ARMS and args.presentations <= 2400000, "expected --gen59")
     output = args.output.resolve()
     if not output.exists():
         private_output(output)
@@ -227,7 +274,14 @@ def _run(args, output):
     require(not final.exists() and not report.exists(), "result exists")
     budget = training.Ledger(output / "gpu-seconds", LIMIT)
     cooler = training.Cooling()
-    digest, stamps = training.binding(args.source, args.count, derive=args.derive_binding)
+    if args.cache:
+        from scripts import cache_training
+
+        digest, stamps = cache_training.binding(
+            args.source, args.cache, args.count, args.derive_binding
+        )
+    else:
+        digest, stamps = training.binding(args.source, args.count, derive=args.derive_binding)
     plan = dict(
         version=detail.VERSION,
         arm=args.arm,
@@ -239,6 +293,8 @@ def _run(args, output):
         sha256=digest,
     )
     require(bool(args.prefix) == (args.arm == "B"), "only B requires --prefix")
+    if args.gen59:
+        plan["schedule"] = "warmup-cosine-zero"
     prefix = None
     if args.prefix:
         require(args.timing or (args.count == 96000 and total == 600000), "optional arm budget")
@@ -278,6 +334,7 @@ def _run(args, output):
         attempt,
         args.timing,
         prefix,
+        args.cache,
     )
     loader = iter(
         torch.utils.data.DataLoader(
@@ -303,7 +360,7 @@ def _run(args, output):
         torch.cuda.set_per_process_memory_fraction(training.allocation_fraction(capacity))
         torch.cuda.reset_peak_memory_stats()
         torch.manual_seed(args.seed)
-        model = detail.Detail(args.arm).cuda()
+        model = detail.create(args.arm).cuda()
         parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)
         require(5_000_000 <= parameters <= 8_000_000, "parameter budget")
         optimizer = torch.optim.AdamW(model.parameters(), weight_decay=0.01, fused=True)
@@ -320,6 +377,10 @@ def _run(args, output):
             optimizer.param_groups[0]["lr"] = (
                 0.00035 * min(1.0, step / 150) * (0.08 + 0.92 * (1 + math.cos(math.pi * decay)) / 2)
             )
+            if args.gen59:
+                optimizer.param_groups[0]["lr"] = cosine_rate(step, total // BATCH)
+                # Reproduce crop jitter, teacher selection and DN noise after a resume.
+                torch.cuda.manual_seed(seed)
             optimizer.zero_grad(set_to_none=True)
             inputs = present(*(x.cuda(non_blocking=True) for x in batch), model.side, seed)
             if extra:
@@ -334,6 +395,8 @@ def _run(args, output):
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
             running.append(float(torch.stack(losses).sum()))
+        if args.gen59:
+            track_tail(record, step, total // BATCH, running[-1])
         record["steps"] = step
         record["supervised_states"] += states
         if (
@@ -367,6 +430,8 @@ def _run(args, output):
                 peak_celsius=record["peak_celsius"],
                 peak_reserved_bytes=record["peak_reserved_bytes"],
             )
+            if args.gen59:
+                event.update(lr=optimizer.param_groups[0]["lr"], block_steps=len(running))
             require(math.isfinite(event["loss"]), "nonfinite training loss")
             record["history"].append(event)
             if not args.timing:
@@ -413,13 +478,27 @@ if __name__ == "__main__":
     parser.add_argument(
         "output", type=Path, help="shared private directory containing the single ledger"
     )
-    parser.add_argument("--arm", choices=detail.ARMS, required=True)
+    parser.add_argument(
+        "--arm", choices=tuple(dict.fromkeys(detail.ARMS + detail.GEN59_ARMS)), required=True
+    )
+    parser.add_argument(
+        "--gen59",
+        action="store_true",
+        help="aligned decoder study with a full cosine schedule (including AR fallback)",
+    )
     parser.add_argument(
         "--prefix", type=Path, help="all-state sidecars from scan_prefixes.py for optional B only"
     )
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--count", type=int, default=96000)
-    parser.add_argument("--presentations", type=int, choices=(600000, 2400000), default=600000)
+    parser.add_argument(
+        "--presentations", type=int, choices=(600000, 2400000, 4800000), default=600000
+    )
+    parser.add_argument(
+        "--cache",
+        type=Path,
+        help="verified optional cache_training.py directory, retaining raw shards",
+    )
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--microbatch", type=int, choices=(8, 16, 32, 64), default=64)
     parser.add_argument(

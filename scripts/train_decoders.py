@@ -135,7 +135,7 @@ class Cooling:
                         "--format=csv,noheader,nounits",
                     ],
                     text=True,
-                    timeout=10,
+                    timeout=60,
                 ).strip()
             )
             self.peak = max(self.peak, temp)

@@ -3,10 +3,15 @@
 import torch
 from torch import nn
 
-from formacad.models import checkpoint, program
+from formacad.models import aligned, checkpoint, program
 
 VERSION = "scan-frame-detail-v1"
 ARMS = ("A8", "A16", "AR", "B")
+GEN59_ARMS = (*aligned.ARMS, "AR")
+
+
+def create(arm):
+    return aligned.Aligned(arm) if arm in aligned.ARMS else Detail(arm)
 
 
 def anchors(bank, grid):
@@ -115,20 +120,35 @@ class Detail(program.Program):
 
 @torch.inference_mode()
 def predict(model, views):
+    return predict_passes(model, views)[-1]
+
+
+@torch.inference_mode()
+def predict_passes(model, views):
+    """All typed drafts from one invocation, including the coarse subtype prediction."""
     from formacad.eval.scan_frame import canonical
 
     if model.arm == "B":
-        return canonical(program.predict(model, views))
+        return [canonical(program.predict(model, views))]
     pixels, bank, hints, _ = program._input(views)
     device = next(model.parameters()).device
     values = torch.tensor(bank, device=device, dtype=torch.float32)[None]
-    outputs = model(
+    stages = model.stages(
         torch.tensor(pixels, device=device, dtype=torch.float32)[None],
         values,
         torch.tensor(hints, device=device)[None],
         anchors(values, model.side),
     )
-    decoded = (*outputs[:3], *model.numbers_for(outputs, values, outputs[0].argmax(-1)))
+    return [_decode(model, stage, values, bank, canonical) for stage in stages]
+
+
+def _decode(model, outputs, values, bank, canonical):
+    op = outputs[0]
+    if model.arm in aligned.ARMS:
+        if not torch.isfinite(op).all():
+            raise ValueError("nonfinite model prediction")
+        op = aligned.hierarchical(op).nan_to_num(neginf=-1e30)
+    decoded = (op, *outputs[1:3], *model.numbers_for(outputs, values, op.argmax(-1)))
     if not all(torch.isfinite(item).all() for item in decoded):
         raise ValueError("nonfinite model prediction")
     rows = program.decode([item[0].cpu().numpy() for item in decoded], bank, yaw_limit=17)
@@ -143,6 +163,6 @@ def load(path, device="cpu"):
     record = torch.load(path, map_location="cpu", weights_only=True)
     arm = record.get("arm")
     model, _ = checkpoint.restore_record(
-        record, lambda: Detail(arm), version=VERSION, arm=arm, operations=list(program.OPS)
+        record, lambda: create(arm), version=VERSION, arm=arm, operations=list(program.OPS)
     )
     return model.to(device)

@@ -1,4 +1,102 @@
-# Independent audit status through Gen-58
+# Independent audit status through Gen-59
+
+## Gen-59 project assessment pending independent review
+
+**Findings remain open.** [Gen-59](GEN59.md) reports all three locked seeds. Claude’s assessment below applies to the preceding commit. These updates are project judgments.
+
+* **F-39 open.** Restricting rim changes removed the old path that invented rims. Local edits still reduced complete drafts by 83, 85 and 94 per 2,000 compared with unchanged continuous fitting. The supplied deletion control did not predict the damage on learned drafts. Keep structural changes advisory.
+* **F-36 open.** Aligned crops and a shared third pass were tested. After local decisions only 54–64 of 117 tiny one-cut types were right. Rim agreement cleared 93%, including absent rims.
+* **F-41 met on this panel, monitor.** At equal presentations the development rescan gap fell from 8.1 to 1.5 points when training diversity doubled. Confirmation gaps were 1.60, 3.75 and 3.00 points. This addresses the five-point criterion within the generator. F-31 remains superseded.
+* **F-40 calibration addressed.** Geometry v3 passed the four specified controls. These were the calibration cases themselves, with depth and diameter changes only. Independent calibration on other fields and real parts remains open.
+* **F-33 partial.** Yaw is frozen during fitting. The supplied dimension control reached 437/500. On learned drafts, shoulder and stock outliers persist. See the matched field transitions.
+* **F-42 open.** Only 1,891–1,895 of 2,000 raw programs built. Repairs are accounted separately.
+* **F-21 partial.** Wrong unconditional returns stayed within 2% of attempts on the eight-class panel. Both eleven-class panels exceeded the limit in every seed. Human review remains necessary.
+* Claude closed F-35 for the frame error, F-37 for the comparison and F-38 for accounting. Other prior positions stand, including F-01–19, F-20, F-22 and F-24. This synthetic study adds no real-part or language evidence.
+
+## Claude’s independent position at Gen-58
+
+The user confirmed an $8 total cap for Gen-59 with a $7 shutdown threshold. The historical budget wording below is summarized. F-41 supersedes the earlier closure of F-31. The audit remains open.
+
+```text
+A. AUDIT RESULTS FOR GEN-58 (Claude, snapshot c177fa5)
+=====================================================================
+
+A1. Verified
+- 366 test files, 1,734 tests, 0 failed, 0 skipped. Stored rows re-tallied for all
+  eight runs and three final seeds: every count in GEN58.md matches.
+- Recorded spend $5.07. The auditor requested generation-specific spending authority.
+- Not verified: GitHub CI, the rental bill.
+
+A2. F-39 (major) The type search damages correct drafts; auditor's Gen-58 spec
+- Seed 5801 test, accepted edits: rim 614 (exact +27/-357), sibling 152 (+38/-21),
+  count 48 (+6/-5), remove 39 (+10/-3). 435 of the rim edits add a chamfer where the
+  truth has none; 87 turn a fillet into a chamfer. A rim edit was the single proposal
+  in 1,413 of 2,000 cases. Seeds 5802 and 5803 agree.
+- Auditor's rerun, 300 development cases (seed 5800): continuous exact 154, complete
+  83; Codex search with rim variants removed 146 / 85; per-cut proposals without rims
+  153 / 87. The global search is neutral without rims.
+- The acceptance rule scores 7x7 window means over the whole part, so it is dominated
+  by silhouette edges and is insensitive to a small local type difference.
+- The auditor's Gen-57 oracle (99%) used true pose and true numbers. It did not
+  transfer. On 754 matched hole cuts in real continuous drafts (development, seed
+  5800), local comparison on held rays restricted to pixels where the two candidate
+  renders differ:
+    numbers kept, type swapped:            77.7% right (network 82.0%)
+    only the alternative refitted:         61.3%
+    both refitted identically ("fair"):    88.9% (network 81.8%)
+  Fair test by size: under 8 px 105/131 (network 73/131); 8-16 px 272/306 (241/306);
+  16+ px 293/317 (303/317). Flat/conical bottom 431/473; stepped/conical mouth
+  239/281. With a 20% margin it decides 580/754 and is right on 561 (network 500 on
+  the same cuts). Flip-if-better-by-10%: 682/754 right, fixed 88, broke 23.
+  Margins were chosen after seeing these results.
+
+A3. F-36 (open) Small features
+- Seed 5801 test, one-cut designs: under 8 px 43/94, 8-16 px 120/187, 16-32 px
+  183/206, 32+ px 89/97. Under 8 px exactly one cut is predicted in 84/94 cases and
+  its kind is right in 43; detection is not the problem. Accuracy under 8 px by
+  estimated noise: under 0.15 mm 9/23, 0.15-0.30 mm 14/30, above 0.30 mm 20/41.
+- models/detail.py: the AR tile is 32x32 cells of a stride-2 map (64 px) centred on
+  the 8x8 grid cell, not on the predicted feature, and is reduced by two stride-2
+  convolutions and a 3x3 average pool. The auditor's spec permitted this.
+- A8 397, A16 415, AR 424 of 1,000 at 600k presentations: single seed, within noise.
+  AR at 2.4M: 506. Training length is the only demonstrated gain.
+
+A4. F-41 (major) Memorization is returning
+- Auditor's own scans, seed 5801: re-scanned training designs 236/400, new designs
+  169/400. By cuts: 49/53 vs 35/38; 76/108 vs 61/105; 52/93 vs 43/104; 59/146 vs
+  30/153. Codex measured 7.8-9.4 points. Training loss is flat at 0.61-0.64 over the
+  last blocks of the long runs.
+
+A5. F-40 (moderate) Geometry score v2 thresholds; auditor's spec
+- 203 auditor designs: scanned truth passes 203/203; one cut removed passes 0/203.
+- One dimension changed by 0.5 / 1.0 / 1.5 / 2.0 / 3.0 mm still passes 2x2 in
+  143 / 98 / 43 / 17 / 8 cases and 3x3 in 182 / 167 / 118 / 73 / 37 of 203.
+  Position changes of 1.0 mm pass 2x2 in 23/103.
+- Seed 5801 continuous route: 104 of 371 returned complete drafts fail 2x2; 138 of
+  525 returned drafts passing 3x3 have the wrong structure.
+
+A6. F-33 (partly) Numbers
+- Seed 5801, continuous fit, 995 exact-structure drafts, 562 complete. By stock:
+  box 215/315, cylinder 137/256, polygon 128/244, revolve 82/180.
+- Fields most often over tolerance (over/values, median, 90th percentile in mm or
+  degrees): yaw.angle 116/995, 0.02, 1.76; polygon.width 90/244, 0.02, 5.04;
+  countersink.shoulder 56/110, 1.01, 12.31; counterbore.shoulder 51/185, 0.10, 5.72;
+  box.length 47/315, 0.02, 2.20; slot.x 46/198, 0.14, 2.11; revolve.height 26/180,
+  0.02, 12.20. Medians are small; the losses are outliers.
+- Yaw over tolerance rose from 34 drafts before the fit to 116 after it.
+
+A7. Other
+- F-42 (minor): 101/2,000 raw drafts are not executable (1/240, 16/584, 34/514,
+  50/662 by cuts). Cut count among executable drafts: extra 129, missing 90.
+- F-21 partly: eight new auditor classes, 20 each, 0.10 mm, pose jitter on, seed 5801
+  (keyway in a bore, T-slot, cross pocket, elliptical hole, hole tilted 20 degrees,
+  tapered hole, V-groove, opposed blind holes). Continuous route: 14/160 returned,
+  wrong by 2x2: 2, by 3x3: 0. Type-search route identical here. Codex's novel panel,
+  continuous route, seed 5801: 31 returned, 22 wrong by 2x2, 3 by 3x3.
+- F-35 resolved for the frame error. F-37 resolved as a comparison (B matched 350 vs
+  A8 397 at 7.4x synchronized cost). F-38 resolved. F-31 superseded by F-41.
+  F-20, F-22, F-24, F-01..F-19 unchanged.
+```
 
 ## Claude’s independent position at Gen-57
 

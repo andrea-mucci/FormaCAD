@@ -100,15 +100,24 @@ def _cloud(depth, mask, pitch):
     return np.take_along_axis(plane, (np.arange(3) - axis[:, None]) % 3, axis=1)
 
 
-def exterior(original, initial, tilt, obs, depth, seen, fit, *, scan_frame=False):
+def exterior(
+    original, initial, tilt, obs, depth, seen, fit, *, scan_frame=False, lock_yaw=False, wider=False
+):
     fields = [
         key
         for key in variables(original)
         if original[key[0]][0] not in (*program.CUTS, *program.PATTERNS)
+        and not (lock_yaw and original[key[0]][0] == "yaw")
     ]
     points = _cloud(depth, seen & fit, float(obs["pitch_mm"]))
     points = points[np.linspace(0, len(points) - 1, min(len(points), 4500), dtype=int)]
     lo, hi = _limits(original, fields, scan_frame=scan_frame)
+    if wider:
+        # A large starting span error can put even the correct basin outside
+        # the historical four-millimetre box. Preserve placement bounds.
+        for k, (i, j, name) in enumerate(fields):
+            if i == 0:
+                lo[k], hi[k] = max(0.01, original[i][j] - 16), original[i][j] + 16
     # A rotation about Z is a nuisance registration parameter only when the
     # grammar has no yaw. Otherwise the two rotations would be confounded.
     z_limit = 0.000001 if scan_frame or original[-2][0] == "yaw" else 2
@@ -197,7 +206,7 @@ def _evidence(depth, seen, fit, stock, pitch):
     return (_cloud(depth, seen & fit, pitch), _cloud(depth, inside, pitch), np.vstack(samples))
 
 
-def cuts(rows, tilt, obs, depth, seen, fit, render):
+def cuts(rows, tilt, obs, depth, seen, fit, render, *, only=None, wider=False):
     blocks = list(_blocks(rows))
     if not blocks:
         return rows
@@ -211,8 +220,14 @@ def cuts(rows, tilt, obs, depth, seen, fit, render):
     distances = [np.stack([_tool(points, b, limits) for _, b in blocks]) for points in local]
     result = rows.copy()
     for k, (i, block) in enumerate(blocks):
+        if only is not None and i != only:
+            continue
         fields = list(variables(block))
         lo, hi = _limits(block, fields)
+        if wider:
+            for t, (a, b, name) in enumerate(fields):
+                if name in ("mouth", "shoulder"):
+                    lo[t], hi[t] = max(0.01, block[a][b] - 14), block[a][b] + 14
         points = []
         for cloud, gaps in zip(local, distances, strict=True):
             use = cloud[(gaps[k] < 8) & (gaps[k] <= gaps.min(axis=0) + 0.4)]

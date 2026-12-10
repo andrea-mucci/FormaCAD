@@ -41,9 +41,9 @@ NOVEL = (
 COUNTS = (1, 1, 1, 1, 1, 0, 0, 1, 1, 2, 3)
 
 
-def novel(i):
+def novel(i, *, domain=START["novel"]):
     """Independent realizations of Claude's latest descriptions, 24 per class."""
-    rng = np.random.default_rng([START["novel"], i])
+    rng = np.random.default_rng([domain, i])
     w, length, h = rng.uniform([74, 62, 28], [96, 88, 42])
     r = rng.uniform(8, 12)
     z = h / 2

@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-59 results and reproduction](GEN59.md)** · [Audit status](AUDIT_STATUS.md)
+
+The 5.77M-parameter decoder recovered exact structure on 62.9–63.7% of 2,000 fresh synthetic designs across three seeds. Continuous fitting produced complete drafts on 50.2–50.5%. Automatic feature edits reduced completion in every seed. Use continuous fits as drafts for human review.
+
 **[Gen-58 results and reproduction](GEN58.md)** · [Audit status](AUDIT_STATUS.md)
 
 The 5.46M-parameter research decoder recovered exact CAD structure on 48.6–49.8% of fresh synthetic cases across three seeds. Continuous fitting produced complete drafts on 27.5–28.1%. Automatic changes to feature types often damaged correct programs. Keep every draft under human review. Gen-58 also corrects the earlier scan-frame comparison and regrades all three Gen-57 seeds.

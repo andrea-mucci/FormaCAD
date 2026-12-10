@@ -351,15 +351,19 @@ def _match(outputs, anchors, labels, sides):
 
 
 def loss(model, pixels, values, hints, anchors, labels):
+    if hasattr(model, "training_loss"):
+        return model.training_loss(pixels, values, hints, anchors, labels)
     stages = model.stages(pixels, values, hints, anchors, supervise=True)
     return torch.stack(
         [_stage_loss(model, outputs, pixels, values, anchors, labels) for outputs in stages]
     ).mean()
 
 
-def _stage_loss(model, outputs, pixels, values, anchors, labels):
+def _stage_loss(model, outputs, pixels, values, anchors, labels, *, assignment=None):
     op, face, count, _, _, _, scores, _ = outputs
-    matched, dense = _match(outputs, anchors, labels, model.sides)
+    matched, dense = (
+        assignment if assignment is not None else _match(outputs, anchors, labels, model.sides)
+    )
     operations = matched[:, :, 0].long()
     pointers, regression = model.numbers_for(outputs, values, operations)
     if model.arm == "B":
