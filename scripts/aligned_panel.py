@@ -40,8 +40,8 @@ SIZE = dict(
 GROUPS = dict(dev=("dev", "train"), test=("test", "held", "extra", "novel", "scope"), shift=SHIFTS)
 
 
-def scope(i):
-    rng = np.random.default_rng([START["scope"], i])
+def scope(i, domain=START["scope"]):
+    rng = np.random.default_rng([domain, i])
     w, length, h = rng.uniform([72, 64, 26], [96, 88, 40])
     r = rng.uniform(7, 11)
     z = h / 2

@@ -14,7 +14,7 @@ from torch.nn import functional as F
 
 from formacad.models import program
 
-ARMS = ("P2", "P3", "P2+DN")
+ARMS = ("P2", "P3", "P2+DN", "P4")
 CUT = program.CUT
 WIDTH = program.WIDTH
 NULL = program.NULL
@@ -206,7 +206,7 @@ class Aligned(program.Program):
             raise ValueError("unknown aligned decoder")
         super().__init__(128, arm="A")
         self.arm = arm
-        self.rounds = 2 if arm == "P3" else 1
+        self.rounds = {"P3": 2, "P4": 3}.get(arm, 1)
         self.cut_local = _encoder(36)
         self.rim_local = _encoder(8)
         self.attend = nn.Linear(WIDTH, 1)

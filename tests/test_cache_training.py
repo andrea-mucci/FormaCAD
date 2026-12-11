@@ -61,6 +61,12 @@ class CachedTraining(unittest.TestCase):
             args = 64, 5900, 64, 0, 0, False
             direct = train_detail.Batches(source, original, *args)[0]
             cached = train_detail.Batches(source, stamps, *args, cache_dir=output)[0]
+            portable_digest, portable_stamps = cache.binding(output, output, 64, True)
+            self.assertEqual(portable_digest, expected)
+            portable = train_detail.Batches(output, portable_stamps, *args, cache_dir=output)[0]
+            self.assertEqual(portable[1:], cached[1:])
+            for a, b in zip(portable[0], cached[0], strict=True):
+                np.testing.assert_array_equal(a, b)
             self.assertEqual(direct[1:], cached[1:])
             for a, b in zip(direct[0], cached[0], strict=True):
                 self.assertEqual((a.dtype, a.shape), (b.dtype, b.shape))

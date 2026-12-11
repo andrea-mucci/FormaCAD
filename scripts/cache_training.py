@@ -169,9 +169,17 @@ def binding(source, cache, count, derive):
     stamps = {}
     for i, start in enumerate(starts):
         raw, target = paths(source, cache, start)
-        pair = stamp(raw), stamp(target)
-        digest, _, _ = inspect(target.read_bytes(), pair[0])
-        require((stamp(raw), stamp(target)) == pair, "changed training input")
+        # A temporary worker can consume the authenticated compressed shards
+        # directly. No source path, manifest or uncompressed duplicate is needed.
+        portable = derive and source == cache
+        before = stamp(target)
+        blob = target.read_bytes()
+        original = HEADER.unpack_from(blob, 32)[2:5] if portable else stamp(raw)
+        digest, _, _ = inspect(blob, original)
+        pair = original, before
+        require(
+            (original if portable else stamp(raw), stamp(target)) == pair, "changed training input"
+        )
         if not derive:
             require(manifest[i]["sha256"] == digest.hex(), "wrong source binding")
         hashes.update(digest)
@@ -181,9 +189,15 @@ def binding(source, cache, count, derive):
 
 def load(source, cache, start, pair, choices):
     raw, target = paths(source, cache, start)
-    require((stamp(raw), stamp(target)) == pair, "changed training input")
+    require(
+        (pair[0] if source == cache else stamp(raw), stamp(target)) == pair,
+        "changed training input",
+    )
     fields = decode(target.read_bytes(), choices, pair[0])
-    require((stamp(raw), stamp(target)) == pair, "changed training input")
+    require(
+        (pair[0] if source == cache else stamp(raw), stamp(target)) == pair,
+        "changed training input",
+    )
     return fields
 
 

@@ -120,7 +120,7 @@ class AlignedTraining(unittest.TestCase):
             self.assertTrue(5_000_000 <= counts[arm] <= 8_000_000)
             with patch.object(program, "_stage_loss", wraps=program._stage_loss) as stage_loss:
                 loss = program.loss(model, *args)
-                self.assertEqual(stage_loss.call_count, 3 if arm == "P3" else 2)
+                self.assertEqual(stage_loss.call_count, {"P3": 3, "P4": 4}.get(arm, 2))
             self.assertTrue(torch.isfinite(loss))
             loss.backward()
             for layer in (model.subtype, model.delta, model.cut_local[0], model.rim_local[0]):

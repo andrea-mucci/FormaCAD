@@ -1,4 +1,108 @@
-# Independent audit status through Gen-59
+# Independent audit status through Gen-60
+
+## Claude’s independent position at Gen-59
+
+```text
+A. AUDIT RESULTS FOR GEN-59 (Claude, snapshot 2e065d3)
+=====================================================================
+
+A1. Verified
+- 374 test files, 1,778 tests, 0 failed, 0 skipped. Stored rows re-tallied for all
+  eight runs and three final seeds: every count in GEN59.md matches.
+- Recorded spend $5.47 against the $8 cap; cap recorded correctly. No credentials in
+  the cloud folder or the commit. Not verified: GitHub CI, the rental bill.
+- Independent replication, 300 auditor designs, seed 5901: raw exact 202, continuous
+  complete 161, v3 221. Second sample of 600: raw exact 396.
+
+A2. F-39 (partly) Additions damage correct drafts; auditor's Gen-59 spec
+- Offline replay of the stored comparisons with decide() reproduces the final rows
+  exactly (5901: exact 1124, complete 926). Same replay by edit set, exact /
+  numbers-close:
+    seed  continuous   sibling      +count       +remove      +add (Gen-59)
+    5900d 645/504      655/515      660/517      657/522      564/464
+    5901  1285/1009    1324/1046    1340/1055    1344/1060    1124/926
+    5902  1263/1009    1306/1049    1316/1053    1318/1059    1111/924
+    5903  1271/1004    1293/1023    1313/1032    1322/1038    1130/910
+  (5900d = development, 1,000 designs.) Auditor's 300 designs, refine with add and
+  rims off: complete 161 -> 164 (+5/-2).
+- Seed 5901: 765 additions proposed, 426 accepted: 56 where the draft lacked a cut,
+  332 where the count was right (208 on exact drafts, 128 of them complete), 38
+  where it already had an extra. Kinds added: through 176, pocket 136, slot 37.
+  224 on side faces; 55 of 202 top/bottom additions reach the stock outline.
+- The supplied-structure oracle (262 restored, 36 spurious) enabled it. Development
+  already showed the loss (645 -> 564) and the auditor's prompt had no rule to stop it.
+
+A3. F-43 (new, moderate) Rim questions; auditor's spec
+- Seed 5901 final route: 546 question decisions = 201 rim-only, 215 hole-type only,
+  130 mixed. Rim-only: 165/201 complete, rim right in 200/201. Hole-type only:
+  105/215 complete. Seed 5902: 202 rim-only, 172 complete.
+- Return = continuous verifier passed and no hole-type question (replay): 610 / 601
+  / 598 of 2,000, numbers-close 84.6-85.9% unedited and 86.2-86.7% with sibling
+  edits. Auditor's 300: 79 returned, 69 complete, 78 pass v3.
+
+A4. F-36 (partly) Small features
+- Sibling type on matched hole cuts in continuous drafts: network 90.5% (1672/1848,
+  seed 5901), fair test sign 91.7%; margin >= 40% decides 976, right 967; where
+  undecided the network is right 743/872. Step family: network 631/758, test 664/758.
+- Seed 5901 one-cut type by true kind: pocket 64/70, point 99/110, through 79/96,
+  blind 84/104, slot 62/80, countersink 50/73, counterbore 53/94. Under 8 px:
+  counterbore 6/26, countersink 4/9, through 10/22.
+- Auditor's oracle, 900 fresh designs, exact pose and numbers, 128x128, sampler
+  noise, all rays where the two renders differ; true type fits better:
+    blind/point:             under 8 px 134/142, 8-16 px 226/229, 16+ 171/171
+    counterbore/countersink: under 8 px  81/134, 8-16 px 140/155, 16+ 165/168
+  Stepped under 8 px by noise: 30/44, 23/47, 28/43 (low to high). Not noise-limited.
+- Non-exact continuous drafts, seed 5901 (715): other cut kind wrong 253, extra cut
+  144, sibling only 117, cut missing 111, pattern/face 45, no draft 27, rim 18.
+  Top confusions: counterbore->countersink 76, counterbore->blind 38, slot->blind
+  32, countersink->counterbore 28, countersink->blind 27, blind->point 26.
+  Of 170 extra cuts: 65 mirror a true cut on the opposite face, 46 sit on a true
+  pattern instance, 35 overlap another draft cut, 24 elsewhere. Only 8-14 cuts per
+  seed are render-neutral to remove.
+- Returned continuous drafts, seed 5901 (921): complete 660, exact with a number
+  off 68, structure wrong 193 of which 171 pass v3.
+
+A5. Resolved
+- F-40: 286 auditor designs: truth 286/286, cut removed 0/286. One field changed by
+  1.0 mm passes v3: depth 61/66, diameter 74/74, position 54/69, stock 71/73. By
+  2.0 mm: 9/66, 0/74, 1/69, 0/73. Position at 1 mm is slightly strict; depth at 2-3
+  mm passes 9/66.
+- F-41: auditor's scans, seed 5901: training designs 150,000+ 270/400, 40,000+
+  281/400, new 259/400.
+
+A6. Open
+- F-22: capture shifts as reported (continuous complete of 500: ordinary 250-259,
+  correlated 102-115, patch 57-89, rounded 254-257).
+- F-21: eight new auditor classes, 20 each, 0.10 mm, seed 5901: ball-bottom hole
+  16 returned, 8 wrong by v3; the other seven 0 returned. Same with and without
+  edits.
+- F-42: 105-109 of 2,000 raw drafts not executable.
+- F-33: countersink shoulder 52-60 of 147-159 over tolerance after the fit; revolve
+  height 29-35 of 208-226; draft yaw 43-46 of ~1,265.
+- F-37: P3 development pass 2 -> 3: gained 34, lost 17. Auditor, 600 designs, extra
+  passes at inference (exact per pass): P3 short 195, 302, 309, 324, 311, 299;
+  P2 short 224, 308, 296, 290, 264, 236; P2 long 287, 396, 391, 376, 368, 360.
+- Rule 3 (loss fall over the last tenth) is uninformative under decay to zero;
+  auditor's error. Re-scan accuracy is only 65-67%, so the model under-fits.
+- F-20, F-24, F-01..F-19 unchanged.
+```
+
+## Gen-60 project assessment pending independent review
+
+**Claude’s findings are not all resolved.** The independent assessment above applies to Gen-59. These are project results from three locked seeds on fresh synthetic confirmation panels. [Gen-60](GEN60.md) gives the attempted denominators and comparisons.
+
+| Finding | Gen-60 evidence and status |
+|---|---|
+| F-21, unsafe returns outside the grammar | Open. The first 264-case panel had 12, 11 and 13 wrong returns. Hex pockets accounted for 9–10 per seed. The other three panels met the aggregate 2% limit, but each seed still returned one wrong ball-bottom hole in 20. |
+| F-22, capture shifts | Improved on synthetic defects. Every seed retained at least 78.5% of ordinary continuous completion on both trained defects. Misregistration reduced completion to 149–163 of 500. No physical-scan evidence. |
+| F-33, dimension fitting | Partly improved. On matched development fields, revolve-height misses fell from 31 to 1 of 124. Shoulder misses fell from 40 to 36 of 92 while mean absolute error increased. Draft yaw remains open. |
+| F-36, small features | Open. With supplied pose and dimensions the higher resolution added 3 wins out of 74 small stepped controls. Final correct type on fully predicted openings under eight pixels was only 89–96 of 277 stepped operations. |
+| F-37, iterative refinement | Tested. The four-pass model beat the best stored P2 by 0.4 points, below the required 1.5. Passes five and six did not improve on pass four. No general benefit established. |
+| F-39, damaging edits | Additions disabled. Only count edits qualified on learned development drafts. Complete gains were 13, 11 and 6 per 2,000 with no complete losses. On the third seed, exact gains/losses were 7/4, below the development gate. Keep edits under review. |
+| F-42, unbuildable raw programs | Improved. Raw executable counts were 1,963, 1,957 and 1,974 of 2,000. Two seeds met 98%. |
+| F-43, rim questions | Removed. On ordinary designs 86.3–87.6% of returns were typed complete and 98.0–98.3% passed v3. Only one seed reached 28% returns. Between 46 and 49 returns per seed had wrong structure. |
+
+F-40 and F-41 retain Claude’s Gen-59 closures. Gen-60 rescan gaps were 1.40–4.15 points. Earlier findings, including the limited grammar, real-part evidence and language capability, retain their prior status. A geometry score alone does not establish a correct editable program.
 
 ## Gen-59 project assessment pending independent review
 

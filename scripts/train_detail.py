@@ -87,12 +87,57 @@ def measured(depth, mask, center, pitch, grid):
     return pixels, bank, hints, detail.anchors(bank, grid)
 
 
-def present(depth, mask, center, pitch, labels, grid, seed):
+def defects(noise, mask, generator):
+    """Choose one condition per presentation, independently across the batch.
+
+    Six independent spatial fields have the requested RMS on observed rays.
+    A patch drops the nearest 5.1–14.9% of surviving pixels per view.
+    """
+    import torch.nn.functional as F
+
+    device = noise.device
+    mode = torch.rand(len(mask), device=device, generator=generator)
+    corr = (mode >= 0.5) & (mode < 0.75)
+    patch = mode >= 0.75
+    x = torch.arange(-8, 9, device=device, dtype=noise.dtype)
+    kernel = (-x.square() / 8).softmax(0)
+    # Reflect at the edge, with independent filtering of each sensor.
+    fields = noise[corr].flatten(0, 1).unsqueeze(1)
+    if len(fields):
+        fields = F.conv2d(F.pad(fields, (8, 8, 0, 0), mode="reflect"), kernel.view(1, 1, 1, -1))
+        fields = F.conv2d(F.pad(fields, (0, 0, 8, 8), mode="reflect"), kernel.view(1, 1, -1, 1))
+        fields = fields.reshape_as(noise[corr])
+        valid = mask[corr]
+        count = valid.sum((-1, -2), keepdim=True).clamp_min(1)
+        fields = fields - (fields * valid).sum((-1, -2), keepdim=True) / count
+        rms = ((fields.square() * valid).sum((-1, -2), keepdim=True) / count).sqrt()
+        noise[corr] = fields / rms.clamp_min(1e-8)
+    flat = mask[patch].flatten(2)
+    if len(flat):
+        draws = torch.rand(flat.shape, device=device, generator=generator)
+        centre = draws.masked_fill(~flat, 2).argmin(-1, keepdim=True)
+        rate = 0.051 + 0.098 * torch.rand(centre.shape, device=device, generator=generator)
+        width = mask.size(-1)
+        pixels = torch.arange(flat.size(-1), device=device)
+        distance = (pixels // width - centre // width).square() + (
+            pixels % width - centre % width
+        ).square()
+        remove = _first(
+            distance.masked_fill(~flat, 2 * width**2 + 1),
+            (flat.sum(-1, keepdim=True) * rate).round().long(),
+        )
+        mask[patch] = (flat & ~remove).reshape_as(mask[patch])
+    return mode
+
+
+def present(depth, mask, center, pitch, labels, grid, seed, corrupt=False):
     generator = torch.Generator(device=depth.device).manual_seed(seed)
     draws = torch.rand((2, len(depth)), generator=generator, device=depth.device)
     sigma, rate = 0.05 + 0.45 * draws[0], 0.02 + 0.13 * draws[1]
     mask = dropout(mask, rate, generator)
     noise = torch.randn(depth.shape, generator=generator, device=depth.device)
+    if corrupt:
+        defects(noise, mask, generator)
     noisy = depth + sigma[:, None, None, None] * noise
     return (*measured(noisy, mask, center, pitch, grid), labels)
 
@@ -269,6 +314,8 @@ def train(args):
 def _run(args, output):
     total = training.TIMING_STEPS * BATCH if args.timing else args.presentations
     name = ("timing-" if args.timing else "") + f"{args.arm}-{args.count}-{total}-{args.seed}"
+    if args.defects:
+        name = "defect-" + name
     final, state = output / (name + ".pt"), output / ("state-" + name + ".pt")
     report = final.with_suffix(".json")
     require(not final.exists() and not report.exists(), "result exists")
@@ -292,6 +339,8 @@ def _run(args, output):
         microbatch=args.microbatch,
         sha256=digest,
     )
+    if args.defects:
+        plan["defects"] = True
     require(bool(args.prefix) == (args.arm == "B"), "only B requires --prefix")
     if args.gen59:
         plan["schedule"] = "warmup-cosine-zero"
@@ -382,7 +431,9 @@ def _run(args, output):
                 # Reproduce crop jitter, teacher selection and DN noise after a resume.
                 torch.cuda.manual_seed(seed)
             optimizer.zero_grad(set_to_none=True)
-            inputs = present(*(x.cuda(non_blocking=True) for x in batch), model.side, seed)
+            inputs = present(
+                *(x.cuda(non_blocking=True) for x in batch), model.side, seed, corrupt=args.defects
+            )
             if extra:
                 inputs = expand(inputs, *(x.cuda(non_blocking=True) for x in extra))
             states = len(inputs[0])
@@ -507,4 +558,5 @@ if __name__ == "__main__":
     parser.add_argument(
         "--derive-binding", action="store_true", help="derive digest from ordered shard bytes"
     )
+    parser.add_argument("--defects", action="store_true", help="Gen-60 mixed capture training")
     train(parser.parse_args())

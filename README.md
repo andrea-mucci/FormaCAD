@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-60 results and reproduction](GEN60.md)** · [Audit status](AUDIT_STATUS.md)
+
+The 5.77M-parameter decoder trained on synthetic capture defects produced complete editable drafts on 50.45–50.75% of ordinary test cases after fitting and gated edits. The four-pass loop did not qualify. Hexagonal pockets still caused wrong returns. Use the drafts for human review.
+
 **[Gen-59 results and reproduction](GEN59.md)** · [Audit status](AUDIT_STATUS.md)
 
 The 5.77M-parameter decoder recovered exact structure on 62.9–63.7% of 2,000 fresh synthetic designs across three seeds. Continuous fitting produced complete drafts on 50.2–50.5%. Automatic feature edits reduced completion in every seed. Use continuous fits as drafts for human review.

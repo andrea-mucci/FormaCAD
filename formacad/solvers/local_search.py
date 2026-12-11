@@ -108,7 +108,7 @@ def pair(scene, base, left, right, action, i):
     )
 
 
-def propose(scene, base):
+def propose(scene, base, *, eligible=None):
     """Largest connected fit residual. Through holes also admit paired empty rays.
 
     Diagonal adjacency connects the fitting colour without reading held pixels.
@@ -127,6 +127,8 @@ def propose(scene, base):
         for k, count in enumerate(np.bincount(labels.ravel())[1:], 1):
             if count >= 12:
                 regions.append((count, view, labels == k))
+    if eligible is not None:
+        regions = [r for r in regions if eligible(r[1], r[2])]
     if not regions:
         return
     _, view, region = max(regions, key=lambda item: item[0])
@@ -167,13 +169,13 @@ def propose(scene, base):
             yield [kind, *args, diameter * 0.55, pilot, diameter, shoulder]
 
 
-def addition(scene, base):
+def addition(scene, base, *, eligible=None):
     stock, groups, pose = readable.split(base.code)
     if len(groups) >= 8:
         return None
     prefix = stock + readable._flatten(groups)
     winner = None
-    for row in propose(scene, base):
+    for row in propose(scene, base, eligible=eligible):
         try:
             candidate = refit(scene, prefix + [row] + pose, base.tilt, len(prefix))
         except Exception:
@@ -185,7 +187,7 @@ def addition(scene, base):
     return pair(scene, base, base, winner, "add", len(prefix))
 
 
-def comparisons(scene, base, *, rims=False, add=False):
+def comparisons(scene, base, *, rims=False, add=False, enabled=None):
     code = base.code
     for i, row in enumerate(code):
         rim = row[0] in program.EDGES
@@ -210,6 +212,8 @@ def comparisons(scene, base, *, rims=False, add=False):
             changes.append(("remove", code[:i] + code[end:]))
         left = None
         for action, candidate in changes:
+            if enabled is not None and action not in enabled:
+                continue
             try:
                 if left is None:
                     left = refit(scene, code, base.tilt, i)
