@@ -93,9 +93,11 @@ def refit(scene, code, tilt, i):
     return scene.render(rows, tilt)
 
 
-def pair(scene, base, left, right, action, i):
+def pair(scene, base, left, right, action, i, *, held=None):
     def score(a):
-        return compare(scene.depth, scene.seen, a.image, right.image, ~scene.fit)
+        return compare(
+            scene.depth, scene.seen, a.image, right.image, ~scene.fit if held is None else held
+        )
 
     fair, unchanged = score(left), score(base)
     return dict(
@@ -187,7 +189,7 @@ def addition(scene, base, *, eligible=None):
     return pair(scene, base, base, winner, "add", len(prefix))
 
 
-def comparisons(scene, base, *, rims=False, add=False, enabled=None):
+def comparisons(scene, base, *, rims=False, add=False, enabled=None, held=None, skip_siblings=()):
     code = base.code
     for i, row in enumerate(code):
         rim = row[0] in program.EDGES
@@ -195,7 +197,7 @@ def comparisons(scene, base, *, rims=False, add=False, enabled=None):
             continue
         changes = []
         end = i + 1
-        if row[0] in type_search.SIBLING:
+        if row[0] in type_search.SIBLING and i not in skip_siblings:
             trial = deepcopy(code)
             trial[i][0] = type_search.SIBLING[row[0]]
             changes.append(("rim" if rim else "sibling", trial))
@@ -218,7 +220,7 @@ def comparisons(scene, base, *, rims=False, add=False, enabled=None):
                 if left is None:
                     left = refit(scene, code, base.tilt, i)
                 right = refit(scene, candidate, base.tilt, None if action == "remove" else i)
-                result = pair(scene, base, left, right, action, i)
+                result = pair(scene, base, left, right, action, i, held=held)
             except Exception:
                 result = dict(action=action, index=i, failed=True)
             result["end"] = end

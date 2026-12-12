@@ -16,7 +16,7 @@ import torch
 from formacad.data import readable
 from formacad.data.private_io import disable_crash_dumps, private_output
 from formacad.kernel.axial_program import require
-from formacad.models import detail, program
+from formacad.models import aligned, checkpoint, detail, program
 from scripts import train_decoders as training
 
 LIMIT = 12 * 3600
@@ -194,16 +194,31 @@ class Batches(torch.utils.data.Dataset):
     """Choose one of two paired poses per design. Never use a clean depth for measurement."""
 
     def __init__(
-        self, source, stamps, count, seed, total, skip, attempt, timing, prefix=None, cache_dir=None
+        self,
+        source,
+        stamps,
+        count,
+        seed,
+        total,
+        skip,
+        attempt,
+        timing,
+        prefix=None,
+        cache_dir=None,
+        earlier_presentations=0,
     ):
         require(not (prefix and cache_dir), "feedback sidecars require raw input")
         self.cache_dir = cache_dir
         self.prefix = prefix
         self.source = source
         self.stamps = stamps
-        self.order = training.schedule(count, seed, total)[skip:]
+        self.order = training.schedule(count, seed, earlier_presentations + total)[
+            earlier_presentations // BATCH + skip :
+        ]
         self.skip = skip
         self.entropy = [5808, seed, attempt, int(timing)]
+        if earlier_presentations:
+            self.entropy.append(earlier_presentations)
 
     def __len__(self):
         return len(self.order)
@@ -259,13 +274,13 @@ class Batches(torch.utils.data.Dataset):
         )
 
 
-def cosine_rate(step, steps):
+def cosine_rate(step, steps, peak=0.00035):
     """Warm up, then decay continuously to exactly zero on the last update."""
     require(1 <= step <= steps and steps >= 2, "invalid schedule")
     warm = min(150, max(1, steps // 10))
     if step <= warm:
-        return 0.00035 * step / warm
-    return 0.00035 * (1 + math.cos(math.pi * (step - warm) / (steps - warm))) / 2
+        return peak * step / warm
+    return peak * (1 + math.cos(math.pi * (step - warm) / (steps - warm))) / 2
 
 
 def track_tail(record, step, steps, loss):
@@ -296,7 +311,16 @@ def train(args):
     require(
         args.seed >= 0 and args.workers >= 0 and BATCH % args.microbatch == 0, "invalid options"
     )
-    if args.gen59:
+    if args.arm == aligned.FINE_ARM or getattr(args, "continuation", None):
+        require(
+            args.gen59 and args.defects and args.arm in ("P2", aligned.FINE_ARM),
+            "finer-grid and continuation runs require the defect-trained P2 schedule",
+        )
+        require(
+            args.timing or (args.count == 192000 and args.presentations == 2400000),
+            "wrong Gen-61 training schedule",
+        )
+    elif args.gen59:
         require(args.arm in detail.GEN59_ARMS, "invalid Gen-59 arm")
     else:
         require(args.arm in detail.ARMS and args.presentations <= 2400000, "expected --gen59")
@@ -316,6 +340,9 @@ def _run(args, output):
     name = ("timing-" if args.timing else "") + f"{args.arm}-{args.count}-{total}-{args.seed}"
     if args.defects:
         name = "defect-" + name
+    continuation = getattr(args, "continuation", None)
+    if continuation:
+        name = "continued-" + name
     final, state = output / (name + ".pt"), output / ("state-" + name + ".pt")
     report = final.with_suffix(".json")
     require(not final.exists() and not report.exists(), "result exists")
@@ -344,6 +371,35 @@ def _run(args, output):
     require(bool(args.prefix) == (args.arm == "B"), "only B requires --prefix")
     if args.gen59:
         plan["schedule"] = "warmup-cosine-zero"
+    parent = None
+    if continuation:
+        # Bind the actual opened file to this schedule, including after a retry.
+        with continuation.open("rb") as stream:
+            stat = os.fstat(stream.fileno())
+            before = hashlib.file_digest(stream, "sha256").hexdigest()
+            stream.seek(0)
+            parent = torch.load(stream, map_location="cpu", weights_only=True)
+            after = os.fstat(stream.fileno())
+            require(
+                (stat.st_size, stat.st_mtime_ns) == (after.st_size, after.st_mtime_ns),
+                "changed continuation checkpoint",
+            )
+        summary = parent["summary"]
+        require(
+            parent["version"] == detail.VERSION
+            and parent["operations"] == list(program.OPS)
+            and summary["arm"] == parent["arm"] == args.arm
+            and summary["seed"] == args.seed
+            and summary["programs"] == 192000
+            and summary["defects"]
+            and summary["examples"] == summary["steps"] * BATCH == 2400000
+            and summary["schedule"] == "warmup-cosine-zero"
+            and not summary["timing"]
+            and not summary.get("parent_sha256")
+            and (args.timing or digest == summary["sha256"]),
+            "wrong continuation checkpoint",
+        )
+        plan.update(parent_sha256=before, earlier_presentations=2400000, peak_lr=0.000175)
     prefix = None
     if args.prefix:
         require(args.timing or (args.count == 96000 and total == 600000), "optional arm budget")
@@ -384,6 +440,7 @@ def _run(args, output):
         args.timing,
         prefix,
         args.cache,
+        plan.get("earlier_presentations", 0),
     )
     loader = iter(
         torch.utils.data.DataLoader(
@@ -409,7 +466,17 @@ def _run(args, output):
         torch.cuda.set_per_process_memory_fraction(training.allocation_fraction(capacity))
         torch.cuda.reset_peak_memory_stats()
         torch.manual_seed(args.seed)
-        model = detail.create(args.arm).cuda()
+        if parent is None:
+            model = detail.create(args.arm)
+        else:
+            model, _ = checkpoint.restore_record(
+                parent,
+                lambda: detail.create(args.arm),
+                version=detail.VERSION,
+                arm=args.arm,
+                operations=list(program.OPS),
+            )
+        model = model.cuda().train()
         parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)
         require(5_000_000 <= parameters <= 8_000_000, "parameter budget")
         optimizer = torch.optim.AdamW(model.parameters(), weight_decay=0.01, fused=True)
@@ -427,7 +494,9 @@ def _run(args, output):
                 0.00035 * min(1.0, step / 150) * (0.08 + 0.92 * (1 + math.cos(math.pi * decay)) / 2)
             )
             if args.gen59:
-                optimizer.param_groups[0]["lr"] = cosine_rate(step, total // BATCH)
+                optimizer.param_groups[0]["lr"] = cosine_rate(
+                    step, total // BATCH, plan.get("peak_lr", 0.00035)
+                )
                 # Reproduce crop jitter, teacher selection and DN noise after a resume.
                 torch.cuda.manual_seed(seed)
             optimizer.zero_grad(set_to_none=True)
@@ -530,7 +599,9 @@ if __name__ == "__main__":
         "output", type=Path, help="shared private directory containing the single ledger"
     )
     parser.add_argument(
-        "--arm", choices=tuple(dict.fromkeys(detail.ARMS + detail.GEN59_ARMS)), required=True
+        "--arm",
+        choices=tuple(dict.fromkeys((*detail.ARMS, *detail.GEN59_ARMS, aligned.FINE_ARM))),
+        required=True,
     )
     parser.add_argument(
         "--gen59",
@@ -559,4 +630,10 @@ if __name__ == "__main__":
         "--derive-binding", action="store_true", help="derive digest from ordered shard bytes"
     )
     parser.add_argument("--defects", action="store_true", help="Gen-60 mixed capture training")
+    parser.add_argument(
+        "--continue-from",
+        dest="continuation",
+        type=Path,
+        help="restart a fully trained P2 or T1 checkpoint at half peak rate",
+    )
     train(parser.parse_args())

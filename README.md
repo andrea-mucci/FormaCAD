@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[Gen-61 results and reproduction](GEN61.md)** · [Audit status](AUDIT_STATUS.md)
+
+After fitting and gated edits, three stored 5.77M-parameter models produced complete editable programs for 51.35–53.20% of the same 2,000 synthetic designs. A finer proposal grid missed its small-opening recall target on development. The eight new pocket and hole classes still produced 13–17 wrong returns per 160 attempts. Keep these drafts under human review.
+
 **[Gen-60 results and reproduction](GEN60.md)** · [Audit status](AUDIT_STATUS.md)
 
 The 5.77M-parameter decoder trained on synthetic capture defects produced complete editable drafts on 50.45–50.75% of ordinary test cases after fitting and gated edits. The four-pass loop did not qualify. Hexagonal pockets still caused wrong returns. Use the drafts for human review.

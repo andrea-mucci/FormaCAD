@@ -15,6 +15,7 @@ from torch.nn import functional as F
 from formacad.models import program
 
 ARMS = ("P2", "P3", "P2+DN", "P4")
+FINE_ARM = "T1"
 CUT = program.CUT
 WIDTH = program.WIDTH
 NULL = program.NULL
@@ -202,10 +203,17 @@ class Aligned(program.Program):
     turned_yaw = True
 
     def __init__(self, arm):
-        if arm not in ARMS:
+        if arm not in (*ARMS, FINE_ARM):
             raise ValueError("unknown aligned decoder")
         super().__init__(128, arm="A")
         self.arm = arm
+        if arm == FINE_ARM:
+            self.side = 16
+            # Keep the 16-pixel physical regression unit. Only the image stride
+            # and proposal grid change; all eight decoded queries retain local crops.
+            self.image[10].stride = (1, 1)
+            self.grid = nn.Parameter(torch.randn(1, self.side**2, WIDTH) * 0.08)
+            self.sides = torch.tensor(program.SIDE).repeat_interleave(self.side**2)
         self.rounds = {"P3": 2, "P4": 3}.get(arm, 1)
         self.cut_local = _encoder(36)
         self.rim_local = _encoder(8)

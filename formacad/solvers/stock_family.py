@@ -159,13 +159,17 @@ def _surface(vertices, faces):
     return distance
 
 
-def _local(distance, axis, pitch, sigma, seen, actual, opposite, mask, expected):
+def _signed_distances(distance, axis, pitch, seen, actual):
     row, col = (idx - (seen.shape[-1] - 1) / 2 for idx in np.nonzero(seen))
     points = np.roll(np.column_stack((actual[seen], col * pitch, row * pitch)), axis, axis=1)
     values = vtkDoubleArray()
     distance.EvaluateFunction(numpy_to_vtk(points), values)
     signed = np.zeros_like(actual, dtype=float)
     signed[seen] = np.asarray(values)
+    return signed
+
+
+def _surface_checks(signed, pitch, sigma, seen):
     residual = abs(signed)
     require(np.isfinite(residual).all(), "invalid surface residual")
     # Do not average a contradictory region into thousands of consistent rays.
@@ -180,6 +184,11 @@ def _local(distance, axis, pitch, sigma, seen, actual, opposite, mask, expected)
         total = ndimage.uniform_filter(signed, width, mode="constant") * width**2
         bound = 0.14 * pitch * count + 5 * sigma * np.sqrt(np.maximum(count, 0))
         require(not ((count >= width**2 / 2) & (abs(total) > bound)).any(), "local surface bias")
+
+
+def _local(distance, axis, pitch, sigma, seen, actual, opposite, mask, expected):
+    signed = _signed_distances(distance, axis, pitch, seen, actual)
+    _surface_checks(signed, pitch, sigma, seen)
     _projection(pitch, sigma, seen, actual, opposite, mask, expected)
 
 

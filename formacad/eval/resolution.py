@@ -198,3 +198,82 @@ def features(truth, draft, pitch):
         for name in (kind, family) if family else (kind,):
             bins.setdefault(name + "/" + size(row, pitch), Counter()).update(values)
     return {k: dict(v) for k, v in bins.items()}
+
+
+def minor_span(row):
+    """Minor entry span in mm, including the outer mouth of stepped holes."""
+    if row[0] in ("slot", "pocket"):
+        return min(row[4:6])
+    if row[0] in ("counterbore", "countersink"):
+        return row[6]
+    return row[4]
+
+
+def opening_bin(span_px):
+    return ("<4", "4-6", "6-8", "8-12", "12-16", "16+")[
+        sum(span_px >= edge for edge in (4, 6, 8, 12, 16))
+    ]
+
+
+def _assigned_cells(groups, pitch, proposals):
+    """Nearest distinct same-face anchors to the labelled base operation centres.
+
+    Compare in the physical local coordinates used for dense supervision. A
+    repeat is predicted with its owning operation, so counts once throughout.
+    """
+    from scipy.optimize import linear_sum_assignment
+    from scipy.spatial.distance import cdist
+    from formacad.models import program as decoder
+
+    side = proposals["side"]
+    require(side in (8, 16) and pitch > 0, "invalid proposal grid")
+    axis = ((np.arange(side) + 0.5) * (128 / side) - 64) * pitch
+    x, y = np.meshgrid(axis, axis)
+    xy = np.stack([x.ravel(), y.ravel()], axis=1)
+    origin = np.asarray(proposals["origin_mm"])
+    assigned = {}
+    for view, face in enumerate(decoder.SIDE):
+        ids = [i for i, group in enumerate(groups) if group[0][1] == program.FACES[face]]
+        if ids:
+            anchors = (xy[:, ::-1] if view in (1, 4) else xy) - origin[decoder.AXES[view]]
+            owners, cells = linear_sum_assignment(cdist([groups[i][0][2:4] for i in ids], anchors))
+            assigned.update(
+                (ids[i], view * side**2 + cell) for i, cell in zip(owners, cells, strict=True)
+            )
+    return assigned
+
+
+def opening_scores(truth, first, final, pitch, proposals):
+    """Count first-pass and final decoded matches and dense top-K proposal recall.
+
+    A missing prediction contributes zero on every truth cut. Decoded matches
+    follow the prior one-to-one same-face metric, independent of predicted type.
+    """
+    if truth is None:
+        return {}
+    actual, coarse, fitted = [readable.split(code or [])[1] for code in (truth, first, final)]
+    first_matches, final_matches = _matches(actual, coarse), _matches(actual, fitted)
+    assigned = _assigned_cells(actual, pitch, proposals) if proposals else {}
+    cells = proposals["cells"] if proposals else []
+    if proposals:
+        require(
+            len(cells) == len(set(cells)) == 12
+            and all(0 <= i < 6 * proposals["side"] ** 2 for i in cells),
+            "invalid ranked cells",
+        )
+    spans = [minor_span(group[0]) / pitch for group in actual]
+    bins = {}
+    for i, span in enumerate(spans):
+        match = final_matches.get(i)
+        bins.setdefault(opening_bin(span), Counter()).update(
+            n=1,
+            first_found=int(i in first_matches),
+            top8=int(assigned.get(i) in cells[:8]),
+            top12=int(assigned.get(i) in cells),
+            final_found=int(match is not None),
+            final_right=int(bool(match and match[0] == actual[i][0][0])),
+        )
+    return dict(
+        smallest=opening_bin(min(spans)) if spans else "no cuts",
+        bins={key: dict(value) for key, value in bins.items()},
+    )

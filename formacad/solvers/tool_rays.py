@@ -176,5 +176,7 @@ def polish(rays, original, proposal, fields, lo, hi):
                     break
         return best, v
 
-    candidates = [search(start), search(initial)]
+    candidates = [search(start)]
+    if not np.array_equal(initial, start):
+        candidates.append(search(initial))
     return rows(min(candidates, key=lambda pair: pair[0])[1])

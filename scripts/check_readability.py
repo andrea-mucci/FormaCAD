@@ -202,7 +202,8 @@ def cool():
         try:
             if int(sensor.read_text()) >= 93000:
                 while int(sensor.read_text()) >= 91000:
-                    time.sleep(2)
+                    # Each inference is short. Recheck the sensor promptly when a burst ends.
+                    time.sleep(0.25)
         except (OSError, ValueError):
             return
 

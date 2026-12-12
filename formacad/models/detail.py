@@ -11,7 +11,7 @@ GEN59_ARMS = (*aligned.ARMS, "AR")
 
 
 def create(arm):
-    return aligned.Aligned(arm) if arm in aligned.ARMS else Detail(arm)
+    return aligned.Aligned(arm) if arm in (*aligned.ARMS, aligned.FINE_ARM) else Detail(arm)
 
 
 def anchors(bank, grid):
@@ -130,6 +130,24 @@ def predict_passes(model, views):
 
     if model.arm == "B":
         return [canonical(program.predict(model, views))]
+    return _run_passes(model, views, canonical, False)[0]
+
+
+@torch.inference_mode()
+def predict_with_proposals(model, views):
+    """Return all drafts and ranked proposal evidence from exactly one model call.
+
+    Top twelve is a diagnostic of dense first-pass scores. Only the eight
+    selected proposals enter the decoder. No target is needed for either.
+    """
+    from formacad.eval.scan_frame import canonical
+
+    if model.arm not in ("P2", aligned.FINE_ARM):
+        raise ValueError("proposal diagnostics require P2 or T1")
+    return _run_passes(model, views, canonical, True)
+
+
+def _run_passes(model, views, canonical, include_proposals):
     pixels, bank, hints, _ = program._input(views)
     device = next(model.parameters()).device
     values = torch.tensor(bank, device=device, dtype=torch.float32)[None]
@@ -139,12 +157,23 @@ def predict_passes(model, views):
         torch.tensor(hints, device=device)[None],
         anchors(values, model.side),
     )
-    return [_decode(model, stage, values, bank, canonical) for stage in stages]
+    proposals = None
+    if include_proposals:
+        scores, selected = stages[0][-2:]
+        # Keep the actual first eight on ties. Resolve the diagnostic extension
+        # on remaining cells without feeding four additional queries to the model.
+        rest = scores.scatter(1, selected, -torch.inf).topk(4, dim=1).indices
+        proposals = dict(
+            side=model.side,
+            cells=torch.cat([selected, rest], 1)[0].tolist(),
+            origin_mm=bank[9:12].tolist(),
+        )
+    return [_decode(model, stage, values, bank, canonical) for stage in stages], proposals
 
 
 def _decode(model, outputs, values, bank, canonical):
     op = outputs[0]
-    if model.arm in aligned.ARMS:
+    if model.arm in (*aligned.ARMS, aligned.FINE_ARM):
         if not torch.isfinite(op).all():
             raise ValueError("nonfinite model prediction")
         op = aligned.hierarchical(op).nan_to_num(neginf=-1e30)

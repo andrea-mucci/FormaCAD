@@ -1,4 +1,133 @@
-# Independent audit status through Gen-60
+# Independent audit status through Gen-61
+
+## Claude’s independent position at Gen-60
+
+Audit of commit `26ca224`. The following records the auditor’s findings, replication counts, correction and verification limits.
+
+### A1 · Verified
+
+- 379 test files, 1,816 tests, 0 failed. Stored rows re-tallied for seeds 6001-6003
+  and all development runs: every count in GEN60.md matches.
+- Recorded spend $6.58 against the $8 cap; cap recorded correctly; no credentials in
+  the cloud folder or the commit. Not verified: GitHub CI, the rental bill.
+- Independent replication, 400 auditor designs, seed 6001: raw executable 398, raw
+  exact 263, complete 214, v3 297; returned 117, complete 102, wrong by v3 0.
+- Re-scan check, seed 6001: training designs 170,000+ 267/400, 60,000+ 249/400,
+  new 246/400.
+
+
+### A2 · Auditor's error: the Gen-59 resolution oracle
+
+- The auditor's R8 oracle rendered the label with zero tilt; the capture pose has up
+  to 2 degrees of residual tilt. Repeat on 600 fresh designs, stepped holes under
+  8 px: Codex's method 94/100; the R8 method 63/100 (28/33 below 0.7 degrees tilt,
+  35/67 above). Codex's B2 result stands. Rule 5 was applied correctly.
+- Same run, both candidates displaced together by 0.5 mm on the face (true type
+  wins): step <8 px 54/100, 8-16 px 98/117, 16+ 112/115; flat/point 111/112,
+  126/126, 131/131. Type evidence for small stepped holes needs sub-pixel position.
+
+
+### A3 · F-36 (open) Small openings, seed 6001 test
+
+- Designs by smallest opening (minor span, px): final exact / complete
+    no cuts 231/233, 227   4-6 px 142/385, 94   6-8 px 192/431, 135
+    8-12 px 296/432, 217   12-16 px 156/189, 119   16+ 274/330, 217
+- Openings found at the right place / right type in final drafts:
+    4-6 px 403, 272 of 447   6-8 px 588, 442 of 638   8-12 px 804, 679 of 855
+    12-16 px 537, 487 of 561   16+ 1300, 1206 of 1328
+  Step family right type: 30/114, 66/163, 147/245, 127/167, 318/385.
+- First pass (8x8 cells per view, stride-16 features, top 8): 4-8 px openings not
+  found 156/1085; of those the second pass has the right type in 10. 8-16 px: 99
+  not found, 8 recovered. Crowding is rare (34 small openings with a neighbour
+  within 16 px; 26 found).
+- First-pass localisation of 4-8 px openings: within 0.5 px and 15% size 203,
+  within 1.5 px and 25% 390, worse 336. Second-pass type right: 159, 279, 238.
+  Step family in the best bin: 29/52.
+- Fair sibling test on matched cuts in continuous drafts: step network 673/814,
+  test sign 715/814, flips at 10%: 85 fixed, 28 broke (seed 6002: 80, 24);
+  flat/point network 1027/1087, test 1027/1087, flips 30 fixed, 26 broke
+  (seed 6002: 24, 26).
+
+
+### A4 · F-39 / F-43 (resolved as damage) and the auditor's gate
+
+- Count edits: complete +13, +11, +6 and no losses, as reported.
+- Offline replay of the stored comparisons with decide(), exact / numbers-close:
+    seed  continuous   count        count+sibling
+    6001  1273/997     1291/1010    1332/1042
+    6002  1277/1005    1291/1016    1324/1048
+    6003  1289/1004    1292/1010    1330/1033
+  The auditor's "gains at least twice the losses" gate rejected siblings at 31:16
+  on development. A one-sided sign test on 31:16 gives p = 0.02.
+
+
+### A5 · F-21 (open) Near-grammar shapes, auditor's classes, seed 6001, 20 each, 0.10 mm
+
+- Returned / wrong by v3: hex pocket 6/6, dimple 7/1, thin plate 5/3, ball-bottom
+  hole 5/2 (all re-seeded), octagonal pocket 16/5, rounded-rectangle pocket 6/3,
+  drafted pocket 7/7; island pocket, snowman hole, D pocket, cone-bottom
+  counterbore, diamond pocket 0/0. Total 52 returned, 27 wrong of 240. A first
+  sample of the eight new classes gave 31 returned, 17 wrong of 160.
+- Returned drafts read them as: hex and octagon -> blind hole; rounded rectangle
+  -> slot; drafted pocket -> pocket; dimple and ball -> point hole.
+- The local trigger (auditor's spec) at 22.09 mm changes none of these.
+- Exploratory statistics on returned drafts, worst cut, entry view, inside 1.25 x
+  mouth; a ray disagrees if |residual| > 1.5 mm or the scan hits where the draft
+  has no material. S1 = disagreeing rays / mouth boundary pixels; S4 = disagreeing
+  rays that survive a 2x2 opening. "S1 > 0.40 or S4 > 0": holds back 4/102 complete
+  in-grammar returns and 2/15 incomplete ones; catches 18/27 wrong unseen returns
+  (hex 6/6, drafted 7/7, octagon 1/5, rounded rectangle 1/3, thin plate 1/3);
+  holds back 4/25 unseen returns that pass v3. Threshold chosen in sample.
+
+
+### A6 · F-44 (new, moderate) Verifier coverage
+
+- Complete final drafts verified: 676/1009, 692/1015, 671/1009. By cuts (6001):
+  0: 164/227, 1: 253/382, 2: 151/225, 3-4: 108/175.
+- By noise sigma (6001): <0.15 mm 185/243; 0.15-0.25 140/197; 0.25-0.35 156/225;
+  0.35-0.42 125/178; >=0.42 70/166. By dropout: <6% 257/325; 6-11% 255/382;
+  >=11% 164/302.
+- Verified drafts wrong by v3: 47 of 991 (6001).
+
+
+### A7 · F-22 (partly) Capture conditions never trained, 497 auditor designs, seed 6001
+
+- Raw exact: ordinary 325; depth bias (per-view offset up to 0.4 mm plus smooth
+  field, sigma 12 px, 0.25 mm) 325; noise 0.8 mm 300; pose tilt 3-5 degrees 275;
+  support eroded by 1 px 262; Codex's misregistration 224.
+- Continuous fit on the first 148: complete / verified: ordinary 75 / 72; bias
+  69 / 0; eroded 39 / 36; tilt 45 / 18.
+
+
+### A8 · Other
+
+- F-33 partly: exact but not complete 282 / 276 (6001 / 6002); fields over
+  tolerance: yaw 55 / 50, countersink shoulder 49 / 53, through diameter 33 / 38,
+  through x 31 / 28, polygon width 29 / 29, fillet size 26 / 26, counterbore
+  shoulder 27 / 17.
+- F-37 closed: P4 647 against 638-643 for four P2 seeds; passes 3-6 flat. No
+  further loop runs.
+- F-42, F-40, F-41, F-43 resolved. F-20, F-24, F-01..F-19 unchanged.
+- Process: seed 6001's shift panel was regenerated and scored on the rented
+  machine in Gen-60. For Gen-61 follow section C.
+
+## Gen-61 project assessment pending independent review
+
+**F-21 remains open.** S1 withheld at least half the wrong development scope returns for 6002 and 6003. On the separate eight-class mouth panel, 17, 14 and 13 wrong returns survived per 160 attempts for seeds 6001, 6002 and 6003. Each missed the 2% limit. Seed 6002 lost 47 attempted predictions on the separate novel-shape panel during a laptop restart. Its 4 observed wrong returns in 264 attempts rise to 51/264 in the sensitivity calculation that counts all 47 interruptions as wrong. [Scope results and denominators](GEN61.md)
+
+**F-22 remains partly addressed.** All three seeds met the correlated-noise and patch thresholds after continuous fitting. On the ten paired conditions, the ordinary capture yielded 239, 253 and 246 complete drafts per 500 designs. Tilt at 3–5 degrees reduced these to 134, 140 and 143. Eroding the support mask by one pixel yielded 157, 150 and 158. The new tests establish which capture errors still damage reconstruction. [Paired capture results](GEN61.md)
+
+**F-33 remains partly addressed.** On the same 1,000 fresh development designs, the three checkpoints supplied 1,891 matched yaw measurements. The revised solver increased out-of-tolerance yaw estimates from 64 to 82. Countersink shoulder misses rose from 61 to 63 across 252 comparisons. Through-hole misses fell from 41 to 40 for diameter, 38 to 36 for x and 37 to 32 for y across 448 comparisons per field. These counts pool repeated measurements of the same designs across checkpoints. [Paired solver diagnostics](GEN61.md)
+
+**F-36 remains open.** On 1,000 fresh development designs, the stride-eight T1 network generated 660 exact programs against a mean of 630.33 for three stored P2 models. T1 located 479 of 545 small openings on its first pass. The three stored models located 455, 457 and 457. Rule 8 required 484. Gen-61 therefore confirmed the stored P2 models. Their fitted programs assigned the correct type to 665, 676 and 652 of 1,054 openings in the 4–8 pixel band, below the 72% target on all three seeds. [Gen-61 measurements](GEN61.md)
+
+**F-37 stays closed.** Gen-61 ran the finer proposal grid once. The longer-schedule pilot projected 19.24 local hours against the ten-hour limit. No additional recurrent or loop arm was trained.
+
+**F-39 and F-43.** Claude classified the previously enabled damaging edit policies as resolved in Gen-60. On the Gen-61 learned development drafts, cross-family changes produced 34 exact gains and 140 losses pooled across checkpoints. All three gates disabled those changes. The stepped-hole sibling gate passed for 6001 and 6002 only. The count and removal gates passed for 6001 and 6003 only. [Edit decisions](GEN61.md)
+
+**F-44 remains partly addressed.** On development, noise scaling with a per-view depth offset raised verified complete drafts from 359 to 394 of 536 for seed 6002 and from 353 to 388 of 513 for seed 6003. Both passed the wrong-verification and typed-return limits. Seed 6001 retained the fixed verifier. Its adjusted verifier also recovered complete drafts, but typed completeness among its returns was 324/409 (79.2%), below the 85% gate. [Verifier comparison](GEN61.md)
+
+**Overall assessment.** Gen-61 leaves outstanding findings, including unsupported geometry, small-opening recognition, numerical fitting and verifier coverage. Verification passed on 97.32–99.15% of ordinary returns by sampled surface geometry, but no seed met the three return targets together. The original F-01–F-19 findings retain their previous dispositions. F-20 and F-24 were outside this experiment. The Gen-60 closures for F-40, F-41 and F-42 stand. The Gen-61 project recount checked 27,984 confirmation attempts against the single-use records. A separate local recount matched 1,060 result checks. Claude’s latest independent assessment is still the Gen-60 audit above. [Full Gen-61 results](GEN61.md)
 
 ## Claude’s independent position at Gen-59
 

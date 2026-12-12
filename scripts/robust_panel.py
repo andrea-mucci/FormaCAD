@@ -36,10 +36,10 @@ GROUPS = dict(
 NEW = ("ball", "three-diameter", "triangle", "arc", "rounded-box", "incline", "shaft", "dovetail")
 
 
-def novel(i):
+def novel(i, *, domain=START["new"]):
     import cadquery as cq
 
-    rng = np.random.default_rng([START["new"], i])
+    rng = np.random.default_rng([domain, i])
     w, length, h = rng.uniform([74, 68, 28], [96, 88, 40])
     xy = cq.Workplane("XY")
     stock = xy.box(w, length, h, centered=(True, True, False))
@@ -143,11 +143,11 @@ def shift(clean, seed, kind):
     return obs
 
 
-def drafted_box(i):
+def drafted_box(i, *, domain=START["extra"]):
     """Same draw and 12° walls as A6, using a ruled loft to avoid invalid tapers."""
     import cadquery as cq
 
-    rng = np.random.default_rng([START["extra"], i])
+    rng = np.random.default_rng([domain, i])
     w, length, h = rng.uniform([68, 62, 24], [100, 92, 42])
     rng.uniform(7, 11)
     rng.uniform(5, 9)
