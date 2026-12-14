@@ -1,4 +1,109 @@
-# Independent audit status through Gen-61
+# Independent audit status through Gen-62
+
+## Claude’s independent position at Gen-61
+
+Claude audited commit `47ff98e`. The auditor supplied the following findings, including the revised assessment of Rule 8 and the limits of independent verification.
+
+```text
+A1. Verified
+- 385 test files, 1,857 tests, 0 failed. Stored rows re-tallied for seeds 6001-6003:
+  every confirmation table in GEN61.md matches, including the 47 interrupted
+  attempts. Recorded spend $2.28 against the $8 cap; no credentials found in the
+  cloud folder or the commit. Not verified: GitHub CI, the rental bill.
+
+A2. F-36 (open) T1 and the auditor's Rule 8
+- Raw exact, Codex development (1,000): T1 660; P2 610 / 643 / 638. First-pass found,
+  4-8 px: T1 479; P2 455 / 457 / 457 of 545.
+- Raw exact, 1,500 auditor designs: T1 966; P2 939 / 952 / 905. First-pass found,
+  4-8 px: T1 702; P2 659 / 642 / 664 of 804. Target anchors in top 8: T1 730; P2
+  752 / 745 / 749. Top 12: 755; 775 / 774 / 776.
+- Pooled 2,500 designs: exact +2.55 points, small-opening found +5.17 points. Rule 8
+  passes on the pooled sample. The rule used a fixed threshold inside sampling noise
+  and a raw metric: auditor's error.
+- After fit with one common policy (edits step_sibling+count+remove), same auditor
+  designs. 500 designs: T1 raw 329, continuous complete 264, final exact 338,
+  complete 273; P2-6002 raw 320, continuous complete 257, final exact 338, complete
+  271. 305 common designs: final complete T1 160, 6002 162, 6003 155. Final 4-8 px
+  openings found / right type of 259: T1 229 / 171; 6002 231 / 164.
+
+A3. F-36 The five-way kind test (auditor's Gen-61 B2 spec)
+- Learned development drafts, three seeds pooled, matched openings; n, network
+  right, test winner right, test winner wrong:
+    flat/point 4-6 px  225, 160,  82, 105     step 4-6 px   130,  29,  38,  68
+    flat/point 6-8 px  306, 243, 126, 129     step 6-8 px   200,  99, 103,  74
+    flat/point 8-12 px 432, 394, 222, 148     step 8-12 px  325, 210, 213,  97
+    through 4-6 px      60,  49,  22,  18     through 6-8 px 118, 102,  46,  33
+  Confident step results (margin >= 0.4): 4-6 px 9/16 right, 6-8 px 43/53,
+  8-12 px 105/112.
+- Reference program as the start, then opening_choice.continuous and small(), 800
+  auditor designs; n, true kind wins, wrong winner, no winner:
+    4-6 px 176, 110, 29, 37    6-8 px 231, 159, 33, 39    8-12 px 353, 271, 40, 42
+  Flat/point 28/53, 41/76, 71/117; step 24/53, 44/63, 71/83. Confident results:
+  69/75, 103/109, 165/166 right.
+- The test is weak from the correct start. Kinds are nested and refits are
+  unpenalised. The Gen-60 oracle (94-100% at known pose) shows the evidence exists.
+
+A4. F-45 (new, moderate) Per-seed calibration without an objective
+- Locked policies differ in edits, questions, verifier and scope check. Seed 6001:
+  783 returns, 614 typed; 6002: 469, 433; 6003: 461, 423.
+- Pooled development gates: step_sibling 53:12, count 24:4, remove 33:13,
+  bottom_sibling 17:14, cross_family 34:140. S1 pooled: 77/123 wrong development
+  scope returns caught (6001 alone 19/40, one short of its gate).
+- Pooled development replay, 3,000 drafts, edits step_sibling+count+remove: exact
+  1894 -> 1977, complete 1515 -> 1576. Policy "scaled_offset, small_type question
+  only": 913 returns, 86.2% typed, 98.8% v3. Policy "fixed, S1 <= 0.42, step_type +
+  bottom_type + tiny_step": 1011 returns, 85.2% typed, 98.7% v3.
+- Same two policies on 500 auditor designs: T1 150 returns (140 typed, 147 v3) and
+  180 (155 typed); P2-6002 152 (137 typed, 149 v3) and 179 (154 typed). On 305
+  designs the second policy gives 82-83% typed.
+
+A5. F-33 (partly, regressed) The yaw restart was kept in confirmation with paired
+  development results of 4/11, 3/12, 5/7 fixed/broke (64 -> 82 misses of 1,891).
+  The auditor's B6 had no gate.
+
+A6. F-44 (open) Verifier
+- Complete final test drafts verified: 705/1064, 744/1041, 734/1027. "Unexplained
+  opening" is the first failing test on 119 / 124 / 109 of 170 / 177 / 160 refused
+  complete development drafts.
+- Complete final drafts verified by condition (6001 / 6002 / 6003):
+    correlated 33/249, 35/244, 35/242     patch 16/209, 20/212, 20/215
+    spikes 0/245, 0/243, 0/237            bias 0/241, 0/244, 0/237
+    tilt 4/137, 2/140, 2/143              noise08 0/225, 125/218, 129/218
+    misregistration 54/174, 54/174, 58/171   eroded 101/161, 98/152, 105/158
+- Returns wrong by v3 under erosion: 11, 2, 3 per 500.
+
+A7. F-21 (open) Mouth panel 17 / 14 / 13 wrong returns per 160. S1 catches hex and
+  drafted pockets (9-10 of 11-13, 3 of 3) and misses octagonal (1 of 7, 1 of 6) and
+  rounded-rectangle pockets (0 of 7). An octagon and its best circle differ in
+  about 30 rays against a rim of about 110 pixels.
+
+A8. Other
+- F-22 partly: L5 met; tilt 134-143 and eroded 150-158 complete against 239-253.
+- F-46 (new, operational): CPU package at 95-98 C under four workers during the
+  audit; the Gen-61 run took 20.5 h with one restart.
+- F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
+  unchanged. Rule 9 untested.
+```
+
+## Gen-62 project assessment pending independent review
+
+[Gen-62 report and denominators](GEN62.md). Claude’s independent assessment above covers Gen-61. The following conclusions are from the project’s own single locked confirmation. The three P2 seeds shared one policy. T1 6100 had a separate development policy and only an ordinary-test row.
+
+**F-45 addressed for this protocol.** All three P2 seeds used the same edit, question, verifier and scope decisions. The policy maximized returned share on the specified grid subject to 87% typed, 98% v3 and a 2% wrong-return ceiling per development scope panel. Pooled P2 development yielded 837 typed and 952 v3 successes among 962 returns. All three seeds met all three M2 targets on fresh tests. One fewer typed success at fixed development coverage would have disqualified either family’s policy.
+
+**F-21 partly addressed.** P2 met M3 in all 18 panel-by-seed comparisons. Across 1,128 unsupported attempts per seed the numbers of wrong returns were 2, 5 and 5. On the mouth panel every return failed v3, with 1, 3 and 3 returns per 160 attempts. All three seeds returned an incorrect tapered slot on the new near panel. The per-attempt limit was achieved in part by withholding outputs. Reliable acceptance of unsupported shapes remains open.
+
+**F-22 partly addressed.** On 300 paired designs, continuous completions for correlated noise were 96.55–100% of ordinary and for patch dropout 86.27–90.34%. Tilt yielded 86–91 completions and erosion 93–103 against 145–153 on ordinary captures. Misregistration also reduced completion. All three P2 seeds met M6.
+
+**F-33 partly addressed.** Pooled paired tests retained stock yaw for P2 (34 fixes, 19 breaks) and through-hole outline restart for both families (24/6 P2, 9/0 T1). Through diameter and shoulder ranking stayed off. P2 yaw added 16 complete development drafts and outline restart added 10 when tested separately. The contributions cannot be added or attributed separately on confirmation.
+
+**F-36 open.** All three specialist inputs missed P1. Native V2 reached 72.42% on matched small openings and 34.48% on small steps. V3 reached 47.78% on steps with a finer, narrower acquisition. On the ordinary test, P2 seeds assigned the right type to 65.47–69.53% of all 4–8 px openings and T1 reached 70.08%. All missed both M4 targets. T1 led the best P2 by only four complete development designs per 1,000, so Rule 10 retained P2. The single T1 comparison later led by 18 per 2,000 tests. Rule 9 remains untested because the RunPod replica differed in 201 of 207 tensors. No previous weights were uploaded and no continuation ran.
+
+**F-44 open.** Dropout and depth evidence recovered 425 complete P2 development drafts in the selected mode. Wrong v3 among verified drafts rose from 44/1,647 to 62/2,220, so P2 retained its earlier check. P2 verified 70.54–71.71% of complete ordinary test drafts, below M5. T1 used the new check and verified 945/1,111 (85.06%). This is one seed under a different policy.
+
+**F-46 open.** All 20,744 confirmation predictions and 17,744 fits have claims and outcomes, with zero interruptions. A separate recount matched the seven confirmation tables. High temperatures persisted despite pauses between cases. Local CPU package p95 was 98 °C and the peak reached 100 °C. Local confirmation took 12 h 6 min. Training moved to temporary RunPod workers during the experiment. The observed charge was $3.60, with zero hourly spend after termination.
+
+**Unchanged findings.** F-37 remains closed. The Gen-61 audit’s resolutions of F-39, F-40, F-41, F-42 and F-43 stand. F-01–F-19, F-20 and F-24 retain their previous dispositions. Gen-62 does not close the overall audit.
 
 ## Claude’s independent position at Gen-60
 

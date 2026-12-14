@@ -206,6 +206,10 @@ def _projection(pitch, sigma, seen, actual, opposite, mask, expected):
         _largest(missing) < 9 and not ndimage.minimum_filter(missing, 2).any(),
         "unexplained opening",
     )
+    _projection_support(seen, core)
+
+
+def _projection_support(seen, core):
     # An opposing hit proves material exists on that ray. Missing data on
     # just one side can therefore be dropout, though blind relief stays unknown.
     require(seen[core].sum() >= 0.75 * core.sum(), "insufficient local support")

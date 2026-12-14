@@ -342,6 +342,15 @@ def _through(scene, draft, i, block):
 
 def continuous(scene, code):
     base, details = precision.continuous(scene, code)
+    return numeric_steps(scene, base, details)
+
+
+NUMERIC = ("stock_yaw", "through_outline", "through_diameter", "shoulder")
+
+
+def numeric_steps(scene, base, details, enabled=NUMERIC):
+    """Apply individually switchable restarts to the same frozen continuous fit."""
+    require(set(enabled) <= set(NUMERIC), "unknown numeric step")
     before = base
     ranking, _ = partitions(scene.fit)
     trials = []
@@ -416,16 +425,20 @@ def continuous(scene, code):
             )
         base = options[best]
 
-    attempt("stock_yaw", len(base.code) - 2, lambda: _yaw(scene, base))
+    if "stock_yaw" in enabled:
+        attempt("stock_yaw", len(base.code) - 2, lambda: _yaw(scene, base))
     for i, block in surface_fit._blocks(base.code):
         if block[0][0] == "through":
-            attempt("through_outline", i, lambda: _through(scene, base, i, block))
+            if "through_outline" in enabled:
+                attempt("through_outline", i, lambda: _through(scene, base, i, block))
+            if "through_diameter" not in enabled:
+                continue
             rank_rows(
                 "through_diameter",
                 i,
                 [base.code[i][:4] + [item["code"][i][4]] for item in details["trials"]],
             )
-        elif block[0][0] == "countersink":
+        elif block[0][0] == "countersink" and "shoulder" in enabled:
             # Historical fit-ray minimization can discard a closer shoulder.
             # Compare every available numeric shoulder on independent rays,
             # freezing the rest of the selected draft.

@@ -54,13 +54,19 @@ def source():
     return detail_panel.binding(hashes)
 
 
-def authorize(root, split, label, device):
-    require(MODEL.fullmatch(label) and split in panel.GROUPS, "invalid split or checkpoint")
+def authorize(root, split, label, device, *, protocol=panel):
+    require(MODEL.fullmatch(label) and split in protocol.GROUPS, "invalid split or checkpoint")
     checkpoint = root / "models" / (label + ".pt")
     weights = common.digest(checkpoint)
     predictor = source()
     rows = common.read_unique(root / (split + ".json"))
-    require(set(rows) == {detail_panel.key(p, i) for p, i in panel.plan(split)}, "incomplete panel")
+    require(
+        set(rows) == {detail_panel.key(p, i) for p, i in protocol.plan(split)}, "incomplete panel"
+    )
+    if protocol is not panel:
+        predictor = detail_panel.binding(
+            dict(raw=predictor, panels=common.digest(Path(protocol.__file__)))
+        )
     selection = None
     if split in CONFIRM:
         path = root / "selection.json"
@@ -73,6 +79,10 @@ def authorize(root, split, label, device):
             and lock["predictor"] == predictor,
             "confirmation lock mismatch",
         )
+        if protocol is not panel:
+            require(split in lock["allowed"][label], "split outside confirmation plan")
+            if label in lock["ordinary_only"]:
+                rows = {k: v for k, v in rows.items() if k.startswith("test-")}
     return rows, dict(weights=weights, predictor=predictor, device=device, selection=selection)
 
 
@@ -107,6 +117,14 @@ def infer_once(folder, key, proof, model, obs):
         except (ValueError, RuntimeError, OverflowError) as exc:
             result = dict(binding=binding, passes=[], proposals=None, failure=type(exc).__name__)
     common.freeze(draft, result)
+    # A claim is durable before inference. Flush the result before queuing CAD work.
+    with draft.open("rb") as stream:
+        os.fsync(stream.fileno())
+    fd = os.open(folder, os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
     return result
 
 
@@ -225,7 +243,7 @@ def load_model(checkpoint, label, device, *, training_digest=None):
     return model.to(device).eval()
 
 
-def predict(root, split, label, device, workers, yield_on=None):
+def predict(root, split, label, device, workers, yield_on=None, *, protocol=panel):
     import torch
 
     require(workers > 0, "positive grading worker count required")
@@ -233,7 +251,7 @@ def predict(root, split, label, device, workers, yield_on=None):
     os.umask(0o077)
     disable_crash_dumps()
     torch.set_num_threads(1)
-    rows, proof = authorize(root, split, label, device)
+    rows, proof = authorize(root, split, label, device, protocol=protocol)
     folder = root / "predictions" / label
     common.folder(folder)
     checkpoint = root / "models" / (label + ".pt")

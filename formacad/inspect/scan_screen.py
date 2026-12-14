@@ -1,5 +1,7 @@
 """Capture-only scope and verifier evidence. The target mesh is never an input."""
 
+from collections import Counter
+
 import numpy as np
 from scipy import ndimage
 
@@ -24,13 +26,16 @@ _REASONS = {
 }
 
 
-def failure():
-    return dict(
+def failure(*, dropout_aware=False):
+    unavailable = dict(
         checks=dict.fromkeys(CHECKS, 0.0),
         verifiers=dict.fromkeys(VERIFIERS, "unavailable"),
         noise_estimates_mm=[],
         offsets_mm=[],
     )
+    if dropout_aware:
+        unavailable.update(supported_verifiers=unavailable["verifiers"].copy(), missing_evidence=[])
+    return unavailable
 
 
 def _radial(mouth, observed):
@@ -125,7 +130,67 @@ def estimates(actual, seen, image, blank, pitch):
     return offsets, sigmas
 
 
-def _verifiers(scene, draft, offsets, sigmas, modes):
+def _opening_evidence(seen, actual, mask, expected, pitch, sigmas, view):
+    """Distinguish a missing bore from intersecting patches of lost returns.
+
+    Estimate loss on rays whose opposite hit establishes material. A hole
+    missing on both sides cannot inflate that estimate. Opposing patches of
+    dropout typically leave one or both sides of their shared rim unobserved.
+    """
+    opposite = (view + 3) % 6
+    core = ndimage.minimum_filter(mask[view], 3, mode="constant")
+    missing = core & ~seen[view] & ~seen[opposite]
+    labels, _ = ndimage.label(missing)
+    sizes = np.bincount(labels.ravel())
+    square = ndimage.minimum_filter(missing, 2, mode="constant")
+    candidates = set(np.unique(labels[square])) | set(np.flatnonzero(sizes >= 9))
+    candidates.discard(0)
+    require(candidates, "unexplained opening")
+
+    def rate(a, b):
+        population = core & seen[b]
+        return float((population & ~seen[a]).sum() / max(1, population.sum()))
+
+    rates = [rate(view, opposite), rate(opposite, view)]
+    # Screening score for a 2x2 coincidence across the projection. Contiguous
+    # dropout violates independence, so this alone cannot establish a bore.
+    coincidence = float(core.sum() * (rates[0] * rates[1]) ** 4)
+    counts = Counter()
+    for label in sorted(candidates):
+        region = labels == label
+        rim = core & ~region & ndimage.binary_dilation(region, iterations=2)
+        n = int(rim.sum())
+        supported = True
+        relief = False
+        for v, loss in zip((view, opposite), rates, strict=True):
+            valid = rim & seen[v]
+            margin = pitch + 3 * sigmas[v]
+            gap = (1 if v < 3 else -1) * (expected[v] - actual[v])
+            # Depth support can be a visible recessed wall, or a sharp void
+            # surrounded by observed solid on both sides at the expected depth.
+            relief |= stock_family._largest(valid & (gap > margin)) >= 2
+            hits = int((valid & (abs(gap) <= margin)).sum())
+            expected_hits = n * (1 - loss)
+            lower = expected_hits - 3 * np.sqrt(expected_hits * loss)
+            supported &= hits >= max(4, n / 2, lower)
+        if relief:
+            counts["recessed"] += 1
+        elif not supported:
+            counts["unsupported_rim"] += 1
+        elif sizes[label] < 9 and coincidence > 0.001:
+            counts["chance"] += 1
+        else:
+            counts["supported_void"] += 1
+    return dict(
+        view=view,
+        dropout=rates,
+        coincidence=coincidence,
+        components=dict(counts),
+        reject=bool(counts["recessed"] or counts["supported_void"]),
+    )
+
+
+def _verifiers(scene, draft, offsets, sigmas, modes, missing_evidence=None):
     pitch = float(scene.obs["pitch_mm"])
     depth, mask = draft.image
     seen = scene.seen
@@ -133,6 +198,7 @@ def _verifiers(scene, draft, offsets, sigmas, modes):
     fixed = (program_fit.SCREEN_MM,) * 6
     scaled = tuple(max(program_fit.SCREEN_MM, s) for s in sigmas)
     outcomes = {}
+    supported = {}
     signed = {}
     distance = None
     for mode in modes:
@@ -143,9 +209,24 @@ def _verifiers(scene, draft, offsets, sigmas, modes):
             # Gen-60 tests projections in every view before testing local distances.
             for v in range(6):
                 require(mask[v].sum() >= 12, "insufficient projection")
-                stock_family._projection(
-                    pitch, sigma[v], seen[v], actual[v], seen[(v + 3) % 6], mask[v], depth[v]
-                )
+                opposite = seen[(v + 3) % 6]
+                try:
+                    stock_family._projection(
+                        pitch, sigma[v], seen[v], actual[v], opposite, mask[v], depth[v]
+                    )
+                except ValueError as exc:
+                    if missing_evidence is None or str(exc) != "unexplained opening":
+                        raise
+                    outcomes[mode] = str(exc)
+                    if v not in missing_evidence:
+                        missing_evidence[v] = _opening_evidence(
+                            seen, scene.depth, mask, depth, pitch, sigmas, v
+                        )
+                    if missing_evidence[v]["reject"]:
+                        raise
+                    # Resume at the original final projection test.
+                    core = ndimage.minimum_filter(mask[v], 3, mode="constant")
+                    stock_family._projection_support(seen[v], core)
             for v in range(6):
                 key = (v, offset)
                 if key not in signed:
@@ -155,13 +236,14 @@ def _verifiers(scene, draft, offsets, sigmas, modes):
                         distance, v % 3, pitch, seen[v], actual[v]
                     )
                 stock_family._surface_checks(signed[key], pitch, sigma[v], seen[v])
-            outcomes[mode] = "pass"
+            supported[mode] = "pass"
         except ValueError as exc:
-            outcomes[mode] = str(exc) if str(exc) in _REASONS else "unavailable"
-    return outcomes
+            supported[mode] = str(exc) if str(exc) in _REASONS else "unavailable"
+        outcomes.setdefault(mode, supported[mode])
+    return outcomes, supported
 
 
-def measure(scene, draft, *, modes=VERIFIERS):
+def measure(scene, draft, *, modes=VERIFIERS, dropout_aware=False):
     require(set(modes) <= set(VERIFIERS) and len(modes) > 0, "unknown verifier mode")
     stock, groups, pose = readable.split(draft.code)
     blank = scene.render(stock + pose, draft.tilt).image if groups else draft.image
@@ -169,11 +251,58 @@ def measure(scene, draft, *, modes=VERIFIERS):
     offsets, sigmas = estimates(
         scene.depth, scene.seen, draft.image, blank, float(scene.obs["pitch_mm"])
     )
-    return dict(
+    evidence = {} if dropout_aware else None
+    legacy, supported = _verifiers(scene, draft, offsets, sigmas, modes, evidence)
+    result = dict(
         checks=scores,
-        verifiers=_verifiers(scene, draft, offsets, sigmas, modes),
+        verifiers=legacy,
         noise_estimates_mm=sigmas,
         offsets_mm=offsets,
+    )
+    if dropout_aware:
+        result.update(supported_verifiers=supported, missing_evidence=list(evidence.values()))
+    return result
+
+
+def first_failures(inspections, mode, supported):
+    """Include passing and unavailable attempts in the first-failure tally."""
+    key = "supported_verifiers" if supported else "verifiers"
+    return dict(Counter(item[key][mode] for item in inspections))
+
+
+def support_gate(rows, mode):
+    """Pool paired (inspection, typed complete, geometry v3) development outcomes."""
+    legacy = dict(verified=0, verified_complete=0, wrong_v3=0)
+    supported = legacy.copy()
+    diagnosis = Counter()
+    attempts = complete = 0
+    for screen, typed, geometry in rows:
+        attempts += 1
+        complete += int(typed)
+        for key, counts in (("verifiers", legacy), ("supported_verifiers", supported)):
+            if screen[key][mode] == "pass":
+                require(geometry in (0, 1), "verified draft missing v3 score")
+                counts["verified"] += 1
+                counts["verified_complete"] += int(typed)
+                counts["wrong_v3"] += int(not geometry)
+        if typed and screen["verifiers"][mode] == "unexplained opening":
+            diagnosis[screen["supported_verifiers"][mode]] += 1
+    gain = supported["verified_complete"] - legacy["verified_complete"]
+    enabled = bool(
+        complete
+        and legacy["verified"]
+        and supported["verified"]
+        and 20 * gain >= complete
+        and supported["wrong_v3"] * legacy["verified"] <= legacy["wrong_v3"] * supported["verified"]
+    )
+    return dict(
+        enabled=enabled,
+        attempts=attempts,
+        complete=complete,
+        legacy=legacy,
+        supported=supported,
+        complete_gain=gain,
+        diagnosis=dict(diagnosis),
     )
 
 

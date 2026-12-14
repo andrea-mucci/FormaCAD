@@ -44,7 +44,7 @@ def collect_training(root, original):
     )
 
 
-def split_check(root):
+def split_check(root, *, protocol=panel):
     release = check_aperture_release.verify(root)
     checks = root / "checks"
     rows = common.read_unique(checks / "training.json")["shards"]
@@ -58,14 +58,15 @@ def split_check(root):
     seen = set(signatures)
     require(len(seen) == 192000, "duplicate training program")
     cameras, pairs, seals = set(), {}, {}
+    dev = {}
     shapes = set()
-    for split in panel.GROUPS:
+    for split in protocol.GROUPS:
         files = common.read_unique(root / (split + ".json"))
         require(
-            set(files) == {detail_panel.key(p, i) for p, i in panel.plan(split)}, "incomplete seal"
+            set(files) == {detail_panel.key(p, i) for p, i in protocol.plan(split)}, "incomplete seal"
         )
         seals[split] = detail_panel.binding(files)
-        for p, i in panel.plan(split):
+        for p, i in protocol.plan(split):
             key = detail_panel.key(p, i)
             meta, _, target = detail_panel.read(root, key, files[key])
             require(
@@ -78,9 +79,13 @@ def split_check(root):
                 require(sig == signatures[i], "training recapture mismatch")
             elif split == "shift" and p != "ordinary":
                 require(sig == pairs[i], "unpaired shift")
+            elif split == "diagnosis":
+                require(sig == dev[i], "unpaired diagnostic")
             elif sig:
                 require(sig not in seen, "training or evaluation overlap")
                 seen.add(sig)
+                if p == "dev":
+                    dev[i] = sig
                 if p == "ordinary":
                     pairs[i] = sig
             else:

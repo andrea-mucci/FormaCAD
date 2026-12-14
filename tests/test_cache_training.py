@@ -7,7 +7,7 @@ import unittest
 
 import numpy as np
 
-from scripts import cache_training as cache, train_detail
+from scripts import cache_training as cache, train_detail, train_specialist
 
 
 class CachedTraining(unittest.TestCase):
@@ -63,6 +63,13 @@ class CachedTraining(unittest.TestCase):
             cached = train_detail.Batches(source, stamps, *args, cache_dir=output)[0]
             portable_digest, portable_stamps = cache.binding(output, output, 64, True)
             self.assertEqual(portable_digest, expected)
+            choices = np.arange(64) % 2
+            # The specialist consumes a portable cache whose original host stamp
+            # need not exist on this machine. Both content hashes are required.
+            sample = train_specialist.read_shard(root, 0, False, digest.hex(), choices)
+            np.testing.assert_array_equal(sample["depth_mm"], depth[np.arange(64), choices])
+            with self.assertRaises(ValueError):
+                train_specialist.read_shard(root, 0, False, "0" * 64, choices)
             portable = train_detail.Batches(output, portable_stamps, *args, cache_dir=output)[0]
             self.assertEqual(portable[1:], cached[1:])
             for a, b in zip(portable[0], cached[0], strict=True):
@@ -80,6 +87,8 @@ class CachedTraining(unittest.TestCase):
                 cache.binding(source, output, 64, True)
             with self.assertRaises(ValueError):
                 cache.load(source, output, 0, stamps[0], np.zeros(64, dtype=int))
+            with self.assertRaises(ValueError):
+                train_specialist.read_shard(root, 0, False, digest.hex(), choices)
             target.write_bytes(content)
             with raw.open("ab") as stream:
                 stream.write(b"x")
