@@ -1,5 +1,13 @@
 # FormaCAD
 
+**[Gen-63 results and reproduction](GEN63.md)** · [Audit status](AUDIT_STATUS.md)
+
+On 1,000 new synthetic designs shared across three seeds per family, T1 completed 55.43% of attempts after fitting and edits. P2 completed 53.33%. A second, higher-resolution scan improved T1 completion to 56.60% in a separate experiment. Seven of the nine T1 drafts returned on the unsupported mouth panel failed the surface check. Keep every draft under human review.
+
+**[Gen-62 results and reproduction](GEN62.md)**
+
+Three P2 models shared one return policy. The high fraction of ordinary returns passing the surface check did not carry over to unfamiliar openings. The initial T1 result used a single seed and a different policy.
+
 **[Gen-61 results and reproduction](GEN61.md)** · [Audit status](AUDIT_STATUS.md)
 
 After fitting and gated edits, three stored 5.77M-parameter models produced complete editable programs for 51.35–53.20% of the same 2,000 synthetic designs. A finer proposal grid missed its small-opening recall target on development. The eight new pocket and hole classes still produced 13–17 wrong returns per 160 attempts. Keep these drafts under human review.

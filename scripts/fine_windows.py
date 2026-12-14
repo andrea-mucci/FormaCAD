@@ -15,6 +15,7 @@ import multiprocessing
 import os
 from pathlib import Path
 import time
+from typing import Callable, NamedTuple
 
 from numba import njit
 import numpy as np
@@ -32,24 +33,25 @@ ZOOM = 4
 
 
 @njit(cache=True)
-def _raster(triangles, pitch, views, starts, side):
+def _raster(triangles, pitch, views, starts, side, frame=512):
     """Both depth extrema in one barycentric pass per requested crop only."""
     depth = np.full((len(views), 2, side, side), -np.inf)
+    center = (frame - 1) / 2
     for k, view in enumerate(views):
         axis = view % 3
         i, j = (axis + 1) % 3, (axis + 2) % 3
         x0, y0 = starts[k]
         for tri in triangles:
-            x = tri[0, i] / pitch + 255.5 - x0
-            y = tri[0, j] / pitch + 255.5 - y0
-            x1 = tri[1, i] / pitch + 255.5 - x0
-            y1 = tri[1, j] / pitch + 255.5 - y0
-            x2 = tri[2, i] / pitch + 255.5 - x0
-            y2 = tri[2, j] / pitch + 255.5 - y0
+            x = tri[0, i] / pitch + center - x0
+            y = tri[0, j] / pitch + center - y0
+            x1 = tri[1, i] / pitch + center - x0
+            y1 = tri[1, j] / pitch + center - y0
+            x2 = tri[2, i] / pitch + center - x0
+            y2 = tri[2, j] / pitch + center - y0
             left = int(np.ceil(max(0.0, -x0, min(x, x1, x2))))
-            right = int(np.floor(min(side - 1, 511 - x0, max(x, x1, x2))))
+            right = int(np.floor(min(side - 1, frame - 1 - x0, max(x, x1, x2))))
             low = int(np.ceil(max(0.0, -y0, min(y, y1, y2))))
-            high = int(np.floor(min(side - 1, 511 - y0, max(y, y1, y2))))
+            high = int(np.floor(min(side - 1, frame - 1 - y0, max(y, y1, y2))))
             if right < left or high < low:
                 continue
             a, b, d, e = x1 - x, y1 - y, x2 - x, y2 - y
@@ -86,7 +88,7 @@ def render(mesh, obs, windows, *, pad=0):
     fine = (xy + 0.5) * ZOOM - 0.5
     starts = np.floor(fine).astype(np.int64) - 15 - pad
     views = np.asarray([w.view for w in windows])
-    depth = _raster(triangles - obs["center_mm"], pitch, views, starts, SIDE + 2 * pad)
+    depth = _raster(triangles - obs["center_mm"], pitch, views, starts, SIDE + 2 * pad, 512)
     depth[views >= 3] = depth[views >= 3, ::-1]
     mask = np.isfinite(depth)
     depth[~mask] = 0
@@ -175,8 +177,14 @@ def acquire(mesh, obs, windows, *, seed, sigma, dropout, condition="ordinary"):
         _expose(rays, valid, rng, pitch, sigma, dropout, condition)
     if pad:
         depth, mask = [arr[..., pad:-pad, pad:-pad] for arr in (depth, mask)]
+    return _normalize(depth, mask, meta, pitch), meta
+
+
+def _normalize(depth, mask, meta, pitch, *, samples_per_pixel=1):
+    """Pitch, centre offset and span use the same pixel units throughout."""
     # Same ring normalization and lower median convention as specialist.native.
-    y, x = np.indices((SIDE, SIDE)) - 15.5
+    side = depth.shape[-1]
+    y, x = (np.indices((side, side)) - (side - 1) / 2) / samples_per_pixel
     for pair, valid, (dx, dy, span) in zip(depth, mask, meta, strict=True):
         outside = (x - dx) ** 2 + (y - dy) ** 2 > (span / 2) ** 2
         for rays, seen in zip(pair, valid, strict=True):
@@ -187,8 +195,7 @@ def acquire(mesh, obs, windows, *, seed, sigma, dropout, condition="ordinary"):
                 middle = (len(support) - 1) // 2
                 baseline = np.partition(support, middle)[middle]
                 rays[seen] = (rays[seen] - baseline) / max(0.1, span * pitch)
-    image = np.stack((depth, mask), axis=2).reshape(-1, 4, SIDE, SIDE)
-    return image, meta
+    return np.stack((depth, mask), axis=2).reshape(-1, 4, side, side)
 
 
 @torch.inference_mode()
@@ -320,7 +327,22 @@ def _annotation(windows, labels):
     return window_examples.annotation_digest(dict(labels=labels, meta=meta))
 
 
-def _build(descriptor, settings):
+class Protocol(NamedTuple):
+    name: str
+    zoom: int
+    side: int
+    variant: str
+    channels: int
+    acquire: Callable
+    annotation: Callable
+    load: Callable
+
+
+# V3 reuses the V2 tensor layout and unchanged nine-class trainer.
+V3 = Protocol("V3", ZOOM, SIDE, "V2", 4, acquire, _annotation, specialist.load)
+
+
+def _build(descriptor, settings, protocol=V3):
     _, start, other, seed, owners, windows, labels, fingerprint = descriptor
     choices = np.random.default_rng([training.SEED, start, int(other)]).integers(
         2, size=training.SHARD
@@ -338,17 +360,16 @@ def _build(descriptor, settings):
         if not local:
             continue
         condition = "ordinary" if mode < 0.5 else "correlated" if mode < 0.75 else "patch"
-        image, meta = acquire(
+        image, meta = protocol.acquire(
             mesh, frame, local, seed=[seed, i], sigma=sigma, dropout=dropout, condition=condition
         )
         images.append(image)
         metadata.append(meta)
-    # Variant V3 uses the V2 tensor layout and unchanged nine-class trainer.
-    batch = dict(
-        V2=np.concatenate(images).astype("<f2"), meta=np.concatenate(metadata), labels=labels
-    )
+    pixels = np.concatenate(images).astype("<f2")
+    batch = {protocol.variant: pixels, "meta": np.concatenate(metadata), "labels": labels}
     require(
-        batch["V2"].shape == (len(labels), 4, SIDE, SIDE) and np.isfinite(batch["V2"]).all(),
+        pixels.shape == (len(labels), protocol.channels, protocol.side, protocol.side)
+        and np.isfinite(pixels).all(),
         "invalid fine rays",
     )
     proof = dict(
@@ -357,7 +378,7 @@ def _build(descriptor, settings):
         annotations=window_examples.annotation_digest(batch),
         settings=hashlib.sha256(settings.tobytes()).hexdigest(),
     )
-    require(proof["annotations"] == _annotation(windows, labels), "crop drift")
+    require(proof["annotations"] == protocol.annotation(windows, labels), "crop drift")
     if offsets:
         radial, ratio = np.array(offsets).T
         proof["projection"] = dict(
@@ -369,7 +390,7 @@ def _build(descriptor, settings):
     return batch, proof
 
 
-def _worker(job):
+def _worker(job, protocol=V3):
     directory, descriptor, settings = job
     number, *_, binding = descriptor
     path = directory / f"windows-{number:04d}.npz"
@@ -378,12 +399,15 @@ def _worker(job):
         proof = private_io.read_unique(receipt)
         require(
             proof["indices"] == binding
+            and proof.get("protocol", "V3") == protocol.name
             and proof["sha256"] == common.digest(path)
             and proof["settings"] == hashlib.sha256(settings.tobytes()).hexdigest(),
             "changed partial release",
         )
     else:
-        batch, proof = _build(descriptor, settings)
+        batch, proof = _build(descriptor, settings, protocol)
+        if protocol.name != "V3":
+            proof["protocol"] = protocol.name
         temp = path.with_suffix(".writing")
         with temp.open("wb") as stream:
             np.savez(stream, **batch)
@@ -402,10 +426,11 @@ def _warm():
         np.zeros(1, dtype=np.int64),
         np.zeros((1, 2), dtype=np.int64),
         SIDE,
+        512,
     )
 
 
-def prepare(root, path, workers):
+def prepare(root, path, workers, protocol=V3):
     """Fork CPU geometry workers before the controller first initializes CUDA."""
     folder = root / "specialist"
     cache = folder / "windows"
@@ -415,10 +440,13 @@ def prepare(root, path, workers):
     totals, shards, proofs = Counter(), {}, []
 
     def jobs():
+        from functools import partial
+
+        make = partial(_worker, protocol=protocol)
         for descriptor in _descriptors(path):
             seed, labels = descriptor[3], descriptor[6]
             totals.update(specialist.CLASSES[k] for k in labels)
-            yield _worker, (cache, descriptor, _settings(seed, "cuda"))
+            yield make, (cache, descriptor, _settings(seed, "cuda"))
 
     _warm()
     with ProcessPoolExecutor(
@@ -442,10 +470,10 @@ def prepare(root, path, workers):
     )
     require(common.digest(path) == crops, "changed descriptors")
     summary = dict(
-        protocol="V3",
-        zoom=ZOOM,
-        side=SIDE,
-        layer_layout="V2",
+        protocol=protocol.name,
+        zoom=protocol.zoom,
+        side=protocol.side,
+        layer_layout=protocol.variant,
         designs=training.COUNT,
         other=training.OTHER,
         counts=dict(totals),
@@ -461,17 +489,17 @@ def prepare(root, path, workers):
     print("prepared", sum(totals.values()), round(summary["seconds"], 1), flush=True)
 
 
-def verify(root, path, *, trained=True):
+def verify(root, path, *, trained=True, protocol=V3):
     """Check all descriptor and annotation bindings without GPU, panels or training meshes."""
     folder = root / "specialist"
     release = folder / "windows.json"
     summary = private_io.read_unique(release)
     require(
         summary["crops"] == common.digest(path)
-        and summary["protocol"] == "V3"
-        and summary["layer_layout"] == "V2"
-        and summary["zoom"] == ZOOM
-        and summary["side"] == SIDE
+        and summary["protocol"] == protocol.name
+        and summary["layer_layout"] == protocol.variant
+        and summary["zoom"] == protocol.zoom
+        and summary["side"] == protocol.side
         and summary["designs"] == training.COUNT
         and summary["other"] == training.OTHER
         and summary["peak_bytes"] < 6_000_000_000,
@@ -481,7 +509,9 @@ def verify(root, path, *, trained=True):
     for desc, proof in zip(_descriptors(path), summary["proofs"], strict=True):
         number, _, _, _, _, windows, labels, binding = desc
         require(
-            binding == proof["indices"] and _annotation(windows, labels) == proof["annotations"],
+            binding == proof["indices"]
+            and proof.get("protocol", "V3") == protocol.name
+            and protocol.annotation(windows, labels) == proof["annotations"],
             "changed example order or annotations",
         )
         for field in ("settings", "lineage", "sha256"):
@@ -493,23 +523,31 @@ def verify(root, path, *, trained=True):
         "class counts or shard bindings differ",
     )
     if trained:
-        weights = folder / "V2.pt"
+        weights = folder / (protocol.variant + ".pt")
         record = torch.load(weights, map_location="cpu", weights_only=True)
-        report = private_io.read_unique(folder / "V2.json")
-        model = specialist.load(weights)
+        report = private_io.read_unique(weights.with_suffix(".json"))
+        model = protocol.load(weights)
         count = sum(p.numel() for p in model.parameters())
         n = sum(totals.values())
         require(
-            model.variant == "V2"
+            model.variant == protocol.variant
             and count == report["parameters"] <= 600_000
             and report["peak_bytes"] < 6_000_000_000
             and report["weights"] == common.digest(weights)
             and record["source"] == report["source"] == common.digest(release)
             and report["examples"] == n
             and report["updates"] == training.EPOCHS * ((n + training.BATCH - 1) // training.BATCH),
-            "wrong V3 training receipt",
+            f"wrong {protocol.name} training receipt",
         )
-    print("verified V3", len(shards), "shards", sum(totals.values()), "examples", flush=True)
+    print(
+        "verified",
+        protocol.name,
+        len(shards),
+        "shards",
+        sum(totals.values()),
+        "examples",
+        flush=True,
+    )
 
 
 def main():

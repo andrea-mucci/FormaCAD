@@ -1,4 +1,4 @@
-# Independent audit status through Gen-62
+# Independent audit status through Gen-63
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,26 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-63 project assessment pending independent review
+
+[Gen-63 results, paired intervals and denominators](GEN63.md). Claude’s last independent assessment here covers Gen-61 at `47ff98e`. The project reran six checkpoints under one fixed policy on fresh synthetic panels. This update records the project’s findings. The overall audit remains open.
+
+**F-36 open, T1 replication completed.** T1 completed 1,663/3,000 ordinary attempts after fitting and edits against P2’s 1,600/3,000. The paired difference was +2.10 percentage points [0.70, 3.50] with the six seeds fixed. The two new T1 seeds completed 557 and 552 of 1,000 designs. Native T1 assigned the right type to 1,082/1,566 openings spanning 4–8 px. The advantage over P2 was +1.34 points [−0.87, 3.68]. Two of three T1 seeds met the small-design exactness target. None met the type target. Narrow and wide rescans reached 71.26% and 70.50% type accuracy respectively, below 72%. Rescans require another observation. The continuation test in Rule 9 remains untested.
+
+**F-44 partly addressed on ordinary designs, open under shifts.** On the same T1 drafts, legacy verification retained 1,095/1,663 complete programs. The dropout-aware check retained 1,425. Adding the guard retained 1,362. All six seeds met the ordinary M2 and M5 thresholds with the guard. On T1’s paired shift designs, correlated noise reduced verification to 69/174 complete programs and tilt to 0/93. Patch dropout caused 10 surface failures in 115 returns. A surface pass cannot certify the operation sequence.
+
+**F-21 open.** On the mouth panel the guard reduced wrong returns from 13 to 7 per 480 attempts for each family. Of the few returned drafts, 7/9 T1 and 7/10 P2 failed the surface check. Failures were concentrated in rounded rectangular pockets and cone-bottom counterbores. P2 seed 6003 exceeded the per-attempt limit at 4/160. On near-grammar shapes T1 had 4 failures in 134 returns. Only two of six prior scope panels were retested.
+
+**F-45 addressed for this comparison.** Both families and all six checkpoints used the same Gen-62 T1 development policy and the same three verifier controls. The three routing decisions preceded grading of the final draft. We did not recalibrate the policy per seed. The original T1 contributed to policy development, so calibration may still favor it.
+
+**F-22 partly addressed.** Each seed retained at least 75% of ordinary continuous completions under correlated noise and patch dropout. On 100 paired designs across three T1 seeds, tilt reduced continuous completions to 93 and erosion to 116 against 179 ordinary. Two P2 seeds missed the 98% raw execution threshold on the 1,000-design test.
+
+**F-33 unchanged.** All seeds used the through-hole outline restart and a shared edit rule. The experiment did not isolate the effect of any individual numerical adjustment.
+
+**F-46 open.** One local interruption counted as a failed fit. All 10,680 predictions and fits and 12,000 secondary probes were accounted for. A separate recount matched 865 point-estimate cells. The local CPU still reached 100 °C with p95 at 98 °C. All new training ran on one temporary RunPod GPU. Observed spend was $2.90 and the console showed zero resources and $0.00/hour after termination.
+
+**Other findings unchanged.** F-37 remains closed. The Gen-61 resolutions of F-39, F-40, F-41, F-42 and F-43 stand. F-01–F-19, F-20 and F-24 retain their previous dispositions. No new evidence was collected on real parts, language or a unified CAD system.
 
 ## Gen-62 project assessment pending independent review
 

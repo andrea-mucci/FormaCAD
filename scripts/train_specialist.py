@@ -267,11 +267,12 @@ def prepare(root):
     print(summary, flush=True)
 
 
-def arrays(folder, variant):
+def arrays(folder, variant, shape=None):
     """Load a single variant into host RAM. Every shuffled epoch sees the same examples."""
     source = common.read_unique(folder / "windows.json")
     n = sum(source["counts"].values())
-    shape = (3, 24, 24) if variant == "V1" else (4, 32, 32)
+    if shape is None:
+        shape = (3, 24, 24) if variant == "V1" else (4, 32, 32)
     images = np.empty((n, *shape), dtype=np.float16)
     labels = np.empty(n, dtype=np.int64)
     meta = np.empty((n, 3), dtype=np.float32)
@@ -318,15 +319,17 @@ def verify_release(folder, variant, report):
         )
 
 
-def train(root, variant):
+def train(root, variant, *, shape=None, factory=specialist.Specialist, restore=specialist.load):
+    if variant == "V4":
+        require(bool(os.environ.get("RUNPOD_POD_ID")), "V4 training requires a temporary Pod")
     started = time.monotonic()
     folder = root / "specialist"
     stem = folder / variant
     require(not stem.with_suffix(".pt").exists(), "already trained")
     torch.manual_seed(SEED)
     rng = np.random.default_rng(SEED)
-    images, labels, meta = arrays(folder, variant)
-    model = specialist.Specialist(variant).cuda().train()
+    images, labels, meta = arrays(folder, variant, shape)
+    model = factory(variant).cuda().train()
     parameters = sum(p.numel() for p in model.parameters())
     require(parameters <= 600_000, "oversize specialist")
     optimizer = torch.optim.AdamW(model.parameters(), weight_decay=0.01)
@@ -350,7 +353,7 @@ def train(root, variant):
             selected = order[start : start + BATCH]
             x = torch.from_numpy(images[selected]).cuda()
             y = torch.from_numpy(labels[selected]).cuda()
-            info = torch.from_numpy(meta[selected]).cuda() if variant == "V2" else None
+            info = torch.from_numpy(meta[selected]).cuda() if variant != "V1" else None
             updates += 1
             optimizer.param_groups[0]["lr"] = train_detail.cosine_rate(updates, steps, 0.002)
             optimizer.zero_grad(set_to_none=True)
@@ -383,7 +386,7 @@ def train(root, variant):
         source=common.digest(folder / "windows.json"),
     )
     train_decoders._save(stem.with_suffix(".pt"), record)
-    restored = specialist.load(stem.with_suffix(".pt"))
+    restored = restore(stem.with_suffix(".pt"))
     require(
         all(torch.equal(t, restored.state_dict()[k]) for k, t in record["weights"].items()),
         "weight mismatch",
