@@ -1,5 +1,11 @@
 # FormaCAD
 
+**[Gen-64 results and reproduction](GEN64.md)** · [Audit status](AUDIT_STATUS.md) · [Proposed architecture and roadmap](DESIGN_ARCHITECTURE.md)
+
+FormaCAD currently reconstructs editable single-part CAD drafts from six synthetic depth views. On 1,000 new designs with three fixed T1 checkpoints, one optional high-resolution rescan raised completion after fitting and edits from 53.13% to 53.70%. It used 79.5% fewer additional windows than rescanning every opening. The stricter verifier missed every returned keyhole error. Keep drafts under human review.
+
+The [design roadmap](DESIGN_ARCHITECTURE.md) covers generation from text alone, curved industrial parts, mating components and patterned vessels. The earlier language prototypes and today’s reconstruction model remain separate.
+
 **[Gen-63 results and reproduction](GEN63.md)** · [Audit status](AUDIT_STATUS.md)
 
 On 1,000 new synthetic designs shared across three seeds per family, T1 completed 55.43% of attempts after fitting and edits. P2 completed 53.33%. A second, higher-resolution scan improved T1 completion to 56.60% in a separate experiment. Seven of the nine T1 drafts returned on the unsupported mouth panel failed the surface check. Keep every draft under human review.

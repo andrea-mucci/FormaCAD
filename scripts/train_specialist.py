@@ -320,8 +320,8 @@ def verify_release(folder, variant, report):
 
 
 def train(root, variant, *, shape=None, factory=specialist.Specialist, restore=specialist.load):
-    if variant == "V4":
-        require(bool(os.environ.get("RUNPOD_POD_ID")), "V4 training requires a temporary Pod")
+    if variant in ("V4", "V5"):
+        require(bool(os.environ.get("RUNPOD_POD_ID")), "rescan training requires a temporary Pod")
     started = time.monotonic()
     folder = root / "specialist"
     stem = folder / variant
@@ -358,7 +358,7 @@ def train(root, variant, *, shape=None, factory=specialist.Specialist, restore=s
             optimizer.param_groups[0]["lr"] = train_detail.cosine_rate(updates, steps, 0.002)
             optimizer.zero_grad(set_to_none=True)
             logits = model(x, info)
-            loss = F.cross_entropy(logits, y)
+            loss = model.loss(logits, y, info) if variant == "V5" else F.cross_entropy(logits, y)
             loss.backward()
             optimizer.step()
             loss_sum += loss.detach() * len(selected)
@@ -385,16 +385,21 @@ def train(root, variant, *, shape=None, factory=specialist.Specialist, restore=s
         weights=model.cpu().state_dict(),
         source=common.digest(folder / "windows.json"),
     )
+    if variant == "V5":
+        record["objective"] = model.objective
     train_decoders._save(stem.with_suffix(".pt"), record)
     restored = restore(stem.with_suffix(".pt"))
     require(
         all(torch.equal(t, restored.state_dict()[k]) for k, t in record["weights"].items()),
         "weight mismatch",
     )
+    # V5 uses the same half-pitch images as V4. Keep the V4 hash prefix so
+    # the complete ordered arrays can be compared after discarding the worker.
+    digest_variant = "V4" if variant == "V5" else variant
     summary = dict(
         parameters=parameters,
         examples=len(labels),
-        examples_sha256=example_digest(variant, images, labels, meta),
+        examples_sha256=example_digest(digest_variant, images, labels, meta),
         updates=updates,
         peak_bytes=peak,
         cooling_seconds=cooldown,
@@ -405,6 +410,8 @@ def train(root, variant, *, shape=None, factory=specialist.Specialist, restore=s
         train_seconds=time.monotonic() - training_seconds,
         seconds=time.monotonic() - started,
     )
+    if variant == "V5":
+        summary.update(objective=record["objective"], digest_variant=digest_variant)
     common.freeze(stem.with_suffix(".json"), summary)
 
 

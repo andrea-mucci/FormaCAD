@@ -1,4 +1,4 @@
-# Independent audit status through Gen-63
+# Independent audit status through Gen-64
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,26 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-64 project assessment pending independent review
+
+[Gen-64 results, paired intervals and denominators](GEN64.md). Claude’s independent assessment below still refers to Gen-61 at `47ff98e`. This project assessment covers three fixed T1 checkpoints, one new high-resolution classifier, at most one targeted observation per attempt and two verification rules. The audit remains open.
+
+**F-36 open.** Selective V5 completed 1,611/3,000 ordinary attempts after fitting and edits against native V2’s 1,594. The paired change was +0.57 points [+0.23, +0.93]. It used 2,046 of 9,979 possible additional windows. Type recognition on 4–8 px openings rose from 1,020 to 1,046 out of 1,530, including 181/423 correct steps. V4 on the identical selected exposure also got 1,046 right. Training sensors differed between V4 and V5. No seed reached M1 or either M4 threshold. Rule 9 remains untested.
+
+**F-44 open.** Neither rule met the 85% typed completion requirement among selective returns on any seed. Guard verification retained 1,328/1,611 complete programs. The added veto retained 1,293 and reduced M5 passes from three seeds to one. It withheld 22 complete ordinary returns to avert one surface failure. Under patch loss, it withheld 47 complete returns to avert one surface failure. Correlated noise and tilt still reduced verification to 29/144 and 0/81 complete programs. Keep the veto experimental.
+
+**F-21 open.** On the balanced mouth subset the selective guard allowed four surface failures among eight returns. The additional veto left four returns with no surface failures in 480 attempts. On the enriched panel, which includes that subset, failures fell from 22/31 returns to 6/10. Each seed met the 2% per-attempt limit on the enriched panel with the veto. Each failed it on near-grammar shapes with three wrong returns in 120 attempts. All nine returned keyholes failed. Only two historical scope panels were tested.
+
+**F-45 addressed for this comparison.** The three T1 seeds shared the same Gen-62 development policy and fixed verifier rules. The rescan decision preceded acquisition and final grades. No threshold was selected on these results. The original seed contributed to earlier policy development. Failure on the typed return threshold warrants new development evidence.
+
+**F-22 partly addressed.** Each seed met both M6 targets. Across the 100 paired designs and three checkpoints, continuous completion fell from 136 ordinary to 85 eroded and 79 tilted. A second observation still assumes registration. No real sensor trial was conducted.
+
+**F-33 unchanged.** All arms shared the same continuous fit and through-hole outline restart. No independent solver change was tested.
+
+**F-46 open.** All 5,940 predictions, fits and scores were accounted for, with zero interruptions. A separate recount checked 384 entries and 12 paired intervals. Thermal pauses did not prevent the CPU from reaching 100 °C with p95 at 98 °C. All new training ran on RunPod. The displayed balance fell by $0.87 and the console showed zero resources at $0.00/hour after shutdown.
+
+**Other findings unchanged.** The [architecture roadmap](DESIGN_ARCHITECTURE.md) proposes text-only generation, assemblies and ornamentation. Those capabilities have no new benchmark evidence. The Gen-63 dispositions of other findings stand.
 
 ## Gen-63 project assessment pending independent review
 
