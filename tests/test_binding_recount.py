@@ -161,3 +161,25 @@ class BindingRecountTests(unittest.TestCase):
         self.assertIn("f · Gen-68 | 500 at 3.00%", report)
         self.assertEqual(report.count("1/2, 1, 0"), 6)
         self.assertIn("e · Gen-66", audit.dimension_tables(stats))
+
+    def test_relation_tables_separate_raw_and_voted_denominators(self):
+        arms = {}
+        for arm in study.RELATION_ARMS:
+            n = 6 if arm in {"previous", "network"} else 2
+            counts = dict(n=n, bound=1, exact=1, mae=0.0)
+            arms[arm] = dict(fields=dict(length=counts))
+        group = dict(tokens=100, unknown=3, prior_tokens=100, prior_unknown=4, arms=arms)
+        stats = dict(complete=group, vocab=[400, 500])
+        report = audit.dimension_tables(stats, relations=True)
+        tables = [block for block in report.split("\n\n") if block.startswith("|")]
+        self.assertEqual(len(tables), 2)
+        for table in tables:
+            rows = table.splitlines()[2:]
+            self.assertEqual([row[2] for row in rows], list("abcdef"))
+        raw, votes = tables
+        self.assertIn("e · Gen-68 | 400 at 4.00% | 1/6", raw)
+        self.assertIn("f · Gen-69 | 500 at 3.00% | 1/6", raw)
+        self.assertIn("e · Gen-68 vote | 400 at 4.00% | 1/2", votes)
+        self.assertIn("f · Gen-69 vote | 500 at 3.00% | 1/2", votes)
+        self.assertIn("b · Direction retrieval", votes)
+        self.assertIn("c · Fit + direction retrieval", votes)

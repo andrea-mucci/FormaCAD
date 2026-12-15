@@ -252,6 +252,8 @@ Each row combines complete and must-ask cases. Correct drafts exclude correct re
 
 The first ratio counts exact values against every required value on the 192 fresh complete requests. Bound counts require a matching operation list. Mean absolute error is conditional on binding. Lengths use millimetres, angles use degrees and counts are unitless. Withholding difficult fields can reduce the conditional mean. The graph convention for clearance is diametral for shafts and rings and radial for saucers. Both generation rows without a voting label represent raw attempts.
 
+#### Raw predictions and original controls
+
 | Text method | Vocabulary at unknown rate | bore · exact, bound, MAE | clearance · exact, bound, MAE | depth · exact, bound, MAE |
 | --- | ---: | ---: | ---: | ---: |
 | a · Fixed graph | 494 at 1.33% | 0/60, 0, — | 0/144, 0, — | 0/12, 0, — |
@@ -260,9 +262,6 @@ The first ratio counts exact values against every required value on the 192 fres
 | d · Rule parser | 494 at 1.33% | 0/60, 0, — | 0/144, 0, — | 3/12, 3, 0 |
 | e · Gen-68 | 457 at 1.39% | 170/180, 170, 0 | 360/432, 360, 0 | 36/36, 36, 0 |
 | f · Gen-69 | 494 at 1.33% | 178/180, 178, 0 | 408/432, 408, 0 | 35/36, 35, 0 |
-| g · Direction retrieval | 494 at 1.33% | 31/60, 35, 2.85 | 30/144, 71, 2.318 | 9/12, 10, 2.4 |
-| h · Fit + direction retrieval | 494 at 1.33% | 31/60, 34, 2.058 | 58/144, 58, 0 | 9/12, 10, 2.4 |
-| i · Gen-69 vote | 494 at 1.33% | 11/60, 11, 0 | 21/144, 21, 0 | 5/12, 5, 0 |
 
 | Text method | Vocabulary at unknown rate | diameter · exact, bound, MAE | drains · exact, bound, MAE | flange · exact, bound, MAE |
 | --- | ---: | ---: | ---: | ---: |
@@ -272,9 +271,6 @@ The first ratio counts exact values against every required value on the 192 fres
 | d · Rule parser | 494 at 1.33% | 3/180, 3, 0 | 0/24, 0, — | 0/96, 0, — |
 | e · Gen-68 | 457 at 1.39% | 454/540, 454, 0 | 62/72, 62, 0 | 216/288, 216, 0 |
 | f · Gen-69 | 494 at 1.33% | 513/540, 513, 0 | 70/72, 70, 0 | 264/288, 264, 0 |
-| g · Direction retrieval | 494 at 1.33% | 84/180, 95, 2.162 | 4/24, 4, 0 | 28/96, 38, 1.069 |
-| h · Fit + direction retrieval | 494 at 1.33% | 79/180, 82, 0.4487 | 4/24, 4, 0 | 28/96, 30, 0.1233 |
-| i · Gen-69 vote | 494 at 1.33% | 26/180, 26, 0 | 0/24, 0, — | 12/96, 12, 0 |
 
 | Text method | Vocabulary at unknown rate | floor · exact, bound, MAE | height · exact, bound, MAE | inset · exact, bound, MAE |
 | --- | ---: | ---: | ---: | ---: |
@@ -284,9 +280,6 @@ The first ratio counts exact values against every required value on the 192 fres
 | d · Rule parser | 494 at 1.33% | 0/48, 0, — | 0/168, 0, — | 0/12, 0, — |
 | e · Gen-68 | 457 at 1.39% | 128/144, 130, 0.02 | 418/504, 418, 0 | 36/36, 36, 0 |
 | f · Gen-69 | 494 at 1.33% | 142/144, 142, 0 | 478/504, 478, 0 | 36/36, 36, 0 |
-| g · Direction retrieval | 494 at 1.33% | 26/48, 26, 0 | 70/168, 85, 6.435 | 9/12, 10, 0.8 |
-| h · Fit + direction retrieval | 494 at 1.33% | 22/48, 22, 0 | 65/168, 72, 3.469 | 9/12, 10, 0.8 |
-| i · Gen-69 vote | 494 at 1.33% | 0/48, 0, — | 21/168, 21, 0 | 2/12, 2, 0 |
 
 | Text method | Vocabulary at unknown rate | length · exact, bound, MAE | ribs · exact, bound, MAE | shell · exact, bound, MAE |
 | --- | ---: | ---: | ---: | ---: |
@@ -296,9 +289,6 @@ The first ratio counts exact values against every required value on the 192 fres
 | d · Rule parser | 494 at 1.33% | 7/120, 7, 0 | 0/24, 0, — | 0/96, 0, — |
 | e · Gen-68 | 457 at 1.39% | 280/360, 288, 1.083 | 62/72, 62, 0 | 212/288, 216, 1.241 |
 | f · Gen-69 | 494 at 1.33% | 335/360, 335, 0 | 72/72, 72, 0 | 262/288, 264, 0.536 |
-| g · Direction retrieval | 494 at 1.33% | 52/120, 58, 11.53 | 10/24, 10, 0 | 34/96, 38, 4.189 |
-| h · Fit + direction retrieval | 494 at 1.33% | 48/120, 50, 5.085 | 6/24, 6, 0 | 30/96, 30, 0 |
-| i · Gen-69 vote | 494 at 1.33% | 24/120, 24, 0 | 0/24, 0, — | 12/96, 12, 0 |
 
 | Text method | Vocabulary at unknown rate | span · exact, bound, MAE | thickness · exact, bound, MAE | tolerance · exact, bound, MAE |
 | --- | ---: | ---: | ---: | ---: |
@@ -308,9 +298,6 @@ The first ratio counts exact values against every required value on the 192 fres
 | d · Rule parser | 494 at 1.33% | 0/96, 0, — | 7/24, 7, 0 | 0/120, 0, — |
 | e · Gen-68 | 457 at 1.39% | 204/288, 216, 2.685 | 72/72, 72, 0 | 288/360, 288, 0 |
 | f · Gen-69 | 494 at 1.33% | 262/288, 264, 0.536 | 71/72, 71, 0 | 336/360, 336, 0 |
-| g · Direction retrieval | 494 at 1.33% | 28/96, 38, 15.21 | 18/24, 20, 10.8 | 53/120, 59, 0.7342 |
-| h · Fit + direction retrieval | 494 at 1.33% | 26/96, 30, 6.8 | 18/24, 20, 10.8 | 48/120, 50, 0.8392 |
-| i · Gen-69 vote | 494 at 1.33% | 12/96, 12, 0 | 12/24, 12, 0 | 21/120, 21, 0 |
 
 | Text method | Vocabulary at unknown rate | twist · exact, bound, MAE | wall · exact, bound, MAE | width · exact, bound, MAE |
 | --- | ---: | ---: | ---: | ---: |
@@ -320,9 +307,62 @@ The first ratio counts exact values against every required value on the 192 fres
 | d · Rule parser | 494 at 1.33% | 0/24, 0, — | 0/168, 0, — | 7/24, 7, 0 |
 | e · Gen-68 | 457 at 1.39% | 62/72, 62, 0 | 416/504, 418, 0.00622 | 72/72, 72, 0 |
 | f · Gen-69 | 494 at 1.33% | 72/72, 72, 0 | 478/504, 478, 0 | 71/72, 71, 0 |
-| g · Direction retrieval | 494 at 1.33% | 10/24, 10, 0 | 71/168, 85, 5.719 | 19/24, 20, 1.66 |
-| h · Fit + direction retrieval | 494 at 1.33% | 6/24, 6, 0 | 70/168, 72, 0.05139 | 19/24, 20, 1.66 |
-| i · Gen-69 vote | 494 at 1.33% | 0/24, 0, — | 21/168, 21, 0 | 12/24, 12, 0 |
+
+#### Voted drafts and controls for fit and direction
+
+| Text method | Vocabulary at unknown rate | bore · exact, bound, MAE | clearance · exact, bound, MAE | depth · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Aligned retrieval | 494 at 1.33% | 31/60, 35, 2.85 | 30/144, 71, 2.318 | 9/12, 10, 2.4 |
+| b · Direction retrieval | 494 at 1.33% | 31/60, 35, 2.85 | 30/144, 71, 2.318 | 9/12, 10, 2.4 |
+| c · Fit + direction retrieval | 494 at 1.33% | 31/60, 34, 2.058 | 58/144, 58, 0 | 9/12, 10, 2.4 |
+| d · Rule parser | 494 at 1.33% | 0/60, 0, — | 0/144, 0, — | 3/12, 3, 0 |
+| e · Gen-68 vote | 457 at 1.39% | 20/60, 20, 0 | 32/144, 32, 0 | 8/12, 8, 0 |
+| f · Gen-69 vote | 494 at 1.33% | 11/60, 11, 0 | 21/144, 21, 0 | 5/12, 5, 0 |
+
+| Text method | Vocabulary at unknown rate | diameter · exact, bound, MAE | drains · exact, bound, MAE | flange · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Aligned retrieval | 494 at 1.33% | 84/180, 95, 2.162 | 4/24, 4, 0 | 28/96, 38, 1.069 |
+| b · Direction retrieval | 494 at 1.33% | 84/180, 95, 2.162 | 4/24, 4, 0 | 28/96, 38, 1.069 |
+| c · Fit + direction retrieval | 494 at 1.33% | 79/180, 82, 0.4487 | 4/24, 4, 0 | 28/96, 30, 0.1233 |
+| d · Rule parser | 494 at 1.33% | 3/180, 3, 0 | 0/24, 0, — | 0/96, 0, — |
+| e · Gen-68 vote | 457 at 1.39% | 44/180, 44, 0 | 4/24, 4, 0 | 10/96, 10, 0 |
+| f · Gen-69 vote | 494 at 1.33% | 26/180, 26, 0 | 0/24, 0, — | 12/96, 12, 0 |
+
+| Text method | Vocabulary at unknown rate | floor · exact, bound, MAE | height · exact, bound, MAE | inset · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Aligned retrieval | 494 at 1.33% | 26/48, 26, 0 | 70/168, 85, 6.435 | 9/12, 10, 0.8 |
+| b · Direction retrieval | 494 at 1.33% | 26/48, 26, 0 | 70/168, 85, 6.435 | 9/12, 10, 0.8 |
+| c · Fit + direction retrieval | 494 at 1.33% | 22/48, 22, 0 | 65/168, 72, 3.469 | 9/12, 10, 0.8 |
+| d · Rule parser | 494 at 1.33% | 0/48, 0, — | 0/168, 0, — | 0/12, 0, — |
+| e · Gen-68 vote | 457 at 1.39% | 16/48, 16, 0 | 36/168, 36, 0 | 6/12, 6, 0 |
+| f · Gen-69 vote | 494 at 1.33% | 0/48, 0, — | 21/168, 21, 0 | 2/12, 2, 0 |
+
+| Text method | Vocabulary at unknown rate | length · exact, bound, MAE | ribs · exact, bound, MAE | shell · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Aligned retrieval | 494 at 1.33% | 52/120, 58, 11.53 | 10/24, 10, 0 | 34/96, 38, 4.189 |
+| b · Direction retrieval | 494 at 1.33% | 52/120, 58, 11.53 | 10/24, 10, 0 | 34/96, 38, 4.189 |
+| c · Fit + direction retrieval | 494 at 1.33% | 48/120, 50, 5.085 | 6/24, 6, 0 | 30/96, 30, 0 |
+| d · Rule parser | 494 at 1.33% | 7/120, 7, 0 | 0/24, 0, — | 0/96, 0, — |
+| e · Gen-68 vote | 457 at 1.39% | 27/120, 27, 0 | 8/24, 8, 0 | 10/96, 10, 0 |
+| f · Gen-69 vote | 494 at 1.33% | 24/120, 24, 0 | 0/24, 0, — | 12/96, 12, 0 |
+
+| Text method | Vocabulary at unknown rate | span · exact, bound, MAE | thickness · exact, bound, MAE | tolerance · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Aligned retrieval | 494 at 1.33% | 28/96, 38, 15.21 | 18/24, 20, 10.8 | 53/120, 59, 0.7342 |
+| b · Direction retrieval | 494 at 1.33% | 28/96, 38, 15.21 | 18/24, 20, 10.8 | 53/120, 59, 0.7342 |
+| c · Fit + direction retrieval | 494 at 1.33% | 26/96, 30, 6.8 | 18/24, 20, 10.8 | 48/120, 50, 0.8392 |
+| d · Rule parser | 494 at 1.33% | 0/96, 0, — | 7/24, 7, 0 | 0/120, 0, — |
+| e · Gen-68 vote | 457 at 1.39% | 10/96, 10, 0 | 17/24, 17, 0 | 20/120, 20, 0 |
+| f · Gen-69 vote | 494 at 1.33% | 12/96, 12, 0 | 12/24, 12, 0 | 21/120, 21, 0 |
+
+| Text method | Vocabulary at unknown rate | twist · exact, bound, MAE | wall · exact, bound, MAE | width · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Aligned retrieval | 494 at 1.33% | 6/24, 10, 57.2 | 71/168, 85, 5.719 | 19/24, 20, 1.66 |
+| b · Direction retrieval | 494 at 1.33% | 10/24, 10, 0 | 71/168, 85, 5.719 | 19/24, 20, 1.66 |
+| c · Fit + direction retrieval | 494 at 1.33% | 6/24, 6, 0 | 70/168, 72, 0.05139 | 19/24, 20, 1.66 |
+| d · Rule parser | 494 at 1.33% | 0/24, 0, — | 0/168, 0, — | 7/24, 7, 0 |
+| e · Gen-68 vote | 457 at 1.39% | 8/24, 8, 0 | 36/168, 36, 0 | 17/24, 17, 0 |
+| f · Gen-69 vote | 494 at 1.33% | 0/24, 0, — | 21/168, 21, 0 | 12/24, 12, 0 |
 
 ## Reproduction
 

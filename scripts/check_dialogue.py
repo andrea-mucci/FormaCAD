@@ -444,21 +444,34 @@ def recount(root, previous, models, *, bindings=False, relations=False):
 
 def dimension_tables(stats, *, bindings=False, relations=False):
     """Markdown field tables over fresh complete requests only."""
+    if relations:
+        raw = {**_METHODS, "previous": "Gen-68", "network": "Gen-69"}
+        votes = {
+            "transfer": _METHODS["transfer"],
+            "directed": "Direction retrieval",
+            "converted": "Fit + direction retrieval",
+            "parser": _METHODS["parser"],
+            "previous_consensus": "Gen-68 vote",
+            "consensus": "Gen-69 vote",
+        }
+        return "\n\n".join(
+            (
+                "#### Raw predictions and original controls",
+                _dimension_ladder(stats, raw),
+                "#### Voted drafts and controls for fit and direction",
+                _dimension_ladder(stats, votes),
+            )
+        )
+    methods = _METHODS
+    if bindings:
+        methods = {**methods, "previous": "Gen-67", "network": "Gen-68"}
+    return _dimension_ladder(stats, methods)
+
+
+def _dimension_ladder(stats, methods):
     group = stats["complete"]
     arms = group["arms"]
     names = sorted(arms["network"]["fields"])
-    methods = _METHODS
-    if relations:
-        methods = {
-            **methods,
-            "previous": "Gen-68",
-            "network": "Gen-69",
-            "directed": "Direction retrieval",
-            "converted": "Fit + direction retrieval",
-            "consensus": "Gen-69 vote",
-        }
-    elif bindings:
-        methods = {**methods, "previous": "Gen-67", "network": "Gen-68"}
     tables = []
     for start in range(0, len(names), 3):
         fields = names[start : start + 3]
@@ -467,8 +480,8 @@ def dimension_tables(stats, *, bindings=False, relations=False):
             + [f"{k} · exact, bound, MAE" for k in fields]
         ]
         rows.append(["---"] + ["---:"] * (len(fields) + 1))
-        for rung, (arm, label) in zip("abcdefghi"[: len(methods)], methods.items(), strict=True):
-            prior = arm == "previous"
+        for rung, (arm, label) in zip("abcdef", methods.items(), strict=True):
+            prior = arm in {"previous", "previous_consensus"}
             prefix = "prior_" if prior else ""
             rate = group[prefix + "unknown"] / group[prefix + "tokens"]
             values = [f"{rung} · {label}", f"{stats['vocab'][0 if prior else 1]} at {rate:.2%}"]
