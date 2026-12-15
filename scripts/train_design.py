@@ -96,7 +96,7 @@ def _schema(receipt, extended):
     if receipt.get("bindings"):
         if not extended:
             raise ValueError("binding checkpoints require the assembly grammar")
-        return text.BINDING_SCHEMA
+        return text.RELATION_SCHEMA if receipt.get("relations") else text.BINDING_SCHEMA
     if receipt.get("clauses"):
         if not extended:
             raise ValueError("clause checkpoints require the assembly grammar")
@@ -119,7 +119,10 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
     torch.cuda.reset_peak_memory_stats()
     count = receipt["count"]
     model = text.Designer(
-        len(receipt["vocab"]), extended=extended, bindings=receipt.get("bindings", False)
+        len(receipt["vocab"]),
+        extended=extended,
+        bindings=receipt.get("bindings", False),
+        relations=receipt.get("relations", False),
     ).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0007, weight_decay=0.01, fused=True)
     total = schedule(count)["updates"]
@@ -132,9 +135,7 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
     for epoch in range(EPOCHS):
         loss_sum = torch.zeros((), device="cuda")
         for index in torch.randperm(count, device="cuda").split(BATCH):
-            words, roles, operations, asked, *labels = (
-                t.index_select(0, index) for t in data
-            )
+            words, roles, operations, asked, *labels = (t.index_select(0, index) for t in data)
             if corrupt is not None:
                 words = corrupt(words)
             optimizer.zero_grad(set_to_none=True)

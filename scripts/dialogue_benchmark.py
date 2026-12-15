@@ -23,21 +23,55 @@ ARMS = (*assembly.ARMS, "consensus")
 DEV = 2520
 BINDING_DEV = DEV + 384
 BINDING_ARMS = (*ARMS, "previous_consensus")
+RELATION_DEV = BINDING_DEV + 384
+RELATION_ARMS = (*BINDING_ARMS, "directed", "converted", "no_owner", "no_issue")
 read = private_io.read_unique
 digest = train_design.digest
 
 
-def panel(*, bindings=False):
-    if bindings:
-        from formacad.eval import design_components
+def _boundary(bindings, relations):
+    return RELATION_DEV if relations else BINDING_DEV if bindings else DEV
+
+
+def _seeds(bindings, relations):
+    return (
+        consensus.RELATION_SEEDS
+        if relations
+        else consensus.BINDING_SEEDS
+        if bindings
+        else consensus.SEEDS
+    )
+
+
+def _prior_seeds(bindings, relations):
+    return (
+        consensus.BINDING_SEEDS
+        if relations
+        else consensus.SEEDS
+        if bindings
+        else train_assemblies.SEEDS
+    )
+
+
+def panel(*, bindings=False, relations=False):
+    if bindings or relations:
+        if relations:
+            from formacad.eval import design_pairs as challenge
+        else:
+            from formacad.eval import design_components as challenge
+        previous_label = "components" if relations else "dialogue"
 
         exposed = [
             assembly.Case(
-                "dialogue" if c.split == "fresh" else c.split, c.family, c.issue, c.text, c.target
+                previous_label if c.split == "fresh" else c.split,
+                c.family,
+                c.issue,
+                c.text,
+                c.target,
             )
-            for c in panel()
+            for c in panel(bindings=relations)
         ]
-        rows = design_components.records()
+        rows = challenge.records()
         for i, row in enumerate(rows):
             if row["pair"] != i // 2 or (row["target"] is None) != bool(i % 2):
                 raise ValueError("unmatched challenge")
@@ -49,13 +83,14 @@ def panel(*, bindings=False):
     ]
 
 
-def snapshot(models, *, bindings=False):
-    seeds = consensus.BINDING_SEEDS if bindings else consensus.SEEDS
+def snapshot(models, *, bindings=False, relations=False):
+    seeds = _seeds(bindings, relations)
     return {str(s): digest(models / f"{s}.pt") for s in seeds}
 
 
-def freeze(cases, models, previous, *, bindings=False):
-    boundary = BINDING_DEV if bindings else DEV
+def freeze(cases, models, previous, *, bindings=False, relations=False):
+    bindings = bindings or relations
+    boundary = _boundary(bindings, relations)
     if (
         len(cases) != boundary + 384
         or len(set(c.text for c in cases)) != len(cases)
@@ -100,6 +135,17 @@ def freeze(cases, models, previous, *, bindings=False):
             primary="consensus-previous_consensus",
             promotion=dict(minimum_per_seed_family=0.90, max_wrong=0, lower_change_above=0),
         )
+    if relations:
+        from formacad.data import design_relations as training
+        from formacad.eval import design_pairs
+        from formacad.inspect import design_relations as review
+
+        modules += (training, design_pairs, review)
+        extra["promotion"].update(
+            require_shaft_vote_gain=["dialogue", "components", "fresh"],
+            max_additional_raw_negative_errors=0,
+        )
+        extra["resampling"] = "stratified-by-family-within-swap-clusters"
     inputs = [
         [c.split, c.family, c.issue, c.text, c.target.to_dict() if c.target else None]
         for c in cases
@@ -110,13 +156,10 @@ def freeze(cases, models, previous, *, bindings=False):
         study=digest(Path(__file__)),
         development=boundary,
         **extra,
-        prior=[
-            digest(previous / f"{s}.pt")
-            for s in (consensus.SEEDS if bindings else train_assemblies.SEEDS)
-        ],
+        prior=[digest(previous / f"{s}.pt") for s in _prior_seeds(bindings, relations)],
         releases=[digest(p / "release.json") for p in (previous, models)],
         draws=bench.DRAWS,
-        seeds=list(consensus.BINDING_SEEDS if bindings else consensus.SEEDS),
+        seeds=list(_seeds(bindings, relations)),
         levels=list(consensus.LEVELS),
     )
 
@@ -128,8 +171,11 @@ def queries(cases, clauses=True, *, bindings=False):
     ]
 
 
-def controls(cases, prior, receipt, *, bindings=False):
-    items, encoded, regenerated = train_assemblies.release(clauses=not bindings, bindings=bindings)
+def controls(cases, prior, receipt, *, bindings=False, relations=False):
+    bindings = bindings or relations
+    items, encoded, regenerated = train_assemblies.release(
+        clauses=not bindings, bindings=bindings, relations=relations
+    )
     if regenerated != receipt:
         raise ValueError("changed synthetic release")
     texts = {c.text for c in cases}
@@ -140,11 +186,11 @@ def controls(cases, prior, receipt, *, bindings=False):
         if item.target:
             design.validate(item.target)
     current = queries(cases, bindings=bindings)
-    earlier = queries(cases, bindings)
+    earlier = current if relations else queries(cases, bindings)
     fixed = text.Proposal(next(item.target for item in items if item.target), "draft")
-    matches = design_controls.retrieve(items, encoded, current)
+    matches = design_controls.retrieve(items, encoded, current, conventions=relations)
     result = []
-    for c, q, old, (near, aligned) in zip(cases, current, earlier, matches, strict=True):
+    for c, q, old, (near, aligned, *extra) in zip(cases, current, earlier, matches, strict=True):
         row = dict(
             split=c.split,
             family=c.family,
@@ -155,23 +201,50 @@ def controls(cases, prior, receipt, *, bindings=False):
             unknown=sum(t not in receipt["vocab"] for t in q.tokens),
         )
         methods = (fixed, near, aligned, design_controls.parse(q, extended=True))
-        for name, proposal in zip(bench.CONTROLS, methods, strict=True):
+        names = (*bench.CONTROLS, "directed", "converted") if relations else bench.CONTROLS
+        for name, proposal in zip(names, (*methods, *extra), strict=True):
             row[name] = [bench.grade(proposal, c.target)]
         result.append(row)
     return result
 
 
-def infer(cases, records, models, vocabulary, *, clauses, bindings=False, prior_policy=None):
+@torch.inference_mode()
+def infer(
+    cases,
+    records,
+    models,
+    vocabulary,
+    *,
+    clauses,
+    bindings=False,
+    relations=False,
+    prior_policy=None,
+):
     reviewer = consensus
-    if bindings and clauses:
+    bindings = bindings or relations
+    if relations and clauses:
+        from formacad.inspect import design_relations as reviewer
+    elif relations or (bindings and clauses):
         from formacad.inspect import design_binding_review as reviewer
     key, checked = ("network", "review") if clauses else ("previous", "previous_review")
-    parsed = queries(cases, clauses or bindings, bindings=bindings and clauses)
+    parsed = queries(cases, clauses or bindings, bindings=relations or (bindings and clauses))
     proposed = [[] for _ in cases]
     for model in models:
         for i in range(0, len(parsed), 48):
             check_readability.cool()
-            for batch_index, p in enumerate(text.predict(model, vocabulary, parsed[i : i + 48]), i):
+            batch = parsed[i : i + 48]
+            if relations and clauses:
+                output = model(text.encode(batch, vocabulary, max(len(r.tokens) for r in batch)))
+                for arm, kwargs in (
+                    ("no_owner", {"owners": False}),
+                    ("no_issue", {"issues": False}),
+                ):
+                    for j, p in enumerate(text.predictions(model, batch, output, **kwargs), i):
+                        records[j].setdefault(arm, []).append(bench.grade(p, cases[j].target))
+                proposals = text.predictions(model, batch, output)
+            else:
+                proposals = text.predict(model, vocabulary, batch)
+            for batch_index, p in enumerate(proposals, i):
                 proposed[batch_index].append(p)
         print(key, len(parsed), "attempted", flush=True)
     eligible = []
@@ -192,8 +265,9 @@ def infer(cases, records, models, vocabulary, *, clauses, bindings=False, prior_
     return eligible
 
 
-def calibrate(cases, eligible, *, bindings=False):
-    if len(cases) != (BINDING_DEV if bindings else DEV) or any(c.split == "fresh" for c in cases):
+def calibrate(cases, eligible, *, bindings=False, relations=False):
+    bindings = bindings or relations
+    if len(cases) != _boundary(bindings, relations) or any(c.split == "fresh" for c in cases):
         raise ValueError("calibration is restricted to the complete development panel")
     options = []
     for votes in (3,) if bindings else (2, 3):
@@ -210,8 +284,30 @@ def calibrate(cases, eligible, *, bindings=False):
     return dict(votes=votes, threshold=threshold)
 
 
-def summarize(cases, records, *, bindings=False):
-    arms = BINDING_ARMS if bindings else ARMS
+def clustered_interval(values, cases, rng):
+    """Keep both swap twins together and keep the family mix fixed."""
+    from formacad.eval import design_pairs
+
+    twin = {b: a for a, b in design_pairs.swaps()}
+    pairs = {r["text"]: r["pair"] for r in design_pairs.records()}
+    groups = defaultdict(lambda: defaultdict(list))
+    for value, (case, _) in zip(values, cases, strict=True):
+        pair = pairs[case.text]
+        groups[case.family][twin.get(pair, pair)].append(value)
+    samples = np.zeros(bench.DRAWS)
+    for clusters in groups.values():
+        sizes = defaultdict(list)
+        for cluster in clusters.values():
+            sizes[len(cluster)].append(sum(cluster))
+        for totals in sizes.values():
+            indices = rng.integers(len(totals), size=(bench.DRAWS, len(totals)))
+            samples += np.asarray(totals)[indices].sum(axis=1)
+    return np.quantile(samples / len(values), [0.025, 0.975]).tolist()
+
+
+def summarize(cases, records, *, bindings=False, relations=False):
+    bindings = bindings or relations
+    arms = RELATION_ARMS if relations else BINDING_ARMS if bindings else ARMS
     groups = defaultdict(list)
     for c, r in zip(cases, records, strict=True):
         if c.split == "fresh":
@@ -219,26 +315,38 @@ def summarize(cases, records, *, bindings=False):
             groups[c.family if c.target else "ask_" + c.issue].append((c, r))
         else:
             groups["dev_" + c.split].append((c, r))
+            if relations and c.family == "shaft" and c.target:
+                groups["shaft_" + c.split].append((c, r))
             groups["dev_complete" if c.target else "dev_negative"].append((c, r))
-    rng = np.random.default_rng(6800 if bindings else 6700)
+    rng = np.random.default_rng(_seeds(bindings, relations)[0])
     result = {}
     for label, group in groups.items():
         stats = {arm: assembly.metrics(group, arm) for arm in arms}
         comparisons = {}
         if label in {"complete", "negative", "plate", "ring", "planter", "shaft"}:
-            for new, old in (
+            comparisons_to_run = (
                 ("network", "previous"),
                 ("review", "previous_review"),
                 ("consensus", "previous_consensus" if bindings else "previous_review"),
                 ("consensus", "transfer"),
-            ):
+            )
+            if relations:
+                comparisons_to_run += (
+                    ("consensus", "converted"),
+                    ("network", "no_owner"),
+                    ("network", "no_issue"),
+                )
+            for new, old in comparisons_to_run:
                 diffs = [
                     sum(d["exact"] for d in r[new]) / len(r[new])
                     - sum(d["exact"] for d in r[old]) / len(r[old])
                     for _, r in group
                 ]
                 comparisons[new + "-" + old] = dict(
-                    delta=float(np.mean(diffs)), ci=bench.interval(diffs, rng)
+                    delta=float(np.mean(diffs)),
+                    ci=clustered_interval(diffs, group, rng)
+                    if relations
+                    else bench.interval(diffs, rng),
                 )
         result[label] = dict(
             attempts=len(group),
@@ -267,28 +375,31 @@ def write_once(path, value, verify):
             json.dump(value, stream, allow_nan=False)
 
 
-def run(previous, models, root, *, prepare=False, verify=False, bindings=False):
-    boundary = BINDING_DEV if bindings else DEV
-    cases = panel(bindings=bindings)
-    plan = freeze(cases, models, previous, bindings=bindings)
+def run(previous, models, root, *, prepare=False, verify=False, bindings=False, relations=False):
+    bindings = bindings or relations
+    boundary = _boundary(bindings, relations)
+    cases = panel(bindings=bindings, relations=relations)
+    plan = freeze(cases, models, previous, bindings=bindings, relations=relations)
     if prepare:
         private_io.private_output(root)
     write_once(root / "protocol.json", plan, not prepare)
     prior, receipt = (read(p / "release.json") for p in (previous, models))
     baseline = root / "controls.json"
     if prepare or verify:
-        rows = controls(cases, prior, receipt, bindings=bindings)
+        rows = controls(cases, prior, receipt, bindings=bindings, relations=relations)
         print("Controls and training split checked", flush=True)
         policy = None
         if bindings:
-            _, old_vocab, saved = consensus.load(previous)
+            _, old_vocab, saved = (
+                consensus.load(previous, bindings=True) if relations else consensus.load(previous)
+            )
             if old_vocab != prior["vocab"]:
                 raise ValueError("changed prior vocabulary")
             policy = {k: saved[k] for k in ("votes", "threshold")}
         previous_models = train_design.verify(
             previous,
             prior,
-            seeds=consensus.SEEDS if bindings else train_assemblies.SEEDS,
+            seeds=_prior_seeds(bindings, relations),
             extended=True,
         )
         infer(
@@ -298,6 +409,7 @@ def run(previous, models, root, *, prepare=False, verify=False, bindings=False):
             prior["vocab"],
             clauses=False,
             bindings=bindings,
+            relations=relations,
             prior_policy=policy,
         )
         # Reuse the same native checker on supplied drawings including model misses.
@@ -318,13 +430,19 @@ def run(previous, models, root, *, prepare=False, verify=False, bindings=False):
         rows = read(baseline)
     if read(root / "controls.sha256") != digest(baseline) or len(rows) != len(cases):
         raise ValueError("control record changed")
-    hashes = snapshot(models, bindings=bindings)
+    hashes = snapshot(models, bindings=bindings, relations=relations)
     write_once(root / "snapshot.json", hashes, verify)
     loaded = train_design.verify(models, receipt, seeds=plan["seeds"], extended=True)
     good = infer(
-        cases[:boundary], rows[:boundary], loaded, receipt["vocab"], clauses=True, bindings=bindings
+        cases[:boundary],
+        rows[:boundary],
+        loaded,
+        receipt["vocab"],
+        clauses=True,
+        bindings=bindings,
+        relations=relations,
     )
-    policy = calibrate(cases[:boundary], good, bindings=bindings)
+    policy = calibrate(cases[:boundary], good, bindings=bindings, relations=relations)
     write_once(root / "review.json", dict(**policy, checkpoints=hashes), verify)
     print("Development decision locked", policy, flush=True)
     good.extend(
@@ -335,16 +453,17 @@ def run(previous, models, root, *, prepare=False, verify=False, bindings=False):
             receipt["vocab"],
             clauses=True,
             bindings=bindings,
+            relations=relations,
         )
     )
     for c, row, trio in zip(cases, rows, good, strict=True):
         row["consensus"] = [bench.grade(consensus.vote(trio, **policy), c.target)]
     if (
-        snapshot(models, bindings=bindings) != hashes
-        or freeze(cases, models, previous, bindings=bindings) != plan
+        snapshot(models, bindings=bindings, relations=relations) != hashes
+        or freeze(cases, models, previous, bindings=bindings, relations=relations) != plan
     ):
         raise ValueError("study changed")
-    summary = summarize(cases, rows, bindings=bindings)
+    summary = summarize(cases, rows, bindings=bindings, relations=relations)
     private_io.study_results(root, rows, summary, verify=verify)
     print("Scored", len(rows), "requests", flush=True)
 
@@ -353,7 +472,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "models", "output"):
         parser.add_argument(key, type=Path)
-    parser.add_argument("--bindings", action="store_true", help="Gen-68 matched panel")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--relations", action="store_true", help="Gen-69 component swaps")
+    version.add_argument("--bindings", action="store_true", help="Gen-68 matched panel")
     group = parser.add_mutually_exclusive_group(required=True)
     for mode in ("prepare", "score", "verify"):
         group.add_argument("--" + mode, action="store_true")
@@ -368,6 +489,7 @@ def main():
         prepare=args.prepare,
         verify=args.verify,
         bindings=args.bindings,
+        relations=args.relations,
     )
 
 

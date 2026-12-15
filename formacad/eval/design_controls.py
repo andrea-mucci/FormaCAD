@@ -1,8 +1,8 @@
 """Non-neural text controls for the same bounded construction grammar.
 
 The parser knows the training terminology and engineering synonyms. Retrieval
-uses only a training index. Both nearest-neighbour arms choose the very same
-example, including requests labelled for clarification.
+uses only a training index. All retrieval arms share the same
+nearest example and one role alignment, including requests for clarification.
 """
 
 from array import array
@@ -223,23 +223,78 @@ def _context(request, position):
     return vector
 
 
-def _transfer(source: Request, example: Example, query: Request) -> Proposal:
-    if example.target is None:
-        return Proposal(None, "nearest-clarify")
-    if len(query.positions) != len(example.roles):
-        return Proposal(None, "quantity-count")
+def _conventions(query, ops, roles):
+    """Two deterministic controls on identical aligned numbers and operations.
+
+    Only the *query* supplies direction and fit cues. No source convention or
+    target label is available. Use the same engineering definitions as review
+    but do not run the neural verifier or any geometry checks here.
+    """
+    from formacad.inspect import design_binding_review as review
+
+    phrase = re.sub(r"\b(anti|counter) (?:- )?clockwise\b", "counterclockwise", " ".join(query.tokens))
+    signs = {review._CLOCK[word] for word in phrase.split() if word in review._CLOCK}
+    direction = None
+    if "twist" in roles:
+        index = roles.index("twist")
+        pos = query.positions[index]
+        if (
+            len(signs) > 1
+            or (not signs and not query.numbers[index].startswith(("+", "-")))
+            or (pos and query.tokens[pos - 1] in {"+", "-", "±"})
+            or review._REVERSE.search(phrase)
+        ):
+            return (Proposal(None, "check-twist"),) * 2
+        if signs:
+            direction = "clockwise" if -1 in signs else "counterclockwise"
+    elif signs:
+        return (Proposal(None, "check-twist"),) * 2
+    directed = assemble(query, ops, roles, direction=direction)
+    if "clearance" not in roles or not directed.program:
+        return directed, directed
+    pos = query.positions[roles.index("clearance")]
+    basis = None
+    for start, end in review._clauses(query.tokens):
+        clause = query.tokens[start:end]
+        radial, diametral = review._basis(clause)
+        if radial or diametral:
+            if (
+                radial == diametral
+                or basis
+                or not start <= pos < end
+                or clause.count(SPECIAL[2]) != 1
+            ):
+                return directed, Proposal(None, "check-fit")
+            basis = "radial" if radial else "diametral"
+    if not basis:
+        return directed, Proposal(None, "check-fit")
+    return directed, assemble(query, ops, roles, direction=direction, basis=basis)
+
+
+def _transfers(source: Request, example: Example, query: Request, conventions):
+    if example.target is None or len(query.positions) != len(example.roles):
+        reason = "nearest-clarify" if example.target is None else "quantity-count"
+        return (Proposal(None, reason),) * (3 if conventions else 1)
     reference = [_context(source, i) for i in source.positions]
     current = [_context(query, i) for i in query.positions]
     scores = [[sum((a & b).values()) for b in reference] for a in current]
     _, cols = linear_sum_assignment(scores, maximize=True)
-    transferred = [example.roles[j] for j in cols]
-    return assemble(query, example.target.ops, transferred)
+    roles = [example.roles[j] for j in cols]
+    ops = example.target.ops
+    aligned = assemble(query, ops, roles)
+    if conventions:
+        return aligned, *_conventions(query, ops, roles)
+    return (aligned,)
 
 
 def retrieve(
-    train: list[Example], train_requests: list[Request], queries: list[Request]
-) -> list[tuple[Proposal, Proposal]]:
-    """Cosine nearest neighbour on word and bigram TF-IDF, ties by training order."""
+    train: list[Example], train_requests: list[Request], queries: list[Request], *, conventions=False
+) -> list[tuple[Proposal, ...]]:
+    """Cosine nearest neighbour on word and bigram TF-IDF, ties by training order.
+
+    Return the copied and aligned drafts. With conventions also return the
+    aligned draft with direction rules, then with both direction and fit rules.
+    """
     if not train or len(train) != len(train_requests):
         raise ValueError("a paired training corpus is required")
     if any(len(r.positions) != len(e.roles) for e, r in zip(train, train_requests, strict=True)):
@@ -259,5 +314,5 @@ def retrieve(
         for i, query in zip(nearest, chunk, strict=True):
             example = train[i]
             copied = Proposal(example.target, "draft" if example.target else "nearest-clarify")
-            result.append((copied, _transfer(train_requests[i], example, query)))
+            result.append((copied, *_transfers(train_requests[i], example, query, conventions)))
     return result

@@ -11,6 +11,7 @@ from torch import nn
 from formacad.data.design_schema import (
     ASSEMBLY_FIELDS,
     ASSEMBLY_OPS,
+    ASSEMBLY_OPERANDS,
     ASSEMBLY_PROGRAMS,
     FIELDS,
     OPS,
@@ -25,6 +26,9 @@ SCHEMA = "formacad.text-graph.v1"
 ASSEMBLY_SCHEMA = "formacad.text-graph.v2"
 CLAUSE_SCHEMA = "formacad.text-graph.v3"
 BINDING_SCHEMA = "formacad.text-graph.v4"
+RELATION_SCHEMA = "formacad.text-graph.v5"
+ISSUES = ("complete", "omission", "unsupported", "conflict")
+OWNERS = (*ASSEMBLY_OPS, "floor", "flange", "fit", "ignore")
 DIRECTIONS = (None, "clockwise", "counterclockwise")
 BASES = ("radial", "diametral")
 MISSING = (None, *ASSEMBLY_FIELDS)
@@ -110,13 +114,62 @@ class BindingOutput(NamedTuple):
     basis: torch.Tensor
 
 
+class RelationOutput(NamedTuple):
+    operations: torch.Tensor
+    roles: torch.Tensor
+    ask: torch.Tensor
+    missing: torch.Tensor
+    direction: torch.Tensor
+    basis: torch.Tensor
+    owner: torch.Tensor
+    issue: torch.Tensor
+
+
+def owner_targets(ops, roles):
+    """Only for labelled training examples. A wall has a different owner by family."""
+    owners = {key: op for op in ops for key in ASSEMBLY_OPERANDS[op]}
+    owners.update(ignore="ignore", floor="floor", flange="flange", tolerance="fit")
+    if ops[0] != "planter":
+        owners["clearance"] = "fit"
+    return tuple(OWNERS.index(owners[key]) for key in roles)
+
+
+def component_probs(ops, roles, owner):
+    """Reweight competing field assignments, keeping total mass in each group.
+
+    Family comes exclusively from predicted operation logits. The ignored
+    class retains its probability, though a different field may now win.
+    """
+    if ops[0] not in {"shaft", "planter"}:
+        return roles
+    groups = (
+        (("wall", "floor"),)
+        if ops[0] == "planter"
+        else (
+            ("wall", "shell"),
+            ("height", "length", "span"),
+        )
+    )
+    result = roles.clone()
+    for fields in groups:
+        columns = [ASSEMBLY_ROLES.index(name) for name in fields]
+        prior = roles[:, columns]
+        votes = owner[:, list(owner_targets(ops, fields))]
+        scores = prior.clamp_min(1e-30).log() + 0.5 * votes
+        result[:, columns] = scores.softmax(-1) * prior.sum(-1, keepdim=True)
+    return result
+
+
 class Designer(nn.Module):
     """Bidirectional encoder with local word order and independent operation queries."""
 
-    def __init__(self, size, *, extended=False, bindings=False):
+    def __init__(self, size, *, extended=False, bindings=False, relations=False):
         super().__init__()
         if bindings and not extended:
             raise ValueError("binding queries require assembly roles")
+        if relations and not bindings:
+            raise ValueError("component ownership requires binding queries")
+        self.relations = relations
         self.bindings = bindings
         self.extended = extended
         self.ops = ASSEMBLY_OPS if extended else OPS
@@ -127,7 +180,7 @@ class Designer(nn.Module):
         if extended:
             # Eleven tokens of local context, with explicit masking at pad boundaries.
             self.phrases = nn.Sequential(nn.GELU(), nn.Conv1d(width, width, 5, padding=2))
-        queries = len(self.ops) + 1 + (3 if bindings else 0)
+        queries = len(self.ops) + 1 + (3 if bindings else 0) + int(relations)
         self.queries = nn.Parameter(torch.randn(1, queries, width) * 0.1)
         self.encoder = nn.TransformerEncoder(
             nn.TransformerEncoderLayer(
@@ -148,6 +201,10 @@ class Designer(nn.Module):
             self.direction = nn.Linear(width, len(DIRECTIONS))
             self.basis = nn.Linear(width, len(BASES))
 
+        if relations:
+            self.owner = nn.Linear(width, len(OWNERS))
+            self.issue = nn.Linear(width, len(ISSUES))
+
     def forward(self, tokens):
         x = self.embedding(tokens)
         x = x + self.context(x.transpose(1, 2)).transpose(1, 2)
@@ -161,11 +218,15 @@ class Designer(nn.Module):
         logits = self.operation(out[:, :end]).squeeze(-1)
         result = Output(logits[:, 1:], self.copy(out[:, q.size(1) :]), logits[:, 0])
         if self.bindings:
-            return BindingOutput(
+            result = BindingOutput(
                 *result,
                 self.missing(out[:, end]),
                 self.direction(out[:, end + 1]),
                 self.basis(out[:, end + 2]),
+            )
+        if self.relations:
+            return RelationOutput(
+                *result, self.owner(out[:, q.size(1) :]), self.issue(out[:, end + 3])
             )
         return result
 
@@ -183,10 +244,15 @@ def restore(path):
         or len(set(vocab)) != len(vocab)
     ):
         raise ValueError("unexpected training vocabulary")
-    if record.get("schema") in (ASSEMBLY_SCHEMA, CLAUSE_SCHEMA, BINDING_SCHEMA):
+    if record.get("schema") in (ASSEMBLY_SCHEMA, CLAUSE_SCHEMA, BINDING_SCHEMA, RELATION_SCHEMA):
         return checkpoint.restore_record(
             record,
-            lambda: Designer(len(vocab), extended=True, bindings=record["schema"] == BINDING_SCHEMA),
+            lambda: Designer(
+                len(vocab),
+                extended=True,
+                bindings=record["schema"] in (BINDING_SCHEMA, RELATION_SCHEMA),
+                relations=record["schema"] == RELATION_SCHEMA,
+            ),
             schema=record["schema"],
             fields=ASSEMBLY_FIELDS,
             ops=ASSEMBLY_OPS,
@@ -257,7 +323,16 @@ def assemble(request, ops, roles, confidence=0.0, *, direction=None, basis=None)
     return Proposal(program, "draft", confidence)
 
 
-def decode(request, logits, role_probs, ask, *, extended=False, binding=None):
+def decode(
+    request, logits, role_probs, ask, *, extended=False, binding=None, owner=None, issue=None
+):
+    if issue is not None:
+        score, index = issue.max(-1)
+        if float(score) >= 0.5:
+            if ISSUES[int(index)] == "unsupported":
+                return Proposal(None, "unsupported-feature")
+            if ISSUES[int(index)] == "conflict":
+                return Proposal(None, "conflicting-instructions")
     if binding is not None:
         missing, turn, gap = binding
         score, index = missing.max(dim=-1)
@@ -271,8 +346,14 @@ def decode(request, logits, role_probs, ask, *, extended=False, binding=None):
     ops = max(
         ASSEMBLY_PROGRAMS if extended else PROGRAMS, key=lambda seq: sum(scores[o] for o in seq)
     )
+    if owner is not None:
+        role_probs = component_probs(ops, role_probs, owner)
     roles = []
     certainty = [1 - ask]
+    if issue is not None:
+        if float(issue[0]) < 0.5:
+            return Proposal(None, "clarify")
+        certainty.append(float(issue[0]))
     for op, value in scores.items():
         prob = torch.sigmoid(torch.tensor(value)).item()
         certainty.append(prob if op in ops else 1 - prob)
@@ -293,10 +374,10 @@ def decode(request, logits, role_probs, ask, *, extended=False, binding=None):
 
 
 @torch.inference_mode()
-def predict(model, vocab, requests):
-    output = model(encode(requests, vocab, max(len(r.tokens) for r in requests)))
+def predictions(model, requests, output, *, owners=True, issues=True):
+    """Decode a cached forward pass, optionally disabling one new readout."""
     bindings = [None] * len(requests)
-    if isinstance(output, BindingOutput):
+    if isinstance(output, (BindingOutput, RelationOutput)):
         bindings = zip(
             output.missing.softmax(-1),
             output.direction.softmax(-1),
@@ -304,13 +385,27 @@ def predict(model, vocab, requests):
             strict=True,
         )
     return [
-        decode(r, ops, probs, ask, extended=model.extended, binding=auxiliary)
-        for r, ops, probs, ask, auxiliary in zip(
+        decode(
+            r, ops, probs, ask, extended=model.extended, binding=auxiliary, owner=owner, issue=issue
+        )
+        for r, ops, probs, ask, auxiliary, owner, issue in zip(
             requests,
             output.operations.tolist(),
             output.roles.softmax(-1),
             output.ask.sigmoid().tolist(),
             bindings,
+            output.owner
+            if owners and isinstance(output, RelationOutput)
+            else [None] * len(requests),
+            output.issue.softmax(-1)
+            if issues and isinstance(output, RelationOutput)
+            else [None] * len(requests),
             strict=True,
         )
     ]
+
+
+@torch.inference_mode()
+def predict(model, vocab, requests):
+    output = model(encode(requests, vocab, max(len(r.tokens) for r in requests)))
+    return predictions(model, requests, output)

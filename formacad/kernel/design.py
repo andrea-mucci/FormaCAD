@@ -6,6 +6,7 @@ fixed dependency graph on every edit, including when opening a saved program.
 No expressions, paths or executable source are accepted from the decoder.
 """
 
+from decimal import Decimal, localcontext
 from itertools import product
 import math
 import operator
@@ -60,10 +61,12 @@ def _mechanism_links(link, spacer):
     link("flange.min_land", "divide", "flange.overlap", 2)
 
 
-def _links(program, *, legacy=False):
+def _links(program, *, legacy=False, decimal=False):
     """Emit the same typed, topologically sorted dependencies consumed by build."""
     result = []
     values = dict(program.values)
+    if decimal:
+        values = {k: Decimal(str(v)) for k, v in values.items()}
     operators = {
         "add": operator.add,
         "subtract": operator.sub,
@@ -155,14 +158,30 @@ def _resolve(program, *, legacy=False):
         require(v["diameter"] - v["tolerance"] - v["bore"] >= 2 * _WEB, "ring wall too thin")
         require(2 * v["wall"] - v["tolerance"] >= 2 * _WEB, "seat wall too thin")
     elif "shaft" in ops:
-        require(v["fit.min_diametral"] > 0.0001, "possible interference at tolerance limits")
-        require(v["diameter"] - v["tolerance"] >= _WEB, "shaft diameter too small")
-        require(v["wall"] - v["tolerance"] >= _WEB, "bushing wall too thin at limits")
-        require(v["shell"] - v["tolerance"] / 2 >= _WEB, "housing wall too thin at limits")
-        require(v["flange.min_land"] >= _WEB, "insufficient flange support at bore limit")
-        require(v["housing.outer_diameter"] >= v["bushing.flange_diameter"], "flange overhang")
-        require(v["shaft.projection"] >= _WEB, "shaft does not project at both ends")
-        require(v["bushing.separation"] >= _WEB, "insufficient separation between bushings")
+        # Re-evaluate the same dependency graph in decimal for eligibility.
+        # Cancellation in a difference of two diameters can flip a strict or
+        # inclusive boundary. Stored links and the OCCT interface stay floats.
+        with localcontext() as context:
+            context.prec = 32
+            exact = {k: Decimal(str(x)) for k, x in program.values.items()}
+            exact.update((node["name"], node["value"]) for node in _links(program, decimal=True))
+            web = Decimal(str(_WEB))
+            require(
+                exact["fit.min_diametral"] > Decimal("0.0001"),
+                "possible interference at tolerance limits",
+            )
+            require(exact["diameter"] - exact["tolerance"] >= web, "shaft diameter too small")
+            require(exact["wall"] - exact["tolerance"] >= web, "bushing wall too thin at limits")
+            require(
+                exact["shell"] - exact["tolerance"] / 2 >= web, "housing wall too thin at limits"
+            )
+            require(exact["flange.min_land"] >= web, "insufficient flange support at bore limit")
+            require(
+                exact["housing.outer_diameter"] >= exact["bushing.flange_diameter"],
+                "flange overhang",
+            )
+            require(exact["shaft.projection"] >= web, "shaft does not project at both ends")
+            require(exact["bushing.separation"] >= web, "insufficient separation between bushings")
     else:
         require(40 <= v["diameter"] <= 240 and v["height"] >= 20, "planter outside envelope")
         require(v["planter.inner_radius"] >= _WEB, "wall closes planter")

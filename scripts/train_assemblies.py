@@ -16,6 +16,9 @@ from scripts import train_design
 SEEDS = (6600, 6601, 6602)
 CLAUSE_SEEDS = (6700, 6701, 6702)
 BINDING_SEEDS = (6800, 6801, 6802)
+RELATION_SEEDS = (6900, 6901, 6902)
+OWNER_WEIGHT = 0.6
+ISSUE_WEIGHT = 0.5
 AUX_WEIGHTS = (0.5, 0.3, 0.3)
 MASK_RATE = 0.045
 INVERSE_WEIGHT = 0.4
@@ -34,25 +37,42 @@ def targets(graph, missing, direction, basis):
     return 0, angle, gap
 
 
-def release(*, clauses=False, bindings=False, supervision=None):
+def release(*, clauses=False, bindings=False, supervision=None, relations=False):
     source = design_diverse
     labels = Counter()
-    if bindings:
+    if relations:
+        from formacad.data import design_relations
+
+        source = design_relations
+        bindings = True
+    elif bindings:
         from formacad.data import design_bindings
+
         source = design_bindings
     elif clauses:
         from formacad.data import design_clauses
+
         source = design_clauses
     examples, requests, counts = [], [], Counter()
     sha = hashlib.sha256()
     unique, complete = set(), set()
     for i in range(source.TRAIN_SIZE):
         missing = direction = basis = None
-        if bindings:
+        if relations:
+            item, missing, direction, basis, issue = source.annotated(i)
+            labels["issue-" + (issue or "unlabelled")] += 1
+        elif bindings:
             item, missing, direction, basis = source.annotated(i)
         else:
             item = source.example(i)
-        request = design_text.parse(item.text, clauses=clauses, bindings=bindings)
+        # Keep every quantity. Convolution and attention already accept the
+        # inference window, so train v5 at the actual maximum of this release.
+        request = design_text.parse(
+            item.text,
+            clauses=clauses,
+            bindings=bindings,
+            limit=design_text.INFERENCE_LIMIT if relations else design_text.MAX_LEN,
+        )
         if len(request.positions) != len(item.roles):
             raise ValueError(f"number alignment at index {i}")
         graph = item.target
@@ -68,6 +88,12 @@ def release(*, clauses=False, bindings=False, supervision=None):
         row = [item.text, item.roles, graph.to_dict() if graph else None]
         if bindings:
             auxiliary = targets(graph, missing, direction, basis)
+            if relations:
+                if (issue == "complete") != bool(graph) or (issue == "omission") != bool(missing):
+                    raise ValueError("inconsistent issue supervision")
+                owner = design_text.owner_targets(graph.ops, item.roles) if graph else ()
+                auxiliary += (design_text.ISSUES.index(issue) if issue else -100,)
+                row.append(owner)
             row.append(auxiliary)
             if supervision is not None:
                 supervision.append(auxiliary)
@@ -96,6 +122,8 @@ def release(*, clauses=False, bindings=False, supervision=None):
         if len(unique) != len(examples) or pairs != 30_000:
             raise ValueError("unexpected duplicate training prompt or graph")
         receipt.update(bindings=True, labels=dict(labels), pairs=pairs, weights=list(AUX_WEIGHTS))
+        if relations:
+            receipt.update(relations=True, owner_weight=OWNER_WEIGHT, issue_weight=ISSUE_WEIGHT)
     elif clauses:
         if len(unique) != len(examples) or len(complete) + counts["ask"] != len(examples):
             raise ValueError("duplicate training prompt or graph")
@@ -119,9 +147,9 @@ def inverse_loss(output, roles):
 
 def binding_loss(output, roles, labels):
     loss = inverse_loss(output, roles)
-    for i, (head, weight) in enumerate(zip(
-        (output.missing, output.direction, output.basis), AUX_WEIGHTS, strict=True
-    )):
+    for i, (head, weight) in enumerate(
+        zip((output.missing, output.direction, output.basis), AUX_WEIGHTS, strict=True)
+    ):
         target = labels[:, i]
         score = torch.nn.functional.cross_entropy(head.float(), target, reduction="none")
         scale = target.ne(-100).float()
@@ -129,6 +157,26 @@ def binding_loss(output, roles, labels):
             # One labelled omission per ~20 complete rows.
             scale = scale.masked_fill(target.eq(0), 0.1)
         loss = loss + weight * (score * scale).sum() / scale.sum().clamp_min(1)
+    return loss
+
+
+def owner_labels(examples, requests, width):
+    owners = torch.full((len(requests), width), -100, dtype=torch.long)
+    for i, (item, request) in enumerate(zip(examples, requests, strict=True)):
+        if item.target:
+            targets = design_text.owner_targets(item.target.ops, item.roles)
+            owners[i, list(request.positions)] = torch.tensor(targets)
+    return owners
+
+
+def relation_loss(output, roles, labels, owners):
+    loss = binding_loss(output, roles, labels)
+    for scores, target, weight in (
+        (output.owner.flatten(0, 1), owners.flatten(), OWNER_WEIGHT),
+        (output.issue, labels[:, 3], ISSUE_WEIGHT),
+    ):
+        ce = torch.nn.functional.cross_entropy(scores.float(), target, reduction="sum")
+        loss = loss + weight * ce / target.ne(-100).sum().clamp_min(1)
     return loss
 
 
@@ -146,11 +194,15 @@ def main():
         action.add_argument("--" + name, action="store_true")
     parser.add_argument("--temporary", action="store_true")
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--relations", action="store_true", help="Gen-69 component owners")
     version.add_argument("--bindings", action="store_true", help="Gen-68 paired release")
     version.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
     args = parser.parse_args()
     seeds = CLAUSE_SEEDS if args.clauses else SEEDS
-    if args.bindings:
+    if args.relations:
+        seeds = RELATION_SEEDS
+        args.bindings = True
+    elif args.bindings:
         seeds = BINDING_SEEDS
     if args.train:
         train_design.require_worker(args.temporary)
@@ -159,7 +211,10 @@ def main():
     torch.set_num_threads(1)
     supervision = [] if args.train and args.bindings else None
     examples, requests, receipt = release(
-        clauses=args.clauses, bindings=args.bindings, supervision=supervision
+        clauses=args.clauses,
+        bindings=args.bindings,
+        supervision=supervision,
+        relations=args.relations,
     )
     print(
         {k: v for k, v in receipt.items() if k not in {"digest", "vocab"}},
@@ -179,6 +234,10 @@ def main():
         )
         if args.bindings:
             data += (torch.tensor(supervision, device="cuda"),)
+        loss = binding_loss if args.bindings else inverse_loss
+        if args.relations:
+            data += (owner_labels(examples, requests, receipt["length"]).cuda(),)
+            loss = relation_loss
         units = design_text.LENGTH_UNITS | design_text.ANGLE
         eligible = torch.tensor(
             [w.isalpha() and w not in units for w in receipt["vocab"]], device="cuda"
@@ -191,7 +250,7 @@ def main():
                 seed,
                 temporary=args.temporary,
                 extended=True,
-                extra_loss=binding_loss if args.bindings else inverse_loss,
+                extra_loss=loss,
                 corrupt=lambda words: hide_words(words, eligible),
             )
 

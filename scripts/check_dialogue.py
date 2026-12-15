@@ -1,4 +1,4 @@
-"""Recount Gen-67/68 evidence and review decisions without inference or CAD."""
+"""Recount Gen-67 through Gen-69 evidence and review decisions without inference or CAD."""
 
 import argparse
 import json
@@ -66,10 +66,10 @@ def select_policy(development, *, bindings=False):
     return dict(votes=votes, threshold=threshold)
 
 
-def _requests(case, row, prior, vocab, *, bindings=False):
+def _requests(case, row, prior, vocab, *, bindings=False, relations=False):
     if (case.split, case.family, case.issue) != (row["split"], row["family"], row["issue"]):
         raise ValueError("misaligned case")
-    old = design_text.parse(case.text, limit=192, clauses=bindings)
+    old = design_text.parse(case.text, limit=192, clauses=bindings, bindings=relations)
     new = design_text.parse(case.text, limit=192, clauses=not bindings, bindings=bindings)
     for prefix, request, words in (("prior_", old, prior), ("", new, vocab)):
         _check(row[prefix + "tokens"], len(request.tokens), "incorrect token count")
@@ -103,20 +103,29 @@ def _check_vote(reviewer, request, vocab, raw, individual, consensus, policy):
     return eligible
 
 
-def _review(case, row, arms, prior, vocab, policy, *, bindings=False, prior_policy=None):
+def _review(
+    case, row, arms, prior, vocab, policy, *, bindings=False, relations=False, prior_policy=None
+):
     from formacad.inspect import design_consensus
 
-    old, new = _requests(case, row, prior, vocab, bindings=bindings)
+    old, new = _requests(case, row, prior, vocab, bindings=bindings, relations=relations)
     decoded = {}
     for arm in arms:
-        if len(row[arm]) != (3 if arm in _REPLICATED else 1):
+        if len(row[arm]) != (
+            3 if arm in _REPLICATED or (relations and arm in {"no_owner", "no_issue"}) else 1
+        ):
             raise ValueError("incomplete decisions")
         decoded[arm] = [unpack(g, case.target) for g in row[arm]]
     if bindings:
-        from formacad.inspect import design_binding_review as reviewer
+        from formacad.inspect import design_binding_review
+
+        if relations:
+            from formacad.inspect import design_relations as reviewer
+        else:
+            reviewer = design_binding_review
 
         _check_vote(
-            design_consensus,
+            design_binding_review if relations else design_consensus,
             old,
             prior,
             decoded["previous"],
@@ -261,9 +270,12 @@ def policy_curve(pairs):
     return curve
 
 
-def _omissions(fresh, arms):
+def _omissions(fresh, arms, *, relations=False):
     """A refusal earns targeted credit only for the precise missing field."""
-    from formacad.eval import design_components
+    if relations:
+        from formacad.eval import design_pairs as design_components
+    else:
+        from formacad.eval import design_components
 
     answer_key = design_components.omitted_fields()
     matched = []
@@ -274,9 +286,9 @@ def _omissions(fresh, arms):
             expected["issue"],
         ):
             raise ValueError("misaligned component pair")
-        if case.issue == "missing":
+        if case.issue == ("omission" if relations else "missing"):
             matched.append((row, decoded, "missing-" + answer_key[expected["pair"]]))
-    if len(matched) != len(answer_key) or len(matched) != 72:
+    if len(matched) != len(answer_key) or len(matched) != (64 if relations else 72):
         raise ValueError("incomplete omission panel")
     totals = {
         k: sum(row[k] for row, _, _ in matched)
@@ -302,23 +314,59 @@ def _omissions(fresh, arms):
     return totals
 
 
-def recount(root, previous, models, *, bindings=False):
+def _twins(fresh, arms):
+    """Both target graphs and both exchanged values must follow the labels."""
+    from formacad.eval import design_pairs
+
+    complete = fresh[::2]
+    stats = {}
+    for family, other in (("shaft", "shell"), ("planter", "floor")):
+        swaps = [
+            (complete[a], complete[b])
+            for a, b in design_pairs.swaps()
+            if complete[a][0].family == family
+        ]
+        expected = 48 if family == "shaft" else 24
+        if len(swaps) != expected:
+            raise ValueError("unexpected twin count")
+        stats[family] = {}
+        for arm in arms:
+            n = both = exchanged = 0
+            for left, right in swaps:
+                for x, y in zip(left[2][arm], right[2][arm], strict=True):
+                    n += 1
+                    both += x.program == left[0].target and y.program == right[0].target
+                    exchanged += all(
+                        p.program is not None
+                        and p.program.ops == case.target.ops
+                        and all(
+                            p.program.values[k] == case.target.values[k] for k in ("wall", other)
+                        )
+                        for p, case in ((x, left[0]), (y, right[0]))
+                    )
+            stats[family][arm] = dict(n=n, both=both, exchanged=exchanged)
+    return stats
+
+
+def recount(root, previous, models, *, bindings=False, relations=False):
     from scripts import dialogue_benchmark as study
 
     read = private_io.read_unique
-    cases = list(study.panel(bindings=bindings))
-    boundary = 2904 if bindings else 2520
-    arms = study.BINDING_ARMS if bindings else study.ARMS
+    bindings = bindings or relations
+    options = dict(bindings=bindings, relations=relations)
+    cases = list(study.panel(**options))
+    boundary = 3288 if relations else 2904 if bindings else 2520
+    arms = study.RELATION_ARMS if relations else study.BINDING_ARMS if bindings else study.ARMS
     if len(cases) != boundary + 384 or any(
         (c.split == "fresh") != (i >= boundary) for i, c in enumerate(cases)
     ):
         raise ValueError("different panel boundary")
     _check(
         read(root / "protocol.json"),
-        study.freeze(cases, models, previous, bindings=bindings),
+        study.freeze(cases, models, previous, **options),
         "different protocol",
     )
-    snapshot = study.snapshot(models, bindings=bindings)
+    snapshot = study.snapshot(models, **options)
     _check(read(root / "snapshot.json"), snapshot, "changed model")
     saved = read(root / "review.json")
     policy = {k: saved[k] for k in ("votes", "threshold")}
@@ -329,14 +377,28 @@ def recount(root, previous, models, *, bindings=False):
 
         # load() verifies review.json against the three earlier checkpoint
         # digests, schemas and seeds, without performing model inference.
-        _, prior_words, locked = design_consensus.load(previous)
+        _, prior_words, locked = (
+            design_consensus.load(previous, bindings=True)
+            if relations
+            else design_consensus.load(previous)
+        )
         _check(prior_words, prior, "wrong prior vocabulary")
         prior_policy = {k: locked[k] for k in ("votes", "threshold")}
     rows = read(root / "evidence.json")
+    if relations:
+        baseline = root / "controls.json"
+        _check(read(root / "controls.sha256"), study.digest(baseline), "control digest mismatch")
+        current = {"network", "review", "consensus", "no_owner", "no_issue"}
+        for row, original in zip(rows, read(baseline), strict=True):
+            _check(
+                {k: v for k, v in row.items() if k not in current},
+                original,
+                "changed control or prior evidence",
+            )
     development, fresh, challenge = [], [], []
     for case, row in zip(cases, rows, strict=True):
         decoded, eligible = _review(
-            case, row, arms, prior, vocab, policy, bindings=bindings, prior_policy=prior_policy
+            case, row, arms, prior, vocab, policy, **options, prior_policy=prior_policy
         )
         if case.split == "fresh":
             fresh.append((case, row, decoded))
@@ -348,23 +410,54 @@ def recount(root, previous, models, *, bindings=False):
         saved, dict(**selected, checkpoints=snapshot), "incorrect calibrated policy or checkpoints"
     )
     summary = read(root / "summary.json")
-    _check(summary, study.summarize(cases, rows, bindings=bindings), "summary mismatch")
+    _check(summary, study.summarize(cases, rows, **options), "summary mismatch")
     stats = _fresh(fresh, arms, summary)
     if bindings:
-        stats["omissions"] = _omissions(fresh, arms)
+        stats["omissions"] = _omissions(fresh, arms, relations=relations)
+    if relations:
+        stats["twins"] = _twins(fresh, arms)
+        stats["gates"] = {
+            "raw_per_family": all(
+                min(summary[f]["arms"]["network"]["by_seed"]) >= 0.9 * summary[f]["attempts"]
+                for f in ("shaft", "ring", "plate", "planter")
+            ),
+            "no_wrong_vote": all(
+                summary[k]["arms"]["consensus"]["wrong"] == 0 for k in ("complete", "negative")
+            ),
+            "positive_vote_interval": summary["complete"]["comparisons"][
+                "consensus-previous_consensus"
+            ]["ci"][0]
+            > 0,
+            "nonincreasing_raw_negative_errors": summary["negative"]["arms"]["network"]["wrong"]
+            <= summary["negative"]["arms"]["previous"]["wrong"],
+            **{
+                "gain_" + k: summary[k]["arms"]["consensus"]["exact"]
+                > summary[k]["arms"]["previous_consensus"]["exact"]
+                for k in ("shaft_dialogue", "shaft_components", "shaft")
+            },
+        }
     stats["development_curve"] = policy_curve(development)
     stats["fresh_curve"] = policy_curve(challenge)
     stats.update(vocab=[len(prior), len(vocab)], policy=selected)
     return stats, summary
 
 
-def dimension_tables(stats, *, bindings=False):
+def dimension_tables(stats, *, bindings=False, relations=False):
     """Markdown field tables over fresh complete requests only."""
     group = stats["complete"]
     arms = group["arms"]
     names = sorted(arms["network"]["fields"])
     methods = _METHODS
-    if bindings:
+    if relations:
+        methods = {
+            **methods,
+            "previous": "Gen-68",
+            "network": "Gen-69",
+            "directed": "Direction retrieval",
+            "converted": "Fit + direction retrieval",
+            "consensus": "Gen-69 vote",
+        }
+    elif bindings:
         methods = {**methods, "previous": "Gen-67", "network": "Gen-68"}
     tables = []
     for start in range(0, len(names), 3):
@@ -374,7 +467,7 @@ def dimension_tables(stats, *, bindings=False):
             + [f"{k} · exact, bound, MAE" for k in fields]
         ]
         rows.append(["---"] + ["---:"] * (len(fields) + 1))
-        for rung, (arm, label) in zip("abcdef", methods.items(), strict=True):
+        for rung, (arm, label) in zip("abcdefghi"[: len(methods)], methods.items(), strict=True):
             prior = arm == "previous"
             prefix = "prior_" if prior else ""
             rate = group[prefix + "unknown"] / group[prefix + "tokens"]
@@ -394,12 +487,18 @@ def main():
     parser.add_argument("models", type=Path)
     parser.add_argument("root", type=Path)
     parser.add_argument("--dimensions", action="store_true", help="print verified field tables")
-    parser.add_argument("--bindings", action="store_true", help="audit the Gen-68 component study")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument(
+        "--relations", action="store_true", help="audit the Gen-69 component study"
+    )
+    version.add_argument("--bindings", action="store_true", help="audit the Gen-68 component study")
     args = parser.parse_args()
     private_io.disable_crash_dumps()
-    stats, _ = recount(args.root, args.previous, args.models, bindings=args.bindings)
+    stats, _ = recount(
+        args.root, args.previous, args.models, bindings=args.bindings, relations=args.relations
+    )
     print(
-        dimension_tables(stats, bindings=args.bindings)
+        dimension_tables(stats, bindings=args.bindings, relations=args.relations)
         if args.dimensions
         else json.dumps(stats, sort_keys=True)
     )

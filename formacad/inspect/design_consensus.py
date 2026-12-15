@@ -11,6 +11,7 @@ from formacad.models import design_text as text
 
 SEEDS = (6700, 6701, 6702)
 BINDING_SEEDS = (6800, 6801, 6802)
+RELATION_SEEDS = (6900, 6901, 6902)
 LEVELS = (0.8, 0.9, 0.95, 0.99, 0.999)
 # These are presentation and engineering terms from earlier development panels.
 # Words outside the training vocabulary and both reviewed lists still trigger a question.
@@ -193,9 +194,11 @@ def decide(request, proposals, vocabulary, *, votes, threshold):
     return vote(checked, votes=votes, threshold=threshold)
 
 
-def load(root, *, bindings=False):
+def load(root, *, bindings=False, relations=False):
     seeds = BINDING_SEEDS if bindings else SEEDS
     schema = text.BINDING_SCHEMA if bindings else text.CLAUSE_SCHEMA
+    if relations:
+        seeds, schema = RELATION_SEEDS, text.RELATION_SCHEMA
     policy = private_io.read_unique(root / "review.json")
     votes, threshold = policy["votes"], policy["threshold"]
     if (
@@ -203,7 +206,7 @@ def load(root, *, bindings=False):
         or type(votes) is not int
         or type(threshold) is not float
         or set(policy["checkpoints"]) != set(map(str, seeds))
-        or (bindings and votes != 3)
+        or ((bindings or relations) and votes != 3)
     ):
         raise ValueError("unexpected review metadata")
     if (votes, threshold) != (3, 1.01) and (votes not in (2, 3) or threshold not in LEVELS):

@@ -50,22 +50,36 @@ def generate(request, checkpoint):
     if checkpoint.is_dir():
         keys = private_io.read_unique(checkpoint / "review.json")["checkpoints"]
         bindings = set(keys) == set(map(str, design_consensus.BINDING_SEEDS))
-        models, vocab, policy = design_consensus.load(checkpoint, bindings=bindings)
+        relations = set(keys) == set(map(str, design_consensus.RELATION_SEEDS))
+        if relations:
+            from formacad.inspect import design_relations as reviewer
+
+            models, vocab, policy = design_consensus.load(checkpoint, relations=True)
+            schema = design_text.RELATION_SCHEMA
+        else:
+            models, vocab, policy = design_consensus.load(checkpoint, bindings=bindings)
+            reviewer = design_binding_review if bindings else design_consensus
+            schema = design_text.BINDING_SCHEMA if bindings else design_text.CLAUSE_SCHEMA
         raw = design_text.parse(
-            sentence, limit=design_text.INFERENCE_LIMIT, clauses=True, bindings=bindings
+            sentence,
+            limit=design_text.INFERENCE_LIMIT,
+            clauses=True,
+            bindings=bindings or relations,
         )
         predictions = [design_text.predict(model, vocab, [raw])[0] for model in models]
-        reviewer = design_binding_review if bindings else design_consensus
         final = reviewer.decide(
             raw, predictions, vocab, votes=policy["votes"], threshold=policy["threshold"]
         )
         proposal = final
-        schema = design_text.BINDING_SCHEMA if bindings else design_text.CLAUSE_SCHEMA
         weights = policy
     else:
         raw = design_text.parse(sentence, limit=design_text.INFERENCE_LIMIT)
         model, meta = design_text.restore(checkpoint)
-        if meta["schema"] in (design_text.CLAUSE_SCHEMA, design_text.BINDING_SCHEMA):
+        if meta["schema"] in (
+            design_text.CLAUSE_SCHEMA,
+            design_text.BINDING_SCHEMA,
+            design_text.RELATION_SCHEMA,
+        ):
             raise ValueError("use a complete calibrated checkpoint directory")
         vocab = meta["vocab"]
         (proposal,) = design_text.predict(model, vocab, [raw])
@@ -109,6 +123,8 @@ def save(program, source, output):
 def clarification(reason, unknown):
     if reason in {"missing-ribs", "missing-drains"}:
         return f"How many {reason.removeprefix('missing-')} should I use? Give a whole number."
+    if reason == "conflicting-instructions":
+        return "Can you resolve the conflicting instructions and supply one value per dimension?"
     if reason == "disagreement":
         return "Can you list one dimension per line, with each part name, value and unit?"
     if reason == "check-twist":
@@ -162,7 +178,9 @@ def main(argv=None):
         help="Edit a source value in mm, degrees or counts. Repeat for linked edits.",
     )
     parser.add_argument(
-        "--weights", type=Path, help="Trusted local v1/v2 checkpoint or v3/v4 calibrated directory"
+        "--weights",
+        type=Path,
+        help="Trusted local v1/v2 checkpoint or v3/v4/v5 calibrated directory",
     )
     parser.add_argument("--output", required=True, type=Path, help="Fresh private output directory")
     args = parser.parse_args(argv)

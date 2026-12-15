@@ -15,6 +15,7 @@ from formacad.inspect import (
     design_binding_review,
     design_consensus as consensus,
     design_language,
+    design_relations,
     design_review,
 )
 from formacad.models import design_text as text
@@ -32,6 +33,7 @@ METHODS = (
     "consensus",
 )
 BINDING_METHODS = (*METHODS, "previous_consensus")
+RELATION_METHODS = (*BINDING_METHODS, "directed", "converted")
 TRIPLES = frozenset(("previous", "network", "previous_review", "review"))
 
 
@@ -42,21 +44,29 @@ def _parse(prompt, clauses, *, bindings=False):
         return None
 
 
-def _calibrated(root, receipt, *, bindings=False):
+def _calibrated(root, receipt, *, bindings=False, relations=False):
     """Bind the vote to the same three versioned checkpoints as individual review."""
-    models, vocab, policy = (
-        consensus.load(root, bindings=True) if bindings else consensus.load(root)
-    )
+    if relations:
+        models, vocab, policy = consensus.load(root, relations=True)
+        seeds = consensus.RELATION_SEEDS
+    elif bindings:
+        models, vocab, policy = consensus.load(root, bindings=True)
+        seeds = consensus.BINDING_SEEDS
+    else:
+        models, vocab, policy = consensus.load(root)
+        seeds = consensus.SEEDS
     if vocab != receipt["vocab"]:
         raise ValueError("unmatched release")
-    seeds = consensus.BINDING_SEEDS if bindings else consensus.SEEDS
     train_design.verify(root, receipt, seeds=seeds, extended=True)
     return models, vocab, policy
 
 
-def _receipts(models, previous, *, bindings=False):
+def _receipts(models, previous, *, bindings=False, relations=False):
     earlier = private_io.read_unique(previous / "release.json")
-    if bindings:
+    if relations:
+        old = _calibrated(previous, earlier, bindings=True)
+        examples, requests, receipt = train_assemblies.release(relations=True)
+    elif bindings:
         old = _calibrated(previous, earlier)
         examples, requests, receipt = train_assemblies.release(bindings=True)
     else:
@@ -67,20 +77,28 @@ def _receipts(models, previous, *, bindings=False):
         examples, requests, receipt = train_assemblies.release(clauses=True)
     if receipt != private_io.read_unique(models / "release.json"):
         raise ValueError("unmatched release")
-    new = _calibrated(models, receipt, bindings=bindings)
+    new = _calibrated(models, receipt, bindings=bindings, relations=relations)
     return old, new, examples, requests
 
 
-def _run(pairs, previous, models, *, bindings=False):
-    old, new, examples, requests = _receipts(models, previous, bindings=bindings)
-    current = design_binding_review if bindings else consensus
+def _run(pairs, previous, models, *, bindings=False, relations=False):
+    old, new, examples, requests = _receipts(
+        models, previous, bindings=bindings, relations=relations
+    )
+    prior_review = design_binding_review if relations else consensus
+    current = design_relations if relations else design_binding_review if bindings else consensus
     fixed = text.Proposal(next(e.target for e in examples if e.target), "draft")
     inputs = [q for _, q in pairs if q is not None]
-    matches = iter(design_controls.retrieve(examples, requests, inputs)) if inputs else iter(())
+    matches = iter(
+        design_controls.retrieve(examples, requests, inputs, conventions=relations) if inputs else ()
+    )
     for prior, query in pairs:
         choices = {}
         if query is not None:
-            near, aligned = next(matches)
+            near, aligned, *conventions = next(matches)
+            if relations:
+                directed, converted = conventions
+                choices.update(directed=[directed], converted=[converted])
             choices.update(
                 constant=[fixed],
                 nearest=[near],
@@ -88,7 +106,7 @@ def _run(pairs, previous, models, *, bindings=False):
                 parser=[design_controls.parse(query, extended=True)],
             )
         for q, (loaded, vocab, policy), reviewer, raw, checked, vote in [
-            (prior, old, consensus, "previous", "previous_review", "previous_consensus"),
+            (prior, old, prior_review, "previous", "previous_review", "previous_consensus"),
             (query, new, current, "network", "review", "consensus"),
         ]:
             if q is None:
@@ -113,7 +131,7 @@ def _run(pairs, previous, models, *, bindings=False):
         yield choices
 
 
-def score(rows, previous, models, *, bindings=False):
+def score(rows, previous, models, *, bindings=False, relations=False):
     """Count rejected inputs as failures even if the answer should have been a question."""
     writer_order = tuple(dict.fromkeys(w for w, *_ in rows))
     writers = set(writer_order)
@@ -124,16 +142,23 @@ def score(rows, previous, models, *, bindings=False):
             status="awaiting four completed forms", writers=len(writers), requests=len(rows)
         )
     vocab = [private_io.read_unique(p / "release.json")["vocab"] for p in (previous, models)]
+    paired = bindings or relations
     pairs = [
-        (_parse(prompt, clauses=bindings), _parse(prompt, clauses=True, bindings=bindings))
+        (
+            _parse(prompt, clauses=paired, bindings=relations),
+            _parse(prompt, clauses=True, bindings=paired),
+        )
         for _, prompt, *_ in rows
     ]
-    names = BINDING_METHODS if bindings else METHODS
+    names = RELATION_METHODS if relations else BINDING_METHODS if bindings else METHODS
     rng = np.random.default_rng(67)
     totals = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     language = defaultdict(lambda: np.zeros((2, 3), dtype=int))
     for (writer, _, target, *_), queries, choices in zip(
-        rows, pairs, _run(pairs, previous, models, bindings=bindings), strict=True
+        rows,
+        pairs,
+        _run(pairs, previous, models, bindings=bindings, relations=relations),
+        strict=True,
     ):
         group = "complete" if target else "negative"
         for i, q in enumerate(queries):
@@ -152,7 +177,7 @@ def score(rows, previous, models, *, bindings=False):
                 totals[group][method][writer].append(
                     (exact, returned, returned and not exact, p is None)
                 )
-    if bindings and set(totals) != {"complete", "negative"}:
+    if paired and set(totals) != {"complete", "negative"}:
         raise ValueError("incomplete study")
     result = dict(status="evaluation only", writers=len(writers), requests=len(rows))
     for group, methods in totals.items():
@@ -174,10 +199,10 @@ def score(rows, previous, models, *, bindings=False):
             n = (4 if group == "complete" else 2) * (3 if method in TRIPLES else 1)
             if set(individual) != writers or any(len(x) != n for x in individual.values()):
                 raise ValueError("unbalanced writer groups")
-            order = writer_order if bindings else individual
+            order = writer_order if paired else individual
             matrix = np.asarray([individual[w] for w in order], dtype=int)
             means = matrix[:, :, 0].mean(axis=1)
-            if bindings and method in {"consensus", "previous_consensus"}:
+            if paired and method in {"consensus", "previous_consensus"}:
                 consensus_rates[method] = means
             interval = np.quantile(means[draws].mean(axis=1), [0.025, 0.975]).tolist()
             exact, returned, wrong, rejected = matrix.sum(axis=(0, 1)).tolist()
@@ -189,7 +214,7 @@ def score(rows, previous, models, *, bindings=False):
                 input_errors=rejected,
                 writer_interval=interval,
             )
-        if bindings:
+        if paired:
             # Both votes include every request, including tokenizer failures.
             # Pair within writer before resampling complete forms.
             delta = consensus_rates["consensus"] - consensus_rates["previous_consensus"]
@@ -205,7 +230,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("study", "previous", "models"):
         parser.add_argument(key, type=Path)
-    parser.add_argument(
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument(
+        "--relations", action="store_true", help="compare calibrated Gen-68 and Gen-69 models"
+    )
+    version.add_argument(
         "--bindings", action="store_true", help="compare calibrated Gen-67 and Gen-68 models"
     )
     args = parser.parse_args()
@@ -213,9 +242,8 @@ def main():
     os.umask(0o077)
     torch.set_num_threads(1)
     try:
-        data = score(
-            design_writers.load(args.study), args.previous, args.models, bindings=args.bindings
-        )
+        options = dict(relations=True) if args.relations else dict(bindings=args.bindings)
+        data = score(design_writers.load(args.study), args.previous, args.models, **options)
     except Exception:
         parser.exit(1, "Evaluation withheld. Check the private forms and calibrated models.\n")
     print(json.dumps(data, allow_nan=False, sort_keys=True))
