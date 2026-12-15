@@ -1,10 +1,12 @@
 # Design and revise a CAD draft from text
 
-Gen-66 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. The compiler supplies the relationships and the solids.
+Gen-67 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. The compiler supplies the relationships and the solids.
 
-## Run locally with a trusted private checkpoint
+## Run locally with a trusted private model directory
 
-Use the repository's pinned CPU environment, run from the project root and set `WEIGHTS` to an absolute path to the verified Gen-66 checkpoint for seed 6600. This seed was designated for examples before scoring. The repository excludes weights, prompts from people and saved study data. [Training and benchmark instructions](GEN66.md) explain how the checkpoint was produced.
+Use the repository's pinned CPU environment and run from the project root. For Gen-67 set `WEIGHTS` to the absolute path of the verified **directory** containing `6700.pt`, `6701.pt`, `6702.pt` and their matching `review.json`. A single v3 checkpoint cannot issue a design. The CLI checks the three checkpoint hashes, seeds, training fingerprints and vocabularies. Use only a trusted local directory. Local hashes alone cannot authenticate a third party's files.
+
+For [Gen-66](GEN66.md) or earlier text models, pass the trusted individual checkpoint path. The earlier checkpoints retain their original encoding and review policies. The repository excludes weights, prompts from people and saved study data. See the [training and calibration instructions](GEN67.md) for reproduction.
 
 ```bash
 umask 077
@@ -36,7 +38,11 @@ For the specified dimensions, the seat bore should change from 48.6 to 52.6 mm. 
 
 ## Request patterns
 
-Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. The Gen-66 encoder normalizes number strings and uses 383 vocabulary entries including three special symbols. At inference, requests must fit in 192 tokens and 2,048 characters. A longer request is rejected in full. The review rule allows some unfamiliar filler words and unit spellings. Unrecognized terminology and ambiguous plate axes trigger clarification. The CLI checks for negations and conflicting fit labels before export. A confident interpretation can still be wrong when every word is familiar. Older trusted Gen-65 weights retain their own vocabulary, three families and stricter unknown-word rule.
+Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. Gen-67 preserves drawing rows by treating each line break as a semicolon. Its 446 vocabulary entries include three special symbols. Gen-66 uses 383 entries and discards line breaks. Requests must fit in 192 tokens and 2,048 characters. A longer request is rejected in full.
+
+Gen-67 requires independent encoders to agree on the entire operation list and every copied number. The reviewers check quantities, conflicting labels, feature requests and some negations. A veto or disagreement can produce a clarification even on a complete request. Resubmit a complete specification with one labelled value per line. Each request is independent.
+
+For seats and bushings, specify **diametral** clearance. For a saucer, give the **radial** gap on one side. A mismatch can change a clearance by a factor of two. Some explicit conflicts trigger a clarification. Always check the interpreted convention. Give twists as signed degrees, positive counterclockwise as seen from above when moving from bottom to top. Direction words alone may be rejected.
 
 **Opposed flanged bushings**
 

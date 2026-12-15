@@ -1,4 +1,4 @@
-# Independent audit status through Gen-66
+# Independent audit status through Gen-67
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,20 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-67 project assessment pending independent review
+
+[Results, risk curves and reproduction](GEN67.md) · [Writing study](WRITER_EVALUATION.md). **No new finding is closed.** Claude's last independent review remains Gen-61 at `47ff98e`. The promotion gate failed.
+
+**F-01 and F-02.** The text branch still uses 15 programs in four families. The 180,000 synthetic training requests include 60,000 additional descriptions. On 192 fresh complete requests the raw network moved from 242/576 exact (383 entries, 4.58% unknown) to 228/576 (446 entries, 3.50%). The locked vote forwarded 24/192 correct designs, including zero of 48 shafts. Replacing the tolerance notation alone did not rescue shaft proposals. Keep the scoped integration finding and leave language generalization open.
+
+**F-10 open.** Three-way agreement blocked a rounded-corner omission that two individual reviewers missed on the earlier must-ask panel (446 entries, 2.15% unknown). The vote withheld all 192 new negatives (446 entries, 5.24% unknown). Only 24 new complete requests passed (446 entries, 3.50% unknown). No automated action is qualified. A manual reproducer found a radial versus diametral ambiguity. An explicit veto for that conflict was added and the source lock amended before Gen-67 scoring.
+
+**F-12 and F-13.** The new evidence consists of 192 matched pairs, 2,520 exposed development requests, three seeds per generation and a separately recounted policy. The 192 original and revised STEP pairs are supplied-drawing evidence. There are four blank offline writing forms, no responses and no physical trials. Retain the previous findings.
+
+**F-14 partly addressed. F-17–F-19 preserved in scope.** The ten review commands reach 55 package modules and zero evaluation imports. All training ran on a temporary worker with synthetic inputs. No exact prompt or complete training-graph overlap was found. Private writer responses are excluded from training. Restricted checkpoint loading, graph identity and repeated geometry checks remain in place.
+
+**Scan and operational findings.** The retained 5,940-attempt recount and 30-case CPU replay matched Gen-66. The raw T1 network still has a maximum 0.286 mm backend discrepancy. F-21, F-36 and F-44 remain open. Rule 9 remains untested. F-46 remains open with a 100 °C package peak during local work. No system power setting changed. All other dispositions carry forward.
 
 ## Gen-66 project assessment pending independent review
 

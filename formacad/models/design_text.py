@@ -23,6 +23,7 @@ from formacad.models import checkpoint
 
 SCHEMA = "formacad.text-graph.v1"
 ASSEMBLY_SCHEMA = "formacad.text-graph.v2"
+CLAUSE_SCHEMA = "formacad.text-graph.v3"
 MAX_LEN = 128
 INFERENCE_LIMIT = 192
 SPECIAL = ("<pad>", "<unk>", "<number>")
@@ -52,9 +53,13 @@ class Request:
     numbers: tuple[str, ...]
 
 
-def parse(text: str, *, limit=MAX_LEN) -> Request:
+def parse(text: str, *, limit=MAX_LEN, clauses=False) -> Request:
     if not isinstance(text, str) or not text.strip() or len(text) > 2048:
         raise ValueError("provide a nonempty, short request")
+    if clauses:
+        # Keep drawing rows distinct. Reuse an existing delimiter so that
+        # multi-line and semicolon-delimited drawings have identical tokens.
+        text = re.sub(r"[\r\n]+", ";", text.strip())
     tokens, positions, numbers = [], [], []
     for word in LEX.findall(text.lower().replace("−", "-")):
         if NUMBER.fullmatch(word):
@@ -145,11 +150,11 @@ def restore(path):
         or len(set(vocab)) != len(vocab)
     ):
         raise ValueError("unexpected training vocabulary")
-    if record.get("schema") == ASSEMBLY_SCHEMA:
+    if record.get("schema") in (ASSEMBLY_SCHEMA, CLAUSE_SCHEMA):
         return checkpoint.restore_record(
             record,
             lambda: Designer(len(vocab), extended=True),
-            schema=ASSEMBLY_SCHEMA,
+            schema=record["schema"],
             fields=ASSEMBLY_FIELDS,
             ops=ASSEMBLY_OPS,
         )

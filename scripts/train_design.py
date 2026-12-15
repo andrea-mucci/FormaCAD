@@ -92,6 +92,14 @@ def require_worker(temporary):
         raise RuntimeError("training requires an authorized temporary RunPod GPU")
 
 
+def _schema(receipt, extended):
+    if receipt.get("clauses"):
+        if not extended:
+            raise ValueError("clause checkpoints require the assembly grammar")
+        return text.CLAUSE_SCHEMA
+    return text.ASSEMBLY_SCHEMA if extended else text.SCHEMA
+
+
 def schedule(count=COUNT):
     return dict(
         epochs=EPOCHS,
@@ -153,7 +161,7 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
     with path.open("xb") as stream:
         torch.save(
             dict(
-                schema=text.ASSEMBLY_SCHEMA if extended else text.SCHEMA,
+                schema=_schema(receipt, extended),
                 weights=model.cpu().state_dict(),
                 fields=ASSEMBLY_FIELDS if extended else FIELDS,
                 ops=ASSEMBLY_OPS if extended else OPS,
@@ -182,6 +190,7 @@ def verify(root, receipt, *, seeds=SEEDS, extended=False):
             and row["training"] == receipt["digest"]
             and meta["vocab"] == receipt["vocab"]
             and row["seed"] == seed
+            and meta["schema"] == _schema(receipt, extended)
             and model.extended == extended
             and row["schedule"] == schedule(receipt["count"])
             and len(row["loss"]) == EPOCHS

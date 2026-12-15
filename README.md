@@ -1,10 +1,14 @@
 # FormaCAD
 
+**[Gen-67 results and reproduction](GEN67.md)** · [Design from text](TEXT_DESIGN.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Gen-67 uses three 2.31M-parameter text models to check complete design graphs. On 192 new complete synthetic descriptions the vote forwarded 24 correct drafts for review, up from a mean 6.42% to 12.50% (383 vocabulary entries, 4.58% unknown → 446 entries, 3.50%). Raw exact graphs fell from 242/576 to 228/576. Every fresh shaft description was refused. The model failed its promotion criteria. Inspect every result before use.
+
+## Earlier results
+
 **[Gen-66 results and reproduction](GEN66.md)** · [Design from text](TEXT_DESIGN.md) · [Shaft assembly and linked edits](MECHANISM.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Gen-66 can generate four- and five-part shaft assemblies from dimensioned English requests. The text model has 2.30 million parameters and 15 legal programs. On new requests for plates, ring pairs and planters, exact raw graphs improved from 97/540 (230 vocabulary entries, 4.51% unknown tokens) to 395/540 (383 entries, 1.79% unknown). Only 2/180 new shaft attempts reached review (383 entries, 2.89% unknown). The promotion criteria failed. Keep every draft under human review.
-
-## Earlier results
 
 **[Gen-65 results and reproduction](GEN65.md)** · [Design from text and edit linked parts](TEXT_DESIGN.md) · [Audit status](AUDIT_STATUS.md) · [Architecture goals](DESIGN_ARCHITECTURE.md)
 

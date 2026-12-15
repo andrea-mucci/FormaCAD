@@ -6,6 +6,8 @@ A person should be able to describe an object, answer questions about missing re
 
 ## Where the current system stops
 
+[Gen-67](GEN67.md) tests three text encoders trained from scratch with a shared development rule for deciding whether to ask. They must agree on entire editable graphs. Each encoder uses the same dimensions and attention depth as Gen-66. Added vocabulary changes the embedding count. There are still four families and fifteen possible programs. [Independent writing forms](WRITER_EVALUATION.md) provide a local evaluation path.
+
 [Gen-66](GEN66.md) extends the text branch to 15 legal programs, including [four- and five-part shaft assemblies](MECHANISM.md). The model chooses operations, asks for clarification and associates source numbers with fields. A separate checker can reject inconsistent axes. The compiler supplies the two fits and assembly placements. The inspector tests a prescribed straight insertion sequence. Inventing interfaces, choosing fits, simulating motion and generating unrestricted assemblies remain future work.
 
 [Gen-65](GEN65.md) adds a separate [text-to-design command](TEXT_DESIGN.md). A small transformer proposes one of 13 operation combinations and attaches supplied values. A fixed compiler builds plates, ring-and-seat pairs and cylindrical planters with optional relief, drains and a saucer. Named edits rebuild the linked solids. This is an early test of the graph interface. It does not yet unify the language and scan branches, learn the formulas between bodies or pass the language transfer gate.

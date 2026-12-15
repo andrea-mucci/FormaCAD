@@ -121,3 +121,58 @@ def objection(request, program, vocabulary):
         if spacer != ("spacer" in program.ops):
             return "unconfirmed-feature"
     return None
+
+
+def confirm_intent(request, proposal):
+    """Last CLI veto before export, including contradictions in otherwise known terms."""
+    program = proposal.program
+    if not program:
+        return proposal
+    words = request.tokens
+    shaft_terms = {
+        "bushing",
+        "bushings",
+        "bush",
+        "bushes",
+        "spacer",
+        "flange",
+        "flanges",
+        "flanged",
+        "shaft",
+    }
+    if "shaft" not in program.ops and shaft_terms.intersection(words):
+        return text.Proposal(None, "unconfirmed-feature")
+    for i, word in enumerate(words):
+        if word == "without":
+            # "Bushing length without flange" defines barrel length. A separate
+            # exclusion anywhere else still needs confirmation.
+            if not (
+                "shaft" in program.ops
+                and i >= 2
+                and words[i - 2 : i + 2] == ("bushing", "length", "without", "flange")
+            ):
+                return text.Proposal(None, "unconfirmed-feature")
+    if "tolerance" in program.values:
+        # A multiset of lengths alone cannot attest the declared tolerance.
+        stops = {",", ";", ".", "and", "|", "/", text.SPECIAL[2]}
+        candidates = {"tolerance": set(), "clearance": set()}
+        for index, pos in enumerate(request.positions):
+            if pos + 1 >= len(words) or words[pos + 1] not in text.LENGTH_UNITS:
+                continue
+            labels = set()
+            for start, step in ((pos - 1, -1), (pos + 2, 1)):
+                for offset in range(7):
+                    k = start + step * offset
+                    if not 0 <= k < len(words) or words[k] in stops:
+                        break
+                    if words[k] in {"tolerance", "tol", "±"}:
+                        labels.add("tolerance")
+                    if words[k] in {"clearance", "gap", "play"}:
+                        labels.add("clearance")
+            for key in labels:
+                candidates[key].add(text.copy_number(request, index, key))
+        # Lists separated by a newline appear adjacent after tokenization.
+        # A nearby label may therefore be for the *next* quantity.
+        if any(values and program.values[key] not in values for key, values in candidates.items()):
+            return text.Proposal(None, "check-fit")
+    return proposal

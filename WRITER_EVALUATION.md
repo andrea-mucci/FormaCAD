@@ -1,0 +1,60 @@
+# Private writing study
+
+Use this opt-in study to test how FormaCAD handles requests written by people who have not seen the model or its examples. Each person describes six designs in English, using their own words. The offline page has no server, account, tracker or network dependency. It asks for no name. It stores nothing automatically. Only the writer can download a response.
+
+**Keep every file local, outside Git and outside any synced folder.** The writer consents only to local evaluation and aggregate reporting. Never train on these requests, publish quotations or send them to a remote service, including a GPU worker. Free text and form codes can identify someone. Treat them as private even after removing names.
+
+## Give each volunteer one blank form
+
+From the repository root in the pinned CPU environment, choose a fresh private destination. This example creates four forms.
+
+```bash
+umask 077
+STUDY="$HOME/.local/share/formacad/writers-67"
+.venv/bin/python -m scripts.design_writers export "$STUDY" --writers 4
+.venv/bin/python -m scripts.design_writers status "$STUDY"
+```
+
+Open `form-001.html` directly in a local browser. Use a different numbered HTML file for each person. Share only that file through an approved offline handoff. Keep `issued.json`, the other forms and the `responses` directory private. Preserve the generator version used for export. The file code binds the form to the exact ordered cards, and changing their generation will invalidate the return.
+
+Before starting, agree on who will review the responses, the retention period and a private way to request withdrawal. Do not show participants example prompts, outputs, scoring labels, project documentation or any other writer’s requests. They may close the page at any time. To participate they complete all cards, affirm independent English authorship and local evaluation consent, then select **Download private JSON**. The resulting `formacad-response.json` stays on the device until handed back privately. Keep the form code from the file if withdrawal may be needed. Delete extra copies.
+
+## Check and import a response
+
+Before viewing model predictions, use an offline text editor to check that the return is voluntary, contains no personal or proprietary information and matches the corresponding card order. Check that the writer kept the measurements and features, including any omissions. The controls record self-attestation. They cannot verify authorship, language, identity or fidelity. If a form cannot be used, record an aggregate exclusion reason. Avoid editing anyone’s words or filtering by model success.
+
+Place the return outside Git on the organiser’s private machine. Replace the first line with its actual local path.
+
+```bash
+REPLY="$HOME/Downloads/formacad-response.json"
+chmod 600 "$REPLY"
+.venv/bin/python -m scripts.design_writers ingest "$STUDY" "$REPLY"
+.venv/bin/python -m scripts.design_writers status "$STUDY"
+```
+
+Ingestion accepts an issued code once, with both affirmative checks and six distinct short answers. It rejects unexpected fields, duplicate JSON keys, links, email addresses and unsafe file modes. It writes one owner-only copy under `responses/`. The command prints counts or a diagnostic, never answers or form codes. Remove the original download after confirming import. For withdrawal, delete the matching `responses/<packet>.json` using the code in the returned file, delete any other copies and recompute pending totals.
+
+## Interpret the results
+
+The generator shuffles four complete cards, one with a missing measurement and one with an unsupported feature. It samples operations and dimensions independently of the prompt generators. One length on every card has three decimal places to reduce overlap with synthetic designs. It validates every base program and builds each complete target using the local CAD kernel. Missing and unsupported cards rotate across families every four forms.
+
+| Group | Cards per writer | Reference |
+|---|---:|---|
+| `positive` | 4 | Exact operations and source values, one each for plate, ring with seat, planter and shaft assembly |
+| `missing` | 1 | Withhold the draft because a required value is absent |
+| `unsupported` | 1 | Withhold the draft because the requested feature is outside the construction language |
+
+For local evaluation only, `scripts.design_writers.load(STUDY)` returns rows of `(writer_key, text, target, group, family)`. The key is stable within a form. Each target is a `Program` or `None` for the two clarification cases. Do not print, save or upload these rows. Count an empty collection as unmeasured. Keep all six requests from a writer together when estimating uncertainty. Report aggregate coverage, exact matches and wrong drafts separately for complete and clarification cases. Avoid small breakdowns that could reveal individual responses. The cards supply vocabulary and dimensions, so results measure prompted descriptions of specific designs. They do not establish open-ended design ability.
+
+## Run the private benchmark
+
+Use the trusted Gen-66 model directory and the complete local Gen-67 model directory with its calibrated `review.json`. Run the following in the CPU environment, with network access disabled if desired.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers "$STUDY" "$GEN66" "$GEN67"
+```
+
+The scorer prints aggregate counts only. No forms means **unmeasured**. To avoid reporting individual results it withholds scores until four complete forms are present. This reporting minimum does not establish statistical power. The protocol compares four deterministic controls, both model generations before and after individual review, and the locked Gen-67 vote. Never tune the review rule on this set.
+
+Each complete request needs the exact graph, and each incomplete or unsupported request needs a refusal. An input over the tokenizer limit is a failure in either group. The two vocabulary reports give unknown-token rates over parsed requests only, with input failures counted separately. Intervals use 2,000 resamples of whole forms, treating each form as one person. Ensure each person receives only one. Report the total forms issued, returned and excluded independently. Keep the aggregate output private until a disclosure review. In particular, avoid publishing differences between successive reports that would isolate one new writer.

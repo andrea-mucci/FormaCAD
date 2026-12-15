@@ -11,7 +11,8 @@ import torch
 
 from formacad.data import private_io
 from formacad.data.design_schema import Program
-from formacad.inspect import design_review
+from formacad.inspect import design_review, design_consensus
+from formacad.inspect.design_language import confirm_intent as confirm_intent
 from formacad.kernel import deadline, design
 from formacad.models import design_text
 
@@ -32,61 +33,6 @@ def _check_file(path, limit):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def confirm_intent(request, proposal):
-    """Last CLI veto before export, including contradictions in otherwise known terms."""
-    program = proposal.program
-    if not program:
-        return proposal
-    words = request.tokens
-    shaft_terms = {
-        "bushing",
-        "bushings",
-        "bush",
-        "bushes",
-        "spacer",
-        "flange",
-        "flanges",
-        "flanged",
-        "shaft",
-    }
-    if "shaft" not in program.ops and shaft_terms.intersection(words):
-        return design_text.Proposal(None, "unconfirmed-feature")
-    for i, word in enumerate(words):
-        if word == "without":
-            # "Bushing length without flange" defines barrel length. A separate
-            # exclusion anywhere else still needs confirmation.
-            if not (
-                "shaft" in program.ops
-                and i >= 2
-                and words[i - 2 : i + 2] == ("bushing", "length", "without", "flange")
-            ):
-                return design_text.Proposal(None, "unconfirmed-feature")
-    if "tolerance" in program.values:
-        # A multiset of lengths alone cannot attest the declared tolerance.
-        stops = {",", ";", ".", "and", "|", "/", design_text.SPECIAL[2]}
-        candidates = {"tolerance": set(), "clearance": set()}
-        for index, pos in enumerate(request.positions):
-            if pos + 1 >= len(words) or words[pos + 1] not in design_text.LENGTH_UNITS:
-                continue
-            labels = set()
-            for start, step in ((pos - 1, -1), (pos + 2, 1)):
-                for offset in range(7):
-                    k = start + step * offset
-                    if not 0 <= k < len(words) or words[k] in stops:
-                        break
-                    if words[k] in {"tolerance", "tol", "±"}:
-                        labels.add("tolerance")
-                    if words[k] in {"clearance", "gap", "play"}:
-                        labels.add("clearance")
-            for key in labels:
-                candidates[key].add(design_text.copy_number(request, index, key))
-        # Lists separated by a newline appear adjacent after tokenization.
-        # A nearby label may therefore be for the *next* quantity.
-        if any(values and program.values[key] not in values for key, values in candidates.items()):
-            return design_text.Proposal(None, "check-fit")
-    return proposal
-
-
 def revise(record, updates):
     original = design_review.read_graph(record)
     if record["schema"] == "formacad.design.graph.v1" and {"drain", "saucer"} <= set(original.ops):
@@ -100,17 +46,32 @@ def revise(record, updates):
 
 def generate(request, checkpoint):
     fingerprint = _check_file(request, 8192)
-    raw = design_text.parse(request.read_text(encoding="utf-8"), limit=design_text.INFERENCE_LIMIT)
-    model, meta = design_text.restore(checkpoint)
-    (proposal,) = design_text.predict(model, meta["vocab"], [raw])
-    final = design_review.guard(raw, proposal, meta["vocab"], extended=model.extended)
-    final = confirm_intent(raw, final)
+    sentence = request.read_text(encoding="utf-8")
+    if checkpoint.is_dir():
+        models, vocab, policy = design_consensus.load(checkpoint)
+        raw = design_text.parse(sentence, limit=design_text.INFERENCE_LIMIT, clauses=True)
+        predictions = [design_text.predict(model, vocab, [raw])[0] for model in models]
+        final = design_consensus.decide(
+            raw, predictions, vocab, votes=policy["votes"], threshold=policy["threshold"]
+        )
+        proposal = final
+        schema, weights = design_text.CLAUSE_SCHEMA, policy
+    else:
+        raw = design_text.parse(sentence, limit=design_text.INFERENCE_LIMIT)
+        model, meta = design_text.restore(checkpoint)
+        if meta["schema"] == design_text.CLAUSE_SCHEMA:
+            raise ValueError("use a complete calibrated checkpoint directory")
+        vocab = meta["vocab"]
+        (proposal,) = design_text.predict(model, vocab, [raw])
+        final = design_review.guard(raw, proposal, vocab, extended=model.extended)
+        final = confirm_intent(raw, final)
+        schema, weights = meta["schema"], _check_file(checkpoint, 32_000_000)
     source = dict(
         request=fingerprint,
-        schema=meta["schema"],
-        weights=_check_file(checkpoint, 32_000_000),
-        vocabulary=len(meta["vocab"]),
-        unknown=sum(t not in meta["vocab"] for t in raw.tokens),
+        schema=schema,
+        weights=weights,
+        vocabulary=len(vocab),
+        unknown=sum(t not in vocab for t in raw.tokens),
         tokens=len(raw.tokens),
         confidence=proposal.confidence,
     )
@@ -142,6 +103,16 @@ def save(program, source, output):
 def clarification(reason, unknown):
     if reason in {"missing-ribs", "missing-drains"}:
         return f"How many {reason.removeprefix('missing-')} should I use? Give a whole number."
+    if reason == "disagreement":
+        return "Can you list one dimension per line, with each part name, value and unit?"
+    if reason == "check-twist":
+        return "Which signed angle should the ribs turn through, viewed from above?"
+    if reason in {"check-height", "check-wall", "check-shell", "check-flange", "check-span"}:
+        return "Can you label the housing, bushing barrel and flange dimensions separately?"
+    if reason in {"check-diameter", "check-bore"}:
+        return "Can you label the ring outside and inside diameters separately?"
+    if reason == "check-saucer":
+        return "Can you give the radial gap on each side between the planter and its saucer?"
     if reason == "check-fit":
         return "Can you state the diametral clearance and tolerance per mating diameter separately?"
     if reason.startswith("missing-") and reason != "missing-unit":
@@ -182,7 +153,9 @@ def main(argv=None):
         metavar="NAME=VALUE",
         help="Edit a source value in mm, degrees or counts. Repeat for linked edits.",
     )
-    parser.add_argument("--weights", type=Path, help="Trusted local text checkpoint")
+    parser.add_argument(
+        "--weights", type=Path, help="Trusted local v1/v2 checkpoint or v3 calibrated directory"
+    )
     parser.add_argument("--output", required=True, type=Path, help="Fresh private output directory")
     args = parser.parse_args(argv)
     if args.request and (args.updates or not args.weights):
