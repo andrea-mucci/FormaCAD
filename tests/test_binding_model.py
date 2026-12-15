@@ -124,3 +124,21 @@ class DiagnosticTests(unittest.TestCase):
         self.assertEqual((expected.values["twist"], expected.values["clearance"]), (-80, 2.05))
         self.assertEqual(choices["no_direction"].program.values, {**expected.values, "twist": 80})
         self.assertEqual(choices["no_basis"].program.values, {**expected.values, "clearance": 4.1})
+
+    def test_replay_preserves_thresholds_and_graphs(self):
+        from scripts.check_binding_heads import replay_delta
+
+        saved = dict(draft={"width": 3.2}, confidence=0.95, exact=True, reason="draft")
+        live = dict(saved, confidence=0.95000005)
+        self.assertAlmostEqual(replay_delta(live, saved), 5e-8)
+        self.assertEqual(saved["confidence"], 0.95)
+        for changes in (
+            dict(confidence=0.94999999),
+            dict(confidence=0.9501),
+            dict(confidence=float("nan")),
+            dict(exact=False),
+            dict(reason="clarify"),
+            dict(draft={"width": 3.21}),
+        ):
+            with self.assertRaisesRegex(ValueError, "replay mismatch"):
+                replay_delta({**live, **changes}, saved)

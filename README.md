@@ -1,10 +1,14 @@
 # FormaCAD
 
+**[Gen-68 results and reproduction](GEN68.md)** · [Design from text](TEXT_DESIGN.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Gen-68 learns to ask for a missing dimension and distinguish spiral directions and clearance conventions. The locked vote forwarded 76/192 correct drafts on a new synthetic challenge, up from 64/192 (446 vocabulary entries at 1.43% unknown, 457 at 0.54%). It withheld every one of 192 matched negatives (446 at 2.13% unknown, 457 at 1.14%). Reviewed shaft returns fell from 8/48 to 4/48 (446 at 0.89% unknown, 457 at 0.36%). The promotion criteria failed. Keep Gen-67 as a reference and review every draft manually.
+
+## Earlier results
+
 **[Gen-67 results and reproduction](GEN67.md)** · [Design from text](TEXT_DESIGN.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Gen-67 uses three 2.31M-parameter text models to check complete design graphs. On 192 new complete synthetic descriptions the vote forwarded 24 correct drafts for review, up from a mean 6.42% to 12.50% (383 vocabulary entries, 4.58% unknown → 446 entries, 3.50%). Raw exact graphs fell from 242/576 to 228/576. Every fresh shaft description was refused. The model failed its promotion criteria. Inspect every result before use.
-
-## Earlier results
 
 **[Gen-66 results and reproduction](GEN66.md)** · [Design from text](TEXT_DESIGN.md) · [Shaft assembly and linked edits](MECHANISM.md) · [Audit tracker](AUDIT_STATUS.md)
 

@@ -1,4 +1,4 @@
-# Independent audit status through Gen-67
+# Independent audit status through Gen-68
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,20 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-68 project assessment pending independent review
+
+[Gen-68 evidence and reproduction](GEN68.md) · [Volunteer protocol](WRITER_EVALUATION.md). **No new finding is closed.** The most recent independent assessment remains Claude’s Gen-61 review of `47ff98e`. The promotion rule failed on shafts and planters.
+
+**F-01 and F-02.** The 15-program text branch now has separate missing-field, direction and clearance queries. Training used 260,000 synthetic requests. Raw exact graphs on 192 fresh complete requests rose from 290/576 to 466/576, with voted correct returns up from 64 to 76 (446 entries at 1.43% unknown, 457 at 0.54%). Earlier complete challenge returns fell from 24 to 18 (446 at 3.50% unknown, 457 at 2.09%). The scan branch remains separate. Broader language and design generalization remain open.
+
+**F-10 open.** Raw incorrect returns on matched negatives increased from 22/576 to 40/576 (446 entries, 2.13% unknown to 457 entries, 1.14%). Both votes withheld all 192 negatives. The new reviewer named the correct field on 50/72 omissions (457 entries, 0.61% unknown). An unsupported plate still elicited a misleading question. No automated action is qualified.
+
+**F-12 and F-13.** The paired comparison includes 192 new synthetic pairs, 2,904 exposed requests, three seeds per generation and an independent code recount of 59,184 grades. Each of the 192 supplied drawings and linked revisions passed STEP inspection. No human authors or physical parts were measured. These are separate sources of evidence. Existing findings stand.
+
+**F-14 partly addressed. F-17–F-19 preserved in scope.** Ten review commands reach 56 package modules and zero evaluation imports. Model checks use restricted loading and bound checkpoints. The expanded release shares no exact prompt or full target with the panels. All earlier weights and human data stayed local. The offline writer comparison now supports both calibrated generations.
+
+**Scan and operations.** The retained Gen-64 recount and CPU replay matched the earlier reports. F-21, F-36 and F-44 remain open. Rule 9 remains untested. F-46 remains open with a package peak of 100 °C despite thermal pauses. No system profile changed. All other dispositions carry forward.
 
 ## Gen-67 project assessment pending independent review
 

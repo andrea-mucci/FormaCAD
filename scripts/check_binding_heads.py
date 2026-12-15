@@ -53,6 +53,25 @@ def _variants(request, ops, roles, ask, missing, direction, basis):
     )
 
 
+def replay_delta(actual, saved):
+    """Compare every categorical output exactly, including each calibration cutoff.
+
+    Small CPU float differences in confidence must never change which votes
+    count. This check is for the offline diagnostic only. The original evidence
+    and lock remain immutable, including their recorded confidence values.
+    """
+    left, right = actual.copy(), saved.copy()
+    a, b = left.pop("confidence"), right.pop("confidence")
+    if (
+        left != right
+        or not (0 <= a <= 1 and 0 <= b <= 1)
+        or abs(a - b) > 1e-6
+        or any((a >= cutoff) != (b >= cutoff) for cutoff in design_consensus.LEVELS)
+    ):
+        raise ValueError("raw replay mismatch")
+    return abs(a - b)
+
+
 @torch.inference_mode()
 def measure(folder, study):
     read = private_io.read_unique
@@ -65,6 +84,7 @@ def measure(folder, study):
         raise ValueError("incomplete evidence")
     omitted = design_components.omitted_fields()
     groups = defaultdict(Counter)
+    deltas = []
     for start in range(0, len(rows), 48):
         batch = rows[start : start + 48]
         requests = [design_text.parse(r["text"], bindings=True, limit=192) for r in batch]
@@ -101,8 +121,7 @@ def measure(folder, study):
                 )
                 ordinary = variants["ordinary"]
                 stored = saved[start + i]["network"][seed]
-                if design_benchmark.grade(ordinary, target) != stored:
-                    raise ValueError("raw replay mismatch")
+                deltas.append(replay_delta(design_benchmark.grade(ordinary, target), stored))
                 subsets = ["complete" if target else "negative"]
                 if "basis" in reference:
                     radial = reference["basis"] == "radial"
@@ -129,7 +148,15 @@ def measure(folder, study):
                             counts[name + "_specific"] += (
                                 draft.reason == "missing-" + reference["missing"]
                             )
-    return dict(vocabulary=len(vocab), groups=groups)
+    return dict(
+        vocabulary=len(vocab),
+        groups=groups,
+        replay=dict(
+            attempts=len(deltas),
+            confidence_changes=sum(x > 0 for x in deltas),
+            max_delta=max(deltas),
+        ),
+    )
 
 
 if __name__ == "__main__":

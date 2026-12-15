@@ -6,6 +6,8 @@ A person should be able to describe an object, answer questions about missing re
 
 ## Where the current system stops
 
+[Gen-68](GEN68.md) keeps the 15 legal programs and adds three learned queries for missing dimensions, spiral direction and clearance convention. The program still copies supplied numbers. Decimal arithmetic applies the selected sign and factor of two. A separate reviewer checks the values against local labels and can veto a draft. The three models must agree on every operation and source value. These changes do not teach new geometry or connect the scan and text encoders.
+
 [Gen-67](GEN67.md) tests three text encoders trained from scratch with a shared development rule for deciding whether to ask. They must agree on entire editable graphs. Each encoder uses the same dimensions and attention depth as Gen-66. Added vocabulary changes the embedding count. There are still four families and fifteen possible programs. [Independent writing forms](WRITER_EVALUATION.md) provide a local evaluation path.
 
 [Gen-66](GEN66.md) extends the text branch to 15 legal programs, including [four- and five-part shaft assemblies](MECHANISM.md). The model chooses operations, asks for clarification and associates source numbers with fields. A separate checker can reject inconsistent axes. The compiler supplies the two fits and assembly placements. The inspector tests a prescribed straight insertion sequence. Inventing interfaces, choosing fits, simulating motion and generating unrestricted assemblies remain future work.

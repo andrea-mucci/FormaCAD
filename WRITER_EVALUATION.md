@@ -58,3 +58,18 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 The scorer prints aggregate counts only. No forms means **unmeasured**. To avoid reporting individual results it withholds scores until four complete forms are present. This reporting minimum does not establish statistical power. The protocol compares four deterministic controls, both model generations before and after individual review, and the locked Gen-67 vote. Never tune the review rule on this set.
 
 Each complete request needs the exact graph, and each incomplete or unsupported request needs a refusal. An input over the tokenizer limit is a failure in either group. The two vocabulary reports give unknown-token rates over parsed requests only, with input failures counted separately. Intervals use 2,000 resamples of whole forms, treating each form as one person. Ensure each person receives only one. Report the total forms issued, returned and excluded independently. Keep the aggregate output private until a disclosure review. In particular, avoid publishing differences between successive reports that would isolate one new writer.
+
+### Compare Gen-67 and Gen-68 on the same responses
+
+Keep the existing study directory and card generator. The original forms work for this comparison. Give each volunteer one form, and verify that the consent and retention terms still permit local evaluation. Use a single frozen set of accepted responses for both generations. Keep it separate from model selection, calibration and training.
+
+Set `GEN67` and `GEN68` to the two trusted local model directories. Each needs its own three checkpoint files, matching verification records, `release.json` and calibrated `review.json`. Run the following on the local CPU.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers --bindings "$STUDY" "$GEN67" "$GEN68"
+```
+
+With `--bindings`, `previous` and `previous_review` refer to Gen-67. The corresponding Gen-68 results are `network` and `review`. Each counts three predictions per request. The four controls use the Gen-68 tokenizer and synthetic release. The two lexicon records follow the model directory order. Each generation uses its own tokenizer, review checks and locked voting rule.
+
+Compare `previous_consensus` with `consensus` for one decision per request. The `paired_consensus.exact_rate_change` field gives the Gen-68 exact rate minus the Gen-67 exact rate as a fraction. Multiply by 100 for percentage points. The interval resamples paired differences across writers. A positive change on `complete` means more exact graphs. On `negative` it means more correct refusals. An input rejected by only one tokenizer still counts against that generation. The same four-form minimum and privacy restrictions apply. Without the flag the original Gen-66 versus Gen-67 comparison remains available.
