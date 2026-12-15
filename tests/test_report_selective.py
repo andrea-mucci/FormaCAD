@@ -77,6 +77,7 @@ class SelectiveReport(unittest.TestCase):
         self.assertIn(
             "| test pooled | 9/9 (100.00%) | 3/9 (33.33%) | 15/18 (83.33%) | 24,576 |", text
         )
+        self.assertIn("| V2 native | V4 targeted | V5 targeted | V5 all windows |", text)
         self.assertIn("| test | 9 | 1 |", text)
         self.assertNotIn("private", text)
 

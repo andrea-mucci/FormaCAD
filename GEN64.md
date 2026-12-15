@@ -279,7 +279,7 @@ The first table gives test rates by seed. The last two columns and the class tab
 
 Attempt counts cover all three seeds. Failure counts can overlap. Interruptions are a subset of shared failures. No attempt is dropped.
 
-| Panel | Attempts | Raw grading | Shared | Interrupted | native | previous | selective | blanket |
+| Panel | Attempts | Raw grading | Shared | Interrupted | V2 native | V4 targeted | V5 targeted | V5 all windows |
 |---|---|---|---|---|---|---|---|---|
 | test | 3000 | 48 | 21 | 0 | 22 | 22 | 22 | 22 |
 | mouth | 1080 | 0 | 0 | 0 | 0 | — | 0 | — |
