@@ -1,4 +1,4 @@
-# Independent audit status through Gen-64
+# Independent audit status through Gen-65
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,24 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-65 project assessment pending independent review
+
+[Gen-65 results and denominators](GEN65.md) · [Review a text design](TEXT_DESIGN.md). Claude’s last independent assessment still covers Gen-61 at `47ff98e`. Gen-65 adds project evidence. **No new audit finding is closed.**
+
+**F-01 scoped integration retained.** A new text-only command shares the plate kernel, private storage, bounded execution and restricted tensor checks with the broader project. It can draft, edit and inspect three bounded families and two linked interfaces. The equations for each interface are authored. T1 and text remain separate models. The older scoped reconstruction result stands. A general multimodal designer remains unproven.
+
+**F-02 open.** With 139 vocabulary entries and 0% unknown tokens, each primary model recovered 600/600 familiar requests and 300/300 novel feature combinations. The parser tied both. With 139 entries and 24.84% unknown tokens, all three returned 0/600 reworded requests. Aligned retrieval got 114/600 right and sent 179 incorrect drafts. The language gate failed. No new human responses were used. On 120 fresh synthetic requests across three seeds, broader training raised exact drafts from 1/360 (139 vocabulary entries, 19.13% unknown) to 227/360 (230 entries, 8.30% unknown). The review rule passed only 10/360. This follow-up remains experimental.
+
+**F-10 open.** On unsupported requests with 139 vocabulary entries and 9.47% unknown, 124/450 raw attempts proposed a design. The review rule withheld all of them. Every unsupported example had at least one unknown token. The same rule blocks unfamiliar valid descriptions. On the fresh follow-up, all 21 wrong raw drafts on complete requests swapped plate axes (230 entries, 8.30% unknown). Another 13/180 raw attempts on must-ask requests ignored unsupported features (230 entries, 8.98% unknown). None of these errors passed review. A failed graph or geometry check withholds export. A wrong interpretation can still produce valid geometry. The example planter can sit flush against its saucer and obstruct the drains.
+
+**F-12 open.** The primary study has 1,950 synthetic requests, three fixed seeds, request-level paired intervals and 140 prespecified design checks. There were 99 distinct correct drafts across all methods available for native verification, 80 from the transformer. Repeated predictions and identical geometries share evidence. Separate phrasing generators are not independent human writers. There are no physical trials.
+
+**F-14 partly addressed.** The ten review commands reach 53 package modules with zero evaluation imports under the static check. Source tests cover role and unit copying, linked edits, stale references, tolerances, unsupported inputs, blind panel integrity and STEP inspection. Additional commands and studies grow the surface that needs maintenance.
+
+**F-17–F-19 preserved within this study.** The 51,000 complete training designs have zero exact parameter matches to the 1,500 complete primary evaluation designs. At a 0.10 mm neighbourhood there are 84 close components out of 2,368. Only source and dependency declarations went to the temporary training workers. Each returned artifact was checked locally. Model-generated operations cannot execute arbitrary code. All 99 eligible solid pairs passed both original and revised STEP checks. No independent physical accuracy follows from round-trip consistency.
+
+**Scan findings unchanged.** Gen-64’s 5,940-attempt report reproduced from retained records. CPU replay of 30 stored GPU predictions matched all discrete choices. One raw counterbore differed by up to 0.286 mm across backends. F-21, F-36 and F-44 stay open. The limited dispositions of F-22, F-33 and F-45 stand. Rule 9 remains untested. F-46 remains open as CPU package temperature reached 100 °C during local checks. The user’s system profile stayed unchanged. All other findings retain their previous dispositions.
 
 ## Gen-64 project assessment pending independent review
 

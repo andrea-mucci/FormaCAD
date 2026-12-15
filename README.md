@@ -1,8 +1,16 @@
 # FormaCAD
 
+**[Gen-65 results and reproduction](GEN65.md)** · [Design from text and edit linked parts](TEXT_DESIGN.md) · [Audit status](AUDIT_STATUS.md) · [Architecture goals](DESIGN_ARCHITECTURE.md)
+
+FormaCAD now has a text-only research command for plates, ring-and-seat pairs and cylindrical planters with optional spiral relief, drains and a matching saucer. Run `python -m formacad design --help` for the interface. Generation requires a trusted local Gen-65 checkpoint. Named edits rebuild the assembly from its graph without weights.
+
+The primary model tied the hand-written parser on 600 familiar requests and 300 held-out feature combinations (139 vocabulary entries, 0% unknown tokens). It returned no drafts on 600 reworded requests (139 entries, 24.84% unknown). Keep every draft under human review. The separate scan model remains experimental.
+
+On 120 fresh synthetic requests across three seeds, broader training raised exact drafts from 1/360 (139 vocabulary entries, 19.13% unknown) to 227/360 (230 entries, 8.30% unknown). The review rule passed only 10/360. This follow-up remains experimental.
+
 **[Gen-64 results and reproduction](GEN64.md)** · [Audit status](AUDIT_STATUS.md) · [Proposed architecture and roadmap](DESIGN_ARCHITECTURE.md)
 
-FormaCAD currently reconstructs editable single-part CAD drafts from six synthetic depth views. On 1,000 new designs with three fixed T1 checkpoints, one optional high-resolution rescan raised completion after fitting and edits from 53.13% to 53.70%. It used 79.5% fewer additional windows than rescanning every opening. The stricter verifier missed every returned keyhole error. Keep drafts under human review.
+The scan branch reconstructs editable single-part CAD drafts from six synthetic depth views. On 1,000 new designs with three fixed T1 checkpoints, one optional high-resolution rescan raised completion after fitting and edits from 53.13% to 53.70%. It used 79.5% fewer additional windows than rescanning every opening. The stricter verifier missed every returned keyhole error. Keep drafts under human review.
 
 The [design roadmap](DESIGN_ARCHITECTURE.md) covers generation from text alone, curved industrial parts, mating components and patterned vessels. The earlier language prototypes and today’s reconstruction model remain separate.
 

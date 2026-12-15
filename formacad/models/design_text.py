@@ -1,0 +1,204 @@
+"""Text-only operation set prediction and typed number copying. No target geometry."""
+
+from dataclasses import dataclass
+from decimal import Decimal
+import re
+from typing import NamedTuple
+
+import torch
+from torch import nn
+
+from formacad.data.design_schema import FIELDS, OPS, PROGRAMS, Program, required
+from formacad.models import checkpoint
+
+
+SCHEMA = "formacad.text-graph.v1"
+MAX_LEN = 128
+SPECIAL = ("<pad>", "<unk>", "<number>")
+NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)")
+LEX = re.compile(NUMBER.pattern + r"|[^\W\d_]+|[^\s]", re.UNICODE)
+ROLES = ("ignore", *FIELDS)
+LENGTH_UNITS = {
+    "mm",
+    "millimeter",
+    "millimeters",
+    "millimetre",
+    "millimetres",
+    "cm",
+    "centimeter",
+    "centimeters",
+    "centimetre",
+    "centimetres",
+}
+ANGLE = {"°", "deg", "degrees", "degree"}
+
+
+@dataclass(frozen=True)
+class Request:
+    tokens: tuple[str, ...]
+    positions: tuple[int, ...]
+    numbers: tuple[str, ...]
+
+
+def parse(text: str) -> Request:
+    if not isinstance(text, str) or not text.strip() or len(text) > 2048:
+        raise ValueError("provide a nonempty, short request")
+    tokens, positions, numbers = [], [], []
+    for word in LEX.findall(text.lower().replace("−", "-")):
+        if NUMBER.fullmatch(word):
+            if len(word) > 15:
+                raise ValueError("number too long")
+            positions.append(len(tokens))
+            numbers.append(word)
+            word = SPECIAL[2]
+        tokens.append(word)
+    if len(tokens) > MAX_LEN:
+        raise ValueError("request exceeds token limit")
+    return Request(tuple(tokens), tuple(positions), tuple(numbers))
+
+
+def vocabulary(requests):
+    return [*SPECIAL, *sorted({t for r in requests for t in r.tokens} - set(SPECIAL))]
+
+
+def encode(requests, vocab, width=MAX_LEN):
+    lookup = {s: i for i, s in enumerate(vocab)}
+    if not requests or not max(len(r.tokens) for r in requests) <= width <= MAX_LEN:
+        raise ValueError("invalid batch length")
+    return torch.tensor(
+        [[lookup.get(t, 1) for t in r.tokens] + [0] * (width - len(r.tokens)) for r in requests],
+        dtype=torch.long,
+    )
+
+
+class Output(NamedTuple):
+    operations: torch.Tensor
+    roles: torch.Tensor
+    ask: torch.Tensor
+
+
+class Designer(nn.Module):
+    """Bidirectional encoder with local word order and independent operation queries."""
+
+    def __init__(self, size):
+        super().__init__()
+        width = 192
+        self.embedding = nn.Embedding(size, width, padding_idx=0)
+        self.context = nn.Conv1d(width, width, 7, padding=3)
+        self.queries = nn.Parameter(torch.randn(1, len(OPS) + 1, width) * 0.1)
+        self.encoder = nn.TransformerEncoder(
+            nn.TransformerEncoderLayer(
+                width, 6, 4 * width, 0.1, activation="gelu", batch_first=True, norm_first=True
+            ),
+            4,
+            norm=nn.LayerNorm(width),
+            enable_nested_tensor=False,
+        )
+        for layer in self.encoder.layers:
+            for p in layer.parameters():
+                if p.ndim > 1:
+                    nn.init.xavier_uniform_(p)
+        self.operation = nn.Linear(width, 1)
+        self.copy = nn.Linear(width, len(ROLES))
+
+    def forward(self, tokens):
+        x = self.embedding(tokens)
+        x = x + self.context(x.transpose(1, 2)).transpose(1, 2)
+        q = self.queries.expand(x.size(0), -1, -1)
+        mask = torch.nn.functional.pad(tokens.eq(0), (q.size(1), 0), value=False)
+        out = self.encoder(torch.cat((q, x), 1), src_key_padding_mask=mask)
+        logits = self.operation(out[:, : q.size(1)]).squeeze(-1)
+        return Output(logits[:, 1:], self.copy(out[:, q.size(1) :]), logits[:, 0])
+
+
+def restore(path):
+    if path.stat().st_size > 32_000_000:
+        raise ValueError("unexpected checkpoint size")
+    record = torch.load(path, map_location="cpu", weights_only=True)
+    vocab = record.get("vocab") if isinstance(record, dict) else None
+    if (
+        not isinstance(vocab, list)
+        or not 4 <= len(vocab) <= 8192
+        or not all(isinstance(t, str) for t in vocab)
+        or vocab[:3] != list(SPECIAL)
+        or len(set(vocab)) != len(vocab)
+    ):
+        raise ValueError("unexpected training vocabulary")
+    return checkpoint.restore_record(
+        record, lambda: Designer(len(vocab)), schema=SCHEMA, fields=FIELDS, ops=OPS
+    )
+
+
+@dataclass(frozen=True)
+class Proposal:
+    program: Program | None
+    reason: str
+    confidence: float = 0.0
+
+
+def copy_number(request, index, field):
+    position = request.positions[index]
+    unit = request.tokens[position + 1] if position + 1 < len(request.tokens) else ""
+    num = Decimal(request.numbers[index])
+    if unit in {"m", "inches", "inch", "ft", "yd", '"', "rad", "radians"}:
+        raise ValueError("unsupported unit")
+    if unit in LENGTH_UNITS:
+        if field in {"drains", "ribs", "twist"}:
+            raise ValueError("length unit in a count or angle")
+        if unit.startswith(("cm", "cent")):
+            num *= 10
+    if unit in ANGLE and field != "twist":
+        raise ValueError("angle unit in a length or count")
+    return float(num)
+
+
+def assemble(request, ops, roles, confidence=0.0):
+    """Copy the predicted roles once. Never infer an omitted value from the target."""
+    values = {}
+    try:
+        for index, role in enumerate(roles):
+            if role == "ignore":
+                continue
+            if role in values:
+                return Proposal(None, "repeat-" + role)
+            values[role] = copy_number(request, index, role)
+        for key in required(ops):
+            if key not in values:
+                return Proposal(None, "missing-" + key)
+        program = Program(ops, values)
+    except ValueError:
+        return Proposal(None, "inconsistent-parameters")
+    return Proposal(program, "draft", confidence)
+
+
+def decode(request, logits, role_probs, ask):
+    if ask >= 0.5:
+        return Proposal(None, "clarify")
+    # Bernoulli log likelihood differs by the included logits only. No value fitting.
+    scores = dict(zip(OPS, logits, strict=True))
+    ops = max(PROGRAMS, key=lambda seq: sum(scores[o] for o in seq))
+    roles = []
+    certainty = [1 - ask]
+    for op, value in scores.items():
+        prob = torch.sigmoid(torch.tensor(value)).item()
+        certainty.append(prob if op in ops else 1 - prob)
+    for position in request.positions:
+        prob, index = role_probs[position].max(dim=-1)
+        roles.append(ROLES[int(index)])
+        certainty.append(float(prob))
+    return assemble(request, ops, roles, min(certainty))
+
+
+@torch.inference_mode()
+def predict(model, vocab, requests):
+    output = model(encode(requests, vocab, max(len(r.tokens) for r in requests)))
+    return [
+        decode(r, ops, probs, ask)
+        for r, ops, probs, ask in zip(
+            requests,
+            output.operations.tolist(),
+            output.roles.softmax(-1),
+            output.ask.sigmoid().tolist(),
+            strict=True,
+        )
+    ]

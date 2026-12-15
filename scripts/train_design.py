@@ -1,0 +1,227 @@
+"""Generate synthetic supervision, fit on a temporary RunPod and verify offline."""
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import time
+
+import torch
+from torch.nn import functional as F
+
+from formacad.data import design_requests, private_io
+from formacad.data.design_schema import FIELDS, OPS
+from formacad.models import design_text as text
+
+COUNT = 60_000
+SEEDS = (6500, 6501, 6502)
+BATCH = 256
+EPOCHS = 8
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def release():
+    """Fingerprint text, every annotated token role and every graph in training order."""
+    examples, requests, counts = [], [], Counter()
+    sha = hashlib.sha256()
+    for i in range(COUNT):
+        item = design_requests.example(i)
+        request = text.parse(item.text)
+        if len(item.roles) != len(request.numbers):
+            raise ValueError(f"number alignment at training index {i}")
+        graph = item.target
+        if graph and text.assemble(request, graph.ops, item.roles).program != graph:
+            raise ValueError(f"copy mismatch at training index {i}")
+        key = "+".join(graph.ops) if graph else "ask"
+        counts[key] += 1
+        row = [item.text, item.roles, graph.to_dict() if graph else None]
+        sha.update((json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode())
+        examples.append(item)
+        requests.append(request)
+    vocab = text.vocabulary(requests)
+    receipt = dict(
+        count=COUNT,
+        counts=dict(counts),
+        digest=sha.hexdigest(),
+        vocab=vocab,
+        length=max(len(x.tokens) for x in requests),
+    )
+    return examples, requests, receipt
+
+
+def tensors(examples, requests, receipt):
+    words = text.encode(requests, receipt["vocab"], receipt["length"])
+    roles = torch.full_like(words, -100)
+    operations, asked = [], []
+    for i, (item, request) in enumerate(zip(examples, requests, strict=True)):
+        if item.target:
+            roles[i, list(request.positions)] = torch.tensor(
+                [text.ROLES.index(k) for k in item.roles]
+            )
+        operations.append([int(bool(item.target and op in item.target.ops)) for op in OPS])
+        asked.append(int(item.target is None))
+    return words, roles, torch.tensor(operations).float(), torch.tensor(asked).float()
+
+
+def objective(output, roles, operations, asked):
+    mask = 1 - asked
+    op_loss = F.binary_cross_entropy_with_logits(
+        output.operations, operations, reduction="none"
+    ).mean(-1)
+    role_loss = F.cross_entropy(output.roles.flatten(0, 1), roles.flatten(), reduction="sum")
+    return (
+        3 * (mask * op_loss).sum() / mask.sum().clamp_min(1)
+        + role_loss / roles.ne(-100).sum().clamp_min(1)
+        + F.binary_cross_entropy_with_logits(output.ask, asked)
+    )
+
+
+def require_worker(temporary):
+    if not (
+        temporary
+        and os.environ.get("RUNPOD_POD_ID")
+        and torch.cuda.is_available()
+        and torch.cuda.is_bf16_supported()
+    ):
+        raise RuntimeError("training requires an authorized temporary RunPod GPU")
+
+
+def schedule():
+    return dict(
+        epochs=EPOCHS,
+        batch=BATCH,
+        updates=EPOCHS * math.ceil(COUNT / BATCH),
+        presentations=EPOCHS * COUNT,
+    )
+
+
+def train(root, data, receipt, seed, *, temporary):
+    require_worker(temporary)
+    torch.manual_seed(seed)
+    torch.cuda.reset_peak_memory_stats()
+    model = text.Designer(len(receipt["vocab"])).cuda()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.0007, weight_decay=0.01, fused=True)
+    total = schedule()["updates"]
+    scheduler = torch.optim.lr_scheduler.OneCycleLR(
+        optimizer, max_lr=0.0007, total_steps=total, pct_start=0.10, cycle_momentum=False
+    )
+    history = []
+    torch.cuda.synchronize()
+    start = time.monotonic()
+    for epoch in range(EPOCHS):
+        loss_sum = torch.zeros((), device="cuda")
+        for index in torch.randperm(COUNT, device="cuda").split(BATCH):
+            words, roles, operations, asked = (t.index_select(0, index) for t in data)
+            optimizer.zero_grad(set_to_none=True)
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                loss = objective(model(words), roles, operations, asked)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            scheduler.step()
+            loss_sum += loss.detach() * index.size(0)
+        history.append(loss_sum.item() / COUNT)
+        if not math.isfinite(history[-1]):
+            raise RuntimeError("nonfinite training objective")
+        print(
+            seed, epoch + 1, round(history[-1], 6), round(time.monotonic() - start, 2), flush=True
+        )
+    metrics = dict(
+        seed=seed,
+        seconds=time.monotonic() - start,
+        schedule=schedule(),
+        loss=history,
+        peak_reserved_bytes=torch.cuda.max_memory_reserved(),
+        parameters=sum(p.numel() for p in model.parameters()),
+        gpu=torch.cuda.get_device_name(),
+        torch=str(torch.__version__),
+        training=receipt["digest"],
+    )
+    path = root / f"{seed}.pt"
+    with path.open("xb") as stream:
+        torch.save(
+            dict(
+                schema=text.SCHEMA,
+                weights=model.cpu().state_dict(),
+                fields=FIELDS,
+                ops=OPS,
+                vocab=receipt["vocab"],
+                metrics=metrics,
+            ),
+            stream,
+        )
+    with path.with_suffix(".json").open("x") as stream:
+        json.dump(dict(metrics=metrics, sha256=digest(path)), stream, allow_nan=False)
+
+
+def verify(root, receipt):
+    if private_io.read_unique(root / "release.json") != receipt:
+        raise ValueError("training dataset mismatch")
+    models = []
+    for seed in SEEDS:
+        path = root / f"{seed}.pt"
+        claim = private_io.read_unique(path.with_suffix(".json"))
+        if digest(path) != claim["sha256"]:
+            raise ValueError("changed model")
+        model, meta = text.restore(path)
+        row = meta["metrics"]
+        if not (
+            row == claim["metrics"]
+            and row["training"] == receipt["digest"]
+            and meta["vocab"] == receipt["vocab"]
+            and row["seed"] == seed
+            and row["schedule"] == schedule()
+            and len(row["loss"]) == EPOCHS
+            and all(math.isfinite(x) for x in row["loss"])
+            and row["parameters"] == sum(p.numel() for p in model.parameters())
+        ):
+            raise ValueError("incorrect training record")
+        models.append(model)
+    return models
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--train", action="store_true")
+    action.add_argument("--verify", action="store_true")
+    action.add_argument("--prepare", action="store_true")
+    parser.add_argument("--temporary", action="store_true")
+    args = parser.parse_args()
+    if args.train:
+        require_worker(args.temporary)
+    private_io.disable_crash_dumps()
+    os.umask(0o077)
+    torch.set_num_threads(1)
+    examples, requests, receipt = release()
+    print(
+        "training requests",
+        COUNT,
+        "vocabulary",
+        len(receipt["vocab"]),
+        "longest",
+        receipt["length"],
+        receipt["counts"],
+        flush=True,
+    )
+    if args.verify:
+        verify(args.root, receipt)
+        print("Verified", len(SEEDS), "checkpoints and regenerated training rows")
+        return
+    private_io.private_output(args.root)
+    (args.root / "release.json").write_text(json.dumps(receipt))
+    if args.train:
+        data = tuple(t.cuda() for t in tensors(examples, requests, receipt))
+        for seed in SEEDS:
+            train(args.root, data, receipt, seed, temporary=args.temporary)
+
+
+if __name__ == "__main__":
+    main()
