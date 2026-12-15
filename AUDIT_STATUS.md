@@ -1,4 +1,4 @@
-# Independent audit status through Gen-68
+# Independent audit status through Gen-69
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,20 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-69 project assessment pending independent review
+
+[Gen-69 evidence and reproduction](GEN69.md) · [Shaft inspection](MECHANISM.md) · [Writer study](WRITER_EVALUATION.md). **No new finding is closed.** Claude’s last independent review covered Gen-61 at `47ff98e`. Among the original 16 findings, seven remain resolved within their stated scope (03, 04, 05, 06, 11, 13, 15), five partly addressed (07, 08, 12, 14, 16) and four open (01, 02, 09, 10). Gen-69 failed the promotion rule.
+
+**F-01 and F-02 open.** The text branch learned a component assignment and a reason to ask on 340,000 synthetic requests. It covers the same 15 programs. Scan reconstruction remains separate. Raw shaft graphs improved from 204/288 to 262/288 (457 and 494 entries, both 0.95% unknown). Both generations failed on every Gen-67 shaft description (457 and 494 entries, both 1.17% unknown). The complete vote regressed from 53/192 to 33/192 across families (457 entries at 1.39% unknown, 494 at 1.33%). The writer study remains unmeasured.
+
+**F-10 open.** Of 576 fresh attempts on negatives, 33 raw proposals omitted unsupported requirements and five survived individual review (494 entries, 1.31% unknown). The locked vote withheld all 192 negatives. It also withheld 159 of 192 valid requests (494 entries, 1.33% unknown). Changing only the insertion label after scoring recovered eight shaft drafts (494 entries, 0.95% unknown). This diagnostic needs an independent test. Manual review remains essential.
+
+**F-12 partly addressed. F-13 retained.** A separate recount covered 95,472 decisions across 3,288 exposed and 384 new synthetic requests. Intervals group swapped descriptions and keep the three training seeds fixed. With supplied measurements, all 192 drawings and their revisions built successfully. STEP inspection rejected all 96 stale shaft assemblies after swapping the two wall thicknesses. The drawings overlap the language panel. No physical or independent human results were collected.
+
+**F-14 partly addressed. F-17–F-19 preserved in scope.** Ten local review commands reached 57 package modules and zero evaluation imports. The synthetic training and evaluation sets shared no exact prompt or full target. Checkpoint loading remains restricted. The temporary training worker received allowlisted code and regenerated its synthetic inputs. Earlier weights and private material stayed local.
+
+**Scan and operations.** The Gen-64 recount and CPU replay matched the retained evidence. F-21, F-36 and F-44 stay open. Rule 9 remains untested. F-46 remains open with a CPU package peak of 100 °C despite thermal pauses. The system profile stayed unchanged. All other dispositions carry forward.
 
 ## Gen-68 project assessment pending independent review
 

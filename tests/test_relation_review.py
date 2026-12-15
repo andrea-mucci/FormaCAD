@@ -7,6 +7,7 @@ from formacad.data.design_schema import Program
 from formacad.eval.design_controls import retrieve
 from formacad.inspect import design_binding_review, design_relations
 from formacad.models import design_text as text
+from scripts.check_shaft_labels import distinguish_insertion
 from tests.test_assembly_language import SHAFT, WORDS
 from tests.test_design_binding_review import POT, PROMPT, swap
 
@@ -130,3 +131,46 @@ class ComponentReview(unittest.TestCase):
         without = WORDS.replace("barrel length", "barrel length without the flange")
         self.assertEqual(reviewed(without, SHAFT).program, SHAFT)
         self.assertIsNone(reviewed(without + " Without flanges.", SHAFT).program)
+
+
+class InsertionDiagnostic(unittest.TestCase):
+    def test_only_the_reviewer_copy_gets_a_different_label(self):
+        for clause in (
+            "length of each bush inside the housing = 15 mm",
+            "1.5 cm for length of the bushing within housing",
+        ):
+            original = text.parse(clause + "; axial length of the housing = 64 mm", bindings=True)
+            marked = distinguish_insertion(original)
+            self.assertEqual(marked.numbers, original.numbers)
+            self.assertEqual(marked.positions, original.positions)
+            self.assertEqual(original.tokens.count("length"), 2)
+            tokens = list(original.tokens)
+            tokens[tokens.index("length")] = "insertion"
+            self.assertEqual(marked.tokens, tuple(tokens))
+
+    def test_leave_incomplete_or_ambiguous_clauses_untouched(self):
+        barrel = "length of each bush inside the housing"
+        span = "housing length 64 mm"
+        for prompt in (
+            f"{barrel} 15 mm",
+            f"{barrel} 15 mm; {span}; {span}",
+            f"{barrel} 15 mm; {barrel} 16 mm; {span}",
+            f"{barrel} 15; {span}",
+            f"{barrel} 15 mm or 16 mm; {span}",
+            f"{barrel} including flange 15 mm; {span}",
+            f"change {barrel} to 15 mm; {span}",
+        ):
+            original = text.parse(prompt, bindings=True)
+            self.assertIs(distinguish_insertion(original), original)
+
+    def test_marking_preserves_the_veto_on_a_wrong_insertion(self):
+        phrase = WORDS.replace("barrel length", "length of each bush inside the housing")
+        original = text.parse(phrase, bindings=True)
+        changed = distinguish_insertion(original)
+        self.assertEqual(reviewed(phrase, SHAFT).reason, "check-span")
+        vocab = text.vocabulary([original, changed])
+        for length in (15, 17):
+            graph = Program(SHAFT.ops, {**SHAFT.values, "height": length})
+            draft = text.Proposal(graph, "draft", 0.9999)
+            verdict = design_relations.decide(changed, [draft] * 3, vocab, votes=3, threshold=0.999)
+            self.assertEqual(verdict.program, SHAFT if length == 15 else None)

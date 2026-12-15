@@ -1,10 +1,16 @@
 # FormaCAD
 
+**[Gen-69 results and reproduction](GEN69.md)** · [Design from text](TEXT_DESIGN.md) · [Edit a shaft assembly](MECHANISM.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Gen-69 learns which component each measurement describes. On new synthetic shaft requests, raw exact graphs rose from 204/288 to 262/288 (457 and 494 vocabulary entries, both 0.95% unknown tokens). The three-model vote forwarded 12/96 correct shaft drafts, up from 10. Across all four families it returned **33/192 correct drafts, down from 53** (457 entries at 1.39% unknown, 494 at 1.33%). It withheld all 192 requests requiring clarification (494 entries, 1.31% unknown). Gen-69 failed its promotion criteria. Keep Gen-67 as a reference and review every draft manually.
+
+The [shaft inspection test](GEN69.md#shaft-verification) caught all 96 stale STEP assemblies after a linked wall edit, even though each housing kept the correct outside diameter.
+
+## Earlier results
+
 **[Gen-68 results and reproduction](GEN68.md)** · [Design from text](TEXT_DESIGN.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Gen-68 learns to ask for a missing dimension and distinguish spiral directions and clearance conventions. The locked vote forwarded 76/192 correct drafts on a new synthetic challenge, up from 64/192 (446 vocabulary entries at 1.43% unknown, 457 at 0.54%). It withheld every one of 192 matched negatives (446 at 2.13% unknown, 457 at 1.14%). Reviewed shaft returns fell from 8/48 to 4/48 (446 at 0.89% unknown, 457 at 0.36%). The promotion criteria failed. Keep Gen-67 as a reference and review every draft manually.
-
-## Earlier results
 
 **[Gen-67 results and reproduction](GEN67.md)** · [Design from text](TEXT_DESIGN.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 

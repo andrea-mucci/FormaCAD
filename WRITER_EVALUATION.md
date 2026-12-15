@@ -73,3 +73,14 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 With `--bindings`, `previous` and `previous_review` refer to Gen-67. The corresponding Gen-68 results are `network` and `review`. Each counts three predictions per request. The four controls use the Gen-68 tokenizer and synthetic release. The two lexicon records follow the model directory order. Each generation uses its own tokenizer, review checks and locked voting rule.
 
 Compare `previous_consensus` with `consensus` for one decision per request. The `paired_consensus.exact_rate_change` field gives the Gen-68 exact rate minus the Gen-67 exact rate as a fraction. Multiply by 100 for percentage points. The interval resamples paired differences across writers. A positive change on `complete` means more exact graphs. On `negative` it means more correct refusals. An input rejected by only one tokenizer still counts against that generation. The same four-form minimum and privacy restrictions apply. Without the flag the original Gen-66 versus Gen-67 comparison remains available.
+
+### Compare Gen-68 and Gen-69
+
+Keep the same local-only study and consent conditions. Set `GEN69` to the verified directory with the three v5 checkpoints, release, metrics and locked review policy. Use `GEN68` for the previous calibrated directory.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers --relations "$STUDY" "$GEN68" "$GEN69"
+```
+
+Here `previous_consensus` means Gen-68. The paired change is Gen-69 minus Gen-68. Both use three votes. Two additional retrieval controls read direction alone and direction plus fit convention. This comparison still requires at least four completed forms for reporting. Reusing the same forms makes results paired across versions. It supplies no new independent writers.

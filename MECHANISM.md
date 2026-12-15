@@ -32,3 +32,18 @@ In the example, both bushing bores and the spacer bore grow to 22.4 mm. The hous
 The [inspector](formacad/inspect/design_checks.py) measures cylinder locations, radii, lengths, topology, flange seating and mating gaps before and after STEP exchange. It tests a specific straight insertion path with the housing fixed. The lower bushing enters from below. The optional spacer, upper bushing and shaft enter from above, in that order. Each cylindrical band sweeps continuously along Z until it reaches its landing. Where axial ranges overlap, one band must clear the other's bore. The [regression cases](tests/test_mechanism.py) include a wrong-side flange and a trapped spacer at otherwise identical final positions.
 
 The insertion test assumes nominal, upright cylindrical surfaces. The separate diameter-limit check includes measured eccentricity. Axial contacts have zero nominal end play. Retention, axial tolerances, rotation under load, tooling access, deformation and manufacturing suitability require separate review.
+
+## Checking a wall edit
+
+A larger bushing wall increases the bushing outside diameter and the housing bore. A larger housing wall changes only the outside of the housing. Exchanging the two values preserves the overall housing diameter. Check the internal surfaces too.
+
+For example, with a 24 mm shaft and 0.6 mm diametral clearance at both fits, the bushing bore is 24.6 mm. Each row below uses supplied measurements and the compiler’s equations.
+
+| Bushing wall | Housing wall | Bushing outside | Housing bore | Housing outside |
+|---:|---:|---:|---:|---:|
+| 4 mm | 7 mm | 32.6 mm | 33.2 mm | 47.2 mm |
+| 7 mm | 4 mm | 38.6 mm | 39.2 mm | 47.2 mm |
+
+Change both fields together on a compatible graph with `--set wall=7 --set shell=4`. Check the bushing flanges and the spacer if present. A spacer uses the same inside and outside diameters as the bushing barrel.
+
+The shaft compiler evaluates eligibility on the decimal representations of the source dimensions. It requires a worst-case diametral clearance strictly greater than 0.0001 mm. Its minimum radial flange support, shaft projection and bushing separation each allow equality at 0.5 mm. The links serialized for inspection and the geometry supplied to OCCT still use floating point. These cutoffs are compiler limits. They do not certify physical fit.

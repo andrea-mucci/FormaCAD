@@ -6,6 +6,8 @@ A person should be able to describe an object, answer questions about missing re
 
 ## Where the current system stops
 
+[Gen-69](GEN69.md) learns which component owns a measurement. It reweights competing fields within the predicted family and separately predicts whether the request contains an omission, a contradiction or an unsupported feature. Three encoders must still agree. The independent reviewer requires distinct evidence for both shaft walls or for a planter’s side and floor. These decisions cover the same 15 programs. Scan reconstruction remains separate.
+
 [Gen-68](GEN68.md) keeps the 15 legal programs and adds three learned queries for missing dimensions, spiral direction and clearance convention. The program still copies supplied numbers. Decimal arithmetic applies the selected sign and factor of two. A separate reviewer checks the values against local labels and can veto a draft. The three models must agree on every operation and source value. These changes do not teach new geometry or connect the scan and text encoders.
 
 [Gen-67](GEN67.md) tests three text encoders trained from scratch with a shared development rule for deciding whether to ask. They must agree on entire editable graphs. Each encoder uses the same dimensions and attention depth as Gen-66. Added vocabulary changes the embedding count. There are still four families and fifteen possible programs. [Independent writing forms](WRITER_EVALUATION.md) provide a local evaluation path.
