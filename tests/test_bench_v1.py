@@ -58,12 +58,23 @@ def inventory(package):
                 node = parents[node]
                 if isinstance(node, ast.Compare):
                     expr = node
+                if isinstance(node, ast.Assign) and isinstance(parents.get(node), ast.Module):
+                    # Preserve the binding so a numeric alias cannot impersonate a policy grid.
+                    expr = node
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     function = node.name
                     break
             found.append((path.relative_to(package).as_posix(), function, ast.unparse(expr)))
     return sorted(found)
 
+
+# The text reviewer's frozen operating points are independent of surface normals.
+# Track the exact assignment separately from the pre-migration geometry inventory.
+TEXT_REVIEW_GRID = (
+    "inspect/design_consensus.py",
+    "",
+    "LEVELS = (0.8, 0.9, 0.95, 0.99, 0.999)",
+)
 
 # Frozen pre-migration expressions, including non-normal endpoint checks.
 LEGACY_COMPARISONS = [
@@ -102,7 +113,23 @@ class FrozenBenchmark(unittest.TestCase):
         for name in ("models", "data", "inspect", "kernel", "solvers", "eval"):
             archived = inventory(package.parent / "archive" / name)
             combined.extend((name + "/" + path, fn, expr) for path, fn, expr in archived)
-        self.assertEqual(sorted(combined), LEGACY_COMPARISONS)
+        self.assertEqual(sorted(combined), sorted([*LEGACY_COMPARISONS, TEXT_REVIEW_GRID]))
+
+    def test_text_confidence_grid_does_not_exempt_normal_checks(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / TEXT_REVIEW_GRID[0]
+            path.parent.mkdir()
+            grid = TEXT_REVIEW_GRID[2]
+            path.write_text(grid)
+            self.assertEqual(inventory(root), [TEXT_REVIEW_GRID])
+            for shortcut in ("mask = normals[:, 2] > 0.999", "threshold = 0.999"):
+                path.write_text(shortcut)
+                self.assertNotEqual(inventory(root), [TEXT_REVIEW_GRID])
+                path.write_text(grid + "\n" + shortcut)
+                entries = inventory(root)
+                self.assertIn(TEXT_REVIEW_GRID, entries)
+                self.assertEqual(len(entries), 2)
 
     def test_cases_and_topology(self):
         self.assertEqual(
