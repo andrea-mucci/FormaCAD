@@ -8,21 +8,25 @@ import tempfile
 import cadquery as cq
 
 from formacad.data.design_schema import Program
-from formacad.inspect import design_checks
+from formacad.inspect import design_checks, design_language
 from formacad.kernel import design
 from formacad.models import design_text as text
 
 MINIMUM = 0.95
 
 
-def guard(request, proposal, vocabulary, *, threshold=MINIMUM):
+def guard(request, proposal, vocabulary, *, threshold=MINIMUM, extended=False):
     """A veto, never a repair. Count every quantity including fixed drill cardinality."""
     program = proposal.program
     if not program:
         return proposal
     if not math.isfinite(proposal.confidence) or proposal.confidence < threshold:
         return text.Proposal(None, "uncertain")
-    if set(request.tokens).difference(vocabulary):
+    if extended:
+        problem = design_language.objection(request, program, vocabulary)
+        if problem:
+            return text.Proposal(None, problem)
+    elif set(request.tokens).difference(vocabulary):
         return text.Proposal(None, "unfamiliar-language")
     for pos, token in enumerate(request.tokens):
         if token in text.LENGTH_UNITS | text.ANGLE:
@@ -42,7 +46,9 @@ def guard(request, proposal, vocabulary, *, threshold=MINIMUM):
     for i, pos in enumerate(request.positions):
         after = request.tokens[pos + 1 : pos + 3]
         unit = after[0] if after else ""
-        if after == ("corner", "holes") and request.numbers[i] == "4" and "drill" in program.ops:
+        if (extended and design_language.fixed_quantity(program, request, i)) or (
+            after == ("corner", "holes") and request.numbers[i] == "4" and "drill" in program.ops
+        ):
             corners += 1
             continue
         if unit in text.LENGTH_UNITS:
@@ -66,7 +72,7 @@ def read_graph(record):
     if not isinstance(record, dict):
         raise ValueError("invalid design")
     program = Program.from_dict(record.get("program"))
-    if design.graph(program) != record:
+    if not design.matches_graph(program, record):
         raise ValueError("edited or stale graph, regenerate from the original")
     return program
 

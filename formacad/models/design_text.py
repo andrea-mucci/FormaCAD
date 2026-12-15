@@ -8,16 +8,28 @@ from typing import NamedTuple
 import torch
 from torch import nn
 
-from formacad.data.design_schema import FIELDS, OPS, PROGRAMS, Program, required
+from formacad.data.design_schema import (
+    ASSEMBLY_FIELDS,
+    ASSEMBLY_OPS,
+    ASSEMBLY_PROGRAMS,
+    FIELDS,
+    OPS,
+    PROGRAMS,
+    Program,
+    required,
+)
 from formacad.models import checkpoint
 
 
 SCHEMA = "formacad.text-graph.v1"
+ASSEMBLY_SCHEMA = "formacad.text-graph.v2"
 MAX_LEN = 128
+INFERENCE_LIMIT = 192
 SPECIAL = ("<pad>", "<unk>", "<number>")
 NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)")
 LEX = re.compile(NUMBER.pattern + r"|[^\W\d_]+|[^\s]", re.UNICODE)
 ROLES = ("ignore", *FIELDS)
+ASSEMBLY_ROLES = ("ignore", *ASSEMBLY_FIELDS)
 LENGTH_UNITS = {
     "mm",
     "millimeter",
@@ -40,7 +52,7 @@ class Request:
     numbers: tuple[str, ...]
 
 
-def parse(text: str) -> Request:
+def parse(text: str, *, limit=MAX_LEN) -> Request:
     if not isinstance(text, str) or not text.strip() or len(text) > 2048:
         raise ValueError("provide a nonempty, short request")
     tokens, positions, numbers = [], [], []
@@ -52,7 +64,7 @@ def parse(text: str) -> Request:
             numbers.append(word)
             word = SPECIAL[2]
         tokens.append(word)
-    if len(tokens) > MAX_LEN:
+    if not len(tokens) <= limit <= INFERENCE_LIMIT:
         raise ValueError("request exceeds token limit")
     return Request(tuple(tokens), tuple(positions), tuple(numbers))
 
@@ -63,7 +75,7 @@ def vocabulary(requests):
 
 def encode(requests, vocab, width=MAX_LEN):
     lookup = {s: i for i, s in enumerate(vocab)}
-    if not requests or not max(len(r.tokens) for r in requests) <= width <= MAX_LEN:
+    if not requests or not max(len(r.tokens) for r in requests) <= width <= INFERENCE_LIMIT:
         raise ValueError("invalid batch length")
     return torch.tensor(
         [[lookup.get(t, 1) for t in r.tokens] + [0] * (width - len(r.tokens)) for r in requests],
@@ -80,12 +92,18 @@ class Output(NamedTuple):
 class Designer(nn.Module):
     """Bidirectional encoder with local word order and independent operation queries."""
 
-    def __init__(self, size):
+    def __init__(self, size, *, extended=False):
         super().__init__()
+        self.extended = extended
+        self.ops = ASSEMBLY_OPS if extended else OPS
+        self.roles = ASSEMBLY_ROLES if extended else ROLES
         width = 192
         self.embedding = nn.Embedding(size, width, padding_idx=0)
         self.context = nn.Conv1d(width, width, 7, padding=3)
-        self.queries = nn.Parameter(torch.randn(1, len(OPS) + 1, width) * 0.1)
+        if extended:
+            # Eleven tokens of local context, with explicit masking at pad boundaries.
+            self.phrases = nn.Sequential(nn.GELU(), nn.Conv1d(width, width, 5, padding=2))
+        self.queries = nn.Parameter(torch.randn(1, len(self.ops) + 1, width) * 0.1)
         self.encoder = nn.TransformerEncoder(
             nn.TransformerEncoderLayer(
                 width, 6, 4 * width, 0.1, activation="gelu", batch_first=True, norm_first=True
@@ -99,11 +117,14 @@ class Designer(nn.Module):
                 if p.ndim > 1:
                     nn.init.xavier_uniform_(p)
         self.operation = nn.Linear(width, 1)
-        self.copy = nn.Linear(width, len(ROLES))
+        self.copy = nn.Linear(width, len(self.roles))
 
     def forward(self, tokens):
         x = self.embedding(tokens)
         x = x + self.context(x.transpose(1, 2)).transpose(1, 2)
+        if self.extended:
+            valid = x.masked_fill(tokens.eq(0).unsqueeze(-1), 0)
+            x = x + self.phrases(valid.transpose(1, 2)).transpose(1, 2)
         q = self.queries.expand(x.size(0), -1, -1)
         mask = torch.nn.functional.pad(tokens.eq(0), (q.size(1), 0), value=False)
         out = self.encoder(torch.cat((q, x), 1), src_key_padding_mask=mask)
@@ -124,6 +145,14 @@ def restore(path):
         or len(set(vocab)) != len(vocab)
     ):
         raise ValueError("unexpected training vocabulary")
+    if record.get("schema") == ASSEMBLY_SCHEMA:
+        return checkpoint.restore_record(
+            record,
+            lambda: Designer(len(vocab), extended=True),
+            schema=ASSEMBLY_SCHEMA,
+            fields=ASSEMBLY_FIELDS,
+            ops=ASSEMBLY_OPS,
+        )
     return checkpoint.restore_record(
         record, lambda: Designer(len(vocab)), schema=SCHEMA, fields=FIELDS, ops=OPS
     )
@@ -171,12 +200,15 @@ def assemble(request, ops, roles, confidence=0.0):
     return Proposal(program, "draft", confidence)
 
 
-def decode(request, logits, role_probs, ask):
+def decode(request, logits, role_probs, ask, *, extended=False):
     if ask >= 0.5:
         return Proposal(None, "clarify")
     # Bernoulli log likelihood differs by the included logits only. No value fitting.
-    scores = dict(zip(OPS, logits, strict=True))
-    ops = max(PROGRAMS, key=lambda seq: sum(scores[o] for o in seq))
+    scores = dict(zip(ASSEMBLY_OPS if extended else OPS, logits, strict=True))
+    names = ASSEMBLY_ROLES if extended else ROLES
+    ops = max(
+        ASSEMBLY_PROGRAMS if extended else PROGRAMS, key=lambda seq: sum(scores[o] for o in seq)
+    )
     roles = []
     certainty = [1 - ask]
     for op, value in scores.items():
@@ -184,7 +216,7 @@ def decode(request, logits, role_probs, ask):
         certainty.append(prob if op in ops else 1 - prob)
     for position in request.positions:
         prob, index = role_probs[position].max(dim=-1)
-        roles.append(ROLES[int(index)])
+        roles.append(names[int(index)])
         certainty.append(float(prob))
     return assemble(request, ops, roles, min(certainty))
 
@@ -193,7 +225,7 @@ def decode(request, logits, role_probs, ask):
 def predict(model, vocab, requests):
     output = model(encode(requests, vocab, max(len(r.tokens) for r in requests)))
     return [
-        decode(r, ops, probs, ask)
+        decode(r, ops, probs, ask, extended=model.extended)
         for r, ops, probs, ask in zip(
             requests,
             output.operations.tolist(),

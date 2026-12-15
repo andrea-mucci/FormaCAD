@@ -6,6 +6,8 @@ A person should be able to describe an object, answer questions about missing re
 
 ## Where the current system stops
 
+[Gen-66](GEN66.md) extends the text branch to 15 legal programs, including [four- and five-part shaft assemblies](MECHANISM.md). The model chooses operations, asks for clarification and associates source numbers with fields. A separate checker can reject inconsistent axes. The compiler supplies the two fits and assembly placements. The inspector tests a prescribed straight insertion sequence. Inventing interfaces, choosing fits, simulating motion and generating unrestricted assemblies remain future work.
+
 [Gen-65](GEN65.md) adds a separate [text-to-design command](TEXT_DESIGN.md). A small transformer proposes one of 13 operation combinations and attaches supplied values. A fixed compiler builds plates, ring-and-seat pairs and cylindrical planters with optional relief, drains and a saucer. Named edits rebuild the linked solids. This is an early test of the graph interface. It does not yet unify the language and scan branches, learn the formulas between bodies or pass the language transfer gate.
 
 [Gen-64](GEN64.md) evaluates reconstruction from six depth views. T1 predicts a limited operation list for one part. The fitter and the CAD kernel supply additional capabilities. Earlier [language](GEN15.md) and [curved-support](GEN16.md) prototypes have separate interfaces and narrower vocabularies. A successful export from a hand-authored script establishes that the kernel can build the object. Only an independently tested model-generated program can establish that the model learned how to design it.

@@ -35,10 +35,27 @@ PROGRAMS = (
 )
 
 
+# Keep the original tuple order and output shapes for existing checkpoints.
+ASSEMBLY_OPERANDS = {
+    **OPERANDS,
+    "shaft": ("diameter", "length"),
+    "bushings": ("wall", "height", "flange", "clearance", "tolerance"),
+    "housing": ("span", "shell"),
+    "spacer": (),
+}
+ASSEMBLY_OPS = tuple(ASSEMBLY_OPERANDS)
+ASSEMBLY_FIELDS = tuple(dict.fromkeys(f for group in ASSEMBLY_OPERANDS.values() for f in group))
+ASSEMBLY_PROGRAMS = (
+    *PROGRAMS,
+    ("shaft", "bushings", "housing"),
+    ("shaft", "bushings", "housing", "spacer"),
+)
+
+
 def required(ops: tuple[str, ...]) -> tuple[str, ...]:
-    if ops not in PROGRAMS:
+    if ops not in ASSEMBLY_PROGRAMS:
         raise ValueError("unsupported operation sequence")
-    return tuple(name for op in ops for name in OPERANDS[op])
+    return tuple(name for op in ops for name in ASSEMBLY_OPERANDS[op])
 
 
 @dataclass(frozen=True)

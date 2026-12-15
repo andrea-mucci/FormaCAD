@@ -10,6 +10,7 @@ import tempfile
 import torch
 
 from formacad.data import private_io
+from formacad.data.design_schema import Program
 from formacad.inspect import design_review
 from formacad.kernel import deadline, design
 from formacad.models import design_text
@@ -31,14 +32,82 @@ def _check_file(path, limit):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def confirm_intent(request, proposal):
+    """Last CLI veto before export, including contradictions in otherwise known terms."""
+    program = proposal.program
+    if not program:
+        return proposal
+    words = request.tokens
+    shaft_terms = {
+        "bushing",
+        "bushings",
+        "bush",
+        "bushes",
+        "spacer",
+        "flange",
+        "flanges",
+        "flanged",
+        "shaft",
+    }
+    if "shaft" not in program.ops and shaft_terms.intersection(words):
+        return design_text.Proposal(None, "unconfirmed-feature")
+    for i, word in enumerate(words):
+        if word == "without":
+            # "Bushing length without flange" defines barrel length. A separate
+            # exclusion anywhere else still needs confirmation.
+            if not (
+                "shaft" in program.ops
+                and i >= 2
+                and words[i - 2 : i + 2] == ("bushing", "length", "without", "flange")
+            ):
+                return design_text.Proposal(None, "unconfirmed-feature")
+    if "tolerance" in program.values:
+        # A multiset of lengths alone cannot attest the declared tolerance.
+        stops = {",", ";", ".", "and", "|", "/", design_text.SPECIAL[2]}
+        candidates = {"tolerance": set(), "clearance": set()}
+        for index, pos in enumerate(request.positions):
+            if pos + 1 >= len(words) or words[pos + 1] not in design_text.LENGTH_UNITS:
+                continue
+            labels = set()
+            for start, step in ((pos - 1, -1), (pos + 2, 1)):
+                for offset in range(7):
+                    k = start + step * offset
+                    if not 0 <= k < len(words) or words[k] in stops:
+                        break
+                    if words[k] in {"tolerance", "tol", "±"}:
+                        labels.add("tolerance")
+                    if words[k] in {"clearance", "gap", "play"}:
+                        labels.add("clearance")
+            for key in labels:
+                candidates[key].add(design_text.copy_number(request, index, key))
+        # Lists separated by a newline appear adjacent after tokenization.
+        # A nearby label may therefore be for the *next* quantity.
+        if any(values and program.values[key] not in values for key, values in candidates.items()):
+            return design_text.Proposal(None, "check-fit")
+    return proposal
+
+
+def revise(record, updates):
+    original = design_review.read_graph(record)
+    if record["schema"] == "formacad.design.graph.v1" and {"drain", "saucer"} <= set(original.ops):
+        # The validated v1 shape can predate the recess. Allow an explicit
+        # increase in floor thickness before applying the v2 minimum.
+        revised = Program(original.ops, {**original.values, **updates})
+        design.validate(revised)
+        return revised
+    return design.edit(original, **updates)
+
+
 def generate(request, checkpoint):
     fingerprint = _check_file(request, 8192)
-    raw = design_text.parse(request.read_text(encoding="utf-8"))
+    raw = design_text.parse(request.read_text(encoding="utf-8"), limit=design_text.INFERENCE_LIMIT)
     model, meta = design_text.restore(checkpoint)
     (proposal,) = design_text.predict(model, meta["vocab"], [raw])
-    final = design_review.guard(raw, proposal, meta["vocab"])
+    final = design_review.guard(raw, proposal, meta["vocab"], extended=model.extended)
+    final = confirm_intent(raw, final)
     source = dict(
         request=fingerprint,
+        schema=meta["schema"],
         weights=_check_file(checkpoint, 32_000_000),
         vocabulary=len(meta["vocab"]),
         unknown=sum(t not in meta["vocab"] for t in raw.tokens),
@@ -71,10 +140,18 @@ def save(program, source, output):
 
 
 def clarification(reason, unknown):
+    if reason in {"missing-ribs", "missing-drains"}:
+        return f"How many {reason.removeprefix('missing-')} should I use? Give a whole number."
+    if reason == "check-fit":
+        return "Can you state the diametral clearance and tolerance per mating diameter separately?"
     if reason.startswith("missing-") and reason != "missing-unit":
         return f"What value and unit should I use for {reason.removeprefix('missing-')}?"
     if reason.startswith("repeat-"):
         return f"Which single value should I use for {reason.removeprefix('repeat-')}?"
+    if reason == "check-axes":
+        return "Which length runs along X and which width runs along Y? Label each separately."
+    if reason == "unconfirmed-feature":
+        return "Can you list the parts and optional features separately with their dimensions?"
     if unknown or reason == "unsupported-feature":
         return "Can you describe the supported features using the terms in the design guide?"
     if reason == "invalid-design":
@@ -132,8 +209,7 @@ def main(argv=None):
             program = proposal.program
         else:
             record = dict(parent=_check_file(args.graph, 32768), changes=changes(args.updates))
-            original = design_review.read_graph(private_io.read_unique(args.graph))
-            program = design.edit(original, **record["changes"])
+            program = revise(private_io.read_unique(args.graph), record["changes"])
         receipt = save(program, record, args.output)
         print(
             json.dumps(

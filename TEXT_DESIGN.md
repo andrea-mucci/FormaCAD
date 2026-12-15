@@ -1,10 +1,10 @@
 # Design and revise a CAD draft from text
 
-Gen-65 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. The compiler supplies the relationships and the solids.
+Gen-66 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. The compiler supplies the relationships and the solids.
 
 ## Run locally with a trusted private checkpoint
 
-Use the repository's pinned CPU environment, run from the project root and set `WEIGHTS` to an absolute path to the verified Gen-65 checkpoint for seed 6500. This seed was designated for examples before scoring. The repository excludes weights, prompts from people and saved study data. [Training and benchmark instructions](GEN65.md) explain how the checkpoint was produced.
+Use the repository's pinned CPU environment, run from the project root and set `WEIGHTS` to an absolute path to the verified Gen-66 checkpoint for seed 6600. This seed was designated for examples before scoring. The repository excludes weights, prompts from people and saved study data. [Training and benchmark instructions](GEN66.md) explain how the checkpoint was produced.
 
 ```bash
 umask 077
@@ -36,7 +36,20 @@ For the specified dimensions, the seat bore should change from 48.6 to 52.6 mm. 
 
 ## Request patterns
 
-Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. The encoder normalizes number strings, has 139 vocabulary entries including three special symbols, and caps a request at 128 tokens. The review rule asks on unfamiliar tokens. A confident interpretation can still be wrong when every word is familiar.
+Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. The Gen-66 encoder normalizes number strings and uses 383 vocabulary entries including three special symbols. At inference, requests must fit in 192 tokens and 2,048 characters. A longer request is rejected in full. The review rule allows some unfamiliar filler words and unit spellings. Unrecognized terminology and ambiguous plate axes trigger clarification. The CLI checks for negations and conflicting fit labels before export. A confident interpretation can still be wrong when every word is familiar. Older trusted Gen-65 weights retain their own vocabulary, three families and stricter unknown-word rule.
+
+**Opposed flanged bushings**
+
+> Make a centered shaft in a round housing with two opposed flanged bushings, flanges out. Add a matching sleeve spacer between the bushings. Shaft diameter 24 mm, shaft length 126 mm, bushing wall 4 mm, barrel length 16 mm, flange thickness 3 mm, diametral clearance at both fits 0.6 mm, tolerance per mating diameter 0.05 mm, housing length 70 mm, housing wall 7 mm.
+
+The [assembly guide](MECHANISM.md) explains the nine source dimensions and the insertion check. This example should produce five independent parts. Each bushing and the spacer should have a 24.6 mm bore. The housing bore should be 33.2 mm. The spacer should be 38 mm long. Removing the sentence requesting the spacer produces a four-part request. Choose the topology in the initial request. Named edits change dimensions within that topology.
+
+For a new draft saved in `$WORK/shaft`, the following edit should give a 28.6 mm bushing bore, a 37.2 mm housing bore and a 48 mm spacer.
+
+```bash
+python -m formacad design --graph "$WORK/shaft/draft/graph.json" \
+  --set diameter=28 --set span=82 --set height=17 --output "$WORK/shaft-revised"
+```
 
 **Mounting plate**
 
@@ -50,11 +63,11 @@ Length is X and width is Y. The optional corner pattern is fixed at four through
 
 The diameter refers to the cylinder under the raised ribs. Positive twist turns counterclockwise as height increases, viewed from above. Spiral relief, drains and the saucer are optional. Relief rises 2 mm at its peaks. The drains lie on a circle with half the cylinder diameter. The saucer shares the wall and floor dimensions and has a 12 mm lip. Its **radial** gap is measured from the peak envelope. The ring example uses **diametral** clearance.
 
-The flat saucer floor touches the planter base and may block the drainage outlets. The two STEP bodies are separate. Check drainage, supports, wall thickness and slicing before printing. These examples have no physical validation.
+When the pot has drains, a central pedestal supports the base. The saucer is recessed by 2 mm below the openings. The floor parameter must then be at least 2.5 mm. An intact legacy flat-saucer graph is checked against its original links. On rebuilding, the compiler switches to the recessed version. Older drained trays with less than 2.5 mm of floor cannot be rebuilt as supplied. Request a thicker floor explicitly, for example with `--set floor=5`. The inspector checks that each outlet opens into the gap. Flow, stability, print support and strength require physical evaluation.
 
 ## Limits
 
 * The graph is editable through named parameter changes. No native FreeCAD history, general constraint solver, motion simulation or conversational editing is provided by this command.
-* Both assembly relationships follow fixed formulas. Gear teeth, swept industrial brackets and free-form ornaments are outside the grammar.
+* Assembly relationships follow fixed formulas. Gear teeth, swept industrial brackets and free-form ornaments are outside the grammar.
 * The checks inspect a generated graph and its geometry. A result can meet its own graph while disagreeing with a person's request. Inspect every interpreted value. No result grants production approval.
 * Keep inputs and outputs outside Git. Only open trusted local checkpoints. The CLI executes a fixed CAD interface and never runs Python supplied in a prompt or graph.

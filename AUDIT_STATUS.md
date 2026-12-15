@@ -1,4 +1,4 @@
-# Independent audit status through Gen-65
+# Independent audit status through Gen-66
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,22 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-66 project assessment pending independent review
+
+[Results, diagnostic failures and reproducibility](GEN66.md) · [Editable assembly](MECHANISM.md). Claude’s last independent audit remains Gen-61 at `47ff98e`. **No new finding is closed.** The text branch missed its promotion criteria.
+
+**F-01 scoped integration retained.** The text compiler now has 15 programs in four families. A shaft, two bushings, housing and optional spacer share regenerated fit and placement constraints. A nominal straight insertion check is separate from the text model. T1 still uses a separate representation. The network has not learned assembly equations or unrestricted construction sequences.
+
+**F-02 open, stronger transfer.** Three seeds on 180 fresh synthetic requests in common families improved from 97/540 exact graphs (230 entries, 4.51% unknown) to 395/540 (383 entries, 1.79% unknown). Reviewed correct drafts rose from 8 to 136. On shaft requests, 84/180 were exact and only 2/180 cleared review (383 entries, 2.89% unknown). No new human evidence.
+
+**F-10 open, mixed results.** The 21 previous axis swaps disappeared on replay (230 entries, 8.30% unknown → 383, 5.06%). On new paired plate requests the raw model made two swaps in 90 attempts (383 entries, 3.28% unknown). Review returned six, all correct. New raw must-ask errors rose from 6/360 (230 entries, 10.23% unknown) to 33/360 (383 entries, 2.60% unknown). The locked review rule missed one unsupported flange in 180 earlier must-ask attempts (383 entries, 5.54% unknown). The extra CLI check blocks it on replay. The omitted feature remains a recorded failure. Unfamiliar wording and over-refusal still prevent reliable automatic action.
+
+**F-12 and F-13.** Evidence now includes a fresh 390-case generator, all 2,130 earlier text cases, three fixed seeds per version and paired request-level intervals. The 270 drawing-and-edit pairs passed native and STEP checks after correcting seven false outlet failures. These are supplied-drawing checks. On the same complete requests only 144/810 reviewed Gen-66 decisions matched those checked pairs (383 entries, 2.30% unknown). No new physical or writer-held-out result. Retain the prior dispositions.
+
+**F-14 partly addressed. F-17–F-19 preserved within this study.** The ten review commands reach 54 package modules with zero evaluation imports. Training and evaluation share no exact requests or complete source graphs. All training was synthetic and cloud-only. SHA-256, restricted loading, explicit source roles, regenerated links and actual surface checks remain in use. The saucer now clears the drain outlets with a 2 mm recess. Physical flow remains untested.
+
+**Scan findings unchanged.** The 5,940-attempt recount and 30-case CPU replay reproduced the previous records. The CPU versus GPU difference of up to 0.286 mm persists. F-21, F-36 and F-44 stay open. Rule 9 remains untested. F-46 remains open with a 100 °C local peak and no profile change. All remaining findings keep their prior dispositions.
 
 ## Gen-65 project assessment pending independent review
 

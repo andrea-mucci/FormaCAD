@@ -46,6 +46,17 @@ _PLANTER = {
     "bore": "bore|drain bore|drain diameter|diameter drain holes|hole diameter|drain hole diameter",
     "clearance": "radial clearance|radial gap|gap per side|clearance per side|radial play",
 }
+_SHAFT = {
+    "diameter": "shaft diameter|shaft od|shaft outside diameter|shaft dia|diameter shaft",
+    "length": "shaft length|shaft overall length|shaft axial length|shaft oal|long shaft",
+    "wall": "bushing wall|bushing wall thickness|bush wall|bushing radial thickness",
+    "height": "barrel length|bushing length|bushing barrel length|bush length|insertion depth",
+    "flange": "flange thickness|flange axial length|thick flange|thick flanges",
+    "clearance": _RING["clearance"],
+    "tolerance": _RING["tolerance"] + "|tol",
+    "span": "housing length|housing span|housing axial length|long housing",
+    "shell": "housing wall|housing radial wall|housing wall thickness|housing shell",
+}
 _UNSUPPORTED = set(
     "logo roundover roundoff bevel beveled chamfer fillet threaded threads stud hexagonal "
     "hexagon hinged lid slot slotted handle emboss countersink countersunk gear taper tapered "
@@ -111,13 +122,25 @@ def _label_score(context, labels):
     return best
 
 
-def parse(request: Request) -> Proposal:
+def parse(request: Request, *, extended=False) -> Proposal:
     """Match labelled quantities jointly, refusing unsupported or incomplete requests."""
     tokens = request.tokens
     words = set(tokens)
     if words & _UNSUPPORTED or re.search(r"\bround (?:every|the|all) edge", " ".join(tokens)):
         return Proposal(None, "unsupported")
     ops, labels = _grammar(words)
+    if extended and {"shaft", "housing"} <= words:
+        ops = ("shaft", "bushings", "housing")
+        if "spacer" in words or "distance sleeve" in " ".join(tokens):
+            ops += ("spacer",)
+        labels = _SHAFT
+    elif extended and labels is _PLATE:
+        labels = {
+            **_PLATE,
+            "length": "length|long|x|x span|x dimension|l",
+            "width": "width|wide|y|y span|y dimension|w",
+            "thickness": "thickness|thick|gauge|z|t",
+        }
     if ops is None:
         return Proposal(None, "unclear-family")
     fields = required(ops)

@@ -13,7 +13,7 @@ import torch
 from torch.nn import functional as F
 
 from formacad.data import design_requests, private_io
-from formacad.data.design_schema import FIELDS, OPS
+from formacad.data.design_schema import ASSEMBLY_FIELDS, ASSEMBLY_OPS, FIELDS, OPS
 from formacad.models import design_text as text
 
 COUNT = 60_000
@@ -55,16 +55,16 @@ def release():
     return examples, requests, receipt
 
 
-def tensors(examples, requests, receipt):
+def tensors(examples, requests, receipt, *, extended=False):
+    names = text.ASSEMBLY_ROLES if extended else text.ROLES
+    ops = ASSEMBLY_OPS if extended else OPS
     words = text.encode(requests, receipt["vocab"], receipt["length"])
     roles = torch.full_like(words, -100)
     operations, asked = [], []
     for i, (item, request) in enumerate(zip(examples, requests, strict=True)):
         if item.target:
-            roles[i, list(request.positions)] = torch.tensor(
-                [text.ROLES.index(k) for k in item.roles]
-            )
-        operations.append([int(bool(item.target and op in item.target.ops)) for op in OPS])
+            roles[i, list(request.positions)] = torch.tensor([names.index(k) for k in item.roles])
+        operations.append([int(bool(item.target and op in item.target.ops)) for op in ops])
         asked.append(int(item.target is None))
     return words, roles, torch.tensor(operations).float(), torch.tensor(asked).float()
 
@@ -92,22 +92,23 @@ def require_worker(temporary):
         raise RuntimeError("training requires an authorized temporary RunPod GPU")
 
 
-def schedule():
+def schedule(count=COUNT):
     return dict(
         epochs=EPOCHS,
         batch=BATCH,
-        updates=EPOCHS * math.ceil(COUNT / BATCH),
-        presentations=EPOCHS * COUNT,
+        updates=EPOCHS * math.ceil(count / BATCH),
+        presentations=EPOCHS * count,
     )
 
 
-def train(root, data, receipt, seed, *, temporary):
+def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=None, corrupt=None):
     require_worker(temporary)
     torch.manual_seed(seed)
     torch.cuda.reset_peak_memory_stats()
-    model = text.Designer(len(receipt["vocab"])).cuda()
+    count = receipt["count"]
+    model = text.Designer(len(receipt["vocab"]), extended=extended).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0007, weight_decay=0.01, fused=True)
-    total = schedule()["updates"]
+    total = schedule(count)["updates"]
     scheduler = torch.optim.lr_scheduler.OneCycleLR(
         optimizer, max_lr=0.0007, total_steps=total, pct_start=0.10, cycle_momentum=False
     )
@@ -116,17 +117,22 @@ def train(root, data, receipt, seed, *, temporary):
     start = time.monotonic()
     for epoch in range(EPOCHS):
         loss_sum = torch.zeros((), device="cuda")
-        for index in torch.randperm(COUNT, device="cuda").split(BATCH):
+        for index in torch.randperm(count, device="cuda").split(BATCH):
             words, roles, operations, asked = (t.index_select(0, index) for t in data)
+            if corrupt is not None:
+                words = corrupt(words)
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-                loss = objective(model(words), roles, operations, asked)
+                output = model(words)
+                loss = objective(output, roles, operations, asked)
+                if extra_loss is not None:
+                    loss = loss + extra_loss(output, roles)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
             scheduler.step()
             loss_sum += loss.detach() * index.size(0)
-        history.append(loss_sum.item() / COUNT)
+        history.append(loss_sum.item() / count)
         if not math.isfinite(history[-1]):
             raise RuntimeError("nonfinite training objective")
         print(
@@ -135,7 +141,7 @@ def train(root, data, receipt, seed, *, temporary):
     metrics = dict(
         seed=seed,
         seconds=time.monotonic() - start,
-        schedule=schedule(),
+        schedule=schedule(count),
         loss=history,
         peak_reserved_bytes=torch.cuda.max_memory_reserved(),
         parameters=sum(p.numel() for p in model.parameters()),
@@ -147,10 +153,10 @@ def train(root, data, receipt, seed, *, temporary):
     with path.open("xb") as stream:
         torch.save(
             dict(
-                schema=text.SCHEMA,
+                schema=text.ASSEMBLY_SCHEMA if extended else text.SCHEMA,
                 weights=model.cpu().state_dict(),
-                fields=FIELDS,
-                ops=OPS,
+                fields=ASSEMBLY_FIELDS if extended else FIELDS,
+                ops=ASSEMBLY_OPS if extended else OPS,
                 vocab=receipt["vocab"],
                 metrics=metrics,
             ),
@@ -160,11 +166,11 @@ def train(root, data, receipt, seed, *, temporary):
         json.dump(dict(metrics=metrics, sha256=digest(path)), stream, allow_nan=False)
 
 
-def verify(root, receipt):
+def verify(root, receipt, *, seeds=SEEDS, extended=False):
     if private_io.read_unique(root / "release.json") != receipt:
         raise ValueError("training dataset mismatch")
     models = []
-    for seed in SEEDS:
+    for seed in seeds:
         path = root / f"{seed}.pt"
         claim = private_io.read_unique(path.with_suffix(".json"))
         if digest(path) != claim["sha256"]:
@@ -176,7 +182,8 @@ def verify(root, receipt):
             and row["training"] == receipt["digest"]
             and meta["vocab"] == receipt["vocab"]
             and row["seed"] == seed
-            and row["schedule"] == schedule()
+            and model.extended == extended
+            and row["schedule"] == schedule(receipt["count"])
             and len(row["loss"]) == EPOCHS
             and all(math.isfinite(x) for x in row["loss"])
             and row["parameters"] == sum(p.numel() for p in model.parameters())

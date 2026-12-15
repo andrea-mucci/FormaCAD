@@ -1,8 +1,14 @@
 # FormaCAD
 
+**[Gen-66 results and reproduction](GEN66.md)** · [Design from text](TEXT_DESIGN.md) · [Shaft assembly and linked edits](MECHANISM.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Gen-66 can generate four- and five-part shaft assemblies from dimensioned English requests. The text model has 2.30 million parameters and 15 legal programs. On new requests for plates, ring pairs and planters, exact raw graphs improved from 97/540 (230 vocabulary entries, 4.51% unknown tokens) to 395/540 (383 entries, 1.79% unknown). Only 2/180 new shaft attempts reached review (383 entries, 2.89% unknown). The promotion criteria failed. Keep every draft under human review.
+
+## Earlier results
+
 **[Gen-65 results and reproduction](GEN65.md)** · [Design from text and edit linked parts](TEXT_DESIGN.md) · [Audit status](AUDIT_STATUS.md) · [Architecture goals](DESIGN_ARCHITECTURE.md)
 
-FormaCAD now has a text-only research command for plates, ring-and-seat pairs and cylindrical planters with optional spiral relief, drains and a matching saucer. Run `python -m formacad design --help` for the interface. Generation requires a trusted local Gen-65 checkpoint. Named edits rebuild the assembly from its graph without weights.
+Gen-65 introduced a text-only research command for plates, ring-and-seat pairs and cylindrical planters with optional spiral relief, drains and a matching saucer. Run `python -m formacad design --help` for the interface. Reproducing Gen-65 requires a trusted local Gen-65 checkpoint. Named edits rebuild the assembly from its graph without weights.
 
 The primary model tied the hand-written parser on 600 familiar requests and 300 held-out feature combinations (139 vocabulary entries, 0% unknown tokens). It returned no drafts on 600 reworded requests (139 entries, 24.84% unknown). Keep every draft under human review. The separate scan model remains experimental.
 
