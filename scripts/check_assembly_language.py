@@ -84,7 +84,42 @@ def recount(root, old, models):
     summary["vocab"] = list(map(len, vocab))
     if summary != read(root / "summary.json"):
         raise ValueError("summary mismatch")
-    return stats
+    return stats, summary
+
+
+def dimension_tables(summary):
+    """Report each supplied field across the four text controls and two raw encoders."""
+    cases = summary["complete"]
+    arms = cases["arms"]
+    methods = (
+        ("a · Fixed graph", "constant"),
+        ("b · Nearest graph", "nearest"),
+        ("c · Aligned retrieval", "transfer"),
+        ("d · Rule parser", "parser"),
+        ("e · Gen-65 variation", "previous"),
+        ("f · Gen-66", "network"),
+    )
+    fields = sorted(arms["network"]["fields"])
+    rates = " / ".join(
+        f"{v} at {cases[k] / cases['tokens']:.2%}"
+        for v, k in zip(summary["vocab"], ("prior_unknown", "unknown"), strict=True)
+    )
+    tables = []
+    for start in range(0, len(fields), 3):
+        names = fields[start : start + 3]
+        headers = ["Text method", "Vocabulary at unknown rate"]
+        headers.extend(f"{key} · exact, bound, MAE" for key in names)
+        rows = [headers, ["---"] + ["---:"] * (len(headers) - 1)]
+        for label, key in methods:
+            row = [label, rates]
+            for name in names:
+                counts = arms[key]["fields"][name]
+                bound = counts["bound"]
+                error = f"{counts['absolute'] / bound:.4g}" if bound else "—"
+                row.append(f"{counts['exact']}/{counts['n']}, {bound}, {error}")
+            rows.append(row)
+        tables.append("\n".join("| " + " | ".join(row) + " |" for row in rows))
+    return "\n\n".join(tables)
 
 
 def main():
@@ -92,9 +127,11 @@ def main():
     parser.add_argument("previous", type=Path)
     parser.add_argument("models", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--dimensions", action="store_true", help="print verified field tables")
     args = parser.parse_args()
     private_io.disable_crash_dumps()
-    print(json.dumps(recount(args.output, args.previous, args.models), sort_keys=True))
+    stats, summary = recount(args.output, args.previous, args.models)
+    print(dimension_tables(summary) if args.dimensions else json.dumps(stats, sort_keys=True))
 
 
 if __name__ == "__main__":

@@ -85,28 +85,65 @@ Counts below follow seed order 6600, 6601, 6602. Differences are percentage poin
 
 ### Role assignment with supplied measurements
 
-These are source fields on all 270 fresh complete requests across three seeds. A missing graph or wrong operation sequence gets no field credit. Mean absolute error uses only fields bound on a matching operation sequence. It can hide omissions, so both denominators are shown. Linear fields use mm, twist uses degrees, and counts are unitless. The repeated plate pairs are included.
+All 270 fresh complete requests appear here, including both members of each axis pair. The four deterministic text controls run once per request. Each raw network runs once per seed. The two vocabulary diagnostics describe the same input panel. The separate scan branch has no input here.
 
-| Field | Unknown 230 / 383 | Exact 230 | Bound 230 | MAE 230 | Exact 383 | Bound 383 | MAE 383 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| bore | 9.86% / 2.30% | 55/402 | 61 | 3.654 | 290/402 | 291 | 0.02268 |
-| clearance | 9.86% / 2.30% | 40/444 | 50 | 1.861 | 289/444 | 289 | 0 |
-| depth | 9.86% / 2.30% | 26/132 | 28 | 0.4429 | 96/132 | 98 | 0.3276 |
-| diameter | 9.86% / 2.30% | 94/672 | 109 | 8.238 | 446/672 | 450 | 0.8322 |
-| drains | 9.86% / 2.30% | 30/90 | 30 | 0 | 50/90 | 50 | 0 |
-| flange | 9.86% / 2.30% | 0/180 | 0 | — | 87/180 | 93 | 0.7226 |
-| floor | 9.86% / 2.30% | 43/180 | 58 | 18.97 | 97/180 | 103 | 5.953 |
-| height | 9.86% / 2.30% | 67/540 | 81 | 10.59 | 343/540 | 352 | 0.8884 |
-| inset | 9.86% / 2.30% | 8/132 | 8 | 0 | 84/132 | 85 | 0.1647 |
-| length | 9.86% / 2.30% | 60/450 | 74 | 11.2 | 304/450 | 307 | 0.5407 |
-| ribs | 9.86% / 2.30% | 18/90 | 18 | 0 | 44/90 | 44 | 0 |
-| shell | 9.86% / 2.30% | 0/180 | 0 | — | 90/180 | 93 | 0.0871 |
-| span | 9.86% / 2.30% | 0/180 | 0 | — | 93/180 | 93 | 0 |
-| thickness | 9.86% / 2.30% | 60/270 | 74 | 17.94 | 211/270 | 214 | 1.645 |
-| tolerance | 9.86% / 2.30% | 16/360 | 23 | 9.407 | 249/360 | 249 | 0 |
-| twist | 9.86% / 2.30% | 18/90 | 18 | 0 | 44/90 | 44 | 0 |
-| wall | 9.86% / 2.30% | 75/540 | 81 | 2.139 | 348/540 | 352 | 0.03636 |
-| width | 9.86% / 2.30% | 60/270 | 74 | 12.06 | 210/270 | 214 | 1.249 |
+Each field gives **exact values / all requested values, bound values, mean absolute error among bound values**. Only a matching operation sequence with a supplied value in that role counts as bound. A missing graph or wrong operation sequence gets no field credit. A dash means no bound values. Linear errors use mm, twist uses degrees, and counts are unitless.
+
+For example, Gen-66 assigned clearance correctly on all 289 attempts where it bound the field, yet missed credit on 155 of 444 requests for it. A zero conditional error hides these omissions. Floor thickness remained particularly unreliable, with 97/180 correct and a conditional mean absolute error of 5.953 mm over the 103 bound values (383 entries, 2.30% unknown).
+
+| Text method | Vocabulary at unknown rate | bore · exact, bound, MAE | clearance · exact, bound, MAE | depth · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Fixed graph | 230 at 9.86% / 383 at 2.30% | 0/134, 0, — | 0/148, 0, — | 0/44, 0, — |
+| b · Nearest graph | 230 at 9.86% / 383 at 2.30% | 1/134, 80, 3.088 | 3/148, 100, 0.2572 | 0/44, 28, 0.8429 |
+| c · Aligned retrieval | 230 at 9.86% / 383 at 2.30% | 50/134, 78, 9.246 | 61/148, 78, 8.055 | 23/44, 26, 0.9615 |
+| d · Rule parser | 230 at 9.86% / 383 at 2.30% | 1/134, 1, 0 | 1/148, 1, 0 | 0/44, 0, — |
+| e · Gen-65 variation | 230 at 9.86% / 383 at 2.30% | 55/402, 61, 3.654 | 40/444, 50, 1.861 | 26/132, 28, 0.4429 |
+| f · Gen-66 | 230 at 9.86% / 383 at 2.30% | 290/402, 291, 0.02268 | 289/444, 289, 0 | 96/132, 98, 0.3276 |
+
+| Text method | Vocabulary at unknown rate | diameter · exact, bound, MAE | drains · exact, bound, MAE | flange · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Fixed graph | 230 at 9.86% / 383 at 2.30% | 0/224, 0, — | 0/30, 0, — | 0/60, 0, — |
+| b · Nearest graph | 230 at 9.86% / 383 at 2.30% | 0/224, 147, 17.8 | 1/30, 9, 1.778 | 1/60, 43, 1.033 |
+| c · Aligned retrieval | 230 at 9.86% / 383 at 2.30% | 82/224, 123, 16.89 | 9/30, 9, 0 | 12/60, 21, 18.34 |
+| d · Rule parser | 230 at 9.86% / 383 at 2.30% | 2/224, 2, 0 | 1/30, 1, 0 | 0/60, 0, — |
+| e · Gen-65 variation | 230 at 9.86% / 383 at 2.30% | 94/672, 109, 8.238 | 30/90, 30, 0 | 0/180, 0, — |
+| f · Gen-66 | 230 at 9.86% / 383 at 2.30% | 446/672, 450, 0.8322 | 50/90, 50, 0 | 87/180, 93, 0.7226 |
+
+| Text method | Vocabulary at unknown rate | floor · exact, bound, MAE | height · exact, bound, MAE | inset · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Fixed graph | 230 at 9.86% / 383 at 2.30% | 0/60, 0, — | 0/180, 0, — | 0/44, 0, — |
+| b · Nearest graph | 230 at 9.86% / 383 at 2.30% | 0/60, 26, 3.25 | 0/180, 119, 13.19 | 1/44, 21, 2.481 |
+| c · Aligned retrieval | 230 at 9.86% / 383 at 2.30% | 17/60, 26, 11.49 | 70/180, 97, 6.358 | 13/44, 19, 2.205 |
+| d · Rule parser | 230 at 9.86% / 383 at 2.30% | 2/60, 2, 0 | 2/180, 2, 0 | 0/44, 0, — |
+| e · Gen-65 variation | 230 at 9.86% / 383 at 2.30% | 43/180, 58, 18.97 | 67/540, 81, 10.59 | 8/132, 8, 0 |
+| f · Gen-66 | 230 at 9.86% / 383 at 2.30% | 97/180, 103, 5.953 | 343/540, 352, 0.8884 | 84/132, 85, 0.1647 |
+
+| Text method | Vocabulary at unknown rate | length · exact, bound, MAE | ribs · exact, bound, MAE | shell · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Fixed graph | 230 at 9.86% / 383 at 2.30% | 0/150, 23, 30.13 | 0/30, 0, — | 0/60, 0, — |
+| b · Nearest graph | 230 at 9.86% / 383 at 2.30% | 0/150, 105, 28.32 | 1/30, 14, 4.714 | 1/60, 43, 1.791 |
+| c · Aligned retrieval | 230 at 9.86% / 383 at 2.30% | 58/150, 81, 28.61 | 14/30, 14, 0 | 13/60, 21, 6.3 |
+| d · Rule parser | 230 at 9.86% / 383 at 2.30% | 6/150, 6, 0 | 1/30, 1, 0 | 0/60, 0, — |
+| e · Gen-65 variation | 230 at 9.86% / 383 at 2.30% | 60/450, 74, 11.2 | 18/90, 18, 0 | 0/180, 0, — |
+| f · Gen-66 | 230 at 9.86% / 383 at 2.30% | 304/450, 307, 0.5407 | 44/90, 44, 0 | 90/180, 93, 0.0871 |
+
+| Text method | Vocabulary at unknown rate | span · exact, bound, MAE | thickness · exact, bound, MAE | tolerance · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Fixed graph | 230 at 9.86% / 383 at 2.30% | 0/60, 0, — | 0/90, 23, 6.4 | 0/120, 0, — |
+| b · Nearest graph | 230 at 9.86% / 383 at 2.30% | 0/60, 43, 12.65 | 1/90, 62, 4.39 | 12/120, 93, 0.03473 |
+| c · Aligned retrieval | 230 at 9.86% / 383 at 2.30% | 12/60, 21, 25.6 | 44/90, 60, 16.13 | 55/120, 71, 7.495 |
+| d · Rule parser | 230 at 9.86% / 383 at 2.30% | 0/60, 0, — | 6/90, 6, 0 | 0/120, 0, — |
+| e · Gen-65 variation | 230 at 9.86% / 383 at 2.30% | 0/180, 0, — | 60/270, 74, 17.94 | 16/360, 23, 9.407 |
+| f · Gen-66 | 230 at 9.86% / 383 at 2.30% | 93/180, 93, 0 | 211/270, 214, 1.645 | 249/360, 249, 0 |
+
+| Text method | Vocabulary at unknown rate | twist · exact, bound, MAE | wall · exact, bound, MAE | width · exact, bound, MAE |
+| --- | ---: | ---: | ---: | ---: |
+| a · Fixed graph | 230 at 9.86% / 383 at 2.30% | 0/30, 0, — | 0/180, 0, — | 0/90, 23, 55.36 |
+| b · Nearest graph | 230 at 9.86% / 383 at 2.30% | 0/30, 14, 80.79 | 5/180, 119, 1.406 | 0/90, 62, 37.72 |
+| c · Aligned retrieval | 230 at 9.86% / 383 at 2.30% | 14/30, 14, 0 | 79/180, 97, 3.432 | 51/90, 60, 7.618 |
+| d · Rule parser | 230 at 9.86% / 383 at 2.30% | 1/30, 1, 0 | 2/180, 2, 0 | 6/90, 6, 0 |
+| e · Gen-65 variation | 230 at 9.86% / 383 at 2.30% | 18/90, 18, 0 | 75/540, 81, 2.139 | 60/270, 74, 12.06 |
+| f · Gen-66 | 230 at 9.86% / 383 at 2.30% | 44/90, 44, 0 | 348/540, 352, 0.03636 | 210/270, 214, 1.249 |
 
 ### Review coverage and risk
 
@@ -193,4 +230,4 @@ python -m scripts.assembly_benchmark "$OLD" "$ROOT/models" "$ROOT/benchmark" --s
 python -m scripts.check_assembly_language "$OLD" "$ROOT/models" "$ROOT/benchmark"
 ```
 
-The last command checks the 40,320 stored decisions, input and checkpoint bindings, reviewed outcomes and aggregates, then replays the additional CLI veto. For a full recomputation, use `--verify` in place of `--score` on the same local folders. To reproduce the separate scan regression, follow the original checkout and replay instructions in [Gen-65](GEN65.md). For individual examples see the [command guide](TEXT_DESIGN.md).
+The last command checks the 40,320 stored decisions, input and checkpoint bindings, reviewed outcomes and aggregates, then replays the additional CLI veto. Add `--dimensions` to print the six-method tables from the verified records. For a full recomputation, use `--verify` in place of `--score` on the same local folders. To reproduce the separate scan regression, follow the original checkout and replay instructions in [Gen-65](GEN65.md). For individual examples see the [command guide](TEXT_DESIGN.md).

@@ -150,6 +150,20 @@ class AssemblyLanguage(unittest.TestCase):
         )
         self.assertEqual(stats["fields"]["length"], dict(n=3, exact=1, bound=2, absolute=51.0))
 
+    def test_dimension_report_includes_controls_and_unassigned_fields(self):
+        from scripts.check_assembly_language import dimension_tables
+
+        fields = dict(length=dict(n=3, exact=1, bound=2, absolute=51.0))
+        arms = {key: dict(fields=fields) for key in assembly_benchmark.ARMS}
+        arms["constant"] = dict(fields=dict(length=dict(n=1, exact=0, bound=0, absolute=0.0)))
+        case = dict(arms=arms, tokens=100, prior_unknown=5, unknown=2)
+        table = dimension_tables(dict(complete=case, vocab=[230, 383]))
+        lines = table.splitlines()[2:]
+        self.assertEqual([line[2] for line in lines], list("abcdef"))
+        self.assertIn("0/1, 0, —", lines[0])
+        self.assertIn("1/3, 2, 25.5", lines[-1])
+        self.assertIn("383 at 2.00%", lines[-1])
+
     def test_explicit_intent_before_export(self):
         proposal = text.Proposal(SHAFT, "draft", 0.999)
         words = WORDS.replace("barrel length", "bushing length without flange")
