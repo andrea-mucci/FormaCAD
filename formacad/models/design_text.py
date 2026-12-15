@@ -24,6 +24,10 @@ from formacad.models import checkpoint
 SCHEMA = "formacad.text-graph.v1"
 ASSEMBLY_SCHEMA = "formacad.text-graph.v2"
 CLAUSE_SCHEMA = "formacad.text-graph.v3"
+BINDING_SCHEMA = "formacad.text-graph.v4"
+DIRECTIONS = (None, "clockwise", "counterclockwise")
+BASES = ("radial", "diametral")
+MISSING = (None, *ASSEMBLY_FIELDS)
 MAX_LEN = 128
 INFERENCE_LIMIT = 192
 SPECIAL = ("<pad>", "<unk>", "<number>")
@@ -53,10 +57,13 @@ class Request:
     numbers: tuple[str, ...]
 
 
-def parse(text: str, *, limit=MAX_LEN, clauses=False) -> Request:
+def parse(text: str, *, limit=MAX_LEN, clauses=False, bindings=False) -> Request:
     if not isinstance(text, str) or not text.strip() or len(text) > 2048:
         raise ValueError("provide a nonempty, short request")
-    if clauses:
+    if bindings:
+        # Keep the minus in +/-0.02 out of the signed numeric literal.
+        text = re.sub(r"\+ */ *-", "±", text)
+    if clauses or bindings:
         # Keep drawing rows distinct. Reuse an existing delimiter so that
         # multi-line and semicolon-delimited drawings have identical tokens.
         text = re.sub(r"[\r\n]+", ";", text.strip())
@@ -94,11 +101,23 @@ class Output(NamedTuple):
     ask: torch.Tensor
 
 
+class BindingOutput(NamedTuple):
+    operations: torch.Tensor
+    roles: torch.Tensor
+    ask: torch.Tensor
+    missing: torch.Tensor
+    direction: torch.Tensor
+    basis: torch.Tensor
+
+
 class Designer(nn.Module):
     """Bidirectional encoder with local word order and independent operation queries."""
 
-    def __init__(self, size, *, extended=False):
+    def __init__(self, size, *, extended=False, bindings=False):
         super().__init__()
+        if bindings and not extended:
+            raise ValueError("binding queries require assembly roles")
+        self.bindings = bindings
         self.extended = extended
         self.ops = ASSEMBLY_OPS if extended else OPS
         self.roles = ASSEMBLY_ROLES if extended else ROLES
@@ -108,7 +127,8 @@ class Designer(nn.Module):
         if extended:
             # Eleven tokens of local context, with explicit masking at pad boundaries.
             self.phrases = nn.Sequential(nn.GELU(), nn.Conv1d(width, width, 5, padding=2))
-        self.queries = nn.Parameter(torch.randn(1, len(self.ops) + 1, width) * 0.1)
+        queries = len(self.ops) + 1 + (3 if bindings else 0)
+        self.queries = nn.Parameter(torch.randn(1, queries, width) * 0.1)
         self.encoder = nn.TransformerEncoder(
             nn.TransformerEncoderLayer(
                 width, 6, 4 * width, 0.1, activation="gelu", batch_first=True, norm_first=True
@@ -123,6 +143,10 @@ class Designer(nn.Module):
                     nn.init.xavier_uniform_(p)
         self.operation = nn.Linear(width, 1)
         self.copy = nn.Linear(width, len(self.roles))
+        if bindings:
+            self.missing = nn.Linear(width, len(MISSING))
+            self.direction = nn.Linear(width, len(DIRECTIONS))
+            self.basis = nn.Linear(width, len(BASES))
 
     def forward(self, tokens):
         x = self.embedding(tokens)
@@ -133,8 +157,17 @@ class Designer(nn.Module):
         q = self.queries.expand(x.size(0), -1, -1)
         mask = torch.nn.functional.pad(tokens.eq(0), (q.size(1), 0), value=False)
         out = self.encoder(torch.cat((q, x), 1), src_key_padding_mask=mask)
-        logits = self.operation(out[:, : q.size(1)]).squeeze(-1)
-        return Output(logits[:, 1:], self.copy(out[:, q.size(1) :]), logits[:, 0])
+        end = len(self.ops) + 1
+        logits = self.operation(out[:, :end]).squeeze(-1)
+        result = Output(logits[:, 1:], self.copy(out[:, q.size(1) :]), logits[:, 0])
+        if self.bindings:
+            return BindingOutput(
+                *result,
+                self.missing(out[:, end]),
+                self.direction(out[:, end + 1]),
+                self.basis(out[:, end + 2]),
+            )
+        return result
 
 
 def restore(path):
@@ -150,10 +183,10 @@ def restore(path):
         or len(set(vocab)) != len(vocab)
     ):
         raise ValueError("unexpected training vocabulary")
-    if record.get("schema") in (ASSEMBLY_SCHEMA, CLAUSE_SCHEMA):
+    if record.get("schema") in (ASSEMBLY_SCHEMA, CLAUSE_SCHEMA, BINDING_SCHEMA):
         return checkpoint.restore_record(
             record,
-            lambda: Designer(len(vocab), extended=True),
+            lambda: Designer(len(vocab), extended=True, bindings=record["schema"] == BINDING_SCHEMA),
             schema=record["schema"],
             fields=ASSEMBLY_FIELDS,
             ops=ASSEMBLY_OPS,
@@ -170,7 +203,7 @@ class Proposal:
     confidence: float = 0.0
 
 
-def copy_number(request, index, field):
+def _quantity(request, index, field):
     position = request.positions[index]
     unit = request.tokens[position + 1] if position + 1 < len(request.tokens) else ""
     num = Decimal(request.numbers[index])
@@ -183,10 +216,14 @@ def copy_number(request, index, field):
             num *= 10
     if unit in ANGLE and field != "twist":
         raise ValueError("angle unit in a length or count")
-    return float(num)
+    return num
 
 
-def assemble(request, ops, roles, confidence=0.0):
+def copy_number(request, index, field):
+    return float(_quantity(request, index, field))
+
+
+def assemble(request, ops, roles, confidence=0.0, *, direction=None, basis=None):
     """Copy the predicted roles once. Never infer an omitted value from the target."""
     values = {}
     try:
@@ -195,7 +232,22 @@ def assemble(request, ops, roles, confidence=0.0):
                 continue
             if role in values:
                 return Proposal(None, "repeat-" + role)
-            values[role] = copy_number(request, index, role)
+            value = _quantity(request, index, role)
+            if role == "twist" and direction is not None:
+                if direction not in DIRECTIONS:
+                    raise ValueError("invalid handedness")
+                negative = direction == "clockwise"
+                if request.numbers[index].startswith(("+", "-")) and (value < 0) != negative:
+                    return Proposal(None, "check-twist")
+                value = -abs(value) if negative else abs(value)
+            if role == "clearance" and basis is not None:
+                if basis not in BASES:
+                    raise ValueError("invalid clearance convention")
+                if ops[0] == "planter" and basis == "diametral":
+                    value /= 2
+                elif ops[0] != "planter" and basis == "radial":
+                    value *= 2
+            values[role] = float(value)
         for key in required(ops):
             if key not in values:
                 return Proposal(None, "missing-" + key)
@@ -205,7 +257,12 @@ def assemble(request, ops, roles, confidence=0.0):
     return Proposal(program, "draft", confidence)
 
 
-def decode(request, logits, role_probs, ask, *, extended=False):
+def decode(request, logits, role_probs, ask, *, extended=False, binding=None):
+    if binding is not None:
+        missing, turn, gap = binding
+        score, index = missing.max(dim=-1)
+        if int(index) and float(score) >= 0.5:
+            return Proposal(None, "missing-" + MISSING[int(index)])
     if ask >= 0.5:
         return Proposal(None, "clarify")
     # Bernoulli log likelihood differs by the included logits only. No value fitting.
@@ -223,19 +280,37 @@ def decode(request, logits, role_probs, ask, *, extended=False):
         prob, index = role_probs[position].max(dim=-1)
         roles.append(names[int(index)])
         certainty.append(float(prob))
-    return assemble(request, ops, roles, min(certainty))
+    direction = basis = None
+    if binding is not None:
+        certainty.append(float(missing[0]))
+        if "spiral" in ops:
+            direction = DIRECTIONS[int(turn.argmax())]
+            certainty.append(float(turn.max()))
+        if "clearance" in required(ops):
+            basis = BASES[int(gap.argmax())]
+            certainty.append(float(gap.max()))
+    return assemble(request, ops, roles, min(certainty), direction=direction, basis=basis)
 
 
 @torch.inference_mode()
 def predict(model, vocab, requests):
     output = model(encode(requests, vocab, max(len(r.tokens) for r in requests)))
+    bindings = [None] * len(requests)
+    if isinstance(output, BindingOutput):
+        bindings = zip(
+            output.missing.softmax(-1),
+            output.direction.softmax(-1),
+            output.basis.softmax(-1),
+            strict=True,
+        )
     return [
-        decode(r, ops, probs, ask, extended=model.extended)
-        for r, ops, probs, ask in zip(
+        decode(r, ops, probs, ask, extended=model.extended, binding=auxiliary)
+        for r, ops, probs, ask, auxiliary in zip(
             requests,
             output.operations.tolist(),
             output.roles.softmax(-1),
             output.ask.sigmoid().tolist(),
+            bindings,
             strict=True,
         )
     ]

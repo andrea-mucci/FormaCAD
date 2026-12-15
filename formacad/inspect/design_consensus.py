@@ -10,6 +10,7 @@ from formacad.inspect import design_language as language, design_review
 from formacad.models import design_text as text
 
 SEEDS = (6700, 6701, 6702)
+BINDING_SEEDS = (6800, 6801, 6802)
 LEVELS = (0.8, 0.9, 0.95, 0.99, 0.999)
 # These are presentation and engineering terms from earlier development panels.
 # Words outside the training vocabulary and both reviewed lists still trigger a question.
@@ -192,25 +193,28 @@ def decide(request, proposals, vocabulary, *, votes, threshold):
     return vote(checked, votes=votes, threshold=threshold)
 
 
-def load(root):
+def load(root, *, bindings=False):
+    seeds = BINDING_SEEDS if bindings else SEEDS
+    schema = text.BINDING_SCHEMA if bindings else text.CLAUSE_SCHEMA
     policy = private_io.read_unique(root / "review.json")
     votes, threshold = policy["votes"], policy["threshold"]
     if (
         set(policy) != {"votes", "threshold", "checkpoints"}
         or type(votes) is not int
         or type(threshold) is not float
-        or set(policy["checkpoints"]) != set(map(str, SEEDS))
+        or set(policy["checkpoints"]) != set(map(str, seeds))
+        or (bindings and votes != 3)
     ):
         raise ValueError("unexpected review metadata")
     if (votes, threshold) != (3, 1.01) and (votes not in (2, 3) or threshold not in LEVELS):
         raise ValueError("invalid policy")
     models = []
     vocab = training = None
-    for seed in SEEDS:
+    for seed in seeds:
         path = root / f"{seed}.pt"
         model, meta = text.restore(path)
         if (
-            meta["schema"] != text.CLAUSE_SCHEMA
+            meta["schema"] != schema
             or meta["metrics"]["seed"] != seed
             or policy["checkpoints"][str(seed)] != hashlib.sha256(path.read_bytes()).hexdigest()
         ):

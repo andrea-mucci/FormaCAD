@@ -93,6 +93,10 @@ def require_worker(temporary):
 
 
 def _schema(receipt, extended):
+    if receipt.get("bindings"):
+        if not extended:
+            raise ValueError("binding checkpoints require the assembly grammar")
+        return text.BINDING_SCHEMA
     if receipt.get("clauses"):
         if not extended:
             raise ValueError("clause checkpoints require the assembly grammar")
@@ -114,7 +118,9 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
     torch.manual_seed(seed)
     torch.cuda.reset_peak_memory_stats()
     count = receipt["count"]
-    model = text.Designer(len(receipt["vocab"]), extended=extended).cuda()
+    model = text.Designer(
+        len(receipt["vocab"]), extended=extended, bindings=receipt.get("bindings", False)
+    ).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0007, weight_decay=0.01, fused=True)
     total = schedule(count)["updates"]
     scheduler = torch.optim.lr_scheduler.OneCycleLR(
@@ -126,7 +132,9 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
     for epoch in range(EPOCHS):
         loss_sum = torch.zeros((), device="cuda")
         for index in torch.randperm(count, device="cuda").split(BATCH):
-            words, roles, operations, asked = (t.index_select(0, index) for t in data)
+            words, roles, operations, asked, *labels = (
+                t.index_select(0, index) for t in data
+            )
             if corrupt is not None:
                 words = corrupt(words)
             optimizer.zero_grad(set_to_none=True)
@@ -134,7 +142,7 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
                 output = model(words)
                 loss = objective(output, roles, operations, asked)
                 if extra_loss is not None:
-                    loss = loss + extra_loss(output, roles)
+                    loss = loss + extra_loss(output, roles, *labels)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()

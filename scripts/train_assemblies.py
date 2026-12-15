@@ -15,31 +15,68 @@ from scripts import train_design
 
 SEEDS = (6600, 6601, 6602)
 CLAUSE_SEEDS = (6700, 6701, 6702)
+BINDING_SEEDS = (6800, 6801, 6802)
+AUX_WEIGHTS = (0.5, 0.3, 0.3)
 MASK_RATE = 0.045
 INVERSE_WEIGHT = 0.4
 
 
-def release(*, clauses=False):
+def targets(graph, missing, direction, basis):
+    """Only labelled omissions and known complete requests supervise missing fields."""
+    if not graph:
+        return (design_text.MISSING.index(missing) if missing else -100, -100, -100)
+    angle = design_text.DIRECTIONS.index(direction) if "spiral" in graph.ops else -100
+    gap = -100
+    if "clearance" in graph.values:
+        # Legacy examples always state the compiler convention.
+        conventional = "radial" if "planter" in graph.ops else "diametral"
+        gap = design_text.BASES.index(basis or conventional)
+    return 0, angle, gap
+
+
+def release(*, clauses=False, bindings=False, supervision=None):
     source = design_diverse
-    if clauses:
+    labels = Counter()
+    if bindings:
+        from formacad.data import design_bindings
+        source = design_bindings
+    elif clauses:
         from formacad.data import design_clauses
         source = design_clauses
     examples, requests, counts = [], [], Counter()
     sha = hashlib.sha256()
     unique, complete = set(), set()
     for i in range(source.TRAIN_SIZE):
-        item = source.example(i)
-        request = design_text.parse(item.text, clauses=clauses)
+        missing = direction = basis = None
+        if bindings:
+            item, missing, direction, basis = source.annotated(i)
+        else:
+            item = source.example(i)
+        request = design_text.parse(item.text, clauses=clauses, bindings=bindings)
         if len(request.positions) != len(item.roles):
             raise ValueError(f"number alignment at index {i}")
         graph = item.target
         if graph:
-            if design_text.assemble(request, graph.ops, item.roles).program != graph:
+            copied = design_text.assemble(
+                request, graph.ops, item.roles, direction=direction, basis=basis
+            )
+            if copied.program != graph:
                 raise ValueError(f"copy mismatch at index {i}")
             complete.add((graph.ops, tuple(graph.values.values())))
         unique.add(item.text)
         counts["+".join(graph.ops) if graph else "ask"] += 1
         row = [item.text, item.roles, graph.to_dict() if graph else None]
+        if bindings:
+            auxiliary = targets(graph, missing, direction, basis)
+            row.append(auxiliary)
+            if supervision is not None:
+                supervision.append(auxiliary)
+            if missing:
+                labels["missing-" + missing] += 1
+            if direction:
+                labels[direction] += 1
+            if basis:
+                labels[basis] += 1
         sha.update((json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode())
         examples.append(item)
         requests.append(request)
@@ -54,7 +91,12 @@ def release(*, clauses=False):
         mask_rate=MASK_RATE,
         inverse_weight=INVERSE_WEIGHT,
     )
-    if clauses:
+    if bindings:
+        pairs = len(examples) - counts["ask"] - len(complete)
+        if len(unique) != len(examples) or pairs != 30_000:
+            raise ValueError("unexpected duplicate training prompt or graph")
+        receipt.update(bindings=True, labels=dict(labels), pairs=pairs, weights=list(AUX_WEIGHTS))
+    elif clauses:
         if len(unique) != len(examples) or len(complete) + counts["ask"] != len(examples):
             raise ValueError("duplicate training prompt or graph")
         receipt["clauses"] = True
@@ -75,6 +117,21 @@ def inverse_loss(output, roles):
     return -INVERSE_WEIGHT * correct.masked_fill(~fields, 0).sum() / fields.sum().clamp_min(1)
 
 
+def binding_loss(output, roles, labels):
+    loss = inverse_loss(output, roles)
+    for i, (head, weight) in enumerate(zip(
+        (output.missing, output.direction, output.basis), AUX_WEIGHTS, strict=True
+    )):
+        target = labels[:, i]
+        score = torch.nn.functional.cross_entropy(head.float(), target, reduction="none")
+        scale = target.ne(-100).float()
+        if i == 0:
+            # One labelled omission per ~20 complete rows.
+            scale = scale.masked_fill(target.eq(0), 0.1)
+        loss = loss + weight * (score * scale).sum() / scale.sum().clamp_min(1)
+    return loss
+
+
 def hide_words(words, eligible):
     return words.masked_fill(
         eligible[words] & (torch.rand(words.shape, device=words.device) < MASK_RATE), 1
@@ -88,15 +145,22 @@ def main():
     for name in ("train", "verify", "prepare"):
         action.add_argument("--" + name, action="store_true")
     parser.add_argument("--temporary", action="store_true")
-    parser.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--bindings", action="store_true", help="Gen-68 paired release")
+    version.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
     args = parser.parse_args()
     seeds = CLAUSE_SEEDS if args.clauses else SEEDS
+    if args.bindings:
+        seeds = BINDING_SEEDS
     if args.train:
         train_design.require_worker(args.temporary)
     private_io.disable_crash_dumps()
     os.umask(0o077)
     torch.set_num_threads(1)
-    examples, requests, receipt = release(clauses=args.clauses)
+    supervision = [] if args.train and args.bindings else None
+    examples, requests, receipt = release(
+        clauses=args.clauses, bindings=args.bindings, supervision=supervision
+    )
     print(
         {k: v for k, v in receipt.items() if k not in {"digest", "vocab"}},
         "vocabulary",
@@ -113,6 +177,8 @@ def main():
         data = tuple(
             t.cuda() for t in train_design.tensors(examples, requests, receipt, extended=True)
         )
+        if args.bindings:
+            data += (torch.tensor(supervision, device="cuda"),)
         units = design_text.LENGTH_UNITS | design_text.ANGLE
         eligible = torch.tensor(
             [w.isalpha() and w not in units for w in receipt["vocab"]], device="cuda"
@@ -125,7 +191,7 @@ def main():
                 seed,
                 temporary=args.temporary,
                 extended=True,
-                extra_loss=inverse_loss,
+                extra_loss=binding_loss if args.bindings else inverse_loss,
                 corrupt=lambda words: hide_words(words, eligible),
             )
 

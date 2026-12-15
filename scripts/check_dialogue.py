@@ -1,4 +1,4 @@
-"""Audit Gen-67 evidence, calibration and paired results locally, without running models or CAD."""
+"""Recount Gen-67/68 evidence and review decisions without inference or CAD."""
 
 import argparse
 import json
@@ -48,10 +48,10 @@ def winner(eligible, votes, threshold):
     return next((p for p in accepted if accepted.count(p) >= votes), None)
 
 
-def select_policy(development):
+def select_policy(development, *, bindings=False):
     """Optimize exact returns under zero erroneous returns, with deterministic tie breaks."""
     options = []
-    for votes in (2, 3):
+    for votes in (3,) if bindings else (2, 3):
         for threshold in _THRESHOLDS:
             correct = 0
             for target, eligible in development:
@@ -66,11 +66,11 @@ def select_policy(development):
     return dict(votes=votes, threshold=threshold)
 
 
-def _requests(case, row, prior, vocab):
+def _requests(case, row, prior, vocab, *, bindings=False):
     if (case.split, case.family, case.issue) != (row["split"], row["family"], row["issue"]):
         raise ValueError("misaligned case")
-    old = design_text.parse(case.text, limit=192)
-    new = design_text.parse(case.text, limit=192, clauses=True)
+    old = design_text.parse(case.text, limit=192, clauses=bindings)
+    new = design_text.parse(case.text, limit=192, clauses=not bindings, bindings=bindings)
     for prefix, request, words in (("prior_", old, prior), ("", new, vocab)):
         _check(row[prefix + "tokens"], len(request.tokens), "incorrect token count")
         _check(
@@ -91,27 +91,54 @@ def _requests(case, row, prior, vocab):
     return old, new
 
 
-def _review(case, row, arms, prior, vocab, policy):
+def _check_vote(reviewer, request, vocab, raw, individual, consensus, policy):
+    eligible = []
+    for proposal, final in zip(raw, individual, strict=True):
+        if reviewer.guard(request, proposal, vocab, threshold=0.95) != final:
+            raise ValueError("individual review disagreement")
+        eligible.append(reviewer.guard(request, proposal, vocab, threshold=0))
+    decision = reviewer.decide(request, raw, vocab, **policy)
+    if decision != consensus or decision.program != winner(eligible, **policy):
+        raise ValueError("consensus disagreement")
+    return eligible
+
+
+def _review(case, row, arms, prior, vocab, policy, *, bindings=False, prior_policy=None):
     from formacad.inspect import design_consensus
 
-    old, new = _requests(case, row, prior, vocab)
+    old, new = _requests(case, row, prior, vocab, bindings=bindings)
     decoded = {}
     for arm in arms:
         if len(row[arm]) != (3 if arm in _REPLICATED else 1):
             raise ValueError("incomplete decisions")
         decoded[arm] = [unpack(g, case.target) for g in row[arm]]
-    for raw, final in zip(decoded["previous"], decoded["previous_review"], strict=True):
-        checked = design_review.guard(old, raw, prior, extended=True)
-        if cli.confirm_intent(old, checked) != final:
-            raise ValueError("prior CLI disagreement")
-    eligible = []
-    for raw, final in zip(decoded["network"], decoded["review"], strict=True):
-        if design_consensus.guard(new, raw, vocab, threshold=0.95) != final:
-            raise ValueError("individual review disagreement")
-        eligible.append(design_consensus.guard(new, raw, vocab, threshold=0))
-    decision = design_consensus.decide(new, decoded["network"], vocab, **policy)
-    if decision != decoded["consensus"][0] or decision.program != winner(eligible, **policy):
-        raise ValueError("consensus disagreement")
+    if bindings:
+        from formacad.inspect import design_binding_review as reviewer
+
+        _check_vote(
+            design_consensus,
+            old,
+            prior,
+            decoded["previous"],
+            decoded["previous_review"],
+            decoded["previous_consensus"][0],
+            prior_policy,
+        )
+    else:
+        reviewer = design_consensus
+        for raw, final in zip(decoded["previous"], decoded["previous_review"], strict=True):
+            checked = design_review.guard(old, raw, prior, extended=True)
+            if cli.confirm_intent(old, checked) != final:
+                raise ValueError("prior CLI disagreement")
+    eligible = _check_vote(
+        reviewer,
+        new,
+        vocab,
+        decoded["network"],
+        decoded["review"],
+        decoded["consensus"][0],
+        policy,
+    )
     return decoded, eligible
 
 
@@ -234,48 +261,111 @@ def policy_curve(pairs):
     return curve
 
 
-def recount(root, previous, models):
+def _omissions(fresh, arms):
+    """A refusal earns targeted credit only for the precise missing field."""
+    from formacad.eval import design_components
+
+    answer_key = design_components.omitted_fields()
+    matched = []
+    for (case, row, decoded), expected in zip(fresh, design_components.records(), strict=True):
+        if (case.text, case.target, case.issue) != (
+            expected["text"],
+            expected["target"],
+            expected["issue"],
+        ):
+            raise ValueError("misaligned component pair")
+        if case.issue == "missing":
+            matched.append((row, decoded, "missing-" + answer_key[expected["pair"]]))
+    if len(matched) != len(answer_key) or len(matched) != 72:
+        raise ValueError("incomplete omission panel")
+    totals = {
+        k: sum(row[k] for row, _, _ in matched)
+        for k in ("tokens", "unknown", "prior_tokens", "prior_unknown")
+    }
+    totals.update(attempts=len(matched), arms={})
+    for arm in arms:
+        by_seed = [0] * len(matched[0][1][arm])
+        named = 0
+        for _, decisions, answer in matched:
+            for i, proposal in enumerate(decisions[arm]):
+                if proposal.program is None and proposal.reason.startswith("missing-"):
+                    named += 1
+                    by_seed[i] += proposal.reason == answer
+        exact = sum(by_seed)
+        totals["arms"][arm] = dict(
+            n=len(matched) * len(by_seed),
+            exact=exact,
+            by_seed=by_seed,
+            named=named,
+            wrong=named - exact,
+        )
+    return totals
+
+
+def recount(root, previous, models, *, bindings=False):
     from scripts import dialogue_benchmark as study
 
     read = private_io.read_unique
-    cases = list(study.panel())
-    if len(cases) != 2904 or any((c.split == "fresh") != (i >= 2520) for i, c in enumerate(cases)):
+    cases = list(study.panel(bindings=bindings))
+    boundary = 2904 if bindings else 2520
+    arms = study.BINDING_ARMS if bindings else study.ARMS
+    if len(cases) != boundary + 384 or any(
+        (c.split == "fresh") != (i >= boundary) for i, c in enumerate(cases)
+    ):
         raise ValueError("different panel boundary")
     _check(
-        read(root / "protocol.json"), study.freeze(cases, models, previous), "different protocol"
+        read(root / "protocol.json"),
+        study.freeze(cases, models, previous, bindings=bindings),
+        "different protocol",
     )
-    snapshot = study.snapshot(models)
+    snapshot = study.snapshot(models, bindings=bindings)
     _check(read(root / "snapshot.json"), snapshot, "changed model")
     saved = read(root / "review.json")
     policy = {k: saved[k] for k in ("votes", "threshold")}
     prior, vocab = (read(d / "release.json")["vocab"] for d in (previous, models))
+    prior_policy = None
+    if bindings:
+        from formacad.inspect import design_consensus
+
+        # load() verifies review.json against the three earlier checkpoint
+        # digests, schemas and seeds, without performing model inference.
+        _, prior_words, locked = design_consensus.load(previous)
+        _check(prior_words, prior, "wrong prior vocabulary")
+        prior_policy = {k: locked[k] for k in ("votes", "threshold")}
     rows = read(root / "evidence.json")
     development, fresh, challenge = [], [], []
     for case, row in zip(cases, rows, strict=True):
-        decoded, eligible = _review(case, row, study.ARMS, prior, vocab, policy)
+        decoded, eligible = _review(
+            case, row, arms, prior, vocab, policy, bindings=bindings, prior_policy=prior_policy
+        )
         if case.split == "fresh":
             fresh.append((case, row, decoded))
             challenge.append((case.target, eligible))
         else:
             development.append((case.target, eligible))
-    selected = select_policy(development)
+    selected = select_policy(development, bindings=bindings)
     _check(
         saved, dict(**selected, checkpoints=snapshot), "incorrect calibrated policy or checkpoints"
     )
     summary = read(root / "summary.json")
-    _check(summary, study.summarize(cases, rows), "summary mismatch")
-    stats = _fresh(fresh, study.ARMS, summary)
+    _check(summary, study.summarize(cases, rows, bindings=bindings), "summary mismatch")
+    stats = _fresh(fresh, arms, summary)
+    if bindings:
+        stats["omissions"] = _omissions(fresh, arms)
     stats["development_curve"] = policy_curve(development)
     stats["fresh_curve"] = policy_curve(challenge)
     stats.update(vocab=[len(prior), len(vocab)], policy=selected)
     return stats, summary
 
 
-def dimension_tables(stats):
+def dimension_tables(stats, *, bindings=False):
     """Markdown field tables over fresh complete requests only."""
     group = stats["complete"]
     arms = group["arms"]
     names = sorted(arms["network"]["fields"])
+    methods = _METHODS
+    if bindings:
+        methods = {**methods, "previous": "Gen-67", "network": "Gen-68"}
     tables = []
     for start in range(0, len(names), 3):
         fields = names[start : start + 3]
@@ -284,7 +374,7 @@ def dimension_tables(stats):
             + [f"{k} · exact, bound, MAE" for k in fields]
         ]
         rows.append(["---"] + ["---:"] * (len(fields) + 1))
-        for rung, (arm, label) in zip("abcdef", _METHODS.items(), strict=True):
+        for rung, (arm, label) in zip("abcdef", methods.items(), strict=True):
             prior = arm == "previous"
             prefix = "prior_" if prior else ""
             rate = group[prefix + "unknown"] / group[prefix + "tokens"]
@@ -304,10 +394,15 @@ def main():
     parser.add_argument("models", type=Path)
     parser.add_argument("root", type=Path)
     parser.add_argument("--dimensions", action="store_true", help="print verified field tables")
+    parser.add_argument("--bindings", action="store_true", help="audit the Gen-68 component study")
     args = parser.parse_args()
     private_io.disable_crash_dumps()
-    stats, _ = recount(args.root, args.previous, args.models)
-    print(dimension_tables(stats) if args.dimensions else json.dumps(stats, sort_keys=True))
+    stats, _ = recount(args.root, args.previous, args.models, bindings=args.bindings)
+    print(
+        dimension_tables(stats, bindings=args.bindings)
+        if args.dimensions
+        else json.dumps(stats, sort_keys=True)
+    )
 
 
 if __name__ == "__main__":

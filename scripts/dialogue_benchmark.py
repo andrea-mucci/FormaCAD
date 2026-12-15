@@ -21,25 +21,45 @@ from scripts import check_readability, train_assemblies, train_design
 
 ARMS = (*assembly.ARMS, "consensus")
 DEV = 2520
+BINDING_DEV = DEV + 384
+BINDING_ARMS = (*ARMS, "previous_consensus")
 read = private_io.read_unique
 digest = train_design.digest
 
 
-def panel():
+def panel(*, bindings=False):
+    if bindings:
+        from formacad.eval import design_components
+
+        exposed = [
+            assembly.Case(
+                "dialogue" if c.split == "fresh" else c.split, c.family, c.issue, c.text, c.target
+            )
+            for c in panel()
+        ]
+        rows = design_components.records()
+        for i, row in enumerate(rows):
+            if row["pair"] != i // 2 or (row["target"] is None) != bool(i % 2):
+                raise ValueError("unmatched challenge")
+        return exposed + [
+            assembly.Case("fresh", r["family"], r["issue"], r["text"], r["target"]) for r in rows
+        ]
     return list(assembly.panel()) + [
         assembly.Case("fresh", c.family, c.group, c.text, c.target) for c in design_dialogue.cases()
     ]
 
 
-def snapshot(models):
-    return {str(s): digest(models / f"{s}.pt") for s in consensus.SEEDS}
+def snapshot(models, *, bindings=False):
+    seeds = consensus.BINDING_SEEDS if bindings else consensus.SEEDS
+    return {str(s): digest(models / f"{s}.pt") for s in seeds}
 
 
-def freeze(cases, models, previous):
+def freeze(cases, models, previous, *, bindings=False):
+    boundary = BINDING_DEV if bindings else DEV
     if (
-        len(cases) != DEV + 384
+        len(cases) != boundary + 384
         or len(set(c.text for c in cases)) != len(cases)
-        or any((c.split == "fresh") != (i >= DEV) for i, c in enumerate(cases))
+        or any((c.split == "fresh") != (i >= boundary) for i, c in enumerate(cases))
     ):
         raise ValueError("unexpected panel")
     modules = (
@@ -67,6 +87,19 @@ def freeze(cases, models, previous):
         assembly.program,
         assembly.deadline,
     )
+    extra = {}
+    if bindings:
+        from formacad.data import design_bindings
+        from formacad.eval import design_components
+        from formacad.inspect import design_binding_review
+
+        modules += (design_bindings, design_components, design_binding_review)
+        extra = dict(
+            prior_policy=digest(previous / "review.json"),
+            votes=[3],
+            primary="consensus-previous_consensus",
+            promotion=dict(minimum_per_seed_family=0.90, max_wrong=0, lower_change_above=0),
+        )
     inputs = [
         [c.split, c.family, c.issue, c.text, c.target.to_dict() if c.target else None]
         for c in cases
@@ -75,21 +108,28 @@ def freeze(cases, models, previous):
         panel=hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest(),
         source={m.__name__: digest(Path(m.__file__)) for m in modules},
         study=digest(Path(__file__)),
-        development=DEV,
-        prior=[digest(previous / f"{s}.pt") for s in train_assemblies.SEEDS],
+        development=boundary,
+        **extra,
+        prior=[
+            digest(previous / f"{s}.pt")
+            for s in (consensus.SEEDS if bindings else train_assemblies.SEEDS)
+        ],
         releases=[digest(p / "release.json") for p in (previous, models)],
         draws=bench.DRAWS,
-        seeds=list(consensus.SEEDS),
+        seeds=list(consensus.BINDING_SEEDS if bindings else consensus.SEEDS),
         levels=list(consensus.LEVELS),
     )
 
 
-def queries(cases, clauses=True):
-    return [text.parse(c.text, clauses=clauses, limit=text.INFERENCE_LIMIT) for c in cases]
+def queries(cases, clauses=True, *, bindings=False):
+    return [
+        text.parse(c.text, clauses=clauses, bindings=bindings, limit=text.INFERENCE_LIMIT)
+        for c in cases
+    ]
 
 
-def controls(cases, prior, receipt):
-    items, encoded, regenerated = train_assemblies.release(clauses=True)
+def controls(cases, prior, receipt, *, bindings=False):
+    items, encoded, regenerated = train_assemblies.release(clauses=not bindings, bindings=bindings)
     if regenerated != receipt:
         raise ValueError("changed synthetic release")
     texts = {c.text for c in cases}
@@ -99,8 +139,8 @@ def controls(cases, prior, receipt):
             raise ValueError("training overlap")
         if item.target:
             design.validate(item.target)
-    current = queries(cases)
-    earlier = queries(cases, False)
+    current = queries(cases, bindings=bindings)
+    earlier = queries(cases, bindings)
     fixed = text.Proposal(next(item.target for item in items if item.target), "draft")
     matches = design_controls.retrieve(items, encoded, current)
     result = []
@@ -121,9 +161,12 @@ def controls(cases, prior, receipt):
     return result
 
 
-def infer(cases, records, models, vocabulary, *, clauses):
+def infer(cases, records, models, vocabulary, *, clauses, bindings=False, prior_policy=None):
+    reviewer = consensus
+    if bindings and clauses:
+        from formacad.inspect import design_binding_review as reviewer
     key, checked = ("network", "review") if clauses else ("previous", "previous_review")
-    parsed = queries(cases, clauses)
+    parsed = queries(cases, clauses or bindings, bindings=bindings and clauses)
     proposed = [[] for _ in cases]
     for model in models:
         for i in range(0, len(parsed), 48):
@@ -134,9 +177,12 @@ def infer(cases, records, models, vocabulary, *, clauses):
     eligible = []
     for c, row, q, trio in zip(cases, records, parsed, proposed, strict=True):
         row[key] = [bench.grade(p, c.target) for p in trio]
-        if clauses:
-            selected = [consensus.guard(q, p, vocabulary) for p in trio]
-            eligible.append([consensus.guard(q, p, vocabulary, threshold=0) for p in trio])
+        if clauses or bindings:
+            selected = [reviewer.guard(q, p, vocabulary) for p in trio]
+            eligible.append([reviewer.guard(q, p, vocabulary, threshold=0) for p in trio])
+            if not clauses:
+                voted = consensus.vote(eligible[-1], **prior_policy)
+                row["previous_consensus"] = [bench.grade(voted, c.target)]
         else:
             selected = [
                 cli.confirm_intent(q, design_review.guard(q, p, vocabulary, extended=True))
@@ -146,11 +192,11 @@ def infer(cases, records, models, vocabulary, *, clauses):
     return eligible
 
 
-def calibrate(cases, eligible):
-    if len(cases) != DEV or any(c.split == "fresh" for c in cases):
+def calibrate(cases, eligible, *, bindings=False):
+    if len(cases) != (BINDING_DEV if bindings else DEV) or any(c.split == "fresh" for c in cases):
         raise ValueError("calibration is restricted to the complete development panel")
     options = []
-    for votes in (2, 3):
+    for votes in (3,) if bindings else (2, 3):
         for threshold in consensus.LEVELS:
             decisions = [
                 consensus.vote(trio, votes=votes, threshold=threshold).program for trio in eligible
@@ -164,7 +210,8 @@ def calibrate(cases, eligible):
     return dict(votes=votes, threshold=threshold)
 
 
-def summarize(cases, records):
+def summarize(cases, records, *, bindings=False):
+    arms = BINDING_ARMS if bindings else ARMS
     groups = defaultdict(list)
     for c, r in zip(cases, records, strict=True):
         if c.split == "fresh":
@@ -173,16 +220,16 @@ def summarize(cases, records):
         else:
             groups["dev_" + c.split].append((c, r))
             groups["dev_complete" if c.target else "dev_negative"].append((c, r))
-    rng = np.random.default_rng(6700)
+    rng = np.random.default_rng(6800 if bindings else 6700)
     result = {}
     for label, group in groups.items():
-        stats = {arm: assembly.metrics(group, arm) for arm in ARMS}
+        stats = {arm: assembly.metrics(group, arm) for arm in arms}
         comparisons = {}
         if label in {"complete", "negative", "plate", "ring", "planter", "shaft"}:
             for new, old in (
                 ("network", "previous"),
                 ("review", "previous_review"),
-                ("consensus", "previous_review"),
+                ("consensus", "previous_consensus" if bindings else "previous_review"),
                 ("consensus", "transfer"),
             ):
                 diffs = [
@@ -202,7 +249,7 @@ def summarize(cases, records):
                 for k in ("tokens", "unknown", "prior_tokens", "prior_unknown")
             },
         )
-    for arm in ARMS:
+    for arm in arms:
         result["complete"]["arms"][arm]["pairs"] = sum(
             a["exact"] and b["exact"]
             for ((yes, x), (no, y)) in zip(groups["complete"], groups["negative"], strict=True)
@@ -220,28 +267,49 @@ def write_once(path, value, verify):
             json.dump(value, stream, allow_nan=False)
 
 
-def run(previous, models, root, *, prepare=False, verify=False):
-    cases = panel()
-    plan = freeze(cases, models, previous)
+def run(previous, models, root, *, prepare=False, verify=False, bindings=False):
+    boundary = BINDING_DEV if bindings else DEV
+    cases = panel(bindings=bindings)
+    plan = freeze(cases, models, previous, bindings=bindings)
     if prepare:
         private_io.private_output(root)
     write_once(root / "protocol.json", plan, not prepare)
     prior, receipt = (read(p / "release.json") for p in (previous, models))
     baseline = root / "controls.json"
     if prepare or verify:
-        rows = controls(cases, prior, receipt)
+        rows = controls(cases, prior, receipt, bindings=bindings)
         print("Controls and training split checked", flush=True)
+        policy = None
+        if bindings:
+            _, old_vocab, saved = consensus.load(previous)
+            if old_vocab != prior["vocab"]:
+                raise ValueError("changed prior vocabulary")
+            policy = {k: saved[k] for k in ("votes", "threshold")}
         previous_models = train_design.verify(
-            previous, prior, seeds=train_assemblies.SEEDS, extended=True
+            previous,
+            prior,
+            seeds=consensus.SEEDS if bindings else train_assemblies.SEEDS,
+            extended=True,
         )
-        infer(cases, rows, previous_models, prior["vocab"], clauses=False)
+        infer(
+            cases,
+            rows,
+            previous_models,
+            prior["vocab"],
+            clauses=False,
+            bindings=bindings,
+            prior_policy=policy,
+        )
         # Reuse the same native checker on supplied drawings including model misses.
         drawings = assembly.drawings(
-            [assembly.Case(c.family, c.family, c.issue, c.text, c.target) for c in cases[DEV:]],
+            [
+                assembly.Case(c.family, c.family, c.issue, c.text, c.target)
+                for c in cases[boundary:]
+            ],
             root,
         )
         for i, outcome in drawings.items():
-            rows[DEV + int(i)]["drawing"] = outcome
+            rows[boundary + int(i)]["drawing"] = outcome
         write_once(baseline, rows, verify)
         write_once(root / "controls.sha256", digest(baseline), verify)
         if prepare:
@@ -250,19 +318,33 @@ def run(previous, models, root, *, prepare=False, verify=False):
         rows = read(baseline)
     if read(root / "controls.sha256") != digest(baseline) or len(rows) != len(cases):
         raise ValueError("control record changed")
-    hashes = snapshot(models)
+    hashes = snapshot(models, bindings=bindings)
     write_once(root / "snapshot.json", hashes, verify)
-    loaded = train_design.verify(models, receipt, seeds=consensus.SEEDS, extended=True)
-    good = infer(cases[:DEV], rows[:DEV], loaded, receipt["vocab"], clauses=True)
-    policy = calibrate(cases[:DEV], good)
+    loaded = train_design.verify(models, receipt, seeds=plan["seeds"], extended=True)
+    good = infer(
+        cases[:boundary], rows[:boundary], loaded, receipt["vocab"], clauses=True, bindings=bindings
+    )
+    policy = calibrate(cases[:boundary], good, bindings=bindings)
     write_once(root / "review.json", dict(**policy, checkpoints=hashes), verify)
     print("Development decision locked", policy, flush=True)
-    good.extend(infer(cases[DEV:], rows[DEV:], loaded, receipt["vocab"], clauses=True))
+    good.extend(
+        infer(
+            cases[boundary:],
+            rows[boundary:],
+            loaded,
+            receipt["vocab"],
+            clauses=True,
+            bindings=bindings,
+        )
+    )
     for c, row, trio in zip(cases, rows, good, strict=True):
         row["consensus"] = [bench.grade(consensus.vote(trio, **policy), c.target)]
-    if snapshot(models) != hashes or freeze(cases, models, previous) != plan:
+    if (
+        snapshot(models, bindings=bindings) != hashes
+        or freeze(cases, models, previous, bindings=bindings) != plan
+    ):
         raise ValueError("study changed")
-    summary = summarize(cases, rows)
+    summary = summarize(cases, rows, bindings=bindings)
     private_io.study_results(root, rows, summary, verify=verify)
     print("Scored", len(rows), "requests", flush=True)
 
@@ -271,6 +353,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "models", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--bindings", action="store_true", help="Gen-68 matched panel")
     group = parser.add_mutually_exclusive_group(required=True)
     for mode in ("prepare", "score", "verify"):
         group.add_argument("--" + mode, action="store_true")
@@ -278,7 +361,14 @@ def main():
     private_io.disable_crash_dumps()
     os.umask(0o077)
     torch.set_num_threads(1)
-    run(args.previous, args.models, args.output, prepare=args.prepare, verify=args.verify)
+    run(
+        args.previous,
+        args.models,
+        args.output,
+        prepare=args.prepare,
+        verify=args.verify,
+        bindings=args.bindings,
+    )
 
 
 if __name__ == "__main__":

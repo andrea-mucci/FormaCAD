@@ -11,7 +11,7 @@ import torch
 
 from formacad.data import private_io
 from formacad.data.design_schema import Program
-from formacad.inspect import design_review, design_consensus
+from formacad.inspect import design_review, design_consensus, design_binding_review
 from formacad.inspect.design_language import confirm_intent as confirm_intent
 from formacad.kernel import deadline, design
 from formacad.models import design_text
@@ -48,18 +48,24 @@ def generate(request, checkpoint):
     fingerprint = _check_file(request, 8192)
     sentence = request.read_text(encoding="utf-8")
     if checkpoint.is_dir():
-        models, vocab, policy = design_consensus.load(checkpoint)
-        raw = design_text.parse(sentence, limit=design_text.INFERENCE_LIMIT, clauses=True)
+        keys = private_io.read_unique(checkpoint / "review.json")["checkpoints"]
+        bindings = set(keys) == set(map(str, design_consensus.BINDING_SEEDS))
+        models, vocab, policy = design_consensus.load(checkpoint, bindings=bindings)
+        raw = design_text.parse(
+            sentence, limit=design_text.INFERENCE_LIMIT, clauses=True, bindings=bindings
+        )
         predictions = [design_text.predict(model, vocab, [raw])[0] for model in models]
-        final = design_consensus.decide(
+        reviewer = design_binding_review if bindings else design_consensus
+        final = reviewer.decide(
             raw, predictions, vocab, votes=policy["votes"], threshold=policy["threshold"]
         )
         proposal = final
-        schema, weights = design_text.CLAUSE_SCHEMA, policy
+        schema = design_text.BINDING_SCHEMA if bindings else design_text.CLAUSE_SCHEMA
+        weights = policy
     else:
         raw = design_text.parse(sentence, limit=design_text.INFERENCE_LIMIT)
         model, meta = design_text.restore(checkpoint)
-        if meta["schema"] == design_text.CLAUSE_SCHEMA:
+        if meta["schema"] in (design_text.CLAUSE_SCHEMA, design_text.BINDING_SCHEMA):
             raise ValueError("use a complete calibrated checkpoint directory")
         vocab = meta["vocab"]
         (proposal,) = design_text.predict(model, vocab, [raw])
@@ -111,6 +117,8 @@ def clarification(reason, unknown):
         return "Can you label the housing, bushing barrel and flange dimensions separately?"
     if reason in {"check-diameter", "check-bore"}:
         return "Can you label the ring outside and inside diameters separately?"
+    if reason == "check-planter":
+        return "Can you label the side wall and floor thicknesses separately?"
     if reason == "check-saucer":
         return "Can you give the radial gap on each side between the planter and its saucer?"
     if reason == "check-fit":
@@ -154,7 +162,7 @@ def main(argv=None):
         help="Edit a source value in mm, degrees or counts. Repeat for linked edits.",
     )
     parser.add_argument(
-        "--weights", type=Path, help="Trusted local v1/v2 checkpoint or v3 calibrated directory"
+        "--weights", type=Path, help="Trusted local v1/v2 checkpoint or v3/v4 calibrated directory"
     )
     parser.add_argument("--output", required=True, type=Path, help="Fresh private output directory")
     args = parser.parse_args(argv)
