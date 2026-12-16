@@ -60,8 +60,11 @@ def generate(request, checkpoint):
         retention = (
             grounding and receipt.is_file() and private_io.read_unique(receipt).get("retention")
         )
+        subwords = (
+            grounding and receipt.is_file() and private_io.read_unique(receipt).get("subwords")
+        )
         if relations or scope or grounding or amendments:
-            if retention:
+            if retention or subwords:
                 from formacad.inspect import design_measurements as reviewer
             elif scope or grounding or amendments:
                 from formacad.inspect import design_scope as reviewer
@@ -71,7 +74,9 @@ def generate(request, checkpoint):
             models, vocab, policy = design_consensus.load(
                 checkpoint,
                 **(
-                    {"retention": True}
+                    {"subwords": True}
+                    if subwords
+                    else {"retention": True}
                     if retention
                     else {"amendments": True}
                     if amendments
@@ -81,7 +86,9 @@ def generate(request, checkpoint):
                 ),
             )
             schema = (
-                design_text.GROUNDING_SCHEMA
+                design_text.SUBWORD_SCHEMA
+                if subwords
+                else design_text.GROUNDING_SCHEMA
                 if grounding or amendments
                 else design_text.RELATION_SCHEMA
             )
@@ -109,6 +116,7 @@ def generate(request, checkpoint):
             design_text.BINDING_SCHEMA,
             design_text.RELATION_SCHEMA,
             design_text.GROUNDING_SCHEMA,
+            design_text.SUBWORD_SCHEMA,
         ):
             raise ValueError("use a complete calibrated checkpoint directory")
         vocab = meta["vocab"]

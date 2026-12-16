@@ -109,7 +109,7 @@ def measure(models, vocab, rows, queries, gold, *, evidence, prefix, saved):
             check_readability.cool()
             batch = batched[start : start + 48]
             i = start - len(prefix)
-            out = model(text.encode(batch, vocab, max(len(q.tokens) for q in batch)))
+            out = text.forward_batch(model, batch, vocab, max(len(q.tokens) for q in batch))
             for j, proposal in enumerate(text.predictions(model, batch, out)):
                 if i + j < 0:
                     continue

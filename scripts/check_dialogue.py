@@ -1,4 +1,4 @@
-"""Recount Gen-67 through Gen-73 evidence and review decisions without inference or CAD."""
+"""Recount Gen-67 through Gen-74 evidence and review decisions without inference or CAD."""
 
 import argparse
 from dataclasses import replace
@@ -104,6 +104,25 @@ def _check_vote(reviewer, request, vocab, raw, individual, consensus, policy):
     return eligible
 
 
+def _restore_roles(raw, sources, request):
+    """Retain the actual occurrence decisions for every measurement reviewer."""
+    from formacad.models.design_text import ASSEMBLY_ROLES
+
+    restored = []
+    for proposal, roles in zip(raw, sources, strict=True):
+        if not isinstance(roles, list) or len(roles) != (
+            len(request.positions) if proposal.program else 0
+        ):
+            raise ValueError("unmatched source occurrences")
+        if proposal.program and (
+            any(role not in ASSEMBLY_ROLES for role in roles)
+            or sorted(k for k in roles if k != "ignore") != sorted(proposal.program.values)
+        ):
+            raise ValueError("unexpected source roles")
+        restored.append(replace(proposal, roles=tuple(roles)))
+    return restored
+
+
 def _review(
     case,
     row,
@@ -118,6 +137,7 @@ def _review(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
     prior_policy=None,
 ):
     from formacad.inspect import design_consensus
@@ -135,23 +155,16 @@ def _review(
 
         from formacad.inspect import design_relations
 
-        if retention:
-            from formacad.inspect import design_measurements as reviewer
-            from formacad.inspect import design_scope as prior_reviewer
+        if retention or subwords:
+            from formacad.inspect import design_measurements, design_scope
 
-            for i, (p, roles) in enumerate(
-                zip(decoded["network"], row["source_roles"], strict=True)
-            ):
-                if not isinstance(roles, list) or len(roles) != (
-                    len(new.positions) if p.program else 0
-                ):
-                    raise ValueError("unmatched source occurrences")
-                if p.program and (
-                    any(role not in design_text.ASSEMBLY_ROLES for role in roles)
-                    or sorted(k for k in roles if k != "ignore") != sorted(p.program.values)
-                ):
-                    raise ValueError("unexpected source roles")
-                decoded["network"][i] = replace(p, roles=tuple(roles))
+            reviewer = design_measurements
+            prior_reviewer = design_measurements if subwords else design_scope
+            decoded["network"] = _restore_roles(decoded["network"], row["source_roles"], new)
+            if subwords:
+                decoded["previous"] = _restore_roles(
+                    decoded["previous"], row["previous_source_roles"], old
+                )
         elif grounding or amendments:
             from formacad.inspect import design_scope as reviewer
 
@@ -247,7 +260,9 @@ def _counts(group, arm):
     )
 
 
-def _fresh(rows, arms, summary, *, grounding=False, amendments=False, retention=False):
+def _fresh(
+    rows, arms, summary, *, grounding=False, amendments=False, retention=False, subwords=False
+):
     complete, negative = rows[::2], rows[1::2]
     for (yes, _, _), (no, _, _) in zip(complete, negative, strict=True):
         if yes.target is None or no.target is not None or yes.family != no.family:
@@ -256,10 +271,12 @@ def _fresh(rows, arms, summary, *, grounding=False, amendments=False, retention=
     groups = {"complete": complete, "negative": negative}
     for family in dict.fromkeys(case.family for case, _, _ in complete):
         groups[family] = [r for r in complete if r[0].family == family]
-    if grounding or amendments or retention:
+    if grounding or amendments or retention or subwords:
         for issue in ("omission", "unsupported", "conflict"):
             indices = [i for i, (case, _, _) in enumerate(negative) if case.issue == issue]
-            expected = (96 if issue == "omission" else 48) if amendments or retention else 64
+            expected = (
+                (96 if issue == "omission" else 48) if amendments or retention or subwords else 64
+            )
             if len(indices) != expected:
                 raise ValueError("unexpected challenge mix")
             groups["before_" + issue] = [complete[i] for i in indices]
@@ -328,10 +345,22 @@ def policy_curve(pairs):
 
 
 def _omissions(
-    fresh, arms, *, relations=False, scope=False, grounding=False, amendments=False, retention=False
+    fresh,
+    arms,
+    *,
+    relations=False,
+    scope=False,
+    grounding=False,
+    amendments=False,
+    retention=False,
+    subwords=False,
 ):
     """A refusal earns targeted credit only for the precise missing field."""
-    if retention:
+    if subwords:
+        from formacad.eval import design_subwords as design_components
+
+        relations = True
+    elif retention:
         from formacad.eval import design_retention as design_components
 
         relations = True
@@ -362,7 +391,7 @@ def _omissions(
         if case.issue == ("omission" if relations else "missing"):
             matched.append((row, decoded, "missing-" + answer_key[expected["pair"]]))
     if len(matched) != len(answer_key) or len(matched) != (
-        96 if amendments or retention else 64 if relations else 72
+        96 if amendments or retention or subwords else 64 if relations else 72
     ):
         raise ValueError("incomplete omission panel")
     totals = {
@@ -439,13 +468,14 @@ def recount(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
     from scripts import dialogue_benchmark as study
 
     read = private_io.read_unique
-    if sum((grounding, scope, amendments, retention)) > 1:
+    if sum((grounding, scope, amendments, retention, subwords)) > 1:
         raise ValueError("select only one study")
-    relations = relations or scope or grounding or amendments or retention
+    relations = relations or scope or grounding or amendments or retention or subwords
     bindings = bindings or relations
     options = dict(
         bindings=bindings,
@@ -454,10 +484,13 @@ def recount(
         grounding=grounding,
         amendments=amendments,
         retention=retention,
+        subwords=subwords,
     )
     cases = list(study.panel(**options))
     boundary = (
-        4824
+        5208
+        if subwords
+        else 4824
         if retention
         else 4440
         if amendments
@@ -493,7 +526,10 @@ def recount(
     _check(read(root / "snapshot.json"), snapshot, "changed model")
     saved = read(root / "review.json")
     policy = {k: saved[k] for k in ("votes", "threshold")}
-    prior, vocab = (read(d / "release.json")["vocab"] for d in (previous, models))
+    releases = [read(d / "release.json") for d in (previous, models)]
+    if subwords:
+        study.check_subword_pair(*releases)
+    prior, vocab = (r["vocab"] for r in releases)
     prior_policy = None
     if bindings:
         from formacad.inspect import design_consensus
@@ -501,7 +537,9 @@ def recount(
         # load() verifies review.json against the three earlier checkpoint
         # digests, schemas and seeds, without performing model inference.
         _, prior_words, locked = (
-            design_consensus.load(previous, amendments=True)
+            design_consensus.load(previous, retention=True)
+            if subwords
+            else design_consensus.load(previous, amendments=True)
             if retention
             else design_consensus.load(previous, grounding=True)
             if amendments
@@ -518,7 +556,7 @@ def recount(
         baseline = root / "controls.json"
         _check(read(root / "controls.sha256"), study.digest(baseline), "control digest mismatch")
         current = {"network", "review", "consensus", "no_owner", "no_issue"}
-        if retention:
+        if retention or subwords:
             current.add("source_roles")
         if scope:
             current.add("legacy_guard")
@@ -529,6 +567,15 @@ def recount(
                 "changed control or prior evidence",
             )
     development, fresh, challenge, reference_shafts = [], [], [], []
+    recent = (
+        "retention"
+        if subwords
+        else "revisions"
+        if retention
+        else "attribution"
+        if amendments
+        else "references"
+    )
     for case, row in zip(cases, rows, strict=True):
         decoded, eligible = _review(
             case, row, arms, prior, vocab, policy, **options, prior_policy=prior_policy
@@ -538,9 +585,8 @@ def recount(
             challenge.append((case.target, eligible))
         else:
             development.append((case.target, eligible))
-            recent = "revisions" if retention else "attribution" if amendments else "references"
             if (
-                (grounding or amendments or retention)
+                (grounding or amendments or retention or subwords)
                 and case.split == recent
                 and case.family == "shaft"
                 and case.target
@@ -553,18 +599,18 @@ def recount(
     summary = read(root / "summary.json")
     _check(summary, study.summarize(cases, rows, **options), "summary mismatch")
     stats = _fresh(
-        fresh, arms, summary, grounding=grounding, amendments=amendments, retention=retention
+        fresh,
+        arms,
+        summary,
+        grounding=grounding,
+        amendments=amendments,
+        retention=retention,
+        subwords=subwords,
     )
-    if grounding or amendments or retention:
+    if grounding or amendments or retention or subwords:
         if len(reference_shafts) != 96:
             raise ValueError("incomplete shaft regression panel")
-        reference = summary[
-            "shaft_revisions"
-            if retention
-            else "shaft_attribution"
-            if amendments
-            else "shaft_references"
-        ]["arms"]
+        reference = summary["shaft_" + recent]["arms"]
         for arm in arms:
             _check(reference[arm], _counts(reference_shafts, arm), "different shaft totals")
     if bindings:
@@ -576,9 +622,10 @@ def recount(
             grounding=grounding,
             amendments=amendments,
             retention=retention,
+            subwords=subwords,
         )
     if relations:
-        if not (amendments or retention):
+        if not (amendments or retention or subwords):
             stats["twins"] = _twins(fresh, arms, scope=scope, grounding=grounding)
         stats["gates"] = {
             "raw_per_family": all(
@@ -601,10 +648,19 @@ def recount(
                     "shaft_dialogue",
                     "shaft_components",
                     "shaft",
-                    *(["shaft_pairs"] if scope or grounding or amendments or retention else []),
-                    *(["shaft_references"] if grounding or amendments or retention else []),
-                    *(["shaft_attribution"] if amendments or retention else []),
-                    *(["shaft_revisions"] if retention else []),
+                    *(
+                        ["shaft_pairs"]
+                        if scope or grounding or amendments or retention or subwords
+                        else []
+                    ),
+                    *(
+                        ["shaft_references"]
+                        if grounding or amendments or retention or subwords
+                        else []
+                    ),
+                    *(["shaft_attribution"] if amendments or retention or subwords else []),
+                    *(["shaft_revisions"] if retention or subwords else []),
+                    *(["shaft_retention"] if subwords else []),
                 )
             },
         }
@@ -623,11 +679,14 @@ def dimension_tables(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
     """Markdown field tables over fresh complete requests only."""
-    if relations or scope or grounding or amendments or retention:
+    if relations or scope or grounding or amendments or retention or subwords:
         old, new = (
-            ("Gen-72", "Gen-73")
+            ("Gen-73", "Gen-74")
+            if subwords
+            else ("Gen-72", "Gen-73")
             if retention
             else ("Gen-71", "Gen-72")
             if amendments
@@ -693,6 +752,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--dimensions", action="store_true", help="print verified field tables")
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--subwords", action="store_true", help="Gen-74 subword study")
     version.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
     version.add_argument("--amendments", action="store_true", help="Gen-72 revision study")
     version.add_argument(
@@ -712,6 +772,7 @@ def main():
         grounding=args.grounding,
         amendments=args.amendments,
         retention=args.retention,
+        subwords=args.subwords,
     )
     stats, _ = recount(args.root, args.previous, args.models, **options)
     print(

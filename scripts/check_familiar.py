@@ -33,7 +33,12 @@ ARMS = (
 )
 
 
-def cases(*, retention=False):
+SHARED_ARMS = tuple(arm for arm in ARMS if arm not in {"legacy_guard", "updated_guard"})
+
+
+def cases(*, retention=False, subwords=False):
+    if retention and subwords:
+        raise ValueError("select one checkpoint comparison")
     rows = design_familiar.records()
     if len(rows) != 96 or len({r["text"] for r in rows}) != len(rows):
         raise ValueError("incomplete or duplicate diagnostic")
@@ -51,7 +56,7 @@ def cases(*, retention=False):
         yes, no = study.queries([a, b], bindings=True)
         if yes.numbers != no.numbers or a.family != b.family or b.issue != "unsupported":
             raise ValueError("expected an unsupported feature with unchanged measurements")
-    primary = study.panel(scope=not retention, retention=retention)
+    primary = study.panel(scope=not (retention or subwords), retention=retention, subwords=subwords)
     prompts = {c.text for c in primary}
     graphs = {assembly._identifier(c.target) for c in primary if c.target}
     for c in out:
@@ -60,9 +65,9 @@ def cases(*, retention=False):
     return out
 
 
-def _protocol(panel, previous, models, root, *, retention=False):
+def _protocol(panel, previous, models, root, *, retention=False, subwords=False):
     original = study.read(root / "protocol.json")
-    options = dict(scope=not retention, retention=retention)
+    options = dict(scope=not (retention or subwords), retention=retention, subwords=subwords)
     if original != study.freeze(study.panel(**options), models, previous, **options):
         raise ValueError("changed primary experiment")
     rows = [[c.text, c.target.to_dict() if c.target else None] for c in panel]
@@ -75,11 +80,23 @@ def _protocol(panel, previous, models, root, *, retention=False):
 
 
 @torch.inference_mode()
-def _apply(panel, rows, folder, *, current, grounding=False, amendments=False, retention=False):
-    if sum((grounding, amendments, retention)) > 1:
+def _apply(
+    panel,
+    rows,
+    folder,
+    *,
+    current,
+    grounding=False,
+    amendments=False,
+    retention=False,
+    subwords=False,
+):
+    if sum((grounding, amendments, retention, subwords)) > 1:
         raise ValueError("select one checkpoint comparison")
     options = (
-        dict(retention=current, amendments=not current)
+        dict(subwords=current, retention=not current)
+        if subwords
+        else dict(retention=current, amendments=not current)
         if retention
         else dict(amendments=current, grounding=not current)
         if amendments
@@ -100,10 +117,14 @@ def _apply(panel, rows, folder, *, current, grounding=False, amendments=False, r
     old = "legacy_guard" if current else "previous_consensus"
     new = "consensus" if current else "updated_guard"
     guards = ((old, design_relations), (new, design_scope))
-    if retention:
+    if retention or subwords:
         from formacad.inspect import design_measurements
 
-        guards = ((old, design_scope), (new, design_measurements))
+        guards = (
+            (("consensus" if current else "previous_consensus", design_measurements),)
+            if subwords
+            else ((old, design_scope), (new, design_measurements))
+        )
     elif grounding or amendments:
         guards = (("consensus" if current else "previous_consensus", design_scope),)
     for case, row, q, trio in zip(panel, rows, requests, drafts, strict=True):
@@ -114,7 +135,7 @@ def _apply(panel, rows, folder, *, current, grounding=False, amendments=False, r
     return len(vocab)
 
 
-def totals(rows):
+def totals(rows, *, subwords=False):
     if len(rows) != 96 or any(r["unknown"] or r["prior_unknown"] for r in rows):
         raise ValueError("expected 48 matched pairs using familiar vocabulary")
     groups = {}
@@ -125,7 +146,7 @@ def totals(rows):
             if family == "all" or yes["family"] == family
         ]
         result = {}
-        for arm in ARMS:
+        for arm in SHARED_ARMS if subwords else ARMS:
             n = 3 if arm in {"previous", "network"} else 1
             if any(len(r[arm]) != n for pair in pairs for r in pair):
                 raise ValueError("missing decision")
@@ -141,14 +162,21 @@ def totals(rows):
     return groups
 
 
-def run(previous, models, root, *, prepare=False, verify=False, retention=False):
-    panel = cases(retention=retention)
-    protocol = _protocol(panel, previous, models, root, retention=retention)
+def run(previous, models, root, *, prepare=False, verify=False, retention=False, subwords=False):
+    panel = cases(retention=retention, subwords=subwords)
+    protocol = _protocol(panel, previous, models, root, retention=retention, subwords=subwords)
     study.write_once(root / "familiar-protocol.json", protocol, not prepare)
     controls = root / "familiar-controls.json"
     if prepare or verify:
         old, new = (study.read(p / "release.json") for p in (previous, models))
-        rows = study.controls(panel, old, new, scope=not retention, retention=retention)
+        rows = study.controls(
+            panel,
+            old,
+            new,
+            scope=not (retention or subwords),
+            retention=retention,
+            subwords=subwords,
+        )
         if any(r["unknown"] or r["prior_unknown"] for r in rows):
             raise ValueError("unfamiliar word in diagnostic")
         study.write_once(controls, rows, verify)
@@ -162,10 +190,10 @@ def run(previous, models, root, *, prepare=False, verify=False, retention=False)
     if study.read(root / "review.json") != study.read(models / "review.json"):
         raise ValueError("use the locked primary policy")
     sizes = [
-        _apply(panel, rows, folder, current=flag, retention=retention)
+        _apply(panel, rows, folder, current=flag, retention=retention, subwords=subwords)
         for flag, folder in ((False, previous), (True, models))
     ]
-    scores = dict(vocab=sizes, groups=totals(rows))
+    scores = dict(vocab=sizes, groups=totals(rows, subwords=subwords))
     study.write_once(root / "familiar-evidence.json", rows, verify)
     study.write_once(root / "familiar-summary.json", scores, verify)
     print(json.dumps(scores, allow_nan=False))
@@ -175,7 +203,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "models", "root"):
         parser.add_argument(key, type=Path)
-    parser.add_argument("--retention", action="store_true", help="Gen-72 and Gen-73")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--subwords", action="store_true", help="Gen-73 and Gen-74")
+    version.add_argument("--retention", action="store_true", help="Gen-72 and Gen-73")
     actions = parser.add_mutually_exclusive_group(required=True)
     for mode in ("prepare", "score", "verify"):
         actions.add_argument("--" + mode, action="store_true")
@@ -190,6 +220,7 @@ def main():
         prepare=args.prepare,
         verify=args.verify,
         retention=args.retention,
+        subwords=args.subwords,
     )
 
 

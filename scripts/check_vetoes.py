@@ -204,7 +204,9 @@ def run(previous, models, root=None):
     return result
 
 
-def word_check(cases, requests, records, vocab, policy, *, previous, retention=False):
+def word_check(
+    cases, requests, records, vocab, policy, *, previous, retention=False, subwords=False
+):
     """Post-study replay, admitting unknown words to the reviewer only.
 
     The encoder's vocabulary, original raw graphs, vote and every other
@@ -212,11 +214,11 @@ def word_check(cases, requests, records, vocab, policy, *, previous, retention=F
     """
     from dataclasses import replace
     from formacad.inspect import design_measurements
-    from formacad.eval import design_retention, design_revisions
+    from formacad.eval import design_retention, design_revisions, design_subwords
     from scripts.check_dialogue import unpack
 
-    reviewer = design_measurements if retention and not previous else design_scope
-    panel = design_retention if retention else design_revisions
+    reviewer = design_measurements if subwords or (retention and not previous) else design_scope
+    panel = design_subwords if subwords else design_retention if retention else design_revisions
 
     words = set(vocab)
     raw, final = ("previous", "previous_consensus") if previous else ("network", "consensus")
@@ -225,10 +227,14 @@ def word_check(cases, requests, records, vocab, policy, *, previous, retention=F
         drafts = [unpack(r, case.target) for r in row[raw]]
         if len(drafts) != 3:
             raise ValueError("incomplete raw trio")
-        if retention and not previous:
+        if subwords or (retention and not previous):
             drafts = [
                 replace(p, roles=tuple(roles))
-                for p, roles in zip(drafts, row["source_roles"], strict=True)
+                for p, roles in zip(
+                    drafts,
+                    row["previous_source_roles" if previous else "source_roles"],
+                    strict=True,
+                )
             ]
         base = reviewer.decide(q, drafts, words, **policy)
         if row[final] != [design_benchmark.grade(base, case.target)]:
@@ -246,7 +252,7 @@ def word_check(cases, requests, records, vocab, policy, *, previous, retention=F
         # Counterfactuals never export a draft. Count even incorrect unanimity
         # and distinguish losses to thresholding from losses to review.
         stages = {"locked": base, "admitted": alternative}
-        if retention:
+        if retention or subwords:
             stages["unanimous"] = consensus.vote(drafts, votes=3, threshold=0)
             stages["confident"] = consensus.vote(drafts, **policy)
         for label in ["all", *labels]:
@@ -254,7 +260,7 @@ def word_check(cases, requests, records, vocab, policy, *, previous, retention=F
             c.update(
                 requests=1, tokens=len(q.tokens), unknown=sum(t not in words for t in q.tokens)
             )
-            if retention and case.target:
+            if (retention or subwords) and case.target:
                 c["any_correct"] += int(any(p.program == case.target for p in drafts))
             for name, result in stages.items():
                 c[name + "_correct"] += int(bool(result.program and result.program == case.target))
@@ -262,9 +268,9 @@ def word_check(cases, requests, records, vocab, policy, *, previous, retention=F
     return dict(vocabulary=len(vocab), groups=dict(groups))
 
 
-def vocabulary_replay(previous, models, root, *, retention=False):
+def vocabulary_replay(previous, models, root, *, retention=False, subwords=False):
     """Use only previously recorded proposals. No new fitting or inference."""
-    options = dict(amendments=not retention, retention=retention)
+    options = dict(amendments=not (retention or subwords), retention=retention, subwords=subwords)
     cases = study.panel(**options)
     records = study.read(root / "evidence.json")
     if study.freeze(cases, models, previous, **options) != study.read(root / "protocol.json"):
@@ -273,7 +279,9 @@ def vocabulary_replay(previous, models, root, *, retention=False):
         raise ValueError("expected the locked primary policy")
     queries = study.queries(cases, bindings=True)
     result = {}
-    names = ("gen72", "gen73") if retention else ("gen71", "gen72")
+    names = (
+        ("gen73", "gen74") if subwords else ("gen72", "gen73") if retention else ("gen71", "gen72")
+    )
     for generation, folder in zip(names, (previous, models), strict=True):
         prior = generation == names[0]
         _, vocab, saved = consensus.load(
@@ -281,10 +289,18 @@ def vocabulary_replay(previous, models, root, *, retention=False):
             grounding=generation == "gen71",
             amendments=generation == "gen72",
             retention=generation == "gen73",
+            subwords=generation == "gen74",
         )
         policy = {k: saved[k] for k in ("votes", "threshold")}
         result[generation] = word_check(
-            cases, queries, records, vocab, policy, previous=prior, retention=retention
+            cases,
+            queries,
+            records,
+            vocab,
+            policy,
+            previous=prior,
+            retention=retention,
+            subwords=subwords,
         )
     return result
 
@@ -299,16 +315,20 @@ if __name__ == "__main__":
     parser.add_argument(
         "--vocabulary-only", action="store_true", help="post-study word veto replay"
     )
-    parser.add_argument(
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--subwords", action="store_true", help="Gen-74 vote stages")
+    version.add_argument(
         "--retention", action="store_true", help="Gen-73 vote stages with --vocabulary-only"
     )
     args = parser.parse_args()
-    if args.retention and not args.vocabulary_only:
-        parser.error("--retention requires --vocabulary-only")
+    if (args.retention or args.subwords) and not args.vocabulary_only:
+        parser.error("vote stages require --vocabulary-only")
     if args.vocabulary_only and args.root is None:
         parser.error("--vocabulary-only requires --root")
     result = (
-        vocabulary_replay(args.previous, args.models, args.root, retention=args.retention)
+        vocabulary_replay(
+            args.previous, args.models, args.root, retention=args.retention, subwords=args.subwords
+        )
         if args.vocabulary_only
         else run(args.previous, args.models, args.root)
     )

@@ -29,12 +29,23 @@ SCOPE_DEV = RELATION_DEV + 384
 GROUNDING_DEV = SCOPE_DEV + 384
 AMENDMENT_DEV = GROUNDING_DEV + 384
 RETENTION_DEV = AMENDMENT_DEV + 384
+SUBWORD_DEV = RETENTION_DEV + 384
 SCOPE_ARMS = (*RELATION_ARMS, "legacy_guard", "updated_guard")
 read = private_io.read_unique
 digest = train_design.digest
 
 
-def _boundary(bindings, relations, scope=False, grounding=False, amendments=False, retention=False):
+def _boundary(
+    bindings,
+    relations,
+    scope=False,
+    grounding=False,
+    amendments=False,
+    retention=False,
+    subwords=False,
+):
+    if subwords:
+        return SUBWORD_DEV
     if retention:
         return RETENTION_DEV
     if amendments:
@@ -46,7 +57,17 @@ def _boundary(bindings, relations, scope=False, grounding=False, amendments=Fals
     return RELATION_DEV if relations else BINDING_DEV if bindings else DEV
 
 
-def _seeds(bindings, relations, scope=False, grounding=False, amendments=False, retention=False):
+def _seeds(
+    bindings,
+    relations,
+    scope=False,
+    grounding=False,
+    amendments=False,
+    retention=False,
+    subwords=False,
+):
+    if subwords:
+        return consensus.SUBWORD_SEEDS
     if retention:
         return consensus.RETENTION_SEEDS
     if amendments:
@@ -65,8 +86,16 @@ def _seeds(bindings, relations, scope=False, grounding=False, amendments=False, 
 
 
 def _prior_seeds(
-    bindings, relations, scope=False, grounding=False, amendments=False, retention=False
+    bindings,
+    relations,
+    scope=False,
+    grounding=False,
+    amendments=False,
+    retention=False,
+    subwords=False,
 ):
+    if subwords:
+        return consensus.RETENTION_SEEDS
     if retention:
         return consensus.AMENDMENT_SEEDS
     if amendments:
@@ -92,9 +121,14 @@ def panel(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
-    if bindings or relations or scope or grounding or amendments or retention:
-        if retention:
+    if bindings or relations or scope or grounding or amendments or retention or subwords:
+        if subwords:
+            from formacad.eval import design_subwords as challenge
+
+            previous_label, previous = "retention", panel(retention=True)
+        elif retention:
             from formacad.eval import design_retention as challenge
 
             previous_label, previous = "revisions", panel(amendments=True)
@@ -136,8 +170,8 @@ def panel(
         fresh = [
             assembly.Case("fresh", r["family"], r["issue"], r["text"], r["target"]) for r in rows
         ]
-        if grounding or amendments or retention:
-            if amendments or retention:
+        if grounding or amendments or retention or subwords:
+            if amendments or retention or subwords:
                 _check_revisions(fresh, challenge)
             else:
                 _check_matched_numbers(fresh)
@@ -201,8 +235,9 @@ def snapshot(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
-    seeds = _seeds(bindings, relations, scope, grounding, amendments, retention)
+    seeds = _seeds(bindings, relations, scope, grounding, amendments, retention, subwords)
     return {str(s): digest(models / f"{s}.pt") for s in seeds}
 
 
@@ -217,10 +252,11 @@ def freeze(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
-    relations = relations or scope or grounding or amendments or retention
+    relations = relations or scope or grounding or amendments or retention or subwords
     bindings = bindings or relations
-    boundary = _boundary(bindings, relations, scope, grounding, amendments, retention)
+    boundary = _boundary(bindings, relations, scope, grounding, amendments, retention, subwords)
     if (
         len(cases) != boundary + 384
         or len(set(c.text for c in cases)) != len(cases)
@@ -276,14 +312,14 @@ def freeze(
             max_additional_raw_negative_errors=0,
         )
         extra["resampling"] = "stratified-by-family-within-swap-clusters"
-    if scope or grounding or amendments or retention:
+    if scope or grounding or amendments or retention or subwords:
         from formacad.data import design_scope as release
         from formacad.eval import design_references
         from formacad.inspect import design_scope as reviewer
 
         modules += (release, design_references, reviewer)
         extra["promotion"]["require_shaft_vote_gain"].insert(2, "pairs")
-    if grounding or amendments or retention:
+    if grounding or amendments or retention or subwords:
         from formacad.data import design_grounding
         from formacad.eval import design_attribution
 
@@ -291,40 +327,53 @@ def freeze(
         extra["promotion"]["require_shaft_vote_gain"].insert(3, "references")
         extra["reviewer"] = "design_scope for both generations"
         extra["matched_numbers"] = True
-        if amendments or retention:
-            from formacad.data import design_amendments
-            from formacad.eval import design_revisions
-
-            modules += (design_amendments, design_revisions)
-            extra["promotion"]["require_shaft_vote_gain"].insert(4, "attribution")
-            extra["matched_numbers"] = "except ordinary and retained conflicts"
-            extra["resampling"] = "paired drawings stratified by family"
-            extra["corrections"] = dict(
-                arms=["previous", "network", "previous_consensus", "consensus"],
-                kinds=["ordinary", "corrected", "retained"],
-                defects=["withdrawn", "ambiguous", "conflict", "unsupported"],
-                paired_loss_seeds=list(consensus.AMENDMENT_SEEDS),
-                evidence="strict endpoints and equivalent punctuation or optional leading article",
-                obsolete="literal at source position, role and final field scored separately",
-            )
-            if retention:
-                from formacad.data import design_retention as release
-                from formacad.eval import design_retention as panel_source
-                from formacad.inspect import design_measurements
-
-                modules += (release, panel_source, design_measurements)
-                extra["promotion"]["require_shaft_vote_gain"].insert(5, "revisions")
-                extra["reviewer"] = "design_scope prior, design_measurements current"
-                extra["corrections"].update(
-                    paired_loss_seeds=list(consensus.RETENTION_SEEDS),
-                    focus_weights=[0.15, 0.0],
-                    reference="Gen-71 fixed size, seeds, vocabulary, optimizer and batch shapes",
-                )
     elif scope:
         extra["diagnostics"] = {
             "legacy_guard": "current weights and threshold, previous reviewer",
             "updated_guard": "previous weights and threshold, current reviewer",
         }
+    if amendments or retention or subwords:
+        from formacad.data import design_amendments
+        from formacad.eval import design_revisions
+
+        modules += (design_amendments, design_revisions)
+        extra["promotion"]["require_shaft_vote_gain"].insert(4, "attribution")
+        extra["matched_numbers"] = "except ordinary and retained conflicts"
+        extra["resampling"] = "paired drawings stratified by family"
+        extra["corrections"] = dict(
+            arms=["previous", "network", "previous_consensus", "consensus"],
+            kinds=["ordinary", "corrected", "retained"],
+            defects=["withdrawn", "ambiguous", "conflict", "unsupported"],
+            paired_loss_seeds=list(consensus.AMENDMENT_SEEDS),
+            evidence="strict endpoints and equivalent punctuation or optional leading article",
+            obsolete="literal at source position, role and final field scored separately",
+        )
+    if retention or subwords:
+        from formacad.data import design_retention as release
+        from formacad.eval import design_retention as panel_source
+        from formacad.inspect import design_measurements
+
+        modules += (release, panel_source, design_measurements)
+        extra["promotion"]["require_shaft_vote_gain"].insert(5, "revisions")
+        extra["reviewer"] = "design_scope prior, design_measurements current"
+        extra["corrections"].update(
+            paired_loss_seeds=list(consensus.RETENTION_SEEDS),
+            focus_weights=[0.15, 0.0],
+            reference="Gen-71 fixed size, seeds, vocabulary, optimizer and batch shapes",
+        )
+    if subwords:
+        from formacad.eval import design_subwords
+        from formacad.models import subwords as encoder
+
+        modules += (design_subwords, encoder)
+        extra["promotion"]["require_shaft_vote_gain"].insert(6, "retention")
+        extra["reviewer"] = "design_measurements for both generations"
+        extra["corrections"].update(
+            paired_loss_seeds=list(consensus.SUBWORD_SEEDS),
+            focus_weights=[0.0, 0.0],
+            reference="Matched whole-word encoder, identical data and optimizer",
+            tokenizers=["pieces", "words"],
+        )
     inputs = [
         [c.split, c.family, c.issue, c.text, c.target.to_dict() if c.target else None]
         for c in cases
@@ -337,11 +386,13 @@ def freeze(
         **extra,
         prior=[
             digest(previous / f"{s}.pt")
-            for s in _prior_seeds(bindings, relations, scope, grounding, amendments, retention)
+            for s in _prior_seeds(
+                bindings, relations, scope, grounding, amendments, retention, subwords
+            )
         ],
         releases=[digest(p / "release.json") for p in (previous, models)],
         draws=bench.DRAWS,
-        seeds=list(_seeds(bindings, relations, scope, grounding, amendments, retention)),
+        seeds=list(_seeds(bindings, relations, scope, grounding, amendments, retention, subwords)),
         levels=list(consensus.LEVELS),
     )
 
@@ -364,8 +415,9 @@ def controls(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
-    relations = relations or scope or grounding or amendments or retention
+    relations = relations or scope or grounding or amendments or retention or subwords
     bindings = bindings or relations
     items, encoded, regenerated = train_assemblies.release(
         clauses=not bindings,
@@ -375,6 +427,7 @@ def controls(
         grounding=grounding,
         amendments=amendments,
         retention=retention,
+        subwords=subwords,
     )
     if regenerated != receipt:
         raise ValueError("changed synthetic release")
@@ -422,12 +475,13 @@ def infer(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
     prior_policy=None,
 ):
     reviewer = consensus
-    relations = relations or scope or grounding or amendments or retention
+    relations = relations or scope or grounding or amendments or retention or subwords
     bindings = bindings or relations
-    if retention and clauses:
+    if subwords or (retention and clauses):
         from formacad.inspect import design_measurements as reviewer
     elif retention or amendments or grounding or (scope and clauses):
         from formacad.inspect import design_scope as reviewer
@@ -443,7 +497,9 @@ def infer(
             check_readability.cool()
             batch = parsed[i : i + 48]
             if relations and clauses:
-                output = model(text.encode(batch, vocabulary, max(len(r.tokens) for r in batch)))
+                output = text.forward_batch(
+                    model, batch, vocabulary, max(len(r.tokens) for r in batch)
+                )
                 for arm, kwargs in (
                     ("no_owner", {"owners": False}),
                     ("no_issue", {"issues": False}),
@@ -459,8 +515,9 @@ def infer(
     eligible = []
     for c, row, q, trio in zip(cases, records, parsed, proposed, strict=True):
         row[key] = [bench.grade(p, c.target) for p in trio]
-        if retention and clauses:
-            row["source_roles"] = [list(p.roles) for p in trio]
+        if subwords or (retention and clauses):
+            field = "source_roles" if clauses else "previous_source_roles"
+            row[field] = [list(p.roles) for p in trio]
         if clauses or bindings:
             selected = [reviewer.guard(q, p, vocabulary) for p in trio]
             eligible.append([reviewer.guard(q, p, vocabulary, threshold=0) for p in trio])
@@ -491,12 +548,13 @@ def calibrate(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
-    relations = relations or scope or grounding or amendments or retention
+    relations = relations or scope or grounding or amendments or retention or subwords
     bindings = bindings or relations
-    if len(cases) != _boundary(bindings, relations, scope, grounding, amendments, retention) or any(
-        c.split == "fresh" for c in cases
-    ):
+    if len(cases) != _boundary(
+        bindings, relations, scope, grounding, amendments, retention, subwords
+    ) or any(c.split == "fresh" for c in cases):
         raise ValueError("calibration is restricted to the complete development panel")
     options = []
     for votes in (3,) if bindings else (2, 3):
@@ -514,10 +572,20 @@ def calibrate(
 
 
 def clustered_interval(
-    values, cases, rng, *, scope=False, grounding=False, amendments=False, retention=False
+    values,
+    cases,
+    rng,
+    *,
+    scope=False,
+    grounding=False,
+    amendments=False,
+    retention=False,
+    subwords=False,
 ):
     """Keep both swap twins together and keep the family mix fixed."""
-    if retention:
+    if subwords:
+        from formacad.eval import design_subwords as challenge
+    elif retention:
         from formacad.eval import design_retention as challenge
     elif amendments:
         from formacad.eval import design_revisions as challenge
@@ -528,7 +596,7 @@ def clustered_interval(
     else:
         from formacad.eval import design_pairs as challenge
 
-    twin = {} if retention or amendments else {b: a for a, b in challenge.swaps()}
+    twin = {} if subwords or retention or amendments else {b: a for a, b in challenge.swaps()}
     pairs = {r["text"]: r["pair"] for r in challenge.records()}
     groups = defaultdict(lambda: defaultdict(list))
     for value, (case, _) in zip(values, cases, strict=True):
@@ -555,14 +623,15 @@ def summarize(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
-    relations = relations or scope or grounding or amendments or retention
+    relations = relations or scope or grounding or amendments or retention or subwords
     bindings = bindings or relations
     arms = (
         SCOPE_ARMS if scope else RELATION_ARMS if relations else BINDING_ARMS if bindings else ARMS
     )
     groups = defaultdict(list)
-    if grounding or amendments or retention:
+    if grounding or amendments or retention or subwords:
         # Pair each negative category with its own complete controls. No
         # omission here is detectable by simply counting measurements.
         fresh = [(c, r) for c, r in zip(cases, records, strict=True) if c.split == "fresh"]
@@ -592,7 +661,7 @@ def summarize(
                 groups["shaft_" + c.split].append((c, r))
             groups["dev_complete" if c.target else "dev_negative"].append((c, r))
     rng = np.random.default_rng(
-        _seeds(bindings, relations, scope, grounding, amendments, retention)[0]
+        _seeds(bindings, relations, scope, grounding, amendments, retention, subwords)[0]
     )
     result = {}
     for label, group in groups.items():
@@ -632,6 +701,7 @@ def summarize(
                         grounding=grounding,
                         amendments=amendments,
                         retention=retention,
+                        subwords=subwords,
                     )
                     if relations
                     else bench.interval(diffs, rng),
@@ -663,6 +733,26 @@ def write_once(path, value, verify):
             json.dump(value, stream, allow_nan=False)
 
 
+def check_subword_pair(prior, receipt):
+    """The matched word control cannot vote or enter calibration."""
+    if (
+        prior.get("retention") is not True
+        or prior.get("focus_weight") != train_assemblies.FOCUS_WEIGHT
+        or receipt.get("subwords") is not True
+        or receipt.get("tokenizer") != "pieces"
+        or receipt.get("span_weight") != train_assemblies.SPAN_WEIGHT
+    ):
+        raise ValueError("expected Gen-73 main and Gen-74 subword checkpoints")
+    # Both arms have identical drawing and training metadata except for the
+    # loss switch and representation. Validate all shared fields, including
+    # the digest over ordered prompts, labels and span offsets.
+    expected = {k: v for k, v in prior.items() if k not in {"retention", "focus_weight"}}
+    pieces = text.Pieces(expected["vocab"], text.LENGTH_UNITS | text.ANGLE)
+    expected.update(subwords=True, tokenizer="pieces", inventory=pieces.fingerprint)
+    if receipt != expected:
+        raise ValueError("unmatched subword release or inventory")
+
+
 def run(
     previous,
     models,
@@ -676,11 +766,12 @@ def run(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
-    relations = relations or scope or grounding or amendments or retention
+    relations = relations or scope or grounding or amendments or retention or subwords
     bindings = bindings or relations
-    boundary = _boundary(bindings, relations, scope, grounding, amendments, retention)
-    if sum((scope, grounding, amendments, retention)) > 1:
+    boundary = _boundary(bindings, relations, scope, grounding, amendments, retention, subwords)
+    if sum((scope, grounding, amendments, retention, subwords)) > 1:
         raise ValueError("select only one study")
     options = dict(
         bindings=bindings,
@@ -689,6 +780,7 @@ def run(
         grounding=grounding,
         amendments=amendments,
         retention=retention,
+        subwords=subwords,
     )
     cases = panel(**options)
     plan = freeze(cases, models, previous, **options)
@@ -696,6 +788,8 @@ def run(
         private_io.private_output(root)
     write_once(root / "protocol.json", plan, not prepare)
     prior, receipt = (read(p / "release.json") for p in (previous, models))
+    if subwords:
+        check_subword_pair(prior, receipt)
     if retention and (
         not receipt.get("retention") or receipt.get("focus_weight") != train_assemblies.FOCUS_WEIGHT
     ):
@@ -707,7 +801,9 @@ def run(
         policy = None
         if bindings:
             _, old_vocab, saved = (
-                consensus.load(previous, amendments=True)
+                consensus.load(previous, retention=True)
+                if subwords
+                else consensus.load(previous, amendments=True)
                 if retention
                 else consensus.load(previous, grounding=True)
                 if amendments
@@ -723,7 +819,9 @@ def run(
         previous_models = train_design.verify(
             previous,
             prior,
-            seeds=_prior_seeds(bindings, relations, scope, grounding, amendments, retention),
+            seeds=_prior_seeds(
+                bindings, relations, scope, grounding, amendments, retention, subwords
+            ),
             extended=True,
         )
         infer(
@@ -806,6 +904,7 @@ def main():
     for key in ("previous", "models", "output"):
         parser.add_argument(key, type=Path)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--subwords", action="store_true", help="Gen-74 subword study")
     version.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
     version.add_argument("--amendments", action="store_true", help="Gen-72 revised measurements")
     version.add_argument("--grounding", action="store_true", help="Gen-71 matched quantities")
@@ -831,6 +930,7 @@ def main():
         grounding=args.grounding,
         amendments=args.amendments,
         retention=args.retention,
+        subwords=args.subwords,
     )
 
 

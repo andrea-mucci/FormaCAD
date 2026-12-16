@@ -97,7 +97,11 @@ def _schema(receipt, extended):
         if not extended:
             raise ValueError("binding checkpoints require the assembly grammar")
         if receipt.get("grounding"):
-            return text.GROUNDING_SCHEMA
+            return (
+                text.SUBWORD_SCHEMA
+                if receipt.get("tokenizer") == "pieces"
+                else text.GROUNDING_SCHEMA
+            )
         return text.RELATION_SCHEMA if receipt.get("relations") else text.BINDING_SCHEMA
     if receipt.get("clauses"):
         if not extended:
@@ -126,6 +130,7 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
         bindings=receipt.get("bindings", False),
         relations=receipt.get("relations", False),
         grounding=receipt.get("grounding", False),
+        piece_vocab=receipt["vocab"] if receipt.get("tokenizer") == "pieces" else None,
     ).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0007, weight_decay=0.01, fused=True)
     total = schedule(count)["updates"]
@@ -173,6 +178,9 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
         metrics["span_weight"] = receipt["span_weight"]
     if receipt.get("retention"):
         metrics["focus_weight"] = receipt["focus_weight"]
+    for key in ("tokenizer", "inventory"):
+        if key in receipt:
+            metrics[key] = receipt[key]
     path = root / f"{seed}.pt"
     with path.open("xb") as stream:
         torch.save(
@@ -206,6 +214,7 @@ def verify(root, receipt, *, seeds=SEEDS, extended=False):
             and row["training"] == receipt["digest"]
             and row.get("span_weight") == receipt.get("span_weight")
             and row.get("focus_weight") == receipt.get("focus_weight")
+            and all(row.get(k) == receipt.get(k) for k in ("tokenizer", "inventory"))
             and meta["vocab"] == receipt["vocab"]
             and row["seed"] == seed
             and meta["schema"] == _schema(receipt, extended)

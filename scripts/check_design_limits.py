@@ -1,4 +1,4 @@
-"""Frozen Gen-72/73 secondary diagnostic. Print aggregates only, with no fitting or tuning."""
+"""Frozen Gen-72/73/74 secondary diagnostic. Print aggregates only, with no fitting or tuning."""
 
 import argparse
 from collections import Counter
@@ -73,7 +73,7 @@ def check_overlap(rows, examples, requests):
             raise ValueError("training prompt, literal or target anchor overlaps secondary panel")
 
 
-def preflight(rows):
+def preflight(rows, *, subwords=False):
     # Expensive release regeneration is separate from replay. No model is loaded.
     from scripts import train_assemblies
 
@@ -82,6 +82,9 @@ def preflight(rows):
         check_overlap(rows, examples, requests)
         return dict(count=len(examples), digest=receipt["digest"], overlaps=0)
 
+    if subwords:
+        # The two versions have identical ordered texts, labels and graphs.
+        return {"74": check(dict(subwords=True))}
     return {gen: check(options) for gen, options in RELEASES.items()}
 
 
@@ -177,15 +180,24 @@ def measure(rows, models, vocab, policy, reviewer):
     return dict(vocab=len(vocab), policy=policy, arms=arms, paired=paired)
 
 
-def run(rows, previous, models):
+def run(rows, previous, models, *, subwords=False):
     from formacad.inspect import design_measurements
 
     out = {}
-    for gen, folder, reviewer in (
+    arms = (
         ("72", previous, design_scope),
         ("73", models, design_measurements),
-    ):
-        nets, vocab, locked = design_consensus.load(folder, **RELEASES[gen])
+    )
+    if subwords:
+        arms = (("73", previous, design_measurements), ("74", models, design_measurements))
+        from scripts.dialogue_benchmark import check_subword_pair
+
+        check_subword_pair(
+            *(private_io.read_unique(p / "release.json") for p in (previous, models))
+        )
+    for gen, folder, reviewer in arms:
+        options = dict(subwords=True) if gen == "74" else RELEASES[gen]
+        nets, vocab, locked = design_consensus.load(folder, **options)
         policy = {k: locked[k] for k in ("votes", "threshold")}
         out[gen] = measure(rows, nets, vocab, policy, reviewer)
         out[gen]["checkpoints"] = locked["checkpoints"]
@@ -196,8 +208,9 @@ if __name__ == "__main__":
     private_io.disable_crash_dumps()
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("previous", nargs="?", type=Path, help="Gen-72 model folder")
-    parser.add_argument("models", nargs="?", type=Path, help="Gen-73 model folder")
+    parser.add_argument("--subwords", action="store_true", help="Gen-73 vs Gen-74")
+    parser.add_argument("previous", nargs="?", type=Path, help="previous model folder")
+    parser.add_argument("models", nargs="?", type=Path, help="current model folder")
     parser.add_argument(
         "--preflight", action="store_true", help="check both synthetic releases only"
     )
@@ -209,7 +222,11 @@ if __name__ == "__main__":
         parser.error("provide both model folders or just --preflight")
     cases = panel()
     report = dict(panel=DIGEST, rows=len(cases), drawings=len({r["pair"] for r in cases}))
-    report.update(preflight(cases) if args.preflight else run(cases, args.previous, args.models))
+    report.update(
+        preflight(cases, subwords=args.subwords)
+        if args.preflight
+        else run(cases, args.previous, args.models, subwords=args.subwords)
+    )
     data = json.dumps(report, sort_keys=True, allow_nan=False)
     if args.verify and data != json.dumps(
         private_io.read_unique(args.verify), sort_keys=True, allow_nan=False

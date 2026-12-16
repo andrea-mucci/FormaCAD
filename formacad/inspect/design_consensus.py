@@ -15,6 +15,7 @@ RELATION_SEEDS = (6900, 6901, 6902)
 SCOPE_SEEDS = (7000, 7001, 7002)
 GROUNDING_SEEDS = (7100, 7101, 7102)
 RETENTION_SEEDS = GROUNDING_SEEDS
+SUBWORD_SEEDS = GROUNDING_SEEDS
 AMENDMENT_SEEDS = (7200, 7201, 7202)
 LEVELS = (0.8, 0.9, 0.95, 0.99, 0.999)
 # These are presentation and engineering terms from earlier development panels.
@@ -222,17 +223,21 @@ def load(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
 ):
     seeds = BINDING_SEEDS if bindings else SEEDS
     schema = text.BINDING_SCHEMA if bindings else text.CLAUSE_SCHEMA
     if relations or scope:
         seeds = SCOPE_SEEDS if scope else RELATION_SEEDS
         schema = text.RELATION_SCHEMA
-    if sum((grounding, amendments, retention)) > 1:
+    if sum((grounding, amendments, retention, subwords)) > 1:
         raise ValueError("select one checkpoint generation")
     if grounding or amendments or retention:
         seeds = RETENTION_SEEDS if retention else AMENDMENT_SEEDS if amendments else GROUNDING_SEEDS
         schema = text.GROUNDING_SCHEMA
+    if subwords:
+        seeds = SUBWORD_SEEDS
+        schema = text.SUBWORD_SCHEMA
     policy = private_io.read_unique(root / "review.json")
     votes, threshold = policy["votes"], policy["threshold"]
     if (
@@ -240,7 +245,10 @@ def load(
         or type(votes) is not int
         or type(threshold) is not float
         or set(policy["checkpoints"]) != set(map(str, seeds))
-        or ((bindings or relations or scope or grounding or amendments or retention) and votes != 3)
+        or (
+            (bindings or relations or scope or grounding or amendments or retention or subwords)
+            and votes != 3
+        )
     ):
         raise ValueError("unexpected review metadata")
     if (votes, threshold) != (3, 1.01) and (votes not in (2, 3) or threshold not in LEVELS):
@@ -254,8 +262,10 @@ def load(
             meta["schema"] != schema
             or meta["metrics"]["seed"] != seed
             or (
-                (grounding or amendments or retention) and meta["metrics"].get("span_weight") != 0.4
+                (grounding or amendments or retention or subwords)
+                and meta["metrics"].get("span_weight") != 0.4
             )
+            or meta["metrics"].get("tokenizer") != ("pieces" if subwords else None)
             or meta["metrics"].get("focus_weight") != (0.15 if retention else None)
             or policy["checkpoints"][str(seed)] != hashlib.sha256(path.read_bytes()).hexdigest()
         ):

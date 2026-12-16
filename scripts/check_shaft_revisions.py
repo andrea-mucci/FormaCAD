@@ -1,4 +1,4 @@
-"""Offline inspection of supplied Gen-72 or Gen-73 shaft revisions, independent of decoding.
+"""Offline inspection of supplied Gen-72 to Gen-74 shaft revisions, independent of decoding.
 
 A correction uses the superseded value as the original. For ordinary and retained
 briefs, synthesize the original by adding a fixed offset to one supplied value.
@@ -91,9 +91,15 @@ class Revision:
     target: Program
 
 
-def shaft_revisions(*, retention=False):
+def shaft_revisions(*, retention=False, subwords=False):
     source = design_revisions
-    if retention:
+    if retention and subwords:
+        raise ValueError("choose a single shaft panel")
+    if subwords:
+        from formacad.eval import design_subwords
+
+        source = design_subwords
+    elif retention:
         from formacad.eval import design_retention
 
         source = design_retention
@@ -219,9 +225,11 @@ def main():
     os.umask(0o077)
     private_io.disable_crash_dumps()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--subwords", action="store_true", help="Gen-74 cross-checks")
+    version.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
     args = parser.parse_args()
-    result = benchmark(shaft_revisions(retention=args.retention))
+    result = benchmark(shaft_revisions(retention=args.retention, subwords=args.subwords))
     print(json.dumps(result, sort_keys=True))
     return int(result["failed"] > 0)
 

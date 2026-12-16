@@ -20,6 +20,7 @@ from formacad.data.design_schema import (
     required,
 )
 from formacad.models import checkpoint
+from formacad.models.subwords import Pieces
 
 
 SCHEMA = "formacad.text-graph.v1"
@@ -28,6 +29,7 @@ CLAUSE_SCHEMA = "formacad.text-graph.v3"
 BINDING_SCHEMA = "formacad.text-graph.v4"
 RELATION_SCHEMA = "formacad.text-graph.v5"
 GROUNDING_SCHEMA = "formacad.text-graph.v6"
+SUBWORD_SCHEMA = "formacad.text-graph.v7"
 ISSUES = ("complete", "omission", "unsupported", "conflict")
 OWNERS = (*ASSEMBLY_OPS, "floor", "flange", "fit", "ignore")
 DIRECTIONS = (None, "clockwise", "counterclockwise")
@@ -225,7 +227,16 @@ def component_probs(ops, roles, owner):
 class Designer(nn.Module):
     """Bidirectional encoder with local word order and independent operation queries."""
 
-    def __init__(self, size, *, extended=False, bindings=False, relations=False, grounding=False):
+    def __init__(
+        self,
+        size,
+        *,
+        extended=False,
+        bindings=False,
+        relations=False,
+        grounding=False,
+        piece_vocab=None,
+    ):
         super().__init__()
         if bindings and not extended:
             raise ValueError("binding queries require assembly roles")
@@ -233,6 +244,12 @@ class Designer(nn.Module):
             raise ValueError("component ownership requires binding queries")
         if grounding and not relations:
             raise ValueError("phrase supervision requires component ownership")
+        self.pieces = None
+        if piece_vocab is not None:
+            if not grounding or len(piece_vocab) != size:
+                raise ValueError("piece vocabulary requires matching grounding model")
+            self.pieces = Pieces(piece_vocab, LENGTH_UNITS | ANGLE)
+            self.register_buffer("mixing", self.pieces.weights(piece_vocab), persistent=False)
         self.grounding = grounding
         self.relations = relations
         self.bindings = bindings
@@ -272,8 +289,20 @@ class Designer(nn.Module):
         if grounding:
             self.evidence = nn.Linear(width, 2 * len(ASSEMBLY_FIELDS))
 
-    def forward(self, tokens):
-        x = self.embedding(tokens)
+    def forward(self, tokens, *, extras=()):
+        if self.pieces is None:
+            x = self.embedding(tokens)
+        else:
+            # Training batches index one common table. For evaluation only,
+            # compose unseen words with the same frozen, training-only pieces.
+            mixing = self.mixing
+            if extras:
+                if self.training:
+                    raise ValueError("training requires the frozen word list")
+                mixing = torch.cat((mixing, self.pieces.weights(extras).to(mixing)))
+            with torch.autocast(device_type=tokens.device.type, enabled=False):
+                table = mixing @ self.embedding.weight
+            x = torch.nn.functional.embedding(tokens, table, padding_idx=0)
         x = x + self.context(x.transpose(1, 2)).transpose(1, 2)
         if self.extended:
             valid = x.masked_fill(tokens.eq(0).unsqueeze(-1), 0)
@@ -321,15 +350,26 @@ def restore(path):
         BINDING_SCHEMA,
         RELATION_SCHEMA,
         GROUNDING_SCHEMA,
+        SUBWORD_SCHEMA,
     ):
+        if record["schema"] == SUBWORD_SCHEMA:
+            pieces = Pieces(vocab, LENGTH_UNITS | ANGLE)
+            metrics = record.get("metrics", {})
+            if (
+                metrics.get("tokenizer") != "pieces"
+                or metrics.get("inventory") != pieces.fingerprint
+            ):
+                raise ValueError("wrong subword inventory")
         return checkpoint.restore_record(
             record,
             lambda: Designer(
                 len(vocab),
                 extended=True,
-                bindings=record["schema"] in (BINDING_SCHEMA, RELATION_SCHEMA, GROUNDING_SCHEMA),
-                relations=record["schema"] in (RELATION_SCHEMA, GROUNDING_SCHEMA),
-                grounding=record["schema"] == GROUNDING_SCHEMA,
+                bindings=record["schema"]
+                in (BINDING_SCHEMA, RELATION_SCHEMA, GROUNDING_SCHEMA, SUBWORD_SCHEMA),
+                relations=record["schema"] in (RELATION_SCHEMA, GROUNDING_SCHEMA, SUBWORD_SCHEMA),
+                grounding=record["schema"] in (GROUNDING_SCHEMA, SUBWORD_SCHEMA),
+                piece_vocab=vocab if record["schema"] == SUBWORD_SCHEMA else None,
             ),
             schema=record["schema"],
             fields=ASSEMBLY_FIELDS,
@@ -486,7 +526,18 @@ def predictions(model, requests, output, *, owners=True, issues=True):
     ]
 
 
+def forward_batch(model, requests, vocab, width):
+    """Preserve the word-level request, including every evidence and numeric offset."""
+    pieces = getattr(model, "pieces", None)
+    if pieces is None:
+        return model(encode(requests, vocab, width))
+    if tuple(vocab) != pieces.words:
+        raise ValueError("unmatched word list")
+    extras = tuple(sorted({w for r in requests for w in r.tokens if w not in pieces.lookup}))
+    return model(encode(requests, [*vocab, *extras], width), extras=extras)
+
+
 @torch.inference_mode()
 def predict(model, vocab, requests):
-    output = model(encode(requests, vocab, max(len(r.tokens) for r in requests)))
+    output = forward_batch(model, requests, vocab, max(len(r.tokens) for r in requests))
     return predictions(model, requests, output)

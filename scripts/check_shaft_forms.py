@@ -38,10 +38,14 @@ def forms(source=design_references):
             yield assembly_benchmark.Case("supplied", "shaft", key, text, target)
 
 
-def run(previous, models, *, grounding=False, amendments=False, retention=False):
-    if sum((grounding, amendments, retention)) > 1:
+def run(previous, models, *, grounding=False, amendments=False, retention=False, subwords=False):
+    if sum((grounding, amendments, retention, subwords)) > 1:
         raise ValueError("select one shaft panel")
-    if retention:
+    if subwords:
+        from formacad.eval import design_subwords
+
+        panel = list(forms(design_subwords))
+    elif retention:
         from formacad.eval import design_retention
 
         panel = list(forms(design_retention))
@@ -70,6 +74,7 @@ def run(previous, models, *, grounding=False, amendments=False, retention=False)
             grounding=grounding,
             amendments=amendments,
             retention=retention,
+            subwords=subwords,
         )
         vocab = private_io.read_unique(folder / "release.json")["vocab"]
         if len(vocab) != size:
@@ -97,6 +102,7 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--subwords", action="store_true", help="Gen-73 and Gen-74")
     version.add_argument("--retention", action="store_true", help="Gen-72 and Gen-73")
     version.add_argument("--amendments", action="store_true", help="Gen-71 and Gen-72")
     version.add_argument(
@@ -113,6 +119,7 @@ if __name__ == "__main__":
                 grounding=args.grounding,
                 amendments=args.amendments,
                 retention=args.retention,
+                subwords=args.subwords,
             )
         )
     )

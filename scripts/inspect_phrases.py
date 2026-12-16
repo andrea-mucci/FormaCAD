@@ -1,4 +1,4 @@
-"""Write a local, offline evidence sheet for Gen-71/72 shafts and Gen-73 dimension decisions."""
+"""Write a local, offline evidence sheet for Gen-71/72 shafts and Gen-73/74 dimension decisions."""
 
 import argparse
 from html import escape
@@ -87,11 +87,17 @@ def measurements(request, drafts):
     yield "</tbody></table></div>"
 
 
-def render(sentence, request, vocab, decision, evidence, *, amendments=False, drafts=None):
+def render(
+    sentence, request, vocab, decision, evidence, *, amendments=False, drafts=None, subwords=False
+):
     unknown = sum(t not in vocab for t in request.tokens)
     parts = [HEADER.replace("GEN-71", "GEN-72") if amendments else HEADER]
     if drafts is not None:
-        parts = [HEADER.replace("GEN-71", "GEN-73").replace("Shaft review", "Dimension review")]
+        parts = [
+            HEADER.replace("GEN-71", "GEN-74" if subwords else "GEN-73").replace(
+                "Shaft review", "Dimension review"
+            )
+        ]
     if decision.program is None:
         parts += [
             "<h1>Clarification needed</h1>",
@@ -149,6 +155,16 @@ def render(sentence, request, vocab, decision, evidence, *, amendments=False, dr
             parts.append("</details>")
     if drafts is not None:
         parts.extend(measurements(request, drafts))
+    if subwords:
+        codec = text.Pieces(vocab, text.LENGTH_UNITS | text.ANGLE)
+        metric = codec.coverage([request])
+        parts.append(
+            f"<h2>Spelling coverage</h2><p>{metric['inventory']} subword entries · "
+            f"{metric['unknown']}/{metric['pieces']} unknown pieces "
+            f"({metric['unknown'] / metric['pieces']:.2%}). "
+            "A word can have a complete spelling while its meaning remains uncertain. "
+            "The review checks the original words.</p>"
+        )
     parts += [
         "<h2>Original request</h2>",
         f"<pre>{escape(sentence)}</pre>",
@@ -164,18 +180,22 @@ def inspect(sentence, folder):
     amendments = set(locked["checkpoints"]) == set(map(str, design_consensus.AMENDMENT_SEEDS))
     receipt = folder / "release.json"
     retention = receipt.is_file() and private_io.read_unique(receipt).get("retention", False)
+    subwords = receipt.is_file() and private_io.read_unique(receipt).get("subwords", False)
     models, vocab, policy = design_consensus.load(
-        folder, grounding=not (amendments or retention), amendments=amendments, retention=retention
+        folder,
+        grounding=not (amendments or retention or subwords),
+        amendments=amendments,
+        retention=retention,
+        subwords=subwords,
     )
-    words = text.encode([request], vocab, len(request.tokens))
     evidence, drafts = [], []
     for model in models:
-        output = model(words)
+        output = text.forward_batch(model, [request], vocab, len(request.tokens))
         drafts.extend(text.predictions(model, [request], output))
         names = output.roles[0].argmax(-1).tolist()
         roles = {p: text.ASSEMBLY_ROLES[names[p]] for p in request.positions}
         evidence.append((text.support_spans(request, output.endpoints[0]), roles))
-    reviewer = design_measurements if retention else design_scope
+    reviewer = design_measurements if retention or subwords else design_scope
     decision = reviewer.decide(
         request, drafts, vocab, votes=policy["votes"], threshold=policy["threshold"]
     )
@@ -186,7 +206,8 @@ def inspect(sentence, folder):
         decision,
         evidence,
         amendments=amendments,
-        drafts=drafts if retention else None,
+        drafts=drafts if retention or subwords else None,
+        subwords=subwords,
     )
 
 

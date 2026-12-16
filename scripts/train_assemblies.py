@@ -21,6 +21,7 @@ SCOPE_SEEDS = (7000, 7001, 7002)
 GROUNDING_SEEDS = (7100, 7101, 7102)
 AMENDMENT_SEEDS = (7200, 7201, 7202)
 RETENTION_SEEDS = GROUNDING_SEEDS
+SUBWORD_SEEDS = GROUNDING_SEEDS
 FOCUS_WEIGHT = 0.15
 SPAN_WEIGHT = 0.4
 OWNER_WEIGHT = 0.6
@@ -53,14 +54,16 @@ def release(
     grounding=False,
     amendments=False,
     retention=False,
+    subwords=False,
     focus=None,
     control=False,
     spans=None,
 ):
     source = design_diverse
     labels = Counter()
-    if sum((grounding, amendments, retention)) > 1:
+    if sum((grounding, amendments, retention, subwords)) > 1:
         raise ValueError("choose a single release")
+    retention |= subwords
     if control and not (grounding or amendments or retention):
         raise ValueError("control requires the grounding release")
     if retention:
@@ -216,6 +219,16 @@ def release(
         receipt.update(
             retention=True, groups=source.GROUPS, focus_weight=0.0 if control else FOCUS_WEIGHT
         )
+    if subwords:
+        # Keep the Gen-73 examples and role annotations. Neither arm uses
+        # the additional focal loss. Both retain identical phrase supervision.
+        receipt.pop("retention")
+        receipt.pop("focus_weight")
+        receipt.update(subwords=True, tokenizer="words" if control else "pieces")
+        if not control:
+            receipt["inventory"] = design_text.Pieces(
+                receipt["vocab"], design_text.LENGTH_UNITS | design_text.ANGLE
+            ).fingerprint
     if amendments:
         receipt.update(amendments=True, amendment_groups=source.GROUPS)
     return examples, requests, receipt
@@ -311,8 +324,11 @@ def main():
     parser.add_argument("--temporary", action="store_true")
     version = parser.add_mutually_exclusive_group()
     parser.add_argument(
-        "--control", action="store_true", help="omit focal loss (Gen-73) or phrase loss (Gen-71/72)"
+        "--control",
+        action="store_true",
+        help="use words (Gen-74), omit focal loss (Gen-73) or phrase loss (Gen-71/72)",
     )
+    version.add_argument("--subwords", action="store_true", help="Gen-74 character n-grams")
     version.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
     version.add_argument("--amendments", action="store_true", help="Gen-72 dimension changes")
     version.add_argument("--grounding", action="store_true", help="Gen-71 phrase supervision")
@@ -322,11 +338,13 @@ def main():
     version.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
     args = parser.parse_args()
     seeds = CLAUSE_SEEDS if args.clauses else SEEDS
-    if args.control and not (args.retention or args.amendments or args.grounding):
-        parser.error("--control requires --grounding, --amendments or --retention")
-    args.relations |= args.scope or args.grounding or args.amendments or args.retention
-    if args.retention:
-        seeds = RETENTION_SEEDS
+    if args.control and not (args.subwords or args.retention or args.amendments or args.grounding):
+        parser.error("--control requires --grounding, --amendments, --retention or --subwords")
+    args.relations |= (
+        args.subwords or args.scope or args.grounding or args.amendments or args.retention
+    )
+    if args.retention or args.subwords:
+        seeds = SUBWORD_SEEDS if args.subwords else RETENTION_SEEDS
         args.bindings = True
     elif args.amendments:
         seeds = AMENDMENT_SEEDS
@@ -347,7 +365,9 @@ def main():
     supervision = [] if args.train and args.bindings else None
     spans = focus = None
     if args.train and (
-        args.retention or ((args.grounding or args.amendments) and not args.control)
+        args.subwords
+        or args.retention
+        or ((args.grounding or args.amendments) and not args.control)
     ):
         from formacad.data import design_amendments, design_grounding
 
@@ -365,12 +385,13 @@ def main():
         grounding=args.grounding,
         amendments=args.amendments,
         retention=args.retention,
+        subwords=args.subwords,
         focus=focus,
         control=args.control,
         spans=spans,
     )
     print(
-        {k: v for k, v in receipt.items() if k not in {"digest", "vocab"}},
+        {k: v for k, v in receipt.items() if k not in {"digest", "vocab", "inventory"}},
         "vocabulary",
         len(receipt["vocab"]),
         flush=True,

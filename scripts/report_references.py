@@ -51,12 +51,25 @@ def interval(item):
 
 
 def render(
-    stats, summary, supplemental=None, *, grounding=False, amendments=False, retention=False
+    stats,
+    summary,
+    supplemental=None,
+    *,
+    grounding=False,
+    amendments=False,
+    retention=False,
+    subwords=False,
 ):
     old, new = ("Gen-70", "Gen-71") if grounding else ("Gen-69", "Gen-70")
     labels = GROUNDING_LABELS if grounding else LABELS
-    if amendments or retention:
-        old, new = ("Gen-72", "Gen-73") if retention else ("Gen-71", "Gen-72")
+    if amendments or retention or subwords:
+        old, new = (
+            ("Gen-73", "Gen-74")
+            if subwords
+            else ("Gen-72", "Gen-73")
+            if retention
+            else ("Gen-71", "Gen-72")
+        )
         amendments = True
         labels = _labels(old, new, substitutions=False)
         grounding = True
@@ -76,7 +89,10 @@ def render(
 
     if grounding:
         reviewer_note = (
-            "Gen-73 adds occurrence review. "
+            "Both votes use the same measurement reviewer. Gen-74 composes subwords inside "
+            "each token. Unknown counts refer to the unchanged whole-word vocabulary. "
+            if subwords
+            else "Gen-73 adds occurrence review. "
             if retention
             else "Both votes use the same rule reviewer. "
         )
@@ -129,7 +145,8 @@ def render(
                 shaft_pairs="Shafts 69",
                 **({"shaft_references": "Shafts 70"} if grounding else {}),
                 **({"shaft_attribution": "Shafts 71"} if amendments else {}),
-                **({"shaft_revisions": "Shafts 72"} if retention else {}),
+                **({"shaft_revisions": "Shafts 72"} if retention or subwords else {}),
+                **({"shaft_retention": "Shafts 73"} if subwords else {}),
                 dev_complete="All complete",
                 dev_negative="All negatives",
             ),
@@ -308,8 +325,9 @@ def render(
         stats,
         scope=not grounding,
         grounding=grounding and not amendments,
-        amendments=amendments and not retention,
+        amendments=amendments and not (retention or subwords),
         retention=retention,
+        subwords=subwords,
     )
 
 
@@ -318,6 +336,7 @@ def main():
     for key in ("previous", "models", "root"):
         parser.add_argument(key, type=Path)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--subwords", action="store_true", help="Gen-74 subword study")
     version.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
     version.add_argument("--amendments", action="store_true", help="Gen-72 changed measurements")
     version.add_argument("--grounding", action="store_true", help="Gen-71 matched quantities")
@@ -327,13 +346,14 @@ def main():
         args.root,
         args.previous,
         args.models,
-        scope=not (args.grounding or args.amendments or args.retention),
+        scope=not (args.grounding or args.amendments or args.retention or args.subwords),
         grounding=args.grounding,
         amendments=args.amendments,
         retention=args.retention,
+        subwords=args.subwords,
     )
     extra = None
-    if not (args.grounding or args.amendments or args.retention):
+    if not (args.grounding or args.amendments or args.retention or args.subwords):
         extra = private_io.read_unique(args.root / "familiar-summary.json")
         rows = private_io.read_unique(args.root / "familiar-evidence.json")
         if check_familiar.totals(rows) != extra["groups"]:
@@ -347,6 +367,7 @@ def main():
                 grounding=args.grounding,
                 amendments=args.amendments,
                 retention=args.retention,
+                subwords=args.subwords,
             )
         )
     )
