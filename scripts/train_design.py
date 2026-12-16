@@ -96,6 +96,8 @@ def _schema(receipt, extended):
     if receipt.get("bindings"):
         if not extended:
             raise ValueError("binding checkpoints require the assembly grammar")
+        if receipt.get("grounding"):
+            return text.GROUNDING_SCHEMA
         return text.RELATION_SCHEMA if receipt.get("relations") else text.BINDING_SCHEMA
     if receipt.get("clauses"):
         if not extended:
@@ -123,6 +125,7 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
         extended=extended,
         bindings=receipt.get("bindings", False),
         relations=receipt.get("relations", False),
+        grounding=receipt.get("grounding", False),
     ).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0007, weight_decay=0.01, fused=True)
     total = schedule(count)["updates"]
@@ -166,6 +169,8 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
         torch=str(torch.__version__),
         training=receipt["digest"],
     )
+    if receipt.get("grounding"):
+        metrics["span_weight"] = receipt["span_weight"]
     path = root / f"{seed}.pt"
     with path.open("xb") as stream:
         torch.save(
@@ -197,6 +202,7 @@ def verify(root, receipt, *, seeds=SEEDS, extended=False):
         if not (
             row == claim["metrics"]
             and row["training"] == receipt["digest"]
+            and row.get("span_weight") == receipt.get("span_weight")
             and meta["vocab"] == receipt["vocab"]
             and row["seed"] == seed
             and meta["schema"] == _schema(receipt, extended)

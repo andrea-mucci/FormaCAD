@@ -26,18 +26,23 @@ BINDING_ARMS = (*ARMS, "previous_consensus")
 RELATION_DEV = BINDING_DEV + 384
 RELATION_ARMS = (*BINDING_ARMS, "directed", "converted", "no_owner", "no_issue")
 SCOPE_DEV = RELATION_DEV + 384
+GROUNDING_DEV = SCOPE_DEV + 384
 SCOPE_ARMS = (*RELATION_ARMS, "legacy_guard", "updated_guard")
 read = private_io.read_unique
 digest = train_design.digest
 
 
-def _boundary(bindings, relations, scope=False):
+def _boundary(bindings, relations, scope=False, grounding=False):
+    if grounding:
+        return GROUNDING_DEV
     if scope:
         return SCOPE_DEV
     return RELATION_DEV if relations else BINDING_DEV if bindings else DEV
 
 
-def _seeds(bindings, relations, scope=False):
+def _seeds(bindings, relations, scope=False, grounding=False):
+    if grounding:
+        return consensus.GROUNDING_SEEDS
     if scope:
         return consensus.SCOPE_SEEDS
     return (
@@ -49,7 +54,9 @@ def _seeds(bindings, relations, scope=False):
     )
 
 
-def _prior_seeds(bindings, relations, scope=False):
+def _prior_seeds(bindings, relations, scope=False, grounding=False):
+    if grounding:
+        return consensus.SCOPE_SEEDS
     if scope:
         return consensus.RELATION_SEEDS
     return (
@@ -61,15 +68,24 @@ def _prior_seeds(bindings, relations, scope=False):
     )
 
 
-def panel(*, bindings=False, relations=False, scope=False):
-    if bindings or relations or scope:
-        if scope:
+def panel(*, bindings=False, relations=False, scope=False, grounding=False):
+    if bindings or relations or scope or grounding:
+        if grounding:
+            from formacad.eval import design_attribution as challenge
+
+            previous_label, previous = "references", panel(scope=True)
+        elif scope:
             from formacad.eval import design_references as challenge
+
+            previous_label, previous = "pairs", panel(relations=True)
         elif relations:
             from formacad.eval import design_pairs as challenge
+
+            previous_label, previous = "components", panel(bindings=True)
         else:
             from formacad.eval import design_components as challenge
-        previous_label = "pairs" if scope else "components" if relations else "dialogue"
+
+            previous_label, previous = "dialogue", panel()
 
         exposed = [
             assembly.Case(
@@ -79,29 +95,56 @@ def panel(*, bindings=False, relations=False, scope=False):
                 c.text,
                 c.target,
             )
-            for c in panel(bindings=relations, relations=scope)
+            for c in previous
         ]
         rows = challenge.records()
         for i, row in enumerate(rows):
             if row["pair"] != i // 2 or (row["target"] is None) != bool(i % 2):
                 raise ValueError("unmatched challenge")
-        return exposed + [
+        fresh = [
             assembly.Case("fresh", r["family"], r["issue"], r["text"], r["target"]) for r in rows
         ]
+        if grounding:
+            _check_matched_numbers(fresh)
+            known = {assembly._identifier(c.target) for c in exposed if c.target}
+            new = {assembly._identifier(c.target) for c in fresh if c.target}
+            if len(new) != 192 or not known.isdisjoint(new):
+                raise ValueError("repeated challenge target")
+        return exposed + fresh
     return list(assembly.panel()) + [
         assembly.Case("fresh", c.family, c.group, c.text, c.target) for c in design_dialogue.cases()
     ]
 
 
-def snapshot(models, *, bindings=False, relations=False, scope=False):
-    seeds = _seeds(bindings, relations, scope)
+def _check_matched_numbers(fresh):
+    """For Gen-71 the complete and ambiguous versions must share all numbers."""
+    from collections import Counter
+
+    negatives = Counter()
+    for yes, no in zip(fresh[::2], fresh[1::2], strict=True):
+        original, changed = queries([yes, no], bindings=True)
+        if (
+            yes.issue != "complete"
+            or yes.family != no.family
+            or original.numbers != changed.numbers
+        ):
+            raise ValueError("unmatched quantities")
+        negatives[no.issue] += 1
+    if negatives != dict(omission=64, unsupported=64, conflict=64):
+        raise ValueError("unexpected challenge mix")
+
+
+def snapshot(models, *, bindings=False, relations=False, scope=False, grounding=False):
+    seeds = _seeds(bindings, relations, scope, grounding)
     return {str(s): digest(models / f"{s}.pt") for s in seeds}
 
 
-def freeze(cases, models, previous, *, bindings=False, relations=False, scope=False):
-    relations = relations or scope
+def freeze(
+    cases, models, previous, *, bindings=False, relations=False, scope=False, grounding=False
+):
+    relations = relations or scope or grounding
     bindings = bindings or relations
-    boundary = _boundary(bindings, relations, scope)
+    boundary = _boundary(bindings, relations, scope, grounding)
     if (
         len(cases) != boundary + 384
         or len(set(c.text for c in cases)) != len(cases)
@@ -157,13 +200,22 @@ def freeze(cases, models, previous, *, bindings=False, relations=False, scope=Fa
             max_additional_raw_negative_errors=0,
         )
         extra["resampling"] = "stratified-by-family-within-swap-clusters"
-    if scope:
+    if scope or grounding:
         from formacad.data import design_scope as release
         from formacad.eval import design_references
         from formacad.inspect import design_scope as reviewer
 
         modules += (release, design_references, reviewer)
         extra["promotion"]["require_shaft_vote_gain"].insert(2, "pairs")
+    if grounding:
+        from formacad.data import design_grounding
+        from formacad.eval import design_attribution
+
+        modules += (design_grounding, design_attribution)
+        extra["promotion"]["require_shaft_vote_gain"].insert(3, "references")
+        extra["reviewer"] = "design_scope for both generations"
+        extra["matched_numbers"] = True
+    elif scope:
         extra["diagnostics"] = {
             "legacy_guard": "current weights and threshold, previous reviewer",
             "updated_guard": "previous weights and threshold, current reviewer",
@@ -178,10 +230,13 @@ def freeze(cases, models, previous, *, bindings=False, relations=False, scope=Fa
         study=digest(Path(__file__)),
         development=boundary,
         **extra,
-        prior=[digest(previous / f"{s}.pt") for s in _prior_seeds(bindings, relations, scope)],
+        prior=[
+            digest(previous / f"{s}.pt")
+            for s in _prior_seeds(bindings, relations, scope, grounding)
+        ],
         releases=[digest(p / "release.json") for p in (previous, models)],
         draws=bench.DRAWS,
-        seeds=list(_seeds(bindings, relations, scope)),
+        seeds=list(_seeds(bindings, relations, scope, grounding)),
         levels=list(consensus.LEVELS),
     )
 
@@ -193,11 +248,17 @@ def queries(cases, clauses=True, *, bindings=False):
     ]
 
 
-def controls(cases, prior, receipt, *, bindings=False, relations=False, scope=False):
-    relations = relations or scope
+def controls(
+    cases, prior, receipt, *, bindings=False, relations=False, scope=False, grounding=False
+):
+    relations = relations or scope or grounding
     bindings = bindings or relations
     items, encoded, regenerated = train_assemblies.release(
-        clauses=not bindings, bindings=bindings, relations=relations, scope=scope
+        clauses=not bindings,
+        bindings=bindings,
+        relations=relations,
+        scope=scope,
+        grounding=grounding,
     )
     if regenerated != receipt:
         raise ValueError("changed synthetic release")
@@ -242,12 +303,13 @@ def infer(
     bindings=False,
     relations=False,
     scope=False,
+    grounding=False,
     prior_policy=None,
 ):
     reviewer = consensus
-    relations = relations or scope
+    relations = relations or scope or grounding
     bindings = bindings or relations
-    if scope and clauses:
+    if grounding or (scope and clauses):
         from formacad.inspect import design_scope as reviewer
     elif scope or (relations and clauses):
         from formacad.inspect import design_relations as reviewer
@@ -297,10 +359,10 @@ def infer(
     return eligible
 
 
-def calibrate(cases, eligible, *, bindings=False, relations=False, scope=False):
-    relations = relations or scope
+def calibrate(cases, eligible, *, bindings=False, relations=False, scope=False, grounding=False):
+    relations = relations or scope or grounding
     bindings = bindings or relations
-    if len(cases) != _boundary(bindings, relations, scope) or any(
+    if len(cases) != _boundary(bindings, relations, scope, grounding) or any(
         c.split == "fresh" for c in cases
     ):
         raise ValueError("calibration is restricted to the complete development panel")
@@ -319,9 +381,11 @@ def calibrate(cases, eligible, *, bindings=False, relations=False, scope=False):
     return dict(votes=votes, threshold=threshold)
 
 
-def clustered_interval(values, cases, rng, *, scope=False):
+def clustered_interval(values, cases, rng, *, scope=False, grounding=False):
     """Keep both swap twins together and keep the family mix fixed."""
-    if scope:
+    if grounding:
+        from formacad.eval import design_attribution as challenge
+    elif scope:
         from formacad.eval import design_references as challenge
     else:
         from formacad.eval import design_pairs as challenge
@@ -343,14 +407,20 @@ def clustered_interval(values, cases, rng, *, scope=False):
     return np.quantile(samples / len(values), [0.025, 0.975]).tolist()
 
 
-def summarize(cases, records, *, bindings=False, relations=False, scope=False):
-    relations = relations or scope
+def summarize(cases, records, *, bindings=False, relations=False, scope=False, grounding=False):
+    relations = relations or scope or grounding
     bindings = bindings or relations
     arms = (
         SCOPE_ARMS if scope else RELATION_ARMS if relations else BINDING_ARMS if bindings else ARMS
     )
     groups = defaultdict(list)
-    if scope:
+    if grounding:
+        # Pair each negative category with its own complete controls. No
+        # omission here is detectable by simply counting measurements.
+        fresh = [(c, r) for c, r in zip(cases, records, strict=True) if c.split == "fresh"]
+        for yes, (no, _) in zip(fresh[::2], fresh[1::2], strict=True):
+            groups["before_" + no.issue].append(yes)
+    elif scope:
         # A bushing length without its datum keeps the same numbers. Score it
         # separately from deletions, which can be detected just by counting.
         fresh = [(c, r) for c, r in zip(cases, records, strict=True) if c.split == "fresh"]
@@ -373,7 +443,7 @@ def summarize(cases, records, *, bindings=False, relations=False, scope=False):
             if relations and c.family == "shaft" and c.target:
                 groups["shaft_" + c.split].append((c, r))
             groups["dev_complete" if c.target else "dev_negative"].append((c, r))
-    rng = np.random.default_rng(_seeds(bindings, relations, scope)[0])
+    rng = np.random.default_rng(_seeds(bindings, relations, scope, grounding)[0])
     result = {}
     for label, group in groups.items():
         stats = {arm: assembly.metrics(group, arm) for arm in arms}
@@ -404,7 +474,7 @@ def summarize(cases, records, *, bindings=False, relations=False, scope=False):
                 ]
                 comparisons[new + "-" + old] = dict(
                     delta=float(np.mean(diffs)),
-                    ci=clustered_interval(diffs, group, rng, scope=scope)
+                    ci=clustered_interval(diffs, group, rng, scope=scope, grounding=grounding)
                     if relations
                     else bench.interval(diffs, rng),
                 )
@@ -445,24 +515,30 @@ def run(
     bindings=False,
     relations=False,
     scope=False,
+    grounding=False,
 ):
-    relations = relations or scope
+    relations = relations or scope or grounding
     bindings = bindings or relations
-    boundary = _boundary(bindings, relations, scope)
-    cases = panel(bindings=bindings, relations=relations, scope=scope)
-    plan = freeze(cases, models, previous, bindings=bindings, relations=relations, scope=scope)
+    boundary = _boundary(bindings, relations, scope, grounding)
+    if scope and grounding:
+        raise ValueError("select only one study")
+    options = dict(bindings=bindings, relations=relations, scope=scope, grounding=grounding)
+    cases = panel(**options)
+    plan = freeze(cases, models, previous, **options)
     if prepare:
         private_io.private_output(root)
     write_once(root / "protocol.json", plan, not prepare)
     prior, receipt = (read(p / "release.json") for p in (previous, models))
     baseline = root / "controls.json"
     if prepare or verify:
-        rows = controls(cases, prior, receipt, bindings=bindings, relations=relations, scope=scope)
+        rows = controls(cases, prior, receipt, **options)
         print("Controls and training split checked", flush=True)
         policy = None
         if bindings:
             _, old_vocab, saved = (
-                consensus.load(previous, bindings=not scope, relations=scope)
+                consensus.load(previous, scope=True)
+                if grounding
+                else consensus.load(previous, bindings=not scope, relations=scope)
                 if relations
                 else consensus.load(previous)
             )
@@ -472,7 +548,7 @@ def run(
         previous_models = train_design.verify(
             previous,
             prior,
-            seeds=_prior_seeds(bindings, relations, scope),
+            seeds=_prior_seeds(bindings, relations, scope, grounding),
             extended=True,
         )
         infer(
@@ -481,9 +557,7 @@ def run(
             previous_models,
             prior["vocab"],
             clauses=False,
-            bindings=bindings,
-            relations=relations,
-            scope=scope,
+            **options,
             prior_policy=policy,
         )
         # Reuse the same native checker on supplied drawings including model misses.
@@ -504,7 +578,7 @@ def run(
         rows = read(baseline)
     if read(root / "controls.sha256") != digest(baseline) or len(rows) != len(cases):
         raise ValueError("control record changed")
-    hashes = snapshot(models, bindings=bindings, relations=relations, scope=scope)
+    hashes = snapshot(models, **options)
     write_once(root / "snapshot.json", hashes, verify)
     loaded = train_design.verify(models, receipt, seeds=plan["seeds"], extended=True)
     good = infer(
@@ -513,11 +587,9 @@ def run(
         loaded,
         receipt["vocab"],
         clauses=True,
-        bindings=bindings,
-        relations=relations,
-        scope=scope,
+        **options,
     )
-    policy = calibrate(cases[:boundary], good, bindings=bindings, relations=relations, scope=scope)
+    policy = calibrate(cases[:boundary], good, **options)
     write_once(root / "review.json", dict(**policy, checkpoints=hashes), verify)
     print("Development decision locked", policy, flush=True)
     good.extend(
@@ -527,9 +599,7 @@ def run(
             loaded,
             receipt["vocab"],
             clauses=True,
-            bindings=bindings,
-            relations=relations,
-            scope=scope,
+            **options,
         )
     )
     for c, row, trio in zip(cases, rows, good, strict=True):
@@ -549,13 +619,9 @@ def run(
             ]
             legacy = design_relations.decide(q, raw, receipt["vocab"], **policy)
             row["legacy_guard"] = [bench.grade(legacy, c.target)]
-    if (
-        snapshot(models, bindings=bindings, relations=relations, scope=scope) != hashes
-        or freeze(cases, models, previous, bindings=bindings, relations=relations, scope=scope)
-        != plan
-    ):
+    if snapshot(models, **options) != hashes or freeze(cases, models, previous, **options) != plan:
         raise ValueError("study changed")
-    summary = summarize(cases, rows, bindings=bindings, relations=relations, scope=scope)
+    summary = summarize(cases, rows, **options)
     private_io.study_results(root, rows, summary, verify=verify)
     print("Scored", len(rows), "requests", flush=True)
 
@@ -565,6 +631,7 @@ def main():
     for key in ("previous", "models", "output"):
         parser.add_argument(key, type=Path)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--grounding", action="store_true", help="Gen-71 matched quantities")
     version.add_argument("--scope", action="store_true", help="Gen-70 reference challenge")
     version.add_argument("--relations", action="store_true", help="Gen-69 component swaps")
     version.add_argument("--bindings", action="store_true", help="Gen-68 matched panel")
@@ -584,6 +651,7 @@ def main():
         bindings=args.bindings,
         relations=args.relations,
         scope=args.scope,
+        grounding=args.grounding,
     )
 
 

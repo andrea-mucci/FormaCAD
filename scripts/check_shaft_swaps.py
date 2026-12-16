@@ -87,8 +87,10 @@ def _worker(left, right, folder):
     )
 
 
-def shaft_twins(*, scope=False):
-    if scope:
+def shaft_twins(*, scope=False, grounding=False):
+    if grounding:
+        from formacad.eval import design_attribution as challenge
+    elif scope:
         from formacad.eval import design_references as challenge
     else:
         challenge = design_pairs
@@ -148,9 +150,13 @@ def main():
     os.umask(0o077)
     private_io.disable_crash_dumps()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", action="store_true", help="use the Gen-70 reference panel")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument(
+        "--grounding", action="store_true", help="use the Gen-71 attribution panel"
+    )
+    version.add_argument("--scope", action="store_true", help="use the Gen-70 reference panel")
     args = parser.parse_args()
-    result = benchmark(shaft_twins(scope=args.scope))
+    result = benchmark(shaft_twins(scope=args.scope, grounding=args.grounding))
     print(json.dumps(result, sort_keys=True))
     return int(result["failed"] > 0)
 

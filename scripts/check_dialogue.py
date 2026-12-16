@@ -1,4 +1,4 @@
-"""Recount Gen-67 through Gen-70 evidence and review decisions without inference or CAD."""
+"""Recount Gen-67 through Gen-71 evidence and review decisions without inference or CAD."""
 
 import argparse
 import json
@@ -114,6 +114,7 @@ def _review(
     bindings=False,
     relations=False,
     scope=False,
+    grounding=False,
     prior_policy=None,
 ):
     from formacad.inspect import design_consensus
@@ -131,7 +132,11 @@ def _review(
 
         from formacad.inspect import design_relations
 
-        if scope:
+        if grounding:
+            from formacad.inspect import design_scope as reviewer
+
+            prior_reviewer = reviewer
+        elif scope:
             from formacad.inspect import design_scope as reviewer
 
             prior_reviewer = design_relations
@@ -222,7 +227,7 @@ def _counts(group, arm):
     )
 
 
-def _fresh(rows, arms, summary):
+def _fresh(rows, arms, summary, *, grounding=False):
     complete, negative = rows[::2], rows[1::2]
     for (yes, _, _), (no, _, _) in zip(complete, negative, strict=True):
         if yes.target is None or no.target is not None or yes.family != no.family:
@@ -231,6 +236,13 @@ def _fresh(rows, arms, summary):
     groups = {"complete": complete, "negative": negative}
     for family in dict.fromkeys(case.family for case, _, _ in complete):
         groups[family] = [r for r in complete if r[0].family == family]
+    if grounding:
+        for issue in ("omission", "unsupported", "conflict"):
+            indices = [i for i, (case, _, _) in enumerate(negative) if case.issue == issue]
+            if len(indices) != 64:
+                raise ValueError("unexpected challenge mix")
+            groups["before_" + issue] = [complete[i] for i in indices]
+            groups["ask_" + issue] = [negative[i] for i in indices]
     for label, group in groups.items():
         stored = summary[label]
         totals = {
@@ -294,9 +306,13 @@ def policy_curve(pairs):
     return curve
 
 
-def _omissions(fresh, arms, *, relations=False, scope=False):
+def _omissions(fresh, arms, *, relations=False, scope=False, grounding=False):
     """A refusal earns targeted credit only for the precise missing field."""
-    if scope:
+    if grounding:
+        from formacad.eval import design_attribution as design_components
+
+        relations = True
+    elif scope:
         from formacad.eval import design_references as design_components
     elif relations:
         from formacad.eval import design_pairs as design_components
@@ -340,9 +356,11 @@ def _omissions(fresh, arms, *, relations=False, scope=False):
     return totals
 
 
-def _twins(fresh, arms, *, scope=False):
+def _twins(fresh, arms, *, scope=False, grounding=False):
     """Both target graphs and both exchanged values must follow the labels."""
-    if scope:
+    if grounding:
+        from formacad.eval import design_attribution as challenge
+    elif scope:
         from formacad.eval import design_references as challenge
     else:
         from formacad.eval import design_pairs as challenge
@@ -377,15 +395,21 @@ def _twins(fresh, arms, *, scope=False):
     return stats
 
 
-def recount(root, previous, models, *, bindings=False, relations=False, scope=False):
+def recount(
+    root, previous, models, *, bindings=False, relations=False, scope=False, grounding=False
+):
     from scripts import dialogue_benchmark as study
 
     read = private_io.read_unique
-    relations = relations or scope
+    if grounding and scope:
+        raise ValueError("select only one study")
+    relations = relations or scope or grounding
     bindings = bindings or relations
-    options = dict(bindings=bindings, relations=relations, scope=scope)
+    options = dict(bindings=bindings, relations=relations, scope=scope, grounding=grounding)
     cases = list(study.panel(**options))
-    boundary = 3672 if scope else 3288 if relations else 2904 if bindings else 2520
+    boundary = (
+        4056 if grounding else 3672 if scope else 3288 if relations else 2904 if bindings else 2520
+    )
     arms = (
         study.SCOPE_ARMS
         if scope
@@ -416,7 +440,9 @@ def recount(root, previous, models, *, bindings=False, relations=False, scope=Fa
         # load() verifies review.json against the three earlier checkpoint
         # digests, schemas and seeds, without performing model inference.
         _, prior_words, locked = (
-            design_consensus.load(previous, bindings=not scope, relations=scope)
+            design_consensus.load(previous, scope=True)
+            if grounding
+            else design_consensus.load(previous, bindings=not scope, relations=scope)
             if relations
             else design_consensus.load(previous)
         )
@@ -435,7 +461,7 @@ def recount(root, previous, models, *, bindings=False, relations=False, scope=Fa
                 original,
                 "changed control or prior evidence",
             )
-    development, fresh, challenge = [], [], []
+    development, fresh, challenge, reference_shafts = [], [], [], []
     for case, row in zip(cases, rows, strict=True):
         decoded, eligible = _review(
             case, row, arms, prior, vocab, policy, **options, prior_policy=prior_policy
@@ -445,17 +471,27 @@ def recount(root, previous, models, *, bindings=False, relations=False, scope=Fa
             challenge.append((case.target, eligible))
         else:
             development.append((case.target, eligible))
+            if grounding and case.split == "references" and case.family == "shaft" and case.target:
+                reference_shafts.append((case, row, decoded))
     selected = select_policy(development, bindings=bindings)
     _check(
         saved, dict(**selected, checkpoints=snapshot), "incorrect calibrated policy or checkpoints"
     )
     summary = read(root / "summary.json")
     _check(summary, study.summarize(cases, rows, **options), "summary mismatch")
-    stats = _fresh(fresh, arms, summary)
+    stats = _fresh(fresh, arms, summary, grounding=grounding)
+    if grounding:
+        if len(reference_shafts) != 96:
+            raise ValueError("incomplete shaft regression panel")
+        reference = summary["shaft_references"]["arms"]
+        for arm in arms:
+            _check(reference[arm], _counts(reference_shafts, arm), "different shaft totals")
     if bindings:
-        stats["omissions"] = _omissions(fresh, arms, relations=relations, scope=scope)
+        stats["omissions"] = _omissions(
+            fresh, arms, relations=relations, scope=scope, grounding=grounding
+        )
     if relations:
-        stats["twins"] = _twins(fresh, arms, scope=scope)
+        stats["twins"] = _twins(fresh, arms, scope=scope, grounding=grounding)
         stats["gates"] = {
             "raw_per_family": all(
                 min(summary[f]["arms"]["network"]["by_seed"]) >= 0.9 * summary[f]["attempts"]
@@ -477,7 +513,8 @@ def recount(root, previous, models, *, bindings=False, relations=False, scope=Fa
                     "shaft_dialogue",
                     "shaft_components",
                     "shaft",
-                    *(["shaft_pairs"] if scope else []),
+                    *(["shaft_pairs"] if scope or grounding else []),
+                    *(["shaft_references"] if grounding else []),
                 )
             },
         }
@@ -487,10 +524,16 @@ def recount(root, previous, models, *, bindings=False, relations=False, scope=Fa
     return stats, summary
 
 
-def dimension_tables(stats, *, bindings=False, relations=False, scope=False):
+def dimension_tables(stats, *, bindings=False, relations=False, scope=False, grounding=False):
     """Markdown field tables over fresh complete requests only."""
-    if relations or scope:
-        old, new = ("Gen-69", "Gen-70") if scope else ("Gen-68", "Gen-69")
+    if relations or scope or grounding:
+        old, new = (
+            ("Gen-70", "Gen-71")
+            if grounding
+            else ("Gen-69", "Gen-70")
+            if scope
+            else ("Gen-68", "Gen-69")
+        )
         raw = {**_METHODS, "previous": old, "network": new}
         votes = {
             "transfer": _METHODS["transfer"],
@@ -547,6 +590,9 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--dimensions", action="store_true", help="print verified field tables")
     version = parser.add_mutually_exclusive_group()
+    version.add_argument(
+        "--grounding", action="store_true", help="audit the Gen-71 matched quantities study"
+    )
     version.add_argument("--scope", action="store_true", help="audit the Gen-70 reference study")
     version.add_argument(
         "--relations", action="store_true", help="audit the Gen-69 component study"
@@ -554,18 +600,12 @@ def main():
     version.add_argument("--bindings", action="store_true", help="audit the Gen-68 component study")
     args = parser.parse_args()
     private_io.disable_crash_dumps()
-    stats, _ = recount(
-        args.root,
-        args.previous,
-        args.models,
-        bindings=args.bindings,
-        relations=args.relations,
-        scope=args.scope,
+    options = dict(
+        bindings=args.bindings, relations=args.relations, scope=args.scope, grounding=args.grounding
     )
+    stats, _ = recount(args.root, args.previous, args.models, **options)
     print(
-        dimension_tables(stats, bindings=args.bindings, relations=args.relations, scope=args.scope)
-        if args.dimensions
-        else json.dumps(stats, sort_keys=True)
+        dimension_tables(stats, **options) if args.dimensions else json.dumps(stats, sort_keys=True)
     )
 
 

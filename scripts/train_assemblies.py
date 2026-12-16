@@ -18,6 +18,8 @@ CLAUSE_SEEDS = (6700, 6701, 6702)
 BINDING_SEEDS = (6800, 6801, 6802)
 RELATION_SEEDS = (6900, 6901, 6902)
 SCOPE_SEEDS = (7000, 7001, 7002)
+GROUNDING_SEEDS = (7100, 7101, 7102)
+SPAN_WEIGHT = 0.4
 OWNER_WEIGHT = 0.6
 ISSUE_WEIGHT = 0.5
 AUX_WEIGHTS = (0.5, 0.3, 0.3)
@@ -38,10 +40,27 @@ def targets(graph, missing, direction, basis):
     return 0, angle, gap
 
 
-def release(*, clauses=False, bindings=False, supervision=None, relations=False, scope=False):
+def release(
+    *,
+    clauses=False,
+    bindings=False,
+    supervision=None,
+    relations=False,
+    scope=False,
+    grounding=False,
+    control=False,
+    spans=None,
+):
     source = design_diverse
     labels = Counter()
-    if scope:
+    if control and not grounding:
+        raise ValueError("control requires the grounding release")
+    if grounding:
+        from formacad.data import design_grounding
+
+        source = design_grounding
+        relations = bindings = True
+    elif scope:
         from formacad.data import design_scope
 
         source = design_scope
@@ -65,7 +84,10 @@ def release(*, clauses=False, bindings=False, supervision=None, relations=False,
     for i in range(source.TRAIN_SIZE):
         missing = direction = basis = None
         if relations:
-            item, missing, direction, basis, issue = source.annotated(i)
+            if grounding:
+                item, missing, direction, basis, issue, phrases = source.annotated(i)
+            else:
+                item, missing, direction, basis, issue = source.annotated(i)
             labels["issue-" + (issue or "unlabelled")] += 1
         elif bindings:
             item, missing, direction, basis = source.annotated(i)
@@ -109,6 +131,18 @@ def release(*, clauses=False, bindings=False, supervision=None, relations=False,
                 labels[direction] += 1
             if basis:
                 labels[basis] += 1
+        if grounding and phrases is not None:
+            if not graph or set(phrases) != set(graph.values):
+                raise ValueError("incomplete field evidence")
+            offsets = design_text.align_phrases(item.text, request, phrases)
+            for key, (a, b) in offsets.items():
+                if not a <= request.positions[item.roles.index(key)] <= b:
+                    raise ValueError("phrase does not support its source role")
+                labels["span-" + key] += 1
+                if spans is not None:
+                    spans[i, design_text.ASSEMBLY_FIELDS.index(key)] = torch.tensor([a, b])
+            labels["grounded"] += 1
+            row.append(offsets)
         sha.update((json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode())
         examples.append(item)
         requests.append(request)
@@ -134,7 +168,11 @@ def release(*, clauses=False, bindings=False, supervision=None, relations=False,
         if len(unique) != len(examples) or len(complete) + counts["ask"] != len(examples):
             raise ValueError("duplicate training prompt or graph")
         receipt["clauses"] = True
-    if scope:
+    if grounding:
+        if labels["grounded"] != 48_000:
+            raise ValueError("incomplete span release")
+        receipt.update(grounding=True, span_weight=0.0 if control else SPAN_WEIGHT)
+    elif scope:
         receipt["scope"] = True
     return examples, requests, receipt
 
@@ -188,6 +226,18 @@ def relation_loss(output, roles, labels, owners):
     return loss
 
 
+def endpoint_loss(scores, spans):
+    """Cross-entropy over text positions, averaged over labelled endpoints only."""
+    total = torch.nn.functional.cross_entropy(scores.float(), spans, reduction="sum")
+    return total / spans.ne(-100).sum().clamp_min(1)
+
+
+def grounding_loss(output, roles, labels, owners, spans):
+    return relation_loss(output, roles, labels, owners) + SPAN_WEIGHT * endpoint_loss(
+        output.endpoints, spans
+    )
+
+
 def hide_words(words, eligible):
     return words.masked_fill(
         eligible[words] & (torch.rand(words.shape, device=words.device) < MASK_RATE), 1
@@ -202,14 +252,23 @@ def main():
         action.add_argument("--" + name, action="store_true")
     parser.add_argument("--temporary", action="store_true")
     version = parser.add_mutually_exclusive_group()
+    parser.add_argument(
+        "--control", action="store_true", help="Gen-71 first seed with no phrase loss"
+    )
+    version.add_argument("--grounding", action="store_true", help="Gen-71 phrase supervision")
     version.add_argument("--scope", action="store_true", help="Gen-70 component references")
     version.add_argument("--relations", action="store_true", help="Gen-69 component owners")
     version.add_argument("--bindings", action="store_true", help="Gen-68 paired release")
     version.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
     args = parser.parse_args()
     seeds = CLAUSE_SEEDS if args.clauses else SEEDS
-    args.relations |= args.scope
-    if args.relations:
+    if args.control and not args.grounding:
+        parser.error("--control requires --grounding")
+    args.relations |= args.scope or args.grounding
+    if args.grounding:
+        seeds = GROUNDING_SEEDS[:1] if args.control else GROUNDING_SEEDS
+        args.bindings = True
+    elif args.relations:
         seeds = SCOPE_SEEDS if args.scope else RELATION_SEEDS
         args.bindings = True
     elif args.bindings:
@@ -220,12 +279,20 @@ def main():
     os.umask(0o077)
     torch.set_num_threads(1)
     supervision = [] if args.train and args.bindings else None
+    spans = None
+    if args.train and args.grounding and not args.control:
+        from formacad.data import design_grounding
+
+        spans = torch.full((design_grounding.TRAIN_SIZE, len(design_text.ASSEMBLY_FIELDS), 2), -100)
     examples, requests, receipt = release(
         clauses=args.clauses,
         bindings=args.bindings,
         supervision=supervision,
         relations=args.relations,
         scope=args.scope,
+        grounding=args.grounding,
+        control=args.control,
+        spans=spans,
     )
     print(
         {k: v for k, v in receipt.items() if k not in {"digest", "vocab"}},
@@ -249,6 +316,9 @@ def main():
         if args.relations:
             data += (owner_labels(examples, requests, receipt["length"]).cuda(),)
             loss = relation_loss
+        if spans is not None:
+            data += (spans.cuda(),)
+            loss = grounding_loss
         units = design_text.LENGTH_UNITS | design_text.ANGLE
         eligible = torch.tensor(
             [w.isalpha() and w not in units for w in receipt["vocab"]], device="cuda"

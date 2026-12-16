@@ -45,9 +45,12 @@ def _parse(prompt, clauses, *, bindings=False):
         return None
 
 
-def _calibrated(root, receipt, *, bindings=False, relations=False, scope=False):
+def _calibrated(root, receipt, *, bindings=False, relations=False, scope=False, grounding=False):
     """Bind the vote to the same three versioned checkpoints as individual review."""
-    if scope:
+    if grounding:
+        models, vocab, policy = consensus.load(root, grounding=True)
+        seeds = consensus.GROUNDING_SEEDS
+    elif scope:
         models, vocab, policy = consensus.load(root, scope=True)
         seeds = consensus.SCOPE_SEEDS
     elif relations:
@@ -65,9 +68,12 @@ def _calibrated(root, receipt, *, bindings=False, relations=False, scope=False):
     return models, vocab, policy
 
 
-def _receipts(models, previous, *, bindings=False, relations=False, scope=False):
+def _receipts(models, previous, *, bindings=False, relations=False, scope=False, grounding=False):
     earlier = private_io.read_unique(previous / "release.json")
-    if scope:
+    if grounding:
+        old = _calibrated(previous, earlier, scope=True)
+        examples, requests, receipt = train_assemblies.release(grounding=True)
+    elif scope:
         old = _calibrated(previous, earlier, relations=True)
         examples, requests, receipt = train_assemblies.release(scope=True)
     elif relations:
@@ -84,18 +90,28 @@ def _receipts(models, previous, *, bindings=False, relations=False, scope=False)
         examples, requests, receipt = train_assemblies.release(clauses=True)
     if receipt != private_io.read_unique(models / "release.json"):
         raise ValueError("unmatched release")
-    new = _calibrated(models, receipt, bindings=bindings, relations=relations, scope=scope)
+    new = _calibrated(
+        models, receipt, bindings=bindings, relations=relations, scope=scope, grounding=grounding
+    )
     return old, new, examples, requests
 
 
-def _run(pairs, previous, models, *, bindings=False, relations=False, scope=False):
+def _run(pairs, previous, models, *, bindings=False, relations=False, scope=False, grounding=False):
     old, new, examples, requests = _receipts(
-        models, previous, bindings=bindings, relations=relations, scope=scope
+        models, previous, bindings=bindings, relations=relations, scope=scope, grounding=grounding
     )
-    prior_review = design_relations if scope else design_binding_review if relations else consensus
+    prior_review = (
+        design_scope
+        if grounding
+        else design_relations
+        if scope
+        else design_binding_review
+        if relations
+        else consensus
+    )
     current = (
         design_scope
-        if scope
+        if scope or grounding
         else design_relations
         if relations
         else design_binding_review
@@ -148,7 +164,7 @@ def _run(pairs, previous, models, *, bindings=False, relations=False, scope=Fals
         yield choices
 
 
-def score(rows, previous, models, *, bindings=False, relations=False, scope=False):
+def score(rows, previous, models, *, bindings=False, relations=False, scope=False, grounding=False):
     """Count rejected inputs as failures even if the answer should have been a question."""
     writer_order = tuple(dict.fromkeys(w for w, *_ in rows))
     writers = set(writer_order)
@@ -159,7 +175,7 @@ def score(rows, previous, models, *, bindings=False, relations=False, scope=Fals
             status="awaiting four completed forms", writers=len(writers), requests=len(rows)
         )
     vocab = [private_io.read_unique(p / "release.json")["vocab"] for p in (previous, models)]
-    relations = relations or scope
+    relations = relations or scope or grounding
     paired = bindings or relations
     pairs = [
         (
@@ -175,7 +191,15 @@ def score(rows, previous, models, *, bindings=False, relations=False, scope=Fals
     for (writer, _, target, *_), queries, choices in zip(
         rows,
         pairs,
-        _run(pairs, previous, models, bindings=bindings, relations=relations, scope=scope),
+        _run(
+            pairs,
+            previous,
+            models,
+            bindings=bindings,
+            relations=relations,
+            scope=scope,
+            grounding=grounding,
+        ),
         strict=True,
     ):
         group = "complete" if target else "negative"
@@ -249,6 +273,7 @@ def main():
     for key in ("study", "previous", "models"):
         parser.add_argument(key, type=Path)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--grounding", action="store_true", help="compare Gen-70 and Gen-71")
     version.add_argument("--scope", action="store_true", help="compare Gen-69 and Gen-70")
     version.add_argument(
         "--relations", action="store_true", help="compare calibrated Gen-68 and Gen-69 models"
@@ -261,7 +286,9 @@ def main():
     os.umask(0o077)
     torch.set_num_threads(1)
     try:
-        if args.scope:
+        if args.grounding:
+            options = dict(grounding=True)
+        elif args.scope:
             options = dict(scope=True)
         elif args.relations:
             options = dict(relations=True)

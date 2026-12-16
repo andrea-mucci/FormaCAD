@@ -52,16 +52,18 @@ def generate(request, checkpoint):
         bindings = set(keys) == set(map(str, design_consensus.BINDING_SEEDS))
         relations = set(keys) == set(map(str, design_consensus.RELATION_SEEDS))
         scope = set(keys) == set(map(str, design_consensus.SCOPE_SEEDS))
-        if relations or scope:
-            if scope:
+        grounding = set(keys) == set(map(str, design_consensus.GROUNDING_SEEDS))
+        if relations or scope or grounding:
+            if scope or grounding:
                 from formacad.inspect import design_scope as reviewer
             else:
                 from formacad.inspect import design_relations as reviewer
 
             models, vocab, policy = design_consensus.load(
-                checkpoint, relations=relations, scope=scope
+                checkpoint,
+                **({"grounding": True} if grounding else dict(relations=relations, scope=scope)),
             )
-            schema = design_text.RELATION_SCHEMA
+            schema = design_text.GROUNDING_SCHEMA if grounding else design_text.RELATION_SCHEMA
         else:
             models, vocab, policy = design_consensus.load(checkpoint, bindings=bindings)
             reviewer = design_binding_review if bindings else design_consensus
@@ -70,7 +72,7 @@ def generate(request, checkpoint):
             sentence,
             limit=design_text.INFERENCE_LIMIT,
             clauses=True,
-            bindings=bindings or relations or scope,
+            bindings=bindings or relations or scope or grounding,
         )
         predictions = [design_text.predict(model, vocab, [raw])[0] for model in models]
         final = reviewer.decide(
@@ -85,6 +87,7 @@ def generate(request, checkpoint):
             design_text.CLAUSE_SCHEMA,
             design_text.BINDING_SCHEMA,
             design_text.RELATION_SCHEMA,
+            design_text.GROUNDING_SCHEMA,
         ):
             raise ValueError("use a complete calibrated checkpoint directory")
         vocab = meta["vocab"]
@@ -208,7 +211,7 @@ def main(argv=None):
     parser.add_argument(
         "--weights",
         type=Path,
-        help="Trusted local v1/v2 checkpoint or v3/v4/v5 calibrated directory",
+        help="Trusted local v1/v2 checkpoint or v3/v4/v5/v6 calibrated directory",
     )
     parser.add_argument("--output", required=True, type=Path, help="Fresh private output directory")
     args = parser.parse_args(argv)

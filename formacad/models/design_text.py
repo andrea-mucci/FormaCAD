@@ -27,6 +27,7 @@ ASSEMBLY_SCHEMA = "formacad.text-graph.v2"
 CLAUSE_SCHEMA = "formacad.text-graph.v3"
 BINDING_SCHEMA = "formacad.text-graph.v4"
 RELATION_SCHEMA = "formacad.text-graph.v5"
+GROUNDING_SCHEMA = "formacad.text-graph.v6"
 ISSUES = ("complete", "omission", "unsupported", "conflict")
 OWNERS = (*ASSEMBLY_OPS, "floor", "flange", "fit", "ignore")
 DIRECTIONS = (None, "clockwise", "counterclockwise")
@@ -61,9 +62,7 @@ class Request:
     numbers: tuple[str, ...]
 
 
-def parse(text: str, *, limit=MAX_LEN, clauses=False, bindings=False) -> Request:
-    if not isinstance(text, str) or not text.strip() or len(text) > 2048:
-        raise ValueError("provide a nonempty, short request")
+def _normalize(text, *, clauses, bindings):
     if bindings:
         # Keep the minus in +/-0.02 out of the signed numeric literal.
         text = re.sub(r"\+ */ *-", "±", text)
@@ -71,8 +70,14 @@ def parse(text: str, *, limit=MAX_LEN, clauses=False, bindings=False) -> Request
         # Keep drawing rows distinct. Reuse an existing delimiter so that
         # multi-line and semicolon-delimited drawings have identical tokens.
         text = re.sub(r"[\r\n]+", ";", text.strip())
+    return text.lower().replace("−", "-")
+
+
+def parse(text: str, *, limit=MAX_LEN, clauses=False, bindings=False) -> Request:
+    if not isinstance(text, str) or not text.strip() or len(text) > 2048:
+        raise ValueError("provide a nonempty, short request")
     tokens, positions, numbers = [], [], []
-    for word in LEX.findall(text.lower().replace("−", "-")):
+    for word in LEX.findall(_normalize(text, clauses=clauses, bindings=bindings)):
         if NUMBER.fullmatch(word):
             if len(word) > 15:
                 raise ValueError("number too long")
@@ -125,6 +130,63 @@ class RelationOutput(NamedTuple):
     issue: torch.Tensor
 
 
+class GroundedOutput(NamedTuple):
+    operations: torch.Tensor
+    roles: torch.Tensor
+    ask: torch.Tensor
+    missing: torch.Tensor
+    direction: torch.Tensor
+    basis: torch.Tensor
+    owner: torch.Tensor
+    issue: torch.Tensor
+    endpoints: torch.Tensor
+
+
+def align_phrases(sentence, request, phrases):
+    """Align literal evidence to inclusive token endpoints, including its own number.
+
+    Offsets are measured in the same normalized stream used at inference. Reject
+    partial tokens, repeated substrings and numeric-only or multi-value labels.
+    """
+    normalized = _normalize(sentence, clauses=True, bindings=True)
+    words = list(LEX.finditer(normalized))
+    starts = {m.start(): i for i, m in enumerate(words)}
+    ends = {m.end(): i for i, m in enumerate(words)}
+    result = {}
+    for field, literal in phrases.items():
+        phrase = _normalize(literal, clauses=True, bindings=True)
+        begin = normalized.find(phrase)
+        end = begin + len(phrase)
+        if (
+            field not in ASSEMBLY_FIELDS
+            or not phrase
+            or begin not in starts
+            or end not in ends
+            or normalized.find(phrase, begin + 1) != -1
+        ):
+            raise ValueError("unmatched or ambiguous support phrase")
+        a, b = starts[begin], ends[end]
+        if a == b or sum(a <= pos <= b for pos in request.positions) != 1:
+            raise ValueError("expected one labelled quantity per phrase")
+        result[field] = (a, b)
+    return result
+
+
+def support_spans(request, endpoints):
+    """Read each field's start and end independently, with no target graph.
+
+    A pair in reverse order, padding or spanning multiple values gives no
+    evidence. These estimates never override a refusal or fill a missing field.
+    """
+    if endpoints.shape != (len(request.tokens), len(ASSEMBLY_FIELDS), 2):
+        raise ValueError("unexpected evidence shape")
+    result = {}
+    for field, (a, b) in zip(ASSEMBLY_FIELDS, endpoints.argmax(dim=0).tolist(), strict=True):
+        if a < b and sum(a <= pos <= b for pos in request.positions) == 1:
+            result[field] = (a, b)
+    return result
+
+
 def owner_targets(ops, roles):
     """Only for labelled training examples. A wall has a different owner by family."""
     owners = {key: op for op in ops for key in ASSEMBLY_OPERANDS[op]}
@@ -163,12 +225,15 @@ def component_probs(ops, roles, owner):
 class Designer(nn.Module):
     """Bidirectional encoder with local word order and independent operation queries."""
 
-    def __init__(self, size, *, extended=False, bindings=False, relations=False):
+    def __init__(self, size, *, extended=False, bindings=False, relations=False, grounding=False):
         super().__init__()
         if bindings and not extended:
             raise ValueError("binding queries require assembly roles")
         if relations and not bindings:
             raise ValueError("component ownership requires binding queries")
+        if grounding and not relations:
+            raise ValueError("phrase supervision requires component ownership")
+        self.grounding = grounding
         self.relations = relations
         self.bindings = bindings
         self.extended = extended
@@ -204,6 +269,8 @@ class Designer(nn.Module):
         if relations:
             self.owner = nn.Linear(width, len(OWNERS))
             self.issue = nn.Linear(width, len(ISSUES))
+        if grounding:
+            self.evidence = nn.Linear(width, 2 * len(ASSEMBLY_FIELDS))
 
     def forward(self, tokens):
         x = self.embedding(tokens)
@@ -225,9 +292,13 @@ class Designer(nn.Module):
                 self.basis(out[:, end + 2]),
             )
         if self.relations:
-            return RelationOutput(
+            result = RelationOutput(
                 *result, self.owner(out[:, q.size(1) :]), self.issue(out[:, end + 3])
             )
+        if self.grounding:
+            scores = self.evidence(out[:, q.size(1) :]).unflatten(-1, (-1, 2))
+            scores = scores.masked_fill(tokens.eq(0)[:, :, None, None], -1e9)
+            return GroundedOutput(*result, scores)
         return result
 
 
@@ -244,14 +315,21 @@ def restore(path):
         or len(set(vocab)) != len(vocab)
     ):
         raise ValueError("unexpected training vocabulary")
-    if record.get("schema") in (ASSEMBLY_SCHEMA, CLAUSE_SCHEMA, BINDING_SCHEMA, RELATION_SCHEMA):
+    if record.get("schema") in (
+        ASSEMBLY_SCHEMA,
+        CLAUSE_SCHEMA,
+        BINDING_SCHEMA,
+        RELATION_SCHEMA,
+        GROUNDING_SCHEMA,
+    ):
         return checkpoint.restore_record(
             record,
             lambda: Designer(
                 len(vocab),
                 extended=True,
-                bindings=record["schema"] in (BINDING_SCHEMA, RELATION_SCHEMA),
-                relations=record["schema"] == RELATION_SCHEMA,
+                bindings=record["schema"] in (BINDING_SCHEMA, RELATION_SCHEMA, GROUNDING_SCHEMA),
+                relations=record["schema"] in (RELATION_SCHEMA, GROUNDING_SCHEMA),
+                grounding=record["schema"] == GROUNDING_SCHEMA,
             ),
             schema=record["schema"],
             fields=ASSEMBLY_FIELDS,
@@ -377,7 +455,7 @@ def decode(
 def predictions(model, requests, output, *, owners=True, issues=True):
     """Decode a cached forward pass, optionally disabling one new readout."""
     bindings = [None] * len(requests)
-    if isinstance(output, (BindingOutput, RelationOutput)):
+    if isinstance(output, (BindingOutput, RelationOutput, GroundedOutput)):
         bindings = zip(
             output.missing.softmax(-1),
             output.direction.softmax(-1),
@@ -395,10 +473,10 @@ def predictions(model, requests, output, *, owners=True, issues=True):
             output.ask.sigmoid().tolist(),
             bindings,
             output.owner
-            if owners and isinstance(output, RelationOutput)
+            if owners and isinstance(output, (RelationOutput, GroundedOutput))
             else [None] * len(requests),
             output.issue.softmax(-1)
-            if issues and isinstance(output, RelationOutput)
+            if issues and isinstance(output, (RelationOutput, GroundedOutput))
             else [None] * len(requests),
             strict=True,
         )

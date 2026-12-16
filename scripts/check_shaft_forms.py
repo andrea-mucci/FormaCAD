@@ -18,9 +18,9 @@ LABELS = {
 }
 
 
-def forms():
+def forms(source=design_references):
     """Only the insertion label changes across versions of a drawing."""
-    for r in design_references.records():
+    for r in source.records():
         p = r["target"]
         if not p or r["family"] != "shaft":
             continue
@@ -38,8 +38,13 @@ def forms():
             yield assembly_benchmark.Case("supplied", "shaft", key, text, target)
 
 
-def run(previous, models):
-    panel = list(forms())
+def run(previous, models, *, grounding=False):
+    if grounding:
+        from formacad.eval import design_attribution
+
+        panel = list(forms(design_attribution))
+    else:
+        panel = list(forms())
     requests = dialogue_benchmark.queries(panel, bindings=True)
     rows = [
         {"parser": [design_benchmark.grade(design_controls.parse(q, extended=True), case.target)]}
@@ -47,7 +52,7 @@ def run(previous, models):
     ]
     outputs = {}
     for flag, folder in ((False, previous), (True, models)):
-        size = check_familiar._apply(panel, rows, folder, current=flag)
+        size = check_familiar._apply(panel, rows, folder, current=flag, grounding=grounding)
         vocab = private_io.read_unique(folder / "release.json")["vocab"]
         if len(vocab) != size:
             raise ValueError("unexpected vocabulary size")
@@ -73,7 +78,10 @@ if __name__ == "__main__":
     private_io.disable_crash_dumps()
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--grounding", action="store_true", help="Gen-70 and Gen-71 on the new shaft drawings"
+    )
     parser.add_argument("previous", type=Path)
     parser.add_argument("models", type=Path)
     args = parser.parse_args()
-    print(json.dumps(run(args.previous, args.models)))
+    print(json.dumps(run(args.previous, args.models, grounding=args.grounding)))

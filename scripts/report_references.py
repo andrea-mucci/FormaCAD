@@ -6,24 +6,30 @@ from pathlib import Path
 from formacad.data import private_io
 from scripts import check_dialogue, check_familiar
 
-LABELS = {
-    "constant": "Fixed graph",
-    "nearest": "Nearest graph",
-    "transfer": "Aligned",
-    "directed": "Aligned + direction",
-    "converted": "Aligned + direction + fit",
-    "parser": "Label parser",
-    "previous": "Gen-69 raw",
-    "previous_review": "Gen-69 review",
-    "previous_consensus": "Gen-69 vote",
-    "updated_guard": "Gen-69 with new reviewer",
-    "no_owner": "Gen-70 without owner",
-    "no_issue": "Gen-70 without issue",
-    "network": "Gen-70 raw",
-    "review": "Gen-70 review",
-    "legacy_guard": "Gen-70 with old reviewer",
-    "consensus": "Gen-70 vote",
-}
+
+def _labels(old, new, *, substitutions):
+    return {
+        "constant": "Fixed graph",
+        "nearest": "Nearest graph",
+        "transfer": "Aligned",
+        "directed": "Aligned + direction",
+        "converted": "Aligned + direction + fit",
+        "parser": "Label parser",
+        "previous": old + " raw",
+        "previous_review": old + " review",
+        "previous_consensus": old + " vote",
+        **({"updated_guard": old + " with new reviewer"} if substitutions else {}),
+        "no_owner": new + " without owner",
+        "no_issue": new + " without issue",
+        "network": new + " raw",
+        "review": new + " review",
+        **({"legacy_guard": new + " with old reviewer"} if substitutions else {}),
+        "consensus": new + " vote",
+    }
+
+
+LABELS = _labels("Gen-69", "Gen-70", substitutions=True)
+GROUNDING_LABELS = _labels("Gen-70", "Gen-71", substitutions=False)
 
 
 def table(header, rows):
@@ -44,9 +50,16 @@ def interval(item):
     return f"{100 * item['delta']:+.2f} [{100 * low:+.2f}, {100 * high:+.2f}]"
 
 
-def render(stats, summary, supplemental):
+def render(stats, summary, supplemental=None, *, grounding=False):
+    old, new = ("Gen-70", "Gen-71") if grounding else ("Gen-69", "Gen-70")
+    labels = GROUNDING_LABELS if grounding else LABELS
     older, newer = stats["vocab"]
-    if set(stats["complete"]["arms"]) != set(LABELS) or supplemental["vocab"] != [older, newer]:
+    if set(stats["complete"]["arms"]) != set(labels):
+        raise ValueError("inconsistent comparison")
+    if grounding:
+        if supplemental is not None:
+            raise ValueError("unexpected supplemental evidence")
+    elif not supplemental or supplemental["vocab"] != [older, newer]:
         raise ValueError("inconsistent comparison")
     unknown = f"Unknown {older} / {newer}"
 
@@ -54,14 +67,35 @@ def render(stats, summary, supplemental):
         s = summary[k]
         return f"{s['prior_unknown'] / s['prior_tokens']:.2%} / {s['unknown'] / s['tokens']:.2%}"
 
+    if grounding:
+        reviewer_note = "Both votes use the same rule reviewer. "
+        matched = dict(
+            before_omission="Before ambiguity",
+            ask_omission="Ambiguous",
+            before_conflict="Before conflict",
+            ask_conflict="Conflict",
+            before_unsupported="Before change",
+            ask_unsupported="Unsupported",
+        )
+    else:
+        reviewer_note = (
+            "Reviewer substitutions keep the weights, vocabulary and confidence threshold fixed. "
+        )
+        matched = dict(
+            ask_omission="Omission",
+            ask_conflict="Conflict",
+            ask_unsupported="Unsupported",
+            omitted_quantity="Quantity removed",
+            explicit_length="Explicit insertion",
+            ambiguous_length="Unclear length",
+        )
     yield "## Results by method"
     yield (
         "Each cell gives **correct / attempted (incorrect drafts)**. A complete request needs "
         "the exact graph. Withholding is correct on a negative. Raw and individual review "
-        "pool three seeds, while each vote returns one decision. Reviewer substitutions "
-        "keep the weights, vocabulary and confidence threshold fixed. "
-        f"Unknown-token rates use {older} entries for Gen-69 and {newer} for Gen-70. "
-        "The six deterministic controls use the Gen-70 input stream without learning a vocabulary."
+        "pool three seeds, while each vote returns one decision. "
+        f"{reviewer_note}Unknown-token rates use {older} entries for {old} and {newer} for {new}. "
+        f"The six deterministic controls use the {new} input stream without learning a vocabulary."
     )
     for title, groups in [
         (
@@ -75,23 +109,14 @@ def render(stats, summary, supplemental):
                 negative="Negative",
             ),
         ),
-        (
-            "Matched changes",
-            dict(
-                ask_omission="Omission",
-                ask_conflict="Conflict",
-                ask_unsupported="Unsupported",
-                omitted_quantity="Quantity removed",
-                explicit_length="Explicit insertion",
-                ambiguous_length="Unclear length",
-            ),
-        ),
+        ("Matched changes", matched),
         (
             "Exposed development requests",
             dict(
                 shaft_dialogue="Shafts 67",
                 shaft_components="Shafts 68",
                 shaft_pairs="Shafts 69",
+                **({"shaft_references": "Shafts 70"} if grounding else {}),
                 dev_complete="All complete",
                 dev_negative="All negatives",
             ),
@@ -99,43 +124,36 @@ def render(stats, summary, supplemental):
     ]:
         yield "### " + title
         rows = [[unknown, *map(rate, groups)]]
-        for arm, label in LABELS.items():
+        for arm, label in labels.items():
             rows.append([label, *[count(summary[k]["arms"][arm]) for k in groups]])
         yield table(["Method", *groups.values()], rows)
     yield "### Replication and paired changes"
-    yield (
+    comparisons = {
+        "network-previous": "Raw change",
+        "consensus-previous_consensus": "Voted change",
+    }
+    note = (
         "The first two count columns give correct decisions by seed. Changes are percentage "
-        "points with paired 95% intervals. The last two columns replace the old reviewer "
-        "with the new one on the same three predictions at that generation’s threshold."
+        "points with paired 95% intervals."
     )
+    if not grounding:
+        note += (
+            " The last two columns replace the old reviewer with the new one on the same "
+            "three predictions at that generation’s threshold."
+        )
+        comparisons["updated_guard-previous_consensus"] = "Reviewer on 69"
+        comparisons["consensus-legacy_guard"] = "Reviewer on 70"
+    yield note
     rows = []
     for key in ("plate", "ring", "planter", "shaft", "complete", "negative"):
         results = summary[key]
         seeds = [
             ", ".join(map(str, results["arms"][arm]["by_seed"])) for arm in ("previous", "network")
         ]
-        changes = [
-            interval(results["comparisons"][k])
-            for k in (
-                "network-previous",
-                "consensus-previous_consensus",
-                "updated_guard-previous_consensus",
-                "consensus-legacy_guard",
-            )
-        ]
+        changes = [interval(results["comparisons"][k]) for k in comparisons]
         rows.append([key.capitalize(), rate(key), results["attempts"], *seeds, *changes])
     yield table(
-        [
-            "Group",
-            unknown,
-            "Requests",
-            "Gen-69 raw",
-            "Gen-70 raw",
-            "Raw change",
-            "Voted change",
-            "Reviewer on 69",
-            "Reviewer on 70",
-        ],
+        ["Group", unknown, "Requests", old + " raw", new + " raw", *comparisons.values()],
         rows,
     )
     yield "### Component swaps and requests for clarification"
@@ -157,7 +175,7 @@ def render(stats, summary, supplemental):
             rate("ask_omission"),
         ]
     ]
-    for arm, label in LABELS.items():
+    for arm, label in labels.items():
         cells = [label]
         for family in ("shaft", "planter"):
             item = stats["twins"][family][arm]
@@ -180,20 +198,26 @@ def render(stats, summary, supplemental):
         ],
         rows,
     )
-    yield "### Familiar vocabulary diagnostic"
-    yield (
-        f"Vocabulary {older} / {newer}, both 0% unknown. Each pair keeps the quantities "
-        "unchanged. A paired success needs both an exact design and rejection of the "
-        "unsupported alteration. These requests are separate from the primary comparison."
-    )
-    rows = []
-    for arm, label in LABELS.items():
-        if arm in check_familiar.ARMS:
-            item = supplemental["groups"]["all"][arm]
-            rows.append(
-                [label, count(item), f"{item['unsafe']}/{item['n']}", f"{item['both']}/{item['n']}"]
-            )
-    yield table(["Method", "Complete", "Wrong on unsupported", "Both correct"], rows)
+    if not grounding:
+        yield "### Familiar vocabulary diagnostic"
+        yield (
+            f"Vocabulary {older} / {newer}, both 0% unknown. Each pair keeps the quantities "
+            "unchanged. A paired success needs both an exact design and rejection of the "
+            "unsupported alteration. These requests are separate from the primary comparison."
+        )
+        rows = []
+        for arm, label in labels.items():
+            if arm in check_familiar.ARMS:
+                item = supplemental["groups"]["all"][arm]
+                rows.append(
+                    [
+                        label,
+                        count(item),
+                        f"{item['unsafe']}/{item['n']}",
+                        f"{item['both']}/{item['n']}",
+                    ]
+                )
+        yield table(["Method", "Complete", "Wrong on unsupported", "Both correct"], rows)
     yield "### Review risk and coverage"
     yield (
         "Conditional error divides all incorrect drafts by all returned drafts. A dash means "
@@ -240,21 +264,26 @@ def render(stats, summary, supplemental):
         "are in millimetres, angles in degrees and counts unitless. Clearance is diametral "
         "for shaft and ring assemblies and radial for saucers."
     )
-    yield check_dialogue.dimension_tables(stats, scope=True)
+    yield check_dialogue.dimension_tables(stats, scope=not grounding, grounding=grounding)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "models", "root"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--grounding", action="store_true", help="Gen-71 matched quantities")
     args = parser.parse_args()
     private_io.disable_crash_dumps()
-    stats, summary = check_dialogue.recount(args.root, args.previous, args.models, scope=True)
-    extra = private_io.read_unique(args.root / "familiar-summary.json")
-    rows = private_io.read_unique(args.root / "familiar-evidence.json")
-    if check_familiar.totals(rows) != extra["groups"]:
-        raise ValueError("inconsistent supplemental counts")
-    print("\n\n".join(render(stats, summary, extra)))
+    stats, summary = check_dialogue.recount(
+        args.root, args.previous, args.models, scope=not args.grounding, grounding=args.grounding
+    )
+    extra = None
+    if not args.grounding:
+        extra = private_io.read_unique(args.root / "familiar-summary.json")
+        rows = private_io.read_unique(args.root / "familiar-evidence.json")
+        if check_familiar.totals(rows) != extra["groups"]:
+            raise ValueError("inconsistent supplemental counts")
+    print("\n\n".join(render(stats, summary, extra, grounding=args.grounding)))
 
 
 if __name__ == "__main__":

@@ -74,8 +74,12 @@ def _protocol(panel, previous, models, root):
 
 
 @torch.inference_mode()
-def _apply(panel, rows, folder, *, current):
-    options = dict(scope=current, relations=not current)
+def _apply(panel, rows, folder, *, current, grounding=False):
+    options = (
+        dict(grounding=current, scope=not current)
+        if grounding
+        else dict(scope=current, relations=not current)
+    )
     models, vocab, locked = consensus.load(folder, **options)
     policy = {k: locked[k] for k in ("votes", "threshold")}
     requests = study.queries(panel, bindings=True)
@@ -88,9 +92,12 @@ def _apply(panel, rows, folder, *, current):
     raw = "network" if current else "previous"
     old = "legacy_guard" if current else "previous_consensus"
     new = "consensus" if current else "updated_guard"
+    guards = ((old, design_relations), (new, design_scope))
+    if grounding:
+        guards = (("consensus" if current else "previous_consensus", design_scope),)
     for case, row, q, trio in zip(panel, rows, requests, drafts, strict=True):
         row[raw] = [bench.grade(p, case.target) for p in trio]
-        for name, guard in ((old, design_relations), (new, design_scope)):
+        for name, guard in guards:
             decision = guard.decide(q, trio, vocab, **policy)
             row[name] = [bench.grade(decision, case.target)]
     return len(vocab)
