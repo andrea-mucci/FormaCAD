@@ -1,4 +1,4 @@
-# Independent audit status through Gen-69
+# Independent audit status through Gen-70
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,20 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-70 project assessment pending independent review
+
+[Gen-70 report](GEN70.md) · [Shaft measurements](TEXT_DESIGN.md#when-a-bushing-length-is-unclear) · [Writer study](WRITER_EVALUATION.md). **No new finding is closed.** Claude’s last independent review covered Gen-61 at `47ff98e`. Of the original 16 findings, seven remain resolved within their stated scope (03, 04, 05, 06, 11, 13, 15), five partly addressed (07, 08, 12, 14, 16) and four open (01, 02, 09, 10). Gen-70 failed promotion.
+
+**F-01 and F-02 open.** Training expanded to 420,000 synthetic texts with the same 15 legal programs and a separate scan branch. The vote returned 12/192 exact drafts, up from 7/192 (494 entries at 3.85% unknown, 517 at 3.59%). All gains came from plates. Both votes withheld all 96 new shafts (494 at 4.01%, 517 at 3.71%). With the correct labels and measurements supplied in a fixed order after scoring, the new vote got all 96 right under either explicit label (517 at 0% unknown). This diagnostic reuses the answers.
+
+**F-10 open.** The new vote withheld every matched negative (192 requests, 517 at 3.87% unknown) and 180 valid requests (192 requests, 517 at 3.59%). At zero unknown tokens in both vocabularies, raw unsupported returns rose from 50 to 55 of 144 attempts (494 to 517 entries). A hand-written veto blocked the one unsupported vote that would otherwise have passed on this separate panel. Raw models still guessed on every ambiguous structured form (494 and 517 entries, 0% unknown). Manual review remains essential.
+
+**F-12 partly addressed. F-13 retained.** A separate recount covered 113,568 decisions on 4,056 synthetic requests. The main comparison keeps 120 groups together and the training seeds fixed. No independent volunteer results or physical measurements are available. With supplied measurements all 192 new designs and 192 linked revisions built. The STEP inspection rejected all 96 stale shaft assemblies. CAD inspection and language accuracy are reported separately.
+
+**F-14 partly addressed. F-17–F-19 preserved in scope.** Ten local review commands reached 58 package modules and zero evaluation imports. The synthetic training release shared no exact prompt or full graph with the primary or familiar-word panels. Restricted checkpoint loading, local verification and STEP reopening remain in place. The temporary worker generated synthetic training data from allowlisted source. Existing weights and private material stayed local.
+
+**Scan and operations.** The Gen-64 recount and CPU replay matched the retained reports. F-09, F-21, F-36 and F-44 stay open. Rule 9 remains untested. F-46 remains open with a CPU package peak of 100 °C despite thermal pauses. The system profile stayed unchanged. All other dispositions carry forward.
 
 ## Gen-69 project assessment pending independent review
 

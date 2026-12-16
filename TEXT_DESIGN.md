@@ -1,12 +1,12 @@
 # Design and revise a CAD draft from text
 
-Gen-69 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. Three additional predictions identify a missing field, the direction of a spiral and the convention used to state a clearance. Gen-69 also predicts which component owns a quantity and whether a request looks complete, contradictory, unsupported or incomplete. The compiler supplies the relationships and the solids.
+Gen-70 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. Three additional predictions identify a missing field, the direction of a spiral and the convention used to state a clearance. Since Gen-69 the model also predicts which component owns a quantity and whether a request looks complete, contradictory, unsupported or incomplete. The compiler supplies the relationships and the solids.
 
 ## Run locally with a trusted private model directory
 
-Use the repository's pinned CPU environment and run from the project root. For Gen-69 set `WEIGHTS` to the absolute path of the verified **directory** containing `6900.pt`, `6901.pt`, `6902.pt` and their matching `review.json`. Gen-68 uses seeds 6800 through 6802. Gen-67 uses seeds 6700 through 6702. A single v3, v4 or v5 checkpoint cannot issue a design. The CLI checks the three checkpoint hashes, seeds, training fingerprints and vocabularies. Use only a trusted local directory. Local hashes alone cannot authenticate a third party's files.
+Use the repository's pinned CPU environment and run from the project root. For Gen-70 set `WEIGHTS` to the absolute path of the verified **directory** containing `7000.pt`, `7001.pt`, `7002.pt` and their matching `review.json`. Gen-69 uses seeds 6900 through 6902. Gen-68 uses seeds 6800 through 6802. Gen-67 uses seeds 6700 through 6702. A single v3, v4 or v5 checkpoint cannot issue a design. The CLI checks the three checkpoint hashes, seeds, training fingerprints and vocabularies. Use only a trusted local directory. Local hashes alone cannot authenticate a third party's files.
 
-For [Gen-66](GEN66.md) or earlier text models, pass the trusted individual checkpoint path. The earlier checkpoints retain their original encoding and review policies. The repository excludes weights, prompts from people and saved study data. See the [training and calibration instructions](GEN69.md) for reproduction.
+For [Gen-66](GEN66.md) or earlier text models, pass the trusted individual checkpoint path. The earlier checkpoints retain their original encoding and review policies. The repository excludes weights, prompts from people and saved study data. See the [training and calibration instructions](GEN70.md) for reproduction.
 
 ```bash
 umask 077
@@ -38,17 +38,17 @@ For the specified dimensions, the seat bore should change from 48.6 to 52.6 mm. 
 
 ## Request patterns
 
-Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. Gen-69 uses 494 vocabulary entries, including three special symbols. Gen-68 uses 457 and Gen-67 uses 446. All three preserve drawing rows by treating each line break as a semicolon. Gen-66 uses 383 entries and discards line breaks. Requests must fit in 192 tokens and 2,048 characters. A longer request is rejected in full.
+Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. Gen-70 uses 517 vocabulary entries, including three special symbols. Gen-69 uses 494, Gen-68 uses 457 and Gen-67 uses 446. All four preserve drawing rows by treating each line break as a semicolon. Gen-66 uses 383 entries and discards line breaks. Requests must fit in 192 tokens and 2,048 characters. A longer request is rejected in full.
 
-Gen-69 requires three independent encoders to agree on the entire operation list and every copied number. The reviewers check quantities, conflicting labels, feature requests and some negations. A veto or disagreement can produce a clarification even on a complete request. Resubmit a complete specification with one labelled value per line. Each request is independent.
+Gen-70 requires three independent encoders to agree on the entire operation list and every copied number. The reviewers check quantities, conflicting labels, feature requests and some negations. A veto or disagreement can produce a clarification even on a complete request. Resubmit a complete specification with one labelled value per line. Each request is independent.
 
-For seats and bushings, specify **diametral** clearance. For a saucer, give the **radial** gap on one side. A mismatch can change a clearance by a factor of two. Some explicit conflicts trigger a clarification. Always check the interpreted convention. Give twists as signed degrees, positive counterclockwise as seen from above when moving from bottom to top. Gen-68 and Gen-69 can also interpret a positive magnitude accompanied by “clockwise” or “counterclockwise” viewed from above, from bottom to top. A conflicting sign or direction should trigger a question.
+For seats and bushings, specify **diametral** clearance. For a saucer, give the **radial** gap on one side. A mismatch can change a clearance by a factor of two. Some explicit conflicts trigger a clarification. Always check the interpreted convention. Give twists as signed degrees, positive counterclockwise as seen from above when moving from bottom to top. Gen-68 through Gen-70 can also interpret a positive magnitude accompanied by “clockwise” or “counterclockwise” viewed from above, from bottom to top. A conflicting sign or direction should trigger a question.
 
-**Reading a fit.** Gen-68 and Gen-69 can convert an explicitly labelled per-side gap on a ring or shaft into the design's diameter difference. For instance, a radial clearance of 0.3 mm means a diametral gap of 0.6 mm. For saucers the graph stores a radial value, so a 4 mm diametral gap means 2 mm on either side. Give the fit and the tolerance in separate clauses. Both `±0.05 mm` and `+/-0.05 mm` are read as a symmetric tolerance when labelled as such. Explicitly identify which part each dimension describes. If the program asks for a particular missing field, check the question against the drawing and resubmit a complete specification. The selected field can be wrong.
+**Reading a fit.** Gen-68 through Gen-70 can convert an explicitly labelled per-side gap on a ring or shaft into the design's diameter difference. For instance, a radial clearance of 0.3 mm means a diametral gap of 0.6 mm. For saucers the graph stores a radial value, so a 4 mm diametral gap means 2 mm on either side. Give the fit and the tolerance in separate clauses. Both `±0.05 mm` and `+/-0.05 mm` are read as a symmetric tolerance when labelled as such. Explicitly identify which part each dimension describes. If the program asks for a particular missing field, check the question against the drawing and resubmit a complete specification. The selected field can be wrong.
 
 **Component dimensions**
 
-Name both components even if their wall thicknesses are equal. Give the bushing wall separately from the housing wall. Give axial barrel length separately from flange thickness. On a planter, identify both the side wall and floor. Gen-69 checks each of these competing thicknesses against a distinct labelled value. A wrong assignment, a missing unit or two competing labels in the same clause may withhold the draft. Unsupported geometry and contradictory requests can produce different clarification messages. Check the message against the original request.
+Name both components even if their wall thicknesses are equal. Give the bushing wall separately from the housing wall. Give axial barrel length separately from flange thickness. On a planter, identify both the side wall and floor. Gen-69 and Gen-70 check each of these competing thicknesses against a distinct labelled value. A wrong assignment, a missing unit or two competing labels in the same clause may withhold the draft. Unsupported geometry and contradictory requests can produce different clarification messages. Check the message against the original request.
 
 **Opposed flanged bushings**
 
@@ -63,13 +63,25 @@ python -m formacad design --graph "$WORK/shaft/draft/graph.json" \
   --set diameter=28 --set span=82 --set height=17 --output "$WORK/shaft-revised"
 ```
 
-**Mounting plate**
+### When a bushing length is unclear
+
+A flanged bushing has two lengths a reader might call its length. In the example above the barrel extends 16 mm inside the housing and the flange adds 3 mm outside. Calling the part “16 mm long” could change the insertion by 3 mm. Gen-70 separately checks the housing length and the insertion. Keep the rest of the request and write these as three separate lines.
+
+~~~text
+Housing length 70 mm
+Barrel length 16 mm
+Flange thickness 3 mm
+~~~
+
+If you mean the entire bushing measures 16 mm including a 3 mm flange, use a 13 mm barrel. The reviewer will not perform this subtraction on ambiguous input. If you see a question, resubmit the whole request. The command keeps no conversational state.
+
+### Mounting plate
 
 > Create a mounting plate. Length 120 mm, width 80 mm, thickness 12 mm, add corner through holes, hole diameter 6 mm, inset 12 mm, cut a central circular pocket, pocket diameter 22 mm, pocket depth 3 mm.
 
 Length is X and width is Y. The optional corner pattern is fixed at four through holes with a common inset from both edges. The optional circular pocket is centred on the top face. Changing length preserves the inset. In the graph, `bore` controls the holes and `diameter` controls the pocket.
 
-**Spiral planter with a saucer**
+### Spiral planter with a saucer
 
 > Design a cylindrical planter. Outer diameter 110 mm, height 150 mm, wall 3 mm, floor 6 mm. Add spiral relief, 12 ribs, total twist +90 deg. Add drain holes, 7 drains, drain diameter 6 mm. Include a matching saucer, radial clearance 2 mm.
 

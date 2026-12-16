@@ -257,3 +257,26 @@ class RelationWriters(unittest.TestCase):
             json.loads(output.getvalue()),
             dict(status="awaiting four completed forms", writers=3, requests=3),
         )
+
+
+class ScopeWriterTests(unittest.TestCase):
+    def test_scope_keeps_the_four_writer_minimum_and_private_output(self):
+        rows = [(str(i), "withheld prose", None) for i in range(3)]
+        output = io.StringIO()
+        with (
+            patch("sys.argv", ["score", "--scope", "hidden", str(OLD), str(NEW)]),
+            patch.object(scorer.private_io, "disable_crash_dumps"),
+            patch.object(scorer.os, "umask"),
+            patch.object(scorer.torch, "set_num_threads"),
+            patch.object(scorer.design_writers, "load", return_value=rows),
+            patch.object(scorer.private_io, "read_unique") as read,
+            patch.object(scorer, "score", wraps=scorer.score) as score,
+            contextlib.redirect_stdout(output),
+        ):
+            scorer.main()
+        score.assert_called_once_with(rows, OLD, NEW, scope=True)
+        read.assert_not_called()
+        self.assertEqual(
+            json.loads(output.getvalue()),
+            dict(status="awaiting four completed forms", writers=3, requests=3),
+        )

@@ -6,6 +6,8 @@ A person should be able to describe an object, answer questions about missing re
 
 ## Where the current system stops
 
+[Gen-70](GEN70.md) keeps the Gen-69 network and expands the synthetic training set to 420,000 requests. Its separate reviewer checks which length belongs to the housing and which describes the inserted part of each bushing. It also checks for some unsupported feature locations and additional components. It can withhold an entire graph. It cannot change a predicted number, supply a missing dimension or infer arbitrary relationships. Two experiments swap just the reviewer while keeping the checkpoint, vocabulary and decision threshold fixed. The text and scan branches remain separate.
+
 [Gen-69](GEN69.md) learns which component owns a measurement. It reweights competing fields within the predicted family and separately predicts whether the request contains an omission, a contradiction or an unsupported feature. Three encoders must still agree. The independent reviewer requires distinct evidence for both shaft walls or for a planter’s side and floor. These decisions cover the same 15 programs. Scan reconstruction remains separate.
 
 [Gen-68](GEN68.md) keeps the 15 legal programs and adds three learned queries for missing dimensions, spiral direction and clearance convention. The program still copies supplied numbers. Decimal arithmetic applies the selected sign and factor of two. A separate reviewer checks the values against local labels and can veto a draft. The three models must agree on every operation and source value. These changes do not teach new geometry or connect the scan and text encoders.

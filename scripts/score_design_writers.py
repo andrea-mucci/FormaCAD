@@ -261,7 +261,12 @@ def main():
     os.umask(0o077)
     torch.set_num_threads(1)
     try:
-        options = dict(scope=args.scope, relations=args.relations, bindings=args.bindings)
+        if args.scope:
+            options = dict(scope=True)
+        elif args.relations:
+            options = dict(relations=True)
+        else:
+            options = dict(bindings=args.bindings)
         data = score(design_writers.load(args.study), args.previous, args.models, **options)
     except Exception:
         parser.exit(1, "Evaluation withheld. Check the private forms and calibrated models.\n")

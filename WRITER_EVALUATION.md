@@ -84,3 +84,14 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 ```
 
 Here `previous_consensus` means Gen-68. The paired change is Gen-69 minus Gen-68. Both use three votes. Two additional retrieval controls read direction alone and direction plus fit convention. This comparison still requires at least four completed forms for reporting. Reusing the same forms makes results paired across versions. It supplies no new independent writers.
+
+### Compare Gen-69 and Gen-70
+
+Use the same local-only study and consent conditions. Point `GEN69` and `GEN70` at verified calibrated directories with the release, three v5 checkpoints, training records and review policy for each generation.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers --scope "$STUDY" "$GEN69" "$GEN70"
+```
+
+The paired change compares the Gen-70 vote with the Gen-69 vote on the same requests. Both require agreement across three models. The minimum of four complete forms still applies. Synthetic challenge cases never contribute to the writer count. Do not copy any response, study manifest or model directory to a training worker or Git.

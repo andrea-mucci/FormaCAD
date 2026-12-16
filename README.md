@@ -1,12 +1,18 @@
 # FormaCAD
 
+**[Gen-70 results and reproduction](GEN70.md)** · [Design from text](TEXT_DESIGN.md) · [Edit a shaft assembly](MECHANISM.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Gen-70 returned **12 correct drafts on 192 new synthetic requests**, up from seven (494 vocabulary entries at 3.85% unknown tokens, 517 at 3.59%). All five gains came from plates. It withheld all 96 new shaft requests (517 at 3.71%) and all 192 requests needing clarification (517 at 3.87%). Gen-70 failed its promotion criteria. Keep Gen-67 as a research reference and inspect every draft.
+
+With all nine measurements explicitly labelled in a [structured form](GEN70.md#the-same-shafts-with-explicit-field-labels), Gen-70 returned the same 96 shaft designs correctly and withheld all 96 ambiguous variations (517 entries, 0% unknown). The reviewer supplied the ambiguity check. Use [separate dimension lines](TEXT_DESIGN.md#when-a-bushing-length-is-unclear) for an experimental shaft draft.
+
+## Earlier results
+
 **[Gen-69 results and reproduction](GEN69.md)** · [Design from text](TEXT_DESIGN.md) · [Edit a shaft assembly](MECHANISM.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Gen-69 learns which component each measurement describes. On new synthetic shaft requests, raw exact graphs rose from 204/288 to 262/288 (457 and 494 vocabulary entries, both 0.95% unknown tokens). The three-model vote forwarded 12/96 correct shaft drafts, up from 10. Across all four families it returned **33/192 correct drafts, down from 53** (457 entries at 1.39% unknown, 494 at 1.33%). It withheld all 192 requests requiring clarification (494 entries, 1.31% unknown). Gen-69 failed its promotion criteria. Keep Gen-67 as a reference and review every draft manually.
 
 The [shaft inspection test](GEN69.md#shaft-verification) caught all 96 stale STEP assemblies after a linked wall edit, even though each housing kept the correct outside diameter.
-
-## Earlier results
 
 **[Gen-68 results and reproduction](GEN68.md)** · [Design from text](TEXT_DESIGN.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
