@@ -48,6 +48,19 @@ class AmendmentStudy(unittest.TestCase):
                 [self.fresh[0], replace(self.fresh[1], text="7 mm"), *self.fresh[2:]], panel
             )
 
+    def test_review_reasons_only_count_exact_complete_drafts(self):
+        row = dict(
+            raw=[dict(reason="draft", exact=True), dict(reason="clarify", exact=False)],
+            checked=[dict(reason="unknown"), dict(reason="clarify")],
+        )
+        results = amendments.complete_reasons([row] * 384, self.fresh, "raw", "checked")
+        self.assertEqual(set(results), {"ordinary", "retained", "corrected"})
+        for group in results.values():
+            self.assertEqual(group["raw"], {"draft": 64, "clarify": 64})
+            self.assertEqual(group["reviewed_exact"], {"unknown": 64})
+        with self.assertRaises(ValueError):
+            amendments.complete_reasons([row], self.fresh, "raw", "checked")
+
     def test_omissions_keep_both_types_in_denominator(self):
         ask = design_text.Proposal(None, "clarify")
         rows = []

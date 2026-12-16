@@ -1,12 +1,14 @@
 # FormaCAD
 
-**[Gen-71 results and reproduction](GEN71.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
+**[Gen-72 results and reproduction](GEN72.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
-Gen-71 learned to highlight phrases that support shaft measurements. On 192 new synthetic requests, raw exact graphs rose from 117/576 to 159/576 across three seeds (517 vocabulary entries at 4.42% unknown tokens, 540 at 4.04%). **Both votes returned the same seven plates.** Neither returned a shaft on 96 complete requests (517 at 3.63%, 540 at 3.41%). Both withheld all 192 matched negatives (517 at 6.11%, 540 at 5.56%). Gen-71 failed promotion. Keep Gen-67 as a research reference and inspect every draft.
+**Gen-72 failed promotion.** Training with explicit corrections raised exact raw graphs on corrected wording from 0 to 22 out of 192 attempts across three seeds (540 vocabulary entries at 3.75% unknown tokens, 604 at 2.57%). On the full set of 192 complete synthetic requests, exact votes fell from five to two (540 at 3.26%, 604 at 2.28%). Both versions withheld all 192 negatives (540 at 4.62%, 604 at 2.96%). Keep Gen-67 as a research reference and inspect every draft.
 
-For an experimental shaft, use [one labelled measurement per line](TEXT_DESIGN.md#when-a-bushing-length-is-unclear). When supplied with all nine target measurements, Gen-71 returned 96/96 correct assemblies for either explicit insertion label and asked on 96/96 ambiguous forms (540 entries, 0% unknown). The [phrase study](GEN71.md#can-a-reader-trace-a-dimension-to-its-source) explains why highlighted words still need checking.
+The most reliable shaft input tested uses [one labelled measurement per line](TEXT_DESIGN.md#when-a-bushing-length-is-unclear). With supplied measurements both models returned 96/96 exact shaft assemblies for either explicit insertion label (540 and 604 entries at 0% unknown). The [edit checks](MECHANISM.md) explain why a new tolerance can leave nominal STEP geometry unchanged.
 
 ## Earlier results
+
+[Gen-71 phrase supervision and matched quantities](GEN71.md)
 
 **[Gen-70 results and reproduction](GEN70.md)** · [Design from text](TEXT_DESIGN.md) · [Edit a shaft assembly](MECHANISM.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 

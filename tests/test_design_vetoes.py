@@ -179,3 +179,26 @@ class VetoAccounting(unittest.TestCase):
         self.assertEqual(earlier["omission"], groups["ambiguous"])
         with self.assertRaises(ValueError):
             check_vetoes.measure(cases[:-2], queries[:-2], trios[:-2], vocab, **options)
+
+
+class WordReplay(unittest.TestCase):
+    def test_only_aggregate_counts_leave_reviewer(self):
+        sentence = "Zorblax. " + WORDS
+        q = text.parse(sentence, bindings=True, limit=192)
+        vocabulary = text.vocabulary([text.parse(WORDS, bindings=True, limit=192)])
+        policy = dict(votes=3, threshold=0.8)
+        case = Case("exposed", "shaft", "complete", sentence, SHAFT)
+        grade = check_vetoes.design_benchmark.grade
+        raw = [DRAFT] * 3
+        vote = design_scope.decide(q, raw, vocabulary, **policy)
+        self.assertEqual(vote.reason, "unfamiliar-language")
+        row = dict(network=[grade(p, SHAFT) for p in raw], consensus=[grade(vote, SHAFT)])
+        result = check_vetoes.word_check([case], [q], [row], vocabulary, policy, previous=False)
+        stats = result["groups"]["exposed_shaft_complete"]
+        self.assertEqual(stats["locked_correct"], 0)
+        self.assertEqual(stats["admitted_correct"], 1)
+        self.assertNotIn("zorblax", json.dumps(result).lower())
+        self.assertNotIn("draft", json.dumps(result).lower())
+        row["consensus"] = [grade(DRAFT, SHAFT)]
+        with self.assertRaisesRegex(ValueError, "locked vote"):
+            check_vetoes.word_check([case], [q], [row], vocabulary, policy, previous=False)

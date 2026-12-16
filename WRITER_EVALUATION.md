@@ -106,3 +106,14 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 ```
 
 Both votes use the same reviewer. The vocabularies and calibrated thresholds may differ. The writer study evaluates draft correctness and refusal. It has no annotation of where each phrase begins and ends. Keep the forms, text, hashes and individual reports off the worker and out of Git.
+
+### Compare Gen-71 and Gen-72
+
+Use one frozen collection of independent returns and the calibrated model directories. Keep project-author feedback in a separate private collection. Use fresh form codes for new volunteers. A project contributor who has already seen examples cannot count towards the four independent writers.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers --amendments "$STUDY" "$GEN71" "$GEN72"
+```
+
+The scorer counts requests over the 192-token limit as failures. Preserve the submitted wording. Do not truncate a response, ask for a shorter version after seeing a score, or copy text into training. Report only aggregate results from a sufficiently large independent set.

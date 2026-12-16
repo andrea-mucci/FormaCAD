@@ -172,6 +172,21 @@ def votes_and_language(rows, queries, cases, arm, vocabulary):
     )
 
 
+def complete_reasons(rows, cases, raw, reviewed):
+    """Count first individual review outcomes for exact drafts, separate from votes."""
+    results = {}
+    for i, (row, case) in enumerate(zip(rows, cases, strict=True)):
+        if case.target is None:
+            continue
+        kind = panel.metadata(i // 2)["kind"]
+        group = results.setdefault(kind, dict(raw=Counter(), reviewed_exact=Counter()))
+        for proposal, decision in zip(row[raw], row[reviewed], strict=True):
+            group["raw"][proposal["reason"]] += 1
+            if proposal["exact"]:
+                group["reviewed_exact"][decision["reason"]] += 1
+    return results
+
+
 def run(previous, models, control, root):
     cases = study.panel(amendments=True)
     if study.freeze(cases, models, previous, amendments=True) != study.read(root / "protocol.json"):
@@ -220,6 +235,8 @@ def run(previous, models, control, root):
         if arm != "control":
             name = "consensus" if arm == "network" else "previous_consensus"
             result[arm].update(votes_and_language(rows, queries, cases, name, words))
+            review = "review" if arm == "network" else "previous_review"
+            result[arm]["complete_reasons"] = complete_reasons(rows, cases, arm, review)
     result["review_effects"] = check_phrases.review_effects(rows, cases, policy)
     return result
 

@@ -2,7 +2,7 @@
 
 The [text design command](TEXT_DESIGN.md) can produce a four-part draft with a shaft, a tubular housing and two opposing flanged bushings. An optional fifth part is a sleeve spacer between the bushing tips. The graph holds nine editable dimensions. The CAD compiler supplies the relationships and the assembled positions. All five parts share the Z axis. The housing and shaft are centred at Z = 0.
 
-When writing a request, label the **bushing barrel length** separately from the housing length and flange thickness. In the graph this insertion is called `height`. For example, increasing each insertion by 1 mm shortens a fitted spacer by 2 mm. Gen-70 and Gen-71 have a review rule for unqualified bushing lengths. Use the [Gen-71 shaft review sheet](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) to check which measurements each model picked. Review the [example and convention](TEXT_DESIGN.md#when-a-bushing-length-is-unclear).
+When writing a request, label the **bushing barrel length** separately from the housing length and flange thickness. In the graph this insertion is called `height`. For example, increasing each insertion by 1 mm shortens a fitted spacer by 2 mm. Gen-70 through Gen-72 have a review rule for unqualified bushing lengths. Use the [shaft review sheet](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) to check which measurements each model picked. Review the [example and convention](TEXT_DESIGN.md#when-a-bushing-length-is-unclear).
 
 | Input in mm | Meaning | Example |
 |---|---|---:|
@@ -15,6 +15,8 @@ When writing a request, label the **bushing barrel length** separately from the 
 | `shell` | Radial housing wall | 6 |
 | `clearance` | Diametral gap at each cylindrical fit | 0.4 |
 | `tolerance` | Symmetric allowance on each mating diameter | 0.05 |
+
+**When a specification changes.** Compare the old and new graph as well as the rebuilt solids. A change to nominal diameter, barrel length or clearance changes geometry. A tolerance-only change can leave every nominal STEP solid identical while changing the minimum and maximum allowable gap. Compare the recorded fit limits for that case. The [revision check](scripts/check_shaft_revisions.py) tests both situations.
 
 With these inputs the bushing bore is 20.4 mm and the barrel outside diameter is 28.4 mm. The flange projects radially by half the barrel wall. The housing bore is 28.8 mm. Both cylindrical fits allow a 0.3–0.5 mm diametral gap at the stated limits. The spacer shares the barrel diameters and fills the 34 mm between the two inner ends.
 

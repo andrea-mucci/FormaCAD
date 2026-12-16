@@ -204,6 +204,65 @@ def run(previous, models, root=None):
     return result
 
 
+def word_check(cases, requests, records, vocab, policy, *, previous):
+    """Post-study replay, admitting unknown words to the reviewer only.
+
+    The encoder's vocabulary, original raw graphs, vote and every other
+    guard stay fixed. Never expose a graph from the relaxed review.
+    """
+    from scripts.check_dialogue import unpack
+
+    words = set(vocab)
+    raw, final = ("previous", "previous_consensus") if previous else ("network", "consensus")
+    groups = defaultdict(Counter)
+    for case, q, row in zip(cases, requests, records, strict=True):
+        drafts = [unpack(r, case.target) for r in row[raw]]
+        if len(drafts) != 3:
+            raise ValueError("incomplete raw trio")
+        base = design_scope.decide(q, drafts, words, **policy)
+        if row[final] != [design_benchmark.grade(base, case.target)]:
+            raise ValueError("unreproducible locked vote")
+        alternative = design_scope.decide(q, drafts, words.union(q.tokens), **policy)
+        if base.program is not None and alternative != base:
+            raise ValueError("word diagnostic changed a locked draft")
+        labels = ["complete"] if case.target else ["negative"]
+        if case.family == "shaft":
+            labels.append("shaft_" + labels[0])
+        if case.split == "fresh":
+            from formacad.eval import design_revisions
+
+            meta = design_revisions.metadata(groups["fresh_all"]["requests"] // 2)
+            labels.append(meta["kind" if case.target else "negative"])
+        prefix = "fresh_" if case.split == "fresh" else "exposed_"
+        for label in ["all", *labels]:
+            c = groups[prefix + label]
+            c.update(
+                requests=1, tokens=len(q.tokens), unknown=sum(t not in words for t in q.tokens)
+            )
+            for name, result in (("locked", base), ("admitted", alternative)):
+                c[name + "_correct"] += int(bool(result.program and result.program == case.target))
+                c[name + "_wrong"] += int(bool(result.program and result.program != case.target))
+    return dict(vocabulary=len(vocab), groups=dict(groups))
+
+
+def vocabulary_replay(previous, models, root):
+    """Use only previously recorded proposals. No new fitting or inference."""
+    cases = study.panel(amendments=True)
+    records = study.read(root / "evidence.json")
+    if study.freeze(cases, models, previous, amendments=True) != study.read(root / "protocol.json"):
+        raise ValueError("primary experiment changed")
+    if study.read(root / "review.json") != study.read(models / "review.json"):
+        raise ValueError("expected the locked primary policy")
+    queries = study.queries(cases, bindings=True)
+    result = {}
+    for generation, folder in (("gen71", previous), ("gen72", models)):
+        prior = generation == "gen71"
+        _, vocab, saved = consensus.load(folder, grounding=prior, amendments=not prior)
+        policy = {k: saved[k] for k in ("votes", "threshold")}
+        result[generation] = word_check(cases, queries, records, vocab, policy, previous=prior)
+    return result
+
+
 if __name__ == "__main__":
     private_io.disable_crash_dumps()
     torch.set_num_threads(1)
@@ -211,5 +270,11 @@ if __name__ == "__main__":
     parser.add_argument("previous", type=Path)
     parser.add_argument("models", type=Path)
     parser.add_argument("--root", type=Path, help="verify against the locked benchmark directory")
+    parser.add_argument(
+        "--vocabulary-only", action="store_true", help="post-study word veto replay"
+    )
     args = parser.parse_args()
-    print(json.dumps(run(args.previous, args.models, args.root), allow_nan=False))
+    if args.vocabulary_only and args.root is None:
+        parser.error("--vocabulary-only requires --root")
+    diagnostic = vocabulary_replay if args.vocabulary_only else run
+    print(json.dumps(diagnostic(args.previous, args.models, args.root), allow_nan=False))

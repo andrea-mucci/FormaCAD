@@ -1,12 +1,12 @@
 # Design and revise a CAD draft from text
 
-Gen-71 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. Three additional predictions identify a missing field, the direction of a spiral and the convention used to state a clearance. Since Gen-69 the model also predicts which component owns a quantity and whether a request looks complete, contradictory, unsupported or incomplete. The compiler supplies the relationships and the solids.
+Gen-72 is a research prototype for **dimensioned English requests**. It accepts a small construction language. Each output requires inspection. No scan or reference model is required. The model predicts feature choices, a clarification decision and the role of each number. Three additional predictions identify a missing field, the direction of a spiral and the convention used to state a clearance. Since Gen-69 the model also predicts which component owns a quantity and whether a request looks complete, contradictory, unsupported or incomplete. The compiler supplies the relationships and the solids.
 
 ## Run locally with a trusted private model directory
 
-Use the repository's pinned CPU environment and run from the project root. For Gen-71 set `WEIGHTS` to the absolute path of the verified **directory** containing `7100.pt`, `7101.pt`, `7102.pt` and their matching `review.json`. Gen-70 uses seeds 7000 through 7002. Gen-69 uses seeds 6900 through 6902. Gen-68 uses seeds 6800 through 6802. Gen-67 uses seeds 6700 through 6702. A single v3, v4, v5 or v6 checkpoint cannot issue a design. The CLI checks the three checkpoint hashes, seeds, training fingerprints and vocabularies. Use only a trusted local directory. Local hashes alone cannot authenticate a third party's files.
+Use the repository's pinned CPU environment and run from the project root. For Gen-72 set `WEIGHTS` to the absolute path of the verified **directory** containing `7200.pt`, `7201.pt`, `7202.pt` and their matching `review.json`. Use the three main checkpoints with phrase supervision. The matched controls cannot vote. Gen-71 uses seeds 7100 through 7102. Gen-70 uses seeds 7000 through 7002. Gen-69 uses seeds 6900 through 6902. Gen-68 uses seeds 6800 through 6802. Gen-67 uses seeds 6700 through 6702. A single v3, v4, v5 or v6 checkpoint cannot issue a design. The CLI checks the three checkpoint hashes, seeds, training fingerprints and vocabularies. Use only a trusted local directory. Local hashes alone cannot authenticate a third party's files.
 
-For [Gen-66](GEN66.md) or earlier text models, pass the trusted individual checkpoint path. The earlier checkpoints retain their original encoding and review policies. The repository excludes weights, prompts from people and saved study data. See the [training and calibration instructions](GEN71.md) for reproduction.
+For [Gen-66](GEN66.md) or earlier text models, pass the trusted individual checkpoint path. The earlier checkpoints retain their original encoding and review policies. The repository excludes weights, prompts from people and saved study data. See the [training and calibration instructions](GEN72.md) for reproduction.
 
 ```bash
 umask 077
@@ -36,15 +36,21 @@ python -m formacad design --graph "$WORK/original/draft/graph.json" \
 
 For the specified dimensions, the seat bore should change from 48.6 to 52.6 mm. The graph derives a minimum diametral gap of 0.5 mm and a maximum of 0.7 mm from the two symmetric tolerances. This describes ideal concentric surfaces. Confirm the application’s required limits, materials and manufacturing process independently. A positive computed gap alone does not establish suitability.
 
+## Correcting a dimension
+
+Gen-72 was trained on corrections that leave the former number in the sentence. Review still checks the entire set of quantities, so a request with two values for the same field can be withheld even if a model chose the correct number. For a new request, give only the current value for each field. For a known draft, edit the saved graph and inspect the resulting dimensions. The text command does not retain previous turns.
+
+If a value was withdrawn without a replacement, leave it unresolved. The model may ask a generic question or misidentify the missing field. Confirm the original drawing before continuing. Never take the highlighted phrase as authorization to use an obsolete value.
+
 ## Request patterns
 
-Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. Gen-71 uses 540 vocabulary entries, including three special symbols. Gen-70 uses 517, Gen-69 uses 494, Gen-68 uses 457 and Gen-67 uses 446. All five preserve drawing rows by treating each line break as a semicolon. Gen-66 uses 383 entries and discards line breaks. Requests must fit in 192 tokens and 2,048 characters. A longer request is rejected in full.
+Use signed numbers immediately followed by `mm`, `cm` or `deg` as applicable. Give unqualified integers for counts. Include each quantity once. Use simple sentences or comma-separated clauses. Gen-72 uses 604 vocabulary entries, including three special symbols. Gen-71 uses 540. Gen-70 uses 517, Gen-69 uses 494, Gen-68 uses 457 and Gen-67 uses 446. All six preserve drawing rows by treating each line break as a semicolon. Gen-66 uses 383 entries and discards line breaks. Requests must fit in 192 tokens and 2,048 characters. A longer request is rejected in full.
 
-Gen-71 requires three independent encoders to agree on the entire operation list and every copied number. The reviewers check quantities, conflicting labels, feature requests and some negations. A veto or disagreement can produce a clarification even on a complete request. Resubmit a complete specification with one labelled value per line. Each request is independent.
+Gen-72 requires three independent encoders to agree on the entire operation list and every copied number. The reviewers check quantities, conflicting labels, feature requests and some negations. A veto or disagreement can produce a clarification even on a complete request. Resubmit a complete specification with one labelled value per line. Each request is independent.
 
-For seats and bushings, specify **diametral** clearance. For a saucer, give the **radial** gap on one side. A mismatch can change a clearance by a factor of two. Some explicit conflicts trigger a clarification. Always check the interpreted convention. Give twists as signed degrees, positive counterclockwise as seen from above when moving from bottom to top. Gen-68 through Gen-71 can also interpret a positive magnitude accompanied by “clockwise” or “counterclockwise” viewed from above, from bottom to top. A conflicting sign or direction should trigger a question.
+For seats and bushings, specify **diametral** clearance. For a saucer, give the **radial** gap on one side. A mismatch can change a clearance by a factor of two. Some explicit conflicts trigger a clarification. Always check the interpreted convention. Give twists as signed degrees, positive counterclockwise as seen from above when moving from bottom to top. Gen-68 through Gen-72 can also interpret a positive magnitude accompanied by “clockwise” or “counterclockwise” viewed from above, from bottom to top. A conflicting sign or direction should trigger a question.
 
-**Reading a fit.** Gen-68 through Gen-71 can convert an explicitly labelled per-side gap on a ring or shaft into the design's diameter difference. For instance, a radial clearance of 0.3 mm means a diametral gap of 0.6 mm. For saucers the graph stores a radial value, so a 4 mm diametral gap means 2 mm on either side. Give the fit and the tolerance in separate clauses. Both `±0.05 mm` and `+/-0.05 mm` are read as a symmetric tolerance when labelled as such. Explicitly identify which part each dimension describes. If the program asks for a particular missing field, check the question against the drawing and resubmit a complete specification. The selected field can be wrong.
+**Reading a fit.** Gen-68 through Gen-72 can convert an explicitly labelled per-side gap on a ring or shaft into the design's diameter difference. For instance, a radial clearance of 0.3 mm means a diametral gap of 0.6 mm. For saucers the graph stores a radial value, so a 4 mm diametral gap means 2 mm on either side. Give the fit and the tolerance in separate clauses. Both `±0.05 mm` and `+/-0.05 mm` are read as a symmetric tolerance when labelled as such. Explicitly identify which part each dimension describes. If the program asks for a particular missing field, check the question against the drawing and resubmit a complete specification. The selected field can be wrong.
 
 **Component dimensions**
 
@@ -77,7 +83,7 @@ If you mean the entire bushing measures 16 mm including a 3 mm flange, use a 13 
 
 ### Inspect the phrases behind a shaft request
 
-Save your shaft request in `$WORK/shaft.txt`. With a trusted Gen-71 directory you can generate a private, offline review sheet.
+Save your shaft request in `$WORK/shaft.txt`. With a trusted Gen-71 or Gen-72 directory you can generate a private, offline review sheet.
 
 ```bash
 python -m scripts.inspect_phrases "$WORK/shaft.txt" "$WEIGHTS" "$WORK/inspection"

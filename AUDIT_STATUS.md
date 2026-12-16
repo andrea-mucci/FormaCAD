@@ -1,4 +1,4 @@
-# Independent audit status through Gen-71
+# Independent audit status through Gen-72
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,20 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-72 project assessment pending independent review
+
+[Gen-72 report](GEN72.md) · [Revision diagnostics](scripts/check_amendments.py) · [Review checks](scripts/check_vetoes.py) · [Independent writing study](WRITER_EVALUATION.md). **No new closure.** The last independent audit from Claude covers Gen-61 at `47ff98e`. Within the original 16 findings, seven remain resolved in scope (03, 04, 05, 06, 11, 13, 15), five partly addressed (07, 08, 12, 14, 16) and four open (01, 02, 09, 10). Gen-72 passed two of ten promotion tests. Retain Gen-67 as a research reference.
+
+**F-01 and F-02 open.** The 612,000 synthetic prompts still teach a separate text branch with 15 legal programs. On fresh complete descriptions raw exact recovery fell from 324/576 to 213/576 and voted returns fell from 5/192 to 2/192 (540 entries at 3.26% unknown tokens, 604 at 2.28%). On 96 complete shafts the votes fell from one to zero (540 at 2.42%, 604 at 1.54%). Both generations returned all 96 shafts when given all values in fixed labelled fields (540 and 604 at 0% unknown). No independent human score is available.
+
+**F-10 open.** On explicit replacements, raw exact graphs increased from 0/192 to 22/192, with zero voted drafts in both generations (540 at 3.75%, 604 at 2.57%). Wrong raw drafts on negatives fell from 67/576 to 25/576 (540 at 4.62%, 604 at 2.96%). Neither vote asked for the right missing field on any of 48 withdrawals (540 at 5.63%, 604 at 2.82%). Disabling insertion, fit or both recovered no extra correct votes. Suppressing the word check in a separate post-study replay would admit an incorrect Gen-72 vote on 1,590 development negatives (604 at 2.34%). No weaker checks were deployed.
+
+**F-12 partly addressed. F-13 retained.** Recounted 125,424 decisions on 4,824 prompts. The paired loss comparison now uses three seeds. Adding phrase supervision raised exact raw graphs from 144/576 to 213/576 (604 at 2.28% unknown) but increased wrong raw negatives from 12/576 to 25/576 (604 at 2.96%). One seed supplied 56 of the 69 extra exact drafts. Intervals still hold seeds fixed within one synthetic panel. With supplied measurements all 192 target drawings and linked revisions built. The shaft STEP check rejected all 88 stale geometry edits. Eight tolerance-only edits left the nominal solids unchanged and required checking fit metadata.
+
+**F-14 partly addressed. F-17–F-19 preserved in scope.** The ten local review commands reached 58 package modules and zero evaluation imports. Training and evaluation had no exact text or full-target overlap. Private material, earlier weights and evaluation manifests stayed local. Each new checkpoint was checked locally. The independent study is separate from project-author feedback and training.
+
+**Scan and operations.** Gen-64 CPU replay and recount matched the retained reports. F-09, F-21, F-36 and F-44 stay open. Rule 9 remains untested. F-46 remains open with a CPU package peak of 100 °C despite thermal pauses. The system profile stayed unchanged. Other dispositions carry forward.
 
 ## Gen-71 project assessment pending independent review
 
