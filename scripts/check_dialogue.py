@@ -1,4 +1,4 @@
-"""Recount Gen-67 through Gen-69 evidence and review decisions without inference or CAD."""
+"""Recount Gen-67 through Gen-70 evidence and review decisions without inference or CAD."""
 
 import argparse
 import json
@@ -104,7 +104,17 @@ def _check_vote(reviewer, request, vocab, raw, individual, consensus, policy):
 
 
 def _review(
-    case, row, arms, prior, vocab, policy, *, bindings=False, relations=False, prior_policy=None
+    case,
+    row,
+    arms,
+    prior,
+    vocab,
+    policy,
+    *,
+    bindings=False,
+    relations=False,
+    scope=False,
+    prior_policy=None,
 ):
     from formacad.inspect import design_consensus
 
@@ -119,13 +129,27 @@ def _review(
     if bindings:
         from formacad.inspect import design_binding_review
 
-        if relations:
-            from formacad.inspect import design_relations as reviewer
+        from formacad.inspect import design_relations
+
+        if scope:
+            from formacad.inspect import design_scope as reviewer
+
+            prior_reviewer = design_relations
+            # Reproduce both fixed-threshold reviewer substitutions.
+            for guard, request, predictions, vocabulary, params, arm in (
+                (reviewer, old, "previous", prior, prior_policy, "updated_guard"),
+                (prior_reviewer, new, "network", vocab, policy, "legacy_guard"),
+            ):
+                decision = guard.decide(request, decoded[predictions], vocabulary, **params)
+                if decoded[arm] != [decision]:
+                    raise ValueError("review substitution disagreement")
+        elif relations:
+            prior_reviewer, reviewer = design_binding_review, design_relations
         else:
-            reviewer = design_binding_review
+            prior_reviewer, reviewer = design_consensus, design_binding_review
 
         _check_vote(
-            design_binding_review if relations else design_consensus,
+            prior_reviewer,
             old,
             prior,
             decoded["previous"],
@@ -270,9 +294,11 @@ def policy_curve(pairs):
     return curve
 
 
-def _omissions(fresh, arms, *, relations=False):
+def _omissions(fresh, arms, *, relations=False, scope=False):
     """A refusal earns targeted credit only for the precise missing field."""
-    if relations:
+    if scope:
+        from formacad.eval import design_references as design_components
+    elif relations:
         from formacad.eval import design_pairs as design_components
     else:
         from formacad.eval import design_components
@@ -314,16 +340,19 @@ def _omissions(fresh, arms, *, relations=False):
     return totals
 
 
-def _twins(fresh, arms):
+def _twins(fresh, arms, *, scope=False):
     """Both target graphs and both exchanged values must follow the labels."""
-    from formacad.eval import design_pairs
+    if scope:
+        from formacad.eval import design_references as challenge
+    else:
+        from formacad.eval import design_pairs as challenge
 
     complete = fresh[::2]
     stats = {}
     for family, other in (("shaft", "shell"), ("planter", "floor")):
         swaps = [
             (complete[a], complete[b])
-            for a, b in design_pairs.swaps()
+            for a, b in challenge.swaps()
             if complete[a][0].family == family
         ]
         expected = 48 if family == "shaft" else 24
@@ -348,15 +377,24 @@ def _twins(fresh, arms):
     return stats
 
 
-def recount(root, previous, models, *, bindings=False, relations=False):
+def recount(root, previous, models, *, bindings=False, relations=False, scope=False):
     from scripts import dialogue_benchmark as study
 
     read = private_io.read_unique
+    relations = relations or scope
     bindings = bindings or relations
-    options = dict(bindings=bindings, relations=relations)
+    options = dict(bindings=bindings, relations=relations, scope=scope)
     cases = list(study.panel(**options))
-    boundary = 3288 if relations else 2904 if bindings else 2520
-    arms = study.RELATION_ARMS if relations else study.BINDING_ARMS if bindings else study.ARMS
+    boundary = 3672 if scope else 3288 if relations else 2904 if bindings else 2520
+    arms = (
+        study.SCOPE_ARMS
+        if scope
+        else study.RELATION_ARMS
+        if relations
+        else study.BINDING_ARMS
+        if bindings
+        else study.ARMS
+    )
     if len(cases) != boundary + 384 or any(
         (c.split == "fresh") != (i >= boundary) for i, c in enumerate(cases)
     ):
@@ -378,7 +416,7 @@ def recount(root, previous, models, *, bindings=False, relations=False):
         # load() verifies review.json against the three earlier checkpoint
         # digests, schemas and seeds, without performing model inference.
         _, prior_words, locked = (
-            design_consensus.load(previous, bindings=True)
+            design_consensus.load(previous, bindings=not scope, relations=scope)
             if relations
             else design_consensus.load(previous)
         )
@@ -389,6 +427,8 @@ def recount(root, previous, models, *, bindings=False, relations=False):
         baseline = root / "controls.json"
         _check(read(root / "controls.sha256"), study.digest(baseline), "control digest mismatch")
         current = {"network", "review", "consensus", "no_owner", "no_issue"}
+        if scope:
+            current.add("legacy_guard")
         for row, original in zip(rows, read(baseline), strict=True):
             _check(
                 {k: v for k, v in row.items() if k not in current},
@@ -413,9 +453,9 @@ def recount(root, previous, models, *, bindings=False, relations=False):
     _check(summary, study.summarize(cases, rows, **options), "summary mismatch")
     stats = _fresh(fresh, arms, summary)
     if bindings:
-        stats["omissions"] = _omissions(fresh, arms, relations=relations)
+        stats["omissions"] = _omissions(fresh, arms, relations=relations, scope=scope)
     if relations:
-        stats["twins"] = _twins(fresh, arms)
+        stats["twins"] = _twins(fresh, arms, scope=scope)
         stats["gates"] = {
             "raw_per_family": all(
                 min(summary[f]["arms"]["network"]["by_seed"]) >= 0.9 * summary[f]["attempts"]
@@ -433,7 +473,12 @@ def recount(root, previous, models, *, bindings=False, relations=False):
             **{
                 "gain_" + k: summary[k]["arms"]["consensus"]["exact"]
                 > summary[k]["arms"]["previous_consensus"]["exact"]
-                for k in ("shaft_dialogue", "shaft_components", "shaft")
+                for k in (
+                    "shaft_dialogue",
+                    "shaft_components",
+                    "shaft",
+                    *(["shaft_pairs"] if scope else []),
+                )
             },
         }
     stats["development_curve"] = policy_curve(development)
@@ -442,17 +487,18 @@ def recount(root, previous, models, *, bindings=False, relations=False):
     return stats, summary
 
 
-def dimension_tables(stats, *, bindings=False, relations=False):
+def dimension_tables(stats, *, bindings=False, relations=False, scope=False):
     """Markdown field tables over fresh complete requests only."""
-    if relations:
-        raw = {**_METHODS, "previous": "Gen-68", "network": "Gen-69"}
+    if relations or scope:
+        old, new = ("Gen-69", "Gen-70") if scope else ("Gen-68", "Gen-69")
+        raw = {**_METHODS, "previous": old, "network": new}
         votes = {
             "transfer": _METHODS["transfer"],
             "directed": "Direction retrieval",
             "converted": "Fit + direction retrieval",
             "parser": _METHODS["parser"],
-            "previous_consensus": "Gen-68 vote",
-            "consensus": "Gen-69 vote",
+            "previous_consensus": old + " vote",
+            "consensus": new + " vote",
         }
         return "\n\n".join(
             (
@@ -501,6 +547,7 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--dimensions", action="store_true", help="print verified field tables")
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--scope", action="store_true", help="audit the Gen-70 reference study")
     version.add_argument(
         "--relations", action="store_true", help="audit the Gen-69 component study"
     )
@@ -508,10 +555,15 @@ def main():
     args = parser.parse_args()
     private_io.disable_crash_dumps()
     stats, _ = recount(
-        args.root, args.previous, args.models, bindings=args.bindings, relations=args.relations
+        args.root,
+        args.previous,
+        args.models,
+        bindings=args.bindings,
+        relations=args.relations,
+        scope=args.scope,
     )
     print(
-        dimension_tables(stats, bindings=args.bindings, relations=args.relations)
+        dimension_tables(stats, bindings=args.bindings, relations=args.relations, scope=args.scope)
         if args.dimensions
         else json.dumps(stats, sort_keys=True)
     )

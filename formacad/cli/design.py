@@ -51,10 +51,16 @@ def generate(request, checkpoint):
         keys = private_io.read_unique(checkpoint / "review.json")["checkpoints"]
         bindings = set(keys) == set(map(str, design_consensus.BINDING_SEEDS))
         relations = set(keys) == set(map(str, design_consensus.RELATION_SEEDS))
-        if relations:
-            from formacad.inspect import design_relations as reviewer
+        scope = set(keys) == set(map(str, design_consensus.SCOPE_SEEDS))
+        if relations or scope:
+            if scope:
+                from formacad.inspect import design_scope as reviewer
+            else:
+                from formacad.inspect import design_relations as reviewer
 
-            models, vocab, policy = design_consensus.load(checkpoint, relations=True)
+            models, vocab, policy = design_consensus.load(
+                checkpoint, relations=relations, scope=scope
+            )
             schema = design_text.RELATION_SCHEMA
         else:
             models, vocab, policy = design_consensus.load(checkpoint, bindings=bindings)
@@ -64,7 +70,7 @@ def generate(request, checkpoint):
             sentence,
             limit=design_text.INFERENCE_LIMIT,
             clauses=True,
-            bindings=bindings or relations,
+            bindings=bindings or relations or scope,
         )
         predictions = [design_text.predict(model, vocab, [raw])[0] for model in models]
         final = reviewer.decide(
@@ -95,6 +101,11 @@ def generate(request, checkpoint):
         tokens=len(raw.tokens),
         confidence=proposal.confidence,
     )
+    if final.program is None and "shaft" in raw.tokens:
+        # Field names are shared across programs. Clarify "height" as insertion
+        # only when the user explicitly names both the shaft and its bushings.
+        if {"bush", "bushes", "bushing", "bushings"}.intersection(raw.tokens):
+            source["shaft_question"] = True
     return final, source
 
 
@@ -120,7 +131,24 @@ def save(program, source, output):
     return receipt
 
 
-def clarification(reason, unknown):
+def clarification(reason, unknown, *, shaft=False):
+    if shaft:
+        if reason in {"check-height", "check-span"}:
+            return (
+                "How far does each bushing extend inside the housing, excluding the flange? "
+                "Give the housing length separately, in mm or cm."
+            )
+        labels = {
+            "height": "bushing insertion depth inside the housing, excluding the flange",
+            "span": "housing length between its end faces",
+            "length": "overall shaft length",
+            "wall": "radial wall thickness of each bushing",
+            "shell": "radial wall thickness of the housing",
+            "flange": "axial thickness of each flange",
+        }
+        kind, _, key = reason.partition("-")
+        if kind in {"missing", "repeat"} and key in labels:
+            return f"What single value in mm or cm should I use for the {labels[key]}?"
     if reason in {"missing-ribs", "missing-drains"}:
         return f"How many {reason.removeprefix('missing-')} should I use? Give a whole number."
     if reason == "conflicting-instructions":
@@ -199,7 +227,11 @@ def main(argv=None):
                             approved=False,
                             decision="ask",
                             reason=proposal.reason,
-                            question=clarification(proposal.reason, record["unknown"]),
+                            question=clarification(
+                                proposal.reason,
+                                record["unknown"],
+                                shaft=record.get("shaft_question", False),
+                            ),
                             **language(record),
                         )
                     )

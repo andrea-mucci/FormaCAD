@@ -17,6 +17,7 @@ SEEDS = (6600, 6601, 6602)
 CLAUSE_SEEDS = (6700, 6701, 6702)
 BINDING_SEEDS = (6800, 6801, 6802)
 RELATION_SEEDS = (6900, 6901, 6902)
+SCOPE_SEEDS = (7000, 7001, 7002)
 OWNER_WEIGHT = 0.6
 ISSUE_WEIGHT = 0.5
 AUX_WEIGHTS = (0.5, 0.3, 0.3)
@@ -37,10 +38,15 @@ def targets(graph, missing, direction, basis):
     return 0, angle, gap
 
 
-def release(*, clauses=False, bindings=False, supervision=None, relations=False):
+def release(*, clauses=False, bindings=False, supervision=None, relations=False, scope=False):
     source = design_diverse
     labels = Counter()
-    if relations:
+    if scope:
+        from formacad.data import design_scope
+
+        source = design_scope
+        relations = bindings = True
+    elif relations:
         from formacad.data import design_relations
 
         source = design_relations
@@ -128,6 +134,8 @@ def release(*, clauses=False, bindings=False, supervision=None, relations=False)
         if len(unique) != len(examples) or len(complete) + counts["ask"] != len(examples):
             raise ValueError("duplicate training prompt or graph")
         receipt["clauses"] = True
+    if scope:
+        receipt["scope"] = True
     return examples, requests, receipt
 
 
@@ -194,13 +202,15 @@ def main():
         action.add_argument("--" + name, action="store_true")
     parser.add_argument("--temporary", action="store_true")
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--scope", action="store_true", help="Gen-70 component references")
     version.add_argument("--relations", action="store_true", help="Gen-69 component owners")
     version.add_argument("--bindings", action="store_true", help="Gen-68 paired release")
     version.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
     args = parser.parse_args()
     seeds = CLAUSE_SEEDS if args.clauses else SEEDS
+    args.relations |= args.scope
     if args.relations:
-        seeds = RELATION_SEEDS
+        seeds = SCOPE_SEEDS if args.scope else RELATION_SEEDS
         args.bindings = True
     elif args.bindings:
         seeds = BINDING_SEEDS
@@ -215,6 +225,7 @@ def main():
         bindings=args.bindings,
         supervision=supervision,
         relations=args.relations,
+        scope=args.scope,
     )
     print(
         {k: v for k, v in receipt.items() if k not in {"digest", "vocab"}},

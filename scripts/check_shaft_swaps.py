@@ -5,6 +5,7 @@ scratch directory so even a hard timeout leaves no exchange files behind.
 This tests drawing edits and the native checker, independently of text decoding.
 """
 
+import argparse
 from collections import Counter
 import json
 import math
@@ -86,13 +87,17 @@ def _worker(left, right, folder):
     )
 
 
-def shaft_twins():
+def shaft_twins(*, scope=False):
+    if scope:
+        from formacad.eval import design_references as challenge
+    else:
+        challenge = design_pairs
     drawings = {
         r["pair"]: r["target"]
-        for r in design_pairs.records()
+        for r in challenge.records()
         if r["family"] == "shaft" and r["target"] is not None
     }
-    pairs = [(i, j) for i, j in design_pairs.swaps() if i in drawings or j in drawings]
+    pairs = [(i, j) for i, j in challenge.swaps() if i in drawings or j in drawings]
     if len(drawings) != 96 or sorted(i for pair in pairs for i in pair) != sorted(drawings):
         raise ValueError("incomplete shaft twin panel")
     return [(drawings[i], drawings[j]) for i, j in pairs]
@@ -142,7 +147,10 @@ def benchmark(pairs):
 def main():
     os.umask(0o077)
     private_io.disable_crash_dumps()
-    result = benchmark(shaft_twins())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scope", action="store_true", help="use the Gen-70 reference panel")
+    args = parser.parse_args()
+    result = benchmark(shaft_twins(scope=args.scope))
     print(json.dumps(result, sort_keys=True))
     return int(result["failed"] > 0)
 
