@@ -95,3 +95,14 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 ```
 
 The paired change compares the Gen-70 vote with the Gen-69 vote on the same requests. Both require agreement across three models. The minimum of four complete forms still applies. Synthetic challenge cases never contribute to the writer count. Do not copy any response, study manifest or model directory to a training worker or Git.
+
+### Compare Gen-70 and Gen-71
+
+Use the same study directory, the verified Gen-70 directory and the calibrated Gen-71 directory. Keep the single-seed control out of the study. Use the same frozen returns for both systems and the existing four-writer reporting minimum. Each writer should receive only one previously unassigned form. Reusing an earlier form does not create another independent volunteer.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers --grounding "$STUDY" "$GEN70" "$GEN71"
+```
+
+Both votes use the same reviewer. The vocabularies and calibrated thresholds may differ. The writer study evaluates draft correctness and refusal. It has no annotation of where each phrase begins and ends. Keep the forms, text, hashes and individual reports off the worker and out of Git.

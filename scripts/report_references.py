@@ -70,8 +70,8 @@ def render(stats, summary, supplemental=None, *, grounding=False):
     if grounding:
         reviewer_note = "Both votes use the same rule reviewer. "
         matched = dict(
-            before_omission="Before ambiguity",
-            ask_omission="Ambiguous",
+            before_omission="Before withdrawal",
+            ask_omission="Withdrawn",
             before_conflict="Before conflict",
             ask_conflict="Conflict",
             before_unsupported="Before change",

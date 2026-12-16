@@ -2,7 +2,7 @@
 
 The [text design command](TEXT_DESIGN.md) can produce a four-part draft with a shaft, a tubular housing and two opposing flanged bushings. An optional fifth part is a sleeve spacer between the bushing tips. The graph holds nine editable dimensions. The CAD compiler supplies the relationships and the assembled positions. All five parts share the Z axis. The housing and shaft are centred at Z = 0.
 
-When writing a request, label the **bushing barrel length** separately from the housing length and flange thickness. In the graph this insertion is called `height`. For example, increasing each insertion by 1 mm shortens a fitted spacer by 2 mm. Gen-70 asks for clarification on an unqualified bushing length. Review the [example and convention](TEXT_DESIGN.md#when-a-bushing-length-is-unclear).
+When writing a request, label the **bushing barrel length** separately from the housing length and flange thickness. In the graph this insertion is called `height`. For example, increasing each insertion by 1 mm shortens a fitted spacer by 2 mm. Gen-70 and Gen-71 have a review rule for unqualified bushing lengths. Use the [Gen-71 shaft review sheet](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) to check which measurements each model picked. Review the [example and convention](TEXT_DESIGN.md#when-a-bushing-length-is-unclear).
 
 | Input in mm | Meaning | Example |
 |---|---|---:|

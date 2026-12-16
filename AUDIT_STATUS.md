@@ -1,4 +1,4 @@
-# Independent audit status through Gen-70
+# Independent audit status through Gen-71
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,20 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-71 project assessment pending independent review
+
+[Gen-71 report](GEN71.md) · [Phrase inspection](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Writer study](WRITER_EVALUATION.md). **No new finding is closed.** Claude’s last independent review covered Gen-61 at `47ff98e`. Of the original 16 findings, seven remain resolved within their stated scope (03, 04, 05, 06, 11, 13, 15), five partly addressed (07, 08, 12, 14, 16) and four open (01, 02, 09, 10). Gen-71 failed promotion.
+
+**F-01 and F-02 open.** The text branch trained on 516,000 synthetic requests. It still has 15 legal programs and a separate scan branch. The vote stayed at 7/192 exact drafts on new wording (517 entries at 4.42% unknown, 540 at 4.04%). Neither vote returned a shaft on 96 complete requests (517 at 3.63%, 540 at 3.41%). The new phrase head located the right number in 1,414 of 2,592 shaft fields (540 at 3.41%). No independent writer results are available.
+
+**F-10 open.** On structured forms with an ambiguous bushing length, raw incorrect drafts fell from 288 to zero (517 and 540, both at 0% unknown). On matched negatives with unfamiliar wording, raw incorrect drafts increased from 57 to 68 of 576 (517 at 6.11%, 540 at 5.56%). The vote withheld all 192 negatives. Bypassing the reviewer would have allowed six incorrect votes. The final system named the missing field on zero of 64 withdrawals (540 at 7.39%). Keep manual review.
+
+**F-12 partly addressed. F-13 retained.** A separate recount covered 115,440 decisions on 4,440 requests. Paired intervals keep 120 fresh groups intact and hold training seeds fixed. The phrase-loss control covers one seed. With supplied measurements all 192 drawings and 192 linked revisions built. STEP checks rejected all 96 stale shaft assemblies. No physical measurements were taken.
+
+**F-14 partly addressed. F-17–F-19 preserved in scope.** Ten local review commands reached 58 package modules and zero evaluation imports. No exact prompt or full target overlapped between training and the new synthetic panel. Existing weights and private material stayed local. The temporary worker generated data from allowlisted source. Local checks covered hashes, restricted checkpoint loading and geometry after reopening STEP files.
+
+**Scan and operations.** The Gen-64 recount and CPU replay matched the retained reports. F-09, F-21, F-36 and F-44 stay open. Rule 9 remains untested. F-46 remains open with a CPU package peak of 100 °C despite thermal pauses. The system profile stayed unchanged. All other dispositions carry forward.
 
 ## Gen-70 project assessment pending independent review
 

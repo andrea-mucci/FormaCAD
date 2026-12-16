@@ -1,12 +1,18 @@
 # FormaCAD
 
+**[Gen-71 results and reproduction](GEN71.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
+
+Gen-71 learned to highlight phrases that support shaft measurements. On 192 new synthetic requests, raw exact graphs rose from 117/576 to 159/576 across three seeds (517 vocabulary entries at 4.42% unknown tokens, 540 at 4.04%). **Both votes returned the same seven plates.** Neither returned a shaft on 96 complete requests (517 at 3.63%, 540 at 3.41%). Both withheld all 192 matched negatives (517 at 6.11%, 540 at 5.56%). Gen-71 failed promotion. Keep Gen-67 as a research reference and inspect every draft.
+
+For an experimental shaft, use [one labelled measurement per line](TEXT_DESIGN.md#when-a-bushing-length-is-unclear). When supplied with all nine target measurements, Gen-71 returned 96/96 correct assemblies for either explicit insertion label and asked on 96/96 ambiguous forms (540 entries, 0% unknown). The [phrase study](GEN71.md#can-a-reader-trace-a-dimension-to-its-source) explains why highlighted words still need checking.
+
+## Earlier results
+
 **[Gen-70 results and reproduction](GEN70.md)** · [Design from text](TEXT_DESIGN.md) · [Edit a shaft assembly](MECHANISM.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
 Gen-70 returned **12 correct drafts on 192 new synthetic requests**, up from seven (494 vocabulary entries at 3.85% unknown tokens, 517 at 3.59%). All five gains came from plates. It withheld all 96 new shaft requests (517 at 3.71%) and all 192 requests needing clarification (517 at 3.87%). Gen-70 failed its promotion criteria. Keep Gen-67 as a research reference and inspect every draft.
 
 With all nine measurements explicitly labelled in a [structured form](GEN70.md#the-same-shafts-with-explicit-field-labels), Gen-70 returned the same 96 shaft designs correctly and withheld all 96 ambiguous variations (517 entries, 0% unknown). The reviewer supplied the ambiguity check. Use [separate dimension lines](TEXT_DESIGN.md#when-a-bushing-length-is-unclear) for an experimental shaft draft.
-
-## Earlier results
 
 **[Gen-69 results and reproduction](GEN69.md)** · [Design from text](TEXT_DESIGN.md) · [Edit a shaft assembly](MECHANISM.md) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 

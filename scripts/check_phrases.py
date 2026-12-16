@@ -58,6 +58,13 @@ def answer_key(rows, queries):
     return result
 
 
+def without_period(q, span):
+    """Post-study sensitivity to the final period on a sentence-level cue."""
+    if span is not None and q.tokens[span[1]] == ".":
+        return (span[0], span[1] - 1)
+    return span
+
+
 def localization(q, gold, roles, endpoints=None):
     """Count all nine fields even when a graph was withheld.
 
@@ -76,6 +83,8 @@ def localization(q, gold, roles, endpoints=None):
             result.update(
                 valid=int(span is not None),
                 exact=int(span == true_span),
+                gold_period=int(without_period(q, true_span) != true_span),
+                exact_without_period=int(without_period(q, span) == without_period(q, true_span)),
                 correct_number=int(_number(q, span) == pos),
                 token_f1=overlap(true_span, span),
             )
@@ -139,6 +148,35 @@ def measure(models, vocab, rows, queries, gold, *, evidence, prefix, saved):
     )
 
 
+def review_effects(records, rows, policy):
+    """Post-study counts only. No raw draft leaves this diagnostic."""
+    from scripts import check_dialogue
+
+    groups = defaultdict(Counter)
+    vetoes = defaultdict(Counter)
+    for record, case in zip(records, rows, strict=True):
+        raw = [check_dialogue.unpack(r, case.target) for r in record["network"]]
+        reviewed = [check_dialogue.unpack(r, case.target) for r in record["review"]]
+        baseline = check_dialogue.winner(raw, policy["votes"], policy["threshold"])
+        final = check_dialogue.unpack(record["consensus"][0], case.target)
+        for group in ("complete", case.family) if case.target else ("negative", case.issue):
+            counts = groups[group]
+            counts["requests"] += 1
+            counts["with_correct_seed"] += int(any(r.program == case.target for r in raw))
+            counts["unanimous_correct"] += int(all(r.program == case.target for r in raw))
+            counts["raw_vote_exact"] += int(baseline == case.target)
+            counts["raw_vote_wrong"] += int(baseline is not None and baseline != case.target)
+            counts["reviewed_exact"] += int(final.program == case.target)
+            counts["reviewed_wrong"] += int(
+                final.program is not None and final.program != case.target
+            )
+            for x, y in zip(raw, reviewed, strict=True):
+                if x.program is not None:
+                    label = "correct" if x.program == case.target else "incorrect"
+                    vetoes[group + "_" + label][y.reason] += 1
+    return dict(counts=dict(groups), individual_reasons=dict(vetoes))
+
+
 def run(previous, models, control, root):
     cases = study.panel(grounding=True)
     if study.freeze(cases, models, previous, grounding=True) != study.read(root / "protocol.json"):
@@ -190,6 +228,7 @@ def run(previous, models, control, root):
             actual = result[arm]["graphs"][group]
             if any(recorded[key] != actual[key] for key in ("exact", "wrong")):
                 raise ValueError("fresh decision count changed")
+    result["review_effects"] = review_effects(records, cases, study.read(root / "review.json"))
     return result
 
 
