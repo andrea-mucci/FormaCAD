@@ -33,7 +33,7 @@ ARMS = (
 )
 
 
-def cases():
+def cases(*, retention=False):
     rows = design_familiar.records()
     if len(rows) != 96 or len({r["text"] for r in rows}) != len(rows):
         raise ValueError("incomplete or duplicate diagnostic")
@@ -51,7 +51,7 @@ def cases():
         yes, no = study.queries([a, b], bindings=True)
         if yes.numbers != no.numbers or a.family != b.family or b.issue != "unsupported":
             raise ValueError("expected an unsupported feature with unchanged measurements")
-    primary = study.panel(scope=True)
+    primary = study.panel(scope=not retention, retention=retention)
     prompts = {c.text for c in primary}
     graphs = {assembly._identifier(c.target) for c in primary if c.target}
     for c in out:
@@ -60,9 +60,10 @@ def cases():
     return out
 
 
-def _protocol(panel, previous, models, root):
+def _protocol(panel, previous, models, root, *, retention=False):
     original = study.read(root / "protocol.json")
-    if original != study.freeze(study.panel(scope=True), models, previous, scope=True):
+    options = dict(scope=not retention, retention=retention)
+    if original != study.freeze(study.panel(**options), models, previous, **options):
         raise ValueError("changed primary experiment")
     rows = [[c.text, c.target.to_dict() if c.target else None] for c in panel]
     return dict(
@@ -74,9 +75,13 @@ def _protocol(panel, previous, models, root):
 
 
 @torch.inference_mode()
-def _apply(panel, rows, folder, *, current, grounding=False, amendments=False):
+def _apply(panel, rows, folder, *, current, grounding=False, amendments=False, retention=False):
+    if sum((grounding, amendments, retention)) > 1:
+        raise ValueError("select one checkpoint comparison")
     options = (
-        dict(amendments=current, grounding=not current)
+        dict(retention=current, amendments=not current)
+        if retention
+        else dict(amendments=current, grounding=not current)
         if amendments
         else dict(grounding=current, scope=not current)
         if grounding
@@ -95,7 +100,11 @@ def _apply(panel, rows, folder, *, current, grounding=False, amendments=False):
     old = "legacy_guard" if current else "previous_consensus"
     new = "consensus" if current else "updated_guard"
     guards = ((old, design_relations), (new, design_scope))
-    if grounding or amendments:
+    if retention:
+        from formacad.inspect import design_measurements
+
+        guards = ((old, design_scope), (new, design_measurements))
+    elif grounding or amendments:
         guards = (("consensus" if current else "previous_consensus", design_scope),)
     for case, row, q, trio in zip(panel, rows, requests, drafts, strict=True):
         row[raw] = [bench.grade(p, case.target) for p in trio]
@@ -132,14 +141,14 @@ def totals(rows):
     return groups
 
 
-def run(previous, models, root, *, prepare=False, verify=False):
-    panel = cases()
-    protocol = _protocol(panel, previous, models, root)
+def run(previous, models, root, *, prepare=False, verify=False, retention=False):
+    panel = cases(retention=retention)
+    protocol = _protocol(panel, previous, models, root, retention=retention)
     study.write_once(root / "familiar-protocol.json", protocol, not prepare)
     controls = root / "familiar-controls.json"
     if prepare or verify:
         old, new = (study.read(p / "release.json") for p in (previous, models))
-        rows = study.controls(panel, old, new, scope=True)
+        rows = study.controls(panel, old, new, scope=not retention, retention=retention)
         if any(r["unknown"] or r["prior_unknown"] for r in rows):
             raise ValueError("unfamiliar word in diagnostic")
         study.write_once(controls, rows, verify)
@@ -153,7 +162,7 @@ def run(previous, models, root, *, prepare=False, verify=False):
     if study.read(root / "review.json") != study.read(models / "review.json"):
         raise ValueError("use the locked primary policy")
     sizes = [
-        _apply(panel, rows, folder, current=flag)
+        _apply(panel, rows, folder, current=flag, retention=retention)
         for flag, folder in ((False, previous), (True, models))
     ]
     scores = dict(vocab=sizes, groups=totals(rows))
@@ -166,6 +175,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "models", "root"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--retention", action="store_true", help="Gen-72 and Gen-73")
     actions = parser.add_mutually_exclusive_group(required=True)
     for mode in ("prepare", "score", "verify"):
         actions.add_argument("--" + mode, action="store_true")
@@ -173,7 +183,14 @@ def main():
     private_io.disable_crash_dumps()
     os.umask(0o077)
     torch.set_num_threads(1)
-    run(args.previous, args.models, args.root, prepare=args.prepare, verify=args.verify)
+    run(
+        args.previous,
+        args.models,
+        args.root,
+        prepare=args.prepare,
+        verify=args.verify,
+        retention=args.retention,
+    )
 
 
 if __name__ == "__main__":

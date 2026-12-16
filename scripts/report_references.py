@@ -50,11 +50,14 @@ def interval(item):
     return f"{100 * item['delta']:+.2f} [{100 * low:+.2f}, {100 * high:+.2f}]"
 
 
-def render(stats, summary, supplemental=None, *, grounding=False, amendments=False):
+def render(
+    stats, summary, supplemental=None, *, grounding=False, amendments=False, retention=False
+):
     old, new = ("Gen-70", "Gen-71") if grounding else ("Gen-69", "Gen-70")
     labels = GROUNDING_LABELS if grounding else LABELS
-    if amendments:
-        old, new = "Gen-71", "Gen-72"
+    if amendments or retention:
+        old, new = ("Gen-72", "Gen-73") if retention else ("Gen-71", "Gen-72")
+        amendments = True
         labels = _labels(old, new, substitutions=False)
         grounding = True
     older, newer = stats["vocab"]
@@ -72,7 +75,11 @@ def render(stats, summary, supplemental=None, *, grounding=False, amendments=Fal
         return f"{s['prior_unknown'] / s['prior_tokens']:.2%} / {s['unknown'] / s['tokens']:.2%}"
 
     if grounding:
-        reviewer_note = "Both votes use the same rule reviewer. "
+        reviewer_note = (
+            "Gen-73 adds occurrence review. "
+            if retention
+            else "Both votes use the same rule reviewer. "
+        )
         matched = dict(
             before_omission="Before omission" if amendments else "Before withdrawal",
             ask_omission="Withdrawn or unclear" if amendments else "Withdrawn",
@@ -122,6 +129,7 @@ def render(stats, summary, supplemental=None, *, grounding=False, amendments=Fal
                 shaft_pairs="Shafts 69",
                 **({"shaft_references": "Shafts 70"} if grounding else {}),
                 **({"shaft_attribution": "Shafts 71"} if amendments else {}),
+                **({"shaft_revisions": "Shafts 72"} if retention else {}),
                 dev_complete="All complete",
                 dev_negative="All negatives",
             ),
@@ -297,7 +305,11 @@ def render(stats, summary, supplemental=None, *, grounding=False, amendments=Fal
         "for shaft and ring assemblies and radial for saucers."
     )
     yield check_dialogue.dimension_tables(
-        stats, scope=not grounding, grounding=grounding and not amendments, amendments=amendments
+        stats,
+        scope=not grounding,
+        grounding=grounding and not amendments,
+        amendments=amendments and not retention,
+        retention=retention,
     )
 
 
@@ -306,6 +318,7 @@ def main():
     for key in ("previous", "models", "root"):
         parser.add_argument(key, type=Path)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
     version.add_argument("--amendments", action="store_true", help="Gen-72 changed measurements")
     version.add_argument("--grounding", action="store_true", help="Gen-71 matched quantities")
     args = parser.parse_args()
@@ -314,19 +327,27 @@ def main():
         args.root,
         args.previous,
         args.models,
-        scope=not (args.grounding or args.amendments),
+        scope=not (args.grounding or args.amendments or args.retention),
         grounding=args.grounding,
         amendments=args.amendments,
+        retention=args.retention,
     )
     extra = None
-    if not (args.grounding or args.amendments):
+    if not (args.grounding or args.amendments or args.retention):
         extra = private_io.read_unique(args.root / "familiar-summary.json")
         rows = private_io.read_unique(args.root / "familiar-evidence.json")
         if check_familiar.totals(rows) != extra["groups"]:
             raise ValueError("inconsistent supplemental counts")
     print(
         "\n\n".join(
-            render(stats, summary, extra, grounding=args.grounding, amendments=args.amendments)
+            render(
+                stats,
+                summary,
+                extra,
+                grounding=args.grounding,
+                amendments=args.amendments,
+                retention=args.retention,
+            )
         )
     )
 

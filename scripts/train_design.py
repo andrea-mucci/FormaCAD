@@ -171,6 +171,8 @@ def train(root, data, receipt, seed, *, temporary, extended=False, extra_loss=No
     )
     if receipt.get("grounding"):
         metrics["span_weight"] = receipt["span_weight"]
+    if receipt.get("retention"):
+        metrics["focus_weight"] = receipt["focus_weight"]
     path = root / f"{seed}.pt"
     with path.open("xb") as stream:
         torch.save(
@@ -203,6 +205,7 @@ def verify(root, receipt, *, seeds=SEEDS, extended=False):
             row == claim["metrics"]
             and row["training"] == receipt["digest"]
             and row.get("span_weight") == receipt.get("span_weight")
+            and row.get("focus_weight") == receipt.get("focus_weight")
             and meta["vocab"] == receipt["vocab"]
             and row["seed"] == seed
             and meta["schema"] == _schema(receipt, extended)

@@ -54,8 +54,16 @@ def generate(request, checkpoint):
         scope = set(keys) == set(map(str, design_consensus.SCOPE_SEEDS))
         grounding = set(keys) == set(map(str, design_consensus.GROUNDING_SEEDS))
         amendments = set(keys) == set(map(str, design_consensus.AMENDMENT_SEEDS))
+        # Gen-73 deliberately reuses Gen-71 seed IDs. load() independently
+        # binds the reviewer to the training loss in every checkpoint.
+        receipt = checkpoint / "release.json"
+        retention = (
+            grounding and receipt.is_file() and private_io.read_unique(receipt).get("retention")
+        )
         if relations or scope or grounding or amendments:
-            if scope or grounding or amendments:
+            if retention:
+                from formacad.inspect import design_measurements as reviewer
+            elif scope or grounding or amendments:
                 from formacad.inspect import design_scope as reviewer
             else:
                 from formacad.inspect import design_relations as reviewer
@@ -63,7 +71,9 @@ def generate(request, checkpoint):
             models, vocab, policy = design_consensus.load(
                 checkpoint,
                 **(
-                    {"amendments": True}
+                    {"retention": True}
+                    if retention
+                    else {"amendments": True}
                     if amendments
                     else {"grounding": True}
                     if grounding

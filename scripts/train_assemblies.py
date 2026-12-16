@@ -20,6 +20,8 @@ RELATION_SEEDS = (6900, 6901, 6902)
 SCOPE_SEEDS = (7000, 7001, 7002)
 GROUNDING_SEEDS = (7100, 7101, 7102)
 AMENDMENT_SEEDS = (7200, 7201, 7202)
+RETENTION_SEEDS = GROUNDING_SEEDS
+FOCUS_WEIGHT = 0.15
 SPAN_WEIGHT = 0.4
 OWNER_WEIGHT = 0.6
 ISSUE_WEIGHT = 0.5
@@ -50,16 +52,23 @@ def release(
     scope=False,
     grounding=False,
     amendments=False,
+    retention=False,
+    focus=None,
     control=False,
     spans=None,
 ):
     source = design_diverse
     labels = Counter()
-    if grounding and amendments:
+    if sum((grounding, amendments, retention)) > 1:
         raise ValueError("choose a single release")
-    if control and not (grounding or amendments):
+    if control and not (grounding or amendments or retention):
         raise ValueError("control requires the grounding release")
-    if amendments:
+    if retention:
+        from formacad.data import design_retention
+
+        source = design_retention
+        grounding = relations = bindings = True
+    elif amendments:
         from formacad.data import design_amendments
 
         source = design_amendments
@@ -152,6 +161,15 @@ def release(
                     spans[i, design_text.ASSEMBLY_FIELDS.index(key)] = torch.tensor([a, b])
             labels["grounded"] += 1
             row.append(offsets)
+        if retention:
+            bindings_at_focus = source.focus(i)
+            row.append(bindings_at_focus)
+            for index, role in bindings_at_focus:
+                if item.roles[index] != role:
+                    raise ValueError("incorrect focal measurement")
+                labels["void" if role == "ignore" else "active"] += 1
+                if focus is not None:
+                    focus[i, request.positions[index]] = design_text.ASSEMBLY_ROLES.index(role)
         sha.update((json.dumps(row, sort_keys=True, allow_nan=False) + "\n").encode())
         examples.append(item)
         requests.append(request)
@@ -168,8 +186,8 @@ def release(
     )
     if bindings:
         pairs = len(examples) - counts["ask"] - len(complete)
-        if len(unique) != len(examples) or pairs != (54_000 if amendments else 30_000):
-            raise ValueError("unexpected duplicate training prompt or graph")
+        if len(unique) != len(examples) or pairs != (54_000 if retention or amendments else 30_000):
+            raise ValueError(f"unexpected training totals, unique={len(unique)}, pairs={pairs}")
         receipt.update(bindings=True, labels=dict(labels), pairs=pairs, weights=list(AUX_WEIGHTS))
         if relations:
             receipt.update(relations=True, owner_weight=OWNER_WEIGHT, issue_weight=ISSUE_WEIGHT)
@@ -178,11 +196,26 @@ def release(
             raise ValueError("duplicate training prompt or graph")
         receipt["clauses"] = True
     if grounding:
-        if labels["grounded"] != (96_000 if amendments else 48_000):
+        if labels["grounded"] != (56_000 if retention else 96_000 if amendments else 48_000):
             raise ValueError("incomplete span release")
-        receipt.update(grounding=True, span_weight=0.0 if control else SPAN_WEIGHT)
+        receipt.update(
+            grounding=True, span_weight=0.0 if control and not retention else SPAN_WEIGHT
+        )
     elif scope:
         receipt["scope"] = True
+    if retention:
+        if (labels["void"], labels["active"], receipt["length"], len(receipt["vocab"])) != (
+            24_000,
+            32_000,
+            132,
+            540,
+        ):
+            raise ValueError(
+                f"unexpected fixed-capacity release {labels}, length={receipt['length']}, vocab={len(receipt['vocab'])}"
+            )
+        receipt.update(
+            retention=True, groups=source.GROUPS, focus_weight=0.0 if control else FOCUS_WEIGHT
+        )
     if amendments:
         receipt.update(amendments=True, amendment_groups=source.GROUPS)
     return examples, requests, receipt
@@ -249,6 +282,20 @@ def grounding_loss(output, roles, labels, owners, spans):
     )
 
 
+def focal_loss(scores, focus):
+    """Emphasize current and void occurrences. Empty minibatches contribute zero."""
+    loss = torch.nn.functional.cross_entropy(
+        scores.float().flatten(0, 1), focus.flatten(), reduction="sum"
+    )
+    return loss / focus.ne(-100).sum().clamp_min(1)
+
+
+def retention_loss(output, roles, labels, owners, spans, focus):
+    return grounding_loss(output, roles, labels, owners, spans) + FOCUS_WEIGHT * focal_loss(
+        output.roles, focus
+    )
+
+
 def hide_words(words, eligible):
     return words.masked_fill(
         eligible[words] & (torch.rand(words.shape, device=words.device) < MASK_RATE), 1
@@ -264,8 +311,9 @@ def main():
     parser.add_argument("--temporary", action="store_true")
     version = parser.add_mutually_exclusive_group()
     parser.add_argument(
-        "--control", action="store_true", help="no phrase loss, Gen-71 seed one or Gen-72 all seeds"
+        "--control", action="store_true", help="omit focal loss (Gen-73) or phrase loss (Gen-71/72)"
     )
+    version.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
     version.add_argument("--amendments", action="store_true", help="Gen-72 dimension changes")
     version.add_argument("--grounding", action="store_true", help="Gen-71 phrase supervision")
     version.add_argument("--scope", action="store_true", help="Gen-70 component references")
@@ -274,10 +322,13 @@ def main():
     version.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
     args = parser.parse_args()
     seeds = CLAUSE_SEEDS if args.clauses else SEEDS
-    if args.control and not (args.amendments or args.grounding):
-        parser.error("--control requires --grounding or --amendments")
-    args.relations |= args.scope or args.grounding or args.amendments
-    if args.amendments:
+    if args.control and not (args.retention or args.amendments or args.grounding):
+        parser.error("--control requires --grounding, --amendments or --retention")
+    args.relations |= args.scope or args.grounding or args.amendments or args.retention
+    if args.retention:
+        seeds = RETENTION_SEEDS
+        args.bindings = True
+    elif args.amendments:
         seeds = AMENDMENT_SEEDS
         args.bindings = True
     elif args.grounding:
@@ -294,12 +345,16 @@ def main():
     os.umask(0o077)
     torch.set_num_threads(1)
     supervision = [] if args.train and args.bindings else None
-    spans = None
-    if args.train and (args.grounding or args.amendments) and not args.control:
+    spans = focus = None
+    if args.train and (
+        args.retention or ((args.grounding or args.amendments) and not args.control)
+    ):
         from formacad.data import design_amendments, design_grounding
 
         size = design_amendments.TRAIN_SIZE if args.amendments else design_grounding.TRAIN_SIZE
 
+        if args.retention and not args.control:
+            focus = torch.full((size, 132), -100)
         spans = torch.full((size, len(design_text.ASSEMBLY_FIELDS), 2), -100)
     examples, requests, receipt = release(
         clauses=args.clauses,
@@ -309,6 +364,8 @@ def main():
         scope=args.scope,
         grounding=args.grounding,
         amendments=args.amendments,
+        retention=args.retention,
+        focus=focus,
         control=args.control,
         spans=spans,
     )
@@ -337,6 +394,9 @@ def main():
         if spans is not None:
             data += (spans.cuda(),)
             loss = grounding_loss
+        if focus is not None:
+            data += (focus.cuda(),)
+            loss = retention_loss
         units = design_text.LENGTH_UNITS | design_text.ANGLE
         eligible = torch.tensor(
             [w.isalpha() and w not in units for w in receipt["vocab"]], device="cuda"

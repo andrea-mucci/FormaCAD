@@ -4,7 +4,7 @@ from collections import Counter
 import unittest
 from unittest.mock import patch
 
-from formacad.eval import design_revisions
+from formacad.eval import design_retention, design_revisions
 from scripts import check_shaft_revisions as revisions
 
 
@@ -21,26 +21,32 @@ class ShaftRevisionTests(unittest.TestCase):
         )
 
     def test_locked_panel_single_dimension_protocol(self):
+        self.check_protocol(self.cases, design_revisions, tolerance_edits=8)
+        self.check_protocol(
+            revisions.shaft_revisions(retention=True), design_retention, tolerance_edits=11
+        )
+
+    def check_protocol(self, cases, source, tolerance_edits):
         targets = {
             r["pair"]: r["target"]
-            for r in design_revisions.records()
+            for r in source.records()
             if r["family"] == "shaft" and r["issue"] == "complete"
         }
-        self.assertEqual(len(self.cases), 96)
-        self.assertEqual({case.pair for case in self.cases}, set(targets))
+        self.assertEqual(len(cases), 96)
+        self.assertEqual({case.pair for case in cases}, set(targets))
         self.assertEqual(
-            Counter(c.kind for c in self.cases),
+            Counter(c.kind for c in cases),
             {
                 "ordinary": 32,
                 "retained": 32,
                 "corrected": 32,
             },
         )
-        limits = [c for c in self.cases if c.field == "tolerance"]
-        self.assertEqual(len(limits), 8)
+        limits = [c for c in cases if c.field == "tolerance"]
+        self.assertEqual(len(limits), tolerance_edits)
         self.assertEqual(sum(c.kind == "corrected" for c in limits), 3)
-        for case in self.cases:
-            meta = design_revisions.metadata(case.pair)
+        for case in cases:
+            meta = source.metadata(case.pair)
             self.assertEqual(case.target, targets[case.pair])
             self.assertEqual(case.original.ops, case.target.ops)
             before, after = case.original.values, case.target.values

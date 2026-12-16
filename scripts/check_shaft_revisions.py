@@ -1,4 +1,4 @@
-"""Offline inspection of supplied Gen-72 shaft revisions, independent of decoding.
+"""Offline inspection of supplied Gen-72 or Gen-73 shaft revisions, independent of decoding.
 
 A correction uses the superseded value as the original. For ordinary and retained
 briefs, synthesize the original by adding a fixed offset to one supplied value.
@@ -91,13 +91,18 @@ class Revision:
     target: Program
 
 
-def shaft_revisions():
+def shaft_revisions(*, retention=False):
+    source = design_revisions
+    if retention:
+        from formacad.eval import design_retention
+
+        source = design_retention
     cases = []
-    for row in design_revisions.records():
+    for row in source.records():
         if row["family"] != "shaft" or row["issue"] != "complete":
             continue
         target = row["target"]
-        meta = design_revisions.metadata(row["pair"])
+        meta = source.metadata(row["pair"])
         field, kind = meta["field"], meta["kind"]
         if kind == "corrected":
             previous = meta["obsolete"]
@@ -213,8 +218,10 @@ def benchmark(cases):
 def main():
     os.umask(0o077)
     private_io.disable_crash_dumps()
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    result = benchmark(shaft_revisions())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--retention", action="store_true", help="Gen-73 balanced revisions")
+    args = parser.parse_args()
+    result = benchmark(shaft_revisions(retention=args.retention))
     print(json.dumps(result, sort_keys=True))
     return int(result["failed"] > 0)
 

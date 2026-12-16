@@ -1,6 +1,6 @@
 """Text-only operation set prediction and typed number copying. No target geometry."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field as dataclass_field
 from decimal import Decimal
 import re
 from typing import NamedTuple
@@ -345,6 +345,9 @@ class Proposal:
     program: Program | None
     reason: str
     confidence: float = 0.0
+    # Keep the actual decoded occurrences for local measurement review.
+    # Agreement and legacy grades still compare whole graphs.
+    roles: tuple[str, ...] = dataclass_field(default=(), compare=False, repr=False)
 
 
 def _quantity(request, index, field):
@@ -398,7 +401,7 @@ def assemble(request, ops, roles, confidence=0.0, *, direction=None, basis=None)
         program = Program(ops, values)
     except ValueError:
         return Proposal(None, "inconsistent-parameters")
-    return Proposal(program, "draft", confidence)
+    return Proposal(program, "draft", confidence, tuple(roles))
 
 
 def decode(

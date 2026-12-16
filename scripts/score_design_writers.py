@@ -15,6 +15,7 @@ from formacad.inspect import (
     design_binding_review,
     design_consensus as consensus,
     design_language,
+    design_measurements,
     design_relations,
     design_review,
     design_scope,
@@ -54,9 +55,13 @@ def _calibrated(
     scope=False,
     grounding=False,
     amendments=False,
+    retention=False,
 ):
     """Bind the vote to the same three versioned checkpoints as individual review."""
-    if amendments:
+    if retention:
+        models, vocab, policy = consensus.load(root, retention=True)
+        seeds = consensus.RETENTION_SEEDS
+    elif amendments:
         models, vocab, policy = consensus.load(root, amendments=True)
         seeds = consensus.AMENDMENT_SEEDS
     elif grounding:
@@ -89,9 +94,13 @@ def _receipts(
     scope=False,
     grounding=False,
     amendments=False,
+    retention=False,
 ):
     earlier = private_io.read_unique(previous / "release.json")
-    if amendments:
+    if retention:
+        old = _calibrated(previous, earlier, amendments=True)
+        examples, requests, receipt = train_assemblies.release(retention=True)
+    elif amendments:
         old = _calibrated(previous, earlier, grounding=True)
         examples, requests, receipt = train_assemblies.release(amendments=True)
     elif grounding:
@@ -122,6 +131,7 @@ def _receipts(
         scope=scope,
         grounding=grounding,
         amendments=amendments,
+        retention=retention,
     )
     return old, new, examples, requests
 
@@ -136,6 +146,7 @@ def _run(
     scope=False,
     grounding=False,
     amendments=False,
+    retention=False,
 ):
     old, new, examples, requests = _receipts(
         models,
@@ -145,10 +156,11 @@ def _run(
         scope=scope,
         grounding=grounding,
         amendments=amendments,
+        retention=retention,
     )
     prior_review = (
         design_scope
-        if grounding or amendments
+        if grounding or amendments or retention
         else design_relations
         if scope
         else design_binding_review
@@ -156,7 +168,9 @@ def _run(
         else consensus
     )
     current = (
-        design_scope
+        design_measurements
+        if retention
+        else design_scope
         if scope or grounding or amendments
         else design_relations
         if relations
@@ -220,6 +234,7 @@ def score(
     scope=False,
     grounding=False,
     amendments=False,
+    retention=False,
 ):
     """Count rejected inputs as failures even if the answer should have been a question."""
     writer_order = tuple(dict.fromkeys(w for w, *_ in rows))
@@ -231,7 +246,7 @@ def score(
             status="awaiting four completed forms", writers=len(writers), requests=len(rows)
         )
     vocab = [private_io.read_unique(p / "release.json")["vocab"] for p in (previous, models)]
-    relations = relations or scope or grounding or amendments
+    relations = relations or scope or grounding or amendments or retention
     paired = bindings or relations
     pairs = [
         (
@@ -256,6 +271,7 @@ def score(
             scope=scope,
             grounding=grounding,
             amendments=amendments,
+            retention=retention,
         ),
         strict=True,
     ):
@@ -330,6 +346,7 @@ def main():
     for key in ("study", "previous", "models"):
         parser.add_argument(key, type=Path)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--retention", action="store_true", help="compare Gen-72 and Gen-73")
     version.add_argument("--amendments", action="store_true", help="compare Gen-71 and Gen-72")
     version.add_argument("--grounding", action="store_true", help="compare Gen-70 and Gen-71")
     version.add_argument("--scope", action="store_true", help="compare Gen-69 and Gen-70")
@@ -344,7 +361,9 @@ def main():
     os.umask(0o077)
     torch.set_num_threads(1)
     try:
-        if args.amendments:
+        if args.retention:
+            options = dict(retention=True)
+        elif args.amendments:
             options = dict(amendments=True)
         elif args.grounding:
             options = dict(grounding=True)

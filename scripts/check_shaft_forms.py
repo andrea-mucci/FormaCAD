@@ -38,8 +38,14 @@ def forms(source=design_references):
             yield assembly_benchmark.Case("supplied", "shaft", key, text, target)
 
 
-def run(previous, models, *, grounding=False, amendments=False):
-    if amendments:
+def run(previous, models, *, grounding=False, amendments=False, retention=False):
+    if sum((grounding, amendments, retention)) > 1:
+        raise ValueError("select one shaft panel")
+    if retention:
+        from formacad.eval import design_retention
+
+        panel = list(forms(design_retention))
+    elif amendments:
         from formacad.eval import design_revisions
 
         panel = list(forms(design_revisions))
@@ -57,7 +63,13 @@ def run(previous, models, *, grounding=False, amendments=False):
     outputs = {}
     for flag, folder in ((False, previous), (True, models)):
         size = check_familiar._apply(
-            panel, rows, folder, current=flag, grounding=grounding, amendments=amendments
+            panel,
+            rows,
+            folder,
+            current=flag,
+            grounding=grounding,
+            amendments=amendments,
+            retention=retention,
         )
         vocab = private_io.read_unique(folder / "release.json")["vocab"]
         if len(vocab) != size:
@@ -85,6 +97,7 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
     version = parser.add_mutually_exclusive_group()
+    version.add_argument("--retention", action="store_true", help="Gen-72 and Gen-73")
     version.add_argument("--amendments", action="store_true", help="Gen-71 and Gen-72")
     version.add_argument(
         "--grounding", action="store_true", help="Gen-70 and Gen-71 on the new shaft drawings"
@@ -94,6 +107,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     print(
         json.dumps(
-            run(args.previous, args.models, grounding=args.grounding, amendments=args.amendments)
+            run(
+                args.previous,
+                args.models,
+                grounding=args.grounding,
+                amendments=args.amendments,
+                retention=args.retention,
+            )
         )
     )
