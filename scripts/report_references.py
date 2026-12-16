@@ -50,9 +50,13 @@ def interval(item):
     return f"{100 * item['delta']:+.2f} [{100 * low:+.2f}, {100 * high:+.2f}]"
 
 
-def render(stats, summary, supplemental=None, *, grounding=False):
+def render(stats, summary, supplemental=None, *, grounding=False, amendments=False):
     old, new = ("Gen-70", "Gen-71") if grounding else ("Gen-69", "Gen-70")
     labels = GROUNDING_LABELS if grounding else LABELS
+    if amendments:
+        old, new = "Gen-71", "Gen-72"
+        labels = _labels(old, new, substitutions=False)
+        grounding = True
     older, newer = stats["vocab"]
     if set(stats["complete"]["arms"]) != set(labels):
         raise ValueError("inconsistent comparison")
@@ -70,8 +74,8 @@ def render(stats, summary, supplemental=None, *, grounding=False):
     if grounding:
         reviewer_note = "Both votes use the same rule reviewer. "
         matched = dict(
-            before_omission="Before withdrawal",
-            ask_omission="Withdrawn",
+            before_omission="Before omission" if amendments else "Before withdrawal",
+            ask_omission="Withdrawn or unclear" if amendments else "Withdrawn",
             before_conflict="Before conflict",
             ask_conflict="Conflict",
             before_unsupported="Before change",
@@ -117,6 +121,7 @@ def render(stats, summary, supplemental=None, *, grounding=False):
                 shaft_components="Shafts 68",
                 shaft_pairs="Shafts 69",
                 **({"shaft_references": "Shafts 70"} if grounding else {}),
+                **({"shaft_attribution": "Shafts 71"} if amendments else {}),
                 dev_complete="All complete",
                 dev_negative="All negatives",
             ),
@@ -156,48 +161,75 @@ def render(stats, summary, supplemental=None, *, grounding=False):
         ["Group", unknown, "Requests", old + " raw", new + " raw", *comparisons.values()],
         rows,
     )
-    yield "### Component swaps and requests for clarification"
-    yield (
-        "The wall columns require both exchanged fields in both descriptions and the correct "
-        "operation lists. The graph columns require two complete exact drawings. A matched pair "
-        "requires an exact draft and a refusal of its negative. A generic refusal earns no "
-        "missing-field credit."
-    )
-    rows = [
-        [
-            unknown,
-            rate("shaft"),
-            rate("shaft"),
-            rate("planter"),
-            rate("planter"),
-            rate("complete") + " complete, " + rate("negative") + " negative",
-            rate("ask_omission"),
-            rate("ask_omission"),
+    if amendments:
+        yield "### Paired drawings and targeted questions"
+        yield (
+            "A paired success needs an exact drawing and a refusal of its negative. "
+            "Missing field scores use all 96 omissions, including generic refusals. "
+            "A wrong field means an explicit question about a different dimension."
+        )
+        rows = [
+            [
+                unknown,
+                rate("complete") + " and " + rate("negative"),
+                rate("ask_omission"),
+                rate("ask_omission"),
+            ]
         ]
-    ]
-    for arm, label in labels.items():
-        cells = [label]
-        for family in ("shaft", "planter"):
-            item = stats["twins"][family][arm]
-            cells.extend(f"{item[k]}/{item['n']}" for k in ("exchanged", "both"))
-        item = stats["complete"]["arms"][arm]
-        cells.append(f"{item['pairs']}/{item['n']}")
-        item = stats["omissions"]["arms"][arm]
-        cells.extend(f"{item[k]}/{item['n']}" for k in ("exact", "wrong"))
-        rows.append(cells)
-    yield table(
-        [
-            "Method",
-            "Shaft walls",
-            "Shaft graphs",
-            "Planter side and floor",
-            "Planter graphs",
-            "Matched pair",
-            "Correct field",
-            "Wrong field",
-        ],
-        rows,
-    )
+        for arm, label in labels.items():
+            complete = stats["complete"]["arms"][arm]
+            missing = stats["omissions"]["arms"][arm]
+            rows.append(
+                [
+                    label,
+                    f"{complete['pairs']}/{complete['n']}",
+                    *(f"{missing[k]}/{missing['n']}" for k in ("exact", "wrong")),
+                ]
+            )
+        yield table(["Method", "Matched pair", "Correct field", "Wrong field"], rows)
+    else:
+        yield "### Component swaps and requests for clarification"
+        yield (
+            "The wall columns require both exchanged fields in both descriptions and the correct "
+            "operation lists. The graph columns require two complete exact drawings. A matched pair "
+            "requires an exact draft and a refusal of its negative. A generic refusal earns no "
+            "missing-field credit."
+        )
+        rows = [
+            [
+                unknown,
+                rate("shaft"),
+                rate("shaft"),
+                rate("planter"),
+                rate("planter"),
+                rate("complete") + " complete, " + rate("negative") + " negative",
+                rate("ask_omission"),
+                rate("ask_omission"),
+            ]
+        ]
+        for arm, label in labels.items():
+            cells = [label]
+            for family in ("shaft", "planter"):
+                item = stats["twins"][family][arm]
+                cells.extend(f"{item[k]}/{item['n']}" for k in ("exchanged", "both"))
+            item = stats["complete"]["arms"][arm]
+            cells.append(f"{item['pairs']}/{item['n']}")
+            item = stats["omissions"]["arms"][arm]
+            cells.extend(f"{item[k]}/{item['n']}" for k in ("exact", "wrong"))
+            rows.append(cells)
+        yield table(
+            [
+                "Method",
+                "Shaft walls",
+                "Shaft graphs",
+                "Planter side and floor",
+                "Planter graphs",
+                "Matched pair",
+                "Correct field",
+                "Wrong field",
+            ],
+            rows,
+        )
     if not grounding:
         yield "### Familiar vocabulary diagnostic"
         yield (
@@ -264,26 +296,39 @@ def render(stats, summary, supplemental=None, *, grounding=False):
         "are in millimetres, angles in degrees and counts unitless. Clearance is diametral "
         "for shaft and ring assemblies and radial for saucers."
     )
-    yield check_dialogue.dimension_tables(stats, scope=not grounding, grounding=grounding)
+    yield check_dialogue.dimension_tables(
+        stats, scope=not grounding, grounding=grounding and not amendments, amendments=amendments
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "models", "root"):
         parser.add_argument(key, type=Path)
-    parser.add_argument("--grounding", action="store_true", help="Gen-71 matched quantities")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--amendments", action="store_true", help="Gen-72 changed measurements")
+    version.add_argument("--grounding", action="store_true", help="Gen-71 matched quantities")
     args = parser.parse_args()
     private_io.disable_crash_dumps()
     stats, summary = check_dialogue.recount(
-        args.root, args.previous, args.models, scope=not args.grounding, grounding=args.grounding
+        args.root,
+        args.previous,
+        args.models,
+        scope=not (args.grounding or args.amendments),
+        grounding=args.grounding,
+        amendments=args.amendments,
     )
     extra = None
-    if not args.grounding:
+    if not (args.grounding or args.amendments):
         extra = private_io.read_unique(args.root / "familiar-summary.json")
         rows = private_io.read_unique(args.root / "familiar-evidence.json")
         if check_familiar.totals(rows) != extra["groups"]:
             raise ValueError("inconsistent supplemental counts")
-    print("\n\n".join(render(stats, summary, extra, grounding=args.grounding)))
+    print(
+        "\n\n".join(
+            render(stats, summary, extra, grounding=args.grounding, amendments=args.amendments)
+        )
+    )
 
 
 if __name__ == "__main__":

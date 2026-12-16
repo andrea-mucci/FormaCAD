@@ -151,7 +151,7 @@ def _axial_source(clause):
     return None
 
 
-def _shaft(request, program):
+def _shaft(request, program, *, skip_insertion=False):
     """Each span and insertion needs its own clause with a labelled length."""
     tokens = list(request.tokens)
     found = set()
@@ -167,6 +167,8 @@ def _shaft(request, program):
         if not source:
             continue
         if source == "ambiguous":
+            if skip_insertion:
+                continue
             return None
         if source == "embedded":
             # "Length of each bush inside the housing" is barrel depth.
@@ -176,16 +178,20 @@ def _shaft(request, program):
             )
             tokens[label] = "insertion"
             source = "height"
+        if skip_insertion and source == "height":
+            continue
         if source in found or text.copy_number(request, i, source) != program.values[source]:
             return None
         found.add(source)
-    if found != {"height", "span"}:
+    if "span" not in found or ("height" not in found and not skip_insertion):
         return None
     # Casing is a housing only in an explicitly described shaft assembly.
     return replace(request, tokens=tuple("housing" if w == "casing" else w for w in tokens))
 
 
-def guard(request, proposal, vocabulary, *, threshold=0.95):
+def guard(
+    request, proposal, vocabulary, *, threshold=0.95, diagnostic=design_consensus.ShaftDiagnostic()
+):
     """Veto an unsupported request, an ambiguous drawing or an inconsistent graph."""
     program = proposal.program
     if not program:
@@ -194,11 +200,13 @@ def guard(request, proposal, vocabulary, *, threshold=0.95):
     if problem:
         return text.Proposal(None, problem)
     if program.ops[0] == "shaft":
-        request = _shaft(request, program)
+        request = _shaft(request, program, skip_insertion=diagnostic.skip_insertion)
         if request is None:
             return text.Proposal(None, "check-height")
     terms = set(vocabulary) | _TERMS | {"decoration", "before", "fill", "insertion", "housing"}
-    return design_relations.guard(request, proposal, terms, threshold=threshold)
+    return design_relations.guard(
+        request, proposal, terms, threshold=threshold, diagnostic=diagnostic
+    )
 
 
 def decide(request, proposals, vocabulary, *, votes, threshold):

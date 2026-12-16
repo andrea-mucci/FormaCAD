@@ -1,6 +1,6 @@
 """Offline agreement and independent clause checks. Never infer or repair a value."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 import hashlib
 import math
 from statistics import multimode
@@ -14,6 +14,7 @@ BINDING_SEEDS = (6800, 6801, 6802)
 RELATION_SEEDS = (6900, 6901, 6902)
 SCOPE_SEEDS = (7000, 7001, 7002)
 GROUNDING_SEEDS = (7100, 7101, 7102)
+AMENDMENT_SEEDS = (7200, 7201, 7202)
 LEVELS = (0.8, 0.9, 0.95, 0.99, 0.999)
 # These are presentation and engineering terms from earlier development panels.
 # Words outside the training vocabulary and both reviewed lists still trigger a question.
@@ -72,14 +73,22 @@ def _positive(request, program):
     return replace(request, tokens=tuple(tokens))
 
 
-def _clause_error(request, program):
+@dataclass(frozen=True, kw_only=True)
+class ShaftDiagnostic:
+    """Offline counterfactuals only. No decide() or release policy accepts these flags."""
+
+    skip_insertion: bool = False
+    skip_fit: bool = False
+
+
+def _clause_error(request, program, *, diagnostic=ShaftDiagnostic()):
     """Veto contradictory explicit drawing labels independently of network confidence."""
     values = program.values
     family = program.ops[0]
     words = set(request.tokens)
     if words & _REJECT or "either <number>" in " ".join(request.tokens):
         return "unsupported-feature"
-    if "clearance" in values:
+    if "clearance" in values and not diagnostic.skip_fit:
         # A sleeve fit uses a diameter difference. A saucer uses a per-side gap.
         # A radial *wall* may coexist with a diametral fit in the same design.
         phrase = " ".join(request.tokens)
@@ -157,24 +166,31 @@ def _clause_error(request, program):
                 key = "diameter"
             elif "id" in labels:
                 key = "bore"
+        if diagnostic.skip_insertion and key == "height":
+            continue
         if key and text.copy_number(request, index, key) != values[key]:
             return "check-" + key
     return None
 
 
-def guard(request, proposal, vocabulary, *, threshold=0.95):
+def guard(request, proposal, vocabulary, *, threshold=0.95, diagnostic=ShaftDiagnostic()):
     if not proposal.program:
         return proposal
     intent = _positive(request, proposal.program)
     if not intent:
         return text.Proposal(None, "unconfirmed-feature")
-    issue = _clause_error(intent, proposal.program)
+    if proposal.program.ops[0] != "shaft":
+        diagnostic = ShaftDiagnostic()
+    issue = _clause_error(intent, proposal.program, diagnostic=diagnostic)
     if issue:
         return text.Proposal(None, issue)
     checked = design_review.guard(
         intent, proposal, set(vocabulary) | _TERMS, threshold=threshold, extended=True
     )
-    return language.confirm_intent(intent, checked)
+    final = language.confirm_intent(intent, checked)
+    if diagnostic.skip_fit and final.reason == "check-fit":
+        return checked
+    return final
 
 
 def vote(eligible, *, votes, threshold):
@@ -196,14 +212,17 @@ def decide(request, proposals, vocabulary, *, votes, threshold):
     return vote(checked, votes=votes, threshold=threshold)
 
 
-def load(root, *, bindings=False, relations=False, scope=False, grounding=False):
+def load(root, *, bindings=False, relations=False, scope=False, grounding=False, amendments=False):
     seeds = BINDING_SEEDS if bindings else SEEDS
     schema = text.BINDING_SCHEMA if bindings else text.CLAUSE_SCHEMA
     if relations or scope:
         seeds = SCOPE_SEEDS if scope else RELATION_SEEDS
         schema = text.RELATION_SCHEMA
-    if grounding:
-        seeds, schema = GROUNDING_SEEDS, text.GROUNDING_SCHEMA
+    if grounding and amendments:
+        raise ValueError("select one checkpoint generation")
+    if grounding or amendments:
+        seeds = AMENDMENT_SEEDS if amendments else GROUNDING_SEEDS
+        schema = text.GROUNDING_SCHEMA
     policy = private_io.read_unique(root / "review.json")
     votes, threshold = policy["votes"], policy["threshold"]
     if (
@@ -211,7 +230,7 @@ def load(root, *, bindings=False, relations=False, scope=False, grounding=False)
         or type(votes) is not int
         or type(threshold) is not float
         or set(policy["checkpoints"]) != set(map(str, seeds))
-        or ((bindings or relations or scope or grounding) and votes != 3)
+        or ((bindings or relations or scope or grounding or amendments) and votes != 3)
     ):
         raise ValueError("unexpected review metadata")
     if (votes, threshold) != (3, 1.01) and (votes not in (2, 3) or threshold not in LEVELS):
@@ -224,7 +243,7 @@ def load(root, *, bindings=False, relations=False, scope=False, grounding=False)
         if (
             meta["schema"] != schema
             or meta["metrics"]["seed"] != seed
-            or (grounding and meta["metrics"].get("span_weight") != 0.4)
+            or ((grounding or amendments) and meta["metrics"].get("span_weight") != 0.4)
             or policy["checkpoints"][str(seed)] != hashlib.sha256(path.read_bytes()).hexdigest()
         ):
             raise ValueError("model binding failed")

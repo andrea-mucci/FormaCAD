@@ -35,12 +35,12 @@ def overlap(gold, predicted):
     return 2 * intersection / (gold[1] - gold[0] + predicted[1] - predicted[0] + 2)
 
 
-def answer_key(rows, queries):
+def answer_key(rows, queries, *, source=design_attribution):
     result = {}
     for i, (row, q) in enumerate(zip(rows, queries, strict=True)):
         if not row.target or row.family != "shaft":
             continue
-        phrases = design_attribution.spans(i // 2)
+        phrases = source.spans(i // 2)
         offsets = text.align_phrases(row.text, q, phrases)
         if set(offsets) != set(row.target.values):
             raise ValueError("incomplete evidence")

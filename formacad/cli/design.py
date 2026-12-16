@@ -53,17 +53,28 @@ def generate(request, checkpoint):
         relations = set(keys) == set(map(str, design_consensus.RELATION_SEEDS))
         scope = set(keys) == set(map(str, design_consensus.SCOPE_SEEDS))
         grounding = set(keys) == set(map(str, design_consensus.GROUNDING_SEEDS))
-        if relations or scope or grounding:
-            if scope or grounding:
+        amendments = set(keys) == set(map(str, design_consensus.AMENDMENT_SEEDS))
+        if relations or scope or grounding or amendments:
+            if scope or grounding or amendments:
                 from formacad.inspect import design_scope as reviewer
             else:
                 from formacad.inspect import design_relations as reviewer
 
             models, vocab, policy = design_consensus.load(
                 checkpoint,
-                **({"grounding": True} if grounding else dict(relations=relations, scope=scope)),
+                **(
+                    {"amendments": True}
+                    if amendments
+                    else {"grounding": True}
+                    if grounding
+                    else dict(relations=relations, scope=scope)
+                ),
             )
-            schema = design_text.GROUNDING_SCHEMA if grounding else design_text.RELATION_SCHEMA
+            schema = (
+                design_text.GROUNDING_SCHEMA
+                if grounding or amendments
+                else design_text.RELATION_SCHEMA
+            )
         else:
             models, vocab, policy = design_consensus.load(checkpoint, bindings=bindings)
             reviewer = design_binding_review if bindings else design_consensus
@@ -72,7 +83,7 @@ def generate(request, checkpoint):
             sentence,
             limit=design_text.INFERENCE_LIMIT,
             clauses=True,
-            bindings=bindings or relations or scope or grounding,
+            bindings=bindings or relations or scope or grounding or amendments,
         )
         predictions = [design_text.predict(model, vocab, [raw])[0] for model in models]
         final = reviewer.decide(

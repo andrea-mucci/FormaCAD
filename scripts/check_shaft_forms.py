@@ -28,7 +28,7 @@ def forms(source=design_references):
         for key, label in LABELS.items():
             text = (
                 "Make a centered shaft in a round housing with two opposed flanged bushings, "
-                "flanges out.{spacer}\nShaft diameter {diameter:g} mm\nshaft length {length:g} mm\n"
+                "flanges out.{spacer}\nShaft diameter {diameter:.12g} mm\nshaft length {length:.12g} mm\n"
                 "bushing wall {wall:g} mm\n{label} {height:g} mm\nflange thickness {flange:g} mm\n"
                 "diametral clearance at both fits {clearance:g} mm\n"
                 "tolerance per mating diameter +/-{tolerance:g} mm\n"
@@ -38,8 +38,12 @@ def forms(source=design_references):
             yield assembly_benchmark.Case("supplied", "shaft", key, text, target)
 
 
-def run(previous, models, *, grounding=False):
-    if grounding:
+def run(previous, models, *, grounding=False, amendments=False):
+    if amendments:
+        from formacad.eval import design_revisions
+
+        panel = list(forms(design_revisions))
+    elif grounding:
         from formacad.eval import design_attribution
 
         panel = list(forms(design_attribution))
@@ -52,7 +56,9 @@ def run(previous, models, *, grounding=False):
     ]
     outputs = {}
     for flag, folder in ((False, previous), (True, models)):
-        size = check_familiar._apply(panel, rows, folder, current=flag, grounding=grounding)
+        size = check_familiar._apply(
+            panel, rows, folder, current=flag, grounding=grounding, amendments=amendments
+        )
         vocab = private_io.read_unique(folder / "release.json")["vocab"]
         if len(vocab) != size:
             raise ValueError("unexpected vocabulary size")
@@ -78,10 +84,16 @@ if __name__ == "__main__":
     private_io.disable_crash_dumps()
     torch.set_num_threads(1)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--amendments", action="store_true", help="Gen-71 and Gen-72")
+    version.add_argument(
         "--grounding", action="store_true", help="Gen-70 and Gen-71 on the new shaft drawings"
     )
     parser.add_argument("previous", type=Path)
     parser.add_argument("models", type=Path)
     args = parser.parse_args()
-    print(json.dumps(run(args.previous, args.models, grounding=args.grounding)))
+    print(
+        json.dumps(
+            run(args.previous, args.models, grounding=args.grounding, amendments=args.amendments)
+        )
+    )

@@ -1,0 +1,215 @@
+"""Replay the two shaft vetoes after calibration. Output aggregate JSON only.
+
+Each arm sees the same three raw predictions. Individual reviews use the
+benchmark's 0.95 threshold. Eligible reviews use zero before the locked vote.
+Correct and wrong count returned drafts only. Withholding is the desired
+outcome on every negative. Blocked counts compare to raw, added counts to
+locked. Removing both checks still requires housing span, wall ownership,
+quantity accounting (including explicit fit conversion), intent and valid CAD.
+"""
+
+import argparse
+from collections import Counter, defaultdict
+import json
+from pathlib import Path
+
+import torch
+
+from formacad.data import private_io
+from formacad.inspect import design_consensus as consensus, design_scope
+from formacad.models import design_text as text
+from scripts import check_readability, design_benchmark, dialogue_benchmark as study
+
+
+ARMS = {
+    "locked": consensus.ShaftDiagnostic(),
+    "no_insertion": consensus.ShaftDiagnostic(skip_insertion=True),
+    "no_fit": consensus.ShaftDiagnostic(skip_fit=True),
+    "neither": consensus.ShaftDiagnostic(skip_insertion=True, skip_fit=True),
+}
+
+
+def _decisions(query, raw, vocab, policy):
+    """Run every downstream check, even for an originally vetoed proposal."""
+    result = {"raw": dict(individual=raw, vote=[consensus.vote(raw, **policy)])}
+    for arm, diagnostic in ARMS.items():
+        individual = [design_scope.guard(query, p, vocab, diagnostic=diagnostic) for p in raw]
+        eligible = [
+            design_scope.guard(query, p, vocab, diagnostic=diagnostic, threshold=0) for p in raw
+        ]
+        result[arm] = dict(
+            individual=individual, eligible=eligible, vote=[consensus.vote(eligible, **policy)]
+        )
+    if result["locked"]["vote"] != [design_scope.decide(query, raw, vocab, **policy)]:
+        raise ValueError("diagnostic baseline changed the locked decision")
+    return result
+
+
+def _compare(saved, decisions, target, *, previous):
+    for key, arm, level in (
+        ("previous" if previous else "network", "raw", "individual"),
+        ("previous_review" if previous else "review", "locked", "individual"),
+        ("previous_consensus" if previous else "consensus", "locked", "vote"),
+    ):
+        if [design_benchmark.grade(p, target) for p in decisions[arm][level]] != saved[key]:
+            raise ValueError(f"{key} diverged from primary shaft results")
+
+
+def _count(group, query, target, decisions, vocab, complete=None):
+    """A proposal can only be vetoed. A weaker arm cannot lose an accepted draft."""
+    group["requests"] = group.get("requests", 0) + 1
+    group["tokens"] = group.get("tokens", 0) + len(query.tokens)
+    group["unknown"] = group.get("unknown", 0) + sum(t not in vocab for t in query.tokens)
+    group["vocabulary"] = len(vocab)
+    for arm, levels in decisions.items():
+        totals = group.setdefault(arm, {})
+        if arm != "raw":
+            reasons = totals.setdefault("vetoes", {"correct": Counter(), "wrong": Counter()})
+        for level, proposals in levels.items():
+            counts = totals.setdefault(level, Counter())
+            counts.update(
+                attempts=len(proposals),
+                correct=sum(p.program is not None and p.program == target for p in proposals),
+                wrong=sum(p.program is not None and p.program != target for p in proposals),
+                withheld=sum(p.program is None for p in proposals),
+            )
+            if target is not None and level == "individual":
+                exact = [p.program == target for p in proposals]
+                counts["with_correct_seed"] += any(exact)
+                counts["unanimous_correct"] += all(exact)
+            if complete is not None:
+                # Count the pair once in its negative subgroup. The model
+                # sees the two independent requests without the pairing.
+                gold, positive = complete
+                counts["paired_success"] += sum(
+                    a.program == gold and b.program is None
+                    for a, b in zip(positive[arm][level], proposals, strict=True)
+                )
+            if arm == "raw":
+                continue
+            source = decisions["raw"]["individual" if level == "eligible" else level]
+            baseline = decisions["locked"][level]
+            for raw, locked, current in zip(source, baseline, proposals, strict=True):
+                if current.program is not None and current != raw:
+                    raise ValueError("review introduced a draft")
+                if locked.program is not None and current != locked:
+                    raise ValueError("ablation lost a locked draft")
+                if raw.program is None:
+                    continue
+                kind = "correct" if raw.program == target else "wrong"
+                if current.program is None:
+                    counts["blocked_" + kind] += 1
+                    if level == "individual":
+                        reasons[kind][current.reason] += 1
+                elif locked.program is None:
+                    counts["added_" + kind] += 1
+            for kind in ("correct", "wrong"):
+                counts.setdefault("blocked_" + kind, 0)
+                counts.setdefault("added_" + kind, 0)
+
+
+def measure(cases, queries, trios, vocab, policy, *, previous, metadata=None, evidence=None):
+    """Keep the original negative labels on the earlier, exposed panel."""
+    groups = defaultdict(dict)
+    words = set(vocab)
+    complete = None
+    for i, (case, query, raw) in enumerate(zip(cases, queries, trios, strict=True)):
+        if case.family != "shaft":
+            continue
+        decisions = _decisions(query, raw, words, policy)
+        if evidence is not None:
+            _compare(evidence[i], decisions, case.target, previous=previous)
+        if case.target is not None:
+            if i % 2 or complete is not None:
+                raise ValueError("misaligned complete shaft")
+            _count(groups["complete"], query, case.target, decisions, words)
+            complete = (case.target, decisions)
+        else:
+            if not i % 2 or complete is None or cases[i - 1].family != "shaft":
+                raise ValueError("unpaired shaft negative")
+            label = metadata(i // 2)["negative"] if metadata else case.issue
+            for group in ("negative", label):
+                _count(groups[group], query, None, decisions, words, complete)
+            complete = None
+    if complete is not None or any(
+        groups[k].get("requests") != 96 for k in ("complete", "negative")
+    ):
+        raise ValueError("expected 96 complete and 96 negative shafts")
+    for group in groups.values():
+        group["unknown_fraction"] = group["unknown"] / group["tokens"]
+    return dict(groups)
+
+
+@torch.inference_mode()
+def _predict(networks, vocab, queries):
+    result = []
+    for start in range(0, len(queries), 48):
+        batch = queries[start : start + 48]
+        outputs = []
+        for model in networks:
+            check_readability.cool()
+            outputs.append(text.predict(model, vocab, batch))
+        result.extend(zip(*outputs, strict=True))
+    return result
+
+
+def run(previous, models, root=None):
+    from formacad.eval import design_revisions
+
+    cases = study.panel(amendments=True)
+    old, new = study.GROUNDING_DEV, study.AMENDMENT_DEV
+    if len(cases) != new + 384 or new - old != 384:
+        raise ValueError("unexpected study boundaries")
+    evidence = None
+    if root is not None:
+        if study.freeze(cases, models, previous, amendments=True) != study.read(
+            root / "protocol.json"
+        ):
+            raise ValueError("primary experiment changed")
+        if study.read(root / "review.json") != study.read(models / "review.json"):
+            raise ValueError("expected the locked primary policy")
+        evidence = study.read(root / "evidence.json")
+        if len(evidence) != len(cases):
+            raise ValueError("incomplete primary evidence")
+    # Recreate the development batch overlapping the exposed panel. Gen-71
+    # ran continuously. Gen-72 started a new batch at the fresh boundary.
+    prefix = old % 48
+    queries = study.queries(cases[old - prefix :], bindings=True)
+    split = prefix + new - old
+    result = {}
+    for generation, folder in (("gen71", previous), ("gen72", models)):
+        prior = generation == "gen71"
+        networks, vocab, saved = consensus.load(folder, grounding=prior, amendments=not prior)
+        policy = {k: saved[k] for k in ("votes", "threshold")}
+        report = result[generation] = {"policy": policy}
+        if prior:
+            trios = _predict(networks, vocab, queries)
+        else:
+            trios = _predict(networks, vocab, queries[:split])
+            trios.extend(_predict(networks, vocab, queries[split:]))
+        for name, start, offset, metadata in (
+            ("exposed", old, prefix, None),
+            ("fresh", new, split, design_revisions.metadata),
+        ):
+            report[name] = measure(
+                cases[start : start + 384],
+                queries[offset : offset + 384],
+                trios[offset : offset + 384],
+                vocab,
+                policy,
+                previous=prior,
+                metadata=metadata,
+                evidence=None if evidence is None else evidence[start : start + 384],
+            )
+    return result
+
+
+if __name__ == "__main__":
+    private_io.disable_crash_dumps()
+    torch.set_num_threads(1)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("previous", type=Path)
+    parser.add_argument("models", type=Path)
+    parser.add_argument("--root", type=Path, help="verify against the locked benchmark directory")
+    args = parser.parse_args()
+    print(json.dumps(run(args.previous, args.models, args.root), allow_nan=False))

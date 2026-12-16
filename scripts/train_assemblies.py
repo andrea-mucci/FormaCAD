@@ -19,6 +19,7 @@ BINDING_SEEDS = (6800, 6801, 6802)
 RELATION_SEEDS = (6900, 6901, 6902)
 SCOPE_SEEDS = (7000, 7001, 7002)
 GROUNDING_SEEDS = (7100, 7101, 7102)
+AMENDMENT_SEEDS = (7200, 7201, 7202)
 SPAN_WEIGHT = 0.4
 OWNER_WEIGHT = 0.6
 ISSUE_WEIGHT = 0.5
@@ -48,14 +49,22 @@ def release(
     relations=False,
     scope=False,
     grounding=False,
+    amendments=False,
     control=False,
     spans=None,
 ):
     source = design_diverse
     labels = Counter()
-    if control and not grounding:
+    if grounding and amendments:
+        raise ValueError("choose a single release")
+    if control and not (grounding or amendments):
         raise ValueError("control requires the grounding release")
-    if grounding:
+    if amendments:
+        from formacad.data import design_amendments
+
+        source = design_amendments
+        grounding = relations = bindings = True
+    elif grounding:
         from formacad.data import design_grounding
 
         source = design_grounding
@@ -159,7 +168,7 @@ def release(
     )
     if bindings:
         pairs = len(examples) - counts["ask"] - len(complete)
-        if len(unique) != len(examples) or pairs != 30_000:
+        if len(unique) != len(examples) or pairs != (54_000 if amendments else 30_000):
             raise ValueError("unexpected duplicate training prompt or graph")
         receipt.update(bindings=True, labels=dict(labels), pairs=pairs, weights=list(AUX_WEIGHTS))
         if relations:
@@ -169,11 +178,13 @@ def release(
             raise ValueError("duplicate training prompt or graph")
         receipt["clauses"] = True
     if grounding:
-        if labels["grounded"] != 48_000:
+        if labels["grounded"] != (96_000 if amendments else 48_000):
             raise ValueError("incomplete span release")
         receipt.update(grounding=True, span_weight=0.0 if control else SPAN_WEIGHT)
     elif scope:
         receipt["scope"] = True
+    if amendments:
+        receipt.update(amendments=True, amendment_groups=source.GROUPS)
     return examples, requests, receipt
 
 
@@ -253,8 +264,9 @@ def main():
     parser.add_argument("--temporary", action="store_true")
     version = parser.add_mutually_exclusive_group()
     parser.add_argument(
-        "--control", action="store_true", help="Gen-71 first seed with no phrase loss"
+        "--control", action="store_true", help="no phrase loss, Gen-71 seed one or Gen-72 all seeds"
     )
+    version.add_argument("--amendments", action="store_true", help="Gen-72 dimension changes")
     version.add_argument("--grounding", action="store_true", help="Gen-71 phrase supervision")
     version.add_argument("--scope", action="store_true", help="Gen-70 component references")
     version.add_argument("--relations", action="store_true", help="Gen-69 component owners")
@@ -262,10 +274,13 @@ def main():
     version.add_argument("--clauses", action="store_true", help="Gen-67 clause-aware release")
     args = parser.parse_args()
     seeds = CLAUSE_SEEDS if args.clauses else SEEDS
-    if args.control and not args.grounding:
-        parser.error("--control requires --grounding")
-    args.relations |= args.scope or args.grounding
-    if args.grounding:
+    if args.control and not (args.amendments or args.grounding):
+        parser.error("--control requires --grounding or --amendments")
+    args.relations |= args.scope or args.grounding or args.amendments
+    if args.amendments:
+        seeds = AMENDMENT_SEEDS
+        args.bindings = True
+    elif args.grounding:
         seeds = GROUNDING_SEEDS[:1] if args.control else GROUNDING_SEEDS
         args.bindings = True
     elif args.relations:
@@ -280,10 +295,12 @@ def main():
     torch.set_num_threads(1)
     supervision = [] if args.train and args.bindings else None
     spans = None
-    if args.train and args.grounding and not args.control:
-        from formacad.data import design_grounding
+    if args.train and (args.grounding or args.amendments) and not args.control:
+        from formacad.data import design_amendments, design_grounding
 
-        spans = torch.full((design_grounding.TRAIN_SIZE, len(design_text.ASSEMBLY_FIELDS), 2), -100)
+        size = design_amendments.TRAIN_SIZE if args.amendments else design_grounding.TRAIN_SIZE
+
+        spans = torch.full((size, len(design_text.ASSEMBLY_FIELDS), 2), -100)
     examples, requests, receipt = release(
         clauses=args.clauses,
         bindings=args.bindings,
@@ -291,6 +308,7 @@ def main():
         relations=args.relations,
         scope=args.scope,
         grounding=args.grounding,
+        amendments=args.amendments,
         control=args.control,
         spans=spans,
     )

@@ -129,7 +129,7 @@ def _checked_labels(request, program):
     return replace(request, tokens=tuple(tokens))
 
 
-def guard(request, proposal, vocabulary, *, threshold=0.95):
+def guard(request, proposal, vocabulary, *, threshold=0.95, diagnostic=consensus.ShaftDiagnostic()):
     """Accept only the original proposal after ownership and all existing checks."""
     program = proposal.program
     if not program:
@@ -143,7 +143,7 @@ def guard(request, proposal, vocabulary, *, threshold=0.95):
         if request is None:
             return text.Proposal(None, "check-shell" if family == "shaft" else "check-planter")
     terms = set(vocabulary) | {"excluding", "bushing", "floor"}
-    return review.guard(request, proposal, terms, threshold=threshold)
+    return review.guard(request, proposal, terms, threshold=threshold, diagnostic=diagnostic)
 
 
 def decide(request, proposals, vocabulary, *, votes, threshold):

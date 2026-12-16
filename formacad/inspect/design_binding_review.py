@@ -126,7 +126,7 @@ def _clauses(tokens):
     yield start, len(tokens)
 
 
-def _measurements(request, program, numbers, tokens):
+def _measurements(request, program, numbers, tokens, *, diagnostic=consensus.ShaftDiagnostic()):
     family = program.ops[0]
     fit_issue = "check-saucer" if family == "planter" else "check-fit"
     found = False
@@ -149,6 +149,8 @@ def _measurements(request, program, numbers, tokens):
                 or words & _TOL
                 or "clearance" not in program.values
             ):
+                if diagnostic.skip_fit:
+                    continue
                 return fit_issue
             found = True
             i = lengths[0]
@@ -164,7 +166,9 @@ def _measurements(request, program, numbers, tokens):
                     if diameter and tokens[j] in _DIAMETRAL | {"diameter"}:
                         tokens[j] = "radial"
             normal = replace(request, numbers=tuple(numbers))
-            if text.copy_number(normal, i, "clearance") != program.values["clearance"]:
+            if not diagnostic.skip_fit and (
+                text.copy_number(normal, i, "clearance") != program.values["clearance"]
+            ):
                 return fit_issue
         elif len(lengths) > 1:
             # Several explicit component labels without reliable boundaries
@@ -175,16 +179,20 @@ def _measurements(request, program, numbers, tokens):
                 return "check-shell"
         elif len(lengths) == 1:
             key = _label(family, words)
+            if (diagnostic.skip_insertion and key == "height") or (
+                diagnostic.skip_fit and key == "tolerance"
+            ):
+                continue
             if key and text.copy_number(request, lengths[0], key) != program.values.get(key):
                 if family == "planter":
                     return "check-planter"
                 return "check-fit" if key == "tolerance" else "check-" + key
-    if "clearance" in program.values and not found:
+    if not diagnostic.skip_fit and "clearance" in program.values and not found:
         return fit_issue
     return None
 
 
-def guard(request, proposal, vocabulary, *, threshold=0.95):
+def guard(request, proposal, vocabulary, *, threshold=0.95, diagnostic=consensus.ShaftDiagnostic()):
     """Veto an inconsistent graph before the usual full quantity and intent checks."""
     program = proposal.program
     if not program:
@@ -197,11 +205,15 @@ def guard(request, proposal, vocabulary, *, threshold=0.95):
         return text.Proposal(None, "unsupported-feature")
     if not _direction(request, program, numbers, tokens):
         return text.Proposal(None, "check-twist")
-    issue = _measurements(request, program, numbers, tokens)
+    if program.ops[0] != "shaft":
+        diagnostic = consensus.ShaftDiagnostic()
+    issue = _measurements(request, program, numbers, tokens, diagnostic=diagnostic)
     if issue:
         return text.Proposal(None, issue)
     checked = replace(request, numbers=tuple(numbers), tokens=tuple(tokens))
-    return consensus.guard(checked, proposal, set(vocabulary) | _TERMS, threshold=threshold)
+    return consensus.guard(
+        checked, proposal, set(vocabulary) | _TERMS, threshold=threshold, diagnostic=diagnostic
+    )
 
 
 def decide(request, proposals, vocabulary, *, votes, threshold):

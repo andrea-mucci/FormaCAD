@@ -1,4 +1,4 @@
-"""Write a local, offline evidence sheet for a Gen-71 shaft request."""
+"""Write a local, offline evidence sheet for a Gen-71 or Gen-72 shaft request."""
 
 import argparse
 from html import escape
@@ -56,9 +56,9 @@ def field_status(key, request, evidence):
     return "Three matching predictions"
 
 
-def render(sentence, request, vocab, decision, evidence):
+def render(sentence, request, vocab, decision, evidence, *, amendments=False):
     unknown = sum(t not in vocab for t in request.tokens)
-    parts = [HEADER]
+    parts = [HEADER.replace("GEN-71", "GEN-72") if amendments else HEADER]
     if decision.program is None:
         parts += [
             "<h1>Clarification needed</h1>",
@@ -114,7 +114,11 @@ def render(sentence, request, vocab, decision, evidence):
 @torch.inference_mode()
 def inspect(sentence, folder):
     request = text.parse(sentence, bindings=True, limit=text.INFERENCE_LIMIT)
-    models, vocab, policy = design_consensus.load(folder, grounding=True)
+    locked = private_io.read_unique(folder / "review.json")
+    amendments = set(locked["checkpoints"]) == set(map(str, design_consensus.AMENDMENT_SEEDS))
+    models, vocab, policy = design_consensus.load(
+        folder, grounding=not amendments, amendments=amendments
+    )
     words = text.encode([request], vocab, len(request.tokens))
     evidence, drafts = [], []
     for model in models:
@@ -126,7 +130,7 @@ def inspect(sentence, folder):
     decision = design_scope.decide(
         request, drafts, vocab, votes=policy["votes"], threshold=policy["threshold"]
     )
-    return render(sentence, request, vocab, decision, evidence)
+    return render(sentence, request, vocab, decision, evidence, amendments=amendments)
 
 
 def main():

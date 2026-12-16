@@ -74,9 +74,11 @@ def _protocol(panel, previous, models, root):
 
 
 @torch.inference_mode()
-def _apply(panel, rows, folder, *, current, grounding=False):
+def _apply(panel, rows, folder, *, current, grounding=False, amendments=False):
     options = (
-        dict(grounding=current, scope=not current)
+        dict(amendments=current, grounding=not current)
+        if amendments
+        else dict(grounding=current, scope=not current)
         if grounding
         else dict(scope=current, relations=not current)
     )
@@ -93,7 +95,7 @@ def _apply(panel, rows, folder, *, current, grounding=False):
     old = "legacy_guard" if current else "previous_consensus"
     new = "consensus" if current else "updated_guard"
     guards = ((old, design_relations), (new, design_scope))
-    if grounding:
+    if grounding or amendments:
         guards = (("consensus" if current else "previous_consensus", design_scope),)
     for case, row, q, trio in zip(panel, rows, requests, drafts, strict=True):
         row[raw] = [bench.grade(p, case.target) for p in trio]
