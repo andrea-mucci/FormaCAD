@@ -128,3 +128,14 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 ```
 
 With fewer than four eligible writers, report only the collection status. The separate synthetic length challenge cannot establish how real writers describe parts.
+
+### Compare Gen-73 and Gen-74
+
+Keep the same independent forms, writer exclusions and local consent requirements. Set `GEN73` and `GEN74` to separate, verified main model directories. Both use seeds 7100 through 7102. Only Gen-74 has the piece inventory in its receipt. Neither whole-word control directory qualifies as a main model for this comparison.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers --subwords "$STUDY" "$GEN73" "$GEN74"
+```
+
+With fewer than four eligible independent writers the comparison stays closed. Keep individual responses, identifiers and model artifacts local.

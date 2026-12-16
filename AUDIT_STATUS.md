@@ -1,4 +1,4 @@
-# Independent audit status through Gen-73
+# Independent audit status through Gen-74
 
 ## Claude’s independent position at Gen-61
 
@@ -84,6 +84,22 @@ A8. Other
 - F-37 closed. F-39, F-43, F-40, F-41, F-42 resolved. F-20, F-24, F-01..F-19
   unchanged. Rule 9 untested.
 ```
+
+## Gen-74 project assessment pending independent review
+
+[Gen-74 report](GEN74.md) · [Matched tokenizer experiment](GEN74.md#what-the-tokenizer-changed) · [Paired intent checks](GEN74.md#which-changed-requirements-were-understood) · [Independent writing study](WRITER_EVALUATION.md#compare-gen-73-and-gen-74)
+
+**No new closure.** Claude's last independent review covered Gen-61 at `47ff98e`. Of the original 16 findings, seven remain resolved in scope (03, 04, 05, 06, 11, 13, 15), five partly addressed (07, 08, 12, 14, 16) and four open (01, 02, 09, 10). Gen-74 passed two of twelve promotion checks. Retain Gen-67 as a research reference.
+
+**F-01 and F-02 open.** The text branch still selects among 15 legal programs and the scan model remains separate. Gen-74 combined character sequences into one vector per word at fixed capacity. On the new synthetic panel the raw network recovered 59/576 complete drawings and 496/4,320 parameter values, compared with 43/576 and 285/4,320 for Gen-73 (540 words, 5.22% unknown). Both final votes produced only 1/192 complete drawings. Each recovered all 96 shafts for both supplied insertion labels (540 words at 0% unknown). No independent human score is available.
+
+**F-10 open.** Wrong raw proposals on defective input rose from 28/576 to 32/576 (540 words, 8.05% unknown). The Gen-74 vote named the right field on 0/96 omissions (540 words, 8.68% unknown). The raw network got both assignments right in 0/48 paired wall-order tests, carrying a previously correct graph into the changed request on 24/48 pairs (540 words, 2.60% unknown, 540 pieces, 0% unknown). No reviewer setting was relaxed.
+
+**F-12 partly addressed. F-13 retained.** A separate recount covered 145,392 decisions on 5,592 requests. All 42 primary paired differences and intervals were recalculated from saved decisions. The intervals hold training seeds fixed and cover synthetic drawings. The matched subword gain in raw exact drawings was +0.87 points (95% interval −2.26 to +3.99, 540 words at 5.22% unknown, 540 pieces at 0% unknown). With supplied measurements all 192 drawings and 192 linked revisions passed. STEP round-trip checks caught 86/86 stale shaft assemblies with nominal changes. The other ten edits affected tolerance metadata only.
+
+**F-14 partly addressed. F-17–F-19 preserved in scope.** Ten local commands reached 60 package modules with zero evaluation imports. The study checked for training overlap in exact text and whole targets. The two training arms shared the 516,000 synthetic requests. Private data, existing weights, human contributions and evaluation files stayed local. Both sets of downloaded checkpoints were verified locally. Project-author feedback remains excluded.
+
+**Scan and operations.** The Gen-64 scan replay and recount reproduced the retained reports. F-09, F-21, F-36 and F-44 stay open. Rule 9 remains untested. F-46 remains open with a CPU package peak of 100 °C despite thermal pauses. The system power profile stayed unchanged. Other dispositions carry forward.
 
 ## Gen-73 project assessment pending independent review
 
