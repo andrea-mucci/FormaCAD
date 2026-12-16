@@ -1,12 +1,14 @@
 # FormaCAD
 
-**[Gen-72 results and reproduction](GEN72.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
+**[Gen-73 results and reproduction](GEN73.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
-**Gen-72 failed promotion.** Training with explicit corrections raised exact raw graphs on corrected wording from 0 to 22 out of 192 attempts across three seeds (540 vocabulary entries at 3.75% unknown tokens, 604 at 2.57%). On the full set of 192 complete synthetic requests, exact votes fell from five to two (540 at 3.26%, 604 at 2.28%). Both versions withheld all 192 negatives (540 at 4.62%, 604 at 2.96%). Keep Gen-67 as a research reference and inspect every draft.
+**Gen-73 failed promotion.** On 192 complete synthetic requests with new wording, Gen-72 and Gen-73 both withheld every draft. Raw exact drawings fell from 235/576 to 161/576 (604 vocabulary entries at 5.14% unknown tokens, 540 at 6.02%). Wrong raw drafts on requests needing clarification fell from 51/576 to 34/576 (604 at 7.42%, 540 at 8.41%). Keep Gen-67 as a research reference and inspect every draft.
 
-The most reliable shaft input tested uses [one labelled measurement per line](TEXT_DESIGN.md#when-a-bushing-length-is-unclear). With supplied measurements both models returned 96/96 exact shaft assemblies for either explicit insertion label (540 and 604 entries at 0% unknown). The [edit checks](MECHANISM.md) explain why a new tolerance can leave nominal STEP geometry unchanged.
+For shaft assemblies, use [one labelled measurement per line](TEXT_DESIGN.md#when-a-bushing-length-is-unclear). With supplied fields both votes returned the correct assembly on all 96 drawings for either explicit insertion label (604 and 540 entries at 0% unknown). For corrections, [check the selected number](TEXT_DESIGN.md#correcting-a-dimension) and verify the fit on the [edited assembly](MECHANISM.md).
 
 ## Earlier results
+
+[Gen-72 corrections and withdrawals](GEN72.md)
 
 [Gen-71 phrase supervision and matched quantities](GEN71.md)
 

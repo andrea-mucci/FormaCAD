@@ -202,3 +202,31 @@ class WordReplay(unittest.TestCase):
         row["consensus"] = [grade(DRAFT, SHAFT)]
         with self.assertRaisesRegex(ValueError, "locked vote"):
             check_vetoes.word_check([case], [q], [row], vocabulary, policy, previous=False)
+
+    def test_retention_replays_selected_occurrences_and_confidence(self):
+        sentence = "Plate. Length 100 mm; use width 60 mm, not width 50 mm; thickness 5 mm."
+        q = text.parse(sentence, bindings=True)
+        words = text.vocabulary([q])
+        roles = ("length", "width", "ignore", "thickness")
+        draft = text.assemble(q, ("plate",), roles, 0.9)
+        case = Case("exposed", "plate", "complete", sentence, draft.program)
+        grade = check_vetoes.design_benchmark.grade(draft, case.target)
+        row = dict(network=[grade] * 3, consensus=[grade], source_roles=[list(roles)] * 3)
+
+        def replay():
+            return check_vetoes.word_check(
+                [case],
+                [q],
+                [row],
+                words,
+                dict(votes=3, threshold=0.8),
+                previous=False,
+                retention=True,
+            )
+
+        stats = replay()["groups"]["exposed_complete"]
+        for key in ("any_correct", "unanimous_correct", "confident_correct", "locked_correct"):
+            self.assertEqual(stats[key], 1)
+        row["source_roles"][0] = ["length", "ignore", "width", "thickness"]
+        with self.assertRaisesRegex(ValueError, "locked vote"):
+            replay()

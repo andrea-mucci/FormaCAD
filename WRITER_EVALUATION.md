@@ -117,3 +117,14 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 ```
 
 The scorer counts requests over the 192-token limit as failures. Preserve the submitted wording. Do not truncate a response, ask for a shorter version after seeing a score, or copy text into training. Report only aggregate results from a sufficiently large independent set.
+
+### Compare Gen-72 and Gen-73
+
+Use the same frozen independent forms, with one return per independent writer. Exclude project-author responses. Keep the Gen-73 release receipt with the three calibrated main checkpoints. The earlier Gen-71 files have the same seed numbers. The Gen-73 control is ineligible for voting.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.score_design_writers --retention "$STUDY" "$GEN72" "$GEN73"
+```
+
+With fewer than four eligible writers, report only the collection status. The separate synthetic length challenge cannot establish how real writers describe parts.
