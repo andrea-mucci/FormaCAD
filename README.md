@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.19 evaluation](FCL19.md)** · [Try the supervised language interface](FCL.md) · [Run the paired verifier checks](FCL.md#test-a-new-independent-panel)
+
+The FCL preview now checks how dimensions change together during edits. With reference proposals supplied, it distinguished 11/24 new relationship pairs and 10/36 operation pairs. It withheld 50/84 valid requests. The existing default stays in place. These are synthetic verifier tests with no new model calls.
+
 **[Gen-74 results and reproduction](GEN74.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
 **Gen-74 failed promotion.** On 192 complete synthetic requests with unfamiliar wording, Gen-73 and Gen-74 each returned only one draft after review. Both were correct. Raw exact drawings rose from 43/576 to 59/576, but wrong drafts also rose from 13/576 to 37/576. Both systems have 540 whole-word entries at 5.22% unknown. Gen-74 adds a 540-piece representation. Keep Gen-67 as a research reference and inspect every draft.

@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.19 project follow-up
+
+The [fixed-model verifier study](FCL19.md) adds controlled checks for operation scope, ownership and live dimension links. In fresh synthetic tests using supplied proposals, the verifier passed 10/36 scope pairs and 11/24 relationship pairs. It withheld 50/84 valid cases. This provides limited evidence for language coverage and editing behavior. It does not establish human generalization, a unified CAD system or safe autonomous editing. No independent finding is closed by this study.
+
 ## Claude’s independent position at Gen-61
 
 Claude audited commit `47ff98e`. The auditor supplied the following findings, including the revised assessment of Rule 8 and the limits of independent verification.

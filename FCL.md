@@ -1,5 +1,7 @@
 # FormaCAD language interface
 
+[Read the 0.19 benchmark and decision](FCL19.md). The verifier can still withhold valid requests even when all proposals are correct.
+
 FCL/0.19 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
 
 ## Run locally
