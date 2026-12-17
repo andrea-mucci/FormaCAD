@@ -151,3 +151,54 @@ class BasisTest(unittest.TestCase):
         tally = score([json.dumps(row)])["candidate"]
         self.assertEqual((tally["solved"], tally["blocked"], tally["adversary"]["hold"]), (1, 9, 1))
         self.assertNotEqual(Semantic().start(PLATE, {}, {})["status"], "ask")
+
+
+class FitPolicyTest(unittest.TestCase):
+    def test_owner_count_conflict(self):
+        for phrase in ("one clip on each of the two bearings", "one clip on each of two bearings"):
+            text = MECHANISM.replace("two bearings and two split clips per shaft", phrase)
+            self.assertEqual(Interpreter().start(text, {}, {})["status"], "hold")
+
+    def test_axis_conflict_in_relationship(self):
+        from formacad.fcl.projection import equation
+
+        with self.assertRaises(ValueError):
+            equation("plate", "plate length in y is twice plate width")
+        self.assertIn("twice", equation("plate", "plate length in x is twice plate width"))
+
+    def test_no_inheritance_from_another_number(self):
+        from formacad.fcl.fit_policy import proof
+
+        def check(text):
+            return proof(
+                dict(
+                    coverage={},
+                    evidence=dict(
+                        gap=dict(
+                            clause=text,
+                            offset=text.index("0.09"),
+                            literal="0.09",
+                            unit="mm",
+                            binding="0.09",
+                            basis="nominal",
+                            sentence=2,
+                        )
+                    ),
+                )
+            )
+
+        self.assertEqual(check("Total clearance 0.09 mm and backlash 0.23 mm")["basis"], "total")
+        for raw in (
+            "Total backlash 0.21 mm and clearance 0.09 mm",
+            "Common clearance 0.09 mm, with 0.22 mm total backlash",
+            "Bore and keyway clearance 0.09 mm",
+            "Total clearance 0.09 mm per side",
+        ):
+            with self.assertRaises(ValueError):
+                check(raw)
+
+    def test_no_review_changes_on_reply(self):
+        r = Interpreter()
+        q = r.start(PLATE, {}, {})
+        self.assertEqual(r.answer(q["key"], "radius", {}, {27: "unsupported"})["status"], "hold")
+        self.assertEqual(r.answer(q["key"], "radius", {}, {})["status"], "hold")

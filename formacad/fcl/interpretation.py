@@ -1,6 +1,6 @@
 """Supervised reader with independently checkable count and basis obligations."""
 
-from . import assertions, basis
+from . import assertions, basis, fit_policy
 from .decision import FAIL
 from .ground import segment
 from .projection import Projection, family_of
@@ -13,7 +13,24 @@ from .verifier import Semantic
 class Interpreter(Semantic):
     choice = None
 
+    def _checked_fit(self, result):
+        if result["status"] != "hold" and "gap" in result.get("evidence", {}):
+            try:
+                result["coverage"]["fit_basis"] = fit_policy.proof(result)
+            except FAIL:
+                self.choice = self.pending = None
+                e = result["evidence"]["gap"]
+                return dict(
+                    hold("unverified clearance basis"),
+                    unresolved=dict(index=e["sentence"], quote=e["clause"]),
+                    next="Restate the bore and keyway clearance as total or per side in a new request.",
+                )
+        return result
+
     def start(self, text, inventories, reviews, revision="new"):
+        return self._checked_fit(self._start(text, inventories, reviews, revision))
+
+    def _start(self, text, inventories, reviews, revision):
         self.choice = self.pending = None
         original = None
         try:
@@ -68,8 +85,9 @@ class Interpreter(Semantic):
     def answer(self, key, reply, inventories, reviews, revision="new"):
         choice, self.choice = self.choice, None
         if not choice:
-            return super().answer(key, reply, inventories, reviews, revision)
+            return self._checked_fit(super().answer(key, reply, inventories, reviews, revision))
         try:
-            return basis.answer(choice, key, revision, reply)
+            require(inventories == {} and reviews == {})
+            return self._checked_fit(basis.answer(choice, key, revision, reply))
         except FAIL:
             return hold("invalid or stale measurement choice")

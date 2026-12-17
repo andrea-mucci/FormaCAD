@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from .cardinality import CAPACITY
 from .ground import Reading, segment
 from .intent import PROPERTIES, project, scope
-from .mentions import demands
+from .mentions import AXIS, demands
 from .phrases import Source
 from .relations import parse_edge
 from .spec import NUM, require
@@ -74,9 +74,15 @@ def equation(family, s):
     candidate = re.sub(r"\b(?:is |must be )?kept at ", "is ", candidate)
     candidate = re.sub(r"\b(?:is |must be )?one half of ", "is half ", candidate)
     candidate = re.sub(r"\b(?:is |must be )?two times ", "is twice ", candidate)
-    candidate = re.sub(
-        r"\b(plate (?:length|width|thickness)) (?:along|in) [xyz]\b", r"\1", candidate
-    )
+    if family == "plate":
+
+        def axis(m):
+            require(m[2] == AXIS[m[1]])
+            return "plate " + m[1]
+
+        candidate = re.sub(
+            r"\bplate (length|width|thickness) (?:along|in) ([xyz])\b", axis, candidate
+        )
     if family in ("gears", "transmission"):
         candidate = re.sub(r"\b(?:both |the )?(?:gear )?bores\b", "common bore diameter", candidate)
         candidate = re.sub(r"\b(?:the )?shafts$", "shaft diameter", candidate)
@@ -133,6 +139,17 @@ class Projection:
         return NOUN[part]
 
     def distribution(self, index, s):
+        # Owner cardinality is independent of the number attached to the part.
+        for m in re.finditer(
+            r"\b(?:each|every) of (?:the )?("
+            + N
+            + r") (?:parallel )?(shaft|gear|bearing|journal|seat)s?\b",
+            s,
+        ):
+            owners = int(m[1]) if m[1].isdigit() else COUNT[m[1]]
+            role = "seat" if m[2] == "journal" else m[2]
+            require(CAPACITY[self.family][role] == owners)
+
         def replace(m):
             if m.re == EACH:
                 owner, n, a, other, b = m.groups()
