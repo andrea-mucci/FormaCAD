@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.20 project follow-up
+
+**F-02 and F-10 remain open.** The [fixed-model study](FCL20.md) recovered three additional valid requests on a new synthetic panel with correct proposals, reaching 30/84. It solved 11/24 separate measurement exchanges after asking. The first candidate guessed the convention on six others. A later veto blocked all six on replay and avoided premature release on 24 separately authored ambiguous assemblies. On that last panel it also withheld 17/24 explicit requests. No independent human study, autonomous approval or change to the protected default followed. These results close no independent finding.
+
 ## FCL/0.19 project follow-up
 
 The [fixed-model verifier study](FCL19.md) adds controlled checks for operation scope, ownership and live dimension links. In fresh synthetic tests using supplied proposals, the verifier passed 10/36 scope pairs and 11/24 relationship pairs. It withheld 50/84 valid cases. This provides limited evidence for language coverage and editing behavior. It does not establish human generalization, a unified CAD system or safe autonomous editing. No independent finding is closed by this study.

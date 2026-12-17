@@ -1,8 +1,8 @@
 # FormaCAD
 
-**[FCL/0.19 evaluation](FCL19.md)** · [Try the supervised language interface](FCL.md) · [Run the paired verifier checks](FCL.md#test-a-new-independent-panel)
+**[FCL/0.20 evaluation](FCL20.md)** · [Try the supervised language interface](FCL.md) · [Run the paired verifier checks](FCL.md#test-a-new-independent-panel)
 
-The FCL preview now checks how dimensions change together during edits. With reference proposals supplied, it distinguished 11/24 new relationship pairs and 10/36 operation pairs. It withheld 50/84 valid requests. The existing default stays in place. These are synthetic verifier tests with no new model calls.
+The guarded preview asks about measurement conventions and checks component counts against each assembly. It solved 79/84 archived requests and 30/84 new valid requests with supplied proposals. The first candidate guessed six ambiguous clearances, so it failed promotion. A later safeguard blocked all six on replay. The existing default stays in place.
 
 **[Gen-74 results and reproduction](GEN74.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
