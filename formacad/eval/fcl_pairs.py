@@ -29,10 +29,8 @@ def reference(row):
     return d, wire(d.family, dict(d.items), refs) + " end"
 
 
-def outcome(text, draft, reference=None):
-    decision = Semantic().start(
-        text, dict.fromkeys(MODELS, draft), dict.fromkeys(MODELS, "complete")
-    )
+def outcome(text, draft, reference=None, reader=Semantic):
+    decision = reader().start(text, dict.fromkeys(MODELS, draft), dict.fromkeys(MODELS, "complete"))
     require(decision["approved"] is False)
     if decision["status"] == "hold":
         return "held"
@@ -44,7 +42,7 @@ def outcome(text, draft, reference=None):
     return "exact" if refs == reference["refs"] else "wrong_citation"
 
 
-def score(lines):
+def score(lines, reader=Semantic):
     result = {k: Counter() for k in ("operations", "relationships")}
     seen = set()
     for raw in lines:
@@ -57,7 +55,7 @@ def score(lines):
             segment(b)
             counter = result["operations"]
             second_text = b
-            right = outcome(b, draft)
+            right = outcome(b, draft, reader=reader)
             expected = "held"
         else:
             second, alternate = reference(b)
@@ -68,14 +66,14 @@ def score(lines):
             )
             counter = result["relationships"]
             second_text = b["text"]
-            right = outcome(second_text, alternate, b)
+            right = outcome(second_text, alternate, b, reader=reader)
             expected = "exact"
-            counter["swapped_" + outcome(a["text"], alternate, a)] += 1
-            counter["swapped_" + outcome(second_text, draft, b)] += 1
+            counter["swapped_" + outcome(a["text"], alternate, a, reader=reader)] += 1
+            counter["swapped_" + outcome(second_text, draft, b, reader=reader)] += 1
         for text in (a["text"], second_text):
             require(text not in seen)
             seen.add(text)
-        left = outcome(a["text"], draft, a)
+        left = outcome(a["text"], draft, a, reader=reader)
         counter["a_" + left] += 1
         counter["b_" + right] += 1
         counter["pairs"] += 1
@@ -86,6 +84,13 @@ def score(lines):
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(score(sys.stdin), sort_keys=True))
+        import argparse
+
+        from formacad.fcl.interpretation import Interpreter
+
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("--preview", action="store_true", help="use the FCL/0.20 verifier")
+        reader = Interpreter if parser.parse_args().preview else Semantic
+        print(json.dumps(score(sys.stdin, reader), sort_keys=True))
     except (ValueError, TypeError, KeyError, RecursionError, AttributeError, ArithmeticError):
         sys.exit("The evaluation stopped due to invalid input. No partial score was published.")

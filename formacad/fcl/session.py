@@ -35,9 +35,18 @@ def validate(line):
 
 
 class Session:
+    reader_type = Semantic
+    version = "FCL/0.19 supervised preview"
+
     def __init__(self):
-        self.reader = Semantic()
+        self.reader = self.reader_type()
         self.waiting = None
+
+    def _local(self, text, revision):
+        body, _ = split(text)
+        if local_ledger(body) is not None or fully_bound(body) is not None:
+            return self.reader.start(text, {}, {}, revision)
+        return None
 
     def _need(self, state, tasks):
         token = secrets.token_urlsafe(24)
@@ -58,11 +67,11 @@ class Session:
         require(type(rev) is str and 0 < len(rev) <= 256)
         if keys == {"revision", "key", "reply"} and not pending:
             return self.reader.answer(message["key"], message["reply"], {}, {}, rev)
-        self.reader = Semantic()
+        self.reader = self.reader_type()
         if keys == {"request", "revision"}:
-            body, _ = split(message["request"])
-            if local_ledger(body) is not None or fully_bound(body) is not None:
-                return self.reader.start(message["request"], {}, {}, rev)
+            local = self._local(message["request"], rev)
+            if local is not None:
+                return local
             return self._need(message, ("audit",))
         require(pending is not None)
         token, state, tasks = pending
@@ -99,8 +108,8 @@ class Session:
                     and receipt["result"]["step"]
                 )
                 out.update(geometry=receipt, revision=Design.parse(out["line"]).rev)
-            return dict(out, reader="FCL/0.19 supervised preview")
+            return dict(out, reader=self.version)
         except FAIL + (OSError, subprocess.SubprocessError):
             self.waiting = None
-            self.reader = Semantic()
+            self.reader = self.reader_type()
             return hold("invalid request, stale evidence or failed geometry")
