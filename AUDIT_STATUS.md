@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.21 project follow-up
+
+**F-02 and F-10 remain open.** The [fixed-model study](FCL21.md) tied guarded 0.20 on 79/84 archived solvable requests and 13/84 fresh valid requests with supplied drafts. It passed two of 30 new assembly clarification groups, both spindles. All 15 transmission groups were incomplete. All 90 incompatible or doubly incomplete controls were held. An isolated review found five wrong field suggestions and populated every dimension on four incompatible designs. It has no path to CAD. The apparent improvement to 18/30 clearance exchanges required reference assembly information. These synthetic tests do not establish human generalization or safe autonomous editing. No finding was closed.
+
 ## FCL/0.20 project follow-up
 
 **F-02 and F-10 remain open.** The [fixed-model study](FCL20.md) recovered three additional valid requests on a new synthetic panel with correct proposals, reaching 30/84. It solved 11/24 separate measurement exchanges after asking. The first candidate guessed the convention on six others. A later veto blocked all six on replay and avoided premature release on 24 separately authored ambiguous assemblies. On that last panel it also withheld 17/24 explicit requests. No independent human study, autonomous approval or change to the protected default followed. These results close no independent finding.

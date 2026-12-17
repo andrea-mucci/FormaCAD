@@ -1,10 +1,52 @@
 # FormaCAD language interface
 
-[Read the 0.20 benchmark and decision](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[Read the 0.21 benchmark and decision](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
-Use the guarded 0.20 preview for supervised testing. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
+Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Inspect unresolved requirements in FCL/0.21
+
+The [0.21 experiment](FCL21.md) leaves the existing commands unchanged. Use it to inspect individual operations and test clarification under supervision. It did not meet the requirements for promotion. It still has six fixed geometry families.
+
+The [source inspector](formacad/fcl/requirements.py) works before proposals, CAD or a complete graph. It returns field names, owning components, operations, units and sentence numbers. The states are deliberately conservative.
+
+| State | Interpretation |
+|---|---|
+| `assignment` | A typed clause identifies the dimension. The full request still needs verification. |
+| `basis required` | A quantity has more than one supported reading. |
+| `mention only` | Some words may refer to this field, but the inspector cannot establish its binding. |
+| `no source` | No matching evidence was located. A parsing failure can also cause this. |
+| `conflicting sources` | More than one assignment needs review. |
+
+Run this example in the repository Python environment. It uses no model service. A reply is required before the CAD worker receives a program.
+
+```python
+import json
+from formacad.fcl.planning import Workbench
+from formacad.fcl.requirements import inspect
+
+text = (
+    "Keyed spindle with one hub and two bearings. Shaft diameter 30 mm. "
+    "Give the bore and keyway a common clearance of 0.075 mm. "
+    "Journal diameter 25 mm. Hub outside diameter 60 mm. "
+    "Hub axial width 30 mm. Square key size 8 mm."
+)
+print(inspect(text).unresolved)
+session = Workbench()
+q = session.request(json.dumps(dict(request=text, revision="shaft-1")))
+assert q["status"] == "ask" and q["field"] == "gap" and "line" not in q
+print(q["question"])
+z = session.request(json.dumps(dict(key=q["key"], revision="shaft-1", reply="per side")))
+assert z["status"] == "advisory" and z["approved"] is False
+assert z["evidence"]["gap"]["binding"] == "0.15"
+print(z["line"])
+```
+
+For JSON lines, use `python -m formacad.fcl.planning`. As in 0.20, unknown owners, failed constraints or multiple unresolved quantities can prevent any question. A short typed list with one missing length may elicit a bounded measurement question. A new review or a mixed edit requires a new request. A hold may include a partial `requirements` summary. The earlier source reader can resolve fields outside the narrower inspector.
+
+For a **read-only review**, `python -m formacad.eval.fcl_field_audit` takes one JSON string per line. It needs no proposal. This separate diagnostic also tries small fragments. A `suggestion` can be wrong even if the dimension has an owner and a unit. The command emits neither a program nor a question key. It is never consulted by the design session. Keep its output local.
 
 ## Run locally
 
@@ -85,7 +127,9 @@ The two proposal channels from one model count as one identity. Candidate family
 ## Test a new independent panel
 
 ```sh
-.venv/bin/python -m unittest tests.test_fcl tests.test_fcl_relations tests.test_fcl_pairs tests.test_fcl_interpretation
+.venv/bin/python -B -m unittest discover -s tests -p 'test_fcl*.py'
+.venv/bin/python -B -m formacad.eval.fcl_requirements --pairs < /path/to/local-pairs.jsonl
+.venv/bin/python -B -m formacad.eval.fcl_requirements < /path/to/local-exchanges.jsonl
 .venv/bin/python -m formacad.eval.fcl_pairs --preview < /path/to/local-pairs.jsonl
 .venv/bin/python -m formacad.eval.fcl_choices < /path/to/local-choices.jsonl
 ```
@@ -98,3 +142,12 @@ The pair scorer consumes one object per line. Omit `--preview` to score the 0.19
 [Public tests](tests/test_fcl_pairs.py) show the input format. The scorer publishes aggregates only. It simulates identical proposals across all three channels and runs no models or CAD processes. It cannot estimate live model performance. Keep evaluation materials and outputs outside the checkout.
 
 The [measurement scorer](formacad/eval/fcl_choices.py) expects a separate local JSONL panel. Each row has `text`, `line` after clarification, `refs` for the original quantity sentences, `field`, `reply` and the full `adversary` request with an unsupported feature. Give the ambiguous sentence one literal in mm or cm. Both interpretations must be within the supported envelope. Each arm gets the smaller interpretation as its initial proposal. A premature advisory counts as an error even if the result coincides with the expected reply. [The public test](tests/test_fcl_interpretation.py) includes an example.
+
+## Compare 0.20 and 0.21
+
+Run both pair commands above on exactly the same private input. The [0.21 scorer](formacad/eval/fcl_requirements.py) uses `--pairs` for the pair format. Without that flag, it accepts these independent exchange formats and returns aggregate counts for both readers.
+
+- A fit case extends the measurement format with `explicit`, a version of the request that specifies the convention. Use `gap` as the field. Keep sentence indices aligned across all three texts. The two feasible replies are `total` and `per side`. Both must work. The explicit control requires the exact design. The adversary must be held.
+- An omission case uses `text`, `line`, `field`, `reply`, `refs` and `multiple`. Leave one length out of the first text and two out of the second. Cite the response as the next sentence after the request. No proposal is provided.
+
+See [public examples](tests/test_fcl_planning.py). The [wording diagnostic](formacad/eval/fcl_ablation.py) accepts only fit cases with literal reference dimensions and a dedicated fit sentence. Run `python -m formacad.eval.fcl_ablation` on those JSON lines. It replaces the fit clause, the rest of the design, or both with controlled wording. It uses correct labels in the context replacement. Never report these results as unaided interpretation.

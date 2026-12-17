@@ -1,8 +1,8 @@
 # FormaCAD
 
-**[FCL/0.20 evaluation](FCL20.md)** · [Try the supervised language interface](FCL.md) · [Run the paired verifier checks](FCL.md#test-a-new-independent-panel)
+**[FCL/0.21 evaluation](FCL21.md)** · [Inspect unresolved measurements](FCL.md#inspect-unresolved-requirements-in-fcl021) · [Run the paired verifier checks](FCL.md#test-a-new-independent-panel)
 
-The guarded preview asks about measurement conventions and checks component counts against each assembly. It solved 79/84 archived requests and 30/84 new valid requests with supplied proposals. The first candidate guessed six ambiguous clearances, so it failed promotion. A later safeguard blocked all six on replay. The existing default stays in place.
+The experimental verifier passed 2/30 fresh assembly clarification groups and tied 0.20 on 13/84 valid requests with unfamiliar wording and correct proposals. When a separate diagnostic supplied the other assembly details from reference data, it resolved 18/30 clearance exchanges. The next priority is verifying the assembly description. The protected default stays in place. [Earlier guarded preview](FCL20.md).
 
 **[Gen-74 results and reproduction](GEN74.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
