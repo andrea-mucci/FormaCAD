@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.27 project follow-up
+
+**F-02 and F-10 remain open.** On [two held-out synthetic panels](FCL27.md), the feature pass identified the target and driver of 69/105 relationships. The review returned 32 correct links and 4/48 complete graphs. It resolved 1/24 ambiguous requests and withheld all 30 disputed control targets. Neither reader recovered a complete graph on the 18 compact ordinary requests. There is no independent human result or evidence for automatic approval. No finding closed.
+
 ## FCL/0.26 project follow-up
 
 **F-02 and F-10 remain open.** On the [separate synthetic test](FCL26.md), complete dimension graphs rose from 4/24 to 5/24, with 28/67 mathematical links against 24/67. The reader resolved both possible answers in 1/12 ambiguous cases. It asked for a number on an unsupported interpolation. A subsequent fix suppressed that question on replay. The 42 exact program endpoints passed direct and STEP checks across both panels. Independent human performance remains unknown. No finding closed.

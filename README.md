@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.27 results](FCL27.md)** · [Inspect feature references](FCL.md#inspect-feature-references-in-fcl027)
+
+Across two held-out synthetic panels, the reader recovered 32/105 mathematical links, up from 26. Only 4/48 complete designs passed, up from 3. It resolved both replies to 1/24 ambiguous requests. Keep the supervised 0.20 preview as the default.
+
 **[FCL/0.26 results](FCL26.md)** · [Choose a driving feature](FCL.md#choose-a-driving-feature-in-fcl026)
 
 The fixed-model review recovered 5/24 complete designs on a separate synthetic test, up from 4/24. It identified 28/67 links and resolved both possible replies for 1/12 ambiguous requests. The supervised default stays unchanged.

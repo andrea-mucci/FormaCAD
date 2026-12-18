@@ -1,10 +1,52 @@
 # FormaCAD language interface
 
-[FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Inspect feature references in FCL/0.27
+
+[Results](FCL27.md) · [Feature identification](formacad/fcl/features.py) · [Arithmetic](formacad/fcl/frame_math.py) · [Review](formacad/fcl/feature_review.py) · [Benchmark](formacad/eval/fcl_features.py)
+
+The optional review separates candidate measurement names from their mathematical relationships. If two dimensions are both 16 mm, a half-size cut could initially measure 8 mm under either formula. Selecting the wrong source changes what happens when someone edits the design.
+
+```python
+from formacad.fcl import features, frame_math
+from formacad.fcl.feature_review import Session
+
+text = (
+    "Rectangular plate with a centered circular pocket. "
+    "Long side 152 mm, short side 86 mm. "
+    "Thickness 16 mm and pocket diameter 16 mm. "
+    "Depth is half of that dimension."
+)
+inventory = features.identify("plate", text)
+frame, = inventory.sentences[-1].frames
+assert frame.target == "depth"
+assert frame.sources == ("thickness", "diameter")
+assert frame_math.interpret(frame) == ("thickness/2", "diameter/2")
+
+session = Session()
+result = session.start(text)
+q = result["question"]
+assert q["kind"] == "reference" and result["open_fields"] == ["depth"]
+# This example assumes the reviewer explicitly selected stock thickness.
+resolved = session.reply({
+    "token": q["token"], "revision": result["revision"],
+    "field": q["field"], "source": "thickness",
+})
+depth = next(r for r in resolved["fields"] if r["field"] == "depth")
+assert (depth["suggestion"], depth["resolved_mm"]) == ("thickness/2", "8")
+assert resolved["approved"] is False and "line" not in resolved
+```
+
+Use `inventory.describe()` for local inspection of candidates, their owners and units. Its labels refer to normalized text. Check the original sentence for exact wording. Candidate frames are unverified and can omit context. Never use them directly to generate CAD. The full review identifies the family from the request and applies the same nominal graph checks as 0.26. It can still miss a requirement.
+
+Run `python -m formacad.fcl.feature_review` for JSONL review with the reply format below. Run `python -m formacad.eval.fcl_features < cases.jsonl` for aggregate scoring. Keep requests and session tokens private.
+
+The scorer accepts the 0.26 records below. A matched comparison uses a single object with a `triple` array containing two explicit records followed by one ambiguous record. Keep the same source sentences except the one setting the target. In the first two programs change only the target's driving field. Both drivers must be independent length inputs. The third program repeats the first with the second binding in `alternative`. Each text must be unique. For equal-valued drivers, the scorer changes each input separately by 0.01 mm in the two predicted graphs and checks that only the corresponding target responds. This is a symbolic check.
 
 ## Choose a driving feature in FCL/0.26
 
