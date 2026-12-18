@@ -17,7 +17,7 @@ from formacad.fcl.equations import review
 from formacad.fcl.geometry import inspect_design
 from formacad.fcl.ground import segment
 from formacad.fcl.parametric import describe, dimension_change, probe, trace
-from formacad.fcl.spec import FIELDS, TERM, Design, require
+from formacad.fcl.spec import FIELDS, TERM, UNITS, Design, literal, require
 from formacad.fcl.worksheet import worksheet
 
 READERS = {"worksheet": worksheet, "equations": review}
@@ -78,6 +78,13 @@ def edit(row):
     before, expected = Design.parse(row["line"]), Design.parse(row["expected"])
     inspect_design(before)
     inspect_design(expected)
+    field, value = row["driver"], row["value"]
+    require(type(field) is str and field in describe(before)["inputs"] and UNITS[field] == "mm")
+    require(type(value) is str and literal(value) != dict(before.items)[field])
+    require(
+        expected.family == before.family
+        and dict(expected.items) == dict(before.items) | {field: literal(value)}
+    )
     stats = Counter(edits=1)
     try:
         after, _ = dimension_change(before, before.rev, row["driver"], row["value"])
@@ -102,7 +109,8 @@ def score(lines, edits=False):
         row = json.loads(raw, object_pairs_hook=unique)
         require(type(row) is dict)
         if edits:
-            key = (row["line"], row["driver"], row["value"])
+            require(type(row["value"]) is str and type(row["driver"]) is str)
+            key = (Design.parse(row["line"]).line, row["driver"], literal(row["value"]))
             require(key not in seen)
             seen.add(key)
             totals["geometry"].update(edit(row))

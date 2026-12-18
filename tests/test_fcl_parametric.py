@@ -178,3 +178,37 @@ class Parametric(unittest.TestCase):
             m = r["geometry"]["measurements"]
             self.assertAlmostEqual(m["diameter_mm"][view]["change"], 8)
             self.assertAlmostEqual(m["remaining_mm"][view]["change"], 0)
+
+    def test_partial_proof_cannot_resolve_a_conflict(self):
+        for clause in (
+            "Width = length / 2 and width is 85 mm",
+            "Width = length / 2, then add 5 mm",
+            "Width = length / 2. Width = length / 3",
+            "Width = length / 2, always 5 mm larger",
+            "Width = length / 2. The term width refers to two dimensions",
+            "Width = length * 2",
+            "Width = length",
+        ):
+            with self.subTest(clause=clause):
+                data = fields("Plate. Length = 180 mm. " + clause + ". Diameter = width - 25 mm.")
+                for k in ("width", "diameter"):
+                    self.assertNotIn("suggestion", data[k])
+        self.assertNotIn("suggestion", fields("Plate. Width = length * 2.")["width"])
+
+    def test_malformed_edit_references(self):
+        row = dict(line=LINE, driver="length", value="191", expected=LINE.replace("180", "191"))
+        with patch("formacad.fcl.parametric.kernel.validate") as cad:
+            for changes in (
+                dict(driver="absent"),
+                dict(driver="width"),
+                dict(value=True),
+                dict(value="180"),
+                dict(expected=LINE),
+                dict(expected=LINE.replace("width-25", "65")),
+                dict(
+                    expected="gears module=2 driver=24 driven=30 face=8 bore=8 shaft=6 backlash=0.25"
+                ),
+            ):
+                with self.subTest(changes=changes), self.assertRaises(ValueError):
+                    score([json.dumps(row | changes)], edits=True)
+            cad.assert_not_called()

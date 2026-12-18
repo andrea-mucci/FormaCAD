@@ -259,3 +259,11 @@ class EditMeasurementTest(unittest.TestCase):
             c, z = vessel(family, 62, twist=45)
             with self.assertRaisesRegex(ValueError, "twist"):
                 verify_geometry(a, c, x, z)
+
+    def test_decimal_resolution_boundary(self):
+        for family in ("vase", "ornament"):
+            for n in (60, 65):
+                a, old = vessel(family, n)
+                b, new = vessel(family, n + 0.04)
+                with self.subTest(family=family, n=n), self.assertRaises(ValueError):
+                    verify_geometry(a, b, old, new)

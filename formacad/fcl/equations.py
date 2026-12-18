@@ -15,7 +15,8 @@ from .clauses import pieces
 from .decision import FAIL
 from .evidence_check import decimal
 from .parametric import Equation
-from .spec import FIELDS, TERM, UNITS, literal, require
+from .spec import FIELDS, TERM, UNITS, Design, literal, require
+from .geometry import inspect_design
 from .feasible import BOUNDS
 from .worksheet import worksheet
 from .ground import segment
@@ -332,16 +333,108 @@ def _propagate(family, rows):
     require(set(rows) == set(FIELDS[family]))
 
 
+_QUALIFIER = re.compile(
+    r"\b(?:term|word|alias(?:es)?|means|meaning|stands? for|refers? to|ambiguous|"
+    r"withdraw\w*|retract\w*|replac\w*|revise\w*|obsolete|invalid\w*|supersed\w*|"
+    r"correction|provisional|example|alternative|hypothetical|depending|subject to|"
+    r"unless|yet to|still open|undecided|unconfirmed|void|range|between limits)\b",
+    re.I,
+)
+_REMAINDER = re.compile(
+    r"\d|[=+*/×÷−%]|\b(?:add|times|less|more|larger|smaller|bigger|greater|longer|"
+    r"shorter|thicker|thinner|wider|narrower|deeper|shallower|increase|reduce|"
+    r"extra|additional|another|then|but|further|instead|only|except|approximately)\b",
+    re.I,
+)
+
+
+def _contradiction(family, rows):
+    """Necessary inequalities on partial inputs. Never complete the missing fields."""
+    ordered = {
+        "plate": [("length", "width"), ("width", "diameter"), ("thickness", "depth")],
+        "gears": [("bore", "shaft")],
+        "spindle": [("shaft", "seat"), ("hub", "shaft")],
+        "vase": [
+            ("shoulder", "foot"),
+            ("shoulder", "mouth"),
+            ("foot", "waist"),
+            ("mouth", "waist"),
+        ],
+    }
+    for higher, lower in ordered.get(family, ()):
+        a, b = rows[higher], rows[lower]
+
+        def resolved(row):
+            return row.get(
+                "resolved_mm", row.get("suggestion") if row["state"] == "literal" else None
+            )
+
+        x, y = resolved(a), resolved(b)
+        if x and y:
+            if Fraction(x) <= Fraction(y):
+                return True
+            continue
+        if a.get("path", [higher])[-1] == b.get("path", [lower])[-1]:
+            # All legal roots are positive. A smaller slope and no larger
+            # intercept preclude the required strict ordering for every root.
+            if Fraction(a.get("scale", 1)) <= Fraction(b.get("scale", 1)) and Fraction(
+                a.get("offset_mm", 0)
+            ) <= Fraction(b.get("offset_mm", 0)):
+                return True
+    if all("suggestion" in r for r in rows.values()):
+        try:
+            inspect_design(
+                Design(family, tuple((k, rows[k]["suggestion"]) for k in FIELDS[family]))
+            )
+        except FAIL:
+            return True
+    return False
+
+
+def _withhold(family, spans, rows):
+    """Veto after matching so removing a conflict never enables a new assignment."""
+    if _contradiction(family, rows):
+        return "inconsistent dimensions"
+    for span in spans:
+        q = span.quote
+        if _QUALIFIER.search(q):
+            return "qualified request"
+        try:
+            if read_equation(family, q) or _literal(family, q):
+                continue
+            parts = list(pieces(span))
+            # A qualifier after a comma can change the operator or the
+            # amount. Never take a shorter clause if arithmetic is left over.
+            if len(parts) > 1 and any(read_equation(family, p.quote) for p in parts):
+                if any(
+                    not read_equation(family, p.quote) and _REMAINDER.search(p.quote) for p in parts
+                ):
+                    return "partial equation"
+            elif re.search(
+                r"[=+*/×÷−%]|\b(?:then add|subtract|multiply|divide|raise by|lower by|increase by|decrease by)\b",
+                q,
+                re.I,
+            ):
+                return "unresolved arithmetic"
+        except FAIL:
+            return "unresolved arithmetic"
+
+
 def review(text):
     sheet = worksheet(text)
     family = sheet["family"]
     rows, veto = _assignments(text, sheet)
     _propagate(family, rows)
+    reason = "qualified request" if veto else _withhold(family, segment(text), rows)
+    if reason:
+        for k, r in rows.items():
+            rows[k] = dict(field=k, owner=r["owner"], unit=r["unit"], state="withheld")
     return dict(
         status="review only",
         approved=False,
         family=family,
-        withheld=veto,
+        withheld=bool(reason),
+        reason=reason,
         fields=list(rows.values()),
         sentences=sheet["sentences"],
     )

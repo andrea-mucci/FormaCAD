@@ -5,7 +5,7 @@ error summaries and pass flags can never witness a change in a solid.
 """
 
 import json
-from math import asin, fsum, pi, sqrt
+from math import asin, fsum, pi, sqrt, ulp
 
 from .geometry import inspect_design
 from .spec import UNITS, Design, require
@@ -171,6 +171,12 @@ def _tolerance(family, path, value):
     return 1e-6
 
 
+def _visible(a, b, threshold):
+    # A decimal at the resolution limit can round to either side when
+    # subtracting two much larger binary coordinates. Abstain on that edge.
+    return abs(a - b) > threshold + 4 * (ulp(a) + ulp(b))
+
+
 def _compare(family, name, first, last):
     rows = {}
     for kind, view in first.items():
@@ -184,7 +190,7 @@ def _compare(family, name, first, last):
             raise ValueError(f"{name} {key} mismatch")
     # A modelled difference just above the resolution limit can still be
     # below it on a measured body. Count only differences visible in both.
-    visible = all(abs(row["change"]) > lo + hi for row in rows.values())
+    visible = all(_visible(row["before"], row["after"], lo + hi) for row in rows.values())
     return rows, visible
 
 
@@ -221,7 +227,7 @@ def verify_geometry(before: Design, after: Design, original: dict, edited: dict)
             paths = []
             for name in changed:
                 value = last["nominal"][name]
-                if abs(value - frozen[name]) > 2 * _tolerance(family, name, value):
+                if _visible(value, frozen[name], 2 * _tolerance(family, name, value)):
                     paths.append(name)
             if not paths:
                 raise ValueError(f"unobserved edit to {field}")
