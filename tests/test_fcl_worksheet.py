@@ -32,6 +32,15 @@ class WorksheetTest(unittest.TestCase):
         self.assertFalse(result["approved"])
         self.assertFalse({"key", "line", "geometry"} & result.keys())
 
+    def test_delta_and_order_are_not_independent_sizes(self):
+        for phrase in (
+            "For plate width go 3 mm above the pocket diameter.",
+            "Widths and lengths are respectively 12 mm and 35 mm.",
+            "Leave 4 mm of material under the pocket.",
+        ):
+            out = worksheet("Plate. " + phrase)
+            self.assertFalse(any("suggestion" in r for r in out["fields"]))
+
     def test_majority_cannot_add_value(self):
         draft = "spindle shaft=20@2 seat=14@1 hub=60@1 face=30@1 key=5@1 gap=0.1@3 end"
         report = worksheet(

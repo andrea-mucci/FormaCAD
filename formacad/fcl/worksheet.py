@@ -21,7 +21,7 @@ from .obligations import STRONG, ownership
 from .phrases import protect
 from .relations import parse_edge
 from .review import decode
-from .spec import FIELDS, expr, require
+from .spec import FIELDS, TERM, expr, require
 from .witness import has
 
 
@@ -97,6 +97,25 @@ def _edges(family, p):
         yield from _local(family, fragment)
 
 
+def _indirect(quote):
+    """A number in an unresolved comparison may be an offset or residual.
+
+    Withhold literals *after* matching. Removing an edge before matching
+    could turn a previously ambiguous measurement into a suggestion.
+    """
+    s = " ".join(quote.lower().split())
+    s = re.sub(r"\b(?:viewed |seen )?from (?:above|below)\b", " ", s)
+    return bool(
+        has(
+            r"respectively|in (?:that |the same )?order|left|remains?|residual|uncut|"
+            + fusion.PLUS
+            + "|"
+            + fusion.MINUS,
+            s,
+        )
+    )
+
+
 def worksheet(text, drafts=None):
     """No draft can supply a missing value or decide among ambiguous readings."""
     spans = segment(text)
@@ -122,6 +141,10 @@ def worksheet(text, drafts=None):
         if field in chosen:
             pos = chosen[field]
             value, i = edges[field][pos]
+            if not TERM.fullmatch(value) and _indirect(spans[i - 1].quote):
+                row.update(state="review relationship")
+                rows.append(row)
+                continue
             support = sum(v.family == family and (field, value, i) in v.facts for v in views)
             row.update(
                 state="suggestion", suggestion=value, sentence=i, absolute=pos, support=support
