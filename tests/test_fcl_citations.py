@@ -186,3 +186,30 @@ class CitationTest(unittest.TestCase):
             )
             result = cited_math.verify("plate", t, groups)
             self.assertEqual(result.get("length", (None,))[0], expected)
+
+    def test_explicit_bounds_are_not_nominal(self):
+        for clause in [
+            "Thickness limited to 15 mm",
+            "Thickness upper bound 15 mm",
+            "Thickness ≤ 15 mm",
+            "Thickness 15 mm minimum",
+            "Thickness under 15 mm",
+        ]:
+            text = "Plate. " + clause + ". Depth half the thickness."
+            rows = [["thickness", 2, clause, "Thickness", "", ""]]
+            self.assertFalse(fields(text, rows).keys() & {"thickness", "depth"})
+            self.assertFalse(cited_review.review(text)["question"])
+
+    def test_deferred_measurement_is_not_an_order(self):
+        text = "Plate. Length 130 mm. Width 53 mm. Thickness 16 mm. Pocket diameter 25 mm. Depth pending measurement."
+        self.assertFalse(cited_review.review(text)["question"])
+        self.assertNotIn("depth", fields(text, []))
+
+    def test_inequality_vs_relative_offset(self):
+        text = "Plate. Length 135 mm. Width 51 mm less than length."
+        self.assertEqual(fields(text, [])["width"]["suggestion"], "length-51")
+
+    def test_owner_versus_heading(self):
+        self.assertFalse(cited_math.non_nominal("Spindle for a test fixture"))
+        self.assertTrue(cited_math.non_nominal("The fixture key width is 9 mm"))
+        self.assertTrue(cited_math.non_nominal("Jig bore diameter 22 mm"))

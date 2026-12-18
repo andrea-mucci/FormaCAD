@@ -23,10 +23,42 @@ _UNSAFE = re.compile(
     r"await\w*|open question|probably|perhaps|provisional|unapproved|confirm\w*|"
     r"ambiguous|rejected|former|latter|itself|residual|uncut|remaining|underside|"
     r"per side|per flank|per face|each side|inside|internal|inner|radius|radial (?:gap|clearance)|"
-    r"tool|cutter|drill|boss|fixture|alone|per (?:turn|band|pass|cycle|rib|flute)|"
+    r"tool|cutter|drill|boss|alone|per (?:turn|band|pass|cycle|rib|flute)|"
     r"allowance per|at least|at most|versus|alternatively)\b",
     re.I,
 )
+# Bounds constrain the set of allowable values. Even when one bound
+# satisfies the envelope it is not evidence for a nominal measurement.
+_NON_NOMINAL = re.compile(
+    r"[<>≤≥±≈~]|\b(?:min(?:imum)?|max(?:imum)?|at (?:least|most)|up to|no (?:more|less)|"
+    r"(?:lower|upper|hard|soft|safety|allowable) (?:limits?|bounds?)|"
+    r"(?:bound|limit)(?:ed|s)? (?:of|to|is|at)|(?:capped|limited) at|ceiling|"
+    r"(?:below|above|under|exceeds?|greater than|less than|more than) (?=\d)|"
+    r"over (?=\d+(?:\.\d+)?\s*(?:mm|cm|inch|deg|teeth))|"
+    r"pending|tentative\w*|placeholders?|unconfirmed|to be (?:measured|checked|set|decided)|"
+    r"(?:before|until) (?:we|it|a|the|measurement|approval)|"
+    r"needs? (?:a |an )?(?:[a-z]+ )?(?:measurement|approval|verification)|"
+    r"no (?:agreed|final|approved|nominal|fixed)|defer\w*|undecided|tbd|"
+    r"sample|prototype|dummy|test piece|gauge block|mating part|spare|"
+    r"companion|adapter|bushing|template|mock[- ]?up)\b",
+    re.I,
+)
+
+
+def non_nominal(sentence):
+    """Catch unsafe context even when a model copies a bare nominal-looking value."""
+    # A fixture named only as the purpose in a heading has no dimensions.
+    # A fixture attributed a size or used as an owner remains out of scope.
+    if re.search(r"\b(?:fixture|jig)\b", sentence, re.I):
+        if not re.fullmatch(
+            r"(?:plate|spindle|gears|transmission|ornament|vase) for (?:a |the )?(?:[a-z]+ )?(?:fixture|jig)",
+            sentence,
+            re.I,
+        ):
+            return True
+    return bool(_UNSAFE.search(sentence) or _NON_NOMINAL.search(sentence))
+
+
 _INCH = re.compile(rf"(?<![.\w])({NUM})\s*(?:inch(?:es)?\b|in(?=\s*(?:$|[,)+*/-])))", re.I)
 # Strong counter-evidence vetoes even unanimous but misplaced votes.
 _AXIS = {
@@ -66,7 +98,7 @@ def guarded(family, sentence):
         or dimensions._indirect(family, q)
         or formula_claims._unsafe_owner(family, q)
         or feature_review._foreign(family, q)
-        or _UNSAFE.search(q)
+        or non_nominal(q)
     )
 
 

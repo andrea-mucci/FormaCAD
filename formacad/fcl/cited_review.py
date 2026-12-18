@@ -87,7 +87,7 @@ def _merge(text, family, verified):
         bucket = groups.get(i)
         old = {k for k, claims in prior.claims.items() if any(j == i for _, j in claims)}
         warnings = {w for w in prior.warnings if w[0] == i}
-        if cited_math._UNSAFE.search(span.quote):
+        if cited_math.non_nominal(span.quote):
             book.block(
                 span, "uncertain convention or owner", old | dimensions._scope(family, span.quote)
             )
