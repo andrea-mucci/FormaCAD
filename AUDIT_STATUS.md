@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.22 project follow-up
+
+**F-02 and F-10 remain open.** The [component study](FCL22.md) found ten more exact component inventories than isolated word matching on 60 synthetic requests. The verified design rate with supplied proposals stayed at 8/96. Neither reader resolved any of the 24 fresh assembly clarification groups. Both held all 60 incompatible controls and retained 79/84 archived successes. A separate read-only worksheet recovered 111/188 fields but only 5/28 live relationships on a new reserve. No reserve request had every field correct. This leaves the six-family limit and the need for independent human evidence unchanged. No audit finding closed.
+
 ## FCL/0.21 project follow-up
 
 **F-02 and F-10 remain open.** The [fixed-model study](FCL21.md) tied guarded 0.20 on 79/84 archived solvable requests and 13/84 fresh valid requests with supplied drafts. It passed two of 30 new assembly clarification groups, both spindles. All 15 transmission groups were incomplete. All 90 incompatible or doubly incomplete controls were held. An isolated review found five wrong field suggestions and populated every dimension on four incompatible designs. It has no path to CAD. The apparent improvement to 18/30 clearance exchanges required reference assembly information. These synthetic tests do not establish human generalization or safe autonomous editing. No finding was closed.

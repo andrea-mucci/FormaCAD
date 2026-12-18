@@ -1,10 +1,49 @@
 # FormaCAD language interface
 
-[Read the 0.21 benchmark and decision](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Review components in FCL/0.22
+
+[0.22 is experimental](FCL22.md). The component inventory and the review worksheet can help inspect a withheld request. Keep the existing supervised command for routine tests. No installed model service is required for these examples.
+
+- [inventory](formacad/fcl/components.py) separates feature mentions in the request from capacities built into each operation. A capacity gives the kernel's limit. An empty mention list means that the reader did not find an explicit reference. A spindle and shaft can belong to the same solid. Offsets are Unicode character indices into the original request, with the end excluded.
+- [analyse](formacad/fcl/assembly.py) parses the two keyed assembly families. Its summary distinguishes a stated total from a quantity per owner. It records unresolved sentences even when other sentences have assignments. A listed missing field may reflect a parsing failure.
+- [worksheet](formacad/fcl/worksheet.py) offers **unverified suggestions only**. A field in a comparison may require human review. The optional draft dictionary uses the three integer model IDs. The support count records exact expression and sentence agreement. Support alone cannot fill in a field. Never send these suggestions directly to CAD.
+
+This example inspects partial evidence, then uses a separate session to verify the whole request.
+
+```python
+import json
+from formacad.fcl.assembly import analyse
+from formacad.fcl.components import inventory
+from formacad.fcl.structured import Workbench
+from formacad.fcl.worksheet import worksheet
+
+text = (
+    "Build a spindle with a 32 mm diameter shaft and two 27 mm diameter journals. "
+    "Mount a bearing on each journal. A hub with outside diameter 62 mm and face width 35 mm. "
+    "Use one 8 mm square key. Allow 0.08 mm clearance at the bore and keyway."
+)
+print(inventory(text)["operations"])
+print(analyse(text).summary())
+print(worksheet(text)["fields"])
+
+session = Workbench()
+q = session.request(json.dumps(dict(request=text, revision="v1")))
+assert q["status"] == "ask" and q["field"] == "gap" and "line" not in q
+print(q["question"])
+z = session.request(json.dumps(dict(key=q["key"], revision="v1", reply="per side")))
+assert z["status"] == "advisory" and z["approved"] is False
+assert z["evidence"]["gap"]["binding"] == "0.16"
+assert z["geometry"]["result"]["direct"] and z["geometry"]["result"]["step"]
+print(z["line"])
+```
+
+For JSON lines, run `python -m formacad.fcl.structured` with the session protocol below. An unproved request may need hosted evidence or be held. For the worksheet alone, send one JSON string per line to `python -m formacad.fcl.worksheet`. Both tools return source material. Keep it private.
 
 ## Inspect unresolved requirements in FCL/0.21
 
@@ -151,3 +190,21 @@ Run both pair commands above on exactly the same private input. The [0.21 scorer
 - An omission case uses `text`, `line`, `field`, `reply`, `refs` and `multiple`. Leave one length out of the first text and two out of the second. Cite the response as the next sentence after the request. No proposal is provided.
 
 See [public examples](tests/test_fcl_planning.py). The [wording diagnostic](formacad/eval/fcl_ablation.py) accepts only fit cases with literal reference dimensions and a dedicated fit sentence. Run `python -m formacad.eval.fcl_ablation` on those JSON lines. It replaces the fit clause, the rest of the design, or both with controlled wording. It uses correct labels in the context replacement. Never report these results as unaided interpretation.
+
+## Score components and decisions in 0.22
+
+Run the [aggregate scorer](formacad/eval/fcl_components.py) on your own local JSONL files. It does not call an interpreter service, execute CAD or print requests.
+
+```sh
+python -m formacad.eval.fcl_components components < "$COMPONENT_LABELS"
+python -m formacad.eval.fcl_components pairs < "$DESIGN_PAIRS"
+python -m formacad.eval.fcl_components fits < "$FIT_GROUPS"
+```
+
+The pair and fit modes use the formats above and compare Planner (0.21) and Structured (0.22). For component identification, provide one record per line with `text`, `family` and `roles`. Each role in the [family schema](formacad/fcl/cardinality.py) maps to a sorted list of distinct one-based sentence numbers. Omit unmentioned roles.
+
+```json
+{"text":"Spindle. Two bearing journals.","family":"spindle","roles":{"spindle":[1],"seat":[2]}}
+```
+
+A bearing journal names a seat. It does not establish that the request includes a bearing. The lexicon comparison matches each role in isolation. Exact inventory credit requires the right family and precisely the expected set of role and sentence pairs. See [public examples](tests/test_fcl_structured.py) and [worksheet tests](tests/test_fcl_worksheet.py).

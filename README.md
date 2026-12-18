@@ -1,8 +1,8 @@
 # FormaCAD
 
-**[FCL/0.21 evaluation](FCL21.md)** · [Inspect unresolved measurements](FCL.md#inspect-unresolved-requirements-in-fcl021) · [Run the paired verifier checks](FCL.md#test-a-new-independent-panel)
+**[FCL/0.22 results](FCL22.md)** · [Inspect component evidence](FCL.md#review-components-in-fcl022) · [Compare the readers](FCL.md#score-components-and-decisions-in-022)
 
-The experimental verifier passed 2/30 fresh assembly clarification groups and tied 0.20 on 13/84 valid requests with unfamiliar wording and correct proposals. When a separate diagnostic supplied the other assembly details from reference data, it resolved 18/30 clearance exchanges. The next priority is verifying the assembly description. The protected default stays in place. [Earlier guarded preview](FCL20.md).
+The experimental inventory located every named component in the correct sentences on 48/60 synthetic requests. Independent word matching reached 38/60. The two supervised readers tied on complete designs with unfamiliar wording, solving 8/96 with correct proposals. Neither completed any of 24 new assembly clarification groups. The [guarded preview](FCL20.md) remains in place. The new worksheet is for manual review only. [Previous study](FCL21.md).
 
 **[Gen-74 results and reproduction](GEN74.md)** · [Design from text](TEXT_DESIGN.md) · [Inspect a shaft request](TEXT_DESIGN.md#inspect-the-phrases-behind-a-shaft-request) · [Private writing study](WRITER_EVALUATION.md) · [Audit tracker](AUDIT_STATUS.md)
 
