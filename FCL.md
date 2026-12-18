@@ -1,10 +1,99 @@
 # FormaCAD language interface
 
-[FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Change a dimension in FCL/0.23
+
+The [0.23 study](FCL23.md) separates reading a request, specifying an editable design and measuring its response to a dimension change. The same six families are supported. These functions run locally. They do not save a new CAD file or authorize a change.
+
+### Inspect the source
+
+[The equation reader](formacad/fcl/equations.py) produces review suggestions. A field can have a source sentence, a directed equation, a path through other fields, a scale, an offset and a nominal value. An unresolved driver may have preliminary bounds from individual field limits. A competition between statements can suppress an entire dependent branch. A global veto withholds all suggestions. The reader can miss contradictions and unrelated requirements.
+
+```python
+from formacad.fcl.equations import review
+
+text = (
+    "Rectangular plate. Length = 180 mm. Width = length / 2. "
+    "Pocket diameter = width − 25 mm. Thickness = 18 mm. Depth = thickness / 2."
+)
+sheet = review(text)
+pocket = next(x for x in sheet["fields"] if x["field"] == "diameter")
+assert pocket["path"] == ["diameter", "width", "length"]
+assert pocket["resolved_mm"] == "65"
+assert sheet["approved"] is False and "line" not in sheet
+```
+
+### Test a reviewed design
+
+The operator supplies the design and confirms the construction assumptions. This example uses a rectangular plate with one centered, round, blind pocket on the top face. The pocket diameter stays 25 mm below the plate width. The width stays half the length. The operator changes the length from 180 to 196 mm. A fixed pocket diameter of 65 mm would give the same starting shape but would fail this edit.
+
+```python
+from formacad.fcl.parametric import describe, driver_range, probe
+from formacad.fcl.spec import Design
+
+part = Design.parse(
+    "plate length=180 width=length/2 thickness=18 pocket diameter=width-25 depth=thickness/2"
+)
+requirements = describe(part)
+assert driver_range(part, "length")["minimum"] == "50.2"
+preview = probe(requirements, part.rev, "length", "196")
+assert preview["approved"] is False
+assert preview["effects"]["changed"]["diameter"]["after_mm"] == "73"
+measurements = preview["geometry"]["measurements"]
+for stage in ("direct", "step"):
+    assert abs(measurements["diameter_mm"][stage]["change"] - 8) < 1e-6
+    assert abs(measurements["remaining_mm"][stage]["change"]) < 1e-6
+
+fixed = part.line.replace("width-25", "65")
+rejected = probe(requirements, part.rev, "length", "196", proposal=fixed)
+assert rejected["status"] == "hold"
+assert rejected["comparison"] == {"nominal": True, "graph": False, "edited": "different"}
+```
+
+[The structured interface](formacad/fcl/parametric.py) takes explicit requirements. For the plate above, the JSON representation is
+
+```json
+{
+  "family": "plate",
+  "inputs": {
+    "length": {"value": "180", "unit": "mm"},
+    "thickness": {"value": "18", "unit": "mm"}
+  },
+  "links": [
+    {"target": "width", "source": "length", "operation": "half"},
+    {"target": "diameter", "source": "width", "operation": "subtract", "mm": "25"},
+    {"target": "depth", "source": "thickness", "operation": "half"}
+  ]
+}
+```
+
+- Every family field must appear once as a literal input or a target. Use decimal strings for values. Units are `mm`, `deg` or `count` according to the field. Only length fields can be linked. Operations are `copy`, `double`, `half`, `add` and `subtract`. The latter two require a positive decimal offset in millimetres. Products of two fields and arbitrary scale factors are unsupported.
+- Run `python -m formacad.fcl.parametric` with one JSON object per line. Supply `text` alone for review, or `line` alone for the structured representation and content revision. Add `driver` to `line` for the projected range of one literal length. The range enforces affine limits. Other checks can still reject the edit.
+- To request a measurement, send `requirements`, the corresponding `revision`, a literal length field as `driver`, and its **new absolute value** in millimetres as `value`. An optional `proposal` is an uncited FCL line to compare against the requirements. A graph mismatch stops the probe even when the edited values coincide. Revision matching checks content only. The host must track the current design.
+- Direct Python calls can raise `ValueError` on failures. The CLI returns a hold. CAD runs only for explicit measurement requests. [The measurement checker](formacad/fcl/edit_check.py) expects trusted results from the local worker. Its checks are diagnostic and cannot authenticate a supplied report.
+
+### Reproduce the checks
+
+Use the repository's CAD environment. Run `python -m unittest discover -s tests -p 'test_fcl*.py'` to include the example with real CAD and STEP exchange.
+
+[The aggregate scorer](formacad/eval/fcl_parametric.py) reads local JSONL from standard input. Supply your own requests and expected programs. Each `text` must be distinct. For complete cases, `refs` assigns a one-based source sentence to every field. For a control, identify the single target that should remain unresolved. The scorer compares the 0.22 worksheet and the 0.23 review. No model calls take place.
+
+```bash
+python -m formacad.eval.fcl_parametric <<'JSONL'
+{"text":"Rectangular plate. Length = 180 mm. Width = length / 2. Pocket diameter = width − 25 mm. Thickness = 18 mm. Depth = thickness / 2.","line":"plate length=180 width=length/2 thickness=18 pocket diameter=width-25 depth=thickness/2","refs":{"length":2,"width":3,"thickness":5,"diameter":4,"depth":6}}
+{"text":"Plate. Length = 180 mm. Width = length / 2 or length / 3.","family":"plate","target":"width"}
+JSONL
+python -m formacad.eval.fcl_parametric --edits <<'JSONL'
+{"line":"plate length=180 width=length/2 thickness=18 pocket diameter=width-25 depth=thickness/2","driver":"length","value":"196","expected":"plate length=196 width=length/2 thickness=18 pocket diameter=width-25 depth=thickness/2"}
+JSONL
+```
+
+The edit mode builds both programs locally. Each reference must specify a feasible single-input change with identical expressions elsewhere. The public examples exercise the method. The study inputs, archived model outputs and geometry records stay private.
 
 ## Review components in FCL/0.22
 

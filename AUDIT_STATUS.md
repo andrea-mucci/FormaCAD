@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.23 project follow-up
+
+**F-02 and F-10 remain open.** The [dimension-change study](FCL23.md) verified all 65 planned edits from supplied programs. The final text review recovered 9/60 complete lists on the main synthetic panel. It recovered more live links but fewer literal measurements than the 0.22 worksheet. The separate reserve exposed three wrong suggestions on disputed fields. The subsequent guard withheld all three on replay. New human evidence and independent confirmation of the guard are still missing. No model changed and no audit finding closed.
+
 ## FCL/0.22 project follow-up
 
 **F-02 and F-10 remain open.** The [component study](FCL22.md) found ten more exact component inventories than isolated word matching on 60 synthetic requests. The verified design rate with supplied proposals stayed at 8/96. Neither reader resolved any of the 24 fresh assembly clarification groups. Both held all 60 incompatible controls and retained 79/84 archived successes. A separate read-only worksheet recovered 111/188 fields but only 5/28 live relationships on a new reserve. No reserve request had every field correct. This leaves the six-family limit and the need for independent human evidence unchanged. No audit finding closed.

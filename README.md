@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.23 results](FCL23.md)** · [Test an editable dimension](FCL.md#change-a-dimension-in-fcl023)
+
+With reviewed requirements, all 65 planned edits passed checks on direct and reopened STEP geometry. The experimental text reader recovered 28/83 relationships and 9/60 complete field lists on replay. The 0.22 worksheet recovered 13/83 and 1/60. The new reader also missed more literal dimensions. Keep the guarded preview for supervised requests.
+
 **[FCL/0.22 results](FCL22.md)** · [Inspect component evidence](FCL.md#review-components-in-fcl022) · [Compare the readers](FCL.md#score-components-and-decisions-in-022)
 
 The experimental inventory located every named component in the correct sentences on 48/60 synthetic requests. Independent word matching reached 38/60. The two supervised readers tied on complete designs with unfamiliar wording, solving 8/96 with correct proposals. Neither completed any of 24 new assembly clarification groups. The [guarded preview](FCL20.md) remains in place. The new worksheet is for manual review only. [Previous study](FCL21.md).
