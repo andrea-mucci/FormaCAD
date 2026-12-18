@@ -28,10 +28,15 @@ _FOREIGN = re.compile(
     r"pulley|collar|sprocket|dummy|motor shaft|housing|housing bore|coupler|coupling|"
     r"fixture|shim|reference part|spare|replacement|flange|flywheel|bush(?:ing)?|"
     r"mandrel|arbor press|backup|pinion shaft|other (?:shaft|key)|"
-    r"(?:bearings?|(?:retaining )?clips?|journals?|seats?|hubs?) (?:axial |gear )?(?:faces?|backlash|module)|"
+    r"(?:bearings?|(?:retaining )?clips?|journals?|seats?) (?:axial |gear )?(?:faces?|backlash|module)|"
+    r"hubs? (?:(?:axial |gear )?(?:backlash|module)|gear faces?)|"
     r"face (?:width )?(?:on|of|for) (?:the )?(?:bearings?|clips?|journals?|seats?)|"
     r"bearing (?:bore|shaft|diameter|gap|clearance|width)|(?:retaining )?clip (?:gap|width))\b",
     re.I,
+)
+# A spindle's face field belongs to its hub. A gear pair's face does not.
+_HUB_FACE = re.compile(
+    r"\b(?:hubs? (?:axial )?faces?|face (?:width )?(?:on|of|for) (?:the )?hubs?)\b", re.I
 )
 _UNCERTAIN = re.compile(
     r"\b(?:unclear|unassigned|unsure|unknown|either|or|unspecified|unallocated|"
@@ -92,7 +97,9 @@ def _fit_scope(s):
     )
 
 
-def unsafe(sentence):
+def unsafe(sentence, family=None):
+    if family != "spindle" and _HUB_FACE.search(sentence):
+        return True
     if re.fullmatch(
         r"(?:draw|build|make|create|design)(?: up)? (?:a |the )?(?:keyed )?spindle for (?:a |an |the )?[a-z]+(?:[ -][a-z]+){0,2}",
         sentence,

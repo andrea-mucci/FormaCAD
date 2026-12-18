@@ -278,9 +278,23 @@ class MechanicalReading(unittest.TestCase):
         unsafe = "Transmission. Keyway width 3.2 mm. Total fit clearance 0.12 mm."
         self.assertNotIn("key", values(reader.review(unsafe)))
 
+    def test_hub_face_belongs_to_spindle_only(self):
+        for clause, value in (
+            ("Hub face 34 mm", "34"),
+            ("Hub face width equals shaft diameter", "shaft"),
+        ):
+            with self.subTest(clause=clause):
+                spindle = reader.review(f"Spindle. Shaft diameter 28 mm. {clause}.")
+                self.assertEqual(values(spindle)["face"], value)
+                for family in ("Transmission", "Gears"):
+                    self.assertNotIn("face", values(reader.review(f"{family}. {clause}.")))
+        blocked = reader.review("Spindle. Hub face 34 mm. Bearing face 28 mm.")
+        self.assertNotIn("face", values(blocked))
+
     def test_bearing_face_is_not_gear_face(self):
         for clause in (
             "Bearing face width 14 mm",
+            "Face width on the hub is 14 mm",
             "The face width on the bearing is 14 mm",
             "The journal face is 14 mm wide",
             "The retaining clip face is 14 mm wide",

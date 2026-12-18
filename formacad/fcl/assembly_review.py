@@ -90,7 +90,7 @@ def _read(text, outputs):
         require(type(outputs) is dict and outputs.keys() == set(MODELS))
         require(all(type(s) is str and len(s) <= 16384 for s in outputs.values()))
     if family not in _GEARS | {"spindle"} or (
-        family == "spindle" and not any(slots.unsafe(s.quote) for s in spans)
+        family == "spindle" and not any(slots.unsafe(s.quote, family) for s in spans)
     ):
         return cited_review.review(text, outputs), None
     # Keep the original citations and full-sentence context intact. A model
@@ -121,7 +121,7 @@ def _read(text, outputs):
             continue
         if slots.heading(s):
             continue
-        if slots.unsafe(s) or len(s) > 768:
+        if slots.unsafe(s, family) or len(s) > 768:
             book.block(span, "uncertain or component-specific measurement", _scope(family, s))
             continue
         if (
