@@ -11,6 +11,7 @@ from . import drive_evidence, drive_paths, mesh_review, pair_clauses, pair_evide
 from . import relation_review as previous
 from .decision import FAIL
 from .ground import segment
+from .spec import require
 from .transmission import FAMILY, ROLES
 
 _HINTS = {
@@ -98,3 +99,45 @@ def guide(text, *, two_gears=False):
     if two_gears is not True:
         return None
     return _hint(text, mesh_review.review(text, two_gears=True))
+
+
+def compare(original, revised, *, two_gears=False):
+    """Compare a writer's full resubmission without replacing the old review.
+
+    The caller must display and check the complete textual change, even if
+    every known field survives. An unsupported constraint may have no row.
+    Both worksheets are recomputed privately from text, never from client
+    fields. A lost, altered or detached suggestion blocks the new preview.
+    """
+
+    require(two_gears is True)
+    before = mesh_review.review(original, two_gears=True)
+    hint = _hint(original, before)
+    require(hint is not None)
+    a = hint["clause"]
+    spans = segment(revised)
+    require(len(spans) == len(before["sentences"]))
+    b = spans[a["index"] - 1]
+    require(a["quote"] != b.quote)
+    require(original[: a["start"]] == revised[: b.start])
+    require(original[a["end"] :] == revised[b.end :])
+    after = mesh_review.review(revised, two_gears=True)
+    require(after["family"] == FAMILY)
+    return _comparison(before, after, a, b)
+
+
+def _comparison(before, after, source, target):
+    new = {f["field"]: f for f in after["fields"]}
+    changed = [
+        f["field"] for f in before["fields"] if "suggestion" in f and f != new.get(f["field"])
+    ]
+    return dict(
+        approved=False,
+        requires_manual_review=True,
+        original_revision=before["revision"],
+        revised_revision=after["revision"],
+        original_clause=source.copy(),
+        revised_clause=vars(target).copy(),
+        blocked_fields=changed,
+        preview=None if changed else after,
+    )

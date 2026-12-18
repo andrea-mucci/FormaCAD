@@ -49,3 +49,39 @@ class RestatementTests(unittest.TestCase):
         self.assertEqual(result["reply_paths"], 2)
         bad = row | dict(refs=row["refs"] | dict(face=1))
         self.assertEqual(fcl_restatement._attempt(bad)["failed"], 1)
+
+    def test_compare_recomputes_and_restricts_the_textual_change(self):
+        revised = TEXT.replace(SCOPE, "Transmission.")
+        result = restatement.compare(TEXT, revised, two_gears=True)
+        self.assertFalse(result["approved"])
+        self.assertTrue(result["requires_manual_review"])
+        self.assertFalse(result["blocked_fields"])
+        self.assertEqual(result["original_clause"]["index"], 1)
+        self.assertEqual(result["revised_clause"]["quote"], "Transmission")
+        self.assertEqual(result["preview"]["revision"], result["revised_revision"])
+        for bad in (
+            TEXT,
+            revised.replace("14 mm", "16 mm"),
+            revised + " Extra gear.",
+            revised.replace("Blue", "Red"),
+        ):
+            with self.assertRaises(ValueError):
+                restatement.compare(TEXT, bad, two_gears=True)
+        with self.assertRaises(ValueError):
+            restatement.compare(TEXT, revised)
+
+    def test_no_preview_after_a_lost_term_or_reassigned_citation(self):
+        from unittest.mock import patch
+        from formacad.fcl import mesh_review
+
+        revised = TEXT.replace(SCOPE, "Transmission.")
+        original = mesh_review.review(TEXT, two_gears=True)
+        after = mesh_review.review(revised, two_gears=True)
+        edited = [f for f in after["fields"] if "suggestion" in f]
+        del edited[0]["suggestion"]
+        edited[1]["sentence"] = 0
+        with patch.object(mesh_review, "review", side_effect=[original, after]):
+            diff = restatement.compare(TEXT, revised, two_gears=True)
+        self.assertIsNone(diff["preview"])
+        self.assertFalse(diff["approved"])
+        self.assertTrue({r["field"] for r in edited[:2]} <= set(diff["blocked_fields"]))
