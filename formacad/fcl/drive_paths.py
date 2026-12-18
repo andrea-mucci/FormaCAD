@@ -257,6 +257,39 @@ def _verify(spans, declared, candidate, two_gears):
     return proof | dict(connections=edges)
 
 
+# Cardinality is a separate requirement. Accept only a *whole* inventory
+# statement, never a count embedded in an unparsed qualification or an
+# extra component request. Keep its citation distinct from the flow edge.
+_PAIR = r"(?:(?:exactly |only |just )?(?:two|2) |(?:a |one )?pair of )(?:keyed |external |spur ){0,3}gears"
+_ASSEMBLY = r"(?:a |the |this )?(?:single[- ]stage |external |spur |keyed |gear ){0,4}transmission"
+_IMPERATIVE = r"(?:(?:please )?(?:use|fit|model|build|design|create|make|specify|draw|prepare|lay out|i need|i want) )?"
+_INVENTORY = re.compile(
+    rf"(?:{_IMPERATIVE}{_ASSEMBLY} (?:with|using|containing|having|consisting of|made up of|has|uses|contains|includes|consists of) {_PAIR}|"
+    rf"{_IMPERATIVE}(?:a |the )?(?:keyed |external |spur ){{0,3}}(?:two|2)[- ]gear (?:keyed |external |spur ){{0,3}}transmission|"
+    rf"(?:{_IMPERATIVE}|there are |it (?:has|uses|contains|consists of) ){_PAIR}"
+    rf"(?: (?:in|for) {_ASSEMBLY})?|"
+    r"(?:the )?gear count(?: is|:) (?:exactly )?(?:two|2))",
+    re.I,
+)
+
+
+def _clauses(spans, candidate, proof, two_gears):
+    support = candidate.support()
+    inventory = []
+    clauses = []
+    for span in spans:
+        if span.index in support:
+            clauses.append(span)
+        elif two_gears and _INVENTORY.fullmatch(evidence._normal(span.quote)):
+            inventory.append(span.index)
+            clauses.append(replace(span, quote="Transmission"))
+        else:
+            clauses.append(_shared(span))
+    if inventory:
+        proof["inventory_sentences"] = inventory
+    return clauses
+
+
 def bind(text, proposals, *, two_gears=False):
     """Local search by default. In replay mode require the exact candidate."""
     spans = segment(text)
@@ -276,7 +309,7 @@ def bind(text, proposals, *, two_gears=False):
         try:
             proof = _verify(spans, declared, candidate, two_gears)
             proof["sources"] = sources.get(candidate, ["rules"])
-            clauses = [s if s.index in candidate.support() else _shared(s) for s in spans]
+            clauses = _clauses(spans, candidate, proof, two_gears)
             plan = previous._bind(text, clauses, candidate, proof)
             plan.book.spans = spans
             accepted.append((plan, proof))

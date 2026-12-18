@@ -266,3 +266,38 @@ class ClosedPairTests(unittest.TestCase):
         result = scorer.score([json.dumps(dict(a=a, b=b))], two_gears=True)
         self.assertEqual(result["0.33"]["explicit"]["clear_both"], 0)
         self.assertEqual(result["0.33-pair"]["explicit"]["clear_both"], 1)
+
+
+class PairScopeTests(unittest.TestCase):
+    def test_inventory_evidence_is_separate_from_flow(self):
+        for intro in (
+            "Specify a transmission using a pair of external gears",
+            "A two-gear spur transmission",
+            "The transmission consists of exactly 2 keyed gears",
+            "Transmission. Use only two gears",
+            "Transmission. Gear count: 2",
+        ):
+            with self.subTest(intro):
+                t = connect("The motor turns Blue").replace("Transmission.", intro + ".")
+                v = drive_review.review(t, two_gears=True)
+                self.assertEqual(v["open_fields"], [])
+                proof = v["component_proof"]
+                self.assertEqual(proof["inventory_sentences"], [intro.count(".") + 1])
+                self.assertEqual(proof["flow"], [10 + intro.count(".")])
+                self.assertEqual(terms(v)["driver"], "33")
+                self.assertEqual(v["sentences"][0]["quote"], intro.split(".")[0])
+
+    def test_conditional_and_foreign_inventories_do_not_complete(self):
+        for intro in (
+            "The transmission has three gears",
+            "Use at least two gears",
+            "Use two gears and an idler",
+            "Use two gears if possible",
+            "Gear count: 2 or 3",
+            "The transmission contains two spare gears",
+        ):
+            with self.subTest(intro):
+                text = connect("The motor turns Blue").replace("Transmission.", intro + ".")
+                v = drive_review.review(text, two_gears=True)
+                self.assertNotIn("component_proof", v)
+                self.assertTrue({"driver", "driven"}.isdisjoint(terms(v)))
