@@ -335,9 +335,48 @@ def _has_label(text):
     return False
 
 
+def _verified_prior(plan):
+    """Preserve already grounded roles even if the new binder abstains.
+
+    A fallback must not withdraw a valid fit question. Verify both claims
+    independently against the raw clauses, and account for every sentence.
+    This path cannot add a role, create a proof or enable stage export.
+    """
+    if any(not plan.evidence.get(k, {}).get("component") for k in ROLES):
+        return False
+    try:
+        book = plan.book
+        require(not book.warnings and not book.unexplained and not book.withheld)
+        require(not dimensions._SCOPE.search(plan.text))
+        require(all(c.field == "gap" for c in plan.choices))
+        candidates = evidence.enumerate_candidates(book.spans)
+        proposal, proof = component_proposals._checked(
+            book.spans, [("rules", c) for c in candidates]
+        )
+        rows = _rows(partial._render(plan, ()))
+        for k in ROLES:
+            require(plan.evidence[k]["component"] == proof[k]["component"])
+            require(rows[k]["suggestion"] == proof[k]["count"])
+            require(rows[k]["sentence"] == proof[k]["sentence"])
+        covered = set(proposal.support()) | {f.sentence for f in plan.facts}
+        covered.update(c.alternatives[0][0].sentence for c in plan.choices)
+        for span in book.spans:
+            if span.index not in covered:
+                heading = re.sub(
+                    r"^(?:please )?(?:i|we)(?: would|['’]d) like ",
+                    "",
+                    evidence._normal(span.quote),
+                    flags=re.I,
+                )
+                require(_SCOPE.fullmatch(heading) or drive_paths._INVENTORY.fullmatch(heading))
+        return True
+    except FAIL:
+        return False
+
+
 def _resolve(text, proposals, two_gears):
     prior, proof = drive_review._resolve(text, proposals, two_gears)
-    if not two_gears or proof:
+    if not two_gears or proof or _verified_prior(prior):
         return prior, proof
     try:
         return _plan(text, prior), None

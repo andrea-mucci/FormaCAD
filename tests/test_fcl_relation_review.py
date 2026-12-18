@@ -241,3 +241,19 @@ class RelationshipTests(unittest.TestCase):
         default.start(REQUEST)
         with self.assertRaises(ValueError):
             default.stage(1)
+
+    def test_existing_named_assignments_survive_fit_review(self):
+        text = (
+            AMBIGUOUS.replace("Transmission.", "We would like a spur transmission. H drives J.")
+            .replace("Blue", "H")
+            .replace("Coral", "J")
+        )
+        prior = drive_review.review(text, two_gears=True)
+        self.assertNotIn("component_proof", prior)
+        self.assertEqual(terms(prior)["driver"], "33")
+        self.assertEqual(prior["question"]["field"], "gap")
+        self.assertEqual(preview(text), prior)
+        for extra in ("Fit an idler.", "J also drives H.", "Install another wheel."):
+            v = preview(text + extra)
+            self.assertTrue({"driver", "driven"}.isdisjoint(terms(v)))
+            self.assertIsNone(v["question"])
