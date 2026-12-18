@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.29 results](FCL29.md)** · [Review gear ownership](FCL.md#review-gear-ownership-in-fcl029)
+
+On fresh synthetic requests, both readers completed 12/60 designs. FCL/0.29 exposed one disputed measurement in 24 controls, down from four. After inspection the revised reader reached 36/60, including 23/44 transmissions. On a separate blind test, rules-only transmission coverage fell from 5/20 to 3/20. Independent human validation is pending. The supervised default stays at 0.20.
+
 **[FCL/0.28 results](FCL28.md)** · [Inspect original evidence](FCL.md#inspect-model-citations-in-fcl028)
 
 The same three interpreters located measurements and their supporting text. Deterministic checks recovered 24/48 complete graphs on a fresh synthetic test, compared with 12/48 using the new rules alone. Of the 48, 23 passed direct CAD construction and STEP reopening. Corrections after inspection are reported separately. The supervised default stays at 0.20.

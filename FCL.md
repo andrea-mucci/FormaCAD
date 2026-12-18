@@ -1,10 +1,51 @@
 # FormaCAD language interface
 
-[FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Review gear ownership in FCL/0.29
+
+[Results](FCL29.md) · [Reader](formacad/fcl/assembly_review.py) · [Scorer](formacad/eval/fcl_assembly.py)
+
+The opt-in assembly review distinguishes a pair of tooth counts from their assignment to input and output gears. Either ordering can pass the same centre-distance check. Here the reviewer chooses the larger gear as the driver. This toy example runs offline without weights.
+
+```python
+from formacad.fcl.assembly_review import Session
+
+text = (
+    "Transmission. Module 2 mm. Shaft diameter 14 mm. Key width twice the module. "
+    "Total clearance 0.1 mm. Backlash double the fit clearance. "
+    "Face width equals shaft diameter. The gears have 28 and 34 teeth."
+)
+session = Session()
+before = session.start(text)
+q = before["question"]
+assert q["kind"] == "ownership"
+print(q["prompt"])
+after = session.reply({
+    "token": q["token"], "revision": before["revision"],
+    "field": "driver", "value": "34",
+})
+suggested = {r["field"]: r["suggestion"] for r in after["fields"] if "suggestion" in r}
+assert (suggested["driver"], suggested["driven"]) == ("34", "28")
+assert suggested["backlash"] == "gap*2"
+assert not after["approved"] and not after["open_fields"]
+```
+
+Only an ownership question issues a single-use token. A reply must contain exactly the four string fields shown. A rejected reply consumes the token. Start a new review after a rejected reply. If the total clearance convention remains open, answering the gear question leaves that requirement unresolved. Other question kinds are informational here. This interface cannot approve a design or invoke CAD.
+
+For JSON Lines, run `python -m formacad.fcl.assembly_review`. Send an object with `text` and optionally `outputs`, followed by the answer object in the same process. The optional outputs use the FCL/0.28 [citation format](formacad/fcl/locators.py) with one JSON **string** for each key `"27"`, `"12"` and `"14"`. The command makes no model calls. The stateless `review(text, outputs=None)` returns a view without a reply token. The optional `staged(text, read)` takes a callback that returns one saved response string for the requested model key.
+
+To score a private panel locally, pipe one JSON object per line into `python -m formacad.eval.fcl_assembly`. Each object contains `outputs` and `row`. Use a unique text for each row.
+
+- A complete request has `text`, a canonical program in `line` and a `refs` map from every field to its one-based sentence number.
+- A disputed control has `text`, `family` and the single `target` to withhold.
+- An unordered pair adds `"swap": true` to a complete row. The counts must be different and cited in the same sentence. Both orders must pass nominal geometry checks.
+
+The scorer emits aggregate counts. It tests both answers to an ownership question in separate sessions. A missing question loses both opportunities. CAD receipts and private human intake are separate from this scorer.
 
 ## Inspect model citations in FCL/0.28
 

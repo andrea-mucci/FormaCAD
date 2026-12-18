@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.29 project follow-up
+
+**F-02 and F-10 remain open.** In the [assembly study](FCL29.md) the frozen reader tied 0.28 at 12/60 complete graphs and 6/44 transmissions. Disputed exposures fell from 4/24 to 1/24. Both replies worked for 1/12 ambiguous gear pairs. On a separate blind rules-only reserve, coverage fell from 5/20 to 3/20. Final corrections reached 36/60 on the inspected main panel and 5/20 on the inspected reserve. Four independent offline forms are ready and zero eligible responses have arrived. Neither human generalization nor autonomous editing is established. These are project results. Claude has not reassessed them.
+
 ## FCL/0.28 project follow-up
 
 **F-02 and F-10 remain open.** On the [frozen synthetic comparison](FCL28.md), model citations raised complete graphs from 12/48 with local rules to 24/48. Only 1/8 transmissions was complete. A lower limit was exposed as a nominal tooth count. The revised checks withheld all 24 disputed targets on replay and reached 25/48 complete graphs. Twenty-four had no unresolved text and passed direct and reopened geometry. Independent human generalization and safe autonomous editing remain unverified. These are project results. Claude has not reassessed them.
