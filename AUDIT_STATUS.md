@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.25 project follow-up
+
+**F-02 and F-10 remain open.** On the [separate synthetic evaluation](FCL25.md), the frozen reader improved from 23/34 to 26/34 relationships, 84/107 to 86/107 literal fields and 7/18 to 8/18 complete lists. Two scripted replies resolved 7/18 combined cases. One inappropriate numeric question about an unsupported formula was suppressed on replay. The fix needs fresh validation. Neither the models nor the supervised default changed. Independent human performance remains unmeasured. No audit finding closed.
+
 ## FCL/0.24 project follow-up
 
 **F-02 and F-10 remain open.** On the [separate dimension evaluation](FCL24.md), the revised reader recovered 86/117 literal fields against 74/117 for 0.23. Link recovery fell from 13/24 to 11/24. It withheld 18/18 disputed inputs and 23/23 dependents, explicitly identifying seven conflicts. Only 3/36 paired variants ended with exact lists after a scripted confirmation. The archived field-only test also regressed. The four independent human forms remain outstanding. No model or protected default changed. No audit finding closed.

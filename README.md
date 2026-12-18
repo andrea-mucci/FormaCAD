@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.25 results](FCL25.md)** · [Try two clarifications](FCL.md#resolve-a-conflict-and-a-missing-length-in-fcl025)
+
+On a separate synthetic test, the review recovered 26/34 relationships and 86/107 literal fields. It resolved 7/18 requests combining a conflict with a missing measurement, up from zero. Only 8/18 complete requests had every field and citation correct. The review remains optional and cannot issue CAD.
+
 **[FCL/0.24 results](FCL24.md)** · [Review disputed measurements](FCL.md#review-a-disputed-dimension-in-fcl024)
 
 On a separate synthetic test, the read-only review recovered 86/117 literal dimensions and 11/24 relationships. It withheld all 18 disputed lengths and resolved 3/36 paired cases after a scripted answer. Only 2/18 complete requests had every field right. The supervised default stays unchanged.

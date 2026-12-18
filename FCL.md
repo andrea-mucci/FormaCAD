@@ -1,10 +1,67 @@
 # FormaCAD language interface
 
-[FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Resolve a conflict and a missing length in FCL/0.25
+
+[Study and limits](FCL25.md) · [Reader](formacad/fcl/bindings.py) · [Conversation](formacad/fcl/followup.py) · [Scorer](formacad/eval/fcl_followup.py)
+
+Use this **read-only** tool when reviewing dimensions. It keeps expressions and their source sentences. It can ask which of two literal lengths to use even if an independent measurement is absent. If the remaining information supports exactly one more question, the next turn can ask for that length.
+
+```python
+from formacad.fcl.followup import Session
+
+session = Session()
+result = session.start(
+    "Make a rectangular plate with one centered blind circular pocket. "
+    "Plate length 120 mm. Width is half the length. "
+    "Pocket diameter is width minus 24 mm. Thickness 10 mm. "
+    "Length 14 cm."
+)
+
+def confirm(view, field, value, unit):
+    question = view["question"]
+    assert question["field"] == field
+    return session.reply(dict(
+        token=question["token"], revision=view["revision"],
+        field=field, value=value, unit=unit,
+    ))
+
+# These are explicit example answers from a reviewer.
+assert result["question"]["limits"] is None
+second = confirm(result, "length", "14", "cm")
+assert second["open_fields"] == ["depth"]
+fields = {r["field"]: r for r in second["fields"]}
+assert fields["width"]["resolved_mm"] == "70"
+assert fields["diameter"]["suggestion"] == "width-24"
+assert fields["diameter"]["resolved_mm"] == "46"
+assert second["question"]["limits"]["maximum"] == "9.999999"
+
+final = confirm(second, "depth", "5.25", "mm")
+assert final["open_fields"] == []
+assert final["approved"] is False and "line" not in final
+```
+
+`limits=None` means the present information cannot establish a full interval. The two stated choices are the only possible replies to that conflict. The tool does not infer a choice from geometry. A missing measurement instead requires a nominal interval. A symbolic dependency can still lack a numerical result, so check the field states, unresolved sentences and warnings as well as the list of open fields. Restate the request when a necessary relationship is unsupported.
+
+Use one private process per conversation with `python -m formacad.fcl.followup`. Send a JSON object with just `text`, then one object per answer with the five properties above. Read a fresh token and revision on each turn. The first revision covers the source. Later revisions include the explicit answers. Sentence numbers after the source refer to the confirmation history. A new request or any attempted reply invalidates the prior token. An invalid reply raises an exception in Python and returns a hold in the JSONL process. The output includes private source sentences. Keep the stream local.
+
+### Score two-question cases
+
+Run `python -m formacad.eval.fcl_followup < cases.jsonl`. Output contains aggregate counts. A complete row uses `text`, canonical FCL `line` and `refs` mapping each field to its one-based sentence number. A control contains only `text`, `family` and the disputed `target`.
+
+For a dialogue row add all four properties below to a complete row.
+
+- `target` names a literal length driving at least one other field.
+- `other` names another literal length with no dependents.
+- `extra` is one sentence claiming a different value for the driver.
+- `alternative` gives that different value as a canonical decimal string in millimetres.
+
+Give the two inputs separate sentences with no other assignments. Use plain period-separated sentences. Check the wording and references independently. The scorer checks structure and nominal geometry, and relies on the author's labels for meaning. It derives a disputed version, an omitted version and a combined version. It supplies reference answers only after a question matches the expected field, ownership, unit, affected branch and evidence. A failed read remains in the denominator. The scorer never runs CAD.
 
 ## Review a disputed dimension in FCL/0.24
 
