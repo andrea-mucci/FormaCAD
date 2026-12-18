@@ -5,8 +5,8 @@ the whole equation parses. The original source and citation never change.
 """
 
 import re
-from fractions import Fraction
 from dataclasses import replace
+from fractions import Fraction
 
 from . import dimensions as dim, equations, relations, requirements
 from .clauses import pieces
@@ -102,9 +102,63 @@ def _counts(f, s):
             return [(k, m[2])]
 
 
+_INTRO = {
+    "plate": "(?:rectangular )?plate",
+    "gears": "(?:external )?(?:spur )?gear pair",
+    "transmission": "(?:keyed )?(?:spur |gear )?transmission",
+    "spindle": "(?:keyed )?spindle(?: assembly)?",
+    "ornament": "(?:hollow |ribbed )?ornament",
+    "vase": "(?:hollow |fluted )?vase",
+}
+_LOW = r"(?:cavity |inner |inside )?(?:floor|base|bottom|foot)"
+_HIGH = r"lip|rim|mouth|top"
+
+
+def _clause(f, s):
+    """Peel a named subject only in its own dialect. No arbitrary prefix search."""
+    noun = _INTRO[f]
+    return re.sub(
+        rf"^(?:(?:please )?(?:lay out|make|build|create|design|model|draw|i need|i want) (?:a|an) {noun} (?:with|whose)|for (?:this|the) {noun},?) ",
+        "",
+        s,
+    )
+
+
+def _station(s):
+    """Resolve the wall station separately from its thickness and the floor."""
+    m = re.fullmatch(
+        rf"(?:the )?(?:(lower|upper) )?(?:radial )?wall(?: thickness)? "
+        rf"(?:is |of |measures )?{_Q}(?: thick)?(?: radially)? at (?:the )?({_LOW}|{_HIGH})",
+        s,
+    )
+    if m:
+        k = "lower" if re.fullmatch(_LOW, m[4]) else "upper"
+        require(not m[1] or m[1] == k)
+        return k, decimal(_mm(m))
+
+
+def _veto_station(book, span):
+    # A rejected "thick at the floor" assertion can be a competing lower
+    # wall claim even when the ordinary noun matcher found only "floor".
+    if book.family != "vase" or not (
+        span.index in book.unexplained or any(i == span.index for i, _ in book.warnings)
+    ):
+        return
+    s = relations._plain(span.quote)
+    if re.search(r"\b(?:wall|radial thickness|thick|taper)\b", s):
+        for k, rx in (("lower", _LOW), ("upper", _HIGH)):
+            if re.search(rf"\b(?:{rx})\b", s):
+                book.withheld.add(k)
+
+
 def _owned(f, s):
     """Normalize measurement names, preserving every unmatched operator."""
     if f in ("ornament", "vase"):
+        s = re.sub(r"\bfull height\b", "overall height", s)
+        if "diameter" in s:
+            s = re.sub(
+                r"\bthat of (?:the )?(foot|waist|shoulder|mouth|rim|lip)$", r"\1 diameter", s
+            )
         s = re.sub(
             r"\b(?:,? ?also )?before (?:adding (?:the )?)?(?:ribbing|fluting|ribs|flutes)\b", "", s
         )
@@ -122,6 +176,10 @@ def _owned(f, s):
         if f == "vase":
             s = re.sub(r"\b(lower|upper) one\b", "\\1 wall", s) if "wall" in s else s
             s = re.sub(r"^taper (?:the wall )?to (?:a )?", "", s)
+            s = re.sub(r"^at (?:the )?(?:lip|rim|mouth|top),? (?:the )?upper wall", "upper wall", s)
+            s = re.sub(
+                r"^at (?:the )?(?:floor|foot|base|bottom),? (?:the )?lower wall", "lower wall", s
+            )
             s = re.sub(
                 r"^(?:at (?:the )?)(lip|rim|mouth|cavity floor|floor|base),? (?:make |keep )?(?:that |the )?(?:radial thickness|(?:radial )?wall(?: thickness)?) ",
                 r"radial wall thickness at the \1 ",
@@ -142,10 +200,16 @@ def _owned(f, s):
                 "hub axial width",
                 s,
             )
+            s = re.sub(
+                r"\b(?:axial )?width of (?:the )?hub face\b|\bhub face width along the axis\b",
+                "hub axial width",
+                s,
+            )
             s = re.sub(r"\bhub face\b(?! width)", "hub face width", s)
             if "hub" in s:
                 s = re.sub(r"\bits (?:outside diameter|od)\b", "hub od", s)
         else:
+            s = re.sub(r"\bgear (?:mesh )?backlash\b", "backlash", s)
             s = re.sub(
                 r"\bface widths? of (?:both|each) (?:gears?|wheels?)\b", "gear face width", s
             )
@@ -167,8 +231,15 @@ def _link(f, s):
         if m:
             return "depth", "thickness-" + decimal(_mm(m))
     s = _owned(f, s)
+    if f == "plate":
+        s = re.sub(
+            r"^(?:sink|cut|machine) (?:the )?(?:blind )?(?:pocket|recess) to ",
+            "pocket depth is ",
+            s,
+        )
     if f in ("gears", "transmission"):
         s = s.removesuffix(" on both gears")
+        s = re.sub(r"^(?:size|make) (?:each|both) bores? to exceed ", "bore diameter exceeds ", s)
         if "in diameter than" in s:
             s = re.sub(
                 r"\b(?:both |the )?(?:gear )?(bores|shafts)\b(?! diameter)",
@@ -217,7 +288,7 @@ def _link(f, s):
     s = re.sub(r"\b(?:remains|kept|set) (?:equal to|at) ", "is ", s)
     s = re.sub(r"^(?:please |i need |i want |i'd like )", "", s)
     s = re.sub(
-        r"^(?:always )?(?:constrain|maintain|hold|keep|make|set|let|size|drive|derive) (?:always )?",
+        r"^(?:always )?(?:constrain|maintain|hold|keep|make|set|let|size|drive|derive|choose) (?:always )?",
         "",
         s,
     )
@@ -249,6 +320,7 @@ def _measurement(f, s):
     if f == "plate":
         spec = {
             "length": rf"{_Q} long(?: (?:on|along) x)?",
+            "diameter": rf"(?:size |cut )?(?:the )?(?:pocket|recess) (?:to )?{_Q} in diameter",
             "width": rf"{_Q} wide(?: (?:on|along) y)?",
             "thickness": rf"{_Q} thick(?: (?:stock|plate|blank))?",
             "depth": rf"(?:cut down {_Q}(?: from the top(?: surface)?)?)",
@@ -267,6 +339,10 @@ def _measurement(f, s):
             "key": rf"{_Q} square keys?(?: under the hub)?",
         }
         s = re.sub(r"^(?:ream|turn|fit) ", "", s)
+        if "key" in FIELDS[f] and (
+            m := re.fullmatch(rf"{_ARTICLE}(?:square )?keys? (?:must be |is |are ){_Q} wide", s)
+        ):
+            return "key", decimal(_mm(m))
     else:
         spec = {
             "floor": rf"(?:solid )?floor (?:is |should be )?{_Q} thick",
@@ -292,6 +368,9 @@ def _read(f, q):
             return [("gap", fit.value)]
     if dim._qualified(q) or dim._indirect(f, q):
         return
+    s = _clause(f, s)
+    if f == "vase" and (wall := _station(s)):
+        return [wall]
     if f in ("gears", "transmission", "spindle"):
         candidate = requirements.literal(f, q)
         if candidate and candidate.field != "gap":
@@ -322,7 +401,7 @@ def _list(f, s):
             ]
     if f in ("vase", "ornament"):
         m = re.fullmatch(
-            r"(?:the )?(foot|waist|shoulder|mouth) and (foot|waist|shoulder|mouth) (?:outside )?diameters are ("
+            r"(?:the )?(?:mean )?(foot|waist|shoulder|mouth) and (foot|waist|shoulder|mouth) (?:outside )?diameters are ("
             + NUM
             + r") (mm|cm) and ("
             + NUM
@@ -447,4 +526,5 @@ def collect(text):
             _scan(book, span)
         except FAIL:
             book.block(span, "invalid measurement", set())
+        _veto_station(book, span)
     return book

@@ -244,3 +244,39 @@ class TestScoring(unittest.TestCase):
                 score([json.dumps(ROW | extra)])
         with self.assertRaises(ValueError):
             score([json.dumps(ROW)] * 2)
+
+
+class TestStationEvidence(unittest.TestCase):
+    def test_wall_ownership(self):
+        text = (
+            "Vase. The radial wall is 4 mm thick at the floor. "
+            "Lower wall thickness 5 mm. Upper wall is half the lower wall thickness. "
+            "Waist diameter 47 mm."
+        )
+        session = Session()
+        a = session.start(text)
+        self.assertEqual(values(a), {"waist": "47"})
+        q = a["question"]
+        self.assertEqual(q["field"], "lower")
+        self.assertEqual(q["affected"], ["upper"])
+        b = session.reply(reply(a, "4"))
+        self.assertEqual(values(b), dict(waist="47", lower="4", upper="lower/2"))
+        self.assertIn("floor", b["open_fields"])
+        self.assertIsNone(b["question"])
+
+    def test_unreliable_wall_location(self):
+        for clause in [
+            "The lower wall is 4 mm thick at the lip.",
+            "Try a wall in the range from 2 mm to 3 mm at the floor.",
+        ]:
+            r = review(
+                f"Vase. Lower wall thickness 4 mm. {clause} Upper wall thickness is half lower wall thickness."
+            )
+            self.assertNotIn("lower", values(r))
+            self.assertNotIn("upper", values(r))
+            self.assertIsNone(r["question"])
+
+    def test_whole_subject(self):
+        text = "Design a rectangular plate whose length stays twice its width. Plate width 5 cm."
+        self.assertEqual(values(review(text)), dict(length="width*2", width="50"))
+        self.assertNotIn("length", values(review(text + " Length 100 mm.")))
