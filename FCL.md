@@ -1,10 +1,53 @@
 # FormaCAD language interface
 
-[FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Recover an incomplete transmission in FCL/0.31
+
+[Results](FCL31.md) · [Reader](formacad/fcl/partial.py) · [Component references](formacad/fcl/component_refs.py) · [Dialogue evaluation](formacad/eval/fcl_partial.py) · [Direction check](formacad/eval/fcl_direction.py)
+
+This optional local worksheet keeps the gear count and the evidence for its role separate. Omit an independent dimension and the reader asks for it before displaying the linked values. The user supplies every answer. A complete worksheet still requires review.
+
+```python
+from formacad.fcl.partial import Session
+
+session = Session()
+view = session.start(
+    "Transmission. Gear J has 27 teeth. Gear V has 31 teeth. "
+    "V drives J. Key width twice the module. Face width equals shaft diameter. "
+    "Fit gap 0.08 mm. Backlash equals total clearance plus 0.14 mm."
+)
+
+def reply(view, value):
+    q = view["question"]
+    print(q["prompt"])
+    return session.reply(dict(token=q["token"], revision=view["revision"],
+                              field=q["field"], value=value))
+
+assert view["question"]["field"] == "gap"
+view = reply(view, "per_side")
+assert view["question"]["affected"] == ["key"]
+view = reply(view, "2")
+assert view["question"]["affected"] == ["face"]
+view = reply(view, "14")
+rows = {r["field"]: r for r in view["fields"]}
+assert rows["driver"]["suggestion"] == "31"
+assert rows["driver"]["sentence"] == 3
+assert rows["key"]["suggestion"] == "module*2"
+assert rows["key"]["resolved_mm"] == "4"
+assert rows["shaft"]["sentence"] == 0
+assert rows["shaft"]["turn"] == 4
+assert not view["open_fields"] and not view["unresolved_sentences"]
+assert not view["approved"] and "line" not in view
+```
+
+Use `python -m formacad.fcl.partial` for JSON lines in one local process. Start with `{"text":"..."}`. Reply with exactly four strings, `token`, `revision`, `field` and `value`, copied from the current question and view except for your answer. Choose a listed driver count, `total` or `per_side` for fit, or a positive decimal in mm for a measurement. A reply consumes its token even when rejected. The stateless `review()` issues no token.
+
+Original sentences are numbered from one. Citation zero marks a supplied measurement and its turn records when it entered the conversation. `waiting` lists unresolved dependencies. An absent question can mean that the reader cannot proceed. Check warnings, open fields and unresolved sentences. Restate unsupported requirements in a new request. An accepted reply confirms one input only.
 
 ## Review a transmission in FCL/0.30
 

@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.31 project follow-up
+
+**F-02 and F-10 remain open.** The [frozen comparison](FCL31.md) resolved all answer paths for 14/24 incomplete transmissions versus 0/24. All 28 exact endpoints matched programs checked before and after STEP. Both readers completed 0/24 ordinary descriptions with unfamiliar references. One of 12 follow-up pairs worked in both directions. The saved-model replays gained no complete designs. The promotion criterion failed. Independent human generalization and automatic editing remain unverified. These are project results. Claude has not reassessed them.
+
 ## FCL/0.30 project follow-up
 
 **F-02 and F-10 remain open.** In the [transmission study](FCL30.md) both readers initially completed 0/48 fresh designs. The revised rules completed 8/16 versus 5/16 on a separate blind reserve. All eight disputed measurements were withheld. Both clarification steps worked on all four paths in 3/8 cases. The other five stalled. The earlier model-assisted replay gained three designs and lost two. All 12 successful reserve reply outcomes passed direct CAD and STEP checks. These are synthetic project results. Independent human generalization and automatic editing remain unverified. Claude has not reassessed the findings.

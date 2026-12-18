@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.31 results](FCL31.md)** · [Try partial design recovery](FCL.md#recover-an-incomplete-transmission-in-fcl031)
+
+The optional worksheet resolved every simulated answer path for 14/24 incomplete transmissions, up from zero. Both readers completed 0/24 fully specified requests with unfamiliar component references. Only 1/12 reversed pairs worked in both directions. The supervised default stays at 0.20.
+
 **[FCL/0.30 results](FCL30.md)** · [Try sequential clarification](FCL.md#review-a-transmission-in-fcl030)
 
 The first reader completed 0/48 new synthetic designs. On a separate blind reserve, the revision completed 8/16 transmissions versus 5/16 for 0.29. It handled all four driver and clearance choices in 3/8 ambiguous cases. All 12 successful outcomes passed direct and reopened STEP checks. The new worksheet is opt-in. The supervised default stays at 0.20.
