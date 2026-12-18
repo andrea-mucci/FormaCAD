@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.34 results](FCL34.md)** · [Try relationship clarification and a two-stage assembly](FCL.md#clarify-a-relationship-in-fcl034)
+
+With simulated replies, the experimental worksheet completed 4/16 unseen synthetic requests, up from 0/16. All four requests combining ambiguous fit and direction remained open. With the two stages supplied, all 96 assignment paths passed, and four static assemblies passed direct and reopened STEP checks. The supervised default stays at 0.20.
+
 **[FCL/0.33 results](FCL33.md)** · [Try component and fit review](FCL.md#review-a-gear-train-and-fit-in-fcl033)
 
 The new worksheet handled 24/24 synthetic clearance cases, including six requiring revised dimensions. It completed 16/16 designs with both endpoints described. With a caller-confirmed two-gear scope, it completed 12/16 on a separate unseen panel after an earlier 0/20 failure. The supervised default stays at 0.20.

@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.34 project follow-up
+
+**F-02 and F-10 remain open.** The [relationship study](FCL34.md) completed 4/16 unseen synthetic requests with simulated replies versus 0/16 previously. All four combined fit and direction cases remained unresolved. Both readers held 15/16 controls, with one family-routing failure. The structured two-stage check verified 96/96 paths, rejected 48/48 inconsistent shared dimensions and passed four static fixtures through STEP. This does not establish human language coverage, motion safety or automatic edit reliability. There were no independent human returns. Claude has not reassessed these project measurements.
+
 ## FCL/0.33 project follow-up
 
 **F-02 and F-10 remain open.** The [component and fit study](FCL33.md) completed 16/16 synthetic designs when both endpoints were described and 0/24 when only one was identified. A caller-confirmed pair mode failed on its first independent test (0/20). After the inventory correction it completed 12/16 on a new set and held both roles on 12/12 controls. The fit review handled 24/24 cases in simulation, including six explicit holds, and accepted zero of 24 infeasible reply probes. Independent human generalization and automatic edit safety remain unverified. These are project results. Claude has not reassessed them.

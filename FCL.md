@@ -1,10 +1,67 @@
 # FormaCAD language interface
 
-[FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Clarify a relationship in FCL/0.34
+
+Use this offline research worksheet when you can establish that a stage consists of exactly two named gears with opposite roles. The caller supplies that boundary. Without it, the previous reader applies. A prompt gives the two names, tooth counts and signed ratios. Confirm the input by its exact identifier. The options describe alternatives while the worksheet leaves both roles blank. For a question that refers to an earlier direction sentence, answering explicitly replaces its direction. Restart if it contains additional requirements.
+
+The example below simulates two user answers and then links a second stage. In an application show the question and its options, wait for the user and handle a missing question or an unsupported request. A reply is specific to one session, field and revision. An invalid reply consumes its token. A hold or an input outside the contract needs a new request. An exception is never permission to proceed.
+
+```python
+from fractions import Fraction
+from formacad.fcl import compound, relation_review
+
+def reply(session, view, choice):
+    q = view["question"]
+    return session.reply(dict(
+        token=q["token"], revision=view["revision"], field=q["field"], value=choice
+    ))
+
+first = relation_review.Session(two_gears=True)
+view = first.start(
+    "Single-stage keyed transmission. Gear Elm has 20 teeth. Gear Ash has 30 teeth. "
+    "Elm meshes with Ash. Module 2 mm. Shaft diameter 14 mm. Key width twice the module. "
+    "Face width equals shaft diameter. Fit gap 0.08 mm. "
+    "Backlash equals total clearance plus 0.14 mm."
+)
+print(view["question"]["prompt"])
+view = reply(first, view, "Elm")
+assert view["question"]["field"] == "gap"
+view = reply(first, view, "total")
+assert not view["open_fields"]
+assert first.stage(1)["dimensions"]["key"] == "module*2"
+
+second = relation_review.Session(two_gears=True)
+view = second.start(
+    "Transmission. Gear Birch has 24 teeth. Gear Oak has 33 teeth. Birch drives Oak. "
+    "Module 2.25 mm. Shaft diameter 14 mm. Key width 4 mm. Face width 15 mm. "
+    "Total clearance 0.125 mm. Backlash 0.25 mm."
+)
+stages = [first.stage(1), second.stage(2)]
+summary = compound.review(stages, closed=True)
+assert summary["common_shaft"]["gears"] == ["Ash", "Birch"]
+assert Fraction(summary["output_per_input_turn"]) == Fraction(16, 33)
+assert not summary["approved"]
+```
+
+The two separate requests define two external spur meshes. You provide their power-flow order and confirm that the first output and second input share a keyed intermediate shaft. The six dimension expressions on each stage remain editable. Shaft diameters and key widths must agree after exact evaluation. Stage-specific clearances can differ. The worksheet cannot infer this layout from an arbitrary gearbox description.
+
+For structured input, set either stage's `intermediate` to `None` and use `compound.Session().start(stages, closed=True)`. The same reply function accepts an exact gear name for the requested stage. The first stage's intermediate gear is driven. The second stage's is the driver. Supply all confirmed identifiers in the input records before requesting a separate static CAD check.
+
+```python
+from formacad.fcl.kernel import compound as fixture
+
+receipt = fixture.check(stages, closed=True, separation_mm="2.5")
+assert receipt["direct"]["solids"] == receipt["step"]["solids"] == 11
+assert receipt["approved"] is False
+```
+
+The check requires CadQuery and OCCT. It creates a temporary fixture with a user-supplied axial distance of 1–20 mm between gear faces. It verifies both the direct geometry and a reopened STEP file, then discards the file. The shafts extend 3 mm beyond the outer gear faces and the four keys face the same way. Bearings, clips, loaded behaviour and continuous rotation are outside this check. See the [measurements and limitations](FCL34.md).
 
 ## Review a gear train and fit in FCL/0.33
 
