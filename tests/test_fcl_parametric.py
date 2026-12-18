@@ -212,3 +212,36 @@ class Parametric(unittest.TestCase):
                 with self.subTest(changes=changes), self.assertRaises(ValueError):
                     score([json.dumps(row | changes)], edits=True)
             cad.assert_not_called()
+
+    def test_competing_statements_block_dependents_only(self):
+        for competing in (
+            "A drawing note calls for a plate width of 77 mm.",
+            "The plate width must separately measure 92 mm.",
+            "Determine the width from the length minus 22 mm.",
+        ):
+            for text in (TEXT + " " + competing, competing + " " + TEXT):
+                result = fields(text)
+                self.assertEqual(result["width"]["state"], "conflict")
+                self.assertEqual(result["diameter"]["state"], "conflict")
+                self.assertEqual(result["depth"]["suggestion"], "thickness/2")
+
+    def test_multiple_claims_for_each_link(self):
+        descriptions = [
+            (
+                "Plate. Length = 180 mm. Width = length/2. Diameter = width-24 mm. Thickness = 16 mm. Depth = thickness/2.",
+                {"width": "plate width", "diameter": "pocket diameter", "depth": "cut depth"},
+            ),
+            (
+                "Keyed spindle. Shaft = 28 mm. Seat = shaft-4 mm. Hub = shaft*2. Face = hub/2. Key = 7 mm. Total clearance = 0.1 mm.",
+                {"seat": "bearing journal diameter", "hub": "hub OD", "face": "axial hub width"},
+            ),
+        ]
+        for text, labels in descriptions:
+            rows = fields(text)
+            for k, label in labels.items():
+                self.assertEqual(rows[k]["state"], "equation")
+                for order in (0, 1):
+                    for amount in ("17 mm", "2.7 cm"):
+                        extra = f"A separate detail specifies the {label} as {amount}."
+                        trial = fields(" ".join((text, extra) if order else (extra, text)))
+                        self.assertEqual(trial[k]["state"], "conflict")

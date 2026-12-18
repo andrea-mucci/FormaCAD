@@ -420,12 +420,55 @@ def _withhold(family, spans, rows):
             return "unresolved arithmetic"
 
 
+def _competing_claims(family, spans, rows):
+    """Treat unparsed dimensional assertions as competing evidence.
+
+    A source used in a recognized equation is not a second assignment.
+    Otherwise a named length and an amount or comparison are sufficient to
+    prevent reuse of that field from a different sentence. Never rank two
+    assertions by their order or choose the more convenient one.
+    """
+    conflicts = set()
+    for span in spans:
+        try:
+            if read_equation(family, span.quote):
+                continue
+        except FAIL:
+            pass
+        for part in pieces(span):
+            try:
+                if read_equation(family, part.quote):
+                    continue
+            except FAIL:
+                pass
+            if not (_CUE.search(part.quote) or re.search(_NUM, part.quote, re.I)):
+                continue
+            labels = _labels(family, "=" in part.quote)
+            words = relations._plain(part.quote)
+            words = re.sub(r"([+*/=−×÷-])", r" \1 ", words)
+            words = " ".join(words.split())
+            for k, variants in labels.items():
+                if "suggestion" not in rows[k] or rows[k]["sentence"] == span.index:
+                    continue
+                if any(
+                    rx.match(words, pos.start())
+                    for pos in re.finditer(r"\b\w", words)
+                    for rx in variants
+                ):
+                    conflicts.add(k)
+    for k, row in rows.items():
+        if conflicts.intersection(row.get("path", [k])):
+            rows[k] = dict(field=k, owner=row["owner"], unit=row["unit"], state="conflict")
+    return sorted(conflicts)
+
+
 def review(text):
     sheet = worksheet(text)
     family = sheet["family"]
     rows, veto = _assignments(text, sheet)
     _propagate(family, rows)
     reason = "qualified request" if veto else _withhold(family, segment(text), rows)
+    conflicts = [] if reason else _competing_claims(family, segment(text), rows)
     if reason:
         for k, r in rows.items():
             rows[k] = dict(field=k, owner=r["owner"], unit=r["unit"], state="withheld")
@@ -435,6 +478,7 @@ def review(text):
         family=family,
         withheld=bool(reason),
         reason=reason,
+        competing_fields=conflicts,
         fields=list(rows.values()),
         sentences=sheet["sentences"],
     )
