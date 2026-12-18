@@ -1,10 +1,47 @@
 # FormaCAD language interface
 
-[FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Verify a named gear pair in FCL/0.32
+
+[Results](FCL32.md) · [Proposal contract](formacad/fcl/component_proposals.py) · [Proof checker](formacad/fcl/drive_evidence.py) · [Offline scorer](formacad/eval/fcl_component_proposals.py)
+
+The optional worksheet accepts proposals for two distinct gears in a keyed transmission. A component name must start with an uppercase ASCII letter. The count declarations must give distinct positive tooth counts. Separate sentences must establish the power path or both roles. Evidence uses one-based sentence numbers and zero-based Unicode character positions.
+
+```python
+from formacad.fcl import component_proposals as components
+
+text = (
+    "Transmission. Gear Coral has 24 teeth. Gear Blue has 33 teeth. "
+    "Power flows from Blue to Coral. Module 2 mm. Key width twice the module. "
+    "Face width equals shaft diameter. Total clearance 0.08 mm. "
+    "Backlash equals total clearance plus 0.14 mm."
+)
+request = components.payload(text)
+# Illustrative response, not an actual model call.
+proposal = '[["Blue","33",3],["Coral","24",2],[4]]'
+session = components.Session()
+view = session.start(text, {"14": proposal})
+assert view["component_proof"]["flow"] == [4]
+assert view["component_proof"]["driver"]["sentence"] == 3
+q = view["question"]
+assert q["field"] == "shaft"
+done = session.reply(dict(token=q["token"], revision=view["revision"],
+                          field=q["field"], value="14"))
+fields = {r["field"]: r for r in done["fields"]}
+assert fields["face"]["suggestion"] == "shaft"
+assert fields["driver"]["suggestion"] == "33"
+assert not done["open_fields"] and not done["approved"]
+assert components.enumerate_review(text)["component_proof"]["sources"] == ["rules"]
+```
+
+The example makes no network calls. For a saved response, supply its raw string under the corresponding key. The keys are `14` for Ministral, `12` for Gemma and `27` for Qwen. Each response contains two arrays of name, quoted tooth count and source sentence in driver-first order, followed by one or two sentence numbers supporting the direction. An empty array indicates abstention.
+
+`component_proof` records verified names, counts, source positions and supporting sentences. If verification fails, the original 0.31 reader still runs and may supply its own suggestions. Check for the proof before crediting a proposal. To use the same verifier without any model, call `components.enumerate_review(text)` or `session.start(text, local=True)`. All results are advisory.
 
 ## Recover an incomplete transmission in FCL/0.31
 

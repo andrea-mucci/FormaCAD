@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.32 results](FCL32.md)** · [Try named gear verification](FCL.md#verify-a-named-gear-pair-in-fcl032)
+
+Local search matched the combined models on the development replay. On a separate diagnostic with explicit clearance it completed 8/16 designs, up from zero. On 24 unseen requests with an unspecified clearance basis it completed none before clarification. The supervised default stays at 0.20.
+
 **[FCL/0.31 results](FCL31.md)** · [Try partial design recovery](FCL.md#recover-an-incomplete-transmission-in-fcl031)
 
 The optional worksheet resolved every simulated answer path for 14/24 incomplete transmissions, up from zero. Both readers completed 0/24 fully specified requests with unfamiliar component references. Only 1/12 reversed pairs worked in both directions. The supervised default stays at 0.20.

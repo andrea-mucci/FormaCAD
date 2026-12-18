@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.32 project follow-up
+
+**F-02 and F-10 remain open.** The [component study](FCL32.md) initially verified no roles. After revision, the same saved proposals and local search each completed 32/40 development requests. Local search resolved 4/12 unseen reversal pairs and completed 0/24 designs with the fit basis left open. It finished four after simulated total-clearance answers. A separate explicit-clearance diagnostic gave 8/16 complete designs. All new disputed controls withheld both roles. Evidence remains synthetic and advisory. Claude has not reassessed the findings.
+
 ## FCL/0.31 project follow-up
 
 **F-02 and F-10 remain open.** The [frozen comparison](FCL31.md) resolved all answer paths for 14/24 incomplete transmissions versus 0/24. All 28 exact endpoints matched programs checked before and after STEP. Both readers completed 0/24 ordinary descriptions with unfamiliar references. One of 12 follow-up pairs worked in both directions. The saved-model replays gained no complete designs. The promotion criterion failed. Independent human generalization and automatic editing remain unverified. These are project results. Claude has not reassessed them.
