@@ -213,3 +213,20 @@ class CitationTest(unittest.TestCase):
         self.assertFalse(cited_math.non_nominal("Spindle for a test fixture"))
         self.assertTrue(cited_math.non_nominal("The fixture key width is 9 mm"))
         self.assertTrue(cited_math.non_nominal("Jig bore diameter 22 mm"))
+
+    def test_owner_outside_the_quote(self):
+        for subject in ("carrier", "stud carrier", "shaft carrier"):
+            text = f"Spindle. The {subject} has a shaft diameter of 31 mm."
+            rows = [["shaft", 2, "shaft diameter of 31 mm", "shaft diameter", "", ""]]
+            self.assertNotIn("shaft", fields(text, rows))
+            self.assertFalse(cited_review.review(text)["question"])
+        self.assertFalse(
+            cited_math.external_owner("spindle", "The main shaft has a diameter of 31 mm")
+        )
+        self.assertFalse(cited_math.external_owner("gears", "Each gear has a bore of 12 mm"))
+        self.assertTrue(cited_math.external_owner("plate", "The insert's depth is 3 mm"))
+
+    def test_purpose_preserves_qualification(self):
+        self.assertFalse(cited_math.non_nominal("A vase for a prototype"))
+        self.assertTrue(cited_math.non_nominal("A vase for a prototype with height pending"))
+        self.assertTrue(cited_math.non_nominal("Prototype height 145 mm"))

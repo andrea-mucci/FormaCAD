@@ -5,6 +5,7 @@ from collections import defaultdict
 from fractions import Fraction
 
 from . import bindings, dimensions, feature_review, features, formula_claims, frame_math
+from .components import mentions
 from .evidence_check import decimal
 from .ground import segment
 from .span_evidence import Quote
@@ -39,24 +40,27 @@ _NON_NOMINAL = re.compile(
     r"(?:before|until) (?:we|it|a|the|measurement|approval)|"
     r"needs? (?:a |an )?(?:[a-z]+ )?(?:measurement|approval|verification)|"
     r"no (?:agreed|final|approved|nominal|fixed)|defer\w*|undecided|tbd|"
-    r"sample|prototype|dummy|test piece|gauge block|mating part|spare|"
-    r"companion|adapter|bushing|template|mock[- ]?up)\b",
+    r"gauge block|mating part|spare|companion|adapter|bushing)\b",
+    re.I,
+)
+
+_OTHER_PART = re.compile(
+    r"\b(?:sample|prototype|dummy|test piece|mock[- ]?up|template|fixture|jig)\b", re.I
+)
+_PURPOSE = re.compile(
+    r"\b(?:plate|spindle|gears|transmission|ornament|vase) for (?:an? |the |this )?"
+    r"[a-z]+(?:[ -][a-z]+){0,2}?(?=$|[,]| (?:with|needs?|requires?)\b)",
     re.I,
 )
 
 
 def non_nominal(sentence):
     """Catch unsafe context even when a model copies a bare nominal-looking value."""
-    # A fixture named only as the purpose in a heading has no dimensions.
-    # A fixture attributed a size or used as an owner remains out of scope.
-    if re.search(r"\b(?:fixture|jig)\b", sentence, re.I):
-        if not re.fullmatch(
-            r"(?:plate|spindle|gears|transmission|ornament|vase) for (?:a |the )?(?:[a-z]+ )?(?:fixture|jig)",
-            sentence,
-            re.I,
-        ):
-            return True
-    return bool(_UNSAFE.search(sentence) or _NON_NOMINAL.search(sentence))
+    if _UNSAFE.search(sentence) or _NON_NOMINAL.search(sentence):
+        return True
+    # A project's purpose can name another object. This exception applies
+    # only to ownership terms. Never discard numbers or qualifiers.
+    return bool(_OTHER_PART.search(_PURPOSE.sub("", sentence)))
 
 
 _INCH = re.compile(rf"(?<![.\w])({NUM})\s*(?:inch(?:es)?\b|in(?=\s*(?:$|[,)+*/-])))", re.I)
@@ -83,6 +87,29 @@ def _inches(match):
     return decimal(Fraction(match[1]) * Fraction(127, 5)) + " mm"
 
 
+def external_owner(family, sentence):
+    """Check explicit grammatical subjects against the component inventory.
+
+    In 'the X has a width of ...', X is evidence for ownership even when
+    a model quotes just 'width of ...'. A recognized noun buried in a
+    compound does not license a different final head noun.
+    """
+    for m in re.finditer(
+        r"(?:^|[,;]\s*|\band\s+)(?:the |an? |both |each )?"
+        r"([a-z]+(?:[ -][a-z]+){0,5}?)(?:\s+(?:has|have|carries|takes|gets)\b|['’]s\s)",
+        sentence,
+        re.I,
+    ):
+        subject = m[1].lower()
+        if subject in {"it", "this", "they", "we", "i", family, "gear pair", "spur gear pair"}:
+            continue
+        if subject.endswith((" pair", " assembly")):
+            subject = subject.rsplit(" ", 1)[0]
+        if not any(x.end == len(subject) for x in mentions(family, segment(subject))):
+            return True
+    return False
+
+
 def guarded(family, sentence):
     """Test full context, including text outside all model selections."""
     try:
@@ -98,6 +125,7 @@ def guarded(family, sentence):
         or dimensions._indirect(family, q)
         or formula_claims._unsafe_owner(family, q)
         or feature_review._foreign(family, q)
+        or external_owner(family, q)
         or non_nominal(q)
     )
 
