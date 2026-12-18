@@ -263,3 +263,30 @@ class MechanicalReading(unittest.TestCase):
             ),
         )
         self.assertFalse(result["unresolved_sentences"])
+
+    def test_feature_dimension_and_fit_location_are_distinct(self):
+        for clause in (
+            "The total clearance for each bore diameter and each keyway width is 0.1 mm",
+            "Use 0.1 mm total clearance across the bore diameters and keyway widths",
+            "Common diametral fit on the bores and keyways 0.1 mm",
+        ):
+            view = reader.review(CLOSED.replace("Total clearance 0.1 mm", clause))
+            with self.subTest(clause=clause):
+                self.assertEqual(values(view).get("gap"), "0.1")
+                self.assertEqual(values(view).get("key"), "module*2")
+                self.assertEqual(view["open_fields"], [])
+        unsafe = "Transmission. Keyway width 3.2 mm. Total fit clearance 0.12 mm."
+        self.assertNotIn("key", values(reader.review(unsafe)))
+
+    def test_bearing_face_is_not_gear_face(self):
+        for clause in (
+            "Bearing face width 14 mm",
+            "The face width on the bearing is 14 mm",
+            "The journal face is 14 mm wide",
+            "The retaining clip face is 14 mm wide",
+        ):
+            with self.subTest(clause=clause):
+                text = CLOSED.replace("Face width equals shaft diameter", clause)
+                view = reader.review(text, unanimous(["face", 7, clause, "face", "", ""]))
+                self.assertNotIn("face", values(view))
+                self.assertTrue(view["unresolved_sentences"])

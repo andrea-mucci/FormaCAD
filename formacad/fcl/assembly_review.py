@@ -104,7 +104,8 @@ def _read(text, outputs):
     pending = []
     total = any(
         slots._TOTAL.search(m[0])
-        for m in slots._LABELS.finditer(text.lower())
+        for span in spans
+        for m in slots._LABELS.finditer(slots._fit_scope(span.quote.lower()))
         if m.lastgroup == "gap"
     )
     for span in spans:

@@ -28,6 +28,8 @@ _FOREIGN = re.compile(
     r"pulley|collar|sprocket|dummy|motor shaft|housing|housing bore|coupler|coupling|"
     r"fixture|shim|reference part|spare|replacement|flange|flywheel|bush(?:ing)?|"
     r"mandrel|arbor press|backup|pinion shaft|other (?:shaft|key)|"
+    r"(?:bearings?|(?:retaining )?clips?|journals?|seats?|hubs?) (?:axial |gear )?(?:faces?|backlash|module)|"
+    r"face (?:width )?(?:on|of|for) (?:the )?(?:bearings?|clips?|journals?|seats?)|"
     r"bearing (?:bore|shaft|diameter|gap|clearance|width)|(?:retaining )?clip (?:gap|width))\b",
     re.I,
 )
@@ -52,7 +54,53 @@ _INCOMPATIBLE = re.compile(
 )
 
 
+# A keyway width can be a physical dimension or the location where
+# clearance applies. Scope the whole coordinated noun phrase before
+# checking individual part names. Never remove an extra measurement.
+_CONSUMERS = (
+    r"(?:the )?(?:both |all |each )?bores?(?: diameters?)? (?:and|&) "
+    r"(?:the )?(?:both |all |each )?keyways?(?: widths?)?"
+)
+_FIT_LABEL = (
+    r"(?:(?:shared|same|common|total|diametral|diametrical|running|fit) )*(?:clearance|gap|fit)"
+)
+
+
+def _fit_scope(s):
+    def replace(m):
+        label = m["fit"]
+        if not re.search(r"\b(?:total|diametral|diametrical)\b", label):
+            return m[0]
+        return "total clearance" + (m["value"] or "")
+
+    s = re.sub(
+        r"\b(?P<fit>"
+        + _FIT_LABEL
+        + r")(?P<value> (?:of |at |is |to )?"
+        + _LENGTH
+        + r")? (?:for|on|at|across|in) "
+        + _CONSUMERS
+        + r"\b",
+        replace,
+        s,
+    )
+    return re.sub(
+        r"^" + _CONSUMERS + r" (?:get|have|share|need|take) (?:the |a )?(?:same )?"
+        r"(?=(?:" + _LENGTH + r" )?(?:total|diametral|diametrical) )",
+        "",
+        s,
+    )
+
+
 def unsafe(sentence):
+    if re.fullmatch(
+        r"(?:draw|build|make|create|design)(?: up)? (?:a |the )?(?:keyed )?spindle for (?:a |an |the )?[a-z]+(?:[ -][a-z]+){0,2}",
+        sentence,
+        re.I,
+    ) and not re.search(r"\b(?:ignore|no|not|instead|only|extra|without|swap)\b", sentence, re.I):
+        return False
+    if re.search(r"\bkeyways?\b", sentence, re.I):
+        sentence = _fit_scope(" ".join(sentence.lower().split()))
     if not re.search(r"\b(?:gap|clearance|backlash|fit|allowance)\b", sentence, re.I):
         sentence = re.sub(r"^for each side (?=use |fit |set )", "", sentence, flags=re.I)
     return any(rx.search(sentence) for rx in (_ONE, _FOREIGN, _UNCERTAIN, _INCOMPATIBLE))
@@ -197,7 +245,7 @@ _FIT = r"(?:running |fit )?(?:gap|clearance)"
 _HEADER = (
     r"(?:(?:please )?(?:i need|i want|give me|create|design|draw(?: up)?|build|make|specify|lay out|model|set up|for|in) )?"
     r"(?:(?:our|the|this|my|a|an|two|pair of|set of|spur|external|compact|keyed|mating|indexing|bench|replacement) )*"
-    r"(?:transmission|gears|gear pair)"
+    r"(?:transmission|gears|gear pair)(?: model| assembly)?"
 )
 
 
@@ -216,22 +264,7 @@ def heading(s):
 def _conventions(s):
     # First collapse the scope of a single total fit. Do not split
     # 'bores and keyways' into two nominal assignments.
-    consumers = (
-        r"(?:the )?(?:both |all |each )?bores?(?: diameters?)? (?:and|&) "
-        r"(?:the )?(?:both |all |each )?keyways?(?: widths?)?"
-    )
-    s = re.sub(
-        r"\b((?:total|diametral|diametrical) (?:running |fit )?(?:gap|clearance)"
-        r"(?: (?:of |at |is |to )?" + _LENGTH + r")?) (?:for|on|at|across|in) " + consumers + r"\b",
-        r"\1",
-        s,
-    )
-    s = re.sub(
-        r"^" + consumers + r" (?:get|have|share|need|take) (?:the |a )?(?:same )?"
-        r"(?=(?:" + _LENGTH + r" )?(?:total|diametral|diametrical) )",
-        "",
-        s,
-    )
+    s = _fit_scope(s)
     s = re.sub(
         r"\b(?:total|diametral|diametrical) (?:bores?(?: diameters?)? (?:and|&) keyways?(?: widths?)?) (?:fit )?(?:gap|clearance)\b",
         "total clearance",
