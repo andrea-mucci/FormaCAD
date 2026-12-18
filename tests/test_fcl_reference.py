@@ -125,6 +125,17 @@ class TestAlgebra(unittest.TestCase):
         self.assertNotIn("diameter", fields(out))
         self.assertFalse(out["question"])
 
+    def test_interpolation_is_a_relationship(self):
+        for phrase in ("midway between", "halfway between", "interpolated from"):
+            out = review(
+                BASE + "Depth 4 mm. Pocket diameter should be " + phrase + " thickness and width."
+            )
+            self.assertNotIn("diameter", fields(out))
+            self.assertIsNone(out["question"])
+            self.assertTrue(any("request" in w for w in out["warnings"]))
+        out = review(BASE + "Depth 4 mm.")
+        self.assertEqual(out["question"]["field"], "diameter")
+
     def test_command_direction(self):
         for clause, expected in [
             ("Use the plate thickness as the pocket diameter", "thickness"),

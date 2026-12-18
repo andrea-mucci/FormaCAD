@@ -257,7 +257,7 @@ def _read(f, q):
 # even if another clause or sentence contains a plausible number.
 _MATH = re.compile(
     r"[*/×÷−%+^√]|-\s*\d|\b(?:mean of|product of|root of|sum of|difference of|average|"
-    r"median|midpoint|square of|squared|cube[d]?|logarithm|ratio|times|percent|scaled? by|"
+    r"median|midpoint|midway|half ?way between|equidistant|interpolat\w*|weighted mean|square of|squared|cube[d]?|logarithm|ratio|times|percent|scaled? by|"
     r"(?:one |a )?(?:third|fourth|quarter|fifth|sixth|seventh|eighth|ninth|tenth)s? of|"
     r"proportional|divid\w*|multipl\w*|calculat\w*|comput\w*|function of|fraction of|"
     r"depends? on|based on|derived from|governed by|power of|larger of|smaller of)\b",
