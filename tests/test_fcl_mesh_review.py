@@ -206,3 +206,66 @@ class MeshReview(unittest.TestCase):
         ):
             with self.subTest(phrase):
                 self.assertEqual(start(PAIR + phrase)[1]["question"]["kind"], "evidence")
+
+    def test_scoped_counts_are_distinct_from_tooth_measurements(self):
+        text = (
+            TEXT.replace("Gear Coral has 24 teeth", "Call the 24-tooth wheel Coral")
+            .replace("Gear Blue has 33 teeth", "Blue has a tooth count of 33")
+            .replace("Module 2 mm", "Use 0.2 cm module for the teeth")
+            .replace("Key width twice the module", "Fit 4 mm wide keys")
+            .replace(
+                "Backlash equals total clearance plus 0.14 mm", "Give the teeth 0.22 mm backlash"
+            )
+        )
+        s, v = start(text)
+        self.assertEqual(v["question"]["kind"], "evidence")
+        self.assertEqual(terms(v)["module"], "2")
+        self.assertEqual(terms(v)["key"], "4")
+        self.assertEqual(terms(v)["backlash"], "0.22")
+        v = s.reply(answer(v, LINK))
+        v = s.reply(answer(v, "Blue"))
+        self.assertFalse(v["open_fields"])
+        self.assertEqual(terms(v)["driver"], "33")
+
+    def test_scope_confirmation_is_explicit_and_never_licenses_extra_hardware(self):
+        text = PAIR.replace("Transmission.", "Design my small keyed gear transmission.")
+        s, v = start(text)
+        self.assertEqual(v["question"]["sentence"], 1)
+        self.assertEqual(v["question"]["clause"]["start"], 0)
+        v = s.reply(answer(v, LINK | dict(sentence=1)))
+        self.assertNotIn("driver", terms(v))
+        v = s.reply(answer(v, "Blue"))
+        self.assertEqual(v["mesh_confirmation"]["clause"]["index"], 1)
+        for addition in (
+            " and a flywheel",
+            " and another gear pair",
+            " with two stages",
+            " with a rack",
+        ):
+            bad = text.replace("transmission.", "transmission" + addition + ".")
+            self.assertIsNone(start(bad)[1]["question"])
+
+    def test_measurement_partitions_preserve_units_bindings_and_limits(self):
+        from formacad.fcl.pair_clauses import shared
+
+        self.assertEqual(
+            shared("Both gears have a 0.2 cm module and a 14 mm face width"),
+            "module 0.2 cm and face width 14 mm",
+        )
+        self.assertEqual(
+            shared("Use a 3 mm wide key and set backlash to 0.17 mm"),
+            "key width 3 mm and backlash 0.17 mm",
+        )
+        self.assertEqual(shared("Leave 0.08 mm clearance in total"), "total clearance 0.08 mm")
+        self.assertEqual(shared("Allow 0.08 mm fit gap"), "clearance 0.08 mm")
+        for bad in (
+            "Shaft width 4 mm",
+            "Both gears have a 2 mm module and a rim",
+            "Give the mesh 3 mm key width",
+            "Each gear has shaft diameter 14 mm",
+            "Set a 2 mm module and add another stage",
+            "Keys are 2 mm in diameter",
+            "Allow 0.08 mm total clearance per side",
+        ):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                shared(bad)

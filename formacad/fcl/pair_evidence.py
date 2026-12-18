@@ -8,26 +8,12 @@ account for a declaration, pair scope or supported shared measurement.
 import re
 from dataclasses import replace
 
-from . import component_proposals, dimensions, drive_evidence, drive_paths
+from . import dimensions, drive_evidence, drive_paths, pair_clauses
+from .decision import FAIL
 from . import relation_review as previous
 from . import transmission
 from .ground import segment
 from .spec import require
-
-# Accept combinations of stage, fastening and tooth form descriptors.
-# Each count modifies its own noun. In particular two stages are never
-# interchangeable with two wheels.
-_HEADING = re.compile(
-    r"(?:(?:please )?(?:i need|we need|i want|we want|i would like|we would like|"
-    r"draw|draft|design|plan|model|sketch|build|make|prepare|create|lay out|set up|specify) )?"
-    r"(?:(?:a|the|this) )?"
-    r"(?:(?:single[- ]stage|one[- ]stage|two[- ](?:gear|wheel)|keyed|external|spur|gear) ){0,6}"
-    r"transmission(?: (?:with|using|consisting of|made up of|for) "
-    r"(?:(?:(?:exactly |just |only )?(?:two|2) |(?:a |one )?pair of )?"
-    r"(?:keyed |external |spur ){0,3}(?:gears|wheels|gearwheels)(?: on keyed shafts)?|"
-    r"keyed shafts|a single (?:gear )?stage))?:?",
-    re.I,
-)
 
 # Each side of the predicate is either exactly one named participant
 # or a collective reference to the caller's closed pair. A reference to
@@ -49,8 +35,12 @@ _CONTACT = re.compile(
     rf"|(?:mesh|pair|mate|engage) {_PAIR}"
     rf"|(?:put|place|set|keep|arrange|use|fit|run|have) {_PAIR} {_MANNER}{_STATE}"
     rf"|{_PAIR} (?:form|make|are) (?:a |the )?(?:meshing|mating|matched) pair"
-    rf"|(?:a |the )?(?:direct |external )?mesh between {_PART} and {_PART}"
-    r")(?: (?:directly|externally|together)){0,2}"
+    rf"|(?:a |the )?(?:direct |external )?mesh (?:is )?between {_PART} and {_PART}"
+    rf"|(?:set|put|place|arrange|keep) {_PART} {_MANNER}{_STATE} with {_PART}"
+    rf"|{_PART} is (?:the )?mating {_ITEM} (?:for|of) {_PART}"
+    rf"|{_DUO} (?:form|make|are) (?:a |the )?(?:gear |meshing )?pair"
+    rf"|(?:let |have |make )?(?:the )?teeth of {_PART} {_MODE}{_ACTION} (?:with )?(?:those|the teeth) of {_PART}"
+    r")(?: (?:directly|externally|together|on the outside|through their external teeth)){0,2}"
 )
 _SUBJECT = r"(?:the )?(?:driving gear|input(?: gear| side)?|driver|drive direction|power flow|direction of (?:power |torque )?flow|roles?|choice of driver)"
 _STATUS = (
@@ -62,13 +52,14 @@ _STATUS = (
 )
 _QUESTION = (
     rf"(?:which(?: (?:gear|wheel|member|one|of the two|of {_DUO}))?|who) "
-    rf"(?:(?:shall|will|should|is to) )?(?:(?:be|is) {_SUBJECT}|(?:drives?|driving)(?: the other| the pair)?)"
+    rf"(?:(?:shall|will|should|is to) )?(?:(?:be|is|takes|provides) {_SUBJECT}|(?:drives?|driving)(?: the other| the pair)?)"
 )
 _OPEN = re.compile(
-    rf"(?:{_SUBJECT} {_STATUS}|(?:please )?(?:leave|keep) {_SUBJECT} (?:open|undecided|unspecified|unassigned)"
+    rf"(?:whether (?:the )?(?:drive|input|power) (?:comes|enters) (?:through|via|at) {_PART} or {_PART} {_STATUS}"
+    rf"|{_SUBJECT} {_STATUS}|(?:please )?(?:leave|keep) {_SUBJECT} (?:open|undecided|unspecified|unassigned)"
     rf"|(?:{_QUESTION}|(?:is|should|will) {_PART} or {_PART} (?:be )?{_SUBJECT})\??"
     rf"|(?:i|we) (?:haven't |have not |have yet to |still need to )(?:yet )?"
-    rf"(?:decide|choose|chosen|decided|settled|specified|assigned|selected|picked|determined|know) (?:on )?(?:{_SUBJECT}|{_QUESTION})(?: yet)?)"
+    rf"(?:decide|choose|chosen|decided|settled|specified|assigned|selected|picked|determined|know) (?:on )?(?:{_SUBJECT}|{_QUESTION}|whether {_PART} or {_PART} is {_SUBJECT})(?: yet)?)"
 )
 
 
@@ -81,27 +72,10 @@ def _candidate(text, names):
 
 
 def _declaration(span):
-    if span.quote.lower().startswith("the teeth of ") and not re.search(r"\b[0-9]", span.quote):
-        return replace(span, quote="")
-    if not drive_evidence._TOOTH.search(span.quote):
-        return span
-    raw = drive_paths._declaration(span).quote
-    # Change complete cardinality frames only. Both tokens must occur
-    # verbatim in the original statement for the subsequent offset proof.
-    name = r"([A-Z][A-Za-z0-9_]{0,31})"
-    qty = r"([1-9][0-9]{0,5})"
-    part = r"(?i:(?:spur )?(?:gear|wheel|gearwheel))"
-    if m := re.fullmatch(
-        rf"(?:(?i:the )?{part} )?{name} (?i:is (?:the |an? )?){part} (?i:with) {qty} (?i:teeth)",
-        raw,
-    ):
-        raw = f"{m[1]} has {m[2]} teeth"
-    elif m := re.fullmatch(
-        rf"(?i:(?:please )?(?:cut|assign|give|put|use|specify|set) )(?:(?i:the )?{part} )?{name}[:,]? (?i:(?:at |to |with )?){qty} (?i:teeth)",
-        raw,
-    ):
-        raw = f"{m[1]} has {m[2]} teeth"
-    return replace(span, quote=raw)
+    raw = drive_evidence._normal(span.quote)
+    # "Teeth" may concern an engagement, the module or backlash.
+    # An unrecognized declaration must still be accounted for below.
+    return replace(span, quote=pair_clauses.declaration(raw) or "")
 
 
 def _quantity(span):
@@ -117,33 +91,10 @@ def _quantity(span):
             re.I,
         )
     )
-    axis = component_proposals._AXIS
-    rhs = component_proposals._RHS
-    length = component_proposals._LENGTH
-    text = re.sub(
-        r"^(?:please )?(?:(?:use|allow|choose|adopt|set|keep|take|make|provide|leave|give|hold|specify|pick|require) )?"
-        r"(?:(?:the|a|an) )?(?:(?:common|shared|matching) )?",
-        "",
-        text,
-        flags=re.I,
-    )
-    if m := re.fullmatch(
-        rf"({axis})(?::| =| (?:to be|is to be|must be|shall be|should be|is|of|to|at|as|measures|equals|equal to|is equal to|matches)) ({rhs})",
-        text,
-        re.I,
-    ):
-        return component_proposals._shared_clause(f"{m[1]} equals {m[2]}")
-    if m := re.fullmatch(
-        rf"(?:both |each |the two )?(shafts?|(?:square )?keys?|(?:gear )?faces?) "
-        rf"(?:(?:are|is|measure|measures|should be|must be|shall be|to be) )?({length}) (wide|in diameter|across|diameter)",
-        text,
-        re.I,
-    ):
-        noun = m[1].lower().split()[-1].rstrip("s")
-        require((noun == "shaft") == ("diameter" in m[3].lower()))
-        axis = "shaft diameter" if noun == "shaft" else f"{noun} width"
-        return f"{axis} {m[2]}"
-    return previous._shared(replace(span, quote=text))
+    try:
+        return pair_clauses.shared(text)
+    except FAIL:
+        return previous._shared(span)
 
 
 def plan(text, prior):
@@ -154,6 +105,7 @@ def plan(text, prior):
     require(len(declarations) == 2)
     clauses = []
     relation = None
+    headings = []
     for span in spans:
         raw = drive_evidence._normal(span.quote)
         if span.index in declarations:
@@ -161,8 +113,14 @@ def plan(text, prior):
             clauses.append(f"Gear {m.name} has {m.count} teeth")
         elif not names.search(raw) and any(
             x.fullmatch(raw)
-            for x in (_HEADING, previous._SCOPE, drive_paths._INVENTORY, drive_paths._HEADER)
+            for x in (
+                pair_clauses._HEADING,
+                previous._SCOPE,
+                drive_paths._INVENTORY,
+                drive_paths._HEADER,
+            )
         ):
+            headings.append(span)
             clauses.append("Transmission")
         elif names.search(raw) or not re.search(
             r"\d|\b(?:module|backlash|clearance|gap|face|shaft|key|width|diameter)\b", raw, re.I
@@ -175,7 +133,13 @@ def plan(text, prior):
             clauses.append("The two gears mesh")
         else:
             clauses.append(_quantity(span))
-    require(relation is not None)
+    if relation is None:
+        # Only one scope statement may become the focus of a question.
+        # The user must confirm that it calls for a mesh between the
+        # two declared gears. A heading alone never proves engagement.
+        (relation,) = headings
+        require("transmission" in relation.quote.lower())
+        clauses[relation.index - 1] = "The two gears mesh"
     candidate = previous._plan(". ".join(clauses), prior)
     choice = candidate.choices[0]
     require(choice.members == members and choice.relation == relation.index)
