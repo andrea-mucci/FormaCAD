@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.36 project follow-up
+
+**F-02 and F-10 remain open.** In the [structured evidence study](FCL36.md), two fixed interpreters agreed on an exact map for 36/40 new synthetic gear requests. The verified worksheet completed 11/40 after simulated replies, up from 4/40. A supplementary local search and Qwen alone completed the same 12/40. All readers held 32/32 controls despite matching model proposals on six. The independent human benchmark still has no eligible returns. The new reader and search remain experimental. No one has established reliable automatic editing, and Claude has not reassessed these project measurements.
+
 ## FCL/0.35 project follow-up
 
 **F-02 and F-10 remain open.** The [mesh clarification study](FCL35.md) completed 1/20 unseen synthetic designs versus 0/20 previously, with caller-confirmed scope and simulated answers. Both readers held 16/16 controls. The new reader completed 11/20 development designs after inspection. The transfer criterion failed. Four structured assemblies passed 2,032 sampled profile checks across direct and STEP geometry. All 32 injected faults were detected. These checks cover known fixtures and sampled poses. Human generalization, continuous motion safety and automatic edits remain unverified. These are project measurements. Claude has not reassessed them.

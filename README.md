@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.36 results](FCL36.md)** · [Try structured gear evidence](FCL.md#verify-a-clause-map-in-fcl036)
+
+The fixed interpreters agreed on 36/40 exact evidence maps. The checked worksheet completed 11/40 synthetic requests after simulated replies, up from 4/40. Qwen alone and a supplementary local search each completed the same 12/40. The supervised default stays at 0.20.
+
 **[FCL/0.35 results](FCL35.md)** · [Try mesh confirmation and coupled assembly checks](FCL.md#confirm-the-mesh-in-fcl035)
 
 **[FCL/0.34 results](FCL34.md)** · [Try relationship clarification and a two-stage assembly](FCL.md#clarify-a-relationship-in-fcl034)

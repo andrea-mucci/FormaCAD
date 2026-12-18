@@ -1,10 +1,66 @@
 # FormaCAD language interface
 
-[FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Verify a clause map in FCL/0.36
+
+Use this opt-in worksheet only for a known, single, external spur pair with keyed shafts and opposite roles. The caller supplies that boundary. The **default stays at 0.20**. Read the [study and limitations](FCL36.md) before interpreting results.
+
+`clause_map.payload(text)` builds a numbered, grammar-constrained request locally. It makes no connection. Keep private designs local. Each interpreter can return an empty array or this structure.
+
+```text
+[scope, [name, count, citation], [name, count, citation], mesh,
+ [module, face, shaft, key, gap, backlash]]
+```
+
+Names and tooth counts are exact source strings. Every other entry is a one-based sentence number. A zero in the final list denotes one omitted length. Cite the target of an equation where it is assigned. Both terms can refer to the same sentence. Roles are absent from this format.
+
+Supply the three raw responses independently under `"14"` (Ministral), `"12"` (Gemma) and `"27"` (Qwen). Standard map review requires two corroborating, locally checked responses. One incompatible checked alternative blocks the new question. A stalled request keeps its original worksheet when the map cannot be verified. Existing proofs and supported questions still take priority. Inspect the returned question before replying.
+
+```python
+import json
+from formacad.fcl import clause_map, map_review
+
+text = (
+    "Please model this transmission for our workshop. "
+    "Module 2 mm. Shaft diameter 14 mm. Key width twice the module. "
+    "Fit gap 0.08 mm. Backlash equals total clearance plus 0.14 mm. "
+    "Face width equals shaft diameter. Gear Coral has 24 teeth. "
+    "Gear Blue has 33 teeth. Bring Coral into mesh with Blue."
+)
+request = clause_map.payload(text)
+# Stub responses for this example only. Real inputs are separate raw completions.
+stub = json.dumps([1, ["Coral", "24", 8], ["Blue", "33", 9], 10, [2, 7, 3, 4, 5, 6]])
+session = map_review.Session(two_gears=True)
+view = session.start(text, {"12": stub, "27": stub, "14": "[]"})
+
+def reply(view, value):
+    q = view["question"]
+    return session.reply(dict(token=q["token"], revision=view["revision"],
+                              field=q["field"], value=value))
+
+q = view["question"]
+assert q["map"]["dimensions"]["key"] == 4
+# A person must read the quoted scope, declarations and relationship.
+# The following illustrates three separate, explicit example answers.
+view = reply(view, dict(confirm_map=q["map_revision"], meaning="mesh_only",
+                        participants=["Blue", "Coral"], sentence=10))
+view = reply(view, "Blue")
+view = reply(view, "total")
+assert not view["approved"] and not view["open_fields"]
+stage = session.stage(1)
+assert stage["intermediate"] == "Coral"
+assert stage["dimensions"]["key"] == "module*2"
+assert stage["dimensions"]["backlash"] == "gap+0.14"
+```
+
+For a map question, show the full original request, the quoted scope and declarations in `question["map"]`, both participants, the quoted mesh clause and the worksheet. The confirmation says that these are the two participants, their tooth counts are correct, the quoted structural statements impose no additional requirements and direction is open. If anything is wrong or incomplete, reply with the string `"revise"`. A malformed, stale or declined answer consumes the token. Treat the revision as a consistency check. It cannot prove human review or grant authority to build.
+
+For evaluation only, `local=True` selects the simple local locator without model responses. A single interpreter can be studied in isolation with `minimum=1`. The [stronger search diagnostic](formacad/eval/fcl_map_search.py) checks for a unique structural assignment. It cannot decide the meaning of a measurement or issue a CAD program.
 
 ## Confirm the mesh in FCL/0.35
 
