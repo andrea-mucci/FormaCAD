@@ -1,10 +1,54 @@
 # FormaCAD language interface
 
-[FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Review a transmission in FCL/0.30
+
+[Results](FCL30.md) · [Reader](formacad/fcl/conversation.py) · [Scorer](formacad/eval/fcl_conversation.py) · [Fit checks](formacad/inspect/transmission_fit.py)
+
+The opt-in worksheet asks about the driver first. It then asks whether the stated clearance applies in total or per side. Here the reviewer chooses the larger gear and confirms that 0.08 mm is a per-side amount. Both answers are simulated.
+
+```python
+from fractions import Fraction
+
+from formacad.fcl.conversation import Session
+
+session = Session()
+start = session.start(
+    "Transmission. The gears have 28 and 34 teeth. Module 2 mm. "
+    "Shaft diameter 14 mm. Key width twice the module. "
+    "Face width equals shaft diameter. Fit gap 0.08 mm. "
+    "Backlash equals total clearance plus 0.14 mm."
+)
+
+def choose(view, value):
+    q = view["question"]
+    print(q["prompt"])
+    return session.reply(dict(token=q["token"], revision=view["revision"],
+                              field=q["field"], value=value))
+
+assert start["question"]["kind"] == "ownership"
+middle = choose(start, "34")
+assert middle["question"]["kind"] == "convention"
+assert middle["open_fields"] == ["gap", "backlash"]
+end = choose(middle, "per_side")
+rows = {r["field"]: r for r in end["fields"]}
+assert rows["driven"]["suggestion"] == "28"
+assert rows["gap"]["suggestion"] == "0.16"
+assert rows["backlash"]["suggestion"] == "gap+0.14"
+assert Fraction(rows["backlash"]["resolved_mm"]) == Fraction("0.30")
+assert not end["approved"] and not end["open_fields"]
+```
+
+A real caller must display the question and wait for an explicit answer. The values for the gap question are `"total"` and `"per_side"`. A reply must use exactly the four string fields shown. Each token is one-use and tied to the latest revision. Restart after a rejected reply. Only questions carrying a token accept answers. When alternatives conflict or fail nominal checks, restate the request. A successful review cannot invoke CAD or approve manufacturing.
+
+Run `python -m formacad.fcl.conversation` to send JSON Lines in the same process, beginning with an object containing `text`. For offline replay, optionally include `outputs` in the same [citation format](formacad/fcl/locators.py) as 0.29. The review does not query any model. Inferred transmissions use local rules when the original model schema was different or unavailable. Other supported families retain 0.29 behaviour.
+
+For private aggregate scoring, pipe records to `python -m formacad.eval.fcl_conversation`. Use a unique request per row. Every record must contain `row`. Omit `outputs` throughout for rules only, or include all three saved responses throughout. The three older row types below remain valid. A fourth, `dual`, extends a complete transmission row with `"dual": true`. The two distinct counts must be in the same sentence. Supply one ordering and treat the quoted gap as total in the canonical reference. Both orders and both gap interpretations must pass nominal constraints. The scorer tests all four combinations in independent sessions.
 
 ## Review gear ownership in FCL/0.29
 

@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.30 project follow-up
+
+**F-02 and F-10 remain open.** In the [transmission study](FCL30.md) both readers initially completed 0/48 fresh designs. The revised rules completed 8/16 versus 5/16 on a separate blind reserve. All eight disputed measurements were withheld. Both clarification steps worked on all four paths in 3/8 cases. The other five stalled. The earlier model-assisted replay gained three designs and lost two. All 12 successful reserve reply outcomes passed direct CAD and STEP checks. These are synthetic project results. Independent human generalization and automatic editing remain unverified. Claude has not reassessed the findings.
+
 ## FCL/0.29 project follow-up
 
 **F-02 and F-10 remain open.** In the [assembly study](FCL29.md) the frozen reader tied 0.28 at 12/60 complete graphs and 6/44 transmissions. Disputed exposures fell from 4/24 to 1/24. Both replies worked for 1/12 ambiguous gear pairs. On a separate blind rules-only reserve, coverage fell from 5/20 to 3/20. Final corrections reached 36/60 on the inspected main panel and 5/20 on the inspected reserve. Four independent offline forms are ready and zero eligible responses have arrived. Neither human generalization nor autonomous editing is established. These are project results. Claude has not reassessed them.

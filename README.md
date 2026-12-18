@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.30 results](FCL30.md)** · [Try sequential clarification](FCL.md#review-a-transmission-in-fcl030)
+
+The first reader completed 0/48 new synthetic designs. On a separate blind reserve, the revision completed 8/16 transmissions versus 5/16 for 0.29. It handled all four driver and clearance choices in 3/8 ambiguous cases. All 12 successful outcomes passed direct and reopened STEP checks. The new worksheet is opt-in. The supervised default stays at 0.20.
+
 **[FCL/0.29 results](FCL29.md)** · [Review gear ownership](FCL.md#review-gear-ownership-in-fcl029)
 
 On fresh synthetic requests, both readers completed 12/60 designs. FCL/0.29 exposed one disputed measurement in 24 controls, down from four. After inspection the revised reader reached 36/60, including 23/44 transmissions. On a separate blind test, rules-only transmission coverage fell from 5/20 to 3/20. Independent human validation is pending. The supervised default stays at 0.20.
