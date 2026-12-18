@@ -239,3 +239,69 @@ class TransmissionTests(unittest.TestCase):
         )
         self.assertIn("token", views[0]["question"])
         self.assertEqual(views[1:], [dict(status="hold", approved=False)] * 2)
+
+
+class InferredAssembly(unittest.TestCase):
+    REQUEST = (
+        "Module 2 mm. Key width twice module. Shaft diameter 14 mm. Face width 13 mm. "
+        "Bore and keyway clearance 0.004 cm per side. Backlash equals total clearance plus 0.15 mm."
+    )
+
+    def test_inventory_and_flow_determine_roles(self):
+        for phrase in (
+            "The 23 tooth wheel is driven by the 31 tooth wheel",
+            "The 31 tooth wheel drives the 23 tooth wheel",
+            "Drive a 23 tooth gear with a 31 tooth gear",
+            "The 23 tooth output is driven by the 31 tooth input",
+            "31 teeth driving 23 teeth",
+        ):
+            with self.subTest(phrase=phrase):
+                view = conversation.review(phrase + ". " + self.REQUEST)
+                self.assertEqual(view["family"], "transmission")
+                self.assertEqual(
+                    terms(view),
+                    dict(
+                        module="2",
+                        key="module*2",
+                        face="13",
+                        shaft="14",
+                        gap="0.08",
+                        backlash="gap+0.15",
+                        driver="31",
+                        driven="23",
+                    ),
+                )
+                self.assertFalse(view["question"] or view["unresolved_sentences"])
+                self.assertFalse(view["approved"])
+
+    def test_plain_gears_stay_in_their_own_inventory(self):
+        view = conversation.review(
+            "Gear pair. Module 2 mm. Shaft diameter 14 mm. Bore 14.1 mm. Backlash 0.25 mm. Input 22 teeth. Output 30 teeth. Face width 12 mm."
+        )
+        self.assertEqual(view["family"], "gears")
+        self.assertNotIn("key", terms(view))
+
+    def test_ownership_conflicts_do_not_release(self):
+        for phrase in (
+            "The 23 tooth input is driven by the 31 tooth output",
+            "The 23 tooth driver takes its drive from the 31 tooth output",
+        ):
+            view = conversation.review(phrase + ". " + self.REQUEST)
+            self.assertTrue({"driver", "driven"} <= set(view["open_fields"]))
+            self.assertFalse(view["question"])
+        view = conversation.review("Driver 23 teeth with a face width of 13 mm. " + self.REQUEST)
+        self.assertNotIn("face", terms(view))
+
+    def test_dual_without_explicit_family(self):
+        text = (
+            self.REQUEST.replace("0.004 cm per side", "0.008 cm")
+            + " Tooth counts 23 and 31 in no particular order."
+        )
+        session = conversation.Session()
+        first = session.start(text)
+        second = session.reply(answer(first, "31"))
+        end = session.reply(answer(second, "per_side"))
+        self.assertEqual(terms(end)["gap"], "0.16")
+        self.assertEqual(terms(end)["backlash"], "gap+0.15")
+        self.assertEqual(rows(end)["backlash"]["resolved_mm"], "31/100")
+        self.assertFalse(end["open_fields"] or end["unresolved_sentences"] or end["approved"])

@@ -78,9 +78,17 @@ _SINGLE = re.compile(
 )
 _SIDE = re.compile(r"\b(?:per[- ]side|(?:on )?(?:each|either) side|radial(?:ly)?)\b")
 _FIT = re.compile(r"\b(?:clearance|gap|fit allowance)\b")
+_ARTICLE = r"(?:(?:the|both|each|every|all) )*"
+_BORE = r"(?:shaft |gear )?bores?(?: diameters?)?"
+_WAY = r"keyways?(?: widths?)?"
+_JOIN = r" (?:and|&) (?:to |along |across )?"
 _LOCATION = (
-    r"(?:the )?(?:both |every |each |all )?(?:gear )?bores?(?: diameters?)? (?:and|&) "
-    r"(?:the )?(?:both |each |every |all )?keyways?(?: widths?)?"
+    _ARTICLE
+    + "(?:"
+    + "|".join(
+        a + _JOIN + _ARTICLE + b for a, b in ((_BORE, _WAY), (_WAY, _BORE), ("shafts?", "keys?"))
+    )
+    + r")(?: fits?)?"
 )
 
 
@@ -113,7 +121,7 @@ _SHARED = re.compile(
     r"\b(?:shafts?|axles?|keyways?|keys?|module|faces?|bores?|fit|clearance|gap|backlash)\b"
 )
 _FOREIGN = re.compile(
-    r"\b(?:bearings?|hubs?|clips?|journals?|clutches?|sprockets?|retainers?|ratchets?|cogs? on|rack|pump|belt|pulleys?|washers?|brackets?|seals?|sleeves?|"
+    r"\b(?:bearings?|hubs?|clips?|journals?|clutches?|sprockets?|retainers?|ratchets?|cogs? on|rack|belt|pulleys?|washers?|brackets?|seals?|sleeves?|"
     r"spacers?|flywheels?|fans?|fixtures?|bolts?|fasteners?|teeth per|past|had|obsolete|"
     r"foreign|historic|historical|spare|proposed|discarded|outdated|prototype only)\b"
 )
@@ -131,6 +139,8 @@ gearwheels wheel wheels spur pair two keyed transmission and both one other
 respectively order that either particular no unassigned unallocated unordered
 unlabeled unlabelled unknown unspecified undecided unclear which goes where
 it each list parts sizes assigned to yet known not decided there do roles
+bench small shop inventory contains open still specify listed kit mesh needs marked selection either
+using with consists of matching set spur wheels spur wheel stock design job
 labels remaining match matching here can be but still at please
 """.split()
 )
@@ -156,10 +166,13 @@ def veto(raw):
         or re.search(r"[@#]|\d,\d|[±≈<>~]", raw)
     ):
         return True
-    if (
-        re.search(r"\b(?:bores?|keyways?)\b", s)
-        and not _FIT.search(s)
-        and not slots._TOTAL.search(s)
+    if re.search(
+        r"\b(?:tall|long|height|thickness|length|deep|depth|axial clearance|end play|end float|axial gap)\b",
+        s,
+    ):
+        return True
+    if re.search(r"\b(?:bores?|keyways?)\b", s) and not (
+        _FIT.search(s) or slots._TOTAL.search(s) or _SIDE.search(s)
     ):
         return True
     pair = slots.teeth(raw)
@@ -167,17 +180,21 @@ def veto(raw):
         return True
     if pair and not pair_context(raw):
         return True
-    # A role with a shared length must be separated by a complete,
-    # explicit tooth clause. A label clipped by a locator never suffices.
+    # Reject a detached role even if a channel clipped it away from
+    # a shared dimension. Never treat a bare role as a tooth assignment.
     if _ROLE.search(s) and _SHARED.search(s):
-        for part in re.split(r",\s*|\s+(?:and|with)\s+", s):
-            if _ROLE.search(part) and (
-                _SHARED.search(part) or not re.search(r"\b(?:teeth|tooth)\b", part)
+        for part in re.split(r",\s*|\s+and\s+", s):
+            if not _ROLE.search(part):
+                continue
+            if _SHARED.search(part) and not re.search(
+                r"\b(?:shared|common|both|each gear|each shaft)\b", part
             ):
+                return True
+            if not re.search(r"\b(?:teeth|tooth)\b", s):
                 return True
     if re.search(r"\b(?:drives|turns|rotates|powers)\b", s):
         names = [slots._role(m[0]) for m in _ROLE.finditer(s)]
-        if names != list(ROLES):
+        if len(names) == 2 and names != list(ROLES):
             return True
     return bool(
         re.search(
@@ -191,7 +208,168 @@ def veto(raw):
 
 def _normalize(raw):
     s = features._normalize(FAMILY, raw)
+    s = re.sub(r"^for (?:a |the )?(?:keyed |spur )?(?:pair|gears) ", "", s)
+    s = re.sub(r"\b(?:keyed )?spur (?:gears?|pair) with (?=module|[0-9.]+ (?:mm|cm) module)", "", s)
+    s = (
+        re.sub(r"^(?:drive|turn|power) (.+?) with (.+)$", r"\2 drives \1", s)
+        if re.search(r"\b(?:teeth|tooth)\b", s)
+        else s
+    )
+    s = re.sub(
+        r"\b(?:run |use |fit )?(?:a )?([0-9]+) tooth ("
+        + slots._ROLE
+        + r") against (?:a )?([0-9]+) tooth ("
+        + slots._ROLE
+        + r")$",
+        r"\2 \1 teeth and \4 \3 teeth",
+        s,
+    )
+    s = re.sub(r"\b(?:the )?(input|output) (?:wheel|gear) (?:has|takes|needs|gets) ", r"\1 ", s)
+    s = re.sub(r"^(?:both|each) (?:gears? )?(?:at|use|take) ", "", s)
+    s = re.sub(r"^(?:(?:small|keyed|spur) )+drive , ", "", s)
+    s = re.sub(
+        r"^(?:this |the |our )?(?:one stage |two gear |spur |keyed )*transmission (?:should have|has|needs|with) ",
+        "",
+        s,
+    )
+    s = re.sub(
+        r"^for (?:the |a )?(?:test |bench |shop )?(?:gearbox|transmission) (?:mockup )?, ", "", s
+    )
+    s = re.sub(
+        r"^(?:finish to|hob (?:both|each) at|cut the teeth to|both gears use|specify) ", "use ", s
+    )
+    s = re.sub(
+        r"^(?:matching )?(input|output|driven|driving)(?: gear| wheel| side)? (?:, (?:also )?|calls for )",
+        r"\1 ",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:faces?|face widths?) (?:should |must )?(?:be |is )?as wide as ", "face width = ", s
+    )
+    s = re.sub(r"^finish (?:gear )?faces? to (" + slots._LENGTH + r") width\b", r"face width \1", s)
+    s = re.sub(
+        r"\b(?:both |each )?(?:gear )?faces? (?:should )?measure (" + slots._LENGTH + r") across\b",
+        r"face width \1",
+        s,
+    )
+    s = re.sub(
+        r"\bshafts? (?:measure|are) (" + slots._LENGTH + r") across\b", r"shaft diameter \1", s
+    )
+    s = re.sub(r"\bshaft stock\b", "shaft diameter", s)
+    s = re.sub(
+        r"\b(" + slots._LENGTH + r") face across (?:each|both) gears?\b", r"face width \1", s
+    )
+    s = re.sub(r"\b(" + slots._LENGTH + r") wide (?:gear )?faces?\b", r"face width \1", s)
+    s = re.sub(
+        r"\b(?:mesh|gear mesh) (?:gets|takes) (" + slots._LENGTH + r") (?:of )?backlash\b",
+        r"backlash \1",
+        s,
+    )
+    s = re.sub(r"\b(?:keys? )?whose width\b", "key width", s)
+    s = re.sub(r"\b(?:across|for|on) both wheels\b", "", s)
+    s = re.sub(r"\b(?:the )?keyways? and (?:the )?bores? fits?\b", "bores and keyways", s)
+    s = re.sub(r"\bon (?:the )?(" + slots._ROLE + r") cut\b", r"\1", s)
+    return _relationships(s)
+
+
+def _relationships(s):
+    """Preserve operand order and operation before checking the typed frame."""
+    s = re.sub(r"^for (?:a |the )?(?:bench |small |test )?transmission (?:, )?", "", s)
+    s = re.sub(r" (?:in|on|of) (?:this|the) (?:spur )?(?:gear )?transmission\b", "", s)
+    s = re.sub(r"^(?:on |for )?each side of the assembly ", "", s)
+    s = re.sub(r"^start from ", "use ", s)
+    s = re.sub(r"^(?:small )?keyed spur (?:set|drive|pair) (?:, |at )", "", s)
+    s = re.sub(
+        r"^(?:i have |use )?(?:a )?(?:pair of )?keyed shafts? , (?:of )?("
+        + slots._LENGTH
+        + r")(?: diameter)?",
+        r"shaft diameter \1",
+        s,
+    )
+    s = re.sub(r"^turn (?:the )?shafts? to (?:a )?diameter ", "shaft diameter ", s)
+    s = re.sub(
+        r"^(?:turn|finish|size) (?:the )?shafts? (?:at |to )?(?:be )?",
+        "shaft diameter ",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:shaft diameter|shafts?) (" + slots._LENGTH + r") (?:diameter|across)\b",
+        r"shaft diameter \1",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:gear )?face widths? (?:should )?(?:each )?be as wide as ",
+        "face width = ",
+        s,
+    )
+    s = re.sub(r"\b(?:should |must )?(?:each )?be (?=" + slots._LENGTH + r")", "", s)
+    s = re.sub(
+        r"\b(?:should )?(?:each )?exceed (.+) by (" + slots._LENGTH + r")$",
+        r"= \1 + \2",
+        s,
+    )
+    s = re.sub(
+        r"^reduce (?:that |the )?(.+) by (" + slots._LENGTH + r") to get (.+)$",
+        r"\3 = \1 - \2",
+        s,
+    )
+    s = re.sub(r"^add (" + slots._LENGTH + r") to (.+) to get (.+)$", r"\3 = \2 + \1", s)
+    s = re.sub(r"^for (.+?) ,? ?add (" + slots._LENGTH + r") to (.+)$", r"\1 = \3 + \2", s)
+    s = re.sub(
+        r"^(?:keep|use) (half|double|twice) (?:that |the )?(.+) (?:as|for) (.+)$",
+        r"\3 = \1 \2",
+        s,
+    )
+    s = re.sub(
+        r"^use (?:the )?(shaft diameter|face width) as (?:the )?(shaft diameter|face width)$",
+        r"\2 = \1",
+        s,
+    )
+    s = re.sub(r"\b(?:then )?keys? (?:of |whose )?widths?\b", "key width", s)
+    s = re.sub(
+        r"\b(?:that|the) (?=module|face width|shaft diameter|total clearance|key width)",
+        "",
+        s,
+    )
+    s = re.sub(r"\b(?:twice as wide as|twice the width of)\b", "twice", s)
+    s = re.sub(
+        r"\b(?:of )?(?:the )?(?:common |shared )?(?:gear )?mesh backlash\b",
+        "backlash",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:both |each )?keys? (?:measure |are )?(" + slots._LENGTH + r") (?:in width|across)\b",
+        r"key width \1",
+        s,
+    )
+    s = re.sub(r"\b(?:the )?keys? (?:to |should )?(?=twice|half|double)", "key width ", s)
+    s = (
+        re.sub(r"\b(?:on|for) (?:each|both) (?:shaft|side)s?$", "", s)
+        if not _FIT.search(s) and not _SIDE.search(s)
+        else s
+    )
+    s = re.sub(
+        r"\b(?:both )?(?:gear )?faces? (?:to |of )?(" + slots._LENGTH + r") wide\b",
+        r"face width \1",
+        s,
+    )
+    s = re.sub(r"\b(?:gear )?backlash runs\b", "backlash", s)
+    s = re.sub(
+        r"\b(?:allow|hold|keep|leave) (?:the )?(?:mesh )?backlash (?:to|at) ",
+        "backlash ",
+        s,
+    )
+    s = re.sub(r"\bthroughout$", "", s)
+    return _labels(s)
+
+
+def _labels(s):
     s = re.sub(r"^module m (?=[=:])", "module ", s)
+    s = re.sub(
+        r"^((?:the )?(?:input|output|driver|driven)(?: gear| wheel)?) (?:needs|requires) ",
+        r"\1 ",
+        s,
+    )
     s = re.sub(r"(?<=mm) / side\b|(?<=cm) / side\b", " per side", s)
     s = re.sub(r"^(?:common |shared )?fit (?=[:=])", "fit clearance ", s)
     s = re.sub(r"^(?:the )?" + _LOCATION + r" (?:fit )?(?:gap|clearance)\b", "fit clearance", s)
@@ -199,11 +377,15 @@ def _normalize(raw):
     s = re.sub(r"\b(?:shaft|axle)s? (?:ø|⌀) *", "shaft diameter ", s)
     s = re.sub(r"(?:ø|⌀) *(" + slots._LENGTH + r") shafts?\b", r"shaft diameter \1", s)
     s = re.sub(
-        r"\b(?:bores? and keyways?) (?:both )?(?:use|take|require) ", "bores and keyways need ", s
+        r"\b(?:bores? and keyways?) (?:both )?(?:use|take|require) ",
+        "bores and keyways need ",
+        s,
     )
     s = re.sub(r"\b(?:common )?face widths? (?:for|on) both gears\b", "face width", s)
     s = re.sub(
-        r"^use (" + slots._LENGTH + r") diameter stock for both shafts$", r"shaft diameter \1", s
+        r"^use (" + slots._LENGTH + r") diameter stock for both shafts$",
+        r"shaft diameter \1",
+        s,
     )
     s = re.sub(
         r"^for the shaft stock use (" + slots._LENGTH + r") diameter on both sides$",
@@ -216,7 +398,11 @@ def _normalize(raw):
         r"shaft diameter = \1 - \2",
         s,
     )
-    s = re.sub(r"^(?:derive|drive) (.+?) from (.+?) by dividing \2 by two$", r"\1 is half \2", s)
+    s = re.sub(
+        r"^(?:derive|drive) (.+?) from (.+?) by dividing \2 by two$",
+        r"\1 is half \2",
+        s,
+    )
     s = re.sub(r"^double (.+) to get (.+)$", r"\2 is twice \1", s)
     s = re.sub(r"^(?:tie|link) (.+) to (.+?)(?: so they always match it)?$", r"\1 = \2", s)
     s = re.sub(
@@ -238,7 +424,11 @@ def _normalize(raw):
         s,
     )
     s = re.sub(r"\b(?:both |each |the )?(?:gear )?faces?(?: widths?)?\b", "face width", s)
-    s = re.sub(r"\b(?:both |each )?(?:gear )?(shafts?|keys?) (?:should |must )?both ", r"\1 ", s)
+    s = re.sub(
+        r"\b(?:both |each )?(?:gear )?(shafts?|keys?) (?:should |must )?both ",
+        r"\1 ",
+        s,
+    )
     s = re.sub(r"\b(?:gear )?mesh backlash\b", "backlash", s)
     s = re.sub(
         r"\b(?:the |both |each )?(?:square )?keys? (?:are |is )?("
@@ -287,17 +477,149 @@ def _normalize(raw):
     return " ".join(s.split())
 
 
+_WHEEL = r"(?:gear|wheel|gearwheel|member|one)"
+_COUNT = r"([1-9][0-9]{0,5})"
+_FLOW = re.compile(
+    r" (?:and )?((?:is )?driven by|takes (?:its )?(?:power|drive) from|drives|drive|driving|turns?|turning) "
+)
+
+
+def _endpoint(s, role):
+    """Match one whole power-flow endpoint and any explicit owner."""
+    s = re.sub(r"^(?:(?:the|a|an|my|our|spur) )+", "", s)
+    s = re.sub(r"\bspur ", "", s)
+    name = rf"(?:{slots._ROLE}|motor gear|{_WHEEL})"
+    for pattern in (
+        rf"{_COUNT} (?:tooth|teeth)(?: {name})?",
+        rf"{name} (?:has |with |of |gets )?{_COUNT} teeth",
+    ):
+        if match := re.fullmatch(pattern, s):
+            label = _ROLE.search(s)
+            require(not label or slots._role(label[0]) == role)
+            require("motor gear" not in s or role == "driver")
+            return match[1]
+    raise ValueError("unscoped gear endpoint")
+
+
+def _flow(s):
+    s = re.sub(r"^(?:have|let|use|fit|cut|make|specify) (?:a |the )?", "", s)
+    edges = list(_FLOW.finditer(s))
+    if len(edges) != 1:
+        return
+    edge = edges[0]
+    left, right = s[: edge.start()], s[edge.end() :]
+    if " by" in edge[1] or " from" in edge[1]:
+        left, right = right, left
+    return slots.Pair((_endpoint(left, "driver"), _endpoint(right, "driven")), True)
+
+
+def _fit(span, s):
+    # Discard only a complete shared location from a fit instruction.
+    # This never accepts the physical width of a keyway as a key size.
+    locations = _LOCATION
+    starts = (
+        r"^(?:(?:set|machine|give|leave|allow|provide|use|keep|hold|specify|budget|apply|cut) )?"
+    )
+    s = re.sub(starts, "", s)
+    s = re.sub(r"^(?:both|each) fits? (?:get|need|have) ", "", s)
+    s = re.sub(r"^(" + locations + r") (?:should )?(?:each )?(?:get|need|have) ", "", s)
+    s = re.sub(
+        r"^(?:at |for |on |in )?"
+        + locations
+        + r" (?:get |need |with |have |require |use |allow |leave |each |should |the |same |a |an )*",
+        "",
+        s,
+    )
+    s = re.sub(r" (?:at|for|in|on|across|to) " + locations + r"(?: alike)?(?= |$)", "", s)
+    s = re.sub(r"^(?:a |the )?", "", s)
+    s = re.sub(r"\b(?:fit )?(?:gap|clearance) (?:of |at |is |to |: |= )?", "clearance ", s)
+    s = re.sub(r" (?:of |for )?(?:the )?(?:fit )?(?:gap|clearance)$", " clearance", s)
+    side = _SIDE.findall(s)
+    total = slots._TOTAL.findall(s)
+    require(not (side and total) and len(side) <= 1)
+    if side:
+        s = _SIDE.sub("", s)
+    s = slots._TOTAL.sub("", s)
+    s = " ".join(s.split())
+    require(
+        len(_FIT.findall(s)) == 1 or (side or total) and re.search(locations, span.quote.lower())
+    )
+    for pat in [
+        r"(?:clearance )?(" + slots._LENGTH + r")",
+        r"(" + slots._LENGTH + r") (?:of |for )?clearance",
+    ]:
+        if m := re.fullmatch(pat, s):
+            n, unit = m[1].split()
+            amount = decimal(Fraction(n) * (10 if unit == "cm" else 1))
+            return Assignment(
+                "gap",
+                amount,
+                span.index,
+                "total" if total else "per_side" if side else "unspecified",
+            )
+    raise ValueError("unsupported fit")
+
+
+def _inventory(s):
+    """Read an entire list. An unordered list carries no positional ownership."""
+    s = re.sub(r"^(?:use|make|cut|put|the|our) ", "", s)
+    quantity = _COUNT + r" (?:tooth|teeth)"
+    same = re.fullmatch(
+        r"(?:a )?pair of identical "
+        + quantity
+        + r" (?:spur )?(?:gears|wheels)(?: , one driving the other)?",
+        s,
+    )
+    if same:
+        return slots.Pair((same[1], same[1]), True)
+    if m := re.fullmatch(
+        r"tooth counts in (input|output) then (input|output) order (?:are |: )?"
+        + _COUNT
+        + r" and "
+        + _COUNT,
+        s,
+    ):
+        require(m[1] != m[2])
+        return slots.Pair((m[3], m[4]) if m[1] == "input" else (m[4], m[3]), True)
+    # A trailing statement of uncertainty can remove an ordering, but
+    # never an owner, count, rejection or unit.
+    s = re.sub(
+        r"(?: , | )(?:in no particular order|(?:driver|input|input side|order) (?:undecided|unassigned|still open|unknown)|either gear can be the input|either order)$",
+        "",
+        s,
+    )
+    s = re.sub(r"^(?:gear |wheel )?pair (?:has|needs|consists of|with) ", "", s)
+    for pat in (
+        r"(?:unordered )?tooth counts? (?:are |: |of )?" + _COUNT + r" and " + _COUNT,
+        r"one (?:gear|wheel) (?:gets|has|takes) "
+        + quantity
+        + r" and (?:the )?other (?:gets |has |takes )?"
+        + _COUNT
+        + r"(?: teeth)?",
+        r"(?:a |one )?"
+        + quantity
+        + r" (?:gear|wheel) and (?:a |one )?"
+        + quantity
+        + r" (?:gear|wheel)",
+        quantity + r" on one and " + _COUNT + r"(?: teeth)? on the other",
+        _COUNT + r" and " + quantity,
+    ):
+        if match := re.fullmatch(pat, s):
+            require(match[1] != match[2])
+            return slots.Pair(match.groups(), False)
+
+
 def _counts(s):
     # A complete count label licenses an elliptical second count only
     # inside the same two-role construction. No free-standing bare number.
-    name = rf"(?:the )?({slots._ROLE})(?: one)?(?: tooth count)?"
+    name = rf"(?:the |my )?({slots._ROLE})(?: one)?(?: tooth count)?"
     action = r"(?:= |: |with |has |is |gets |takes |carries |needs |uses |to )?"
     number = r"([1-9][0-9]{0,5})(?: (?:teeth|tooth))?"
-    sep = r"(?: , (?:and )?| and | / | & | drives | turns | meshes with )"
+    sep = r"(?: , (?:and )?| and | / | & | drives | turns | meshes with | against )"
     s = re.sub(r"^(?:use|fit|give|cut|make|set|specify|have|run) ", "", s)
     if not re.search(r"\b(?:teeth|tooth)\b", s):
         return
-    for part in (name + " " + action + number, number + r" (?:on |for |to )?" + name):
+    for part in (name + " " + action + number, number + r" (?:on |at |for |to )?" + name):
         if m := re.fullmatch(part + sep + part, s):
             a, x, b, y = m.groups()
             if a.isdigit():
@@ -343,7 +665,17 @@ def _lengths(span, s):
 def read(span):
     """Interpret one previously screened span, preserving its original index."""
     s = _normalize(span.quote)
-    pair = slots.teeth(span.quote) or _counts(s)
+    if _FIT.search(s) or _SIDE.search(s) or slots._TOTAL.search(s):
+        try:
+            return [_fit(span, s)], None
+        except ValueError:
+            pass
+    pair = slots.teeth(span.quote) or _counts(s) or _inventory(s)
+    if not pair and re.search(r"\b(?:teeth|tooth)\b", s):
+        try:
+            pair = _flow(s)
+        except ValueError:
+            pass
     if pair:
         if not pair.ordered:
             return [], pair
@@ -354,3 +686,29 @@ def read(span):
         except ValueError:
             continue
     raise ValueError("incomplete transmission sentence")
+
+
+def clauses(span):
+    """Partition only fully consumed lists, with unique target fields."""
+    try:
+        return read(span)
+    except ValueError:
+        pass
+    # Keep shared locations and tooth pairs intact. Only split at a new
+    # independently labelled measurement. Never drop a partial sentence.
+    s = _normalize(span.quote)
+    parts = re.split(
+        r"(?: , (?:and |with )?| and | with | at )(?=(?:the |a |an |use |give |both |common |make |set |hold |gear |mesh |total |shared |cut |keep |turn )*"
+        r"(?:module|keys?|face|shaft|backlash|fit|gap|clearance|input|output|driver|driven)\b)",
+        s,
+    )
+    require(1 < len(parts) <= 8)
+    facts = []
+    pairs = []
+    for part in parts:
+        new, pair = read(replace(span, quote=part))
+        facts.extend(new)
+        if pair:
+            pairs.append(pair)
+    require(not pairs and len({f.field for f in facts}) == len(facts))
+    return facts, None

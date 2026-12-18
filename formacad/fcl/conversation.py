@@ -9,10 +9,17 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 from itertools import product
 
-from . import assembly_review, assembly_slots, cited_review, dimensions, followup, transmission
+from . import (
+    assembly_review,
+    assembly_slots,
+    cited_review,
+    dimensions,
+    followup,
+    transmission,
+)
 from .console import unique
 from .decision import FAIL
-from .locators import schema
+from .locators import MODELS, schema
 from .spec import TERM, require
 from .transmission import FAMILY, ROLES, Assignment
 
@@ -125,10 +132,49 @@ class Plan:
         return view
 
 
+def _family(text):
+    """Distinguish keyed transmissions from plain gear pairs without labels.
+
+    This routes local evidence only. A response elicited for a different
+    inventory must not be reinterpreted against the transmission schema.
+    """
+    require(type(text) is str and 0 < len(text) <= 4096)
+    signature = all(
+        re.search(r"\b(?:" + part + r")\b", text, re.I)
+        for part in (
+            "tooth|teeth",
+            "module",
+            "keys?|keyways?|keyed",
+            "shafts?|axles?",
+            "backlash|clearance|gap|keyways?",
+        )
+    )
+    if signature and not re.search(
+        r"\b(?:plate|slab|spindle|ornament\w*|vase|vessel|without|keyless|no keys?|unkeyed)\b",
+        text,
+        re.I,
+    ):
+        return FAMILY
+    return schema(text)
+
+
+def _prior(text, outputs):
+    if outputs is not None:
+        require(type(outputs) is dict and outputs.keys() == set(MODELS))
+        require(all(type(v) is str and len(v) <= 16384 for v in outputs.values()))
+    try:
+        family = schema(text)
+    except ValueError:
+        family = None
+    if family == FAMILY:
+        return assembly_review.review(text, outputs)
+    return dict(fields=[], unresolved_sentences=[])
+
+
 def _collect(text, outputs):
     # Reuse the frozen reader's grounded suggestions, never its assumptions
     # about unresolved choices. No model supplies values or interprets a reply.
-    prior = assembly_review.review(text, outputs)
+    prior = _prior(text, outputs)
     ledger = cited_review._blank(FAMILY, text)
     facts, orders, bases = [], [], []
     evidence = {}
@@ -147,7 +193,7 @@ def _collect(text, outputs):
             ledger.block(span, "Unsupported owner or qualified measurement", scope)
             continue
         try:
-            items, pair = transmission.read(span)
+            items, pair = transmission.clauses(span)
         except ValueError:
             if (
                 i in prior["unresolved_sentences"]
@@ -196,7 +242,10 @@ def _collect(text, outputs):
             k = claim.field
             if claim.basis == "unspecified":
                 bases.append(
-                    Choice("gap", tuple((replace(claim, basis=b),) for b in ("total", "per_side")))
+                    Choice(
+                        "gap",
+                        tuple((replace(claim, basis=b),) for b in ("total", "per_side")),
+                    )
                 )
             else:
                 facts.append(claim)
@@ -228,7 +277,9 @@ def _collect(text, outputs):
                     for label in assembly_slots._LABELS.finditer(source.quote.lower())
                 ):
                     ledger.block(
-                        source, "Specify whether this link uses total clearance", {f.field}
+                        source,
+                        "Specify whether this link uses total clearance",
+                        {f.field},
                     )
     for row in prior["fields"]:
         if row["state"] == "disputed":
@@ -240,7 +291,9 @@ def _collect(text, outputs):
         if len(group) > 1 or any(a.field in keys for a in facts):
             for c in group:
                 ledger.block(
-                    ledger.spans[c.alternatives[0][0].sentence - 1], "Competing assignments", keys
+                    ledger.spans[c.alternatives[0][0].sentence - 1],
+                    "Competing assignments",
+                    keys,
                 )
         else:
             choices.append(group[0])
@@ -249,7 +302,7 @@ def _collect(text, outputs):
 
 def review(text, outputs=None):
     """Stateless preview. Use Session to obtain an answer token."""
-    if schema(text) != FAMILY:
+    if _family(text) != FAMILY:
         return assembly_review.review(text, outputs)
     return _collect(text, outputs).publish()
 
@@ -270,7 +323,7 @@ class Session:
 
     def start(self, text, outputs=None):
         self._pending = None
-        if schema(text) != FAMILY:
+        if _family(text) != FAMILY:
             previous = assembly_review.Session()
             view = previous.start(text, outputs)
             if (view["question"] or {}).get("token"):
