@@ -16,6 +16,7 @@ from .spec import FIELDS, require
 
 _GEARS = {"transmission", "gears"}
 _COUNTS = {"driver", "driven"}
+_CONVENTION = "Specify the total diametral and keyway clearance and restate any link to it."
 
 
 def _scope(family, sentence):
@@ -36,14 +37,22 @@ def _trial(book, text, option, index):
     for k in ("driver", "driven"):
         book = followup._assign(book, k, option[k], index)
     after = dimensions._result(book, text)
-    require(not after["question"] and not after["unresolved_sentences"])
-    require(all("suggestion" in r for r in after["fields"]))
+    require(not after["question"])
+    for r in after["fields"]:
+        if r["field"] in _COUNTS:
+            require(r.get("suggestion") == option[r["field"]])
+        elif not book.warnings:
+            require("suggestion" in r)
     return after
 
 
 def _ask(book, text, pair, index, before):
-    require(not book.warnings and not book.unexplained and not book.withheld)
-    require(set(before["open_fields"]) == _COUNTS and not any(book.claims[k] for k in _COUNTS))
+    # Ownership and fit convention are independent. If the fit convention
+    # alone is unknown, resolving the counts must leave its branch open.
+    require(not book.unexplained and not any(book.claims[k] for k in _COUNTS))
+    require(all(reason == _CONVENTION for _, reason in book.warnings))
+    require(book.withheld <= {"gap", "backlash"})
+    require(set(before["open_fields"]) == _COUNTS | book.withheld)
     require(not dimensions._SCOPE.search(text))
     a, b = pair.values
     options = [dict(driver=a, driven=b), dict(driver=b, driven=a)]
@@ -61,7 +70,8 @@ def _ask(book, text, pair, index, before):
         sentence=index,
         affected=["driven"],
         options=options,
-        prompt=f"Which gear drives the pair, the one with {a} teeth or the one with {b}? The other count goes to the output gear.",
+        prompt=f"Which gear drives the pair, the one with {a} teeth or the one with {b}? The other count goes to the output gear."
+        + (" The fit still needs clarification." if book.warnings else ""),
     )
 
 
@@ -108,15 +118,7 @@ def _read(text, outputs):
         if pair and not pair.ordered:
             pending.append((pair, i))
             continue
-        if (
-            re.fullmatch(
-                r"(?:spur )?(?:gears|gear pair|transmission) for (?:the |a |an )?[a-z]+(?:[ -][a-z]+){0,2}",
-                s,
-                re.I,
-            )
-            and not slots.unsafe(s)
-            and not cited_math.non_nominal(s)
-        ):
+        if slots.heading(s):
             continue
         if slots.unsafe(s) or len(s) > 768:
             book.block(span, "uncertain or component-specific measurement", _scope(family, s))
@@ -138,10 +140,16 @@ def _read(text, outputs):
         except ValueError:
             terms = {}
         if terms:
-            if any(k not in terms or r["suggestion"] != terms[k] for k, r in old.items()):
+            if any(
+                k not in terms or (terms[k] is not None and r["suggestion"] != terms[k])
+                for k, r in old.items()
+            ):
                 book.block(span, "conflicting component readings", set(old) | set(terms))
                 continue
             for k, value in terms.items():
+                if value is None:
+                    book.block(span, _CONVENTION, {"gap", k})
+                    continue
                 book.add(k, value, i)
                 if old.get(k, {}).get("evidence"):
                     evidence[k] = old[k]["evidence"]
@@ -167,7 +175,7 @@ def _read(text, outputs):
         for k, r in old.items():
             value = r["suggestion"]
             if k == "gap" and not slots._TOTAL.search(s):
-                book.block(span, "specify total diametral fit", {"gap"})
+                book.block(span, _CONVENTION, {"gap"})
                 continue
             if k in _COUNTS:
                 # A bare tooth count on an arbitrary gear is never evidence

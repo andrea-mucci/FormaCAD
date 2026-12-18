@@ -34,6 +34,8 @@ _FOREIGN = re.compile(
 _UNCERTAIN = re.compile(
     r"\b(?:unclear|unassigned|unsure|unknown|either|or|unspecified|unallocated|"
     r"unlabelled|unlabeled|undecided|ambiguous|unidentified|not|tbd|maybe|which|"
+    r"belongs? to|different|separate|previous|old|other line|foreign|inspection|roller|"
+    r"datum|lost|missing|elsewhere|external reference|another|noted elsewhere|absent|"
     r"ignore|swap|switch|reverse|exchange|discard|omit|cancel|retract|reassign|wrong|exclude|instead|unless|"
     r"per side|each side|per flank|one side|alone|only|radial (?:fit )?(?:clearance|gap))\b|[?]",
     re.I,
@@ -44,13 +46,15 @@ _INCOMPATIBLE = re.compile(
     r"\b(?:rpm|rps|rev(?:olutions?)? per|degrees?|ratio|hertz|hz|torque|watts?|speed|"
     r"shaft length|key length|key height|key diameter|key depth|keyway width|"
     r"(?:shaft|bore|axle)s? (?:width|height|thickness)|square (?:shafts?|bores?)|"
-    r"(?:shaft|axle|bore)s?[^,;]{0,40}\b(?:mm|cm) (?:square|wide|thick|long)|"
+    r"(?:shaft|axle|bore)s? (?:diameter )?(?:(?:is|are|should be|of|at|to|measures?) )?[0-9.]+\s*(?:mm|cm) (?:square|wide|thick|long)|"
     r"(?:key|face)s?[^,;]{0,40}\b(?:mm|cm) in diameter)\b|°",
     re.I,
 )
 
 
 def unsafe(sentence):
+    if not re.search(r"\b(?:gap|clearance|backlash|fit|allowance)\b", sentence, re.I):
+        sentence = re.sub(r"^for each side (?=use |fit |set )", "", sentence, flags=re.I)
     return any(rx.search(sentence) for rx in (_ONE, _FOREIGN, _UNCERTAIN, _INCOMPATIBLE))
 
 
@@ -185,7 +189,190 @@ _TOTAL = re.compile(r"\b(?:total|diametral|diametrical)\b")
 _LENGTH = rf"{NUM} (?:mm|cm)"
 
 
+# Identify shared dimensions separately from the wording of a particular
+# clause. These rewrites cannot remove a number, change a sign or supply a
+# missing clearance convention. Keep the original sentence for every binding.
+_LOCATION = r"(?:on|at|in|for|across) (?:the )?(?:both |each )?(?:gear )?(?:bores?|shafts?|fits?)"
+_FIT = r"(?:running |fit )?(?:gap|clearance)"
+_HEADER = (
+    r"(?:(?:please )?(?:i need|i want|give me|create|design|draw(?: up)?|build|make|specify|lay out|model|set up|for|in) )?"
+    r"(?:(?:our|the|this|my|a|an|two|pair of|set of|spur|external|compact|keyed|mating|indexing|bench|replacement) )*"
+    r"(?:transmission|gears|gear pair)"
+)
+
+
+def heading(s):
+    """Treat a stated purpose as context only in a standalone object heading."""
+    return bool(
+        re.fullmatch(
+            _HEADER + r"(?:(?: is)? for (?:the |a |an )?[a-z]+(?:[ -][a-z]+){0,3})?", s, re.I
+        )
+        and not re.search(
+            r"\b(?:no|except|unless|without|only|unknown|extra|add|not|ignore|instead)\b", s, re.I
+        )
+    )
+
+
+def _conventions(s):
+    # First collapse the scope of a single total fit. Do not split
+    # 'bores and keyways' into two nominal assignments.
+    consumers = (
+        r"(?:the )?(?:both |all |each )?bores?(?: diameters?)? (?:and|&) "
+        r"(?:the )?(?:both |all |each )?keyways?(?: widths?)?"
+    )
+    s = re.sub(
+        r"\b((?:total|diametral|diametrical) (?:running |fit )?(?:gap|clearance)"
+        r"(?: (?:of |at |is |to )?" + _LENGTH + r")?) (?:for|on|at|across|in) " + consumers + r"\b",
+        r"\1",
+        s,
+    )
+    s = re.sub(
+        r"^" + consumers + r" (?:get|have|share|need|take) (?:the |a )?(?:same )?"
+        r"(?=(?:" + _LENGTH + r" )?(?:total|diametral|diametrical) )",
+        "",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:total|diametral|diametrical) (?:bores?(?: diameters?)? (?:and|&) keyways?(?: widths?)?) (?:fit )?(?:gap|clearance)\b",
+        "total clearance",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:total |same |shared |common )?(?:diametral|diametrical|total) " + _FIT + r"\b",
+        "total clearance",
+        s,
+    )
+    s = re.sub(r"\b(total clearance) " + _LOCATION + r"\b", r"\1", s)
+    s = re.sub(
+        r"\b(total clearance (?:of |is |at |to )?" + _LENGTH + r") " + _LOCATION + r"\b", r"\1", s
+    )
+    s = re.sub(
+        r"\b(?:running |fit )?(?:clearance|gap) (?:of )?("
+        + _LENGTH
+        + r") (?:measured )?on (?:the )?diameter(?: "
+        + _LOCATION
+        + r")?\b",
+        r"total clearance \1",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:running |fit )?(?:clearance|gap) (?:measured )?on (?:the )?diameter(?: "
+        + _LOCATION
+        + r")?\b",
+        "total clearance",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:the )?(?:two |both )?bores? (?:should |must |shall )?(?:each )?clear (?:their |the )?shafts? by ("
+        + _LENGTH
+        + r") on (?:the )?diameter\b",
+        r"total clearance \1",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:mesh )?backlash (?:between (?:the )?(?:gears|teeth)|at (?:the )?(?:gear )?mesh|(?:at|around|on) (?:the )?pitch circle)\b",
+        "backlash",
+        s,
+    )
+    return s
+
+
+def _shared(s):
+    s = re.sub(
+        r"\b(?:the )?(?:width|side length) (?:of|for) (?:the )?(?:both |each )?(?:square )?keys?\b",
+        "key width",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:the )?(?:width of (?:both |each )?(?:gear )?faces?|face widths? (?:on|of|for) (?:the )?(?:both|each)(?: gears?)?)\b",
+        "face width",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:both |each )?(?:gear )?faces? to (?:a )?(?:common )?width(?: of)?\b", "face width", s
+    )
+    s = re.sub(
+        r"\b(?:diameter|od) of (?:the )?(?:both |each )?(shafts?|bores?)\b", r"\1 diameter", s
+    )
+    s = re.sub(r"\b(?:wide |across (?:the |each )?)faces?\b", "face width", s)
+    s = (
+        re.sub(r"\b(?:wide |square )keys?\b", "key width", s)
+        if not re.search(r"\b(?:wide|square) keys? (?:widths?|sizes?|sides?)\b", s)
+        else s
+    )
+    s = re.sub(
+        r"\b(?:diameter )?(shafts?|bores?) (?:should |must )?(?:each )?(?:be |measure |are |is )?("
+        + _LENGTH
+        + r") (?:across the |in )diameter\b",
+        r"\1 diameter \2",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:give |use )?(?:both|each) shafts? (?:an? )?diameter of\b", "shaft diameter", s
+    )
+    s = re.sub(r"\b(?:fit |give )?each (?:shaft )?with (?:a )?(?=(?:key|[0-9]))", "", s)
+    s = re.sub(
+        r"\b(?:each|both) gears? (?:should |must )?(?:have|share|take|has|takes|needs?) (?:an? )?(?=module|face width|bore)",
+        "",
+        s,
+    )
+    s = re.sub(r"\b(?:the )?module (?:for|of) (?:the )?pair\b", "module", s)
+    return s
+
+
+def _intro(s):
+    s = re.sub(r"^(?:please |for each side )", "", s)
+    s = re.sub(r"^for (?:the |our |my )?[a-z]+ transmission (?=i need |i want |we need )", "", s)
+    s = re.sub(r"^(?:on |for )?(?:both|each) gears? (?=take |use |set )", "", s)
+    s = re.sub(
+        r"^for (?:the )?(?:diameter of )?shafts? diameter add (" + _LENGTH + r") to ",
+        r"shaft diameter \1 greater than ",
+        s,
+    )
+    s = re.sub(
+        r"^"
+        + _HEADER
+        + r" (?:, |: )?(?:with |using |use |around |of |has |needs |drawn with |that run on )?",
+        "",
+        s,
+    )
+    s = re.sub(
+        r"^(?:on|at|for) (?:the )?(?:both |each )?(?:gear )?(?:bores?|shafts?|fits?) (?=(?:i need |allow |leave |use )?(?:[0-9.]+ mm )?total clearance)",
+        "",
+        s,
+    )
+    s = re.sub(r"^for (?:the )?running fit (?:of|on) (?:each|both) gears? ", "", s)
+    s = re.sub(
+        r"^(?:give |for |on )?(?:the )?(?:two|both|each) (?:gears?|wheels?) (?:take |use |make |share |have |need )?(?:an? )?(?=(?:[0-9.]+ (?:mm|cm) )?(?:common |shared )?(?:face|module|bore))",
+        "",
+        s,
+    )
+    s = re.sub(r"^(?:for )?(?:the )?gears (?:use|share) ", "", s)
+    return s
+
+
 def _reading(family, index, phrase, shared_total, count_context):
+    phrase = _intro(phrase)
+    phrase = re.sub(r"^for (" + _ROLE + r") , ", r"\1 ", phrase)
+    phrase = re.sub(r"^on (?:the )?(" + _ROLE + r") (?:i need |put |use )?", r"\1 ", phrase)
+    phrase = re.sub(r"^(?:same |the same )?(face width) , ", r"\1 ", phrase)
+    phrase = re.sub(r"^(.*?\bmodule) gears$", r"\1", phrase)
+    phrase = re.sub(
+        r"^(.*?\b(?:module|face width|bore)) (?:for|on) (?:the |these )?(?:pair|gears)$",
+        r"\1",
+        phrase,
+    )
+    phrase = re.sub(
+        r"^(?:compute|calculate|derive) (.+?) (?:as|by doubling) (.+)$",
+        lambda m: m[1] + (" twice " if "by doubling" in phrase else " = ") + m[2],
+        phrase,
+    )
+    phrase = re.sub(
+        r"^(?:for )?(?:the )?(backlash|face width|module|shaft diameter) (?:use|take) ",
+        r"\1 = ",
+        phrase,
+    )
+
     names = list(_LABELS.finditer(phrase))
     require(1 <= len(names) <= 2)
     keys = [m.lastgroup for m in names]
@@ -194,11 +381,25 @@ def _reading(family, index, phrase, shared_total, count_context):
     pattern = re.sub(r"\b(?:the|its|both|this|each|a|an|two) (?=@)", "", pattern)
     pattern = re.sub(r"^(?:and |then |with |using )", "", pattern)
     pattern = re.sub(
-        r"^(?:let|scale|allowing|plan on|cut|fit|machine|mount|assign|run|select|specify|adopt|give|leave|hold|use|allow|choose|set|keep|we want|i want|i need|i'd like) (?:an? |the )?",
+        r"^(?:please |then )?(?:make|go with|i would like|both have|give each|give both|start with a pair of|start with|leaving|let|scale|allowing|plan on|cut|fit|machine|mount|assign|run|select|specify|adopt|give|leave|hold|use|allow|choose|set|keep|we want|i want|i need|i'd like) (?:an? |the )?",
         "",
         pattern,
     )
-    pattern = re.sub(r"^(?:an? |the )", "", pattern)
+    pattern = re.sub(r"^(?:an? |the |both with )", "", pattern)
+    pattern = re.sub(r"^@ (?:should|must) have ", "@ ", pattern)
+    pattern = re.sub(
+        r"^@ (?:is )?(?:to )?(?:stay |held )?(?:at |to )?(?:half of |half )@",
+        "@ is half @",
+        pattern,
+    )
+    pattern = re.sub(
+        r"^@ (?:to )?(?:follow|track) @ (?:with )?(" + _LENGTH + r") added$", r"@ = @ + \1", pattern
+    )
+    pattern = re.sub(r"^@ (?:is |to |at )?@ less (" + _LENGTH + r")$", r"@ = @ - \1", pattern)
+    pattern = re.sub(r"^@ (?:need|needs) to be ", "@ ", pattern)
+    pattern = re.sub(
+        r"^@ (?:is )?(?:at |to )?@ (?:with )?(" + _LENGTH + r") added$", r"@ = @ + \1", pattern
+    )
     pattern = re.sub(r"^(?:drive|derive) @ from ", "@ = ", pattern)
     pattern = re.sub(
         r"^@ (?:always )?(?:follow|track|match|equals?) @(?: exactly)?$", "@ = @", pattern
@@ -211,6 +412,8 @@ def _reading(family, index, phrase, shared_total, count_context):
         "@ ",
         pattern,
     )
+    if keys[0] in ("key", "face") and len(keys) == 2:
+        pattern = re.sub(r"^@ (twice|half|double) @ in width$", r"@ is \1 @", pattern)
     if pattern.endswith(("in width", "wide")):
         require(keys[0] in ("face", "key"))
     if pattern.endswith("in diameter"):
@@ -251,10 +454,11 @@ def _reading(family, index, phrase, shared_total, count_context):
     frame = features._frame(index, pattern, [(k,) for k in keys])
     require(frame)
     if "gap" in keys:
-        # Only a link *from* a separately defined diametral fit may
-        # abbreviate the source. Never convert a bare target implicitly.
+        # A name alone does not establish a total vs per-side convention.
         label = names[keys.index("gap")][0]
-        require(_TOTAL.search(label) or (frame.sources == ("gap",) and shared_total))
+        if not _TOTAL.search(label) and not (frame.sources == ("gap",) and shared_total):
+            require(len(frame_math.interpret(features._prepare(family, frame))) == 1)
+            return frame.target, None
     terms = frame_math.interpret(features._prepare(family, frame))
     require(len(terms) == 1)
     return frame.target, terms[0]
@@ -264,9 +468,36 @@ def assignments(family, span, shared_total=False):
     """Consume every assignment in a sentence or defer it in full."""
     raw = span.quote
     require(len(raw) <= 768 and not re.search(r"[@#]|\d,\d", raw) and not unsafe(raw))
-    s = features._normalize(family, raw)
+    if not re.search(r"\b(?:gap|clearance|backlash|fit|allowance)\b", raw, re.I):
+        raw = re.sub(r"^for each side (?=use |fit |set )", "", raw, flags=re.I)
+    s = _intro(_shared(_conventions(features._normalize(family, raw))))
+    s = re.sub(r"^((?:use|take) )?that (?=(?:gear|face|shaft|bore|key) )", r"\1", s)
+    s = re.sub(
+        r"(?<=mm) on (?:the )?diameter for (?:the )?(?:running )?fit " + _LOCATION + r"$",
+        " total clearance",
+        s,
+    )
+    s = re.sub(
+        r"^(?:the )?((?:gear )?face|key) (twice|half|double) (.+?) in width$", r"\1 width \2 \3", s
+    )
+    s = re.sub(
+        r"^(?:both |each )?bores? (?:need|needs|have|has) (?:an? )?(?=total clearance)", "", s
+    )
+    s = re.sub(r"^same face width , ", "face width ", s)
+    s = re.sub(
+        r"^((?:use |make )?(?:both )?bores? [0-9.]+ (?:mm|cm)(?: in diameter)?) for (?=shafts? )",
+        r"\1 , ",
+        s,
+    )
+    s = re.sub(r"^use ([a-z ]+) as (?:the )?((?:shafts?|bores?) diameter)$", r"\2 = \1", s)
+    s = re.sub(r"^to get ([a-z ]+) subtract (" + _LENGTH + r") from ([a-z ]+)$", r"\1 = \3 - \2", s)
+    s = re.sub(r"\b(?:total )?total clearance of (?:both|each) shafts?\b", "total clearance", s)
+    s = re.sub(
+        r"^(\d+) teeth each on (?:the )?(" + _ROLE + r") and (?:the )?(" + _ROLE + r")(?= , |$)",
+        r"\2 \1 teeth and \3 \1 teeth",
+        s,
+    )
     s = re.sub(r"\bfinished (?=(?:shaft|bore) diameter)", "", s)
-    s = re.sub(r"\b(?:mesh )?backlash (?:at|around|on) (?:the )?pitch circle\b", "backlash", s)
     s = re.sub(
         r"\b(?:diametral|total) (?:fit )?(?:gap|clearance) (?:for|on|at|across) (?:the )?(?:bores? and keyways?|fits)\b",
         "total fit clearance",
@@ -287,17 +518,6 @@ def assignments(family, span, shared_total=False):
     )
     s = re.sub(r"\b(" + _ROLE + r") (?:has|takes|carries|gets) (\d+) teeth\b", r"\1 \2 teeth", s)
     s = re.sub(
-        r"^(?:(?:for|in|build|create|make|specify|design|draw|give me|set up) )?(?:(?:the|a|this|my|compact|keyed|spur|bench|external) )*(?:transmission|gears|gear pair)(?: model| assembly)? (?:, |: )?(?:with |using |use |has )?",
-        "",
-        s,
-    )
-    s = re.sub(r"\b(?:diameter|od) of (?:the )?(?:both )?(shafts?|bores?)\b", r"\1 diameter", s)
-    s = re.sub(
-        r"\b(?:total|diametral) (?:bores? (?:and|&) keyways?) (?:fit )?(?:gap|clearance)\b",
-        "total fit clearance",
-        s,
-    )
-    s = re.sub(
         r"\b(?:total )?(?:gap|clearance) (?:on |for )?(?:the )?(?:bore and keyway) diametrally\b",
         "diametral gap",
         s,
@@ -312,6 +532,14 @@ def assignments(family, span, shared_total=False):
             flags=re.I,
         )
         require(not dimensions._qualified(safe) and not cited_math.non_nominal(safe))
+    s = re.sub(r"^tooth counts? , ", "teeth ", s)
+    s = re.sub(r"^teeth (" + _ROLE + r") ", r"\1 teeth ", s)
+    s = re.sub(r"^for (?:the )?(" + _ROLE + r") , ", r"\1 ", s)
+    s = re.sub(
+        r"(?<!,) (?:with|on) (?=(?:a |an |the )?(?:[0-9.]+ (?:mm|cm) )?(?:gear )?(?:shaft|key|bore|backlash|module|face|total clearance))",
+        " , ",
+        s,
+    )
     parts = re.split(
         r" , (?:and |with |then )?| (?:and|&|then|plus also) | (?<=teeth )(?:drives|meshes with|turns) ",
         s,

@@ -205,3 +205,61 @@ class MechanicalReading(unittest.TestCase):
         out = list(reader.run([json.dumps(dict(text=OPEN)), '{"text":"x","text":"z"}', "{}"]))
         self.assertIn("token", out[0]["question"])
         self.assertEqual(out[1:], [dict(status="hold", approved=False)] * 2)
+
+    def test_explicit_shared_fit(self):
+        for phrase in (
+            "Bores and keyways get 0.1 mm total clearance",
+            "The total clearance for bores and keyways is 0.1 mm",
+            "Total fit clearance 0.1 mm across bores and keyways",
+            "Diametral running clearance 0.1 mm",
+        ):
+            with self.subTest(phrase=phrase):
+                result = reader.review(CLOSED.replace("Total clearance 0.1 mm", phrase))
+                self.assertEqual(values(result)["gap"], "0.1")
+                self.assertEqual(values(result)["backlash"], "gap*2")
+                self.assertFalse(result["unresolved_sentences"])
+
+    def test_assignment_cannot_decide_fit(self):
+        text = OPEN.replace("Total clearance 0.1 mm", "Fit gap 0.1 mm").replace(
+            "Backlash double the fit clearance", "Backlash 0.24 mm"
+        )
+        session = reader.Session()
+        before = session.start(text)
+        self.assertEqual(before["question"]["kind"], "ownership")
+        self.assertIn("gap", before["open_fields"])
+        after = session.reply(answer(before, "34"))
+        self.assertEqual(values(after)["driver"], "34")
+        self.assertEqual(after["open_fields"], ["gap"])
+        self.assertEqual(after["unresolved_sentences"], [5])
+        self.assertFalse(after["approved"])
+
+    def test_separate_assembly_veto(self):
+        clause = "The shaft diameter 14 mm belongs to a separate unit"
+        result = reader.review(
+            CLOSED.replace("Shaft diameter 14 mm", clause),
+            unanimous(["shaft", 3, "shaft diameter 14 mm", "shaft diameter", "", ""]),
+        )
+        self.assertNotIn("shaft", values(result))
+        self.assertNotIn("face", values(result))
+
+    def test_shared_clause_labels_and_arithmetic(self):
+        result = reader.review(
+            "Transmission. Use a 30-tooth driven wheel and a 22-tooth driver. "
+            "Use a 2 mm module with shafts 13 mm in diameter. "
+            "Make both gear faces 14 mm wide. Fit 3.5 mm wide keys. "
+            "Total diametral running gap 0.11 mm. Backlash double the fit gap."
+        )
+        self.assertEqual(
+            values(result),
+            dict(
+                module="2",
+                driver="22",
+                driven="30",
+                face="14",
+                shaft="13",
+                key="3.5",
+                gap="0.11",
+                backlash="gap*2",
+            ),
+        )
+        self.assertFalse(result["unresolved_sentences"])
