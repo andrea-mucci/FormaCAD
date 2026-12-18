@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.33 results](FCL33.md)** · [Try component and fit review](FCL.md#review-a-gear-train-and-fit-in-fcl033)
+
+The new worksheet handled 24/24 synthetic clearance cases, including six requiring revised dimensions. It completed 16/16 designs with both endpoints described. With a caller-confirmed two-gear scope, it completed 12/16 on a separate unseen panel after an earlier 0/20 failure. The supervised default stays at 0.20.
+
 **[FCL/0.32 results](FCL32.md)** · [Try named gear verification](FCL.md#verify-a-named-gear-pair-in-fcl032)
 
 Local search matched the combined models on the development replay. On a separate diagnostic with explicit clearance it completed 8/16 designs, up from zero. On 24 unseen requests with an unspecified clearance basis it completed none before clarification. The supervised default stays at 0.20.

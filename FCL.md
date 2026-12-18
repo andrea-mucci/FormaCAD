@@ -1,10 +1,51 @@
 # FormaCAD language interface
 
-[FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Review a gear train and fit in FCL/0.33
+
+Use this opt-in worksheet for named components of a keyed two-gear transmission. It runs offline. The fit check compares nominal dimensions under each possible interpretation. A remaining option still requires your answer. If the warning requests revised dimensions, restart with the corrected specification.
+
+```python
+from fractions import Fraction
+from formacad.fcl import drive_review
+
+text = (
+    "Transmission. Gear Coral has 24 teeth. Gear Blue has 33 teeth. "
+    "The input shaft carries Blue. Coral drives the load. "
+    "Module 2 mm. Shaft diameter 14 mm. Key width twice the module. "
+    "Face width equals shaft diameter. Fit gap 0.12 mm. "
+    "Backlash equals total clearance plus 0.14 mm."
+)
+session = drive_review.Session()
+view = session.start(text)
+assert view["component_proof"]["driver"]["component"] == "Blue"
+assert view["open_fields"] == ["gap", "backlash"]
+assert view["fit_check"]["feasible"] == ["total"]
+q = view["question"]
+print(q["prompt"])
+
+# Simulate a user who confirms the total clearance.
+done = session.reply(dict(token=q["token"], revision=view["revision"],
+                          field=q["field"], value="total"))
+rows = {r["field"]: r for r in done["fields"]}
+assert rows["backlash"]["suggestion"] == "gap+0.14"
+assert Fraction(rows["backlash"]["resolved_mm"]) == Fraction("0.26")
+assert not done["approved"] and not done["open_fields"]
+
+# Only if the caller knows there are exactly two gears with opposite roles.
+short = text.replace("Coral drives the load. ", "")
+pair = drive_review.review(short, two_gears=True)
+assert "assumption" in pair["component_proof"]
+```
+
+With two feasible options, the session accepts `total` or `per_side`. Each answer needs the current one-use token and revision. A rejected reply consumes the token. Keep the token and worksheet private. Use `drive_review.Session(two_gears=True)` only when the application can confirm the two-gear scope. A model proposal cannot supply this fact. The worksheet preserves earlier supported suggestions and never executes CAD.
+
+See the [independent comparisons and limitations](FCL33.md) before relying on the optional mode.
 
 ## Verify a named gear pair in FCL/0.32
 
