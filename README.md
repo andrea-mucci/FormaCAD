@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.26 results](FCL26.md)** · [Choose a driving feature](FCL.md#choose-a-driving-feature-in-fcl026)
+
+The fixed-model review recovered 5/24 complete designs on a separate synthetic test, up from 4/24. It identified 28/67 links and resolved both possible replies for 1/12 ambiguous requests. The supervised default stays unchanged.
+
 **[FCL/0.25 results](FCL25.md)** · [Try two clarifications](FCL.md#resolve-a-conflict-and-a-missing-length-in-fcl025)
 
 On a separate synthetic test, the review recovered 26/34 relationships and 86/107 literal fields. It resolved 7/18 requests combining a conflict with a missing measurement, up from zero. Only 8/18 complete requests had every field and citation correct. The review remains optional and cannot issue CAD.

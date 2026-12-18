@@ -1,10 +1,56 @@
 # FormaCAD language interface
 
-[FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Choose a driving feature in FCL/0.26
+
+[Results and limitations](FCL26.md) · [Reader](formacad/fcl/reference_review.py) · [Benchmark](formacad/eval/fcl_reference.py)
+
+A reviewer can now resolve a choice between two measurements without losing the formula. For example, a pocket diameter could depend on either the width or the thickness. The depth below depends in turn on that diameter.
+
+```python
+from formacad.fcl.reference_review import Session
+
+session = Session()
+view = session.start(
+    "Rectangular plate with a centered blind circular pocket. "
+    "Length 140 mm. Width 64 mm. Thickness 24 mm. "
+    "Pocket diameter is half of either width or thickness. "
+    "Depth = pocket diameter / 2."
+)
+q = view["question"]
+assert q["kind"] == "reference"
+assert {option["source"] for option in q["options"]} == {"width", "thickness"}
+assert set(view["open_fields"]) == {"diameter", "depth"}
+
+# Only send this after the reviewer has explicitly selected thickness.
+result = session.reply({
+    "token": q["token"], "revision": view["revision"],
+    "field": q["field"], "source": "thickness",
+})
+rows = {r["field"]: r for r in result["fields"]}
+assert rows["diameter"]["suggestion"] == "thickness/2"
+assert rows["depth"]["resolved_mm"] == "6"
+assert result["approved"] is False and "line" not in result
+```
+
+The other choice would give a 32 mm pocket and a 16 mm depth. Both choices must satisfy the nominal constraints. The original formula keeps its sentence number. The confirmation separately records the selected source. An incorrect, stale or repeated reply consumes the outstanding token.
+
+Use `python -m formacad.fcl.reference_review` for JSONL. Send one object with just `text`, then one response per question in the same private process. A `reference` answer has the four fields shown above. The existing `missing` and `conflict` questions still require a value and unit as in 0.25. When the result includes a warning requesting a restatement, start over with a clearer request. The reader can miss requirements. Check every field, warning and unresolved sentence before relying on its suggestions.
+
+### Score complete and ambiguous requests
+
+Run `python -m formacad.eval.fcl_reference < cases.jsonl` locally. The output contains counts only.
+
+- A complete record has `text`, a canonical program in `line` and a `refs` dictionary giving the one-based source sentence for every field.
+- For a source ambiguity, add `target` and `alternative`. Put one binding in the program, such as `diameter=width/2`. Supply the other expression alone as the alternative, such as `thickness/2`. The two expressions must have different sources, the same operator and offset, and valid nominal geometry. Cite the same ambiguous sentence for the target in both interpretations.
+- A control has only `text`, `family` and the disputed `target`. This measures target suppression and unwanted questions.
+
+The scorer validates reference structure, relies on the author's language labels and tries both scripted replies in separate sessions. This command never runs CAD. The private checks in the report used a separate local harness.
 
 ## Resolve a conflict and a missing length in FCL/0.25
 

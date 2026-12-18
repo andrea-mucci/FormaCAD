@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.26 project follow-up
+
+**F-02 and F-10 remain open.** On the [separate synthetic test](FCL26.md), complete dimension graphs rose from 4/24 to 5/24, with 28/67 mathematical links against 24/67. The reader resolved both possible answers in 1/12 ambiguous cases. It asked for a number on an unsupported interpolation. A subsequent fix suppressed that question on replay. The 42 exact program endpoints passed direct and STEP checks across both panels. Independent human performance remains unknown. No finding closed.
+
 ## FCL/0.25 project follow-up
 
 **F-02 and F-10 remain open.** On the [separate synthetic evaluation](FCL25.md), the frozen reader improved from 23/34 to 26/34 relationships, 84/107 to 86/107 literal fields and 7/18 to 8/18 complete lists. Two scripted replies resolved 7/18 combined cases. One inappropriate numeric question about an unsupported formula was suppressed on replay. The fix needs fresh validation. Neither the models nor the supervised default changed. Independent human performance remains unmeasured. No audit finding closed.
