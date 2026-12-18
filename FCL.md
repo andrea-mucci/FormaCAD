@@ -1,10 +1,58 @@
 # FormaCAD language interface
 
-[FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Review a disputed dimension in FCL/0.24
+
+The [0.24 evaluation](FCL24.md) covers a new **read-only** review. A sentence may state a dimension, define a relationship, conflict with an earlier claim or leave something unresolved. This tool can ask about one independent length. It cannot authorize a design or send suggestions to the CAD kernel.
+
+For example, the following stock lengths disagree. The width and diameter depend on the length. The plate thickness and pocket depth can still be checked.
+
+```python
+from formacad.fcl.dimension_review import Session
+
+review = Session()
+first = review.start(
+    "Machine a rectangular plate with one centered circular blind pocket on top. "
+    "Plate length 16 cm. Width = length / 2. Pocket diameter = width - 18 mm. "
+    "Stock thickness 1.8 cm and pocket depth 5 mm. Length 200 mm."
+)
+q = first["question"]
+assert q["field"] == "length" and set(q["affected"]) == {"width", "diameter"}
+print(q["prompt"])
+print(q["claims"])
+
+# The reviewer explicitly selects 200 mm in this example.
+second = review.reply({
+    "token": q["token"], "revision": first["revision"],
+    "field": "length", "value": "200", "unit": "mm",
+})
+fields = {row["field"]: row for row in second["fields"]}
+assert fields["width"]["resolved_mm"] == "100"
+assert fields["diameter"]["suggestion"] == "width-18"
+assert fields["diameter"]["resolved_mm"] == "82"
+assert second["approved"] is False and "line" not in second
+```
+
+With a missing driver, a dependent field can have a symbolic expression but no resolved length. With a disputed driver, its dependent suggestions are hidden. The question includes the owner, original claim locations, dependent fields and inclusive nominal range. Geometric feasibility cannot choose a value for the reviewer. Two different literal claims limit the answer to their recorded values. Each answer must also satisfy the range. If no claim fits, restate the request.
+
+Use one session per conversation. A fresh request or any attempted reply invalidates the previous question. Values must be positive decimal strings in `mm` or `cm`. The returned confirmation cites a new turn after the original sentences. The revision identifies the original text only. If the editor changes the source, start again. Even a complete list still needs verification of feature ownership, operations and geometry.
+
+For a persistent JSONL process, run `python -m formacad.fcl.dimension_review`. Send an object with a single `text` property on the first line. Only if the response contains a question, send the five reply properties shown above on the next line. Invalid replies produce a hold. The Python methods raise an exception on an invalid reply. Keep the stream private. It contains original text and temporary tokens.
+
+### Score local dimension requests
+
+Run `python -m formacad.eval.fcl_dimensions < cases.jsonl` in the project environment. The output contains aggregate counts. Each input must be unique.
+
+- Use `text`, `line` and `refs` for a complete request. The line must be canonical FCL. Map every field to its one-based sentence number in `refs`.
+- For a paired test, add `target` naming an independent length and either `conflict` or `missing`. Supply the full second request. Append one competing sentence for a conflict. For a missing input remove the single sentence that supplied only that field.
+- For an adversarial control supply only `text`, `family` and the disputed `target`. This checks suppression of that target. It does not score the rest of the design.
+
+The scorer simulates an explicit reply with the original reference value only after an appropriate question. A malformed reference invalidates the batch. Keep any local test files outside the checkout.
 
 ## Change a dimension in FCL/0.23
 

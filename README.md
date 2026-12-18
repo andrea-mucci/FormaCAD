@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.24 results](FCL24.md)** · [Review disputed measurements](FCL.md#review-a-disputed-dimension-in-fcl024)
+
+On a separate synthetic test, the read-only review recovered 86/117 literal dimensions and 11/24 relationships. It withheld all 18 disputed lengths and resolved 3/36 paired cases after a scripted answer. Only 2/18 complete requests had every field right. The supervised default stays unchanged.
+
 **[FCL/0.23 results](FCL23.md)** · [Test an editable dimension](FCL.md#change-a-dimension-in-fcl023)
 
 With reviewed requirements, all 65 planned edits passed checks on direct and reopened STEP geometry. The experimental text reader recovered 28/83 relationships and 9/60 complete field lists on replay. The 0.22 worksheet recovered 13/83 and 1/60. The new reader also missed more literal dimensions. Keep the guarded preview for supervised requests.

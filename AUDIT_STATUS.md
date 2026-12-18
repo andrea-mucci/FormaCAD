@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.24 project follow-up
+
+**F-02 and F-10 remain open.** On the [separate dimension evaluation](FCL24.md), the revised reader recovered 86/117 literal fields against 74/117 for 0.23. Link recovery fell from 13/24 to 11/24. It withheld 18/18 disputed inputs and 23/23 dependents, explicitly identifying seven conflicts. Only 3/36 paired variants ended with exact lists after a scripted confirmation. The archived field-only test also regressed. The four independent human forms remain outstanding. No model or protected default changed. No audit finding closed.
+
 ## FCL/0.23 project follow-up
 
 **F-02 and F-10 remain open.** The [dimension-change study](FCL23.md) verified all 65 planned edits from supplied programs. The final text review recovered 9/60 complete lists on the main synthetic panel. It recovered more live links but fewer literal measurements than the 0.22 worksheet. The separate reserve exposed three wrong suggestions on disputed fields. The subsequent guard withheld all three on replay. New human evidence and independent confirmation of the guard are still missing. No model changed and no audit finding closed.
