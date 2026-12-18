@@ -134,6 +134,60 @@ def _role(name):
     return "driver" if re.match(rf"(?:{_INPUT})\b", name) else "driven"
 
 
+_PROHIBITED = re.compile(
+    r"\b(?:cannot|never|avoid|forbid(?:den)?|prohibit(?:ed)?|exclude[ds]?|"
+    r"reject(?:ed)?|discard(?:ed)?|ignore[ds]?|obsolete|former(?:ly)?|previous(?:ly)?|"
+    r"old|used to|were|was|without|instead|wrong|disallow(?:ed)?|invalid|"
+    r"\w+n['’]t|not|no)\b"
+)
+_COUNT_PREFIX = re.compile(r"\b(?:tooth (?:counts?|numbers?)|teeth)\s*(?:(?:of|are|is)\s+|:\s*)?$")
+_COUNT_SUFFIX = re.compile(r"^(?:\s+|-)(?:teeth|tooth)\b")
+
+
+def prohibited_counts(sentence):
+    """Reject negated and historical requests before reading any assignments."""
+    s = " ".join(sentence.lower().replace("–", "-").split())
+    if not re.search(r"\b(?:teeth|tooth)\b", s):
+        return False
+    # An unassigned ordering leaves two possible counts. A prohibited
+    # combination gives no such choice, even if the order is also unknown.
+    context = re.sub(
+        r"\b(?:no (?:set |particular )?order|not (?:yet )?(?:assigned|specified|decided|set|known))\b",
+        "",
+        s,
+    )
+    return bool(_PROHIBITED.search(context))
+
+
+def mixed_counts(sentence):
+    """Two numbers need individual labels or a single coordinated count list.
+
+    Elliptical roles and mixed dimension lists must use the complete clause
+    parser. Never let a model snippet resolve the omitted unit.
+    """
+    s = " ".join(sentence.lower().replace("–", "-").split())
+    positions = list(re.finditer(_NUMBER, s))
+    if len(positions) != 2 or not _count_context(s):
+        return False
+    left, right = positions
+    before, between, after = s[: left.start()], s[left.end() : right.start()], s[right.end() :]
+    if re.fullmatch(r"\s*(?:,?\s+and|,|&|/)\s*", between):
+        # Only a plain coordinated list can borrow a single unit.
+        return not (
+            _COUNT_SUFFIX.match(after)
+            or (
+                _COUNT_PREFIX.search(before)
+                and re.match(
+                    r"^(?:$|[,;]|\s+(?:respectively|in (?:this|that) order|for|on|with)\b)", after
+                )
+            )
+        )
+    return not (
+        (_COUNT_SUFFIX.match(between) or _COUNT_PREFIX.search(before))
+        and (_COUNT_SUFFIX.match(after) or _COUNT_PREFIX.search(between))
+    )
+
+
 def teeth(sentence):
     """Match two labelled clauses or an explicit positional construction.
 
@@ -141,7 +195,12 @@ def teeth(sentence):
     ranges, alternatives, other numbers and modifiers that might select a side.
     """
     s = " ".join(sentence.lower().replace("–", "-").split())
-    if not re.search(r"\b(?:teeth|tooth)\b", s) or len(s) > 768:
+    if (
+        not re.search(r"\b(?:teeth|tooth)\b", s)
+        or len(s) > 768
+        or prohibited_counts(s)
+        or mixed_counts(s)
+    ):
         return
     numbers = re.findall(_NUMBER, s)
     if len(numbers) != 2 or not all(n.isdigit() and n.isascii() and int(n) > 0 for n in numbers):

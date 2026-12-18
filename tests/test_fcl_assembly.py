@@ -64,6 +64,25 @@ class MechanicalReading(unittest.TestCase):
                 self.assertIsNone(v["question"])
                 self.assertFalse({"driver", "driven"} & values(v).keys())
 
+    def test_mixed_or_prohibited_counts_cannot_be_confirmed(self):
+        for clause in (
+            "The driver and driven require 28 teeth and 34 bolts respectively",
+            "The gears have 28 teeth and 34 bolts",
+            "The gears have 28 teeth and weigh 34 kg",
+            "Use 28 bolts and 34 teeth",
+            "Driver and driven cannot have 28 and 34 teeth respectively",
+            "The gears cannot have 28 and 34 teeth",
+            "Do not use the unassigned gears with 28 and 34 teeth",
+            "The old gears had 28 and 34 teeth",
+        ):
+            with self.subTest(clause=clause):
+                votes = unanimous(["driver", 8, clause, "driver", "", ""])
+                for outputs in (None, votes):
+                    view = reader.review(BASE + clause + ".", outputs)
+                    self.assertIsNone(view["question"])
+                    self.assertFalse({"driver", "driven"} & values(view).keys())
+                    self.assertIn(8, view["unresolved_sentences"])
+
     def test_later_owner_override(self):
         for text, key in (
             ("Fit an input shaft of 14 mm.", "shaft"),

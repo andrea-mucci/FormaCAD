@@ -115,6 +115,9 @@ def _read(text, outputs):
             if prior
             else {}
         )
+        if family in _GEARS and slots.prohibited_counts(s):
+            book.block(span, "unverified or prohibited tooth counts", _scope(family, s) | _COUNTS)
+            continue
         pair = slots.teeth(s) if family in _GEARS else None
         if pair and not pair.ordered:
             pending.append((pair, i))
@@ -140,6 +143,9 @@ def _read(text, outputs):
             terms = pair.bindings() if pair else slots.assignments(family, span, total)
         except ValueError:
             terms = {}
+        if family in _GEARS and not terms and slots.mixed_counts(s):
+            book.block(span, "unverified tooth count units", _scope(family, s) | _COUNTS)
+            continue
         if terms:
             if any(
                 k not in terms or (terms[k] is not None and r["suggestion"] != terms[k])
