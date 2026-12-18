@@ -1,14 +1,15 @@
 """Read-only, offline FCL/0.32 transmission review with untrusted proposals."""
 
 import json
+import re
 from dataclasses import replace
 
-from . import assembly_slots, conversation, partial
+from . import assembly_slots, conversation, partial, transmission
 from .decision import FAIL
 from .drive_evidence import Member, Proposal, enumerate_candidates, verify
 from .ground import segment
 from .locators import MODELS
-from .spec import require
+from .spec import NUM, require
 from .transmission import FAMILY, ROLES
 
 _INSTRUCTION = """Locate two named gears and the direction of power flow.
@@ -73,9 +74,50 @@ def _checked(spans, candidates):
     return next(iter(accepted.items()))
 
 
+# Separate request modality, measurement axis and expression. Restrict
+# normalization to a complete measurement or a bounded two-member heading.
+_HEADER = re.compile(
+    r"(?:(?:please )?(?:make|build|model|design|create|draw|specify) )?"
+    r"(?:(?:a|the|this) )?(?:(?:two[- ](?:gear|wheel)|keyed|external|spur) )*"
+    r"(?:gear )?transmission(?: (?:with|using) (?:keyed shafts and )?(?:two )?(?:keyed |external |spur )*gears)?",
+    re.I,
+)
+_AXIS = r"(?:shaft diameter|(?:square )?key width|(?:gear |axial )?face width|(?:gear )?(?:module|backlash)|(?:total |diametral )?(?:fit )?(?:clearance|gap))"
+_PREFIX = r"(?:(?:please )?(?:use|set|keep|make|specify|provide|allow) )?(?:a |the )?"
+_LENGTH = rf"{NUM} ?(?:mm|cm)"
+_RHS = rf"(?:{_LENGTH}|(?:(?:twice|half) )?(?:the )?{_AXIS}(?: (?:plus|minus) {_LENGTH})?)"
+_NORMAL = re.compile(rf"{_PREFIX}({_AXIS}) (is |of |to |(?:is )?equal to |equals )?({_RHS})", re.I)
+_INVERTED = re.compile(rf"{_PREFIX}({_LENGTH}) (?:of )?({_AXIS})", re.I)
+
+
+def _shared_clause(quote):
+    if _HEADER.fullmatch(quote):
+        return "Transmission"
+    if transmission._UNIT.search(quote) or transmission.veto(quote):
+        return quote
+    if direct := _NORMAL.fullmatch(quote):
+        axis, link, rhs = direct.groups()
+        if not re.fullmatch(_LENGTH, rhs) and (link or "").lower() not in {
+            "is ",
+            "equal to ",
+            "is equal to ",
+            "equals ",
+        }:
+            return quote
+    elif inverted := _INVERTED.fullmatch(quote):
+        rhs, axis = inverted.groups()
+    else:
+        return quote
+    # Keep unit, basis and each mathematical operator. Never flatten an
+    # equation or invent a common value from a member-qualified statement.
+    axis = axis.lower().removeprefix("gear ")
+    return axis + (" " if re.fullmatch(_LENGTH, rhs) else " equals ") + rhs
+
+
 def _bind(text, spans, proposal, proof):
     support = proposal.support()
-    rest = ". ".join("Transmission" if s.index in support else s.quote for s in spans)
+    clauses = ["Transmission" if s.index in support else _shared_clause(s.quote) for s in spans]
+    rest = ". ".join(clauses)
     plan = partial._collect(rest, None)
     require(len(plan.book.spans) == len(spans))
     # No third party or detached qualification can be discarded. Every
@@ -88,7 +130,7 @@ def _bind(text, spans, proposal, proof):
     require(not plan.book.warnings and not plan.book.unexplained)
     require(
         all(
-            s.index in support or s.index in covered or assembly_slots.heading(s.quote)
+            s.index in support or s.index in covered or assembly_slots.heading(clauses[s.index - 1])
             for s in spans
         )
     )

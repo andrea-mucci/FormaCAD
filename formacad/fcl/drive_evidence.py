@@ -17,12 +17,16 @@ _TOOTH = re.compile(r"\b(?:teeth|tooth)\b", re.I)
 _PART = r"(?:spur )?(?:gear|wheel|gearwheel|pinion|member)"
 _ENTITY = rf"(?:the )?(?:{_PART} (?:named |labelled |labeled |called )?)?@(?: {_PART})?"
 # A name or quantity is replaced only after matching the original spelling.
+_REQUEST = r"(?:(?:please )?(?:use|make|specify|give|provide|cut|fit|build|design|machine|set|choose|i (?:need|want)|we (?:need|want)) )?"
+_QUANTITY = r"(?:a total of |exactly )?# teeth"
+_BIND = r"(?:has|carries|gets|with|takes|uses|needs|requires|is cut with|to have|is to have|(?:shall|should|must|will) have)"
 _DECLARATION = re.compile(
-    rf"(?:{_ENTITY}(?:[:,]? (?:has|carries|gets|with|takes|uses|needs|is cut with|is to have|shall have)|[:,]| =)? # teeth"
+    _REQUEST + rf"(?:{_ENTITY}(?:[:,]? {_BIND}|[:,]| =)? {_QUANTITY}"
+    rf"|{_QUANTITY} (?:on|for) {_ENTITY}"
     rf"|(?:the |a )?#[- ]tooth {_PART} (?:named |labelled |labeled |called )?@"
     rf"|{_ENTITY} (?:is )?(?:a )?#[- ]tooth {_PART}"
-    rf"|(?:the )?tooth count (?:of|for) {_ENTITY}(?: is|:| =)? #(?: teeth)?"
-    rf"|{_ENTITY}(?:'s)? tooth count(?: is|:| =)? #(?: teeth)?)"
+    rf"|(?:the )?tooth count (?:of|for) {_ENTITY}(?: is|:| =| to)? #(?: teeth)?"
+    rf"|{_ENTITY}(?:'s)? tooth count(?: is|:| =| to)? #(?: teeth)?)"
 )
 _POWER = r"(?:power|torque|drive|motion|rotation)"
 # Full predicate frames with ordered arguments. Passive voice and receipt
@@ -34,13 +38,21 @@ _FORWARD = (
 )
 _BACKWARD = (
     r"(?:is|will be|must be|shall be|is to be) (?:driven|turned|rotated|powered) by",
-    rf"(?:takes|gets|receives|draws|accepts) (?:(?:the|its) )?{_POWER} from",
+    rf"(?:takes|gets|receives|draws|accepts) (?:all )?(?:(?:the|its) )?{_POWER} from",
 )
 _PATH = rf"(?:(?:the )?{_POWER}(?: flow)? (?:flows |runs |passes |travels |moves |goes |is |is transmitted |is transferred )?|(?:transmit|route|send|transfer) (?:the )?{_POWER} )from"
 _FRAMES = tuple(
     (re.compile(rf"{_ENTITY} (?:{'|'.join(predicates)}) {_ENTITY}"), reverse)
     for predicates, reverse in ((_FORWARD, False), (_BACKWARD, True))
 ) + (
+    (re.compile(rf"(?:have|keep) {_ENTITY} (?:driven|turned|powered) by {_ENTITY}"), True),
+    (re.compile(rf"{_POWER} (?:reaches|enters) {_ENTITY} from {_ENTITY}"), True),
+    (
+        re.compile(
+            rf"{_POWER} is (?:supplied|transmitted|delivered|sent) to {_ENTITY} by {_ENTITY}"
+        ),
+        True,
+    ),
     (re.compile(rf"{_PATH} {_ENTITY} (?:to|into) {_ENTITY}"), False),
     (re.compile(rf"(?:{_POWER} flow: )?{_ENTITY} (?:->|→) {_ENTITY}"), False),
     (re.compile(rf"(?:use |let )?{_ENTITY} (?:to )?drive {_ENTITY}"), False),

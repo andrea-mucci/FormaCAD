@@ -144,3 +144,61 @@ class ComponentReviewTests(unittest.TestCase):
         self.assertEqual(s.start(REQUEST, local=True)["component_proof"]["sources"], ["rules"])
         with self.assertRaises(ValueError):
             s.start(REQUEST, {"12": CANDIDATE}, local=True)
+
+
+class RequestFrameTests(unittest.TestCase):
+    def test_request_modality_is_separate_from_arguments(self):
+        for line in (
+            "Specify wheel Coral with 24 teeth",
+            "Please give Coral a total of 24 teeth",
+            "Cut 24 teeth on Coral",
+            "The gear Coral must have 24 teeth",
+            "I want Coral to have exactly 24 teeth",
+        ):
+            with self.subTest(line):
+                text = REQUEST.replace("Gear Coral has 24 teeth", line)
+                view = components.review(text, {"27": CANDIDATE})
+                self.assertEqual(view["component_proof"]["driven"]["count"], "24")
+                self.assertEqual(terms(view), terms(components.enumerate_review(text)))
+
+    def test_preserve_math_units_and_original_positions(self):
+        text = (
+            REQUEST.replace("Transmission.", "Design a two-gear transmission.")
+            .replace(SHAFT, "Specify a shaft diameter of 1.4 cm")
+            .replace("Key width twice the module", "Keep the key width equal to twice the module")
+        )
+        text = text.replace("Total clearance 0.08 mm", "Allow 0.008 cm of total clearance")
+        view = components.review(text, {"14": CANDIDATE})
+        self.assertIn("component_proof", view)
+        self.assertEqual(terms(view)["key"], "module*2")
+        self.assertEqual(terms(view)["shaft"], "14")
+        self.assertEqual(terms(view)["gap"], "0.08")
+        self.assertEqual(view["sentences"], [vars(s) for s in segment(text)])
+        self.assertEqual(rows(view)["shaft"]["sentence"], 3)
+
+    def test_do_not_strip_qualifiers_or_invent_operators(self):
+        for term in (
+            "Use the input shaft diameter 14 mm",
+            "Set the shaft diameter to 14 MM",
+            "Use a shaft diameter of at least 14 mm",
+            "Do not give both shafts a diameter of 14 mm",
+            "Shaft diameter key width",
+        ):
+            self.assertEqual(components._shared_clause(term), term)
+        for fragment in ("Do not use", "Only if needed give", "Optionally use"):
+            text = REQUEST.replace("Gear Coral has", fragment + " gear Coral with")
+            self.assertNotIn("component_proof", components.review(text, {"14": CANDIDATE}))
+
+    def test_passive_and_recipient_relationships(self):
+        for link in (
+            "Have Coral powered by Blue",
+            "Torque reaches Coral from Blue",
+            "Power is supplied to Coral by Blue",
+        ):
+            text = REQUEST.replace("Blue drives Coral", link)
+            self.assertEqual(
+                components.enumerate_review(text)["component_proof"]["driver"]["component"], "Blue"
+            )
+            self.assertNotIn(
+                "component_proof", components.review(text, {"27": json.dumps([B, A, [10]])})
+            )
