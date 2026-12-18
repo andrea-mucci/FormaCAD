@@ -49,7 +49,18 @@ def check(values):
         )
         error = abs(b.Volume() / (x * y * z - pi * d * d * t / 4) - 1)
         require(error < 1e-7)
-        return dict(solids=1, volume_error=error, remaining_mm=z - t)
+        low, high = sorted(e.arcCenter().z for e in rims)
+        return dict(
+            solids=len(b.Solids()),
+            volume_error=error,
+            volume_mm3=b.Volume(),
+            length_mm=bb.xlen,
+            width_mm=bb.ylen,
+            thickness_mm=bb.zlen,
+            diameter_mm=rims[0].Length() / pi,
+            depth_mm=high - low,
+            remaining_mm=low - bb.zmin,
+        )
 
     direct = inspect(body)
     with tempfile.TemporaryDirectory() as work:

@@ -92,6 +92,7 @@ def inspect(values, bodies):
     body_order = [bodies[i] for i in order]
     residuals = []
     volumes = []
+    shafts, bores, faces = [], [], []
     for i, (p, x) in enumerate(zip(pose(values), [0.0, m * (z1 + z2) / 2], strict=True)):
         gear, axle = body_order[2 * i : 2 * i + 2]
         need(gear.isValid() and axle.isValid(), "invalid")
@@ -107,6 +108,9 @@ def inspect(values, bodies):
             circles = [e for e in cap.Edges() if e.geomType() == "CIRCLE"]
             need(len(circles) == 1, "bore")
             close(circles[0].Length(), 2 * pi * r, "circumference")
+            (bores if b is gear else shafts).append(circles[0].Length() / pi)
+            if b is gear:
+                faces.append(box.zlen)
             center = circles[0].arcCenter()
             close(hypot(center.x - x, center.y), 0, "coaxial")
             if b is gear:
@@ -128,7 +132,14 @@ def inspect(values, bodies):
         close(gear.Volume() / expected, 1, "volume")
         close(axle.Volume() / (pi * (shaft / 2) ** 2 * (face + 4)), 1, "shaft volume")
         volumes.append(gear.Volume())
-    return dict(solids=4, max_vertex_error_mm=max(residuals), wheel_mm3=volumes)
+    return dict(
+        solids=len(bodies),
+        max_vertex_error_mm=max(residuals),
+        wheel_mm3=volumes,
+        shaft_mm=shafts,
+        bore_mm=bores,
+        face_mm=faces,
+    )
 
 
 def check(values):

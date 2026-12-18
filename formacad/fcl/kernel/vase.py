@@ -166,6 +166,7 @@ def _measure(shape, values):
         all(len(h) == 2 and abs(h[0] - 1) < 0.001 and abs(h[1] - 1 - F) < 0.001 for h in openings),
     )
     profile, wall, normals, spectra = [], [], [], []
+    diameters, amplitudes, thicknesses = [], [], []
     for z in (
         0.01,
         F + 0.01,
@@ -177,7 +178,7 @@ def _measure(shape, values):
         H - 0.01,
     ):
         ideal, w = section(p, z)
-        samples = []
+        samples, radial = [], []
         for i in range(29):
             a = math.tau * (i + 0.247) / 29
             dx, dy = math.cos(a), math.sin(a)
@@ -190,6 +191,10 @@ def _measure(shape, values):
             )
             if z >= F:
                 wall.append(abs(hits[1] - hits[0] - w))
+                radial.append(hits[1] - hits[0])
+        diameters.append(2 * sum(samples) / len(samples))
+        if radial:
+            thicknesses.append(sum(radial) / len(radial))
         power = {
             f: abs(
                 sum(
@@ -200,6 +205,7 @@ def _measure(shape, values):
             for f in range(1, 15)
         }
         spectra.append(max(power, key=power.get))
+        amplitudes.append(2 * max(power.values()) / len(samples))
     # Measured inner normal rays at 8 phases and 7 heights. Stay away from end caps.
     for t in (0.11, 0.15, 0.3, 0.5, 0.7, 0.85, 0.91):
         z = t * H
@@ -224,6 +230,20 @@ def _measure(shape, values):
     return dict(
         passed=not failures,
         failed=failures,
+        solids=len(solids),
+        height_mm=max(v.Z for v in body.Vertices()) - min(v.Z for v in body.Vertices()),
+        floor_mm=openings[0][1] - openings[0][0],
+        # Average over all phases at the four stations. End rays are 0.01 mm
+        # inside the caps to avoid hitting edges. Walls use the two end sections.
+        profile_mm=dict(
+            foot=diameters[0],
+            waist=diameters[3],
+            shoulder=diameters[5],
+            mouth=diameters[-1],
+            amplitude=sum(amplitudes) / len(amplitudes),
+            lower=thicknesses[0],
+            upper=thicknesses[-1],
+        ),
         flute_counts=spectra,
         profile_samples=len(profile),
         radial_samples=len(wall),

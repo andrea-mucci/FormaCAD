@@ -162,10 +162,20 @@ def inspect(shape, values):
         here = [f for f in planes if all(abs(v.Z - z) < 0.001 for v in f.Vertices())]
         test(key, len(here) == 1 and len(here[0].innerWires()) == holes)
     patch_n, patch_err, both = patches(body, p)
+    # The crossing ribs vanish at the end caps. Read the seam radii there
+    # and infer mid-height bulge and relief from independent ray means.
+    vertices = body.Vertices()
+    bottom, top = min(v.Z for v in vertices), max(v.Z for v in vertices)
+    foot = max(hypot(v.X, v.Y) for v in vertices if abs(v.Z - bottom) < 1e-5)
+    lip = [hypot(v.X, v.Y) for v in vertices if abs(v.Z - top) < 1e-5]
+    mouth, rim_wall = max(lip), max(lip) - min(lip)
+    mid_inner, mid_outer = [], []
     test("patches", both and patch_err < 0.035)
     ray = Probe(body)
     for x, y in [(0, 0), (7, -4), (-5, 9), (-7, -8), (9, 2)]:
         h = ray.shoot((x, y, -1), (0, 0, 1))
+        if x == y == 0 and len(h) == 2:
+            observed_floor = h[1] - h[0]
         if not (len(h) == 2 and abs(h[0] - 1) < 0.001 and abs(h[1] - 1 - F) < 0.001):
             test("floor_and_opening", False)
             break
@@ -191,6 +201,9 @@ def inspect(shape, values):
             hits = ray.shoot((0, 0, z), (cos(a), sin(a), 0))
             if len(hits) != (1 if z < F else 2):
                 return dict(passed=False, failed=failures + ["cavity_crossings"], topology=topo)
+            if z == 0.5 * H:
+                mid_inner.append(hits[0])
+                mid_outer.append(hits[1])
             outer_goal, inner_goal = at(p, z, a)
             profile.append(abs(hits[-1] - outer_goal))
             samples.append(hits[-1])
@@ -231,6 +244,7 @@ def inspect(shape, values):
             need(len(hit) == 2, "cavity measurement")
             measured_capacity += float(w) * pi * hit[0] ** 2 * (H - F) / 26
     ideal, capacity = ideal_volumes(p)
+    mid = sum(mid_inner) / count + rim_wall
     raw = body.Volume(tol=0.0001)
     err = abs(raw / ideal - 1)
     cerr = abs(measured_capacity / capacity - 1)
@@ -240,6 +254,16 @@ def inspect(shape, values):
         passed=not failures,
         failed=failures,
         topology=topo,
+        solids=len(solids),
+        height_mm=top - bottom,
+        floor_mm=observed_floor if not failures else None,
+        profile_mm=dict(
+            foot=2 * foot,
+            mouth=2 * mouth,
+            wall=rim_wall,
+            swell=mid - (foot + mouth) / 2,
+            relief=(sum(mid_outer) / count - mid) * 8 / 3,
+        ),
         patch_samples=patch_n,
         max_patch_error_mm=patch_err,
         profile_samples=len(profile),
