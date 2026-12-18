@@ -518,12 +518,42 @@ def _scan(book, span):
     book.scan(span)
 
 
+def _unread_assignment(book, span):
+    """Distinguish an absent input from a present but unsupported formula.
+
+    Sources in a successful binding can legitimately mention an unbound
+    length as a driver. A separate directive without a binding cannot.
+    """
+    bound = {k for k, claims in book.claims.items() if any(i == span.index for _, i in claims)}
+    s = dim._words(span.quote)
+    mentions = dim._names(book.family, s)
+    named = {k for _, _, k in mentions}
+    if not named:
+        return
+    operation = re.search(
+        r"\b(?:mean of|product of|root of|difference of|midpoint|median of|"
+        r"computed|calculated|derived|depends? on|based on|relative to|proportional to|"
+        r"according to|as a function|determined by|governed by|driven by|defined by)\b",
+        s,
+    )
+    # A descriptive adjective earlier in the sentence is not an operand
+    # of a later command. At least one role must follow that command.
+    assignment = re.search(
+        r"\b(?:assign|derive|calculate|compute|define|set|link|size|tie|make|"
+        r"constrain|use|must|shall|should|is|equals?|matches?)\b",
+        s[: max(start for start, _, _ in mentions)],
+    )
+    if operation or (not bound and len(named) > 1 and assignment):
+        book.block(span, "unresolved relationship", named)
+
+
 def collect(text):
     sheet = worksheet(text)
     book = dim.Ledger(sheet["family"], segment(text), sheet)
     for span in book.spans:
         try:
             _scan(book, span)
+            _unread_assignment(book, span)
         except FAIL:
             book.block(span, "invalid measurement", set())
         _veto_station(book, span)

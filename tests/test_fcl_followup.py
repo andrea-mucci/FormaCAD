@@ -280,3 +280,41 @@ class TestStationEvidence(unittest.TestCase):
         text = "Design a rectangular plate whose length stays twice its width. Plate width 5 cm."
         self.assertEqual(values(review(text)), dict(length="width*2", width="50"))
         self.assertNotIn("length", values(review(text + " Length 100 mm.")))
+
+
+class TestUnsupportedRequirement(unittest.TestCase):
+    def test_existing_formula_is_not_an_omission(self):
+        fixed = PLATE + "Length 140 mm. Thickness 16 mm. Pocket diameter 35 mm. Pocket depth 6 mm."
+        self.assertEqual(review(fixed)["question"]["field"], "width")
+        for rule in [
+            "The width is determined by the length.",
+            "Set width to the geometric mean of length and pocket diameter.",
+            "Width is the midpoint between pocket diameter and plate length.",
+            "Calculate width from length.",
+        ]:
+            with self.subTest(rule):
+                for prefix in ("", "Width 70 mm. "):
+                    out = review(fixed + " " + prefix + rule)
+                    self.assertIsNone(out["question"])
+                    self.assertNotIn("width", values(out))
+                    self.assertTrue(out["unresolved_sentences"])
+
+    def test_a_missing_driver_can_still_be_named(self):
+        out = review(
+            PLATE
+            + "Width is half the length. Pocket diameter 12 mm. Thickness 15 mm. Pocket depth 5 mm."
+        )
+        self.assertEqual(out["question"]["field"], "length")
+        self.assertEqual(out["question"]["affected"], ["width"])
+
+    def test_description_before_instruction(self):
+        text = (
+            "A tall vase with twisted flutes. Use mean diameters for the profile. "
+            "Height 139 mm. Twist 58 degrees."
+        )
+        self.assertEqual(values(review(text)), dict(height="139", twist="58"))
+        text = (
+            PLATE
+            + "Width is the product of length and thickness and pocket depth 5 mm. Width 60 mm."
+        )
+        self.assertNotIn("width", values(review(text)))
