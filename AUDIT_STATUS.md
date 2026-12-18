@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.37 project follow-up
+
+**F-02 and F-10 remain open.** In the [clarification study](FCL37.md), the primary reader completed 2/40 fresh synthetic designs after simulated replies. The follow-up asked about module units and fit scope. It completed 5/12 on a separate panel, versus 2/12 for the primary reader and 1/12 for the earlier search. All 68 initially exposed dimension rows stayed unchanged across 30 simulated paths, of which 12 reached complete designs. All eight controls stayed on hold. The follow-up still missed the earlier search's one completion. Human effort and automatic editing safety remain unmeasured. Claude has not reassessed these project results.
+
 ## FCL/0.36 project follow-up
 
 **F-02 and F-10 remain open.** In the [structured evidence study](FCL36.md), two fixed interpreters agreed on an exact map for 36/40 new synthetic gear requests. The verified worksheet completed 11/40 after simulated replies, up from 4/40. A supplementary local search and Qwen alone completed the same 12/40. All readers held 32/32 controls despite matching model proposals on six. The independent human benchmark still has no eligible returns. The new reader and search remain experimental. No one has established reliable automatic editing, and Claude has not reassessed these project measurements.

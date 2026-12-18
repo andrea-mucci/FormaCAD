@@ -1,10 +1,79 @@
 # FormaCAD language interface
 
-[FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.37 targeted clarification](FCL37.md) · [FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Clarify a measurement in FCL/0.37
+
+Use the [experimental local worksheet](FCL37.md) only when you can confirm a single pair of external spur gears on keyed shafts with opposite roles. The default remains the supervised 0.20 preview. No model file, network connection or CAD execution is needed for this example.
+
+A request can give a clearance at the bore without specifying the clearance at the keyway. The current transmission design uses one total value for both interfaces. Show the original sentence, its proposed application and the current worksheet. Ask whether both fits can share the value. If only one should use it, choose `"revise"` and stop. A pair with different clearances needs a different design specification.
+
+```python
+from formacad.fcl import targeted_review
+
+text = (
+    "Please model this transmission for our workshop. "
+    "Module 2 mm. Shaft diameter 14 mm. Key width twice the module. "
+    "Shaft-to-bore clearance 0.08 mm. "
+    "Backlash equals total clearance plus 0.14 mm. "
+    "Face width equals shaft diameter. Gear Coral has 24 teeth. "
+    "Gear Blue has 33 teeth. Bring Coral into mesh with Blue."
+)
+session = targeted_review.Session(two_gears=True)
+view = session.start(text)
+
+def reply(view, value):
+    q = view["question"]
+    return session.reply(dict(token=q["token"], revision=view["revision"],
+                              field=q["field"], value=value))
+
+# These replies illustrate one user's choices. Never auto-select them.
+q = view["question"]
+assert q["kind"] == "application" and q["basis"] == "unspecified"
+assert q["clause"]["quote"] == "Shaft-to-bore clearance 0.08 mm"
+view = reply(view, "both_fits")
+q = view["question"]
+view = reply(view, dict(confirm_map=q["map_revision"], meaning="mesh_only",
+                        participants=["Blue", "Coral"], sentence=10))
+view = reply(view, "Coral")
+assert view["question"]["kind"] == "convention"
+view = reply(view, "per_side")
+assert not view["approved"] and not view["open_fields"]
+stage = session.stage(1)
+assert stage["dimensions"]["gap"] == "0.16"
+assert stage["dimensions"]["backlash"] == "gap+0.14"
+assert stage["dimensions"]["face"] == "shaft"
+assert stage["intermediate"] == "Blue"
+```
+
+`targeted_review.review(text, two_gears=True)` is a preview without a usable token. For an interactive session, keep the same session object and submit one answer at a time. Show the actual question and the full source before each answer. Treat new prompts as proposals. Never supply replies from the benchmark or choose a feasible option on behalf of the user.
+
+* An `application` question asks whether the quoted magnitude applies as shown. The affirmative reply is `"both_fits"` for clearance and `"apply"` for another shared measurement. The alternative `"revise"` stops the dialogue. No new numerical value is accepted on this turn.
+* For an `evidence` question, check the quoted mesh, both declarations and, when present, the complete scope in `question["map"]`. Follow the [map confirmation protocol](#verify-a-clause-map-in-fcl036) or choose `"revise"`.
+* A `relationship` question expects the exact driver identifier. A `convention` question expects a displayed fit basis. A `measurement` question requests an absent length in mm. Each is a separate choice.
+
+A rejected or malformed reply consumes the token. Preserve the request and all confirmed evidence for manual review. A complete stage is a structured design proposal. Nothing here authorizes automatic editing or manufacturing.
+
+### Confirm a module without a unit
+
+The [supplementary reader](formacad/fcl/metric_review.py) also supports a quoted gear module with no stated unit. Try the following after the preceding example. A person must decide whether the module uses millimetres. An unspecified unit is never permission to execute a conversion.
+
+```python
+from formacad.fcl import metric_review
+
+session = metric_review.Session(two_gears=True)
+view = session.start(text.replace("Module 2 mm", "Module 2"))
+q = view["question"]
+assert q["field"] == "module" and q["stated_unit"] is None
+view = reply(view, "apply")  # The example user explicitly confirms 2 mm.
+assert view["question"]["field"] == "gap"
+held = reply(view, "revise")  # The user wants different clearances.
+assert held["warnings"] and not held["approved"] and not held["question"]
+```
 
 ## Verify a clause map in FCL/0.36
 

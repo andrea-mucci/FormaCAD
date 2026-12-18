@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.37 results](FCL37.md)** · [Try targeted clarification](FCL.md#clarify-a-measurement-in-fcl037)
+
+On a separate synthetic test, the follow-up completed 5/12 gear designs after simulated clarification, compared with 2/12 for the primary reader and 1/12 for the earlier search. It preserved every initially shown dimension across those conversations. Seven designs still stalled. The supervised default stays at 0.20.
+
 **[FCL/0.36 results](FCL36.md)** · [Try structured gear evidence](FCL.md#verify-a-clause-map-in-fcl036)
 
 The fixed interpreters agreed on 36/40 exact evidence maps. The checked worksheet completed 11/40 synthetic requests after simulated replies, up from 4/40. Qwen alone and a supplementary local search each completed the same 12/40. The supervised default stays at 0.20.
