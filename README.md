@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.28 results](FCL28.md)** · [Inspect original evidence](FCL.md#inspect-model-citations-in-fcl028)
+
+The same three interpreters located measurements and their supporting text. Deterministic checks recovered 24/48 complete graphs on a fresh synthetic test, compared with 12/48 using the new rules alone. Of the 48, 23 passed direct CAD construction and STEP reopening. Corrections after inspection are reported separately. The supervised default stays at 0.20.
+
 **[FCL/0.27 results](FCL27.md)** · [Inspect feature references](FCL.md#inspect-feature-references-in-fcl027)
 
 Across two held-out synthetic panels, the reader recovered 32/105 mathematical links, up from 26. Only 4/48 complete designs passed, up from 3. It resolved both replies to 1/24 ambiguous requests. Keep the supervised 0.20 preview as the default.

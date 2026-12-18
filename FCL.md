@@ -1,10 +1,53 @@
 # FormaCAD language interface
 
-[FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Inspect model citations in FCL/0.28
+
+[Results](FCL28.md) · [Request format](formacad/fcl/locators.py) · [Review](formacad/fcl/cited_review.py) · [Scoring](formacad/eval/fcl_citations.py)
+
+This optional review accepts a request and previously generated feature citations. The following toy example uses simulated replies to demonstrate the interface offline. It needs no model files. The reviewed expression for depth remains linked to thickness.
+
+```python
+import json
+
+from formacad.fcl import cited_review, locators
+
+text = "Plate. Length 145 mm, width 70 mm. Thickness 16 mm. Pocket diameter 25 mm. Depth half the thickness."
+request = locators.payload(text)
+rows = [
+    ["length", 2, "Length 145 mm", "Length", "", ""],
+    ["width", 2, "width 70 mm", "width", "", ""],
+    ["thickness", 3, "Thickness 16 mm", "Thickness", "", ""],
+    ["diameter", 4, "Pocket diameter 25 mm", "Pocket diameter", "", ""],
+    ["depth", 5, "Depth half the thickness", "Depth", "thickness", "thickness"],
+]
+outputs = {"27": json.dumps(rows), "12": json.dumps(rows), "14": "[]"}
+view = cited_review.review(text, outputs)
+depth = next(f for f in view["fields"] if f["field"] == "depth")
+assert not view["approved"] and depth["suggestion"] == "thickness/2"
+assert depth["resolved_mm"] == "8"
+print(depth["evidence"]["27"]["source"])
+```
+
+For trusted inference, use the same request payload independently with each of the three pinned models. Bind the response to the original request and model at the host. Pass the JSON array **as a string** under each channel. Use the actual model content after removing any runtime thinking wrapper. Treat truncated responses as missing evidence. The library cannot authenticate a channel. Do not copy one reply into several channels. A field in an earlier fallback reading can have a sentence number without a model quote.
+
+| Input | Meaning |
+|---|---|
+| `"27"`, `"12"`, `"14"` | Qwen3.5 27B, Gemma 4 12B, Ministral 3 14B |
+| Row entries 1–3 | Field, one-based sentence number, exact clause |
+| Row entries 4–6 | Target label, controlling field and source label. The last two are empty for a literal |
+| Evidence `start`, `end` | Original Unicode character offsets, with the end excluded |
+
+Call `cited_review.review(text)` to run the deterministic comparison. The optional `cited_review.staged(text, outputs.__getitem__)` returns a view and the channel IDs read. It tries rules first, then Qwen and Gemma, then Ministral if needed. The staged mode is experimental. The library makes no network requests. Keep private prompts and responses on a trusted host.
+
+The command `python -m formacad.fcl.cited_review` reads one JSON object per line with `text` and optional `outputs`. It returns a stateless inspection. A question identifies an unresolved requirement. There is no session token, approved program or automatic CAD action.
+
+For aggregate replay, pipe JSONL into `python -m formacad.eval.fcl_citations`. Each object has `row`, `outputs` and, on ordinary cases, `labels`. The ordinary row contains `text`, canonical `line` and a `refs` map of all fields to sentence numbers. Each label is a two-string array with the original target and driver text, using an empty driver for a literal. For a control, supply `text`, `family` and the disputed `target` in the row and omit labels. Ground truth stays outside the inference payload. The scorer compares three readers, counts every attempted request and emits aggregates. The CAD and STEP checks are separate.
 
 ## Inspect feature references in FCL/0.27
 
