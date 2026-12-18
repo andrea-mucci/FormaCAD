@@ -12,7 +12,7 @@ from fractions import Fraction
 
 from . import component_proposals, conversation, dimensions, drive_paths, drive_review
 from . import drive_evidence as evidence
-from . import partial
+from . import partial, transmission
 from .decision import FAIL
 from .followup import _rows
 from .ground import segment
@@ -100,7 +100,7 @@ class DriverChoice(conversation.Choice):
             sources=["reply"],
             turn=2,
             flow=[],
-            inventory_sentences=list(self.inventory),
+            scope_sentences=list(self.inventory),
             assumption="Caller confirmed exactly two gears with opposite roles",
         )
         if self.relation:
@@ -146,6 +146,90 @@ def _members(spans):
     return a, b
 
 
+# The older feature guard treats every occurrence of "stage" as additional
+# hardware. Discharge only a complete heading for an explicitly single stage.
+_SINGLE = r"(?:one|single)[- ](?:(?:spur|gear) ){0,2}stage"
+_SCOPE = re.compile(
+    r"(?:(?:please )?(?:draw|draft|design|plan|model|sketch|specify|build|make|prepare|create|lay out|set up|(?:i|we) (?:need|want)) )?"
+    rf"(?:(?:a|the|this) )?(?:(?:{_SINGLE}|two[- ]gear|keyed|external|spur|gear) ){{0,5}}transmission"
+    rf"(?: (?:using|with) (?:(?:a )?{_SINGLE}|keys|keyed shafts(?: and (?:spur )?gears)?|(?:two )?(?:keyed |external |spur ){{0,3}}gears))?"
+    r"(?: for (?:a |the )?(?:small |test |bench |lab |desktop |workshop ){0,2}(?:bench|rig|fixture|demonstration|jig|test|prototype))?",
+    re.I,
+)
+_UNSET = re.compile(
+    r"(?:(?:i|we) (?:have yet to |haven't |have not )(?:yet )?(?:decide|choose|chosen|decided|selected|assigned) "
+    r"(?:(?:the )?(?:driving gear|driver|input gear)|which (?:one|gear|wheel) drives the other)(?: yet)?|"
+    rf"(?:(?:put|place|set) {_MEMBER} and {_MEMBER} in mesh|mesh {_MEMBER} (?:with|and) {_MEMBER} together)|"
+    rf"(?:which (?:one|gear) (?:drives|will drive) the other|is {_MEMBER} or {_MEMBER} the driver)\??)"
+)
+# These are bounded port statements that a user can explicitly restate.
+# They are never used as directional proof.
+_TRANSFER = re.compile(
+    rf"(?:(?:feed|take|supply|send|apply|draw|deliver|extract|transmit) (?:the )?{drive_paths._MEDIA} (?:to|into|through|at|from|off) {_MEMBER}|"
+    rf"(?:connect|couple|key|mount|fit|attach) {_MEMBER} directly (?:to|on|onto) (?:the )?(?:motor|load|input|output)(?: shaft)?)"
+)
+
+
+@dataclass(frozen=True)
+class ScopedPlan(conversation.Plan):
+    """Use covered clauses for scope checks and original text for every revision."""
+
+    original: str
+
+    def render(self, answers=()):
+        source = conversation.Plan(
+            self.original, self.book, self.facts, self.choices, self.evidence
+        )
+        return source.render(answers)
+
+
+def _shared(span):
+    """Normalize complete axis/quantity frames without dropping the fit basis."""
+    text = evidence._normal(span.quote)
+    if transmission.veto(text):
+        return text
+    axis, length = component_proposals._AXIS, component_proposals._LENGTH
+    text = re.sub(
+        r"^(?:please )?(?:target|choose|specify|select|allow|provide|give|leave|make|use|hold|keep|take|set|size) (?:an? |the )?",
+        "",
+        text,
+        flags=re.I,
+    )
+    text = re.sub(
+        r"^(?:the )?requested (?=(?:total |fit )?(?:clearance|gap) )",
+        "",
+        text,
+        flags=re.I,
+    )
+    if m := re.fullmatch(
+        rf"(?:the )?({axis}) (?:should come to|is|should be|shall be|must be) ({length})",
+        text,
+        re.I,
+    ):
+        text = f"{m[1]} {m[2]}"
+    elif m := re.fullmatch(rf"({length}) (?:for |of )?(?:the )?({axis})", text, re.I):
+        text = f"{m[2]} {m[1]}"
+    elif m := re.fullmatch(
+        rf"(?:the )?({axis}) (?:(?:should|must|shall) be |is )?({length}) (greater than|more than|above|less than|smaller than|below) (?:the )?({axis})",
+        text,
+        re.I,
+    ):
+        op = "plus" if m[3].lower() in ("greater than", "more than", "above") else "minus"
+        text = f"{m[1]} equals {m[4]} {op} {m[2]}"
+    elif m := re.fullmatch(
+        rf"(?:fit |use )?(?:both |each )?(keys?|shafts?|(?:gear )?faces?) (?:with |have |has |of )?(?:a )?(width|diameter)(?: of| to)? ({length})",
+        text,
+        re.I,
+    ):
+        noun = m[1].lower().removeprefix("gear ").rstrip("s")
+        if (noun == "shaft") != (m[2].lower() == "diameter"):
+            return span.quote
+        text = f"{noun} {m[2]} {m[3]}"
+    else:
+        return drive_paths._shared(span).quote
+    return component_proposals._shared_clause(text)
+
+
 def _partition(spans, members):
     pattern = re.compile(r"\b(?:" + "|".join(re.escape(m.name) for m in members) + r")\b")
     declarations = {m.sentence for m in members}
@@ -155,21 +239,29 @@ def _partition(spans, members):
         i = span.index
         if i in declarations:
             pass
-        elif drive_paths._INVENTORY.fullmatch(text):
+        elif drive_paths._INVENTORY.fullmatch(text) or _SCOPE.fullmatch(text):
             inventory.append(i)
         elif drive_paths._HEADER.fullmatch(text) or component_proposals._HEADER.fullmatch(text):
             pass
         else:
             frame = pattern.sub("@", text).lower().removeprefix("please ")
             names = pattern.findall(text)
-            if _NEUTRAL.fullmatch(frame) or _PORT.fullmatch(frame):
+            if any(rule.fullmatch(frame) for rule in (_NEUTRAL, _PORT, _UNSET, _TRANSFER)):
                 require(not relation and len(names) == len(set(names)))
                 relation = i
             else:
                 require(not names)
                 # A non-heading has to contribute a measurement. A stray
                 # sentence cannot be made harmless by a later role answer.
-                rest.append(drive_paths._shared(span).quote)
+                require(not dimensions._SCOPE.search(text))
+                require(
+                    not re.search(
+                        r"\b(?:only|first|second|left|right|input|output|driver|driving|driven|follower|one|either|former|latter|idler|pinion|motor|load|extra|additional|another|third|except|unless|instead|optional)\b",
+                        text,
+                        re.I,
+                    )
+                )
+                rest.append(_shared(span))
                 continue
         rest.append("Transmission")
     return rest, relation, tuple(inventory)
@@ -177,13 +269,26 @@ def _partition(spans, members):
 
 def _plan(text, prior):
     spans = segment(text)
-    members = _members([drive_paths._declaration(s) for s in spans])
+    declared = []
+    for span in spans:
+        item = drive_paths._declaration(span)
+        if evidence._TOOTH.search(item.quote):
+            item = replace(
+                item,
+                quote=re.sub(
+                    r" is the (?:spur )?(?:gear|wheel) with (?=[0-9]+ teeth$)",
+                    " has ",
+                    item.quote,
+                    flags=re.I,
+                ),
+            )
+        declared.append(item)
+    members = _members(declared)
     clauses, relation, inventory = _partition(spans, members)
     plan = partial._collect(". ".join(clauses), None)
     book = plan.book
     require(len(book.spans) == len(spans))
     require(not book.warnings and not book.unexplained and not book.withheld)
-    require(not dimensions._SCOPE.search(text))
     require(not any(f.field in ROLES for f in plan.facts))
     require(all(c.field == "gap" for c in plan.choices))
     facts = [*plan.facts, *(c.alternatives[0][0] for c in plan.choices)]
@@ -196,7 +301,7 @@ def _plan(text, prior):
         for order in (members, members[::-1])
     )
     choice = DriverChoice("driver", choices, members, relation, inventory)
-    plan = replace(plan, text=text, choices=(choice, *plan.choices), evidence={})
+    plan = ScopedPlan(plan.text, book, plan.facts, (choice, *plan.choices), {}, text)
     # Never replace any dimension or source even when the previous reader
     # supported only part of the request. Preserve its evidence as well.
     old = partial._render(prior, ())
@@ -222,7 +327,8 @@ def _has_label(text):
             token.start()
             or len(token[0]) == 1
             or re.match(
-                r"(?: has| takes| gets| carries|:|,| =| with| is| [0-9])", text[token.end() :]
+                r"(?: has| takes| gets| carries|:|,| =| with| is| [0-9])",
+                text[token.end() :],
             )
         ):
             return True
@@ -242,7 +348,10 @@ def _resolve(text, proposals, two_gears):
             prior.book.withheld.update(ROLES)
             prior = replace(prior, choices=())
             prior.book.warnings.add(
-                (0, "Restate the two gear declarations and the drive relationship separately.")
+                (
+                    0,
+                    "Restate the two gear declarations and the drive relationship separately.",
+                )
             )
         return prior, None
 
@@ -251,7 +360,7 @@ def _show(plan, answers, proof, view):
     view = drive_review._clarify(plan, answers, view)
     if plan.choices and isinstance(choice := plan.choices[0], DriverChoice):
         if answers:
-            proof = choice.proof(plan.text, answers[0])
+            proof = choice.proof(plan.original, answers[0])
         else:
             if view["question"]:
                 view["question"]["support"] = choice.support
@@ -275,14 +384,48 @@ def review(text, proposals=None, *, two_gears=False):
 class Session(drive_review.Session):
     """A missing drive edge is answered with the exact driver identifier."""
 
+    def __init__(self, *, two_gears=False):
+        super().__init__(two_gears=two_gears)
+        self._completed = None
+
     def start(self, text, proposals=None):
-        self._pending = self._proof = None
+        self._pending = self._proof = self._completed = None
         if conversation._family(text) != FAMILY:
             return super().start(text, proposals)
         plan, self._proof = _resolve(text, proposals, self._two_gears)
         return self._publish(plan, (), partial._present(plan, ()))
 
     def _publish(self, plan, answers, view):
-        return partial.Session._publish(
-            self, plan, answers, _show(plan, answers, self._proof, view)
-        )
+        view = _show(plan, answers, self._proof, view)
+        if (
+            self._two_gears
+            and view.get("component_proof")
+            and not any(
+                view[k]
+                for k in ("open_fields", "waiting", "question", "warnings", "unresolved_sentences")
+            )
+        ):
+            # Never trust a client-modified worksheet when composing stages.
+            self._completed = copy.deepcopy(view)
+        return partial.Session._publish(self, plan, answers, view)
+
+    def stage(self, position):
+        """Project one complete, confirmed pair into a compound worksheet.
+
+        The caller supplies its position in power-flow order. Stage one
+        delivers to the common shaft. Stage two takes its input from it.
+        """
+        require(type(position) is int and position in (1, 2) and self._completed is not None)
+        proof = self._completed["component_proof"]
+        rows = _rows(self._completed)
+        gears = {}
+        for role in ROLES:
+            member = proof[role]
+            require(
+                (member["count"], member["sentence"])
+                == (rows[role]["suggestion"], rows[role]["sentence"])
+            )
+            gears[member["component"]] = int(member["count"])
+        dimensions = {k: r["suggestion"] for k, r in rows.items() if k not in ROLES}
+        shared = "driven" if position == 1 else "driver"
+        return dict(gears=gears, dimensions=dimensions, intermediate=proof[shared]["component"])

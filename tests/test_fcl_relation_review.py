@@ -154,3 +154,90 @@ class RelationshipTests(unittest.TestCase):
                 s.reply(good | corrupt)
             with self.assertRaises(ValueError):
                 s.reply(good)
+
+    def test_only_a_whole_single_stage_heading_disarms_scope_guard(self):
+        from formacad.fcl.spec import digest
+
+        for heading in (
+            "Design a single-stage spur transmission",
+            "A keyed transmission with one gear stage",
+            "One-stage transmission with keyed shafts",
+        ):
+            text = AMBIGUOUS.replace("Transmission.", heading + ".")
+            session = relation_review.Session(two_gears=True)
+            v = session.start(text)
+            self.assertEqual(v["revision"], digest(text))
+            self.assertEqual(v["sentences"][0]["quote"], heading)
+            after = session.reply(answer(v, "Blue"))
+            self.assertEqual(after["fit_check"]["feasible"], ["total", "per_side"])
+            p = after["component_proof"]["driver"]
+            self.assertEqual(p["name_start"], text.index("Blue"))
+            final = session.reply(answer(after, "total"))
+            self.assertFalse(final["open_fields"])
+        for extra in (
+            "with another stage",
+            "for a second stage",
+            "with two gear stages",
+            "and mount an idler",
+        ):
+            text = PAIR.replace("Transmission.", "Single-stage transmission " + extra + ".")
+            self.assertIsNone(preview(text)["question"])
+
+    def test_direction_is_a_reply_and_a_difference_stays_editable(self):
+        s = relation_review.Session(two_gears=True)
+        text = (
+            PAIR.replace(
+                "Face width equals shaft diameter",
+                "Face width shall be 0.75 mm below the shaft diameter",
+            )
+            + "Supply power to Coral."
+        )
+        v = s.start(text)
+        self.assertNotIn("driver", terms(v))
+        self.assertEqual(terms(v)["face"], "shaft-0.75")
+        self.assertIn("sentence 10", v["question"]["prompt"])
+        result = s.reply(answer(v, "Blue"))
+        self.assertEqual(terms(result)["driver"], "33")
+        self.assertEqual(result["component_proof"]["clarified_sentence"], 10)
+        self.assertEqual(result["component_proof"]["sources"], ["reply"])
+        self.assertEqual(rows(v)["face"], rows(result)["face"])
+
+    def test_dimension_qualifiers_never_use_a_shared_literal(self):
+        for phrase in ("Only Coral", "The first gear", "The driven gear"):
+            text = PAIR.replace("Key width twice the module", phrase + " has a key width of 4 mm")
+            self.assertIsNone(preview(text)["question"])
+
+    def test_compose_complete_pairs_from_immutable_session_evidence(self):
+        from formacad.fcl import compound
+
+        s = relation_review.Session(two_gears=True)
+        for text in (PAIR, AMBIGUOUS):
+            v = s.start(text)
+            with self.assertRaises(ValueError):
+                s.stage(1)
+            v = s.reply(answer(v, "Blue"))
+            if text == AMBIGUOUS:
+                with self.assertRaises(ValueError):
+                    s.stage(1)
+                v = s.reply(answer(v, "total"))
+            v["component_proof"]["driver"].clear()
+            rows(v)["face"]["suggestion"] = "18"
+            first = s.stage(1)
+            first["gears"].clear()
+            first = s.stage(1)
+            self.assertEqual(first["dimensions"]["face"], "shaft")
+            self.assertEqual(first["intermediate"], "Coral")
+            self.assertEqual(first["gears"], dict(Blue=33, Coral=24))
+        s.start(REQUEST.replace("Blue", "Pine").replace("Coral", "Lime"))
+        second = s.stage(2)
+        self.assertEqual(second["intermediate"], "Pine")
+        linked = compound.review([first, second], closed=True)
+        self.assertEqual(Fraction(linked["output_per_input_turn"]), Fraction(33, 24) ** 2)
+        self.assertEqual(linked["common_shaft"]["gears"], ["Coral", "Pine"])
+        s.start(PAIR + "Add an idler.")
+        with self.assertRaises(ValueError):
+            s.stage(1)
+        default = relation_review.Session()
+        default.start(REQUEST)
+        with self.assertRaises(ValueError):
+            default.stage(1)
