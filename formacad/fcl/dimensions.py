@@ -29,20 +29,22 @@ _AMOUNT = re.compile(
 )
 _COUNTS = {"flute": "flutes", "rib": "ribs", "band": "bands", "cycle": "bands"}
 _LABELS = {
-    "length": r"long|x length",
-    "width": r"wide|y width",
+    "length": r"long|x length|across x",
+    "width": r"wide|y width|across y",
     "thickness": r"thick",
     "diameter": r"diameter|dia|ø|⌀",
-    "depth": r"deep",
+    "depth": r"deep|cut down",
+    "floor": r"thick floor",
     "height": r"tall|high",
     "key": r"(?:square )?key width|wide keys?",
     "gap": r"(?:total|diametral|diametrical) (?:(?:fit|diametral) )?(?:clearance|gap)",
-    "face": r"hub face(?: width)?|axial width|face width",
+    "face": r"hub face(?: width)?|axial (?:face )?width|face width",
     "bore": r"bores?",
     "driver": r"driver|input(?: gear)?|driving(?: gear)?|pinion",
     "driven": r"driven(?: gear| one)?|output(?: gear)?|follower",
-    "twist": r"(?:total )?twist(?:ed|ing)?",
+    "twist": r"(?:total )?(?:twist(?:ed|ing)?|rotation)",
     "swell": r"swell",
+    "relief": r"(?:outward )?radial relief|ribs? (?:project|stand)s?",
     "shaft": r"diameter (?:of (?:both |the )?)?shafts?|shafts? (?:of |in )?diameter",
     "seat": r"diameter (?:of (?:both |the )?)?(?:bearing )?(?:journals?|seats?)",
     "lower": r"lower wall",
@@ -50,7 +52,7 @@ _LABELS = {
 }
 _UNSAFE = re.compile(
     r"\b(?:avoid|strike|scratch|ruled out|round(?:ed|ing) (?:up|down|to)|whichever|min|max|"
-    r"tentatively|around(?! (?:a|the) )|somewhere|pending|left open|needs? approval|tbd|"
+    r"tentatively|around(?! (?:a|the) )|options?|somewhere|pending|left open|needs? approval|tbd|"
     r"at (?:most|least)|from below|per (?:side|flank|tooth)|each side|per gear|"
     r"normal to|clockwise|cw|inner diameter|inside diameter|over (?:the )?(?:ribs|flutes)|"
     r"peak to peak|inches|inch|thou|mils?|radius|radii)\b"
@@ -64,7 +66,10 @@ _ARITH = re.compile(
     re.I,
 )
 _SCOPE = re.compile(
-    r"\b(?:" + UNSUPPORTED + r"|slots?|through|off.centre|off.center|chamfer\w*|fillets?)\b", re.I
+    r"\b(?:"
+    + UNSUPPORTED
+    + r"|slots?|cut through|through cut|off.centre|off.center|chamfer\w*|fillets?)\b",
+    re.I,
 )
 
 
@@ -101,6 +106,100 @@ def _names(family, s):
 def _words(q):
     s = relations._plain(q)
     return " ".join(re.sub(r"[:,=]", " ", s).split())
+
+
+# Additional semantic cues only *withdraw* observations. In particular a
+# center distance, an edge margin or a ratio constrains more than one field
+# and cannot be safely interpreted as one of the nominal FCL inputs.
+def _indirect(family, q):
+    if family in ("gears", "transmission"):
+        if re.search(r"\b(?:ratio|rpm|revolutions?|turns|speed)\b", q, re.I):
+            return {"driver", "driven"}
+        if re.search(r"\b(?:cent(?:er|re)s?|axes|spacing|apart)\b", q, re.I) and re.search(
+            r"\d", q
+        ):
+            return {"driver", "driven", "module"}
+    if (
+        family == "plate"
+        and re.search(r"\b(?:margin|edge distance|metal|material|stock|web)\b", q, re.I)
+        and re.search(r"\b(?:around|sides?|edges?|remaining|left|either)\b", q, re.I)
+    ):
+        return {"diameter", "width", "length"}
+
+
+def _scope(family, q):
+    # Include weak ownership cues for blocking only. A mention, such as a
+    # shaft without an axis, is not proof of any particular diameter.
+    named = {k for _, _, k in _names(family, _words(q))}
+    weak = dict(
+        seat="journals?|seats?",
+        mouth="mouth|rim|lip",
+        gap="clearance|gap|keyways?",
+        twist="rotation|twist",
+        relief="proud|project|projection|outward",
+        diameter="diameter|across",
+        depth="down|deep",
+        upper="rim|lip",
+        lower="bottom",
+    )
+    return named | {
+        k
+        for k in FIELDS[family]
+        if re.search(r"\b(?:" + k + "s?|" + weak.get(k, k) + r")\b", q, re.I)
+    }
+
+
+def _context(family, text, whole):
+    """Attach explicit measurement bases to local labels in a list."""
+    s = _words(text)
+    if family in ("vase", "ornament"):
+        # A list of profile diameters may put each station after its value.
+        if re.search(r"\b(?:mean |outside |outer )?diameters?\b", whole, re.I):
+            s = re.sub(
+                r"\b(?:at|for) (?:the )?(foot|waist|shoulder|mouth|rim)\b(?! diameter)",
+                r"\1 diameter",
+                s,
+            )
+            s = re.sub(
+                r"\b(foot|waist|shoulder|mouth|rim) (" + NUM + r" (?:mm|cm)) in diameter\b",
+                r"\1 diameter \2",
+                s,
+            )
+        s = re.sub(r"\b(?:axial|interlaced|interlacing) (?=(?:bands|ribs)\b)", "", s)
+        s = re.sub(
+            r"\b(?:before (?:ribbing|fluting)|(?:viewed |seen )?from above|under the ribs)\b", "", s
+        )
+        s = re.sub(
+            r"\b(?:before adding (?:the )?(?:ribs|flutes)|counterclockwise (?=twist))", "", s
+        )
+    if family in ("transmission", "gears", "spindle"):
+        s = re.sub(
+            r"\b(shafts?|journals?|seats?|bores?|hub) (?:has|have) (?:an? )?((?:outside )?diameter)\b",
+            r"\1 \2",
+            s,
+        )
+        s = re.sub(
+            r"\b(shafts?|journals?|seats?|bores?) (?:are|is) ("
+            + NUM
+            + r" (?:mm|cm)) in diameter\b",
+            r"\1 diameter \2",
+            s,
+        )
+        s = re.sub(r"\b(?:under the hub|in the transmission)\b", "", s)
+        s = re.sub(
+            r"\b(shafts?|journals?|seats?|bores?) of (" + NUM + r" (?:mm|cm)) diameter\b",
+            r"\1 diameter \2",
+            s,
+        )
+        s = re.sub(r"\b(?:square )?keys? (" + NUM + r" (?:mm|cm)) wide\b", r"key width \1", s)
+        s = re.sub(r"\b(total (?:gap|clearance)) on (?:the )?diameters\b", r"\1", s)
+        s = re.sub(r"\b(total backlash) measured (?:along|around) the pitch circle\b", r"\1", s)
+        s = re.sub(r"\b(module) for (?:both|each) (?:spur )?gears?\b", r"\1", s)
+    if family == "plate":
+        s = re.sub(
+            r"\bdiameter of (?:the )?(?:circular|round) (pocket|recess)\b", r"\1 diameter", s
+        )
+    return " ".join(s.split())
 
 
 def _adjacent(s, names, m):
@@ -142,6 +241,18 @@ def _equation(family, q):
         q = re.sub(
             r"\b(foot|waist|shoulder|mouth|rim)\b(?! diameter)", r"\1 diameter", q, flags=re.I
         )
+    q = re.sub(
+        r"\bface width of (?:both|each) (?:gears?|wheels?)\b", "gear face width", q, flags=re.I
+    )
+    q = re.sub(r"\b(axial )?face width of the hub\b", "hub face width", q, flags=re.I)
+    q = re.sub(r"\bhub's axial face width\b", "hub face width", q, flags=re.I)
+    if family in ("gears", "transmission"):
+        q = re.sub(r"\bgear face\b(?! width)", "gear face width", q, flags=re.I)
+        if re.search(r"\bin diameter than\b", q, re.I):
+            q = re.sub(r"\b(shaft|bore)\b(?! diameter)", r"\1 diameter", q, flags=re.I)
+    if family == "plate":
+        q = re.sub(r"\b(length along x|width along y)\b", lambda m: m[1].split()[0], q, flags=re.I)
+        q = re.sub(r"^take the cut down to ", "pocket depth is ", q, flags=re.I)
     if "key" in FIELDS[family]:
         q = re.sub(r"\b(?:square )?key width\b", "square key side", q, flags=re.I)
     return eq.read_equation(family, q)
@@ -177,16 +288,24 @@ class Ledger:
     def scan(self, span):
         f, q = self.family, span.quote
         require(len(q) <= 768)
-        named = {k for _, _, k in _names(f, _words(q))}
-        # A part noun alone cannot license a diameter. It can still
-        # identify the scope of a retraction or an unparsed comparison.
-        named.update(k for k in FIELDS[f] if re.search(r"\b" + k + r"s?\b", q, re.I))
+        named = _scope(f, q)
+        if re.search(r"\d,\d|\d\s*[x×]\s*\d", q, re.I):
+            self.block(span, "ambiguous number or dimension list", named)
+            return
+        if q.count("=") > 1 and any(p.quote.count("=") > 1 for p in pieces(span)):
+            self.block(span, "chained assignment", named)
+            return
         if _qualified(q):
             # A bare retraction or a redefinition of terms has no reliable scope.
             global_scope = re.search(
-                r"\b(?:term|word|alias|means|refers? to|all|everything|entire)\b", q, re.I
+                r"\b(?:term|word|alias|means|refers? to|last|previous|preceding|all|everything|entire)\b",
+                q,
+                re.I,
             )
             self.block(span, "qualified statement", set() if global_scope else named)
+            return
+        if linked := _indirect(f, q):
+            self.block(span, "unverified derived requirement", linked | named)
             return
         if f == "plate" and re.search(
             r"\b(?:(?:plate|stock|blank|slab|outside|outer) diameter|diameter of (?:the )?(?:plate|stock|blank|slab)|tools?|cutter\w*|end ?mills?|drills?|holes?|fasteners?|boss(?:es)?)\b",
@@ -195,6 +314,25 @@ class Ledger:
         ):
             self.block(span, "uncertain pocket owner", named | {"diameter"})
             return
+        # "Bore and keyway" can name two consumers of one explicit
+        # clearance, not two independent coordinate clauses.
+        if (
+            f in ("spindle", "transmission")
+            and re.search(r"\b(?:gap|clearance)\b", q, re.I)
+            and re.search(r"\bkeyways?\b", q, re.I)
+        ):
+            amounts = list(_AMOUNT.finditer(_words(q)))
+            if (
+                len(amounts) == 1
+                and eq._explicit_gap(q)
+                and "diameter" in q.lower()
+                and not _ARITH.search(q)
+                and not eq._CUE.search(re.sub(r"\b(?:the )?same total\b", "total", q, flags=re.I))
+            ):
+                n, unit = amounts[0].groups()
+                if unit in LENGTH_UNITS and not named - {"gap", "key"}:
+                    self.add("gap", decimal(Fraction(n) * LENGTH_UNITS[unit]), span.index)
+                    return
         if edge := _equation(f, q):
             self.add(edge.target, edge.binding, span.index)
             return
@@ -215,16 +353,45 @@ class Ledger:
             if edge := _equation(f, text):
                 edges.append(edge)
                 continue
-            s = _words(text)
+            s = _context(f, text, q)
             names = _names(f, s)
             amounts = list(_AMOUNT.finditer(s))
             single = eq._literal(f, text)
             if single:
                 literals.append(single)
                 continue
-            if _ARITH.search(text) or eq._CUE.search(text.replace("=", " ")):
+            if (
+                f == "vase"
+                and len(amounts) == 2
+                and re.fullmatch(
+                    r"(?:taper (?:the )?)?(?:radial )?wall(?: thickness)?(?: radially)? from "
+                    + NUM
+                    + r" (?:mm|cm) at (?:the )?(?:(?:inner|cavity) )?(?:floor|bottom|base) to "
+                    + NUM
+                    + r" (?:mm|cm) at (?:the )?(?:lip|rim|mouth|top)",
+                    s,
+                )
+            ):
+                for k, amount in zip(("lower", "upper"), amounts, strict=True):
+                    n, unit = amount.groups()
+                    literals.append((k, decimal(Fraction(n) * LENGTH_UNITS[unit])))
+                continue
+            if (
+                _ARITH.search(text)
+                or eq._CUE.search(s)
+                or re.search(r"\d", _AMOUNT.sub("", s))
+                and amounts
+            ):
                 self.block(span, "unparsed comparison", named)
                 return
+            if (
+                f in ("gears", "transmission")
+                and len(amounts) == 1
+                and amounts[0].groups()[0] == "20"
+                and amounts[0].groups()[1] in ("degree", "degrees", "°", "deg")
+                and "pressure angle" in s
+            ):
+                continue
             fallback = [r for r in prior if p.start <= r["absolute"] < p.end]
             if (
                 len(amounts) > 1
@@ -232,7 +399,7 @@ class Ledger:
                 and len({k for _, _, k in names}) < 2
             ):
                 unbound.append(text)
-                unparsed.update(k for _, _, k in names)
+                unparsed.update(_scope(f, text))
                 continue
             for m in amounts:
                 candidates = set(_literal_candidates(s, m, names))
@@ -248,10 +415,10 @@ class Ledger:
                     literals.append((item["field"], item["suggestion"]))
                 else:
                     unbound.append(text)
-                    unparsed.update(k for _, _, k in names)
+                    unparsed.update(_scope(f, text))
             if not amounts and re.search(r"\d|=", text):
                 unbound.append(text)
-                unparsed.update(k for _, _, k in names)
+                unparsed.update(_scope(f, text))
             if not amounts and eq._REMAINDER.search(text) and edges:
                 unbound.append(text)
         if edges and unbound:
@@ -265,6 +432,9 @@ class Ledger:
             self.unexplained.add(span.index)
             # Never let a recognised assignment win against a different
             # unparsed claim on the same measurement.
+            for fragment in unbound:
+                if not _scope(f, fragment):
+                    unparsed.update(named or FIELDS[f])
             self.withheld.update(unparsed)
 
 

@@ -181,3 +181,48 @@ class TestScoring(unittest.TestCase):
         self.assertEqual(score([r])["dimensions"]["controls"]["target_suggested"], 0)
         with self.assertRaises(ValueError):
             score([r, r])
+
+
+class TestContext(unittest.TestCase):
+    def test_partial_and_retracted(self):
+        for suffix in (
+            "Depth 4 mm and 7 mm.",
+            "Depth 1,5 mm.",
+            "Depth 2 or 3 mm.",
+            "Depth 8 mm. The previous number might be the remaining stock.",
+            "Depth 4 mm. Depth 2 x 3 mm.",
+        ):
+            with self.subTest(suffix):
+                r = review(
+                    HEADER
+                    + "Plate length 100 mm. "
+                    + CHAIN.split(" and pocket depth")[0]
+                    + ". "
+                    + suffix
+                )
+                self.assertNotIn("depth", fields(r))
+                self.assertIsNone(r["question"])
+
+    def test_diameter_per_part(self):
+        text = "Two spur gears. Each shaft has a diameter of 8 mm. Face width = shaft diameter. Shaft diameter 9 mm. Module 1.25 mm."
+        r = review(text)
+        self.assertEqual(fields(r), {"module": "1.25"})
+
+    def test_derived_constraint(self):
+        r = review(
+            "Spur gears. Driver 23 teeth. Driven 33 teeth. Module 2 mm. Hold the axes 58 mm apart. Gear face width 14 mm."
+        )
+        self.assertEqual(fields(r), {"face": "14"})
+        self.assertIsNone(r["question"])
+
+    def test_taper(self):
+        text = (
+            "Vase. Taper the wall from 0.4 cm at the base to 3 mm at the rim. Floor thickness 8 mm."
+        )
+        self.assertEqual(fields(review(text)), dict(lower="4", upper="3", floor="8"))
+
+    def test_two_clearances(self):
+        r = review(
+            "Keyed spindle. Total gap 0.1 mm at bore and 0.14 mm total across the keyway. Shaft diameter 32 mm."
+        )
+        self.assertEqual(fields(r), dict(shaft="32"))
