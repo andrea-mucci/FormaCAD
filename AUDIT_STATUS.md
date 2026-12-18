@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.35 project follow-up
+
+**F-02 and F-10 remain open.** The [mesh clarification study](FCL35.md) completed 1/20 unseen synthetic designs versus 0/20 previously, with caller-confirmed scope and simulated answers. Both readers held 16/16 controls. The new reader completed 11/20 development designs after inspection. The transfer criterion failed. Four structured assemblies passed 2,032 sampled profile checks across direct and STEP geometry. All 32 injected faults were detected. These checks cover known fixtures and sampled poses. Human generalization, continuous motion safety and automatic edits remain unverified. These are project measurements. Claude has not reassessed them.
+
 ## FCL/0.34 project follow-up
 
 **F-02 and F-10 remain open.** The [relationship study](FCL34.md) completed 4/16 unseen synthetic requests with simulated replies versus 0/16 previously. All four combined fit and direction cases remained unresolved. Both readers held 15/16 controls, with one family-routing failure. The structured two-stage check verified 96/96 paths, rejected 48/48 inconsistent shared dimensions and passed four static fixtures through STEP. This does not establish human language coverage, motion safety or automatic edit reliability. There were no independent human returns. Claude has not reassessed these project measurements.

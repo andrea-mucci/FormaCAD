@@ -1,10 +1,68 @@
 # FormaCAD language interface
 
-[FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Confirm the mesh in FCL/0.35
+
+Use this experimental worksheet for one external spur pair with keyed shafts. Set `two_gears=True` only if you know the assembly contains exactly two gears with opposite roles. An existing direction proof or supported question takes precedence. For a previously unresolved relationship the worksheet may ask whether a **specific sentence** concerns just these two gears in mesh, leaving the input undecided. The question includes the complete sentence, both names, counts and source offsets. A heading can be the focus when the relationship is absent. In that case the user supplies the mesh assumption.
+
+Show the evidence before requesting confirmation. Send the string `"revise"` if another requirement is present or if either participant is wrong. That closes the question and leaves both roles unassigned. Restart from corrected text. To confirm, send the cited sentence number, both exact identifiers in either order and `meaning="mesh_only"`. The later driver answer supplies direction independently. Each token is good for a single attempt. An unsupported input, a failed check or an unresolved worksheet requires manual review.
+
+If a review stalls without a question, `formacad.fcl.restatement.guide(text, two_gears=True)` can point to one unverified scope, gear declaration or relationship. It returns an open-ended request to revise the original text, or `None` if it cannot isolate a clause. It never accepts a reply or rewrites dimensions. Use `formacad.fcl.restatement.compare(original, revised, two_gears=True)` before restarting. This recomputes both worksheets and requires that only the highlighted sentence changed. It withholds the new preview if any settled row changes. Check the original and revised clauses manually even when the fields agree. An unsupported requirement may have no field.
+
+This offline example simulates three replies. In an application wait for the user at each step. The example uses original request text for citations and exact decimal strings for quantities.
+
+```python
+from formacad.fcl.mesh_review import Session
+
+def reply(session, view, value):
+    q = view["question"]
+    return session.reply(dict(
+        token=q["token"], field=q["field"], revision=view["revision"], value=value
+    ))
+
+session = Session(two_gears=True)
+view = session.start(
+    "Transmission. Gear Elm has 20 teeth. Gear Ash has 30 teeth. "
+    "Elm and Ash must engage directly. Module 2 mm. Shaft diameter 14 mm. "
+    "Key width twice the module. Face width equals shaft diameter. "
+    "Fit gap 0.08 mm. Backlash equals total clearance plus 0.14 mm."
+)
+q = view["question"]
+assert q["kind"] == "evidence"
+print(q["prompt"], q["clause"]["quote"], q["participants"])
+view = reply(session, view, dict(
+    sentence=4, participants=["Elm", "Ash"], meaning="mesh_only"
+))
+assert view["question"]["field"] == "driver"
+view = reply(session, view, "Elm")
+assert view["question"]["field"] == "gap"
+view = reply(session, view, "total")
+assert not view["open_fields"] and not view["approved"]
+stage = session.stage(1)
+assert stage["intermediate"] == "Ash"
+assert stage["dimensions"]["backlash"] == "gap+0.14"
+```
+
+For two completed stages in known power-flow order, the caller must confirm a common keyed shaft, supply the second stage and choose the axial face separation. The following optional CAD operation uses the same stage format as [the static example](#clarify-a-relationship-in-fcl034). It inspects 127 sampled poses per representation and one moved solid pose. It may raise `ValueError` on incomplete, inconsistent or unsupported geometry. It never approves a design for manufacture.
+
+```python
+from formacad.fcl.kernel import compound_motion
+
+second = dict(
+    gears={"Birch": 24, "Oak": 33},
+    dimensions=dict(module="2.25", shaft="14", key="4", face="15",
+                    gap="0.125", backlash="gap*2"),
+    intermediate="Birch",
+)
+receipt = compound_motion.check([stage, second], closed=True, separation_mm="2.5")
+assert receipt["output_per_input_turn"] == "16/33"
+print(receipt["step"]["min_sampled_tooth_gaps_mm"])
+```
 
 ## Clarify a relationship in FCL/0.34
 

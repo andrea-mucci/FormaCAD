@@ -1,5 +1,7 @@
 # FormaCAD
 
+**[FCL/0.35 results](FCL35.md)** · [Try mesh confirmation and coupled assembly checks](FCL.md#confirm-the-mesh-in-fcl035)
+
 **[FCL/0.34 results](FCL34.md)** · [Try relationship clarification and a two-stage assembly](FCL.md#clarify-a-relationship-in-fcl034)
 
 With simulated replies, the experimental worksheet completed 4/16 unseen synthetic requests, up from 0/16. All four requests combining ambiguous fit and direction remained open. With the two stages supplied, all 96 assignment paths passed, and four static assemblies passed direct and reopened STEP checks. The supervised default stays at 0.20.
