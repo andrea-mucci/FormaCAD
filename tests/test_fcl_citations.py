@@ -230,3 +230,27 @@ class CitationTest(unittest.TestCase):
         self.assertFalse(cited_math.non_nominal("A vase for a prototype"))
         self.assertTrue(cited_math.non_nominal("A vase for a prototype with height pending"))
         self.assertTrue(cited_math.non_nominal("Prototype height 145 mm"))
+
+    def test_lazy_channels(self):
+        requests = []
+
+        def empty(name):
+            requests.append(name)
+            return "[]"
+
+        view, channels = cited_review.staged(TOY, empty)
+        self.assertFalse(view["approved"])
+        self.assertFalse(channels)
+        self.assertFalse(requests)
+        view, channels = cited_review.staged("Plate. Width 83 mm.", empty)
+        self.assertTrue(view["open_fields"])
+        self.assertEqual(channels, ("27", "12", "14"))
+        self.assertEqual(list(channels), requests)
+
+    def test_pair_exit(self):
+        t = TOY.replace("Length", "Longest edge")
+        rows = [["length", 2, "Longest edge 145 mm", "Longest edge", "", ""], *ROWS[1:]]
+        view, channels = cited_review.staged(t, lambda name: json.dumps(rows))
+        self.assertEqual(channels, ("27", "12"))
+        self.assertFalse(view["open_fields"])
+        self.assertFalse(view["approved"])

@@ -205,6 +205,27 @@ def review(text, outputs=None):
     return out
 
 
+def staged(text, read):
+    """Optional lazy replay. The caller binds read(model_id) to this request.
+
+    Return the review and the ordered channels actually read. Early exits can
+    miss a later disagreement, so this diagnostic is never an approval.
+    """
+
+    def covered(view):
+        return not (view["open_fields"] or view["question"] or view["unresolved_sentences"])
+
+    local = review(text)
+    if covered(local):
+        return local, ()
+    answers = {name: read(name) for name in ("27", "12")}
+    pair = review(text, answers | {"14": "[]"})
+    if covered(pair):
+        return pair, tuple(answers)
+    answers["14"] = read("14")
+    return review(text, answers), tuple(answers)
+
+
 def run(lines):
     for line in lines:
         try:
