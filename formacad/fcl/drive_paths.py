@@ -98,7 +98,12 @@ def _connections(quote, pattern):
         for predicate, reverse in ((_FORWARD, False), (_REVERSE, True)):
             if predicate.fullmatch(frame):
                 return list(
-                    zip(ROLES, names[::-1] if reverse else names, ("flow", "flow"), strict=True)
+                    zip(
+                        ROLES,
+                        names[::-1] if reverse else names,
+                        ("flow", "flow"),
+                        strict=True,
+                    )
                 )
     try:
         direct = evidence._direction(text, pattern)
@@ -163,7 +168,9 @@ def _shared(span):
     ):
         text = f"{m[1]} equals {m[2]}"
     elif m := re.fullmatch(
-        rf"(?:the )?({axis}) (?:is )?({length}) (greater|less) than (?:the )?({axis})", text, re.I
+        rf"(?:the )?({axis}) (?:is )?({length}) (greater|less) than (?:the )?({axis})",
+        text,
+        re.I,
     ):
         op = "plus" if m[3].lower() == "greater" else "minus"
         text = f"{m[1]} equals {m[4]} {op} {m[2]}"
@@ -172,7 +179,51 @@ def _shared(span):
     return span
 
 
-def _verify(spans, declared, candidate):
+# Single-endpoint evidence needs a caller-supplied, closed two-gear
+# contract. A declaration gives no role. An explicit port or a direction
+# involving the unique mate can give one, independently of mention order.
+_MATE = re.compile(
+    r"\b(?:its (?:mate|partner)|the (?:other|mating|opposite) (?:gear|wheel|member))\b", re.I
+)
+_ENTRY = re.compile(
+    rf"(?:{_MEDIA} (?:enters|comes into) (?:the )?(?:pair|transmission|train|gearbox) (?:through|via|at) {_GEAR}|"
+    rf"(?:feed|send|route|supply|apply|deliver) (?:the )?{_MEDIA} (?:into|to) {_GEAR} from {_SOURCE}|"
+    rf"(?:couple|connect|attach) {_SOURCE} to (?:the shaft carrying )?{_GEAR}|"
+    rf"{_GEAR} (?:is )?(?:the )?(?:power |torque )?input)"
+)
+_EXIT = re.compile(
+    rf"(?:{_MEDIA} (?:leaves|exits) (?:the )?(?:pair|transmission|train|gearbox) (?:through|via|at) {_GEAR}|"
+    rf"(?:take|draw|collect) (?:the )?(?:output|output torque|output power|output motion) from {_GEAR}|"
+    rf"(?:couple|connect|attach) {_SINK} to (?:the shaft carrying )?{_GEAR}|"
+    rf"{_GEAR} (?:is )?(?:the )?(?:power |torque )?output)"
+)
+
+
+def _complete(quote, pattern, members):
+    text = evidence._normal(quote)
+    (name,) = pattern.findall(text)
+    mate = next(m.name for m in members if m.name != name)
+    # Only a complete, verified relation can resolve the mate. Never
+    # substitute general pronouns, an external object or an ordinal.
+    expanded, count = _MATE.subn(mate, text)
+    if count:
+        require(count == 1)
+        bindings = _connections(expanded, pattern)
+        return [(role, gear, "mate" if gear == mate else via) for role, gear, via in bindings]
+    frame = pattern.sub("@", text).lower().removeprefix("please ")
+    if _ENTRY.fullmatch(frame):
+        role, kind = "driver", "source"
+    elif _EXIT.fullmatch(frame):
+        role, kind = "driven", "load"
+    else:
+        frame = re.sub(r"\bmotor shaft$", "input shaft", frame)
+        frame = re.sub(r"\bload shaft$", "output shaft", frame)
+        role, kind = _endpoint(frame.removesuffix(" directly"))
+    other = "driven" if role == "driver" else "driver"
+    return [(role, name, kind), (other, mate, "complement")]
+
+
+def _verify(spans, declared, candidate, two_gears):
     members = candidate.driver, candidate.driven
     names = "|".join(re.escape(m.name) for m in members)
     pattern = re.compile(rf"\b(?:{names})\b")
@@ -180,7 +231,10 @@ def _verify(spans, declared, candidate):
     edges = []
     for i in candidate.flow:
         span = spans[i - 1]
-        bindings = _connections(span.quote, pattern)
+        if two_gears and len(candidate.flow) == 1 and len(pattern.findall(span.quote)) == 1:
+            bindings = _complete(span.quote, pattern, members)
+        else:
+            bindings = _connections(span.quote, pattern)
         roles = []
         for role, name, kind in bindings:
             edges.append(dict(role=role, component=name, via=kind, sentence=i))
@@ -191,14 +245,19 @@ def _verify(spans, declared, candidate):
     proof = evidence.verify(normalized, candidate)
     for role, member in zip(ROLES, members, strict=True):
         span = spans[member.sentence - 1]
-        for field, token in (("name_start", member.name), ("count_start", member.count)):
+        for field, token in (
+            ("name_start", member.name),
+            ("count_start", member.count),
+        ):
             proof[role][field] = (
                 span.start + re.search(rf"\b{re.escape(token)}\b", span.quote).start()
             )
+    if any(edge["via"] in ("mate", "complement") for edge in edges):
+        proof["assumption"] = "Caller confirmed exactly two gears with opposite roles"
     return proof | dict(connections=edges)
 
 
-def bind(text, proposals):
+def bind(text, proposals, *, two_gears=False):
     """Local search by default. In replay mode require the exact candidate."""
     spans = segment(text)
     declared = [_declaration(span) for span in spans]
@@ -215,7 +274,7 @@ def bind(text, proposals):
         if proposals is not None and candidate not in sources:
             continue
         try:
-            proof = _verify(spans, declared, candidate)
+            proof = _verify(spans, declared, candidate, two_gears)
             proof["sources"] = sources.get(candidate, ["rules"])
             clauses = [s if s.index in candidate.support() else _shared(s) for s in spans]
             plan = previous._bind(text, clauses, candidate, proof)

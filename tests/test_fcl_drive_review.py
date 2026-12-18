@@ -189,3 +189,80 @@ class GeometryQuestions(unittest.TestCase):
         result = s.reply(answer(v, "total"))
         self.assertEqual(len(result["component_proof"]["connections"]), 2)
         self.assertEqual(result["open_fields"], [])
+
+
+class ClosedPairTests(unittest.TestCase):
+    def test_explicit_scope_is_required_and_reported(self):
+        for clause in (
+            "The output shaft carries Coral",
+            "The motor drives Blue",
+            "The mating gear is powered by Blue",
+            "Coral receives power from its mate",
+            "Blue drives the other gear",
+        ):
+            with self.subTest(clause):
+                text = connect(clause)
+                self.assertNotIn("component_proof", drive_review.review(text))
+                v = drive_review.review(text, two_gears=True)
+                self.assertEqual(terms(v)["driver"], "33")
+                self.assertEqual(terms(v)["driven"], "24")
+                proof = v["component_proof"]
+                self.assertIn("assumption", proof)
+                self.assertEqual(proof["flow"], [10])
+                self.assertEqual(len(proof["connections"]), 2)
+                self.assertTrue(
+                    any(c["via"] in {"mate", "complement"} for c in proof["connections"])
+                )
+                self.assertFalse(v["approved"])
+        with self.assertRaises(ValueError):
+            drive_review.Session(two_gears=1)
+
+    def test_pair_is_not_direction(self):
+        for frame in (
+            "Blue meshes with its mate",
+            "Blue is adjacent to the input shaft",
+            "Blue drives the other gear only in reverse",
+            "The motor might drive Blue",
+            "The motor drives Blue. There is also a third wheel",
+            "Blue drives the other gear. The load turns Blue",
+            "Blue drives the other gear. The input is Coral",
+            "The output shaft carries Coral or a spare",
+            "Blue is driven by another gear",
+        ):
+            with self.subTest(frame):
+                view = drive_review.review(connect(frame), two_gears=True)
+                self.assertNotIn("component_proof", view)
+                self.assertTrue({"driver", "driven"}.isdisjoint(terms(view)))
+
+    def test_packet_cannot_supply_a_direction_or_the_assumption(self):
+        text = connect("The motor turns Blue")
+        correct, reversed_pair = json.dumps([A, B, [10]]), json.dumps([B, A, [10]])
+        self.assertNotIn("component_proof", drive_review.review(text, {"14": correct}))
+        self.assertNotIn(
+            "component_proof", drive_review.review(text, {"14": reversed_pair}, two_gears=True)
+        )
+        s = drive_review.Session(two_gears=True)
+        initial = s.start(
+            text.replace("Total clearance 0.08 mm", "Fit gap 0.12 mm"), {"12": correct}
+        )
+        self.assertEqual(initial["component_proof"]["sources"], ["12"])
+        final = s.reply(answer(initial, "total"))
+        self.assertEqual(initial["component_proof"], final["component_proof"])
+        self.assertEqual(final["open_fields"], [])
+
+    def test_scorer_reports_the_assumption_separately(self):
+        from formacad.eval import fcl_drive_review as scorer
+
+        a = dict(
+            text=connect("The motor drives Blue"),
+            line="transmission module=2 driver=33 driven=24 face=shaft shaft=14 key=module*2 gap=0.08 backlash=gap+0.14",
+            refs=dict(module=2, driver=9, driven=8, face=7, shaft=3, key=4, gap=5, backlash=6),
+        )
+        b = dict(
+            text=connect("The motor drives Coral"),
+            line=a["line"].replace("33 driven=24", "24 driven=33"),
+            refs=a["refs"] | dict(driver=8, driven=9),
+        )
+        result = scorer.score([json.dumps(dict(a=a, b=b))], two_gears=True)
+        self.assertEqual(result["0.33"]["explicit"]["clear_both"], 0)
+        self.assertEqual(result["0.33-pair"]["explicit"]["clear_both"], 1)

@@ -13,6 +13,7 @@ wrong_fields counts incorrect initial suggestions (once per field per
 request, including any gap or dependent leak) plus endpoint errors.
 """
 
+import argparse
 import json
 import sys
 from collections import Counter
@@ -39,7 +40,7 @@ def _start(arm, text):
     if arm == "0.32":
         session = component_proposals.Session()
         return session, session.start(text, local=True)
-    session = drive_review.Session()
+    session = drive_review.Session(two_gears=arm == "0.33-pair")
     return session, session.start(text)
 
 
@@ -71,7 +72,13 @@ def _compare(view, row, values):
 
 def _explicit(arm, pair, programs):
     stats = Counter(
-        cases=2, pairs=1, failed=0, roles=0, clear=0, wrong_role_fields=0, wrong_fields=0
+        cases=2,
+        pairs=1,
+        failed=0,
+        roles=0,
+        clear=0,
+        wrong_role_fields=0,
+        wrong_fields=0,
     )
     for row, values in zip((pair["a"], pair["b"]), programs, strict=True):
         try:
@@ -199,10 +206,12 @@ def _fit(arm, row, feasible, known):
     return stats
 
 
-def score(lines):
+def score(lines, *, two_gears=False):
+    require(type(two_gears) is bool)
+    arms = (*ARMS, "0.33-pair") if two_gears else ARMS
     totals = {
         arm: dict(explicit=Counter(), controls=Counter(), fit={k: Counter() for k in GROUPS})
-        for arm in ARMS
+        for arm in arms
     }
     seen = set()
     for raw in lines:
@@ -211,7 +220,7 @@ def score(lines):
         require(type(data) is dict)
         if data.keys() == {"a", "b"}:
             programs = fcl_direction._validate(data, seen)
-            for arm in ARMS:
+            for arm in arms:
                 totals[arm]["explicit"].update(_explicit(arm, data, programs))
             continue
         if data.keys() == {"fit"}:
@@ -225,7 +234,7 @@ def score(lines):
             segment(row["text"])
         require(row["text"] not in seen)
         seen.add(row["text"])
-        for arm in ARMS:
+        for arm in arms:
             if "fit" in data:
                 totals[arm]["fit"][group].update(_fit(arm, row, feasible, known))
             else:
@@ -235,7 +244,18 @@ def score(lines):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--two-gears",
+        action="store_true",
+        help="add a separate arm with the supplied two-gear scope",
+    )
     try:
-        print(json.dumps(score(sys.stdin), sort_keys=True))
+        print(
+            json.dumps(
+                score(sys.stdin, two_gears=parser.parse_args().two_gears),
+                sort_keys=True,
+            )
+        )
     except FAIL:
         sys.exit("Invalid drive review input. No partial score published.")

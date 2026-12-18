@@ -17,14 +17,14 @@ from .spec import FIELDS, Design, require
 from .transmission import FAMILY
 
 
-def _resolve(text, proposals):
+def _resolve(text, proposals, two_gears):
     # Reuse the frozen reader's guarded path, including packet validation.
     plan, proof = previous._resolve(text, proposals, proposals is None)
     if plan is not None:
         return plan, proof
     prior = partial._collect(text, None)
     try:
-        candidate, proof = drive_paths.bind(text, proposals)
+        candidate, proof = drive_paths.bind(text, proposals, two_gears=two_gears)
         before = partial._render(prior, ())
         after = partial._render(candidate, ())
         rows = _rows(after)
@@ -157,11 +157,12 @@ def _clarify(plan, answers, view):
     return view
 
 
-def review(text, proposals=None):
-    """Stateless preview. Use Session for one-use, revision-bound replies."""
+def review(text, proposals=None, *, two_gears=False):
+    """Set two_gears only for a confirmed, closed pair with opposite roles."""
+    require(type(two_gears) is bool)
     if conversation._family(text) != FAMILY:
         return partial.review(text)
-    plan, proof = _resolve(text, proposals)
+    plan, proof = _resolve(text, proposals, two_gears)
     view = _clarify(plan, (), partial._present(plan, ()))
     if proof:
         view["component_proof"] = proof
@@ -171,11 +172,16 @@ def review(text, proposals=None):
 class Session(partial.Session):
     """Use the same guarded release for the first turn and all later turns."""
 
+    def __init__(self, *, two_gears=False):
+        super().__init__()
+        require(type(two_gears) is bool)
+        self._two_gears = two_gears
+
     def start(self, text, proposals=None):
         self._pending = self._proof = None
         if conversation._family(text) != FAMILY:
             return super().start(text)
-        plan, self._proof = _resolve(text, proposals)
+        plan, self._proof = _resolve(text, proposals, self._two_gears)
         return self._publish(plan, (), partial._present(plan, ()))
 
     def _publish(self, plan, answers, view):
