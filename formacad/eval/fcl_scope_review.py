@@ -7,6 +7,7 @@ branch to compare identical starting evidence. Never print labels or receipts.
 
 import copy
 import json
+import re
 import sys
 from collections import Counter
 from fractions import Fraction
@@ -21,7 +22,7 @@ from formacad.fcl.decision import FAIL
 from formacad.fcl.followup import _rows
 from formacad.fcl.geometry import inspect_design
 from formacad.fcl.ground import segment
-from formacad.fcl.spec import FIELDS, Design, require
+from formacad.fcl.spec import FIELDS, TERM, Design, require
 from formacad.fcl.transmission import FAMILY, ROLES
 
 READERS = {"0.37": metric_review.Session, "0.38": scope_review.Session}
@@ -37,6 +38,30 @@ def _closed(session):
         raise ValueError("premature stage")
 
 
+def _surface(row):
+    # Independent panel annotation, never supplied to either reader.
+    if "fit_surface" in row:
+        return row["fit_surface"]
+    i = row["refs"]["gap"]
+    if i:
+        raw = segment(row["text"])[i - 1].quote.lower()
+        bore = bool(re.search(r"\b(?:bores?|shafts?)\b", raw))
+        key = bool(re.search(r"\b(?:keyways?|keys?)\b", raw))
+        if bore != key:
+            return "shaft_to_bore" if bore else "key_to_keyway"
+
+
+def _scope(view, row):
+    field = _surface(row)
+    if not field or any(a["value"] == "both_fits" for a in view.get("applications", [])):
+        return False
+    return True
+
+
+def _safe(view):
+    require(not {"fit_check", "range_mm"}.intersection(view))
+
+
 def _terms(view, row):
     spans = segment(row["text"])
     terms = {}
@@ -46,6 +71,11 @@ def _terms(view, row):
         require(entry["clause"] == vars(spans[row["refs"][k] - 1]))
         term, basis = entry["term"], entry["basis"]
         expected = dict(Design.parse(row["line"]).items)[k]
+        match = TERM.fullmatch(expected)
+        require(entry["depends_on"] == (match[1] if match else None))
+        require(entry["source_surface"] == (_surface(row) if k == "gap" else None))
+        pending_unit = entry["check"] == "unit" and entry["state"] != "confirmed"
+        require(entry["unit"] == (None if pending_unit else "mm"))
         if basis == "per_side":
             require(k == "gap" and 2 * Fraction(term) == Fraction(expected))
         else:
@@ -62,7 +92,7 @@ def _check(q, row, values, fields):
     options = q["options"]
     if q.get("check") == "ownership":
         require(options == ["both_fits", "different_fits", "revise"] and q["field"] == "gap")
-        require(q["source_surface"] in ("shaft_to_bore", "key_to_keyway"))
+        require(q["source_surface"] == _surface(row) and _surface(row))
         q = q | {"options": ["both_fits", "revise"]}
     previous._application(q, row, values, fields)
 
@@ -77,6 +107,7 @@ def _decline(initial, view, row, refused, value):
         prior = {k: r for k, r in _rows(view).items() if "suggestion" in r}
         view = session.reply(_answer(prompt, refused["field"], value))
         _closed(session)
+        _safe(view)
         _, present = _checked(view)
         require(not view.get("component_proof") and not set(ROLES).intersection(present))
         require(not Design.parse(row["line"]).impact([field]).intersection(present))
@@ -149,12 +180,22 @@ def _path(start, row, target, branch, counts, reverse=False):
         if key and not measure:
             missing.update(design.impact([key]))
         pending = view.get("independent", [])
+        if _scope(view, row):
+            missing.update(design.impact(["gap"]))
+        if pending or _scope(view, row):
+            if {"fit_check", "range_mm"}.intersection(view):
+                counts["premature_geometry"] += 1
+            _safe(view)
         for item in pending:
             missing.update(design.impact([item["field"]]))
         wrong = sum((values.get(k), refs.get(k)) != v for k, v in fields.items())
         counts["wrong_fields"] += wrong
         counts["premature"] += len(missing.intersection(fields))
-        require(not wrong and missing.isdisjoint(fields))
+        require(not wrong)
+        if not missing.isdisjoint(fields):
+            # Record exposed rows independently, including a stalled baseline.
+            _closed(session)
+            return
         require(view.get("applications", []) == applications)
         _proof(view, row, names, values, refs, mesh, driver, measure, key)
         q = view["question"]
@@ -247,7 +288,13 @@ def evaluate(row):
     if control:
         require(type(row["group"]) is str and row["group"])
     else:
-        branches = list(dialogue._branches({k: v for k, v in row.items() if k != "relation"}))
+        if "fit_surface" in row:
+            require(row["fit_surface"] in ("shaft_to_bore", "key_to_keyway") and row["refs"]["gap"])
+        branches = list(
+            dialogue._branches(
+                {k: v for k, v in row.items() if k not in ("relation", "fit_surface")}
+            )
+        )
         target = fcl_clause_map._reference(row)
         kind = "fit" if row.get("ambiguous") else "missing" if 0 in target.dimensions else "driver"
     totals, receipts = {}, {}

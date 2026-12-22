@@ -170,3 +170,63 @@ class ScopeReview(unittest.TestCase):
         self.assertEqual(v["unbound"][0]["term"], "0.08")
         self.assertNotIn("gap", terms(v))
         self.assertNotIn("backlash", terms(v))
+
+    def test_no_geometry_metadata_until_every_application_is_settled(self):
+        for value in ("revise", "different_fits", "both_fits"):
+            v = self.start(MULTI)
+            for view in (v, self.session.reply(choose(v, "gap", value))):
+                self.assertNotIn("fit_check", view)
+                self.assertNotIn("range_mm", view)
+        no_opt_in = scope_review.review(KNOWN)
+        self.assertNotIn("gap", terms(no_opt_in))
+        self.assertFalse(no_opt_in["question"])
+
+    def test_aliases_and_spacing_are_screened_on_original_evidence(self):
+        for q in (
+            "Both bores need total fit 0.08 mm",
+            "Both bores need total fit  allowance 0.08 mm",
+            "Both bores need total allowance 0.08 mm",
+            "Clearance on  the diameter 0.08 mm",
+        ):
+            with self.subTest(q):
+                v = self.start(TEXT.replace(GAP, q))
+                self.assertNotIn("gap", terms(v))
+                self.assertNotIn("backlash", terms(v))
+                if v["question"]:
+                    self.assertEqual(v["question"]["check"], "ownership")
+                    self.assertEqual(v["question"]["clause"]["quote"], q)
+
+    def test_no_component_count_or_pitch_distance_as_a_fit(self):
+        for raw in ("Module for 2 gears", "Module for 2 spur gears", "Module on 2 wheels"):
+            for fit in (FIT, GAP):
+                v = self.start(BARE.replace("Module 2", raw).replace(FIT, fit))
+                self.assertFalse(v["question"])
+                self.assertNotIn("module", terms(v))
+        for owner in ("shafts", "keys", "gear bores"):
+            v = self.start(TEXT.replace(GAP, f"Gap between the {owner} 0.08 mm"))
+            self.assertFalse(v["question"])
+            self.assertNotIn("gap", terms(v))
+
+    def test_positive_directed_difference_is_a_bore_observation_only(self):
+        for raw in (
+            "Each bore diameter must exceed its shaft diameter by 0.08 mm",
+            "Both shafts are 0.08 mm smaller than their gear bores",
+            "Make each bore diameter larger than its shaft diameter by 0.08 mm",
+            "The bore is 0.08 mm greater than the shaft",
+        ):
+            with self.subTest(raw):
+                v = self.start(TEXT.replace(GAP, raw))
+                self.assertEqual(entries(v)["gap"]["source_surface"], "shaft_to_bore")
+                self.assertEqual(v["question"]["basis"], "total")
+                self.assertNotIn("gap", terms(v))
+                w = self.session.reply(answer(v, "both_fits"))
+                self.assertEqual(terms(w)["gap"], "0.08")
+        for raw in (
+            "The shaft is 0.08 mm larger than the bore",
+            "The shaft is 0.08 mm smaller than the bore radially",
+            "Each bore is 0.08 mm smaller than its shaft",
+            "Make the bore larger than its shaft by 0.08 mm plus a shim",
+        ):
+            v = self.start(TEXT.replace(GAP, raw))
+            self.assertFalse(v["question"])
+            self.assertNotIn("gap", terms(v))

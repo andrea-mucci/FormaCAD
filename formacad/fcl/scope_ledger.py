@@ -8,12 +8,84 @@ from . import clause_recovery as recovery
 from . import dimensions, map_review, metric_review, pair_evidence, targeted_review, transmission
 from .decision import FAIL
 from .partial import _MEASURES
-from .spec import TERM, require
+from .spec import NUM, TERM, literal, require
 from .transmission import Assignment
 
 # These names identify interfaces, not the two gears' power-flow roles.
 BORE = "shaft_to_bore"
 KEY = "key_to_keyway"
+
+
+# Directed inequalities describe a positive difference of *diameters*.
+# Each expression must consume two typed operands and one offset. Do not
+# infer sign from geometric feasibility, or accept an absolute tolerance.
+_DET = r"(?:(?:the|both|each|every|each of the|its|their|a|corresponding|mating) ){0,2}"
+_BORE = rf"{_DET}(?:(?:gear )?bores?(?: diameters?)?|diameters? of {_DET}(?:gear )?bores?)"
+_SHAFT = rf"{_DET}(?:shafts?(?: diameters?| od)?|diameters? of {_DET}shafts?)"
+_OFFSET = rf"({NUM}) *mm"
+_BE = r"(?:(?:must|shall|should|will) )?(?:(?:be|is|are|to be) )?"
+_VERB = r"(?:(?:please )?(?:make|cut|size|machine|set) )?"
+
+
+def _comparisons(left, right, words):
+    frame = rf"{_VERB}{left} {_BE}"
+    relation = rf"(?:{words}) than {right}"
+    return (
+        re.compile(frame + rf"{_OFFSET} {relation}"),
+        re.compile(frame + rf"{relation} by {_OFFSET}"),
+    )
+
+
+_FORMS = (
+    *_comparisons(_BORE, _SHAFT, "larger|greater|bigger|wider"),
+    *_comparisons(_SHAFT, _BORE, "smaller|less|narrower"),
+    re.compile(
+        rf"{_VERB}{_BORE} (?:(?:must|shall|should|will|to) )?exceeds? {_SHAFT} by {_OFFSET}"
+    ),
+)
+
+
+def _difference(span):
+    raw = " ".join(span.quote.lower().split())
+    hits = {literal(m[1]) for frame in _FORMS if (m := frame.fullmatch(raw))}
+    if hits:
+        (value,) = hits
+        return recovery.Application("gap", value, "total", span.index)
+
+
+def interfaces(spans):
+    """Check original owners, including aliases normalized away by legacy readers."""
+    cleaned = [replace(s, quote=" ".join(s.quote.split())) for s in spans]
+    single = recovery.fit_questions(cleaned)
+    for span in cleaned:
+        raw = span.quote.lower()
+        # A number counting pieces cannot establish even a tentative module.
+        if re.search(r"\bmodule\b", raw):
+            require(
+                not re.search(
+                    r"\b\d+(?:\.\d+)?[- ]+(?:(?:keyed|external|spur|gear) )*(?:gears?|wheels?|members?|teeth|tooth)\b"
+                    r"|\bmodule (?:for|on|between|across|with) \d+\b",
+                    " ".join(raw.split()),
+                )
+            )
+        words = set(re.findall("[a-z]+", raw))
+        bore = bool(words & {"bore", "bores"})
+        shaft = bool(words & {"shaft", "shafts"})
+        key = bool(words & {"keyway", "keyways", "key", "keys"})
+        if "between" in words and words & {"gap", "clearance", "fit", "allowance"}:
+            # Distances between two shafts (or two keys) are not fit gaps.
+            surfaces = re.findall(r"\b(shafts?|bores?|keys?|keyways?)\b", raw)
+            require(len(surfaces) == 2 and "and" in words)
+            require(
+                {s.removesuffix("s") for s in surfaces} in ({"shaft", "bore"}, {"key", "keyway"})
+            )
+        if bore and shaft and not key:
+            single.add(span.index)
+        elif (bore or shaft) != key and re.search(
+            r"\b(?:allowance|(?:total|diametral) (?:running )?fit)\b", raw
+        ):
+            single.add(span.index)
+    return single
 
 
 def _surface(raw):
@@ -27,6 +99,17 @@ def _surface(raw):
 def _literal(span):
     # Hyphens internal to a compound noun are not the sign of a number.
     s = replace(span, quote=re.sub(r"(?<=[a-zA-Z])-(?=[a-zA-Z])", " ", span.quote))
+    if difference := _difference(span):
+        return difference, False
+    # In a closed pair a possessive can bind the two mating surfaces.
+    # Require exactly one of each and keep the original citation.
+    raw = s.quote.lower()
+    if re.search(r"\bbores?\b", raw) and re.search(r"\bshafts?\b", raw):
+        raw = re.sub(
+            r"\b(?:its|their|corresponding|mating) (?=(?:gear )?(?:bores?|shafts?)\b)", "the ", raw
+        )
+        raw = re.sub(r"\bfrom (?=(?:the )?(?:gear )?(?:bores?|shafts?)\b)", "to ", raw)
+        s = replace(s, quote=raw)
     try:
         reading = metric_review._reading(s)
         return reading, reading.field == "module"
@@ -133,6 +216,10 @@ def _affected(rows, pending):
 def withhold(view, pending):
     """Mask the proposed *shared* assignments including their downstream values."""
     out = copy.deepcopy(view)
+    # The legacy fit preview embeds computed bore and keyway sizes even
+    # while the inputs are pending. Withhold all private projections.
+    for key in ("fit_check", "range_mm"):
+        out.pop(key, None)
     blocked = _affected(out["fields"], pending)
     for i, row in enumerate(out["fields"]):
         if row["field"] in blocked:

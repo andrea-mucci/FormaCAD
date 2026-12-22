@@ -41,3 +41,12 @@ class Score(unittest.TestCase):
         control = json.dumps(dict(text=TEXT + " Add a shaft.", group="inventory"))
         with self.assertRaises(ValueError):
             fcl_scope_review.score([control, control])
+
+    def test_ownership_reference_independent_of_reader(self):
+        row = RECORD["row"] | {"text": KNOWN, "fit_surface": "shaft_to_bore"}
+        stats, _ = fcl_scope_review.evaluate(row)
+        self.assertEqual(stats["0.37"]["premature"], 4)
+        self.assertEqual(stats["0.38"]["premature"], 0)
+        self.assertEqual(stats["0.38"]["complete"], 1)
+        altered, _ = fcl_scope_review.evaluate(row | {"fit_surface": "key_to_keyway"})
+        self.assertEqual(altered["0.38"]["complete"], 0)

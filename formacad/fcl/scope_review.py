@@ -10,7 +10,7 @@ import json
 import re
 import secrets
 
-from . import clause_recovery, conversation, metric_review, partial, relation_review
+from . import conversation, metric_review, partial, relation_review
 from . import scope_ledger as ledger
 from . import targeted_review
 from .decision import FAIL
@@ -27,7 +27,7 @@ class Session(metric_review.Session):
 
     def start(self, text):
         self._reset()
-        if not self._closed or conversation._family(text) != FAMILY:
+        if conversation._family(text) != FAMILY:
             return super().start(text)
         spans = segment(text)
         before = self._inner.start(text)
@@ -36,9 +36,11 @@ class Session(metric_review.Session):
         if re.search(r"\d\s*in\b", text, re.I):
             return self._hold(before, "Supply the dimension explicitly in metric units.")
         try:
-            single = clause_recovery.fit_questions(spans)
+            single = ledger.interfaces(spans)
         except FAIL:
             return self._hold(before)
+        if not self._closed:
+            return self._hold(before) if single else self._publish(before)
         if not single and (before["question"] or before.get("component_proof")):
             return self._publish(before)
         try:
