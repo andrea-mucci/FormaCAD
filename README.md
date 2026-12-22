@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.38 results](FCL38.md)** · [Try independent measurement review](FCL.md#review-component-ownership-in-fcl038)
+
+The experimental reader keeps a quoted dimension separate from the decision to use it on another component. On a separate synthetic challenge it completed 4/12 gear designs after simulated clarification, up from 0/12. Eight still stalled. The supervised default stays at 0.20.
+
 **[FCL/0.37 results](FCL37.md)** · [Try targeted clarification](FCL.md#clarify-a-measurement-in-fcl037)
 
 On a separate synthetic test, the follow-up completed 5/12 gear designs after simulated clarification, compared with 2/12 for the primary reader and 1/12 for the earlier search. It preserved every initially shown dimension across those conversations. Seven designs still stalled. The supervised default stays at 0.20.

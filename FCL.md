@@ -1,10 +1,56 @@
 # FormaCAD language interface
 
-[FCL/0.37 targeted clarification](FCL37.md) · [FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.38 component ownership](FCL38.md) · [FCL/0.37 targeted clarification](FCL37.md) · [FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Review component ownership in FCL/0.38
+
+Use this [local experiment](FCL38.md) for a single pair of external spur gears on keyed shafts. Call it with `two_gears=True` only when that scope is known. The supervised default stays at 0.20.
+
+The `measurements` list keeps the quoted term, its original sentence and offsets, the stated basis and the interface that was actually described. Only read an applied dimension from a `fields` row with a `suggestion`. A linked expression can stay visible in the evidence while its result waits for an answer.
+
+```python
+from formacad.fcl import scope_review
+
+text = (
+    "Please model this transmission for our workshop. "
+    "Module 2. Shaft diameter 14 mm. Key width twice the module. "
+    "Each bore diameter must exceed its shaft diameter by 0.08 mm. "
+    "Backlash equals total clearance plus 0.14 mm. "
+    "Face width equals shaft diameter. Gear Coral has 24 teeth. "
+    "Gear Blue has 33 teeth. Bring Coral into mesh with Blue."
+)
+session = scope_review.Session(two_gears=True)
+view = session.start(text)
+
+def respond(view, q, value):
+    return session.reply(dict(revision=view["revision"], token=q["token"],
+                              field=q["field"], value=value))
+
+# This example records explicit choices. Show the full clauses to the user.
+questions = {q["field"]: q for q in view["independent"]}
+assert set(questions) == {"module", "gap"}
+assert questions["gap"]["source_surface"] == "shaft_to_bore"
+assert {"gap", "backlash", "module", "key"} <= set(view["open_fields"])
+view = respond(view, questions["gap"], "both_fits")
+assert "module" in view["open_fields"] and "gap" not in view["open_fields"]
+
+# All tokens have changed. Get the remaining question from the new view.
+view = respond(view, view["question"], "apply")
+q = view["question"]
+view = respond(view, q, dict(confirm_map=q["map_revision"], meaning="mesh_only",
+                             participants=["Blue", "Coral"], sentence=10))
+view = respond(view, view["question"], "Coral")
+assert not view["approved"] and not view["open_fields"]
+assert session.stage(1)["dimensions"]["backlash"] == "gap+0.14"
+```
+
+Use `different_fits` when the two interfaces need separate values. Use `revise` to decline an interpretation. Either choice blocks stage export. Other measurement questions can still be answered. Start a fresh session with a revised specification to replace a rejected requirement. The stage schema supports one shared fit, so two different clearances cannot be exported.
+
+The `question` member gives one suggested next turn. While `independent` is present, any entry in that list can be answered first. Use the latest revision, field and token together. Confirming a fit does not confirm the unit of another dimension, select a driver or resolve an unspecified total versus per-side basis. A completed stage is an advisory worksheet.
 
 ## Clarify a measurement in FCL/0.37
 
