@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.40 project follow-up
+
+**F-02 and F-10 remain open.** The [partial worksheet](FCL40.md) preserved 50/50 earlier assignments and cited 80 additional measurements on stalled requests. Both versions completed 7/40 on the fresh panels and 10/12 on a separate challenge. All 56 fresh controls stayed held. Public counterexamples exposed additional inventory, mounting and direction failures, now covered by regression tests. Supplying exact author rewrites recovered 28/33 stalls for both readers. Independent human effort and safe automatic editing remain unmeasured. This is a project assessment without a new external audit.
+
 ## FCL/0.39 project follow-up
 
 **F-02 and F-10 remain open.** [Local restatement](FCL39.md) recovered 2 of 27 earlier stalls on fresh synthetic requests. The primary comparison rose from 13/40 to 15/40 complete designs. Both readers missed one of 32 controls. After a stricter check of measurement sentences, the revised reader held 16/16 new hidden requirements against 10/16 previously. Both completed 11/12 valid challenge requests. Twenty-five primary requests stalled. The four independent human forms remain outstanding. This is a project assessment. Claude has not reassessed the findings.

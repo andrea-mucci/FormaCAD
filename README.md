@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.40 results](FCL40.md)** · [Try independent clause edits](FCL.md#recover-a-partial-design-in-fcl040)
+
+The experimental gear worksheet preserved all 50 previously visible dimensions on 33 stalled synthetic requests and identified 80 additional measurements. Both readers completed 7/40 fresh requests. The worksheet can help a reviewer isolate missing information. Complete-design accuracy did not improve. The supervised default stays at 0.20.
+
 **[FCL/0.39 results](FCL39.md)** · [Try a one-clause restatement](FCL.md#restate-one-clause-in-fcl039)
 
 On 40 fresh synthetic requests, the experimental reader recovered two more designs after simulated clarification, reaching 15/40. A subsequent measurement check held all 16 hidden requirements on a separate challenge, up from 10/16. Independent human evaluation is still pending. The supervised default stays at 0.20.

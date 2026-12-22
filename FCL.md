@@ -1,10 +1,51 @@
 # FormaCAD language interface
 
-[FCL/0.39 local restatement](FCL39.md) · [FCL/0.38 component ownership](FCL38.md) · [FCL/0.37 targeted clarification](FCL37.md) · [FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.40 partial worksheets](FCL40.md) · [FCL/0.39 local restatement](FCL39.md) · [FCL/0.38 component ownership](FCL38.md) · [FCL/0.37 targeted clarification](FCL37.md) · [FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Recover a partial design in FCL/0.40
+
+This [opt-in worksheet](FCL40.md) assumes one externally meshing pair of spur gears on keyed shafts. A stalled request can show a row per sentence. The worksheet records what each sentence says in isolation. Only the design fields carry applied values. A statement about a bore fit needs separate permission before it can apply to the keyway.
+
+```python
+from formacad.fcl import worksheet_review
+
+text = (
+    "Please model this transmission for our workshop. "
+    "Module 2 mm. Shaft diameter 14 mm. Key width like last time. "
+    "Both bores need total clearance 0.08 mm. "
+    "Backlash equals total clearance plus 0.14 mm. Face width equals shaft diameter. "
+    "Gear Coral has 24 teeth. Gear Blue has 33 teeth. Bridge these gears."
+)
+session = worksheet_review.Session(two_gears=True)
+view = session.start(text)
+
+def issues(view):
+    return [r["clause"]["index"] for r in view["worksheet"] if r["issue"]]
+
+assert issues(view) == [4, 10] and view["question"] is None
+assert view["worksheet"][4]["measurement"]["source_surface"] == "shaft_to_bore"
+assert "gap" in view["open_fields"]
+
+# The author explicitly supplies each replacement, without a final period.
+view = session.revise_clause(revision=view["revision"], sentence=10,
+                             quote="Bridge these gears",
+                             replacement="Bring Coral into mesh with Blue")
+assert issues(view) == [4] and view["question"] is None
+view = session.revise_clause(revision=view["revision"], sentence=4,
+                             quote="Key width like last time",
+                             replacement="Key width twice the module")
+assert view["question"]["check"] == "ownership"
+assert "driver" in view["open_fields"] and "gap" in view["open_fields"]
+assert not view["approved"]
+```
+
+Show the writer every flagged sentence. A replacement starts a fresh review and recalculates source offsets. Never silently simplify an unknown requirement. An incompatible edit, a mismatched quote or an expired revision closes the session. A failed joint check can still require a new specification even when every individual sentence is readable.
+
+The usual [confirmation protocol](#restate-one-clause-in-fcl039) follows a successful review. In 0.40, choosing `revise` on a restatement vetoes the current design but allows the reviewer to record the remaining independent statements. Use only the latest revision and token. A closed or incomplete design cannot supply a stage.
 
 ## Restate one clause in FCL/0.39
 
