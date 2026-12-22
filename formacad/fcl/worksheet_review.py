@@ -29,9 +29,12 @@ class Session(restatement_review.Session):
         ):
             return before
         spans = segment(text)
-        if any(requirement_sheet.mixed_owner(span) for span in spans):
+        if any(requirement_sheet.incompatible(span) for span in spans):
             self._clear()
-            before = self._reader._hold(before)
+            before = self._reader._hold(
+                before,
+                "Check the stage, shaft arrangement, fit surfaces and direction before proceeding.",
+            )
             for key in ("measurements", "independent", "restatement_questions"):
                 before.pop(key, None)
         elif (
@@ -61,7 +64,10 @@ class Session(restatement_review.Session):
                 if row.issue:
                     unresolved.add(row.span.index)
                     held["warnings"].append(
-                        dict(sentence=row.span.index, reason="Review this clause separately.")
+                        dict(
+                            sentence=row.span.index,
+                            reason="Review this clause separately.",
+                        )
                     )
             held["unresolved_sentences"] = sorted(unresolved)
             # Re-entering the same text must not revive an old edit (A → B → A).

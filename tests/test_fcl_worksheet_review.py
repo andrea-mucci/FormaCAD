@@ -52,7 +52,8 @@ class Worksheet(unittest.TestCase):
             self.assertEqual(vars(s), r["clause"])
         gap = v["worksheet"][4]["measurement"]
         self.assertEqual(
-            (gap["term"], gap["source_surface"], gap["state"]), ("0.08", "shaft_to_bore", "pending")
+            (gap["term"], gap["source_surface"], gap["state"]),
+            ("0.08", "shaft_to_bore", "pending"),
         )
         self.assertEqual(v["worksheet"][5]["measurement"]["depends_on"], "gap")
         self.assertNotIn("gap", terms(v))
@@ -177,7 +178,8 @@ class Worksheet(unittest.TestCase):
     def test_conflicting_dimensions_have_no_winner(self):
         v = self.start(STALLED + " Shaft diameter 12 mm.")
         self.assertEqual(
-            [i["clause"]["index"] for i in v["worksheet"] if i["issue"] == "conflict"], [3, 11]
+            [i["clause"]["index"] for i in v["worksheet"] if i["issue"] == "conflict"],
+            [3, 11],
         )
         self.assertNotIn("shaft", terms(v))
         self.assertNotIn("face", terms(v))
@@ -187,7 +189,8 @@ class Worksheet(unittest.TestCase):
     def test_diameter_and_component_readings(self):
         v = self.start(PAIR.replace(BORE, DIAMETER))
         self.assertEqual(
-            {q["target"] for q in v["restatement_questions"]}, {"scope", "bore_fit", "declaration"}
+            {q["target"] for q in v["restatement_questions"]},
+            {"scope", "bore_fit", "declaration"},
         )
         self.assertEqual(len(v["restatement_questions"]), 4)
         while v.get("restatement_questions"):
@@ -240,6 +243,45 @@ class Worksheet(unittest.TestCase):
             self.assertIsNone(v["question"])
             self.assertNotIn("gap", terms(v))
             self.assertNotIn("backlash", terms(v))
+            self.closed()
+
+    def test_inventory_and_direction_checks_precede_inherited_review(self):
+        for case in (KNOWN, PAIR):
+            for old, altered in (
+                (SCOPE, "Two pair transmission."),
+                (SCOPE, "Transmission with a gear pair keyed to its own shaft."),
+                (SCOPE, "Transmission with the gears mounted on one shaft."),
+                (EDGE, "Blue runs Coral by direct mesh."),
+                (EDGE, "Use Blue to run Coral through the mesh."),
+            ):
+                with self.subTest(altered=altered):
+                    v = self.start(case.replace(old, altered))
+                    self.assertIsNone(v["question"])
+                    self.assertFalse(
+                        {"restatement_questions", "component_proof", "independent"} & v.keys()
+                    )
+                    self.assertIn(1 if old == SCOPE else 10, problems(v))
+                    self.closed()
+
+    def test_direction_guard_applies_after_source_edit(self):
+        v = self.start(STALLED)
+        v = self.session.revise_clause(**patch(v, 4))
+        v = self.session.revise_clause(
+            **(patch(v, 10) | dict(replacement="Blue runs Coral by direct mesh"))
+        )
+        self.assertIn(10, problems(v))
+        self.assertIsNone(v["question"])
+        self.closed()
+
+    def test_single_physical_key_cannot_supply_a_pair(self):
+        for phrase in (
+            "Use a shared key of width 4 mm",
+            "Use a common key of width 4 mm between both shafts",
+        ):
+            v = self.start(KNOWN.replace(KEY, phrase))
+            self.assertIn(4, problems(v))
+            self.assertIsNone(v["question"])
+            self.assertNotIn("key", terms(v))
             self.closed()
 
     def test_title_is_one_claim(self):

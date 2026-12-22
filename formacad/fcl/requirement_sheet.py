@@ -34,8 +34,8 @@ _PAIR = (
     rf"(?:(?:a |one |a single |just one )?(?:keyed )?pair of |(?:the )?two ){_TYPE}(?:gears|wheels)"
 )
 _MOUNT = (
-    r"(?: on keyed shafts|(?:,? each)? keyed (?:on|to) "
-    r"(?:(?:(?:their|the) )?(?:(?:own|separate) )?shafts|its own shaft))?"
+    r"(?: on keyed shafts| keyed (?:on|to) (?:(?:their|the) )?(?:(?:own|separate) )?shafts"
+    r"|,? each keyed (?:on|to) its own shaft)?"
 )
 _STAGE = r"(?:one|single) stage"
 _INVENTORY = rf"(?:{_PAIR}{_MOUNT}|(?:a |one |a single ){_TYPE}(?:gear )?pair{_MOUNT})"
@@ -184,6 +184,37 @@ def _bore_fit(span):
         )
 
 
+def incompatible(span):
+    """Apply the same exclusions before inherited and new confirmations.
+
+    These are vetoes only. Passing them supplies no inventory, contact or
+    direction evidence. A singular common axis cannot carry a spur pair.
+    """
+    raw = " ".join(span.quote.lower().replace("-", " ").split())
+    if mixed_owner(span):
+        return True
+    if re.search(
+        r"\b(?:pairs|stages|transmissions|idler|idlers)\b"
+        r"|\b(?:two|three|four|second|additional|extra|another|2|3) "
+        r"(?:(?:keyed|external|spur) )*(?:(?:gear |wheel )?pair|stage|transmission)\b"
+        r"|\b(?:same|common|shared|single|one) (?:[a-z]+ ){0,2}(?:key|shaft)\b(?! (?:diameter|width)\b)",
+        raw,
+    ):
+        return True
+    if re.search(r"\b(?:gears|wheels|pair|transmission)\b", raw):
+        mounting = re.sub(r"\beach keyed (?:on|to) its own shaft\b", "", raw)
+        if re.search(r"\b(?:keyed|mounted) (?:on|to) (?:[a-z]+ ){0,3}shaft\b", mounting):
+            return True
+    # In a neutral mesh "run in mesh" describes contact. "A runs B"
+    # specifies a direction and cannot be replaced by a driver question.
+    return bool(
+        re.search(
+            r"\bruns?\b(?! (?:directly |externally )?in (?:direct |external )?mesh\b)",
+            raw,
+        )
+    )
+
+
 def mixed_owner(span):
     """A shaft keyway names one location. It does not assert two fits."""
     raw = " ".join(span.quote.lower().split())
@@ -210,7 +241,6 @@ def _measurement(span):
             re.I,
         )
     )
-    require(not mixed_owner(span))
     single = bool(scope_ledger.interfaces([span]))
     try:
         proposal = scope_ledger._propose(span, single)
@@ -219,7 +249,10 @@ def _measurement(span):
             change = _bore_fit(span)
             fact = Assignment("gap", change.meaning["total_mm"], span.index, "total")
             return Row(
-                span, change, fact, scope_ledger.Requirement(fact, "ownership", scope_ledger.BORE)
+                span,
+                change,
+                fact,
+                scope_ledger.Requirement(fact, "ownership", scope_ledger.BORE),
             )
         fact = clause_restatement._literal_witness(span)
         require(fact and fact.field != "gap")
@@ -233,6 +266,7 @@ def _measurement(span):
 
 
 def _identify(span, shared):
+    require(not incompatible(span))
     raw = span.quote
     if re.search(r"\btransmission\b", raw, re.I):
         return Row(span, _title(span))
