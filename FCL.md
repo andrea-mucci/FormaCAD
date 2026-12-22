@@ -1,10 +1,54 @@
 # FormaCAD language interface
 
-[FCL/0.38 component ownership](FCL38.md) · [FCL/0.37 targeted clarification](FCL37.md) · [FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
+[FCL/0.39 local restatement](FCL39.md) · [FCL/0.38 component ownership](FCL38.md) · [FCL/0.37 targeted clarification](FCL37.md) · [FCL/0.36 clause maps](FCL36.md) · [FCL/0.35 mesh evidence and motion](FCL35.md) · [FCL/0.34 relationship clarification](FCL34.md) · [FCL/0.33 drive and fit review](FCL33.md) · [FCL/0.32 named gear references](FCL32.md) · [FCL/0.31 partial design recovery](FCL31.md) · [FCL/0.30 sequential clarification](FCL30.md) · [FCL/0.29 gear ownership](FCL29.md) · [FCL/0.28 cited measurements](FCL28.md) · [FCL/0.27 feature identification](FCL27.md) · [FCL/0.26 mathematical references](FCL26.md) · [FCL/0.25 two-question review](FCL25.md) · [FCL/0.24 dimension review](FCL24.md) · [FCL/0.23 dimension changes](FCL23.md) · [FCL/0.22 component study](FCL22.md) · [0.21 results](FCL21.md) · [Guarded 0.20](FCL20.md) · [Earlier 0.19 results](FCL19.md)
 
 Use the guarded 0.20 preview for established supervised tests. The 0.19 command remains available for comparison. Earlier readers sometimes interpreted an unspecified clearance without asking.
 
 FCL/0.20 is a **supervised research preview**. It checks a short English design request, preserves editable dimensions and tests solids with CadQuery and Open CASCADE. It never authorizes manufacturing. The preview is opt-in. The existing text and depth systems retain their entry points.
+
+## Restate one clause in FCL/0.39
+
+Use this [local experiment](FCL39.md) only for one known pair of external spur gears on keyed shafts. A stalled request can offer one or more numbered statements. Show the full source sentence, the proposed interpretation and the choice to revise. Each affirmative answer below represents a separate user decision. Never echo statements automatically.
+
+```python
+from formacad.fcl import restatement_review
+
+text = (
+    "Please model this transmission for our workshop. "
+    "Module 2 mm. Shaft diameter 14 mm. Key width twice the module. "
+    "Both bores need total clearance 0.08 mm. "
+    "Backlash equals total clearance plus 0.14 mm. Face width equals shaft diameter. "
+    "The gear marked Coral has 24 teeth. Gear Blue has 33 teeth. "
+    "Position Blue and Coral so that they mesh."
+)
+session = restatement_review.Session(two_gears=True)
+view = session.start(text)
+
+def respond(view, q, value):
+    return session.reply(dict(revision=view["revision"], token=q["token"],
+                              field=q["field"], value=value))
+
+# This reviewer chooses the mesh first and then the tooth count.
+asks = {q["target"]: q for q in view["restatement_questions"]}
+assert set(asks) == {"declaration", "mesh"}
+assert asks["mesh"]["clause"]["index"] == 10
+view = respond(view, asks["mesh"], dict(first="Blue", second="Coral", relation="mesh_only"))
+view = respond(view, view["question"], dict(component="Coral", teeth="24"))
+assert [r["sentence"] for r in view["restatements"]] == [10, 8]
+
+# Extending the measured bore fit to the keyway requires separate consent.
+assert view["question"]["check"] == "ownership"
+assert {"gap", "backlash", "driver", "driven"} <= set(view["open_fields"])
+view = respond(view, view["question"], "both_fits")
+q = view["question"]
+view = respond(view, q, dict(confirm_map=q["map_revision"], meaning="mesh_only",
+                             participants=["Blue", "Coral"], sentence=10))
+view = respond(view, view["question"], "Blue")
+assert view["component_proof"]["turn"] == 6 and not view["approved"]
+assert session.stage(1)["dimensions"]["backlash"] == "gap+0.14"
+```
+
+A `restatement` question accepts the exact structured statement or `"revise"`. A revision request stops this trial. Send changes as a new request. Each reply invalidates every older token. Original citations stay fixed. A later `application` question concerns only the measurement it names. If a sentence contains an unsupported constraint, keep it in the request and hold the design for manual review. A missing question does not mean the design is ready.
 
 ## Review component ownership in FCL/0.38
 

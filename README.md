@@ -1,5 +1,9 @@
 # FormaCAD
 
+**[FCL/0.39 results](FCL39.md)** · [Try a one-clause restatement](FCL.md#restate-one-clause-in-fcl039)
+
+On 40 fresh synthetic requests, the experimental reader recovered two more designs after simulated clarification, reaching 15/40. A subsequent measurement check held all 16 hidden requirements on a separate challenge, up from 10/16. Independent human evaluation is still pending. The supervised default stays at 0.20.
+
 **[FCL/0.38 results](FCL38.md)** · [Try independent measurement review](FCL.md#review-component-ownership-in-fcl038)
 
 The experimental reader keeps a quoted dimension separate from the decision to use it on another component. On a separate synthetic challenge it completed 4/12 gear designs after simulated clarification, up from 0/12. Eight still stalled. The supervised default stays at 0.20.

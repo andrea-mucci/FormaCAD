@@ -1,5 +1,9 @@
 # Independent audit status through Gen-74
 
+## FCL/0.39 project follow-up
+
+**F-02 and F-10 remain open.** [Local restatement](FCL39.md) recovered 2 of 27 earlier stalls on fresh synthetic requests. The primary comparison rose from 13/40 to 15/40 complete designs. Both readers missed one of 32 controls. After a stricter check of measurement sentences, the revised reader held 16/16 new hidden requirements against 10/16 previously. Both completed 11/12 valid challenge requests. Twenty-five primary requests stalled. The four independent human forms remain outstanding. This is a project assessment. Claude has not reassessed the findings.
+
 ## FCL/0.38 project follow-up
 
 **F-02 and F-10 remain open.** The [independent measurement review](FCL38.md) completed 4/12 designs on a separate synthetic diameter-difference challenge versus 0/12 for the prior reader. It held 8/8 controls and blocked export on all 12 refusal and separate-fit probes. Eight valid requests stalled. The 18/40 result on the revisited panels is diagnostic. There is no independent human score or approval authority. This is a project follow-up without a new external audit.
