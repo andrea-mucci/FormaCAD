@@ -279,3 +279,48 @@ def prepare(text, spans, before, prior):
     )
     view = targeted_review._worksheet(text, before, claim, plan)
     return sorted(changes, key=lambda c: c.index), replace(book, spans=spans), plan, view
+
+
+# A partial parser can extract one correct number and still miss an
+# instruction later in its sentence. Verify the whole citation, even when
+# the application was inherited from a previously actionable worksheet.
+_LEAD = re.compile(
+    r"^(?:please )?(?:aim for |go with |stick with |turn |machine |"
+    r"give (?:the |both )?(?:pair|gears) |(?:the )?pair (?:needs|requires|takes) |"
+    r"(?:the )?(?:specified|required|requested) )",
+    re.I,
+)
+
+
+def _literal_witness(span):
+    raw = _normal(span.quote)
+    body, n = _LEAD.subn("", raw)
+    require(n == 1)
+    # A machining verb may precede a shaft dimension. Preserve both the
+    # name and the exact value and require the remaining frame to end.
+    body = re.sub(r"^((?:both |each )?shafts?) to (?:a )?", r"\1 ", body, flags=re.I)
+    if m := re.fullmatch(rf"(?:both |each )?shafts? diameter of ({NUM} *mm)", body, re.I):
+        body = f"shaft diameter {m[1]}"
+    return scope_ledger._read(replace(span, quote=pair_clauses._measure(body)))
+
+
+def unsupported(book, changes=()):
+    """Return fields lacking a complete second reading of their original span."""
+    changed = {c.index: c for c in changes if c.kind == "bore_fit"}
+    blocked = {}
+    for field, fact in book.facts.items():
+        span = book.spans[fact.sentence - 1]
+        try:
+            if span.index in changed:
+                verified = _fit(span)
+                require(verified == changed[span.index] and field == "gap")
+                require(fact.basis == "total" and verified.meaning["total_mm"] == fact.term)
+            elif step := book.requirements.get(field):
+                proposed, _ = scope_ledger._propose(span, bool(step.surface))
+                require(proposed == step)
+            else:
+                reading = scope_ledger._read(span) or _literal_witness(span)
+                require(reading == fact)
+        except FAIL:
+            blocked[field] = span.index
+    return blocked

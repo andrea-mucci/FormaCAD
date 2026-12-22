@@ -167,6 +167,33 @@ class Review(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.session.stage(2)
 
+    def test_complete_source_required_even_on_inherited_measurement(self):
+        for base in (KNOWN, HEADING):
+            for tail in (
+                " and polish each flank",
+                " and groove the shoulder",
+                " with a bronze liner",
+                " and machine a slot",
+                " with tapered ends",
+                " and relieve the corners",
+            ):
+                text = base.replace("Key width twice the module", "Key width 4 mm" + tail)
+                with self.subTest(tail=tail):
+                    v = self.start(text)
+                    self.assertIsNone(v["question"])
+                    self.assertNotIn("independent", v)
+                    self.assertNotIn("measurements", v)
+                    self.assertNotIn("key", terms(v))
+                    with self.assertRaises(ValueError):
+                        self.session.stage(1)
+
+    def test_qualified_length_has_to_match_the_whole_frame(self):
+        for raw in ("Turn both shafts to a diameter of 14 mm", "Turn each shaft to 14 mm diameter"):
+            v = self.start(HEADING.replace("Shaft diameter 14 mm", raw))
+            v = self.session.reply(select(v))
+            self.assertEqual(terms(v)["shaft"], "14")
+            self.assertEqual(terms(v)["face"], "shaft")
+
     def test_preview_and_opt_in(self):
         q = restatement_review.review(COMBINED, two_gears=True)
         for item in [q["question"], *q["restatement_questions"]]:

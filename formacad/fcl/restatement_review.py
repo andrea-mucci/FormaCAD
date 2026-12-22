@@ -10,7 +10,7 @@ import json
 import re
 import secrets
 
-from . import clause_restatement, conversation, partial, relation_review, scope_review
+from . import clause_restatement, conversation, partial, relation_review, scope_ledger, scope_review
 from .decision import FAIL
 from .ground import segment
 from .spec import digest, require
@@ -81,6 +81,9 @@ class Session:
 
     def _start(self, text):
         before = self._reader.start(text)
+        if self._reader._ledger:
+            if blocked := clause_restatement.unsupported(self._reader._ledger):
+                return self._hold(before, blocked)
         if (
             not self._reader._closed
             or not self._reader._clarify
@@ -98,10 +101,31 @@ class Session:
             changes, book, plan, view = clause_restatement.prepare(text, spans, before, prior)
         except FAIL:
             return self._publish(before)
+        if blocked := clause_restatement.unsupported(book, changes):
+            return self._hold(before, blocked)
         self._initial = before
         self._trial = book, plan, view
         self._pending = [_prompt(change, spans) for change in changes]
         return self._ask()
+
+    def _hold(self, before, blocked):
+        view = scope_ledger.withhold(before, {*blocked, *ROLES})
+        for key in ("measurements", "independent", "component_proof"):
+            view.pop(key, None)
+        view["question"] = None
+        unresolved = set(view["unresolved_sentences"])
+        for i in sorted(set(blocked.values())):
+            unresolved.add(i)
+            view["warnings"].append(
+                dict(
+                    sentence=i,
+                    reason="Restate this measurement separately from any other requirement.",
+                )
+            )
+        view["unresolved_sentences"] = sorted(unresolved)
+        view["revision"] = digest(json.dumps([view["revision"], blocked], sort_keys=True))
+        self._clear()
+        return view
 
     def _publish(self, view):
         self._issued = _attach(view, self._receipts)
