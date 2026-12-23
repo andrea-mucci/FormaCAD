@@ -1,5 +1,27 @@
 # Independent audit status through Gen-74
 
+## M1 design routes · project assessment
+
+The [M1 comparison](BAKEOFF.md) starts at the frozen FCL/0.40 tag. All statuses here are project assessments. No independent reassessment has taken place.
+
+| Finding | Status | Evidence and remaining test |
+|---|---|---|
+| F-01 · integrated route | Partial | FDL, bounded correction, independent measurements and review exports share one entry point. End-to-end model success on unfamiliar requests remains unmeasured. |
+| F-02 · language | Open | No new phrase filters. The old replay recovers 35/40 neutral drafts. Human language performance is unknown. |
+| F-06 · independent evaluation | Partial | New synthetic holdout and check witnesses exist. Ten owner-reviewed checks contribute no independent writer evidence. |
+| F-10 · editing | Open | Parent hashes, typed dependencies and three-turn geometric checks exist. Preservation across arbitrary edits and operator safety remain unproven. |
+| F-14 · structure | Partial | The new route has a tested dependency budget and no FCL import. Historical chains remain available. |
+| F-47 · six forms | Partial | Ordered features, expressions, semantic ports and placed components work on all 77 synthetic design fixtures. Freeform coverage still has limits. |
+| F-48 · checker attrition | Partial | The historical comparison reproduces the lost coverage and the control failures. A new source ledger checks values and references. Fresh interpretation remains untested. |
+| F-49 · comparability | Partial | Common evidence, zero examples, 8,192 output tokens, measured feedback, up to three repairs and first-draft scoring are implemented. Hosted comparisons pending. |
+| F-50 · absent models | Open | No fresh vendor inference counted in this report. |
+| F-51 · refusal | Addressed for M1 scoring | Controls and solvable tasks have separate denominators. Refusal solves no positive cases. False passes stay visible. |
+| F-52 · narrow panels | Partial | 18 synthetic solvable types on the holdout including five absent from development. One synthetic author. |
+| F-53 · layering | Addressed for M1 structure | One graph, one loop and one score path. Static import, depth and size tests cover the new package. Legacy remains in place. |
+| F-54 · fixed generators | Partial | Composition replaces family ranges. The parts catalogue, mate frames and motion tests have bounded scope. |
+| F-55 · independent checks | Partial | 919 prewritten checks have positive and negative witnesses. Coverage is finite and only ten checks received owner review. |
+| F-56 · licence | Open | Selecting a licence and confirming rights remain owner decisions. No licence added. |
+
 ## FCL/0.40 project follow-up
 
 **F-02 and F-10 remain open.** The [partial worksheet](FCL40.md) preserved 50/50 earlier assignments and cited 80 additional measurements on stalled requests. Both versions completed 7/40 on the fresh panels and 10/12 on a separate challenge. All 56 fresh controls stayed held. Public counterexamples exposed additional inventory, mounting and direction failures, now covered by regression tests. Supplying exact author rewrites recovered 28/33 stalls for both readers. Independent human effort and safe automatic editing remain unmeasured. This is a project assessment without a new external audit.

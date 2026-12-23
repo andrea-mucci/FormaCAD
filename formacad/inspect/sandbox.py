@@ -113,3 +113,134 @@ def launch(argv, work, log, *, timeout=90, readonly=False, unified=False):
             raise
     if status:
         raise RuntimeError(f"isolated process exited {status} (see {log.name})")
+
+
+# M1. Dependencies are loaded before locking down the worker. After installation
+# even a Python-level escape cannot open files, create tasks or access sockets.
+_CAD_WORKER = r"""
+import base64, builtins, ctypes as C, errno, io, json, math, os, socket, sys
+import cadquery as cq
+with open("in.json") as stream: data=json.load(stream)
+sys.argv.clear()
+lib=C.CDLL("libseccomp.so.2")
+lib.seccomp_init.restype=C.c_void_p
+ctx=C.c_void_p(lib.seccomp_init(0x7fff0000))
+if not ctx: raise RuntimeError
+# TSYNC also covers any library threads created on import.
+if lib.seccomp_attr_set(ctx,4,1): raise RuntimeError
+deny=0x50000|errno.EPERM
+for name in ("open openat openat2 creat open_by_handle_at name_to_handle_at "
+             "socket socketpair connect accept accept4 bind listen sendto sendmsg "
+             "execve execveat clone clone3 fork vfork ptrace process_vm_readv process_vm_writev "
+             "pidfd_getfd io_uring_setup io_uring_register io_uring_enter mount unshare setns "
+             "seccomp bpf userfaultfd").split():
+    nr=lib.seccomp_syscall_resolve_name(name.encode())
+    if nr<0 or lib.seccomp_rule_add(ctx,deny,nr,0): raise RuntimeError
+if lib.seccomp_load(ctx): raise RuntimeError
+if data.get("probe"):
+    def blocked(f):
+        try: f()
+        except PermissionError as e: return e.errno==errno.EPERM
+        return False
+    if not all(blocked(f) for f in (lambda:open("/usr/bin/env","rb"),socket.socket,os.fork)):
+        raise RuntimeError
+    print("M1_BLOCKED")
+else:
+    allowed={"cadquery":cq,"math":math}
+    def load(name,*args):
+        return allowed[name]
+    env={"__builtins__":{k:getattr(builtins,k) for k in
+         "abs min max sum len zip range enumerate round int float list tuple dict".split()},
+         "p":data["params"],"cq":cq,"math":math}
+    env["__builtins__"]["__import__"]=load
+    exec(compile(data["source"],"<design>","exec"),env,env)
+    result=env["result"]
+    if type(result) is not dict: result={"main":result}
+    if not 1<=len(result)<=48: raise ValueError
+    encoded={}
+    for name,obj in result.items():
+        if isinstance(obj,cq.Workplane): obj=cq.Compound.makeCompound(obj.vals())
+        if not isinstance(obj,cq.Shape) or type(name)!=str or len(name)>48: raise ValueError
+        buffer=io.BytesIO()
+        if not obj.exportBrep(buffer): raise ValueError
+        encoded[name]=base64.b64encode(buffer.getvalue()).decode("ascii")
+    print("M1_RESULT",json.dumps(encoded))
+"""
+
+
+def _review_source(source):
+    import ast
+
+    if not isinstance(source, str) or not 1 <= len(source) <= 32000:
+        raise ValueError("invalid code length")
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            if any(a.name not in ("cadquery", "math") for a in node.names):
+                raise ValueError("unexpected import")
+        if isinstance(node, ast.ImportFrom):
+            if node.level or node.module not in ("cadquery", "math"):
+                raise ValueError("unexpected import")
+        if isinstance(node, (ast.Attribute, ast.Name, ast.alias)):
+            field = getattr(node, "attr", None) or getattr(node, "id", None) or node.name
+            if field.startswith("_") or field in {
+                "open",
+                "eval",
+                "exec",
+                "compile",
+                "getattr",
+                "setattr",
+                "input",
+                "importers",
+                "exporters",
+                "os",
+                "sys",
+                "subprocess",
+                "builtins",
+                "socket",
+            }:
+                raise ValueError("unsafe name")
+
+
+def _isolated(data):
+    import json
+    from tempfile import TemporaryDirectory
+
+    payload = json.dumps(data, allow_nan=False)
+    if len(payload) > 110000:
+        raise ValueError("large payload")
+    with TemporaryDirectory(dir="/tmp") as name:
+        work = Path(name)
+        log = work / "worker.out"
+        (work / "in.json").write_text(payload)
+        launch([sys.executable, "-I", "-B", "-c", _CAD_WORKER], work, log, timeout=60)
+        if log.stat().st_size > 32 * 1024**2:
+            raise ValueError("large result")
+        return log.read_bytes().strip()
+
+
+def cad_ready():
+    """A missing sandbox, filter, timeout or inconclusive probe closes route D."""
+    try:
+        return _isolated({"probe": True}) == b"M1_BLOCKED"
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired):
+        return False
+
+
+def cad_shapes(source, params):
+    import base64
+    from io import BytesIO
+    import json
+    import cadquery as cq
+
+    _review_source(source)
+    if not cad_ready():
+        raise RuntimeError("D isolation unavailable")
+    raw = _isolated({"source": source, "params": params})
+    if not raw.startswith(b"M1_RESULT "):
+        raise ValueError("no CAD output")
+    payload = json.loads(raw[10:])
+    return {
+        key: cq.Shape.importBrep(BytesIO(base64.b64decode(value, validate=True)))
+        for key, value in payload.items()
+    }
